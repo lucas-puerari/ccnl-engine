@@ -1,7 +1,7 @@
 """What the runs withheld to date under each personal withholding.
 
 The closing state carries it from run to run and across tax years
-(:class:`~ccnl_engine.balance.obligation.models.EmploymentObligations`):
+(:class:`~italian_payroll_engine.balance.obligation.models.EmploymentObligations`):
 the residual due on a run is the ``total_due`` the caller states less what
 was withheld to date.
 """
@@ -12,8 +12,8 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import final
 
-from ccnl_engine.personal_withholding.inputs import FEATURE
-from ccnl_engine.validators import require_decimal, require_str
+from italian_payroll_engine.personal_withholding.inputs import FEATURE
+from italian_payroll_engine.validators import require_decimal, require_str
 
 __all__ = ["WithheldToDate"]
 
@@ -25,7 +25,7 @@ class WithheldToDate:
 
     Attributes:
         withholding_id: Id of the
-            :class:`~ccnl_engine.personal_withholding.inputs.PersonalWithholding`.
+            :class:`~italian_payroll_engine.personal_withholding.inputs.PersonalWithholding`.
         withheld: Amount withheld by the runs closed so far, at least zero.
 
     Raises:

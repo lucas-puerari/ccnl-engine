@@ -14,53 +14,61 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.handlers import _span
-from ccnl_engine.absence.insured.hours.rules import hours_pay
-from ccnl_engine.absence.insured.issue.rules import no_quota
-from ccnl_engine.absence.insured.parental.handlers import (
+from italian_payroll_engine.absence.insured.handlers import _span
+from italian_payroll_engine.absence.insured.hours.rules import hours_pay
+from italian_payroll_engine.absence.insured.issue.rules import no_quota
+from italian_payroll_engine.absence.insured.parental.handlers import (
     PARENTAL,
     _fact_issues,
     _parental_limitations,
 )
-from ccnl_engine.absence.insured.parental.hourly.agreement import agreement_issue
-from ccnl_engine.absence.insured.parental.hourly.handlers import (
+from italian_payroll_engine.absence.insured.parental.hourly.agreement import (
+    agreement_issue,
+)
+from italian_payroll_engine.absence.insured.parental.hourly.handlers import (
     HOURS_UNDERIVED,
     _day_hours,
     _limitations,
 )
-from ccnl_engine.absence.insured.parental.hourly.rules import allocate_hours
-from ccnl_engine.absence.insured.parental.income import income_check
-from ccnl_engine.absence.insured.parental.rules import allocate
-from ccnl_engine.absence.insured.public.models import PublicLeave
-from ccnl_engine.absence.insured.public.rules import (
+from italian_payroll_engine.absence.insured.parental.hourly.rules import allocate_hours
+from italian_payroll_engine.absence.insured.parental.income import income_check
+from italian_payroll_engine.absence.insured.parental.rules import allocate
+from italian_payroll_engine.absence.insured.public.models import PublicLeave
+from italian_payroll_engine.absence.insured.public.rules import (
     PublicPay,
     day_units,
     paid_back,
     parental_shares,
     part_shares,
 )
-from ccnl_engine.absence.insured.public.services import (
+from italian_payroll_engine.absence.insured.public.services import (
     clause_unread,
     post_public_leave,
     unpriced,
 )
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
     from datetime import date
 
-    from ccnl_engine.absence.insured.parental.hourly.inputs import (
+    from italian_payroll_engine.absence.insured.parental.hourly.inputs import (
         HourlyParentalLeaveEvent,
     )
-    from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
-    from ccnl_engine.absence.insured.public.models import EmployerPaidLeave
-    from ccnl_engine.absence.insured.public.rules import PublicPayer
-    from ccnl_engine.absence.insured.rules import MonthPay
-    from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
-    from ccnl_engine.sickness.base.inputs import InpsSicknessBase
+    from italian_payroll_engine.absence.insured.parental.inputs import (
+        ParentalLeaveEvent,
+    )
+    from italian_payroll_engine.absence.insured.public.models import EmployerPaidLeave
+    from italian_payroll_engine.absence.insured.public.rules import PublicPayer
+    from italian_payroll_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
+    from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
 
 __all__ = [
     "STATUTORY_FLOOR",

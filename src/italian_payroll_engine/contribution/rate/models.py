@@ -1,8 +1,8 @@
 """Resolved INPS contribution rates, as the contribution engine reads them.
 
 The raw tiered blocks they are resolved from live in
-:mod:`~ccnl_engine.contribution.headcount.models`; the domestic-work table in
-:mod:`~ccnl_engine.contribution.domestic.models`.
+:mod:`~italian_payroll_engine.contribution.headcount.models`; the domestic-work table in
+:mod:`~italian_payroll_engine.contribution.domestic.models`.
 """
 
 from __future__ import annotations
@@ -12,21 +12,27 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, model_validator
 
-from ccnl_engine.agreement.facade import PublicPensionFund
-from ccnl_engine.contribution.additional_ivs.models import AdditionalIvsRule
-from ccnl_engine.contribution.building.models import BuildingReduction
-from ccnl_engine.contribution.cigs.models import CigsIndotto
-from ccnl_engine.contribution.cuaf.models import CuafExemption
-from ccnl_engine.contribution.exemption.models import ReliefExclusion
-from ccnl_engine.contribution.fis.models import FisReduction
-from ccnl_engine.contribution.fpls.models import FplsRules
-from ccnl_engine.contribution.insured_group.models import InsuredGroup
-from ccnl_engine.contribution.minimum_base.models import MinimumBaseRule
-from ccnl_engine.contribution.sick_pay_supplement.models import SickPaySupplement
-from ccnl_engine.contribution.zone.models import ZoneReduction
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.types import NonNegativeRate, PositiveCeiling, assert_ivs_le_total
+from italian_payroll_engine.agreement.facade import PublicPensionFund
+from italian_payroll_engine.contribution.additional_ivs.models import AdditionalIvsRule
+from italian_payroll_engine.contribution.building.models import BuildingReduction
+from italian_payroll_engine.contribution.cigs.models import CigsIndotto
+from italian_payroll_engine.contribution.cuaf.models import CuafExemption
+from italian_payroll_engine.contribution.exemption.models import ReliefExclusion
+from italian_payroll_engine.contribution.fis.models import FisReduction
+from italian_payroll_engine.contribution.fpls.models import FplsRules
+from italian_payroll_engine.contribution.insured_group.models import InsuredGroup
+from italian_payroll_engine.contribution.minimum_base.models import MinimumBaseRule
+from italian_payroll_engine.contribution.sick_pay_supplement.models import (
+    SickPaySupplement,
+)
+from italian_payroll_engine.contribution.zone.models import ZoneReduction
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.types import (
+    NonNegativeRate,
+    PositiveCeiling,
+    assert_ivs_le_total,
+)
 
 
 class EndOfServiceRates(BaseModel):
@@ -140,24 +146,25 @@ class InpsRates(BaseModel):
 
     ``employee_additional`` is the 1% IVS charged to the worker on the pay
     above the first pensionable band (art. 3-ter D.L. 384/1992), see
-    :class:`~ccnl_engine.contribution.additional_ivs.models.AdditionalIvsRule`;
+    :class:`~italian_payroll_engine.contribution.additional_ivs.models.AdditionalIvsRule`;
     it is applied on top of the ordinary rate and, being IVS, within the massimale
     when ``ivs_ceiling_applies`` is True.  ``None`` when the sector does not
     model it.
 
     ``minimum_base`` is the minimale the INPS base of a run is raised to,
-    see :class:`~ccnl_engine.contribution.minimum_base.models.MinimumBaseRule`;
+    see
+    :class:`~italian_payroll_engine.contribution.minimum_base.models.MinimumBaseRule`;
     ``None`` when the sector does not model it.
 
     ``ceiling_provenance`` backs the massimale, read from another source
     than the rates; ``fis_reduction`` is the cut of the FIS rate of the
-    smallest employers (:mod:`~ccnl_engine.contribution.fis.models`), and
+    smallest employers (:mod:`~italian_payroll_engine.contribution.fis.models`), and
     ``cigs_indotto`` is the CIGS rate a craft firm of an indotto owes above
     fifteen employees, ``cigs_indotto_open`` flags rates resolved for one
     that may owe it without saying.
     ``fis_reduction_open`` (``cuaf_exemption_open``) flags rates of an employer
     the FIS cut (the CUAF exemption) may apply to that does not say whether it
-    does (:mod:`~ccnl_engine.contribution.cuaf.models`).  ``base_whole_euro``
+    does (:mod:`~italian_payroll_engine.contribution.cuaf.models`).  ``base_whole_euro``
     rounds the INPS base of a run to the whole euro (INPS circ. 208/2001).
     ``employer_fixed_term_rate_by_category`` overrides the employer rate of
     a fixed-term worker of a category (the operai agricoli a tempo
@@ -169,7 +176,7 @@ class InpsRates(BaseModel):
     ``relief_excluded`` the part of the rate no exemption cuts.
     ``insured_groups`` are the groups of workers the sector table sets apart,
     by id, and ``insured_group`` the one these rates are already lowered for
-    (:mod:`~ccnl_engine.contribution.insured_group.models`).
+    (:mod:`~italian_payroll_engine.contribution.insured_group.models`).
     ``wage_integration_employer_rate`` and ``wage_integration_employee_rate``
     are the CIGO, CIGS or FIS shares the rates hold for the headcount, the
     shares apprentices owe too (INPS circ. 76/2022 par. 1): a solidarity fund

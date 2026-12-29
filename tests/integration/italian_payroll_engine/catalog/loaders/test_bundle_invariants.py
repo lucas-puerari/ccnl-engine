@@ -11,13 +11,16 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.catalog.loaders import list_contracts, load_ccnl
+from italian_payroll_engine.catalog.loaders import list_contracts, load_ccnl
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.validity.rules import (
+        TimeSeries,
+        ValidityPeriod,
+    )
 
 _ALL_CCNL: list[CCNL] = [load_ccnl(ci.ccnl_id) for ci in list_contracts()]
 

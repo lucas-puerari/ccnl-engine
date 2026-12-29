@@ -9,15 +9,18 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.provincial_pay.models import ProvincialPay
-from ccnl_engine.compensation.provincial_pay.rules import OUTDATED, UNSTATED
-from ccnl_engine.inputs import SecondLevelAgreement, SecondLevelElement
-from tests.knowledge.ccnl_engine.employment.agri_builders import AGRI, agri_run
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.provincial_pay.models import ProvincialPay
+from italian_payroll_engine.compensation.provincial_pay.rules import OUTDATED, UNSTATED
+from italian_payroll_engine.inputs import SecondLevelAgreement, SecondLevelElement
+from tests.knowledge.italian_payroll_engine.employment.agri_builders import (
+    AGRI,
+    agri_run,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationIssue
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("operai-agricoli-florovivaisti")
 

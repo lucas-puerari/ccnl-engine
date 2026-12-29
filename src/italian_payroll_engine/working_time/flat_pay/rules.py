@@ -5,13 +5,13 @@ from __future__ import annotations
 from decimal import ROUND_HALF_UP, Context, Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.sharing.inputs import SharedWeeklyHours
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.employment.sharing.inputs import SharedWeeklyHours
+from italian_payroll_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.employment.fact.inputs import WeeklyHours
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.employment.fact.inputs import WeeklyHours
 
 __all__ = ["flat_pay_divisor", "job_shared"]
 

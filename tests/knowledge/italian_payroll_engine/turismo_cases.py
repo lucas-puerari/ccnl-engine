@@ -10,7 +10,7 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING, Any
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -20,8 +20,8 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.inputs import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -34,7 +34,7 @@ from ccnl_engine.inputs import (
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine.events import WorkEvent
 
 MAIN = "turismo-federalberghi"
 SMALL = "turismo-federalberghi-alberghi-minori"

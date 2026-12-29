@@ -10,10 +10,10 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.apprenticeship.models import ApprenticeshipPercentage
-from ccnl_engine.apprenticeship.selection import select_track
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import Apprentice, WorkerCategory
+from italian_payroll_engine.apprenticeship.models import ApprenticeshipPercentage
+from italian_payroll_engine.apprenticeship.selection import select_track
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import Apprentice, WorkerCategory
 
 _CCNL = load_ccnl("edilizia-pmi-confapi-aniem")
 _LEVEL = _CCNL.level_by_code("2")

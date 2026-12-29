@@ -12,7 +12,7 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
 
 __all__ = ["ClassTable", "CohortSalary", "SalaryClass"]
 

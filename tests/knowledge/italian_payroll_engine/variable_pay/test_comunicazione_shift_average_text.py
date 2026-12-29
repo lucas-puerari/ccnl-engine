@@ -19,20 +19,24 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine import PeriodFacts
-from ccnl_engine.events import (
+from italian_payroll_engine import PeriodFacts
+from italian_payroll_engine.events import (
     InpsSicknessBase,
     MaternityLeaveEvent,
     NoticeIndemnityEvent,
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.inputs import EmploymentPeriod, TerminationCause, WorkerCategory
-from ccnl_engine.run.models import PayrollRun
-from tests.knowledge.ccnl_engine.comunicazione_cases import artisan, issues
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    TerminationCause,
+    WorkerCategory,
+)
+from italian_payroll_engine.run.models import PayrollRun
+from tests.knowledge.italian_payroll_engine.comunicazione_cases import artisan, issues
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census("comunicazione-artigianato-confartigianato")
 

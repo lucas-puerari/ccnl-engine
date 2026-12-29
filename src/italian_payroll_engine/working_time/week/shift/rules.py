@@ -14,19 +14,19 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.facade import (
     HolidayWorkEvent,
     NightShiftEvent,
     OvertimeEvent,
 )
-from ccnl_engine.types import present
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
-    from ccnl_engine.working_time.results import TimeWorkEvent
-    from ccnl_engine.working_time.supplement.models import SupplementBand
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.working_time.results import TimeWorkEvent
+    from italian_payroll_engine.working_time.supplement.models import SupplementBand
 
 __all__ = ["SHIFT_WEEK_UNKNOWN", "shift_week_notices", "shift_week_terms"]
 

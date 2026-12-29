@@ -7,7 +7,10 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.family.models import FamilyAssignment, FamilyCatalog
+from italian_payroll_engine.agreement.family.models import (
+    FamilyAssignment,
+    FamilyCatalog,
+)
 
 
 def _family(family_id: str) -> dict[str, Any]:

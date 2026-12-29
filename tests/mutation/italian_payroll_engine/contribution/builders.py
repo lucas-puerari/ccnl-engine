@@ -10,18 +10,18 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.rules import resolve_contributions
-from tests.unit.ccnl_engine.builders import make_year_rules
+from italian_payroll_engine.contribution.rules import resolve_contributions
+from tests.unit.italian_payroll_engine.builders import make_year_rules
 
 if TYPE_CHECKING:
-    from ccnl_engine.contribution.results import ContributionBreakdown
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.employment.inputs import (
+    from italian_payroll_engine.contribution.results import ContributionBreakdown
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.employment.inputs import (
         Apprentice,
         FixedTerm,
         Permanent,
     )
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.sector.models import YearRules
 
 __all__ = ["first_run_contributions", "inps_year_rules"]
 

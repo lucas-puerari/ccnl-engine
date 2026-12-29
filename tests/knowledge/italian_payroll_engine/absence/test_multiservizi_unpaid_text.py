@@ -20,19 +20,23 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.compensation.change.rules import MonthSegment
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.events import AbsenceEvent, MilitaryRecallEvent, SicknessEpisode
-from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.compensation.change.rules import MonthSegment
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.events import (
+    AbsenceEvent,
+    MilitaryRecallEvent,
+    SicknessEpisode,
+)
+from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
-from tests.knowledge.ccnl_engine.multiservizi_cases import (
+from italian_payroll_engine.run.types import PeriodId
+from tests.knowledge.italian_payroll_engine.multiservizi_cases import (
     ANIP,
     COOP,
     HIRED,
@@ -40,7 +44,7 @@ from tests.knowledge.ccnl_engine.multiservizi_cases import (
     OPERAIO,
     month,
 )
-from tests.knowledge.ccnl_engine.turismo_cases import amount
+from tests.knowledge.italian_payroll_engine.turismo_cases import amount
 
 pytestmark = [
     pytest.mark.census("multiservizi-anip"),

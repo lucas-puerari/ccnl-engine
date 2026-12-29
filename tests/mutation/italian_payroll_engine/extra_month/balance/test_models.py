@@ -8,24 +8,27 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.balance.competence.models import EmploymentAccrualState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.balance.inputs import ImportedRatei
-from ccnl_engine.extra_month.balance.models import (
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.balance.inputs import ImportedRatei
+from italian_payroll_engine.extra_month.balance.models import (
     ExtraMonthWindow,
     prior_weight,
     window_days,
     window_scale,
     windows_known_from,
 )
-from ccnl_engine.extra_month.balance.rules import with_window_balance
-from ccnl_engine.extra_month.balance.weight.rules import liquidated_weight, net_scale
-from ccnl_engine.extra_month.models import ExtraMonthAccrual
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.extra_month.services import run_schedule
-from ccnl_engine.run.models import PayrollRunId, RunKind
+from italian_payroll_engine.extra_month.balance.rules import with_window_balance
+from italian_payroll_engine.extra_month.balance.weight.rules import (
+    liquidated_weight,
+    net_scale,
+)
+from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.extra_month.services import run_schedule
+from italian_payroll_engine.run.models import PayrollRunId, RunKind
 
 _DEC = date(2026, 12, 31)
 

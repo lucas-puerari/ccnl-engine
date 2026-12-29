@@ -10,11 +10,11 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.allowance.models import Allowance
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.hourly.services import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.allowance.models import Allowance
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.hourly.services import (
     PercentageAmount,
     percentage_decisions,
     percentage_rules,
@@ -22,25 +22,25 @@ from ccnl_engine.compensation.hourly.services import (
     run_percentages,
     upcoming_percentages,
 )
-from ccnl_engine.compensation.proration.duties.models import LevelPay
-from ccnl_engine.employment.inputs import FixedTerm, Permanent
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.pay_item.policies import (
+from italian_payroll_engine.compensation.proration.duties.models import LevelPay
+from italian_payroll_engine.employment.inputs import FixedTerm, Permanent
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.pay_item.policies import (
     ContributionAxis,
     PolicyContext,
     PolicyResolver,
     TaxAxis,
     TfrAxis,
 )
-from ccnl_engine.pay_item.selection.policies import CompetencePeriod
-from ccnl_engine.period.services import bundled_policies
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.working_time.inputs import OvertimeEvent
+from italian_payroll_engine.pay_item.selection.policies import CompetencePeriod
+from italian_payroll_engine.period.services import bundled_policies
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.working_time.inputs import OvertimeEvent
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.withholding.schedule.models import WithholdingSlot
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.withholding.schedule.models import WithholdingSlot
 
 _DAY = date(2026, 1, 1)
 _BASE = Decimal("1579.49")

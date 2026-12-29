@@ -3,13 +3,13 @@
 INPS Gestione Dipendenti Pubblici finances the TFS and the TFR of the
 public employees with a contribution on 80% of the pay: ENPAS for the
 State, INADEL for the enti locali and the health service
-(:class:`~ccnl_engine.contribution.rate.models.EndOfServiceRates`).
+(:class:`~italian_payroll_engine.contribution.rate.models.EndOfServiceRates`).
 Under the TFS the worker pays 2.50% of the base and the administration the
 rest.  Under the TFR at INPS the administration pays the whole contribution
 and "la retribuzione lorda viene ridotta in misura pari al contributo
 previdenziale obbligatorio soppresso" (DPCM 20 dicembre 1999 art. 1 c. 3):
 the run posts that reduction as a negative earning of the gross
-(:mod:`~ccnl_engine.severance.public.services`), so
+(:mod:`~italian_payroll_engine.severance.public.services`), so
 the net, the IRPEF taxable and the cost of the administration equal those
 of the TFS ("La soppressione del contributo non determina effetti sulla
 retribuzione imponibile ai fini fiscali", c. 2), while the INPS and the
@@ -23,18 +23,18 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.results import ContributionComponent
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.contribution.results import ContributionComponent
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.employment.fact.inputs import PublicEndOfService
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.employment.fact.inputs import PublicEndOfService
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.amount.types import _AmountsInput
-    from ccnl_engine.contribution.rate.models import EndOfServiceRates
-    from ccnl_engine.contribution.results import ContributionBreakdown
+    from italian_payroll_engine.amount.types import _AmountsInput
+    from italian_payroll_engine.contribution.rate.models import EndOfServiceRates
+    from italian_payroll_engine.contribution.results import ContributionBreakdown
 
 __all__ = [
     "END_OF_SERVICE_UNKNOWN",

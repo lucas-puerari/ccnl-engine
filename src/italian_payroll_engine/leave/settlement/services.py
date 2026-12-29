@@ -4,7 +4,7 @@ D.Lgs. 66/2003 art. 10 c. 2 forbids paying the four weeks of ferie in place
 of the time off "salvo il caso di risoluzione del rapporto di lavoro": the
 run that closes the employment pays every residual of the account, at the
 basis of the CCNL
-(:class:`~ccnl_engine.leave.settlement.basis.models.LeaveTermination`),
+(:class:`~italian_payroll_engine.leave.settlement.basis.models.LeaveTermination`),
 as a ``leave_settlement_item`` (ordinary IRPEF, INPS and TFR base, policy
 ``it/leave/settlement``) and settles the balances: a later run pays nothing.
 
@@ -29,30 +29,39 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.element.indemnity import in_tfr
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.leave.settlement.decision import settlement_decision as _decision
-from ccnl_engine.leave.settlement.models import LeaveSettlement, SettlementTerms
-from ccnl_engine.leave.settlement.rules import basis_of, faults_of, quota_of
-from ccnl_engine.leave.settlement.unsettled.rules import (
+from italian_payroll_engine.compensation.element.indemnity import in_tfr
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.leave.settlement.decision import (
+    settlement_decision as _decision,
+)
+from italian_payroll_engine.leave.settlement.models import (
+    LeaveSettlement,
+    SettlementTerms,
+)
+from italian_payroll_engine.leave.settlement.rules import basis_of, faults_of, quota_of
+from italian_payroll_engine.leave.settlement.unsettled.rules import (
     HOURLY_ELEMENTS_UNKNOWN,
     LEAVE_HISTORY_UNKNOWN,
     bucket_issues,
     whole_issues,
 )
-from ccnl_engine.ledger.models import AccountKind, LedgerEntry
-from ccnl_engine.pay_item.facade import LeaveSettlementItem, PayItem
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry
+from italian_payroll_engine.pay_item.facade import LeaveSettlementItem, PayItem
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import (
     _make_entry,
     _require_resolution,
     _treatment_from_resolution,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.leave.balance.models import LeaveAccount
-    from ccnl_engine.leave.models import LeaveRules
-    from ccnl_engine.leave.types import LeaveBucket
+    from italian_payroll_engine.leave.balance.models import LeaveAccount
+    from italian_payroll_engine.leave.models import LeaveRules
+    from italian_payroll_engine.leave.types import LeaveBucket
 
 __all__ = ["LEAVE_HISTORY_UNKNOWN", "settle_leave"]
 

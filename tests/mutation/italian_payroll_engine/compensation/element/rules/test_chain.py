@@ -9,24 +9,24 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import (
+from italian_payroll_engine.agreement.validity.rules import (
     SalaryGapKind,
     SeriesGapError,
     TimeSeries,
     ValidityPeriod,
 )
-from ccnl_engine.compensation.element import rules
-from ccnl_engine.compensation.element.rules import (
+from italian_payroll_engine.compensation.element import rules
+from italian_payroll_engine.compensation.element.rules import (
     _allowance_active,
     _level_chain,
     service_gated_allowances,
 )
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.seniority.rules import APPRENTICE_SENIORITY_VARIANT
-from tests.unit.ccnl_engine.builders import _series
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.seniority.rules import APPRENTICE_SENIORITY_VARIANT
+from tests.unit.italian_payroll_engine.builders import _series
 
 _DAY = date(2026, 6, 1)
 

@@ -12,16 +12,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.compensation.individual.inputs import IndividualElement
-from ccnl_engine.inputs import (
+from italian_payroll_engine import Employment
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+from italian_payroll_engine.inputs import (
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 
 @pytest.mark.parametrize(

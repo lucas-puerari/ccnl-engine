@@ -6,7 +6,7 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -14,7 +14,7 @@ from ccnl_engine import (
     InvalidInputError,
     PayrollEngine,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     CalendarOverride,
     CalendarOverrideReason,
     Permanent,

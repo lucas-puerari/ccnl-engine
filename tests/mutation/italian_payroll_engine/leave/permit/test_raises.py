@@ -8,9 +8,13 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.leave.permit.models import PermitRaise, PermitRules, WeekAbsorption
-from ccnl_engine.leave.types import LeaveBucket
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.leave.permit.models import (
+    PermitRaise,
+    PermitRules,
+    WeekAbsorption,
+)
+from italian_payroll_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
     from collections.abc import Iterable

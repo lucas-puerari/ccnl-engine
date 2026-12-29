@@ -7,9 +7,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.month.room.validators import check_days_held_once
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.absence.month.room.validators import check_days_held_once
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     AbsenceEvent,
     LeaveHours,
     MaternityLeaveEvent,

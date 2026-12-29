@@ -24,7 +24,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -32,18 +32,18 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from tests.knowledge.ccnl_engine.chimica_cases import CCNL, HIRED, month
-from tests.knowledge.ccnl_engine.turismo_cases import amount
+from tests.knowledge.italian_payroll_engine.chimica_cases import CCNL, HIRED, month
+from tests.knowledge.italian_payroll_engine.turismo_cases import amount
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = pytest.mark.census("chimica-farmaceutica-federchimica")
 

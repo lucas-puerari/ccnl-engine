@@ -10,13 +10,18 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.irpef.results import TaxLineItem
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.tax_credit.foreign.rules import foreign_credit_rule
-from ccnl_engine.tax_credit.rules import somma_esente
-from ccnl_engine.tax_credit.ulteriore_detrazione.recovery.rules import ulteriore_items
-from ccnl_engine.withholding.rules import (
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.irpef.results import TaxLineItem
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.tax_credit.foreign.rules import foreign_credit_rule
+from italian_payroll_engine.tax_credit.rules import somma_esente
+from italian_payroll_engine.tax_credit.ulteriore_detrazione.recovery.rules import (
+    ulteriore_items,
+)
+from italian_payroll_engine.withholding.rules import (
     NO_PAY,
     PayPeriod,
     WithholdingTopic,
@@ -24,8 +29,8 @@ from ccnl_engine.withholding.rules import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.irpef.net.rules import NetIrpef
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.irpef.net.rules import NetIrpef
+    from italian_payroll_engine.sector.models import YearRules
 
 __all__ = ["annual_items", "somma_esente_balance", "somma_esente_items"]
 

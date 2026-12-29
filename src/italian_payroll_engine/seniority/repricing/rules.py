@@ -12,8 +12,8 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.seniority.rules import (
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.seniority.rules import (
     _resolve_seniority_count,
     _seniority_amount,
     seniority_maximum,
@@ -22,10 +22,10 @@ from ccnl_engine.seniority.rules import (
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.seniority.inputs import EarnedIncrements, SeniorityFact
-    from ccnl_engine.seniority.models import SeniorityIncrements
-    from ccnl_engine.seniority.promotion.inputs import SeniorityPromotion
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.seniority.inputs import EarnedIncrements, SeniorityFact
+    from italian_payroll_engine.seniority.models import SeniorityIncrements
+    from italian_payroll_engine.seniority.promotion.inputs import SeniorityPromotion
 
 __all__ = ["earned_seniority", "maxed_bonus", "promoted_seniority"]
 

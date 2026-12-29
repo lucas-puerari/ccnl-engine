@@ -8,18 +8,18 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.pension_fund.decision.services import pension_terms
-from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
-from ccnl_engine.pension_fund.models import ComplementaryPensionRules
-from ccnl_engine.pension_fund.rules import PensionFundTerms
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.pension_fund.decision.services import pension_terms
+from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
+from italian_payroll_engine.pension_fund.models import ComplementaryPensionRules
+from italian_payroll_engine.pension_fund.rules import PensionFundTerms
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 
 def test_tfr_only_has_no_employer_or_fixed_contribution() -> None:

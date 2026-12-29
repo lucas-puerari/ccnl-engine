@@ -6,7 +6,7 @@ tredicesima of six twelfths, an income below 15,000 EUR and a year of 184
 days: the IRPEF deduction is proportioned to the days, and the trattamento
 integrativo (D.L. 3/2020 art. 1) and the somma esente (L. 207/2024 art. 1
 cc. 4-5) are both due.  The expected figures come from
-:data:`~tests.knowledge.ccnl_engine.period.oracles.CONCIA_D2_JULY_HIRE_2026`,
+:data:`~tests.knowledge.italian_payroll_engine.period.oracles.CONCIA_D2_JULY_HIRE_2026`,
 computed from the statutes without the engine; the case combines the taxable
 income, the employee contributions, the IRPEF, the credits and the
 conguaglio that settles them.
@@ -20,7 +20,7 @@ from functools import cache
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     CompetenceYearResult,
     EmployerProfile,
@@ -30,7 +30,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodResult,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     CurrentYearTaxFacts,
     EmploymentPeriod,
     FamilyComposition,
@@ -41,10 +41,10 @@ from ccnl_engine.inputs import (
     SurtaxComponent,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.period.oracles import (
+from tests.knowledge.italian_payroll_engine.period.oracles import (
     CONCIA_D2_JULY_HIRE_2026 as ORACLE,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 pytestmark = pytest.mark.legal_scenario
 

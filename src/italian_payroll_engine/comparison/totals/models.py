@@ -6,14 +6,14 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING, Final
 
-from ccnl_engine.amount.policies import in_engine_context
-from ccnl_engine.ledger.models import AccountKind
+from italian_payroll_engine.amount.policies import in_engine_context
+from italian_payroll_engine.ledger.models import AccountKind
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from ccnl_engine.comparison.totals.items import UnreconciledItem
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.comparison.totals.items import UnreconciledItem
+    from italian_payroll_engine.period.results import PeriodResult
 
 __all__ = ["TOTALS", "TotalDifference", "TotalsComparison", "read_total"]
 
@@ -109,7 +109,7 @@ class TotalsComparison:
             comparison within tolerance can still have ``payable`` false.
         unreconciled: The items of the other payslip the caller listed that
             no pay item of the run matches, with the total each moves and
-            why (:mod:`~ccnl_engine.comparison.totals.items`).
+            why (:mod:`~italian_payroll_engine.comparison.totals.items`).
     """
 
     differences: tuple[TotalDifference, ...]

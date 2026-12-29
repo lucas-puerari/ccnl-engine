@@ -12,11 +12,11 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.agreement.facade import CCNL
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.comparison.ruleset.services import diff_ccnl
-from ccnl_engine.errors import InvalidInputError
-from tests.unit.ccnl_engine.builders import TEST_PROV, make_ccnl_dict
+from italian_payroll_engine.agreement.facade import CCNL
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.comparison.ruleset.services import diff_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from tests.unit.italian_payroll_engine.builders import TEST_PROV, make_ccnl_dict
 
 # ---------------------------------------------------------------------------
 # Helpers

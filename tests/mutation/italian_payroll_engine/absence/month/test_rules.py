@@ -7,8 +7,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.absence.month.rules import (
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.month.rules import (
     deduction_limit,
     month_method,
     paid_quotas,
@@ -17,7 +17,7 @@ from ccnl_engine.absence.month.rules import (
     span_days,
     week_of_five,
 )
-from ccnl_engine.event.facade import AbsenceEvent
+from italian_payroll_engine.event.facade import AbsenceEvent
 
 _D = Decimal
 _JULY = span_days(date(2026, 7, 1), date(2026, 7, 31))

@@ -10,9 +10,12 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from decimal import Decimal
 
-from ccnl_engine.compensation.task.inputs import frozen_tasks
-from ccnl_engine.employment.duties.inputs import HigherDuties, check_higher_duties
-from ccnl_engine.employment.lodging.inputs import ServiceLodging
+from italian_payroll_engine.compensation.task.inputs import frozen_tasks
+from italian_payroll_engine.employment.duties.inputs import (
+    HigherDuties,
+    check_higher_duties,
+)
+from italian_payroll_engine.employment.lodging.inputs import ServiceLodging
 
 __all__ = ["EntrustedWork"]
 

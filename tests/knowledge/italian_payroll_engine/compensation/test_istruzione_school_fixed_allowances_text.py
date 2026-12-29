@@ -9,7 +9,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -18,7 +18,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     IndividualElement,
     NoPensionFund,
@@ -27,8 +27,8 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.variable_pay.inputs import BonusEvent
-from tests.knowledge.ccnl_engine.employment.builders import march_run
+from italian_payroll_engine.variable_pay.inputs import BonusEvent
+from tests.knowledge.italian_payroll_engine.employment.builders import march_run
 
 pytestmark = pytest.mark.census("istruzione-ricerca-aran")
 

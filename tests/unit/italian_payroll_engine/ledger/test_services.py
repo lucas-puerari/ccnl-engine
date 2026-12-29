@@ -5,20 +5,20 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.amount.types import _PeriodAmounts
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.contribution.tfr.services import TfrAccrual
-from ccnl_engine.ledger.services import (
+from italian_payroll_engine.amount.types import _PeriodAmounts
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.contribution.tfr.services import TfrAccrual
+from italian_payroll_engine.ledger.services import (
     _build_pay_items,
 )
-from ccnl_engine.pay_item.facade import (
+from italian_payroll_engine.pay_item.facade import (
     BaseSalaryEarning,
     EmployeeWithholdingItem,
     EmployerContributionItem,
     TaxCreditItem,
     TfrAccrualItem,
 )
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.run.types import PeriodId
 
 _ZERO = Decimal(0)
 

@@ -5,13 +5,13 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.employment.inputs import Employment
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.employment.inputs import Employment
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 
 def _level_with_role_transition(

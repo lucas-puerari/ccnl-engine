@@ -7,15 +7,15 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import WeeklyHours, WorkerCategory
-from ccnl_engine.working_time.week.divisor import WeekDivisor
-from ccnl_engine.working_time.week.proportion.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import WeeklyHours, WorkerCategory
+from italian_payroll_engine.working_time.week.divisor import WeekDivisor
+from italian_payroll_engine.working_time.week.proportion.rules import (
     proportional_element,
     proportional_increments,
     proportional_permits,
 )
-from ccnl_engine.working_time.week.rules import with_week_divisor
+from italian_payroll_engine.working_time.week.rules import with_week_divisor
 
 _SHARE = Decimal("1.2")
 

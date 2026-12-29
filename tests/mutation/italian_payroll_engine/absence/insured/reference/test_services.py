@@ -12,15 +12,20 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.absence.insured.reference.services import february_pay, minimum_moved
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import SeniorityFact, SenioritySource
-from tests.knowledge.ccnl_engine.employment.agri_builders import provincial
+from italian_payroll_engine.absence.insured.reference.services import (
+    february_pay,
+    minimum_moved,
+)
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import SeniorityFact, SenioritySource
+from tests.knowledge.italian_payroll_engine.employment.agri_builders import provincial
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.second_level.inputs import SecondLevelElement
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.compensation.second_level.inputs import (
+        SecondLevelElement,
+    )
+    from italian_payroll_engine.period.context.services import RunContext
 
 D = Decimal
 _JUNE = date(2026, 6, 1)

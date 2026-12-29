@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from enum import StrEnum
 
-from ccnl_engine.validators import parse_enum, require_decimal
+from italian_payroll_engine.validators import parse_enum, require_decimal
 
 __all__ = ["Art15Expense", "Art15Kind"]
 

@@ -19,10 +19,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import InpsSicknessBase, MaternityLeaveEvent
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.fipe_cases import CATERING
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from italian_payroll_engine.events import InpsSicknessBase, MaternityLeaveEvent
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.fipe_cases import CATERING
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 _LEAVE = MaternityLeaveEvent(
     date(2026, 7, 1),

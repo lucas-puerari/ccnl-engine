@@ -7,9 +7,9 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.working_time.week.long.models import LongWeekRate
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.working_time.week.long.models import LongWeekRate
 
 __all__ = ["WeekDivisor", "divisor_for", "overlapping"]
 

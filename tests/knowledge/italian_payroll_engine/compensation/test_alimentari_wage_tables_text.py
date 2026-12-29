@@ -14,7 +14,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 _C = load_ccnl("alimentari-federalimentare")
 _LEVELS = ("1S", "1", "2", "3A", "3", "4", "5", "6")

@@ -14,17 +14,22 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment, SicknessWorker
-from ccnl_engine.sickness.integration.band.models import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.sickness.cumulation.rules import (
+    CumulativeTreatment,
+    SicknessWorker,
+)
+from italian_payroll_engine.sickness.integration.band.models import (
     SicknessDayBand,
     SicknessSeniorityBand,
 )
-from ccnl_engine.sickness.integration.condition.models import SeriousIllnessRule
-from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
-from ccnl_engine.sickness.integration.models import SicknessRules
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.integration.condition.models import (
+    SeriousIllnessRule,
+)
+from italian_payroll_engine.sickness.integration.cumulation import SicknessCumulation
+from italian_payroll_engine.sickness.integration.models import SicknessRules
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 _ONE = Decimal(1)
 _HALF = Decimal("0.5")

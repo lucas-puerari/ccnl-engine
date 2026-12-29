@@ -4,16 +4,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.cumulation.results import CumulationReport
-    from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.sickness.term.rules import SicknessTerms
+    from italian_payroll_engine.sickness.cumulation.results import CumulationReport
+    from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 __all__ = ["CONTRACT_MONTHS_UNKNOWN", "FIXED_TERM", "fixed_term_issues"]
 

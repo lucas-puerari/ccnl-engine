@@ -9,13 +9,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.contribution.fpls.models import FplsDiscontinuousWorkers
-from ccnl_engine.contribution.fpls.rules import with_fpls_discontinuity
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import Apprentice, FixedTerm, Permanent
-from ccnl_engine.sector.loaders import load_year_rules
-from ccnl_engine.sector.models import YearRules
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.contribution.fpls.models import FplsDiscontinuousWorkers
+from italian_payroll_engine.contribution.fpls.rules import with_fpls_discontinuity
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm, Permanent
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.sector.models import YearRules
 
 _WORKERS = FplsDiscontinuousWorkers(
     categories=frozenset({WorkerCategory.IMPIEGATO}),

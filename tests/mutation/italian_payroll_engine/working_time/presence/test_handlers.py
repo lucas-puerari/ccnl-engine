@@ -11,17 +11,23 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.event.facade import OvertimeEvent, PresenceWorkEvent
-from ccnl_engine.inputs import ContributableHours, EmploymentPeriod, WeeklyHours
-from ccnl_engine.ledger.models import AccountKind
-from tests.mutation.ccnl_engine.severance.settlement.test_services_wiring import _run
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.event.facade import OvertimeEvent, PresenceWorkEvent
+from italian_payroll_engine.inputs import (
+    ContributableHours,
+    EmploymentPeriod,
+    WeeklyHours,
+)
+from italian_payroll_engine.ledger.models import AccountKind
+from tests.mutation.italian_payroll_engine.severance.settlement.test_services_wiring import (  # noqa: E501
+    _run,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 _DAY = date(2026, 1, 13)
 

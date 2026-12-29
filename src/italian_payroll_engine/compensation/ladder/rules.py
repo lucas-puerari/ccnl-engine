@@ -20,7 +20,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.compensation.models import Level
+    from italian_payroll_engine.compensation.models import Level
 
 __all__ = ["level_below", "levels_for", "pay_ladders"]
 

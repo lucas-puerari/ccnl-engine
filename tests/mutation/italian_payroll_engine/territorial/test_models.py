@@ -8,9 +8,12 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.territorial.models import TerritorialElement, TerritorialTable
-from tests.mutation.ccnl_engine.territorial.builders import (
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.territorial.models import (
+    TerritorialElement,
+    TerritorialTable,
+)
+from tests.mutation.italian_payroll_engine.territorial.builders import (
     FAMILY,
     document,
     element,

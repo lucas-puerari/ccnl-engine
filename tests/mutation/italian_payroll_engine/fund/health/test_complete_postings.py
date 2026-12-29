@@ -6,39 +6,42 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.fund.health.event.rules import UNNAMED_FUND
-from ccnl_engine.fund.health.models import ContractualFund, FundAmount
-from ccnl_engine.fund.health.services import contractual_funds
-from ccnl_engine.inputs import NoPensionFund
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.models import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.fund.health.event.rules import UNNAMED_FUND
+from italian_payroll_engine.fund.health.models import ContractualFund, FundAmount
+from italian_payroll_engine.fund.health.services import contractual_funds
+from italian_payroll_engine.inputs import NoPensionFund
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.models import (
     EmployeeWithholdingItem,
     EmployerContributionItem,
     FixedAllowanceEarning,
     WelfareItem,
 )
-from ccnl_engine.period.context.request.services import build_context
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import bundled_policies
-from ccnl_engine.provenance.ruleset.models import RulesetIdentity, SourceType
-from ccnl_engine.provenance.source.models import (
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies
+from italian_payroll_engine.provenance.ruleset.models import RulesetIdentity, SourceType
+from italian_payroll_engine.provenance.source.models import (
     SourceDocument,
     SourceKind,
     SourceLocation,
 )
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
-from ccnl_engine.run.models import PayrollRun
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.variable_pay.inputs import BilateralFundEvent
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.variable_pay.inputs import BilateralFundEvent
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.models import CCNL
-    from ccnl_engine.fund.health.services import FundOutcome
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.agreement.models import CCNL
+    from italian_payroll_engine.fund.health.services import FundOutcome
+    from italian_payroll_engine.period.context.services import RunContext
 
 DAY = date(2026, 6, 27)
 SOURCE = SourceLocation(

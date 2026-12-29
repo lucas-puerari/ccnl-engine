@@ -15,13 +15,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     AbsenceEvent,
     GenderViolenceLeaveEvent,
     LeaveHours,
 )
-from ccnl_engine.inputs import EmploymentPeriod
-from tests.knowledge.ccnl_engine.compensation.builders import domestic_month
+from italian_payroll_engine.inputs import EmploymentPeriod
+from tests.knowledge.italian_payroll_engine.compensation.builders import domestic_month
 
 _LIVE_IN = "lavoro-domestico-convivente"
 _REDUCED = "lavoro-domestico-convivente-orario-ridotto"

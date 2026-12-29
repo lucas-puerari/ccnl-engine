@@ -9,24 +9,27 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.event.total.handlers import _EventTotals
-from ccnl_engine.extra_month.models import ExtraMonthAccrual
-from ccnl_engine.extra_month.schedule.models import AccrualWindow, ExtraMonthKind
-from ccnl_engine.extra_month.settlement.services import (
+from italian_payroll_engine.event.total.handlers import _EventTotals
+from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.schedule.models import (
+    AccrualWindow,
+    ExtraMonthKind,
+)
+from italian_payroll_engine.extra_month.settlement.services import (
     ExtraMonthSettlement,
     settle_extra_months,
 )
-from ccnl_engine.pay_item.facade import CompetencePeriod, ExtraMonthEarning
-from ccnl_engine.pay_item.policies import (
+from italian_payroll_engine.pay_item.facade import CompetencePeriod, ExtraMonthEarning
+from italian_payroll_engine.pay_item.policies import (
     ContributionAxis,
     PolicyContext,
     TaxAxis,

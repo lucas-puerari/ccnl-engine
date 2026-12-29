@@ -6,7 +6,7 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import Any, cast
 
-from ccnl_engine.irpef import services
+from italian_payroll_engine.irpef import services
 
 _D = Decimal
 

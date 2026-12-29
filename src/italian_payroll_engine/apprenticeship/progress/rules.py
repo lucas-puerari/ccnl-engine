@@ -4,14 +4,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.apprenticeship.models import ApprenticeshipUnderClassification
-from ccnl_engine.apprenticeship.selection import select_track
-from ccnl_engine.employment.apprentice.inputs import Apprentice, ApprenticeshipProgramme
+from italian_payroll_engine.apprenticeship.models import (
+    ApprenticeshipUnderClassification,
+)
+from italian_payroll_engine.apprenticeship.selection import select_track
+from italian_payroll_engine.employment.apprentice.inputs import (
+    Apprentice,
+    ApprenticeshipProgramme,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["in_second_half", "request_half"]
 

@@ -14,18 +14,18 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.sickness.day.rules import SickDayKind, SickDaySegment
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.sickness.owed.models import OwedSickPay
-from ccnl_engine.sickness.pay.guarantee.rules import within_wage_guarantee
-from ccnl_engine.sickness.pay.handlers import EpisodePay
-from ccnl_engine.sickness.term.rules import DailyQuota, SicknessTerms
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.owed.models import OwedSickPay
+from italian_payroll_engine.sickness.pay.guarantee.rules import within_wage_guarantee
+from italian_payroll_engine.sickness.pay.handlers import EpisodePay
+from italian_payroll_engine.sickness.term.rules import DailyQuota, SicknessTerms
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.day.models import SickPayRules
+    from italian_payroll_engine.sickness.day.models import SickPayRules
 
 _D = Decimal
 _CLAUSE = OwedSickPay(wage_guarantee=True)

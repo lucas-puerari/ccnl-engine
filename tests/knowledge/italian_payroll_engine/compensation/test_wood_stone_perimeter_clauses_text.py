@@ -8,14 +8,14 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.compensation.individual.inputs import IndividualElement
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.events import OvertimeEvent, OvertimeKind
-from ccnl_engine.inputs import EmploymentPeriod, Permanent, WorkerCategory
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.events import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.inputs import EmploymentPeriod, Permanent, WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 _ID = "legno-lapidei-artigianato-confartigianato"

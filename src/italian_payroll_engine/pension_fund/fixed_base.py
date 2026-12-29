@@ -5,15 +5,15 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.fund.models import FundContributionBase
-from ccnl_engine.pension_fund.enrolment.rules import in_force
-from ccnl_engine.pension_fund.inputs import PENSION_FEATURE
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.fund.models import FundContributionBase
+from italian_payroll_engine.pension_fund.enrolment.rules import in_force
+from italian_payroll_engine.pension_fund.inputs import PENSION_FEATURE
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.fund.models import EmployerFund
+    from italian_payroll_engine.fund.models import EmployerFund
 
 
 def fixed_level_base(fund: EmployerFund, level_code: str | None, day: date) -> Decimal:

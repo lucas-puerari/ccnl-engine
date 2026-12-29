@@ -9,15 +9,15 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.fund.contractual.policies import falls_short
-from ccnl_engine.fund.health.coverage.rules import excluded as _excluded
-from ccnl_engine.fund.health.models import ContractualFund
-from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.fund.contractual.policies import falls_short
+from italian_payroll_engine.fund.health.coverage.rules import excluded as _excluded
+from italian_payroll_engine.fund.health.models import ContractualFund
+from italian_payroll_engine.inputs import EmploymentPeriod, WeeklyHours
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _ONE = {"periods": [{"valid_from": "2020-01-01", "valid_until": None, "value": "1"}]}
 _PROVENANCE = {"status": "assumed", "location": None, "note": "test"}

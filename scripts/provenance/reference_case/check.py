@@ -1,6 +1,6 @@
 """Rules of the reference cases and the evidence each verified CCNL needs.
 
-A reference case in ``tests/knowledge/ccnl_engine/period/reference_case/``
+A reference case in ``tests/knowledge/italian_payroll_engine/period/reference_case/``
 pins amounts of one run of the engine to a source.  It declares how far its
 expected values can be trusted in a top-level ``verification`` field:
 
@@ -84,7 +84,9 @@ __all__ = [
 ]
 
 REPO_ROOT: Final = Path(__file__).resolve().parents[3]
-CASES_DIR: Final = REPO_ROOT / "tests/knowledge/ccnl_engine/period/reference_case"
+CASES_DIR: Final = (
+    REPO_ROOT / "tests/knowledge/italian_payroll_engine/period/reference_case"
+)
 
 STATUSES: Final = ("verified", "source_linked")
 #: Outputs the engine did not produce, the only sources of a ``verified`` case.
@@ -146,7 +148,8 @@ AXIS_OF: Final[Mapping[str, str]] = {
     "employer_inps_rate": "employer_inps_rate",
 }
 #: Expected values a reference case can pin: the values a salary table
-#: states, read by ``tests/integration/ccnl_engine/api/test_reference_cases.py``.
+#: states, read by
+#: ``tests/integration/italian_payroll_engine/api/test_reference_cases.py``.
 CASE_KEYS: Final = frozenset({
     "base_salary",
     "period_gross",
@@ -414,7 +417,7 @@ def verified_count_errors(
     """Return the CCNLs whose counts of ``verified`` cases do not hold.
 
     The engine reports them as separate axes
-    (:class:`~ccnl_engine.provenance.ruleset.assurance.models.AssuranceAxes`):
+    (:class:`~italian_payroll_engine.provenance.ruleset.assurance.models.AssuranceAxes`):
     ``verified_cases`` counts the cases on a payslip or an official example,
     ``generated_cases`` those on a payslip another program generated.
 

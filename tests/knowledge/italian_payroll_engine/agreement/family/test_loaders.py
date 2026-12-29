@@ -8,8 +8,8 @@ from __future__ import annotations
 
 from collections import defaultdict
 
-from ccnl_engine.agreement.family.loaders import load_family_catalog
-from ccnl_engine.catalog.loaders import list_contracts, load_ccnl
+from italian_payroll_engine.agreement.family.loaders import load_family_catalog
+from italian_payroll_engine.catalog.loaders import list_contracts, load_ccnl
 
 _BUNDLED = 137
 

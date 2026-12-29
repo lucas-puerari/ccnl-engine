@@ -7,12 +7,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.compensation.second_level.inputs import (
+from italian_payroll_engine.compensation.second_level.inputs import (
     SecondLevelAgreement,
     SecondLevelElement,
     check_second_level_elements,
 )
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 _DAY = date(2026, 1, 1)
 

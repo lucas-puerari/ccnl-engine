@@ -27,14 +27,17 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import AbsenceEvent
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("acconciatura-estetica-confartigianato")
 

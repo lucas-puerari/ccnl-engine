@@ -15,16 +15,16 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.facade import NoteKind
-from ccnl_engine.capability.registry.models import (
+from italian_payroll_engine.agreement.facade import NoteKind
+from italian_payroll_engine.capability.registry.models import (
     CapabilityImplementation,
     CapabilityLayer,
 )
-from ccnl_engine.errors import DataIntegrityError
+from italian_payroll_engine.errors import DataIntegrityError
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.capability.registry.models import CapabilityCatalog
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.capability.registry.models import CapabilityCatalog
 
 __all__ = ["CcnlCapability", "ccnl_capabilities"]
 

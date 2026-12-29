@@ -8,36 +8,36 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.inputs import Employment, Permanent
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.family.inputs import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.inputs import Employment, Permanent
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.family.inputs import (
     DependentRelationship,
     FamilyComposition,
 )
-from ccnl_engine.period.inputs import PeriodFacts
-from ccnl_engine.period.services import bundled_policies
-from ccnl_engine.year.competence.inputs import CompetenceYearPlan
-from ccnl_engine.year.competence.services import (
+from italian_payroll_engine.period.inputs import PeriodFacts
+from italian_payroll_engine.period.services import bundled_policies
+from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
+from italian_payroll_engine.year.competence.services import (
     calculate_competence_year,
 )
-from ccnl_engine.year.tax_year.inputs import TaxYearPlan
-from ccnl_engine.year.tax_year.services import calculate_tax_year
-from tests.integration.ccnl_engine.family.builders import (
+from italian_payroll_engine.year.tax_year.inputs import TaxYearPlan
+from italian_payroll_engine.year.tax_year.services import calculate_tax_year
+from tests.integration.italian_payroll_engine.family.builders import (
     declared_dependent,
 )
-from tests.integration.ccnl_engine.year.builders import (
+from tests.integration.italian_payroll_engine.year.builders import (
     NextYearRepository,
 )
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.year.results import CompetenceYearResult
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.year.results import CompetenceYearResult
 
 _REPO = NextYearRepository()
 _EMPLOYER = EmployerProfile(headcount=Headcount(50))

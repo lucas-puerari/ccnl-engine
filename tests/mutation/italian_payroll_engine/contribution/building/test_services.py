@@ -21,33 +21,33 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import InvalidInputError
-from ccnl_engine.contribution.building.models import BuildingReduction
-from ccnl_engine.contribution.building.services import (
+from italian_payroll_engine import InvalidInputError
+from italian_payroll_engine.contribution.building.models import BuildingReduction
+from italian_payroll_engine.contribution.building.services import (
     BUILDING_COMPONENT,
     with_building_reduction,
 )
-from ccnl_engine.contribution.exemption.inputs import (
+from italian_payroll_engine.contribution.exemption.inputs import (
     ContributionExemption,
     ExemptionMeasure,
 )
-from ccnl_engine.contribution.results import (
+from italian_payroll_engine.contribution.results import (
     ContributionBreakdown,
     ContributionComponent,
 )
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.inputs import Apprentice
-from ccnl_engine.limitation.types import ResultTotal
-from ccnl_engine.severance.relief.services import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.inputs import Apprentice
+from italian_payroll_engine.limitation.types import ResultTotal
+from italian_payroll_engine.severance.relief.services import (
     GUARANTEE_FUND_COMPONENT,
     RELIEF_COMPONENT,
 )
-from tests.knowledge.ccnl_engine.compensation.building_payslips import (
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
     building_payslip,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 _INDUSTRY = "edilizia-ance 1 operaio"
 _CRAFT = "edilizia-artigianato-cna 1 operaio"

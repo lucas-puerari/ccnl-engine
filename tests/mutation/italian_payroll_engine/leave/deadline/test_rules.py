@@ -7,18 +7,21 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.leave.deadline.models import PermitDeadline
-from ccnl_engine.leave.deadline.rules import (
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.leave.deadline.models import PermitDeadline
+from italian_payroll_engine.leave.deadline.rules import (
     carries_permits,
     deadline_of,
     lapsing_year,
 )
-from ccnl_engine.leave.models import LeaveRules
-from ccnl_engine.leave.permit.models import PermitHours, PermitRules
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.leave.models import LeaveRules
+from italian_payroll_engine.leave.permit.models import PermitHours, PermitRules
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.run.types import PeriodId
 
 _CLAUSE = RuleProvenance(status=ProvenanceStatus.ASSUMED)
 

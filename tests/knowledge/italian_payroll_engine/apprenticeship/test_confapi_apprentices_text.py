@@ -29,16 +29,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     Apprentice,
     ApprenticeshipProgramme,
     DualHours,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.confapi_cases import run
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.confapi_cases import run
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid
 
 pytestmark = pytest.mark.census("metalmeccanico-confapi")
 

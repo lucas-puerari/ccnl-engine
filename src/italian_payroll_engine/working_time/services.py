@@ -5,18 +5,19 @@ caller-supplied decisions, which report the amount the caller's values
 produced: both read the same paid event.
 
 - An overtime event takes its multiplier from the CCNL band
-  (:mod:`~ccnl_engine.working_time.overtime.policies`) and, without
+  (:mod:`~italian_payroll_engine.working_time.overtime.policies`) and, without
   ``hourly_rate``, the hourly base of the CCNL
-  (:mod:`~ccnl_engine.working_time.hourly.policies`); a band paid in EUR
+  (:mod:`~italian_payroll_engine.working_time.hourly.policies`); a band paid in EUR
   per hour needs no hourly rate.
 - A night, holiday or shift event without ``supplement_amount`` takes the
-  CCNL band of its work (:mod:`~ccnl_engine.working_time.supplement.policies`).
+  CCNL band of its work
+  (:mod:`~italian_payroll_engine.working_time.supplement.policies`).
 - An absence without ``hourly_rate`` takes the quota of the CCNL absence
-  rule (:mod:`~ccnl_engine.absence.policies`).
+  rule (:mod:`~italian_payroll_engine.absence.policies`).
 
 Each derived value records an engine decision; a value the caller states is
 applied as given and reported by
-:func:`~ccnl_engine.period.decision.override.services.caller_supplied_decisions`.
+:func:`~italian_payroll_engine.period.decision.override.services.caller_supplied_decisions`.
 """
 
 from __future__ import annotations
@@ -25,52 +26,67 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.month.services import priced_absence
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.absence.month.services import priced_absence
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.facade import (
     AbsenceEvent,
     OvertimeEvent,
 )
-from ccnl_engine.event.standard.handlers import _standard_event_gross
-from ccnl_engine.types import present
-from ccnl_engine.working_time.overtime.exclusion.rules import role_exclusion_notices
-from ccnl_engine.working_time.overtime.hourly import HOURLY_RATE_DERIVED, hourly_paid
-from ccnl_engine.working_time.overtime.limit.rules import limit_notices
-from ccnl_engine.working_time.overtime.multiweek import with_multiweek_premium
-from ccnl_engine.working_time.overtime.policies import (
+from italian_payroll_engine.event.standard.handlers import _standard_event_gross
+from italian_payroll_engine.types import present
+from italian_payroll_engine.working_time.overtime.exclusion.rules import (
+    role_exclusion_notices,
+)
+from italian_payroll_engine.working_time.overtime.hourly import (
+    HOURLY_RATE_DERIVED,
+    hourly_paid,
+)
+from italian_payroll_engine.working_time.overtime.limit.rules import limit_notices
+from italian_payroll_engine.working_time.overtime.multiweek import (
+    with_multiweek_premium,
+)
+from italian_payroll_engine.working_time.overtime.policies import (
     band_decision,
     overtime_issues,
     resolve_overtime_rate,
 )
-from ccnl_engine.working_time.overtime.quota import EXEMPT_QUOTA_UNKNOWN, quota_premium
-from ccnl_engine.working_time.overtime.rest_day.rules import rest_day_notices
-from ccnl_engine.working_time.overtime.supplementary import (
+from italian_payroll_engine.working_time.overtime.quota import (
+    EXEMPT_QUOTA_UNKNOWN,
+    quota_premium,
+)
+from italian_payroll_engine.working_time.overtime.rest_day.rules import rest_day_notices
+from italian_payroll_engine.working_time.overtime.supplementary import (
     SUPPLEMENTARY_UNKNOWN,
     excess_rate,
     missing_fact,
 )
-from ccnl_engine.working_time.overtime.tier.policies import exception_notices
-from ccnl_engine.working_time.overtime.validators import check_banked
-from ccnl_engine.working_time.results import TimeWorkEvent, WorkResolution
-from ccnl_engine.working_time.supplement.added import added_supplement
-from ccnl_engine.working_time.supplement.policies import (
+from italian_payroll_engine.working_time.overtime.tier.policies import exception_notices
+from italian_payroll_engine.working_time.overtime.validators import check_banked
+from italian_payroll_engine.working_time.results import TimeWorkEvent, WorkResolution
+from italian_payroll_engine.working_time.supplement.added import added_supplement
+from italian_payroll_engine.working_time.supplement.policies import (
     resolve_supplement,
     supplement_decision,
     supplement_issue,
 )
-from ccnl_engine.working_time.supplement.sunday.rules import sunday_night_issue
-from ccnl_engine.working_time.tfr.policies import stated_band
-from ccnl_engine.working_time.tfr.rules import TfrShare, tfr_share
-from ccnl_engine.working_time.week.shift.rules import (
+from italian_payroll_engine.working_time.supplement.sunday.rules import (
+    sunday_night_issue,
+)
+from italian_payroll_engine.working_time.tfr.policies import stated_band
+from italian_payroll_engine.working_time.tfr.rules import TfrShare, tfr_share
+from italian_payroll_engine.working_time.week.shift.rules import (
     shift_week_notices,
     shift_week_terms,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationIssue
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
-    from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
+    from italian_payroll_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.working_time.overtime.policies import CCNLOvertimeBands
 
 __all__ = ["HOURLY_RATE_DERIVED", "resolve_work_event"]
 
@@ -296,7 +312,7 @@ def _priced(
         The paid event with the decisions and issues of the derived values;
         an event whose values are all the caller's comes back unchanged.
         A value left to a CCNL that does not set it for the event rejects
-        the event with :class:`~ccnl_engine.errors.InvalidInputError`.
+        the event with :class:`~italian_payroll_engine.errors.InvalidInputError`.
     """
     if isinstance(event, OvertimeEvent):
         return _overtime(event, bands, hourly)

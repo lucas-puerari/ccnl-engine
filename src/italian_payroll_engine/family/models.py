@@ -1,7 +1,7 @@
 """Domain models for Art. 12 TUIR family deduction rules.
 
 Every amount and limit is a statutory parameter of the bundle; the formulas
-of art. 12 are applied by :mod:`ccnl_engine.family`.
+of art. 12 are applied by :mod:`italian_payroll_engine.family`.
 """
 
 from __future__ import annotations
@@ -11,8 +11,8 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.provenance.ruleset.models import RulesetIdentity
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.provenance.ruleset.models import RulesetIdentity
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 _ZERO = Decimal(0)
 

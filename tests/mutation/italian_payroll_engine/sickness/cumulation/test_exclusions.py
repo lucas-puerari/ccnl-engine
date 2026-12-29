@@ -11,13 +11,13 @@ from datetime import date, timedelta
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.sickness.cumulation.exclusions import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.sickness.cumulation.exclusions import (
     CountExclusions,
     excluded_days,
     therapy_in_full,
 )
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 _RULES = load_ccnl("esercizi-cinematografici-anec").work_rules
 assert _RULES is not None

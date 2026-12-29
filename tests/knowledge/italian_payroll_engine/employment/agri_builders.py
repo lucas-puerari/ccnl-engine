@@ -6,8 +6,8 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
-from ccnl_engine import EmployerProfile, Headcount, PeriodFacts
-from ccnl_engine.inputs import (
+from italian_payroll_engine import EmployerProfile, Headcount, PeriodFacts
+from italian_payroll_engine.inputs import (
     ContributableHours,
     FixedTerm,
     SecondLevelAgreement,
@@ -15,11 +15,11 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 __all__ = [
     "AGRI",

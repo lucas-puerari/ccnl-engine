@@ -11,8 +11,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.leave.types import LeaveBucket
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.leave.types import LeaveBucket
 
 _WORK = load_ccnl("commercio-confcommercio").work_rules
 _RULES = None if _WORK is None else _WORK.leave_rules

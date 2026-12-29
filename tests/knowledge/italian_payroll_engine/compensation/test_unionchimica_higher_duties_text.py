@@ -28,7 +28,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -37,8 +37,8 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodResult,
 )
-from ccnl_engine.events import LeaveBucket, LeaveTakenEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import LeaveBucket, LeaveTakenEvent
+from italian_payroll_engine.inputs import (
     EmploymentChange,
     EmploymentPeriod,
     IndividualElement,
@@ -48,8 +48,8 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid
 
 pytestmark = pytest.mark.census("chimica-affini-pmi-unionchimica")
 

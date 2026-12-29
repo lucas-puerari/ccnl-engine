@@ -22,21 +22,21 @@ from typing import TYPE_CHECKING, Any, TypedDict, Unpack
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     LeaveTakenEvent,
     MaternityLeaveEvent,
     OvertimeEvent,
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.inputs import IndividualElement
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.chimica_cases import HIRED, month
-from tests.knowledge.ccnl_engine.turismo_cases import amount as line
+from italian_payroll_engine.inputs import IndividualElement
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.chimica_cases import HIRED, month
+from tests.knowledge.italian_payroll_engine.turismo_cases import amount as line
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census("chimica-farmaceutica-federchimica")
 

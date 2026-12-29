@@ -22,10 +22,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import NoticeIndemnityEvent
-from ccnl_engine.inputs import TerminationCause
-from tests.knowledge.ccnl_engine.confapi_cases import run
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
+from italian_payroll_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.inputs import TerminationCause
+from tests.knowledge.italian_payroll_engine.confapi_cases import run
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid
 
 pytestmark = pytest.mark.census("metalmeccanico-confapi")
 

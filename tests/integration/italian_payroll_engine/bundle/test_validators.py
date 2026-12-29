@@ -14,29 +14,29 @@ from typing import Any, cast
 
 import pytest
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.bundle.loaders import read_resource
-from ccnl_engine.catalog import loaders as contract_loaders
-from ccnl_engine.catalog.loaders import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.bundle.loaders import read_resource
+from italian_payroll_engine.catalog import loaders as contract_loaders
+from italian_payroll_engine.catalog.loaders import (
     _verify_payload as _verify_contract_hash,
 )
-from ccnl_engine.catalog.loaders import (
+from italian_payroll_engine.catalog.loaders import (
     load_ccnl as load_ccnl_from_bundle,
 )
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.sector.loaders import (
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.sector.loaders import (
     _clear_year_rules,
     load_year_rules,
 )
-from ccnl_engine.sector.raw import loaders as tax_resource_reader_mod
-from ccnl_engine.surtax import loaders as surtax_loaders
-from ccnl_engine.surtax.loaders import _load_surtax_rules_cached
-from tests.unit.ccnl_engine.builders import make_ccnl_dict
+from italian_payroll_engine.sector.raw import loaders as tax_resource_reader_mod
+from italian_payroll_engine.surtax import loaders as surtax_loaders
+from italian_payroll_engine.surtax.loaders import _load_surtax_rules_cached
+from tests.unit.italian_payroll_engine.builders import make_ccnl_dict
 
 LOADER_PATHS = (
-    "ccnl_engine.catalog.loaders",
-    "ccnl_engine.sector.raw.loaders",
-    "ccnl_engine.surtax.loaders",
+    "italian_payroll_engine.catalog.loaders",
+    "italian_payroll_engine.sector.raw.loaders",
+    "italian_payroll_engine.surtax.loaders",
 )
 
 
@@ -54,7 +54,7 @@ def _clear_loader_caches() -> None:
 
 
 def _load_bundled_text(path: str) -> str:
-    root = importlib.resources.files("ccnl_engine.knowledge")
+    root = importlib.resources.files("italian_payroll_engine.knowledge")
     return root.joinpath(*path.split("/")).read_text(encoding="utf-8")
 
 

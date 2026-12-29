@@ -27,14 +27,21 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount, PayrollRun, PeriodResult
-from ccnl_engine.events import BoardTakenEvent, DisciplinaryFineEvent, OvertimeEvent
-from ccnl_engine.inputs import EmploymentPeriod, FixedTerm, WeeklyHours
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
-from tests.knowledge.ccnl_engine.termination.builders import tfr_quota
+from italian_payroll_engine import EmployerProfile, Headcount, PayrollRun, PeriodResult
+from italian_payroll_engine.events import (
+    BoardTakenEvent,
+    DisciplinaryFineEvent,
+    OvertimeEvent,
+)
+from italian_payroll_engine.inputs import EmploymentPeriod, FixedTerm, WeeklyHours
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
+from tests.knowledge.italian_payroll_engine.termination.builders import tfr_quota
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census("uneba-uneba")
 

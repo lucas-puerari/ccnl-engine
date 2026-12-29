@@ -11,8 +11,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import IndividualElement, Weekday
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from italian_payroll_engine.inputs import IndividualElement, Weekday
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 

@@ -10,23 +10,23 @@ from typing import TYPE_CHECKING, Any, cast
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.una_tantum.models import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.una_tantum.models import (
     PartTimeShares,
     UnaTantum,
     UnaTantumInstallment,
 )
-from ccnl_engine.compensation.una_tantum.policies import (
+from italian_payroll_engine.compensation.una_tantum.policies import (
     due_installments,
     exit_cause_missing,
     level_amount,
     worker_share,
 )
-from ccnl_engine.compensation.una_tantum.rules import (
+from italian_payroll_engine.compensation.una_tantum.rules import (
     reductions_missing,
     una_tantum_events,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     FixedTerm,
@@ -35,11 +35,11 @@ from ccnl_engine.inputs import (
     TerminationCause,
     WeeklyHours,
 )
-from ccnl_engine.run.models import PayrollRun, RunKind
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _FIAIP = load_ccnl("agenti-immobiliari-fiaip")
 _CLAUSE = _FIAIP.parameters.una_tantum[0]

@@ -171,7 +171,7 @@
         "monetary_impact": "unknown",
         "limitation": {
           "variant": "inps_employer_class_unconfirmed",
-          "remediation": "Resolved: the employer states its INPS sector (EmployerProfile.inps_sector, industria or terziario by the CSC of its ATECO in the INPS manual); without it the run has a missing_fact inps_sector blocker. Tested in tests/integration/ccnl_engine/api/test_engine_modes.py.",
+          "remediation": "Resolved: the employer states its INPS sector (EmployerProfile.inps_sector, industria or terziario by the CSC of its ATECO in the INPS manual); without it the run has a missing_fact inps_sector blocker. Tested in tests/integration/italian_payroll_engine/api/test_engine_modes.py.",
           "status": "resolved"
         }
       },
@@ -9744,7 +9744,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
-    "source_hash": "8fbdb9476c07525ed8afbc08b8e3b233a99963a0b4e1918befd03a79e8e26879",
+    "source_hash": "e69ba5e9508a8ca304a100abcb94b7ba33fc055c06638ada19c8be805678f278",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -18,10 +18,10 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.calendar.holiday.models import easter_sunday
+from italian_payroll_engine.calendar.holiday.models import easter_sunday
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 
 __all__ = ["abolished_festivities", "festivities_served", "festivity_twelfths"]
 

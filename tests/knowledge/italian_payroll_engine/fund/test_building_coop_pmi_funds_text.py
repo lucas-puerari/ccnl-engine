@@ -23,18 +23,22 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import (
+from italian_payroll_engine import Employment
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import (
     IndividualElement,
     PensionFundEnrolment,
     Permanent,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import employment_only
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
+    employment_only,
+)
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 pytestmark = pytest.mark.census(
     "edilizia-cooperative-ancpl", "edilizia-pmi-confapi-aniem"

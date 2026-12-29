@@ -56,8 +56,8 @@
         "section": "Art. 42"
       },
       "discriminant": "seniority_bands",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.leave_rules.entitlement_tiers",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.leave_rules.entitlement_tiers",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
@@ -101,8 +101,8 @@
         "section": "Art. 50"
       },
       "discriminant": "daily_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.absence_rules.daily_divisor_method",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
@@ -116,8 +116,8 @@
         "section": "Art. 45-46"
       },
       "discriminant": "edr",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[*].fixed_allowances[EDR].monthly",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#levels[*].fixed_allowances[EDR].monthly",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
@@ -131,11 +131,11 @@
         "section": "Art. 50"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#parameters.hourly_divisor.periods[0].value",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#parameters.hourly_divisor.periods[0].value",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_5.py::TestLoadConciaUnic::test_concia_unic_hourly_divisor"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_5.py::TestLoadConciaUnic::test_concia_unic_hourly_divisor"
       ],
       "remediation": "Recheck 173 equals Art. 50."
     },
@@ -163,8 +163,8 @@
         "section": "Allegato n. 1"
       },
       "discriminant": "ipo_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[B1,C1,D1,E1,E2].fixed_allowances[IPO].monthly",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#levels[B1,C1,D1,E1,E2].fixed_allowances[IPO].monthly",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
@@ -178,8 +178,8 @@
         "section": "Allegato n. 1"
       },
       "discriminant": "level_a_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[A].base_salary.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#levels[A].base_salary.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Amount matches the table; collect a specific test for A in 2026."
@@ -193,8 +193,8 @@
         "section": "Allegato n. 1"
       },
       "discriminant": "level_b1_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[B1].base_salary.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#levels[B1].base_salary.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Amount matches the table; collect a specific test for B1 in 2026."
@@ -208,8 +208,8 @@
         "section": "Allegato n. 1"
       },
       "discriminant": "level_b2_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[B2].base_salary.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#levels[B2].base_salary.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Amount matches the table; collect a specific test for B2 in 2026."
@@ -223,11 +223,11 @@
         "section": "Allegato n. 1"
       },
       "discriminant": "level_c1_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[C1].base_salary.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#levels[C1].base_salary.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_5.py::TestLoadConciaUnic::test_concia_unic_level_c1_salary_tranche3"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_5.py::TestLoadConciaUnic::test_concia_unic_level_c1_salary_tranche3"
       ],
       "remediation": "Recheck C1 minimum 2234.82 EUR against Annex 1."
     },
@@ -240,8 +240,8 @@
         "section": "Allegato n. 1"
       },
       "discriminant": "level_c2_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[C2].base_salary.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#levels[C2].base_salary.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Amount matches the table; collect a specific test for C2 in 2026."
@@ -255,8 +255,8 @@
         "section": "Allegato n. 1"
       },
       "discriminant": "level_d1_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[D1].base_salary.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#levels[D1].base_salary.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Amount matches the table; collect a specific test for D1 in 2026."
@@ -270,8 +270,8 @@
         "section": "Allegato n. 1"
       },
       "discriminant": "level_d2_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[D2].base_salary.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#levels[D2].base_salary.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Amount matches the table; collect a specific test for D2 in 2026."
@@ -285,8 +285,8 @@
         "section": "Allegato n. 1"
       },
       "discriminant": "level_e1_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[E1].base_salary.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#levels[E1].base_salary.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Amount matches the table; collect a specific test for E1 in 2026."
@@ -300,8 +300,8 @@
         "section": "Allegato n. 1"
       },
       "discriminant": "level_e2_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[E2].base_salary.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#levels[E2].base_salary.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Amount matches the table; collect a specific test for E2 in 2026."
@@ -315,8 +315,8 @@
         "section": "Allegato n. 1"
       },
       "discriminant": "level_e3_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[E3].base_salary.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#levels[E3].base_salary.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Amount matches the table; collect a specific test for E3 in 2026."
@@ -330,8 +330,8 @@
         "section": "Allegato n. 1"
       },
       "discriminant": "level_f1_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[F1].base_salary.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#levels[F1].base_salary.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Amount matches the table; collect a specific test for F1 in 2026."
@@ -360,11 +360,11 @@
         "section": "Art. 45-46"
       },
       "discriminant": "quadri_function",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[A].fixed_allowances[IND_FUNZIONE].monthly",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#levels[A].fixed_allowances[IND_FUNZIONE].monthly",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_5.py::TestLoadConciaUnic::test_concia_unic_level_a_ind_funzione"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_5.py::TestLoadConciaUnic::test_concia_unic_level_a_ind_funzione"
       ],
       "remediation": "Recheck 25.82 EUR per month equals Art. 46."
     },
@@ -407,11 +407,11 @@
         "section": "Art. 55-56"
       },
       "discriminant": "previmoda_contributions",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_previmoda_text.py::test_concia_in_the_month_of_joining"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_previmoda_text.py::test_concia_in_the_month_of_joining"
       ],
       "remediation": "Recheck art. 56 at the next renewal."
     },
@@ -754,8 +754,8 @@
         "section": "Art. 44"
       },
       "discriminant": "guardiani",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
@@ -784,8 +784,8 @@
         "section": "Art. 35"
       },
       "discriminant": "non_operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
@@ -799,8 +799,8 @@
         "section": "Art. 35"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
@@ -829,12 +829,12 @@
         "section": "Art. 35"
       },
       "discriminant": "holiday_night",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_daily_overtime_tiers_text.py::test_the_hours_of_a_day_take_their_tier[concia-unic-night]",
-        "tests/knowledge/ccnl_engine/working_time/test_daily_overtime_tiers_text.py::test_the_hours_of_a_day_take_their_tier[concia-unic-holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_daily_overtime_tiers_text.py::test_the_hours_of_a_day_take_their_tier[concia-unic-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_daily_overtime_tiers_text.py::test_the_hours_of_a_day_take_their_tier[concia-unic-holiday]"
       ],
       "remediation": "Recheck art. 35 rows 7 and 8 at the next renewal."
     },
@@ -877,11 +877,11 @@
         "section": "Art. 35"
       },
       "discriminant": "weekday",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_concia_weekly_overtime.py::test_weekday_event_crosses_weekly_tiers[47-4-51.00]"
+        "tests/mutation/italian_payroll_engine/working_time/test_concia_weekly_overtime.py::test_weekday_event_crosses_weekly_tiers[47-4-51.00]"
       ],
       "remediation": "Recheck Art. 35: 15% for hours 41-48, 25% 49th, 35% thereafter."
     },
@@ -1014,8 +1014,8 @@
         "section": "Art. 40-41"
       },
       "discriminant": "ex_holidays",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.leave_rules.permits",
-      "calculation": "src/ccnl_engine: paid_time_off",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.leave_rules.permits",
+      "calculation": "src/italian_payroll_engine: paid_time_off",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
@@ -1074,8 +1074,8 @@
         "section": "Art. 64-65"
       },
       "discriminant": "hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.parental_hourly",
-      "calculation": "src/ccnl_engine: parental_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.parental_hourly",
+      "calculation": "src/italian_payroll_engine: parental_leave",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
@@ -1269,8 +1269,8 @@
         "section": "Art. 25"
       },
       "discriminant": "apprentice_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#parameters.seniority_increments.apprentice_level_amount",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#parameters.seniority_increments.apprentice_level_amount",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
@@ -1299,8 +1299,8 @@
         "section": "Art. 48-49"
       },
       "discriminant": "increments_by_level",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#parameters.seniority_increments.amount_by_level",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#parameters.seniority_increments.amount_by_level",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
@@ -1344,8 +1344,8 @@
         "section": "Art. 35"
       },
       "discriminant": "day_night",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: shift_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: shift_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
@@ -1374,8 +1374,8 @@
         "section": "Art. 60"
       },
       "discriminant": "disability_extended_comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.sickness_rules.cumulation",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.sickness_rules.cumulation",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle models 300/390/480 days but lacks variant-specific test; confirm limitations and add test."
@@ -1449,8 +1449,8 @@
         "section": "Art. 60"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.sickness_rules.cumulation",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.sickness_rules.cumulation",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
@@ -1464,8 +1464,8 @@
         "section": "Art. 60"
       },
       "discriminant": "quadri_impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.sickness_rules.cumulation",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.sickness_rules.cumulation",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
@@ -1524,8 +1524,8 @@
         "section": "Art. 31"
       },
       "discriminant": "full_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: standard_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: standard_hours",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
@@ -1539,11 +1539,11 @@
         "section": "Art. 38-39"
       },
       "discriminant": "coincident_sunday",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_services.py::test_the_clause_names_its_divisor_and_monthly_pay[concia-unic]"
+        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_services.py::test_the_clause_names_its_divisor_and_monthly_pay[concia-unic]"
       ],
       "remediation": "Recheck Art. 38 and Art. 50: Sunday holiday base monthly pay /25."
     },
@@ -1556,8 +1556,8 @@
         "section": "Art. 38-39"
       },
       "discriminant": "easter",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
@@ -1616,8 +1616,8 @@
         "section": "Art. 35"
       },
       "discriminant": "sunday",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
@@ -1691,12 +1691,12 @@
         "section": "Art. 83"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_second_batch_of_tables[concia-unic-C1-12-resignation-0-6-operaio]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_second_batch_of_tables[concia-unic-E2-13-dismissal-0-15-operaio]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_second_batch_of_tables[concia-unic-C1-12-resignation-0-6-operaio]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_second_batch_of_tables[concia-unic-E2-13-dismissal-0-15-operaio]"
       ],
       "remediation": "Recheck Art. 83: 6 days at 12 months; also 15 days after one year."
     },
@@ -1709,8 +1709,8 @@
         "section": "Art. 83"
       },
       "discriminant": "quadri_impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
@@ -1724,8 +1724,8 @@
         "section": "Art. 83"
       },
       "discriminant": "qualifiche_speciali",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
@@ -1844,11 +1844,11 @@
         "section": "Art. 51-52"
       },
       "discriminant": "general",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#parameters.additional_months.periods[0].value",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#parameters.additional_months.periods[0].value",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/period/services/test_full_payslip_concia.py::TestEveryPayment::test_the_year_has_twelve_months_and_the_tredicesima"
+        "tests/knowledge/italian_payroll_engine/period/services/test_full_payslip_concia.py::TestEveryPayment::test_the_year_has_twelve_months_and_the_tredicesima"
       ],
       "remediation": "Recheck 13 payments and a December month equal Art. 52."
     },
@@ -1891,8 +1891,8 @@
         "section": "Art. 52-54"
       },
       "discriminant": "long_trip",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.travel_allowance.long_mission_discount",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.travel_allowance.long_mission_discount",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
@@ -1906,8 +1906,8 @@
         "section": "Art. 52-54"
       },
       "discriminant": "trips_over_12_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.travel_allowance.daily_share",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.travel_allowance.daily_share",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
@@ -2056,8 +2056,8 @@
         "section": "Art. 25"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#apprenticeship",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "absent",
       "scenarios": [],
       "remediation": "Correct erroneous underclassification periods: base Art. 25 p. 40 has three periods of 12 months for A–D1 (except E2: 10 months); bundle A uses 18, C1 uses 17, D1 uses 16 months; implement text-specific third-period full destination pay and collect test."

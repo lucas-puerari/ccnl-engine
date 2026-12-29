@@ -8,58 +8,58 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.balance.cash.account.models import FringeYtd
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.capability.results import CapabilityGapKind
-from ccnl_engine.capability.trace.models import TraceState
-from ccnl_engine.capability.trace.services import build_traces
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.rules import (
+from italian_payroll_engine.balance.cash.account.models import FringeYtd
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.capability.results import CapabilityGapKind
+from italian_payroll_engine.capability.trace.models import TraceState
+from italian_payroll_engine.capability.trace.services import build_traces
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.rules import (
     worker_category_decision,
 )
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.context.models import EffectiveDateContext
-from ccnl_engine.event.allocation.services import _process_events
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.context.models import EffectiveDateContext
+from italian_payroll_engine.event.allocation.services import _process_events
+from italian_payroll_engine.event.facade import (
     BonusEvent,
     OvertimeEvent,
     WelfareEvent,
     WorkEvent,
 )
-from ccnl_engine.family.inputs import (
+from italian_payroll_engine.family.inputs import (
     DependentRelationship,
     FamilyComposition,
 )
-from ccnl_engine.inputs import NoPensionFund
-from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
-from ccnl_engine.pay_item.facade import CompetencePeriod
-from ccnl_engine.pay_item.loaders import load_policy_resolver
-from ccnl_engine.pay_item.policies import PolicyContext
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.inputs import NoPensionFund
+from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
+from italian_payroll_engine.pay_item.loaders import load_policy_resolver
+from italian_payroll_engine.pay_item.policies import PolicyContext
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.variable_pay.benefit.handlers import fringe_threshold_of
-from ccnl_engine.variable_pay.loaders import load_variable_pay_rules
-from ccnl_engine.year.competence.services import (
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.variable_pay.benefit.handlers import fringe_threshold_of
+from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
+from italian_payroll_engine.year.competence.services import (
     calculate_competence_year,
 )
-from tests.integration.ccnl_engine.family.builders import (
+from tests.integration.italian_payroll_engine.family.builders import (
     declared_dependent,
 )
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.unit.ccnl_engine.builders import year_plan
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.period.results import PeriodResult
 
 _D = Decimal
 _YEAR = 2026

@@ -12,9 +12,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import DisciplinaryFineEvent
-from tests.knowledge.ccnl_engine.employment.builders import amounts
-from tests.knowledge.ccnl_engine.multiservizi_cases import ANIP, COOP, OPERAIO, month
+from italian_payroll_engine.events import DisciplinaryFineEvent
+from tests.knowledge.italian_payroll_engine.employment.builders import amounts
+from tests.knowledge.italian_payroll_engine.multiservizi_cases import (
+    ANIP,
+    COOP,
+    OPERAIO,
+    month,
+)
 
 
 @pytest.mark.parametrize(

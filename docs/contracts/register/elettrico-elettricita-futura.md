@@ -232,7 +232,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 
 ## Dati
 
-Il file da cui nasce questa pagina: [`agreement/elettrico-elettricita-futura.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json).
+Il file da cui nasce questa pagina: [`agreement/elettrico-elettricita-futura.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json).
 
 ## Esempio in Python
 

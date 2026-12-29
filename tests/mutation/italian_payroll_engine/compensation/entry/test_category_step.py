@@ -6,17 +6,17 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.entry.step.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.entry.step.rules import (
     category_step,
     category_undecided,
     chain_entry,
     hired_within_wait,
     months_on_level,
 )
-from ccnl_engine.compensation.entry.transition import transitioned_level
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import Apprentice, Permanent
+from italian_payroll_engine.compensation.entry.transition import transitioned_level
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import Apprentice, Permanent
 
 pytestmark = pytest.mark.census("metalmeccanico-artigianato")
 

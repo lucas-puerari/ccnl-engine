@@ -11,24 +11,27 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.balance.competence.models import EmploymentAccrualState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.balance.persistence.models import (
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.balance.persistence.models import (
     SchemaMigration,
     StateOrigin,
     StateProducer,
 )
-from ccnl_engine.balance.persistence.serializers import (
+from italian_payroll_engine.balance.persistence.serializers import (
     stored_state_from_json,
     stored_state_to_json,
 )
-from ccnl_engine.balance.serializers import FIRST_SCHEMA_VERSION, STATE_MIGRATIONS
-from ccnl_engine.contribution.base.models import InpsBaseYtd
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.leave.balance.models import LeaveAccount
-from ccnl_engine.run.models import PayrollRunId, RunKind
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.version import __version__ as engine_version
+from italian_payroll_engine.balance.serializers import (
+    FIRST_SCHEMA_VERSION,
+    STATE_MIGRATIONS,
+)
+from italian_payroll_engine.contribution.base.models import InpsBaseYtd
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.leave.balance.models import LeaveAccount
+from italian_payroll_engine.run.models import PayrollRunId, RunKind
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.version import __version__ as engine_version
 
 _STATES = Path(__file__).parent / "persisted_state"
 

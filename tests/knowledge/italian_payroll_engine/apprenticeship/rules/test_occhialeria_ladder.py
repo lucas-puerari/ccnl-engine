@@ -14,9 +14,9 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import Employment, PeriodResult
-from ccnl_engine.inputs import Apprentice, Permanent
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine import Employment, PeriodResult
+from italian_payroll_engine.inputs import Apprentice, Permanent
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:
     from decimal import Decimal

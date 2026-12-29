@@ -5,10 +5,10 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.capability.rule.services import Rule
-    from ccnl_engine.severance.models import TfrRules
-    from ccnl_engine.severance.revaluation.models import TfrRevaluationRules
-    from ccnl_engine.severance.settlement.models import TfrSettlementRules
+    from italian_payroll_engine.capability.rule.services import Rule
+    from italian_payroll_engine.severance.models import TfrRules
+    from italian_payroll_engine.severance.revaluation.models import TfrRevaluationRules
+    from italian_payroll_engine.severance.settlement.models import TfrSettlementRules
 
 __all__ = [
     "revaluation_rule_name",

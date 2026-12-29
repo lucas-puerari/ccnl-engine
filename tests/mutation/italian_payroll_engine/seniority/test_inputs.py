@@ -6,8 +6,8 @@ from datetime import date, datetime
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.seniority.inputs import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.seniority.inputs import (
     SeniorityFact,
     SenioritySource,
 )

@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.sickness.variant.rules import with_sickness_variant
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.sickness.variant.rules import with_sickness_variant
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.leave.models import LeaveRules
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.leave.models import LeaveRules
 
 _PELLI = load_ccnl("pelli-cuoio-industria-assopellettieri")
 

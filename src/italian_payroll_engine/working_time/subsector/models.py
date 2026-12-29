@@ -13,34 +13,36 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.absence.insured.injury_models import InjuryRules
-from ccnl_engine.absence.models import AbsenceRules
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
-from ccnl_engine.compensation.allowance.models import Allowance
-from ccnl_engine.compensation.entry.models import EntryPay
-from ccnl_engine.compensation.hardship.models import HardshipAllowances
-from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
-from ccnl_engine.compensation.home_work.models import HomeWorkRules
-from ccnl_engine.compensation.probation_exit.models import ProbationExitPay
-from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.leave.flexibility.models import FlexibilityPermits
-from ccnl_engine.leave.models import LeaveRules
-from ccnl_engine.personal_withholding.fine.models import FineCap
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.seniority.definitions import PromotionRepricing
-from ccnl_engine.sickness.integration.models import SicknessRules
-from ccnl_engine.termination.notice.models import NoticeRules
-from ccnl_engine.variable_pay.commission.models import (
+from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+from italian_payroll_engine.absence.models import AbsenceRules
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.compensation.accrual_rule.models import (
+    ExtraMonthAccrualRule,
+)
+from italian_payroll_engine.compensation.allowance.models import Allowance
+from italian_payroll_engine.compensation.entry.models import EntryPay
+from italian_payroll_engine.compensation.hardship.models import HardshipAllowances
+from italian_payroll_engine.compensation.holiday_bonus.models import HolidayBonus
+from italian_payroll_engine.compensation.home_work.models import HomeWorkRules
+from italian_payroll_engine.compensation.probation_exit.models import ProbationExitPay
+from italian_payroll_engine.compensation.sunday_holiday.models import SundayHolidayPay
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.leave.flexibility.models import FlexibilityPermits
+from italian_payroll_engine.leave.models import LeaveRules
+from italian_payroll_engine.personal_withholding.fine.models import FineCap
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.seniority.definitions import PromotionRepricing
+from italian_payroll_engine.sickness.integration.models import SicknessRules
+from italian_payroll_engine.termination.notice.models import NoticeRules
+from italian_payroll_engine.variable_pay.commission.models import (
     CommissionGuarantee,
     CommissionPay,
 )
-from ccnl_engine.variable_pay.crew.models import CrewCover
-from ccnl_engine.working_time.models import TimeSupplements
-from ccnl_engine.working_time.standby.models import StandbyRules
-from ccnl_engine.working_time.tfr.models import SupplementTfrRule
-from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
+from italian_payroll_engine.variable_pay.crew.models import CrewCover
+from italian_payroll_engine.working_time.models import TimeSupplements
+from italian_payroll_engine.working_time.standby.models import StandbyRules
+from italian_payroll_engine.working_time.tfr.models import SupplementTfrRule
+from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
 
 __all__ = ["SubsectorRules"]
 

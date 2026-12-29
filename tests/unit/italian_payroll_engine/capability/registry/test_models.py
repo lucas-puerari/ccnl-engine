@@ -6,8 +6,8 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from ccnl_engine.assurance.models import EvidenceStatus
-from ccnl_engine.capability.registry.models import (
+from italian_payroll_engine.assurance.models import EvidenceStatus
+from italian_payroll_engine.capability.registry.models import (
     CapabilityApplicability,
     CapabilityCatalog,
     CapabilityEntry,

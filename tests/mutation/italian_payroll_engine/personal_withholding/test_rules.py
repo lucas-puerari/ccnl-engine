@@ -11,8 +11,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.personal_withholding.inputs import PersonalWithholdingKind as Kind
-from ccnl_engine.personal_withholding.rules import DueWithholding, allocate
+from italian_payroll_engine.personal_withholding.inputs import (
+    PersonalWithholdingKind as Kind,
+)
+from italian_payroll_engine.personal_withholding.rules import DueWithholding, allocate
 
 _OPEN = Decimal(100_000)
 

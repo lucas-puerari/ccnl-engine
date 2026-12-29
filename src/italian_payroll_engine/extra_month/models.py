@@ -1,7 +1,7 @@
 """Extra-month accrual: the qualifying months of a window and the rateo they give.
 
 A tredicesima or quattordicesima accrues one twelfth (rateo) for each month of
-its 12-month :class:`~ccnl_engine.extra_month.schedule.models.AccrualWindow`
+its 12-month :class:`~italian_payroll_engine.extra_month.schedule.models.AccrualWindow`
 that qualifies for the employment.  The months are counted from dates, never
 from the number of payroll runs already closed:
 
@@ -9,7 +9,7 @@ from the number of payroll runs already closed:
 - it stops at the termination date when the employment ends inside it;
 - days of an absence that suspends accrual are not accruing days, nor are
   the days of the months a vertical part time does not work
-  (:attr:`~ccnl_engine.employment.fact.inputs.WorkPattern.months`);
+  (:attr:`~italian_payroll_engine.employment.fact.inputs.WorkPattern.months`);
 - a calendar month qualifies when its accruing days compare with
   :attr:`MonthAccrualRule.min_days` as :attr:`MonthAccrualRule.comparison`
   says: the CCNL clause when the bundle has one, otherwise the engine
@@ -34,21 +34,25 @@ from decimal import Decimal
 from functools import lru_cache
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.models import AccrualComparison
-from ccnl_engine.extra_month.cumulated.rules import cumulated_rateos
-from ccnl_engine.extra_month.days import absence_days, twenty_sixths, week_days
+from italian_payroll_engine.compensation.models import AccrualComparison
+from italian_payroll_engine.extra_month.cumulated.rules import cumulated_rateos
+from italian_payroll_engine.extra_month.days import (
+    absence_days,
+    twenty_sixths,
+    week_days,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from ccnl_engine.employment.fact.inputs import WorkPattern
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.extra_month.schedule.models import (
+    from italian_payroll_engine.employment.fact.inputs import WorkPattern
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.extra_month.schedule.models import (
         AccrualWindow,
         ExtraMonthKind,
         ExtraMonthSchedule,
     )
-    from ccnl_engine.provenance.source.rule.models import RuleProvenance
+    from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
     "DEFAULT_ACCRUAL_RULE_ID",
@@ -366,11 +370,11 @@ class ExtraMonthAccrual:
         scale: Factor of the hours of the months accrued over the hours of
             the run that pays them, ``1`` when the hours did not change in
             the window (see
-            :func:`~ccnl_engine.extra_month.weight.rules.window_weight`).
+            :func:`~italian_payroll_engine.extra_month.weight.rules.window_weight`).
         idle_days: The days of the window a vertical part time does not
             work, which accrue nothing: a window imported up to a day is
             reconciled on the same days
-            (:func:`~ccnl_engine.extra_month.balance.rules.window_matured`).
+            (:func:`~italian_payroll_engine.extra_month.balance.rules.window_matured`).
 
     Raises:
         ValueError: When ``months`` is outside ``[0, 12]``,

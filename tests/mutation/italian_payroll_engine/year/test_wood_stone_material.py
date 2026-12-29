@@ -9,21 +9,21 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.category_months.rules import subsector_months
-from ccnl_engine.employment.change.inputs import EmploymentChange
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import WorkerCategory
-from ccnl_engine.period.context.request.material.services import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.category_months.rules import subsector_months
+from italian_payroll_engine.employment.change.inputs import EmploymentChange
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.period.context.request.material.services import (
     employer_with_level_material,
 )
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.year.competence.services import calculate_competence_year
-from ccnl_engine.year.payment.category import rules
-from tests.unit.ccnl_engine.builders import year_plan
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.year.competence.services import calculate_competence_year
+from italian_payroll_engine.year.payment.category import rules
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 _ID = "legno-lapidei-artigianato-confartigianato"
 _CCNL = load_ccnl(_ID)

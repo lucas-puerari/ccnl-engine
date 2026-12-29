@@ -19,7 +19,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     AbsenceEvent,
     GenderViolenceLeaveEvent,
     HourlyParentalLeaveEvent,
@@ -28,7 +28,7 @@ from ccnl_engine.events import (
     ParentalLeaveTaken,
     WorkInjuryEvent,
 )
-from tests.knowledge.ccnl_engine.portieri_cases import item, month
+from tests.knowledge.italian_payroll_engine.portieri_cases import item, month
 
 pytestmark = pytest.mark.census("portieri-fabbricati-confedilizia")
 

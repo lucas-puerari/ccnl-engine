@@ -7,14 +7,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.period.services import (
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from tests.mutation.ccnl_engine.sickness.test_handlers import _req
+from tests.mutation.italian_payroll_engine.sickness.test_handlers import _req
 
 
 def _items(

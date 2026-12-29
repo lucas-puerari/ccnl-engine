@@ -5,9 +5,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.services import _resolve_chain
-from ccnl_engine.employment.inputs import Permanent
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.services import _resolve_chain
+from italian_payroll_engine.employment.inputs import Permanent
 
 
 @pytest.mark.parametrize(

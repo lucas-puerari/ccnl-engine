@@ -6,12 +6,12 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.fund.health.solidarity.rules import solidarity_notice
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.fund.health.solidarity.rules import solidarity_notice
 
 if TYPE_CHECKING:
-    from ccnl_engine.fund.health.models import ContractualFund
-    from ccnl_engine.pay_item.models import PayItem
+    from italian_payroll_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.pay_item.models import PayItem
 
 
 def _fund(code: str, rate: str) -> ContractualFund:

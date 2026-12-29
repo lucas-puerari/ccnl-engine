@@ -11,20 +11,23 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.absence.month.models import MonthDeduction
-from ccnl_engine.absence.month.policies import days_out, hours_left
-from ccnl_engine.absence.month.room.models import MonthRoom, StretchQuota
-from ccnl_engine.absence.month.room.quota.rules import changed_limit, day_quota
-from ccnl_engine.absence.month.room.rules import (
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.month.models import MonthDeduction
+from italian_payroll_engine.absence.month.policies import days_out, hours_left
+from italian_payroll_engine.absence.month.room.models import MonthRoom, StretchQuota
+from italian_payroll_engine.absence.month.room.quota.rules import (
+    changed_limit,
+    day_quota,
+)
+from italian_payroll_engine.absence.month.room.rules import (
     UNPAID_LEAVES,
     absence_method,
     held_days,
     quota_per_absent_day,
     suspended_days,
 )
-from ccnl_engine.absence.month.rules import (
+from italian_payroll_engine.absence.month.rules import (
     deduction_limit,
     month_in_kind,
     month_method,
@@ -35,19 +38,22 @@ from ccnl_engine.absence.month.rules import (
     shares,
     span_days,
 )
-from ccnl_engine.absence.named.rules import paid_share_of
-from ccnl_engine.absence.part_time.hours.rules import days_worked, hours_notices
-from ccnl_engine.absence.policies import resolve_absence
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.types import present
+from italian_payroll_engine.absence.named.rules import paid_share_of
+from italian_payroll_engine.absence.part_time.hours.rules import (
+    days_worked,
+    hours_notices,
+)
+from italian_payroll_engine.absence.policies import resolve_absence
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from datetime import date
 
-    from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.decision.models import CalculationIssue
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = ["insured_in_room", "month_room", "rest_deductions"]
 

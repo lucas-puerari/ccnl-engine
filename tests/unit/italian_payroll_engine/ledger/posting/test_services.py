@@ -7,9 +7,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.ledger.models import AccountKind, LedgerEntry, PostingIntent
-from ccnl_engine.ledger.posting.services import post
-from ccnl_engine.pay_item.facade import CompetencePeriod
+from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry, PostingIntent
+from italian_payroll_engine.ledger.posting.services import post
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
 
 _CP = CompetencePeriod(year=2026, month=1)
 _DATE = date(2026, 1, 28)

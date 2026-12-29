@@ -6,7 +6,7 @@ opted for the contributory system (art. 1 c. 23).  The massimale itself is
 data of the INPS rules of the year, with their provenance.
 
 The engine derives the eligibility from the
-:class:`~ccnl_engine.contribution.ceiling.inputs.ContributionHistory` of the
+:class:`~italian_payroll_engine.contribution.ceiling.inputs.ContributionHistory` of the
 request.  Without one, the eligibility only matters when the INPS base of
 the year crosses the massimale in this run: below it both branches give the
 same contributions.  When it matters, the run computes the uncapped branch
@@ -20,25 +20,25 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.capability.rule.services import contract_rules
-from ccnl_engine.contribution.additional_ivs.services import (
+from italian_payroll_engine.capability.rule.services import contract_rules
+from italian_payroll_engine.contribution.additional_ivs.services import (
     additional_ivs_position,
 )
-from ccnl_engine.contribution.ceiling.inputs import (
+from italian_payroll_engine.contribution.ceiling.inputs import (
     CONTRIBUTORY_COHORT_START,
 )
-from ccnl_engine.contribution.rules import resolve_contributions
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.contribution.rules import resolve_contributions
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.contribution.ceiling.inputs import ContributionHistory
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.provenance.source.models import SourceLocation
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.contribution.ceiling.inputs import ContributionHistory
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.provenance.source.models import SourceLocation
+    from italian_payroll_engine.sector.models import YearRules
 
 __all__ = [
     "CAPABILITY",

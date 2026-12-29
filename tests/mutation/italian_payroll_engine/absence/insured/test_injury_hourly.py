@@ -24,7 +24,7 @@ from typing import TYPE_CHECKING, cast
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -32,18 +32,18 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.absence.insured.injury_hourly import (
+from italian_payroll_engine.absence.insured.injury_hourly import (
     HourlyInjuryBand,
     HourlyInjuryIntegration,
     with_hourly_injury,
 )
-from ccnl_engine.absence.insured.models import InjuryRules
-from ccnl_engine.absence.insured.rules import InsuredPay
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.events import WorkInjuryEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.absence.insured.models import InjuryRules
+from italian_payroll_engine.absence.insured.rules import InsuredPay
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.events import WorkInjuryEvent
+from italian_payroll_engine.inputs import (
     ContributableHours,
     NoPensionFund,
     Permanent,
@@ -51,15 +51,17 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from tests.integration.ccnl_engine.irpef.declaration.builders import RENEWAL_WAIVED
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from tests.integration.italian_payroll_engine.irpef.declaration.builders import (
+    RENEWAL_WAIVED,
+)
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.knowledge.ccnl_engine.support import ENGINE, regular_period
+from tests.knowledge.italian_payroll_engine.support import ENGINE, regular_period
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
 
 _CNA = "edilizia-artigianato-cna"
 _ANCPL = "edilizia-cooperative-ancpl"

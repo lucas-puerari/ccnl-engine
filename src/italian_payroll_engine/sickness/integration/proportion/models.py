@@ -7,11 +7,13 @@ from typing import TYPE_CHECKING
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.comporto.prolonged import ProlongedComporto
-    from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
+    from italian_payroll_engine.sickness.comporto.prolonged import ProlongedComporto
+    from italian_payroll_engine.sickness.integration.band.models import (
+        SicknessSeniorityBand,
+    )
 
 __all__ = ["ContractProportion"]
 

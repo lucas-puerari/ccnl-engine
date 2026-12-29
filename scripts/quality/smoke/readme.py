@@ -22,9 +22,9 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    from ccnl_engine import CompetenceYearResult, PayrollEngine
-    from ccnl_engine.catalog import ContractSummary
-    from ccnl_engine.results import TotalsComparison
+    from italian_payroll_engine import CompetenceYearResult, PayrollEngine
+    from italian_payroll_engine.catalog import ContractSummary
+    from italian_payroll_engine.results import TotalsComparison
 
 _README = Path(__file__).resolve().parents[3] / "README.md"
 _PYTHON_BLOCK = re.compile(r"```python\n(.*?)```", re.DOTALL)

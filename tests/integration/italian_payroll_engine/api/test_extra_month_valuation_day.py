@@ -12,9 +12,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.employment.change.inputs import EmploymentChange
-from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, year
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.employment.change.inputs import EmploymentChange
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
+    commercio_l4,
+    year,
+)
 
 _PROMOTED_FOURTEENTH = Decimal("991.96")
 

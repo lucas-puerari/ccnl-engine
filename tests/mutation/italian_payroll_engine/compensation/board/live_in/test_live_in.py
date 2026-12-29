@@ -17,7 +17,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -26,33 +26,36 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.board.live_in.models import LiveInBoardShares
-from ccnl_engine.compensation.board.live_in.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.board.live_in.models import LiveInBoardShares
+from italian_payroll_engine.compensation.board.live_in.rules import (
     CHARGE_UNSTATED,
     LOCAL_RULE_UNSTATED,
     LODGING_FRINGE,
     free_board_value,
     live_in_value,
 )
-from ccnl_engine.compensation.board.price.handlers import BOARD_PRICE, LIVE_IN_TFR
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.compensation.board.price.handlers import (
+    BOARD_PRICE,
+    LIVE_IN_TFR,
+)
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     DecisionOrigin,
     IssueCause,
 )
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     BoardTakenEvent,
     NoticeIndemnityEvent,
     OvertimeEvent,
     OvertimeKind,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     IndividualElement,
     NoPensionFund,
@@ -60,10 +63,10 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 _DAY = date(2026, 3, 1)
 _HIRED = date(2026, 1, 1)

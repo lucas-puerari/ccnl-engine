@@ -9,13 +9,15 @@ from typing import TYPE_CHECKING, Any, cast
 
 import pytest
 
-from ccnl_engine.events import OvertimeEvent, PieceworkEvent, SicknessEpisode
-from ccnl_engine.inputs import Weekday, WeeklyHours, WorkPattern
-from ccnl_engine.variable_pay.piecework.average.services import piecework_by_day
+from italian_payroll_engine.events import OvertimeEvent, PieceworkEvent, SicknessEpisode
+from italian_payroll_engine.inputs import Weekday, WeeklyHours, WorkPattern
+from italian_payroll_engine.variable_pay.piecework.average.services import (
+    piecework_by_day,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.context.services import RunContext
 
 _FRI = date(2026, 3, 6)
 

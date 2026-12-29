@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from enum import StrEnum
 
-from ccnl_engine.validators import parse_enum
+from italian_payroll_engine.validators import parse_enum
 
 __all__ = ["Rota", "check_rota"]
 

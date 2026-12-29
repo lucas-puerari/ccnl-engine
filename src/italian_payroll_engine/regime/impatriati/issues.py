@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
 
 __all__ = ["IMPATRIATI_CHILD_UNKNOWN"]
 

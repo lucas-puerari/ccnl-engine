@@ -6,7 +6,7 @@ Il motore calcola le addizionali solo per le giurisdizioni indicate nella richie
 
 | Nome | Cosa indica | Quando serve |
 |---|---|---|
-| `regione` | Codice ISO 3166-2:IT, `IT-` e due cifre: `IT-45` Emilia-Romagna, `IT-25` Lombardia. Usa `IT-BZ` per Bolzano e `IT-TN` per Trento; `IT-32` (Trentino-Alto Adige) non è valido perché le province autonome stabiliscono l'addizionale separatamente. [Elenco ISO](https://www.iso.org/obp/ui/#iso:code:3166:IT); `ccnl_engine.catalog.regions(year)` elenca codici e nomi. | Per l'addizionale regionale. |
+| `regione` | Codice ISO 3166-2:IT, `IT-` e due cifre: `IT-45` Emilia-Romagna, `IT-25` Lombardia. Usa `IT-BZ` per Bolzano e `IT-TN` per Trento; `IT-32` (Trentino-Alto Adige) non è valido perché le province autonome stabiliscono l'addizionale separatamente. [Elenco ISO](https://www.iso.org/obp/ui/#iso:code:3166:IT); `italian_payroll_engine.catalog.regions(year)` elenca codici e nomi. | Per l'addizionale regionale. |
 | `comune_belfiore` | Codice catastale Belfiore: una lettera maiuscola e tre cifre, per esempio `F257` per Modena. | Per l'addizionale comunale. |
 
 Se passi `comune_belfiore` ma lasci `regione` a `None`, l'esecuzione ricava la regione dalla provincia del comune nell'elenco MEF dell'anno di pagamento, poi di competenza, prima di usarla. Trento e Bolzano fanno eccezione. Per esempio `A192` (Alghero) dà `IT-88`. Se l'elenco non assegna una provincia, la regione resta ignota. Una `regione` esplicita incompatibile con il comune viene respinta.

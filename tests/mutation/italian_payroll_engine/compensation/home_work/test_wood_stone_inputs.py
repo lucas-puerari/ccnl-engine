@@ -5,8 +5,8 @@ from typing import cast
 
 import pytest
 
-from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.compensation.home_work.inputs import HomeWorkFacts
+from italian_payroll_engine.errors import InvalidInputError
 
 _FIELDS = ["night_hours", "holiday_hours", "night_holiday_hours"]
 

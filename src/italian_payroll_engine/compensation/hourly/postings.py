@@ -5,18 +5,18 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.facade import (
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.facade import (
     EmployeeWithholdingItem,
     HourlyPercentageEarning,
 )
-from ccnl_engine.pay_item.services import _make_entry
+from italian_payroll_engine.pay_item.services import _make_entry
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.hourly.services import PercentageAmount
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.compensation.hourly.services import PercentageAmount
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["percentage_postings"]
 

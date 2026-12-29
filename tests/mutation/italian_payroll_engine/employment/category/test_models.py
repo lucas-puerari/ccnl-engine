@@ -4,14 +4,14 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.employment.category.models import (
+from italian_payroll_engine import Employment
+from italian_payroll_engine.employment.category.models import (
     QUADRO_ROLE,
     roles_with_category,
     stated_category,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import Permanent, WorkerCategory
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import Permanent, WorkerCategory
 
 _QUADRO = frozenset({"quadro"})
 _NIGHT = frozenset({"notturno"})

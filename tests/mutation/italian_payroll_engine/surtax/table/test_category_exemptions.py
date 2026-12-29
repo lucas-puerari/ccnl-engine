@@ -11,10 +11,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.surtax.loaders import load_surtax_rules
-from ccnl_engine.surtax.stage.rules import MUNICIPAL_SURTAX, compute_surtax
-from ccnl_engine.surtax.table.models import CategoryExemption, ComunaleEntry
-from ccnl_engine.types import Bracket
+from italian_payroll_engine.surtax.loaders import load_surtax_rules
+from italian_payroll_engine.surtax.stage.rules import MUNICIPAL_SURTAX, compute_surtax
+from italian_payroll_engine.surtax.table.models import CategoryExemption, ComunaleEntry
+from italian_payroll_engine.types import Bracket
 
 _RULES = load_surtax_rules(2026)
 _ACERRA = _RULES.comunale["A024"]

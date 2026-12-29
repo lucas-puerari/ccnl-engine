@@ -13,18 +13,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.assurance.ruleset.services import provisional_paths
-from ccnl_engine.capability.results import CapabilityScope
-from ccnl_engine.fund.contractual.rules import contractual_paths
-from ccnl_engine.fund.health.yearly.rules import partial_year_paths
-from ccnl_engine.limitation.scope.models import LimitationFacts
-from ccnl_engine.seniority.services import seniority_months_at
+from italian_payroll_engine.assurance.ruleset.services import provisional_paths
+from italian_payroll_engine.capability.results import CapabilityScope
+from italian_payroll_engine.fund.contractual.rules import contractual_paths
+from italian_payroll_engine.fund.health.yearly.rules import partial_year_paths
+from italian_payroll_engine.limitation.scope.models import LimitationFacts
+from italian_payroll_engine.seniority.services import seniority_months_at
 
 if TYPE_CHECKING:
-    from ccnl_engine.capability.results import CapabilityReport
-    from ccnl_engine.event.total.handlers import _EventTotals
-    from ccnl_engine.limitation.models import ModelLimitation
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.capability.results import CapabilityReport
+    from italian_payroll_engine.event.total.handlers import _EventTotals
+    from italian_payroll_engine.limitation.models import ModelLimitation
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["limitation_facts", "run_limitations"]
 

@@ -4,7 +4,7 @@ from datetime import date
 
 from pydantic import BaseModel, ConfigDict
 
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 
 class FourteenthPriorExtraOffset(BaseModel):

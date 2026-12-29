@@ -5,7 +5,7 @@ than the pension ones, less the 0.30% for continuing training and net of the
 compensations of the TFR conferred (D.Lgs. 252/2005 art. 10), for the "soli
 operai occupati per 40 ore a settimana", not for part-time workers nor for a
 worker with another relief that admits no other cut: each exemption of
-:mod:`~ccnl_engine.contribution.exemption.inputs` "non è cumulabile con altri
+:mod:`~italian_payroll_engine.contribution.exemption.inputs` "non è cumulabile con altri
 esoneri o riduzioni delle aliquote di finanziamento" (DL 60/2024 artt. 22 c. 8,
 23 c. 5, 24 c. 8; INPS circ. 82/2026 par. 7: "né con le riduzioni contributive
 previste per il settore dell'edilizia").  It changes the cost of the employer,
@@ -19,34 +19,34 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.contribution.cigo.activity import cigo_activity
-from ccnl_engine.contribution.exemption.services import EXEMPTION_COMPONENT
-from ccnl_engine.contribution.exemption.social import SOCIAL_EMPLOYER
-from ccnl_engine.contribution.results import ContributionComponent
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.contribution.cigo.activity import cigo_activity
+from italian_payroll_engine.contribution.exemption.services import EXEMPTION_COMPONENT
+from italian_payroll_engine.contribution.exemption.social import SOCIAL_EMPLOYER
+from italian_payroll_engine.contribution.results import ContributionComponent
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.full_time.rules import part_time_ratio
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.limitation.types import ResultTotal
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.regime.models import EmployerActivity
-from ccnl_engine.severance.relief.services import (
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.full_time.rules import part_time_ratio
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.limitation.types import ResultTotal
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.regime.models import EmployerActivity
+from italian_payroll_engine.severance.relief.services import (
     GUARANTEE_FUND_COMPONENT,
     RELIEF_COMPONENT,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.amount.types import _PeriodAmounts
-    from ccnl_engine.contribution.building.models import BuildingReduction
-    from ccnl_engine.contribution.results import ContributionBreakdown
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.amount.types import _PeriodAmounts
+    from italian_payroll_engine.contribution.building.models import BuildingReduction
+    from italian_payroll_engine.contribution.results import ContributionBreakdown
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = [
     "BUILDING_COMPONENT",

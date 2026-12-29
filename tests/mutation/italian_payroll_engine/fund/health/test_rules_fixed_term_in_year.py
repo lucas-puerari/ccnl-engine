@@ -13,12 +13,12 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.fund.health.coverage.rules import excluded
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.fund.health.coverage.rules import excluded
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _FASA = next(
     f

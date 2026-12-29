@@ -1,9 +1,9 @@
 """INPS contributions of a run against the 2026 circular and L. 92/2012.
 
 The expected values come from
-:mod:`tests.knowledge.ccnl_engine.contribution.oracles`, written from the
+:mod:`tests.knowledge.italian_payroll_engine.contribution.oracles`, written from the
 sources; every other fact of the runs is explicit
-(:mod:`tests.knowledge.ccnl_engine.period.builders`).
+(:mod:`tests.knowledge.italian_payroll_engine.period.builders`).
 """
 
 from __future__ import annotations
@@ -15,9 +15,9 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import Headcount
-from ccnl_engine.events import BonusEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import Headcount
+from italian_payroll_engine.events import BonusEvent
+from italian_payroll_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     FixedTerm,
@@ -25,8 +25,8 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.results import BlockerCode
-from tests.knowledge.ccnl_engine.contribution.oracles import (
+from italian_payroll_engine.results import BlockerCode
+from tests.knowledge.italian_payroll_engine.contribution.oracles import (
     AGRICULTURAL_OPERAIO_MONTHLY_FLOOR,
     FULL_TIME_MONTHLY_CONTRIBUTION_FLOOR,
     HOURLY_FLOOR_40_HOURS,
@@ -34,19 +34,19 @@ from tests.knowledge.ccnl_engine.contribution.oracles import (
     contribution_base,
     naspi_surcharge_rate,
 )
-from tests.knowledge.ccnl_engine.period.builders import (
+from tests.knowledge.italian_payroll_engine.period.builders import (
     CONCIA_D2,
     FACTS,
     competence_year,
     regular_run,
 )
-from tests.knowledge.ccnl_engine.period.oracles import (
+from tests.knowledge.italian_payroll_engine.period.oracles import (
     C3_MINIMUM_FROM_JUNE_2026,
 )
-from tests.knowledge.ccnl_engine.support import ENGINE
+from tests.knowledge.italian_payroll_engine.support import ENGINE
 
 if TYPE_CHECKING:
-    from ccnl_engine import Employment, PeriodResult
+    from italian_payroll_engine import Employment, PeriodResult
 
 pytestmark = pytest.mark.legal_scenario
 
@@ -122,7 +122,7 @@ def test_monthly_base_reaches_the_daily_floor() -> None:
     """Autoscuole UNASCA level 3, full time, June 2026.
 
     The signed table pays 987.04 + 439.83 + 10.33 = 1,437.20
-    (``tests/knowledge/ccnl_engine/period/reference_case/autoscuole-unasca_3_2026.json``),
+    (``tests/knowledge/italian_payroll_engine/period/reference_case/autoscuole-unasca_3_2026.json``),
     below 58.13 x 26 = 1,511.38.  The full month of a full-time worker
     without absences is contributed on the floor, 1,511 to the whole euro
     (INPS circ. 208/2001), and no calculation issue

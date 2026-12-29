@@ -9,18 +9,18 @@ from unittest.mock import patch
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.errors import DataIntegrityError, UnsupportedTaxYearError
-from ccnl_engine.family.loaders import load_family_deduction_rules
-from ccnl_engine.sector.loaders import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.errors import DataIntegrityError, UnsupportedTaxYearError
+from italian_payroll_engine.family.loaders import load_family_deduction_rules
+from italian_payroll_engine.sector.loaders import (
     _assembled,
     _clear_year_rules,
     load_year_rules,
 )
-from ccnl_engine.sector.models import YearRulesRaw
-from ccnl_engine.sector.raw.loaders import _try_ruleset
-from ccnl_engine.severance.loaders import load_tfr_revaluation_rules
-from ccnl_engine.variable_pay.loaders import load_variable_pay_rules
+from italian_payroll_engine.sector.models import YearRulesRaw
+from italian_payroll_engine.sector.raw.loaders import _try_ruleset
+from italian_payroll_engine.severance.loaders import load_tfr_revaluation_rules
+from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -67,7 +67,7 @@ class TestLoadVariablePayRules:
         """A file whose year does not match its name is rejected."""
         with (
             patch(
-                "ccnl_engine.variable_pay.loaders.read_year_json",
+                "italian_payroll_engine.variable_pay.loaders.read_year_json",
                 return_value={"year": 2026},
             ),
             pytest.raises(DataIntegrityError, match="does not match requested year"),
@@ -109,7 +109,7 @@ class TestLoadTfrRevaluationRules:
         """A table that does not validate is a data integrity error."""
         with (
             patch(
-                "ccnl_engine.severance.loaders.read_year_json",
+                "italian_payroll_engine.severance.loaders.read_year_json",
                 return_value={"year": 2026, "rate": {}},
             ),
             pytest.raises(DataIntegrityError, match="not a valid TFR revaluation"),
@@ -124,7 +124,7 @@ class TestLoadTfrRevaluationRules:
         load_tfr_revaluation_rules.cache_clear()
         with (
             patch(
-                "ccnl_engine.severance.loaders.read_year_json",
+                "italian_payroll_engine.severance.loaders.read_year_json",
                 return_value=raw,
             ),
             pytest.raises(DataIntegrityError, match="does not match requested year"),
@@ -148,7 +148,7 @@ class TestLoadFamilyDeductionRules:
         tampered_raw = {"year": 9999, "description": "tampered"}
         with (
             patch(
-                "ccnl_engine.family.loaders.read_year_json",
+                "italian_payroll_engine.family.loaders.read_year_json",
                 return_value=tampered_raw,
             ),
             pytest.raises(DataIntegrityError, match="does not match requested year"),
@@ -159,7 +159,7 @@ class TestLoadFamilyDeductionRules:
         """A table that does not validate is a data integrity error."""
         with (
             patch(
-                "ccnl_engine.family.loaders.read_year_json",
+                "italian_payroll_engine.family.loaders.read_year_json",
                 return_value={"year": 2026, "spouse": {}},
             ),
             pytest.raises(DataIntegrityError, match="not a valid family deduction"),
@@ -240,11 +240,11 @@ class TestResolveInpsAdditionalValidation:
         _clear_year_rules()
         with (
             patch(
-                "ccnl_engine.sector.loaders.read_tax_rules_raw",
+                "italian_payroll_engine.sector.loaders.read_tax_rules_raw",
                 return_value=_BAD_TAX_RAW,
             ),
             patch(
-                "ccnl_engine.sector.loaders.read_inps_rules_raw",
+                "italian_payroll_engine.sector.loaders.read_inps_rules_raw",
                 return_value=bad_inps_raw,
             ),
             pytest.raises(ValidationError, match="must not exceed"),
@@ -261,7 +261,7 @@ class TestLoadYearRulesIdentity:
         _clear_year_rules()
         with (
             patch(
-                "ccnl_engine.sector.loaders.read_tax_rules_raw",
+                "italian_payroll_engine.sector.loaders.read_tax_rules_raw",
                 return_value={"year": 9999, "sector": "terziario"},
             ),
             pytest.raises(DataIntegrityError, match="does not match requested year"),
@@ -274,7 +274,7 @@ class TestLoadYearRulesIdentity:
         _clear_year_rules()
         with (
             patch(
-                "ccnl_engine.sector.loaders.read_tax_rules_raw",
+                "italian_payroll_engine.sector.loaders.read_tax_rules_raw",
                 return_value={"year": 2026, "sector": "invalid"},
             ),
             pytest.raises(DataIntegrityError, match="does not match requested sector"),
@@ -287,11 +287,11 @@ class TestLoadYearRulesIdentity:
         _clear_year_rules()
         with (
             patch(
-                "ccnl_engine.sector.loaders.read_tax_rules_raw",
+                "italian_payroll_engine.sector.loaders.read_tax_rules_raw",
                 return_value={"year": 2026, "sector": "terziario"},
             ),
             patch(
-                "ccnl_engine.sector.loaders.read_inps_rules_raw",
+                "italian_payroll_engine.sector.loaders.read_inps_rules_raw",
                 return_value={"year": 9999, "sector": "terziario"},
             ),
             pytest.raises(DataIntegrityError, match="does not match requested year"),
@@ -304,11 +304,11 @@ class TestLoadYearRulesIdentity:
         _clear_year_rules()
         with (
             patch(
-                "ccnl_engine.sector.loaders.read_tax_rules_raw",
+                "italian_payroll_engine.sector.loaders.read_tax_rules_raw",
                 return_value={"year": 2026, "sector": "terziario"},
             ),
             patch(
-                "ccnl_engine.sector.loaders.read_inps_rules_raw",
+                "italian_payroll_engine.sector.loaders.read_inps_rules_raw",
                 return_value={"year": 2026, "sector": "invalid"},
             ),
             pytest.raises(DataIntegrityError, match="does not match requested sector"),

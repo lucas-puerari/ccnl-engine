@@ -5,11 +5,11 @@ comunale IRPEF (Art. 50 TUIR; Art. 1 D.Lgs. 360/1998), which share the
 marginal bracket structure.
 
 The deductions from gross IRPEF live in
-:mod:`~ccnl_engine.irpef.deduction.rules` (Art. 13 TUIR and the
+:mod:`~italian_payroll_engine.irpef.deduction.rules` (Art. 13 TUIR and the
 sterilizzazione of L. 199/2025) and
-:mod:`~ccnl_engine.family.services` (Art. 12 TUIR); the
+:mod:`~italian_payroll_engine.family.services` (Art. 12 TUIR); the
 credits (trattamento integrativo, ulteriore detrazione, somma esente) in
-:mod:`~ccnl_engine.tax_credit.rules`.
+:mod:`~italian_payroll_engine.tax_credit.rules`.
 """
 
 from __future__ import annotations
@@ -17,13 +17,13 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from ccnl_engine.sector.models import YearRules
-    from ccnl_engine.types import Bracket
+    from italian_payroll_engine.sector.models import YearRules
+    from italian_payroll_engine.types import Bracket
 
 _ZERO = Decimal(0)
 DAYS_IN_YEAR = 365  # "365 per l'intero anno": 730/2026 istruzioni, quadro C
@@ -118,7 +118,7 @@ def surtax_from_brackets(
     Args:
         taxable_income: IRPEF taxable base (gross annual minus employee INPS).
         brackets: Ordered sequence of
-            :class:`~ccnl_engine.surtax.table.models.SurtaxBracket`
+            :class:`~italian_payroll_engine.surtax.table.models.SurtaxBracket`
             entries; the last entry must have ``up_to=None``.
         exemption_threshold: Full-exemption threshold: if
             ``taxable_income <= exemption_threshold`` the surtax is zero.

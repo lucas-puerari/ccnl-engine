@@ -4,19 +4,22 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.pension_fund.inputs import PENSION_FEATURE
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.pension_fund.inputs import PENSION_FEATURE
 
 if TYPE_CHECKING:
     from datetime import date
     from decimal import Decimal
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.fund.models import EmployerFund
-    from ccnl_engine.pension_fund.inputs import (
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.validity.rules import (
+        TimeSeries,
+        ValidityPeriod,
+    )
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.fund.models import EmployerFund
+    from italian_payroll_engine.pension_fund.inputs import (
         PensionFundEnrolment,
     )
 

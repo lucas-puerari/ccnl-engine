@@ -7,19 +7,22 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import (
     Apprentice,
     FixedTerm,
     NaspiExclusion,
     Permanent,
     WorkerCategory,
 )
-from ccnl_engine.sickness.indemnity.loaders import load_sick_pay_rates
-from ccnl_engine.sickness.indemnity.services import fixed_term_rule, inps_cover
+from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
+from italian_payroll_engine.sickness.indemnity.services import (
+    fixed_term_rule,
+    inps_cover,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _FIXED = "inps/sick-pay-rates:fixed_term"
 _SEASONAL = "inps/sick-pay-rates:seasonal"

@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from datetime import date
 
-from ccnl_engine.provenance.ruleset.assurance.models import (
+from italian_payroll_engine.provenance.ruleset.assurance.models import (
     RulesetAssurance,
     RulesetKind,
 )
-from ccnl_engine.provenance.ruleset.models import (
+from italian_payroll_engine.provenance.ruleset.models import (
     RulesetIdentity,
     RulesetReadiness,
     SourceType,

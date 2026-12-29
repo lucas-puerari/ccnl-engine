@@ -45,17 +45,17 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.provenance.statute.rules import INCOME_TAX_CODE_FROM
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.provenance.statute.rules import INCOME_TAX_CODE_FROM
 
 if TYPE_CHECKING:
-    from ccnl_engine.irpef.net.rules import NetIrpef
-    from ccnl_engine.sector.models import YearRules
-    from ccnl_engine.tax_credit.foreign.inputs import ForeignTaxPaid
+    from italian_payroll_engine.irpef.net.rules import NetIrpef
+    from italian_payroll_engine.sector.models import YearRules
+    from italian_payroll_engine.tax_credit.foreign.inputs import ForeignTaxPaid
 
 __all__ = ["CAPABILITY", "ForeignCredit", "foreign_credit_rule", "foreign_tax_credit"]
 

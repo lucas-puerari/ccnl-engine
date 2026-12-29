@@ -7,7 +7,7 @@ agricoli at their own amount.  Part time takes the hourly minimum of
 D.Lgs. 81/2015 art. 11 c. 1 (par. 4: "58,13 euro x 6/40 = 8,72 euro").
 Tabella A of allegato 1 lists the minimum of each qualifica by sector.  The
 run side is what a run pays of its month and the result the contribution
-step reads (:mod:`~ccnl_engine.contribution.minimum_base.rules`).
+step reads (:mod:`~italian_payroll_engine.contribution.minimum_base.rules`).
 """
 
 from __future__ import annotations
@@ -18,15 +18,20 @@ from typing import TYPE_CHECKING, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.contribution.minimum_base.day.models import NO_ABSENCE, AbsentTime
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.types import PositiveCeiling
+from italian_payroll_engine.contribution.minimum_base.day.models import (
+    NO_ABSENCE,
+    AbsentTime,
+)
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.types import PositiveCeiling
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.contribution.minimum_base.results import MinimumBaseReason
+    from italian_payroll_engine.contribution.minimum_base.results import (
+        MinimumBaseReason,
+    )
 
 __all__ = [
     "HourlyMinimum",

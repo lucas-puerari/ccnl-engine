@@ -7,7 +7,8 @@ extends it to an apprenticeship ended otherwise than by the worker.  INPS
 circ. 44/2013 par. 1 leaves out resignations (but for just cause, of an
 apprentice too), mutual agreements and death, and par. 2 counts a shorter
 service in months, a month of at least 15 calendar days whole.  The
-cases the caller states (:class:`~ccnl_engine.employment.period.inputs.NaspiCase`)
+cases the caller states
+(:class:`~italian_payroll_engine.employment.period.inputs.NaspiCase`)
 owe it on a resignation in the maternity protection and on the mutual
 agreements of par. 1, and leave it out on the changes of contractor and
 site closures of c. 34; a collective dismissal takes the 82% of L.
@@ -22,22 +23,22 @@ from datetime import date, timedelta
 from decimal import ROUND_DOWN, Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme
-from ccnl_engine.employment.inputs import Apprentice, Permanent
-from ccnl_engine.employment.period.inputs import (
+from italian_payroll_engine.employment.apprentice.inputs import ApprenticeshipProgramme
+from italian_payroll_engine.employment.inputs import Apprentice, Permanent
+from italian_payroll_engine.employment.period.inputs import (
     CollectiveDismissal,
     NaspiCase,
     TerminationCause,
 )
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.termination.naspi.loaders import load_naspi_dismissal_rules
-from ccnl_engine.types import present
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.termination.naspi.loaders import load_naspi_dismissal_rules
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.inputs import Contract
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.provenance.source.rule.models import RuleProvenance
-    from ccnl_engine.termination.naspi.models import NaspiDismissalRules
+    from italian_payroll_engine.employment.inputs import Contract
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+    from italian_payroll_engine.termination.naspi.models import NaspiDismissalRules
 
 __all__ = [
     "case_inputs",

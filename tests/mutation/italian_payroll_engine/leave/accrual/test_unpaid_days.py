@@ -10,18 +10,28 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.events import AbsenceEvent, ParentalLeaveEvent, ParentalLeaveTaken
-from ccnl_engine.leave.accrual.credit.rules import month_credit, paid_month_credit
-from ccnl_engine.leave.accrual.models import AccrualFacts, MonthService
-from ccnl_engine.leave.accrual.rules import accrue_month
-from ccnl_engine.leave.balance.models import LeaveAccount
-from ccnl_engine.leave.models import LeaveRules
-from ccnl_engine.leave.permit.models import PermitHours, PermitRules
-from ccnl_engine.leave.types import LeaveBucket, MonthCredit
-from tests.knowledge.ccnl_engine.leave.unpaid_absence_cases import accrued, month
+from italian_payroll_engine.events import (
+    AbsenceEvent,
+    ParentalLeaveEvent,
+    ParentalLeaveTaken,
+)
+from italian_payroll_engine.leave.accrual.credit.rules import (
+    month_credit,
+    paid_month_credit,
+)
+from italian_payroll_engine.leave.accrual.models import AccrualFacts, MonthService
+from italian_payroll_engine.leave.accrual.rules import accrue_month
+from italian_payroll_engine.leave.balance.models import LeaveAccount
+from italian_payroll_engine.leave.models import LeaveRules
+from italian_payroll_engine.leave.permit.models import PermitHours, PermitRules
+from italian_payroll_engine.leave.types import LeaveBucket, MonthCredit
+from tests.knowledge.italian_payroll_engine.leave.unpaid_absence_cases import (
+    accrued,
+    month,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine.events import WorkEvent
 
 #: April 2026 with a suspended day, and the same month with six days unpaid.
 _FACTS = AccrualFacts(

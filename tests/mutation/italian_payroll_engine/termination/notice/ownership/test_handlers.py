@@ -9,16 +9,20 @@ from functools import partial
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.handlers import EventEffect
-from ccnl_engine.events import NoticeIndemnityEvent, TerminationTFREvent
-from ccnl_engine.inputs import TerminationCause, WorkerCategory
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.termination.notice.ownership import handlers
-from ccnl_engine.termination.notice.ownership.models import OwnershipChange
-from tests.knowledge.ccnl_engine.federmeccanica_cases import run as _run
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.handlers import EventEffect
+from italian_payroll_engine.events import NoticeIndemnityEvent, TerminationTFREvent
+from italian_payroll_engine.inputs import TerminationCause, WorkerCategory
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.termination.notice.ownership import handlers
+from italian_payroll_engine.termination.notice.ownership.models import OwnershipChange
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import run as _run
 
 _ACT = date(2026, 9, 10)
 _CHANGED = date(2026, 6, 12)

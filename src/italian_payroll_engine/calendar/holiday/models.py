@@ -8,7 +8,7 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = ["NationalHoliday", "NationalHolidays", "easter_sunday"]
 

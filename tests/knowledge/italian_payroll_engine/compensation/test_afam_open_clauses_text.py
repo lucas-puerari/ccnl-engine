@@ -11,8 +11,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.inputs import (
+from italian_payroll_engine import Employment
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     IndividualElement,
     NoPensionFund,
@@ -20,11 +20,14 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.sickness.models import SicknessEpisode
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
-from tests.knowledge.ccnl_engine.support import regular_period
-from tests.knowledge.ccnl_engine.termination.builders import length
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
+from tests.knowledge.italian_payroll_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.termination.builders import length
 
 pytestmark = pytest.mark.census("afam-aran")
 

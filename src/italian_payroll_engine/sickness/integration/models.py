@@ -6,28 +6,32 @@ from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.sickness.base.normal.types import CountedIndemnity
-from ccnl_engine.sickness.comporto.disability import DisabilityExtension
-from ccnl_engine.sickness.comporto.minimum import LastPeriodMinimum
-from ccnl_engine.sickness.comporto.models import (
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.sickness.base.normal.types import CountedIndemnity
+from italian_payroll_engine.sickness.comporto.disability import DisabilityExtension
+from italian_payroll_engine.sickness.comporto.minimum import LastPeriodMinimum
+from italian_payroll_engine.sickness.comporto.models import (
     ComportoBand,
     ComportoWindow,
     check_windows,
 )
-from ccnl_engine.sickness.event.models import EventPay, YearBandPay
-from ccnl_engine.sickness.holiday.models import SicknessHoliday
-from ccnl_engine.sickness.integration.band.models import SicknessDayBand
-from ccnl_engine.sickness.integration.condition.models import CarenzaByEvent
-from ccnl_engine.sickness.integration.contract.models import ContractShareComporto
-from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
-from ccnl_engine.sickness.integration.entitlement.models import SicknessEntitlement
-from ccnl_engine.sickness.integration.hourly import HourlyEmployerIntegration
-from ccnl_engine.sickness.integration.share import FixedTermDailyShare
-from ccnl_engine.sickness.integration.tier import SicknessTier
-from ccnl_engine.sickness.owed.models import OwedSickPay
-from ccnl_engine.sickness.short.models import ShortSicknessDeductions
+from italian_payroll_engine.sickness.event.models import EventPay, YearBandPay
+from italian_payroll_engine.sickness.holiday.models import SicknessHoliday
+from italian_payroll_engine.sickness.integration.band.models import SicknessDayBand
+from italian_payroll_engine.sickness.integration.condition.models import CarenzaByEvent
+from italian_payroll_engine.sickness.integration.contract.models import (
+    ContractShareComporto,
+)
+from italian_payroll_engine.sickness.integration.cumulation import SicknessCumulation
+from italian_payroll_engine.sickness.integration.entitlement.models import (
+    SicknessEntitlement,
+)
+from italian_payroll_engine.sickness.integration.hourly import HourlyEmployerIntegration
+from italian_payroll_engine.sickness.integration.share import FixedTermDailyShare
+from italian_payroll_engine.sickness.integration.tier import SicknessTier
+from italian_payroll_engine.sickness.owed.models import OwedSickPay
+from italian_payroll_engine.sickness.short.models import ShortSicknessDeductions
 
 _ONE = Decimal(1)
 #: The default comporto of one illness; another one is a rule of the episode.
@@ -157,7 +161,8 @@ class SicknessRules(BaseModel):
             permanent contracts (Tabacco art. 34: "l'impiegato con rapporto
             a tempo indeterminato"); the others keep the general rule.
         inps_regime: Id of the INPS indemnity regime of the workers of the
-            CCNL (:class:`~ccnl_engine.sickness.indemnity.models.SickPayRegime`),
+            CCNL
+            (:class:`~italian_payroll_engine.sickness.indemnity.models.SickPayRegime`),
             e.g. ``pubblici_esercizi`` (80% for the whole sickness);
             ``None`` for the general bands.
         daily_divisor_method: Daily quota of a sick day when not the

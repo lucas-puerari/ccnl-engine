@@ -4,13 +4,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.extra_month.offset.services import offset_terms, with_offset_issue
-from ccnl_engine.extra_month.settlement.services import settle_extra_months
+from italian_payroll_engine.extra_month.offset.services import (
+    offset_terms,
+    with_offset_issue,
+)
+from italian_payroll_engine.extra_month.settlement.services import settle_extra_months
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.extra_month.settlement.services import ExtraMonthSettlement
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.extra_month.settlement.services import (
+        ExtraMonthSettlement,
+    )
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["run_settlement"]
 
@@ -24,7 +29,7 @@ def run_settlement(
     fourteenth where the CCNL says so, and an unknown amount adds its
     missing-fact issue.  ``chains`` holds the pay of each settlement when
     a window is valued at other terms than the run (see
-    :func:`~ccnl_engine.period.context.request.window_terms.window_chains`).
+    :func:`~italian_payroll_engine.period.context.request.window_terms.window_chains`).
 
     Returns:
         The settlement of the run.

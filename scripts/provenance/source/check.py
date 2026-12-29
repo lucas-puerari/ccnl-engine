@@ -47,7 +47,7 @@ from scripts.provenance.rules import KNOWLEDGE_DIR
 #: Seconds before a request gives up.
 TIMEOUT: Final = 60
 #: Identifies the check to the publishers.
-USER_AGENT: Final = "ccnl-engine-source-check/1.0"
+USER_AGENT: Final = "italian-payroll-engine-source-check/1.0"
 
 #: Seconds between two requests to the same site.
 PAUSE: Final = 1.0

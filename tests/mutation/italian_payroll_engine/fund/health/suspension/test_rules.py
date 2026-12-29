@@ -16,10 +16,10 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.fund.health.default import CAPABILITY
-from ccnl_engine.fund.health.suspension.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.fund.health.default import CAPABILITY
+from italian_payroll_engine.fund.health.suspension.rules import (
     SUSPENDED,
     WELFARE_IN_LEAVE,
     suspend,
@@ -27,8 +27,8 @@ from ccnl_engine.fund.health.suspension.rules import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.fund.health.models import ContractualFund
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.period.context.services import RunContext
 
 _DAY = date(2026, 7, 1)
 

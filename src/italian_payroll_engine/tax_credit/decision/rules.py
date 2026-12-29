@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
@@ -13,8 +13,8 @@ if TYPE_CHECKING:
     from collections.abc import Mapping
     from decimal import Decimal
 
-    from ccnl_engine.sector.models import YearRules
-    from ccnl_engine.tax_credit.rules import CreditOutcome
+    from italian_payroll_engine.sector.models import YearRules
+    from italian_payroll_engine.tax_credit.rules import CreditOutcome
 
 
 def credit_decision(

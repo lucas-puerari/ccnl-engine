@@ -7,14 +7,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
-from ccnl_engine.leave.bank.services import accrue_banked, bank_premiums
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.working_time.inputs import OvertimeEvent, OvertimeKind
-from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
-from ccnl_engine.working_time.overtime.policies import resolve_overtime_rate
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
+from italian_payroll_engine.leave.bank.services import accrue_banked, bank_premiums
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.working_time.inputs import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
+from italian_payroll_engine.working_time.overtime.policies import resolve_overtime_rate
 
 _BANK = LeaveBucket.BANCA_ORE
 

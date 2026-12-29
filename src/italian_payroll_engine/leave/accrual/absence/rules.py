@@ -24,7 +24,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
 
-    from ccnl_engine.absence.inputs import AbsenceEvent
+    from italian_payroll_engine.absence.inputs import AbsenceEvent
 
 __all__ = ["MonthAbsences", "unpaid_absences", "working_days"]
 

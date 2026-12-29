@@ -41,7 +41,7 @@
         "section": "Art. 119"
       },
       "discriminant": "impiegati_seniority",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.leave_rules.entitlement_tiers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.leave_rules.entitlement_tiers",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -71,7 +71,7 @@
         "section": "Art. 110"
       },
       "discriminant": "operai_four_weeks",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.leave_rules.default_annual_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.leave_rules.default_annual_days",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -116,13 +116,13 @@
         "section": "Art. 73; Art. 105"
       },
       "discriminant": "absence_actual_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#work_rules.absence_rules",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_lavanderie[a day of July]",
-        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_lavanderie[all July but a day]",
-        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_lavanderie[a week of February]"
+        "tests/knowledge/italian_payroll_engine/absence/test_month_hours_text.py::test_lavanderie[a day of July]",
+        "tests/knowledge/italian_payroll_engine/absence/test_month_hours_text.py::test_lavanderie[all July but a day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_month_hours_text.py::test_lavanderie[a week of February]"
       ],
       "remediation": "Recheck the clause at the next renewal."
     },
@@ -150,7 +150,7 @@
         "section": "Art. 45, tabella disposizioni comuni"
       },
       "discriminant": "apprentice_duration_schedule",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → apprenticeship[].periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → apprenticeship[].periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -165,7 +165,7 @@
         "section": "Art. 45"
       },
       "discriminant": "apprentice_professional_periods",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → apprenticeship[].periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → apprenticeship[].periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -180,7 +180,7 @@
         "section": "TEM"
       },
       "discriminant": "b1_tranches_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -210,11 +210,11 @@
         "section": "Art. 73"
       },
       "discriminant": "hourly_divisor_173",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.hourly_divisor",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.hourly_divisor; verify variant conditions and collect exact variant test."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.hourly_divisor; verify variant conditions and collect exact variant test."
     },
     {
       "id": "base_salary_impiegati_qualification_floor",
@@ -270,11 +270,11 @@
         "section": "Allegato 7"
       },
       "discriminant": "operai_monthly_173",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.hourly_divisor",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.hourly_divisor; confirm all text values and collect a variant-specific pytest node."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.hourly_divisor; confirm all text values and collect a variant-specific pytest node."
     },
     {
       "id": "base_salary_operai_monthly_actual_hours",
@@ -300,11 +300,11 @@
         "section": "Allegato 1, tabella 2/B"
       },
       "discriminant": "sanitary_2025",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].base_salary / levels[].base_salary_by_subsector",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].base_salary / levels[].base_salary_by_subsector",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].base_salary / levels[].base_salary_by_subsector; confirm all text values and collect a variant-specific pytest node."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].base_salary / levels[].base_salary_by_subsector; confirm all text values and collect a variant-specific pytest node."
     },
     {
       "id": "base_salary_sanitary_60_percent_revenue",
@@ -360,11 +360,11 @@
         "section": "Allegato 1, tabella B"
       },
       "discriminant": "tourism_2025",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].base_salary / levels[].base_salary_by_subsector",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].base_salary / levels[].base_salary_by_subsector",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].base_salary / levels[].base_salary_by_subsector; confirm all text values and collect a variant-specific pytest node."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].base_salary / levels[].base_salary_by_subsector; confirm all text values and collect a variant-specific pytest node."
     },
     {
       "id": "base_salary_training_promotion_arrears",
@@ -630,11 +630,11 @@
         "section": "Art. 71"
       },
       "discriminant": "incentive_modulo",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].fixed_allowances",
       "calculation": "fixed_allowances",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].fixed_allowances; verify variant conditions and collect exact variant test."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].fixed_allowances; verify variant conditions and collect exact variant test."
     },
     {
       "id": "fixed_allowances_quadro_130",
@@ -645,11 +645,11 @@
         "section": "Art. 54"
       },
       "discriminant": "quadro_130",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].fixed_allowances",
       "calculation": "fixed_allowances",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].fixed_allowances; verify variant conditions and collect exact variant test."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].fixed_allowances; verify variant conditions and collect exact variant test."
     },
     {
       "id": "fixed_allowances_tourism_incentive",
@@ -660,11 +660,11 @@
         "section": "Allegato 1, tabella B"
       },
       "discriminant": "tourism_incentive",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].fixed_allowances",
       "calculation": "fixed_allowances",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].fixed_allowances; confirm all text values and collect a variant-specific pytest node."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].fixed_allowances; confirm all text values and collect a variant-specific pytest node."
     },
     {
       "id": "fixed_allowances_voluntary_demote_protection",
@@ -900,7 +900,7 @@
         "section": "Art. 67"
       },
       "discriminant": "night_22_06",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.supplement_bands[0]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.supplement_bands[0]",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
@@ -915,11 +915,11 @@
         "section": "Art. 67"
       },
       "discriminant": "shift_35",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.supplement_bands; verify variant conditions and collect exact variant test."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.supplement_bands; verify variant conditions and collect exact variant test."
     },
     {
       "id": "on_call_healthcare_company",
@@ -960,11 +960,11 @@
         "section": "Art. 67"
       },
       "discriminant": "night_holiday_75",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.overtime_bands; verify variant conditions and collect exact variant test."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.overtime_bands; verify variant conditions and collect exact variant test."
     },
     {
       "id": "overtime_night_weekday_50",
@@ -975,11 +975,11 @@
         "section": "Art. 67"
       },
       "discriminant": "night_weekday_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.overtime_bands; verify variant conditions and collect exact variant test."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.overtime_bands; verify variant conditions and collect exact variant test."
     },
     {
       "id": "overtime_shift_over_7h30",
@@ -1020,11 +1020,11 @@
         "section": "Art. 67"
       },
       "discriminant": "weekday_30_40",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.overtime_bands; verify variant conditions and collect exact variant test."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.overtime_bands; verify variant conditions and collect exact variant test."
     },
     {
       "id": "paid_leave_rol_sterilizzazione_2027",
@@ -1335,11 +1335,11 @@
         "section": "Art. 75"
       },
       "discriminant": "five_biennial_steps",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.seniority_increments",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.seniority_increments; verify variant conditions and collect exact variant test."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.seniority_increments; verify variant conditions and collect exact variant test."
     },
     {
       "id": "seniority_level_change_preservation",
@@ -1380,7 +1380,7 @@
         "section": "Art. 69"
       },
       "discriminant": "premium_1_05",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.supplement_bands[4]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.supplement_bands[4]",
       "calculation": "shift_work",
       "state": "unverified",
       "scenarios": [],
@@ -1395,11 +1395,11 @@
         "section": "Art. 45"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#work_rules.apprentice_sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#work_rules.apprentice_sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_lavanderie_sickness_text.py::test_quadri_and_apprentices"
+        "tests/knowledge/italian_payroll_engine/sickness/test_lavanderie_sickness_text.py::test_quadri_and_apprentices"
       ],
       "remediation": "Artt. 84, 112, 122 of 28 March 2023, unchanged in 2026. Recheck at the next renewal."
     },
@@ -1427,14 +1427,14 @@
         "section": "Art. 84"
       },
       "discriminant": "comporto_395_455",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_lavanderie_sickness_text.py::test_operai[day-395]",
-        "tests/knowledge/ccnl_engine/sickness/test_lavanderie_sickness_text.py::test_operai[day-396]",
-        "tests/knowledge/ccnl_engine/sickness/test_lavanderie_sickness_text.py::test_operai_serious_oncological_illness[day-455]",
-        "tests/knowledge/ccnl_engine/sickness/test_lavanderie_sickness_text.py::test_operai_serious_oncological_illness[day-456]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_lavanderie_sickness_text.py::test_operai[day-395]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_lavanderie_sickness_text.py::test_operai[day-396]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_lavanderie_sickness_text.py::test_operai_serious_oncological_illness[day-455]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_lavanderie_sickness_text.py::test_operai_serious_oncological_illness[day-456]"
       ],
       "remediation": "The 455 days for a serious illness (SicknessEpisode.serious_illness); the day hospital is not left out of them. Artt. 84, 112, 122 of 28 March 2023, unchanged in 2026. Recheck at the next renewal."
     },
@@ -1477,13 +1477,13 @@
         "section": "Art. 122"
       },
       "discriminant": "impiegati_four_months_full",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#work_rules.sickness_rules_by_category.impiegato",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#work_rules.sickness_rules_by_category.impiegato",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_lavanderie_sickness_text.py::test_impiegati_four_months_of_each_illness[day-1]",
-        "tests/knowledge/ccnl_engine/sickness/test_lavanderie_sickness_text.py::test_impiegati_four_months_of_each_illness[day-122]",
-        "tests/knowledge/ccnl_engine/sickness/test_lavanderie_sickness_text.py::test_impiegati_four_months_of_each_illness[day-123]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_lavanderie_sickness_text.py::test_impiegati_four_months_of_each_illness[day-1]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_lavanderie_sickness_text.py::test_impiegati_four_months_of_each_illness[day-122]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_lavanderie_sickness_text.py::test_impiegati_four_months_of_each_illness[day-123]"
       ],
       "remediation": "Artt. 84, 112, 122 of 28 March 2023, unchanged in 2026. Recheck at the next renewal."
     },
@@ -1496,12 +1496,12 @@
         "section": "Art. 112"
       },
       "discriminant": "operai_after_six_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_lavanderie_sickness_text.py::test_operai[day-181]",
-        "tests/knowledge/ccnl_engine/sickness/test_lavanderie_sickness_text.py::test_operai_serious_oncological_illness[day-181]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_lavanderie_sickness_text.py::test_operai[day-181]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_lavanderie_sickness_text.py::test_operai_serious_oncological_illness[day-181]"
       ],
       "remediation": "From day 181 of the illness, the day INPS stops paying a long illness; 100% for a serious illness (SicknessEpisode.serious_illness). Artt. 84, 112, 122 of 28 March 2023, unchanged in 2026. Recheck at the next renewal."
     },
@@ -1514,12 +1514,12 @@
         "section": "Art. 112"
       },
       "discriminant": "operai_days_1_180",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_lavanderie_sickness_text.py::test_operai[day-1]",
-        "tests/knowledge/ccnl_engine/sickness/test_lavanderie_sickness_text.py::test_operai[day-180]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_lavanderie_sickness_text.py::test_operai[day-1]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_lavanderie_sickness_text.py::test_operai[day-180]"
       ],
       "remediation": "Artt. 84, 112, 122 of 28 March 2023, unchanged in 2026. Recheck at the next renewal."
     },
@@ -1622,7 +1622,7 @@
         "section": "Art. 67"
       },
       "discriminant": "daytime_50_55",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.supplement_bands / overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.supplement_bands / overtime_bands",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -1652,7 +1652,7 @@
         "section": "Art. 118"
       },
       "discriminant": "impiegati_calendar",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.sunday_holidays.holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.sunday_holidays.holidays",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -1667,11 +1667,11 @@
         "section": "Art. 118"
       },
       "discriminant": "impiegati_coincidence_26",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.sunday_holidays; verify variant conditions and collect exact variant test."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.sunday_holidays; verify variant conditions and collect exact variant test."
     },
     {
       "id": "sunday_holiday_marriage_26th",
@@ -1697,11 +1697,11 @@
         "section": "Art. 109"
       },
       "discriminant": "operai_coincident_26",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.sunday_holidays; verify variant conditions and collect exact variant test."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.sunday_holidays; verify variant conditions and collect exact variant test."
     },
     {
       "id": "sunday_holiday_patron_double",
@@ -1742,11 +1742,11 @@
         "section": "Art. 104"
       },
       "discriminant": "life_cover_0_24",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_previmoda_text.py::test_lavanderie_in_the_month_after_the_joining"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_previmoda_text.py::test_lavanderie_in_the_month_after_the_joining"
       ],
       "remediation": "Recheck art. 104 at the next renewal. The employer rate of the bundle, 2.24%, holds the 0.24%; the exemption of an employer with an insurance of its own is not modelled."
     },
@@ -1759,11 +1759,11 @@
         "section": "Art. 102"
       },
       "discriminant": "matched_2",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_previmoda_text.py::test_lavanderie_in_the_month_after_the_joining"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_previmoda_text.py::test_lavanderie_in_the_month_after_the_joining"
       ],
       "remediation": "Recheck art. 102 at the next renewal: the ERN is read as the retribuzione di modulo; 2.10% of the employer from January 2028."
     },
@@ -1870,7 +1870,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_lavanderie_notice.py::test_the_b1_notice_by_category[impiegato-61-dismissal-length3-first_or_sixteenth]"
+        "tests/knowledge/italian_payroll_engine/termination/test_lavanderie_notice.py::test_the_b1_notice_by_category[impiegato-61-dismissal-length3-first_or_sixteenth]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -1883,11 +1883,11 @@
         "section": "Art. 124"
       },
       "discriminant": "impiegati_seniority_area",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.notice",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.notice; confirm all text values and collect a variant-specific pytest node."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.notice; confirm all text values and collect a variant-specific pytest node."
     },
     {
       "id": "termination_notice_operai_b1",
@@ -1902,7 +1902,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_lavanderie_notice.py::test_the_b1_notice_by_category[operaio-48-dismissal-length0-day_after]"
+        "tests/knowledge/italian_payroll_engine/termination/test_lavanderie_notice.py::test_the_b1_notice_by_category[operaio-48-dismissal-length0-day_after]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -1915,11 +1915,11 @@
         "section": "Art. 114"
       },
       "discriminant": "operai_seniority_area",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.notice",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.notice; confirm all text values and collect a variant-specific pytest node."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.notice; confirm all text values and collect a variant-specific pytest node."
     },
     {
       "id": "termination_notice_probation",
@@ -2020,7 +2020,7 @@
         "section": "Art. 120"
       },
       "discriminant": "impiegati_proration",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.accrual_rule_by_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.accrual_rule_by_category",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -2065,11 +2065,11 @@
         "section": "Art. 43"
       },
       "discriminant": "probation_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.additional_months / parameters.accrual_rule_by_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.additional_months / parameters.accrual_rule_by_category",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.additional_months / parameters.accrual_rule_by_category; verify variant conditions and collect exact variant test."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.additional_months / parameters.accrual_rule_by_category; verify variant conditions and collect exact variant test."
     },
     {
       "id": "time_bank_timely_48h_recovery",
@@ -2695,11 +2695,11 @@
         "section": "Art. 85"
       },
       "discriminant": "inail_net_100",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#work_rules.insured_absence.injury",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#work_rules.insured_absence.injury",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_net_pay_text.py::test_lavanderie"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_net_pay_text.py::test_lavanderie"
       ],
       "remediation": "Recheck art. 85 at the next renewal"
     },

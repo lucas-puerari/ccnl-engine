@@ -17,15 +17,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import ParentalLeaveEvent, ParentalLeaveTaken
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import ParentalLeaveEvent, ParentalLeaveTaken
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     Permanent,
     WeeklyHours,
     WorkerCategory,
     WorkPattern,
 )
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 
 @pytest.mark.census("commercio-confcommercio")

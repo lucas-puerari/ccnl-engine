@@ -21,9 +21,9 @@ from decimal import ROUND_DOWN, Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun, PeriodFacts
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine import PayrollRun, PeriodFacts
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     AbsenceEvent,
     DisabilityPermitEvent,
     LeaveBucket,
@@ -33,14 +33,14 @@ from ccnl_engine.events import (
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     Apprentice,
     ContributableHours,
     EmploymentPeriod,
     WeeklyHours,
     WorkPattern,
 )
-from tests.knowledge.ccnl_engine.portieri_cases import item, month
+from tests.knowledge.italian_payroll_engine.portieri_cases import item, month
 
 pytestmark = pytest.mark.census("portieri-fabbricati-confedilizia")
 

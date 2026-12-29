@@ -8,16 +8,18 @@ from datetime import date, datetime
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.compensation.second_level.inputs import check_second_level_elements
-from ccnl_engine.contribution.inail.types import InailCoverage
-from ccnl_engine.contribution.zone.models import AgriculturalZone
-from ccnl_engine.employer.headcount import Headcount
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.fund.health.stated.inputs import frozen_fund_rates
-from ccnl_engine.regime.models import EmployerActivity
-from ccnl_engine.types import FrozenDict
-from ccnl_engine.validators import (
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.compensation.second_level.inputs import (
+    check_second_level_elements,
+)
+from italian_payroll_engine.contribution.inail.types import InailCoverage
+from italian_payroll_engine.contribution.zone.models import AgriculturalZone
+from italian_payroll_engine.employer.headcount import Headcount
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.fund.health.stated.inputs import frozen_fund_rates
+from italian_payroll_engine.regime.models import EmployerActivity
+from italian_payroll_engine.types import FrozenDict
+from italian_payroll_engine.validators import (
     parse_enum,
     require_bool,
     require_date,
@@ -26,12 +28,12 @@ from ccnl_engine.validators import (
     require_int,
     require_str,
 )
-from ccnl_engine.working_time.supplement.employer.inputs import (
+from italian_payroll_engine.working_time.supplement.employer.inputs import (
     check_second_level_rates,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.employer.inputs import EmployerProfile
+    from italian_payroll_engine.employer.inputs import EmployerProfile
 
 __all__ = ["normalised_fields"]
 

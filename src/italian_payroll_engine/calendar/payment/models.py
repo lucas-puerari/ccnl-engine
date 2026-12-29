@@ -14,9 +14,9 @@ from dataclasses import dataclass
 from datetime import date
 from typing import final
 
-from ccnl_engine.calendar.tax_year.rules import TaxYearPolicy
-from ccnl_engine.run.models import PayrollRunId
-from ccnl_engine.validators import reject, require_date, require_instance
+from italian_payroll_engine.calendar.tax_year.rules import TaxYearPolicy
+from italian_payroll_engine.run.models import PayrollRunId
+from italian_payroll_engine.validators import reject, require_date, require_instance
 
 __all__ = ["PaymentId"]
 
@@ -78,7 +78,7 @@ class PaymentId:
         Returns:
             The typed identifier.  A ``text`` that is not a well-formed
             payment id raises
-            :class:`~ccnl_engine.errors.InvalidInputError`.
+            :class:`~italian_payroll_engine.errors.InvalidInputError`.
         """
         match = _PAYMENT_ID_PATTERN.fullmatch(text) if isinstance(text, str) else None
         if match is None:

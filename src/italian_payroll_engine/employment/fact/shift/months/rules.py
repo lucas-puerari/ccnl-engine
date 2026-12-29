@@ -4,15 +4,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.variable_pay.shift_average.rules import (
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.variable_pay.shift_average.rules import (
     extra_month_shift_pay,
     shift_months,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["shift_months_issues"]
 

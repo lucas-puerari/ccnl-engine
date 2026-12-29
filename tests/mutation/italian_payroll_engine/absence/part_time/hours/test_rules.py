@@ -8,17 +8,17 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.absence.part_time.hours.rules import (
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.part_time.hours.rules import (
     days_worked,
     hours_notices,
     own_week,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.inputs import WorkPattern
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.inputs import WorkPattern
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 _D = Decimal
 _WEEK = tuple(_D(h) for h in (7, 6, 5, 0, 1, 0, 0))

@@ -15,25 +15,29 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import WorkPattern
-from ccnl_engine.sickness.cumulation.doubling.rules import doubled_window_days
-from ccnl_engine.sickness.cumulation.exclusions import excluded_days
-from ccnl_engine.sickness.cumulation.limits import counter
-from ccnl_engine.sickness.cumulation.vertical.models import (
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import WorkPattern
+from italian_payroll_engine.sickness.cumulation.doubling.rules import (
+    doubled_window_days,
+)
+from italian_payroll_engine.sickness.cumulation.exclusions import excluded_days
+from italian_payroll_engine.sickness.cumulation.limits import counter
+from italian_payroll_engine.sickness.cumulation.vertical.models import (
     VerticalLimits,
     VerticalWeek,
 )
-from ccnl_engine.sickness.cumulation.vertical.rules import (
+from italian_payroll_engine.sickness.cumulation.vertical.rules import (
     counts_agreed_days,
     with_vertical_limits,
 )
-from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
+    from italian_payroll_engine.sickness.integration.cumulation import (
+        SicknessCumulation,
+    )
 
 
 def _cumulation() -> SicknessCumulation:

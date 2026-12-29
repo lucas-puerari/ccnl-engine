@@ -1,24 +1,28 @@
 """Defaults of the leaves, a recall, a flexible week and two permits.
 
-The fields of :class:`~ccnl_engine.events.PaternityLeaveEvent`,
-:class:`~ccnl_engine.events.GenderViolenceLeaveEvent`,
-:class:`~ccnl_engine.events.FlexibilityWeekEvent`,
-:class:`~ccnl_engine.events.MilitaryRecallEvent`,
-:class:`~ccnl_engine.events.PollingDutyEvent` and
-:class:`~ccnl_engine.events.StudyPermitEvent`, and the two of
-:class:`~ccnl_engine.events.AbsenceEvent` on the sickness of a child.
+The fields of :class:`~italian_payroll_engine.events.PaternityLeaveEvent`,
+:class:`~italian_payroll_engine.events.GenderViolenceLeaveEvent`,
+:class:`~italian_payroll_engine.events.FlexibilityWeekEvent`,
+:class:`~italian_payroll_engine.events.MilitaryRecallEvent`,
+:class:`~italian_payroll_engine.events.PollingDutyEvent` and
+:class:`~italian_payroll_engine.events.StudyPermitEvent`, and the two of
+:class:`~italian_payroll_engine.events.AbsenceEvent` on the sickness of a child.
 """
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.default.models import FactEnforcement, absence_is_fact, requires_fact
+from italian_payroll_engine.default.models import (
+    FactEnforcement,
+    absence_is_fact,
+    requires_fact,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.default.models import FieldDefault
+    from italian_payroll_engine.default.models import FieldDefault
 
 __all__ = ["LEAVE_DEFAULTS"]
 

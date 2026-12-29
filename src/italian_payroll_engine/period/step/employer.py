@@ -5,12 +5,12 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.inail.services import inail_premium
-from ccnl_engine.period.step.services import RunEvents
+from italian_payroll_engine.contribution.inail.services import inail_premium
+from italian_payroll_engine.period.step.services import RunEvents
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.step.services import RunAmounts
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.step.services import RunAmounts
 
 __all__ = ["run_employer_charges"]
 

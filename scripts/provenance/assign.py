@@ -41,12 +41,12 @@ from typing import Any, Final
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from ccnl_engine.provenance.ruleset.models import source_hash
+from italian_payroll_engine.provenance.ruleset.models import source_hash
 from scripts.provenance.fiscal.rules import FISCAL_RECORDS
 from scripts.provenance.label.check import has_citation
 
 KNOWLEDGE: Final = (
-    Path(__file__).resolve().parents[2] / "src" / "ccnl_engine" / "knowledge"
+    Path(__file__).resolve().parents[2] / "src" / "italian_payroll_engine" / "knowledge"
 )
 _ASSUMED_EXTRA_MONTHS: Final = (
     "Number of monthly payments read from the contract file; no clause is cited for it."

@@ -26,14 +26,14 @@ from decimal import Decimal
 from itertools import takewhile
 from typing import TYPE_CHECKING
 
-from ccnl_engine.working_time.event_kinds import OvertimeKind
-from ccnl_engine.working_time.overtime.day.rules import COUNTED
+from italian_payroll_engine.working_time.event_kinds import OvertimeKind
+from italian_payroll_engine.working_time.overtime.day.rules import COUNTED
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.event.facade import OvertimeEvent
-    from ccnl_engine.working_time.overtime.day.rules import DayEvents
+    from italian_payroll_engine.event.facade import OvertimeEvent
+    from italian_payroll_engine.working_time.overtime.day.rules import DayEvents
 
 __all__ = ["earlier_hours_unknown", "extra_hours_before"]
 

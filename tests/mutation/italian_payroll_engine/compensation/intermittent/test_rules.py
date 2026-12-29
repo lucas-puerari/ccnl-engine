@@ -12,20 +12,23 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.hourly.base import percentage_base
-from ccnl_engine.compensation.hourly.models import HourlyPay, PercentageSettlement
-from ccnl_engine.compensation.intermittent.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.hourly.base import percentage_base
+from italian_payroll_engine.compensation.hourly.models import (
+    HourlyPay,
+    PercentageSettlement,
+)
+from italian_payroll_engine.compensation.intermittent.rules import (
     intermittent_clause,
     with_intermittent_pay,
     yearly_payments,
 )
-from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 _ROLE = frozenset({"lavoro_intermittente"})
 _MARCH = date(2026, 3, 1)

@@ -1,6 +1,7 @@
 """CCNL sick pay counted over the sickness of several episodes.
 
-A CCNL with a :class:`~ccnl_engine.sickness.integration.cumulation.SicknessCumulation`
+A CCNL with a
+:class:`~italian_payroll_engine.sickness.integration.cumulation.SicknessCumulation`
 (Federmeccanica, Sez. IV Tit. VI Art. 2) counts, for each sick day:
 
 - the treatment chain: the sick days of the episode and of the earlier
@@ -17,7 +18,7 @@ A CCNL with a :class:`~ccnl_engine.sickness.integration.cumulation.SicknessCumul
 
 The band is the one of the first day of the episode; what the days before
 :attr:`SicknessWorker.known_from` could change is reported by
-:mod:`~ccnl_engine.sickness.cumulation.results`.
+:mod:`~italian_payroll_engine.sickness.cumulation.results`.
 """
 
 from __future__ import annotations
@@ -28,22 +29,29 @@ from decimal import Decimal
 from functools import cached_property
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.cumulation import events, term
-from ccnl_engine.sickness.cumulation import extended as ext
-from ccnl_engine.sickness.cumulation import limits as lim
-from ccnl_engine.sickness.cumulation.exclusions import excluded_days
-from ccnl_engine.sickness.cumulation.restart import (
+from italian_payroll_engine.sickness.cumulation import events, term
+from italian_payroll_engine.sickness.cumulation import extended as ext
+from italian_payroll_engine.sickness.cumulation import limits as lim
+from italian_payroll_engine.sickness.cumulation.exclusions import excluded_days
+from italian_payroll_engine.sickness.cumulation.restart import (
     chain_after_restart,
     restart_day,
 )
-from ccnl_engine.sickness.cumulation.worker import ShortAbsence, SicknessWorker
-from ccnl_engine.sickness.window.rules import window_start
+from italian_payroll_engine.sickness.cumulation.worker import (
+    ShortAbsence,
+    SicknessWorker,
+)
+from italian_payroll_engine.sickness.window.rules import window_start
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
-    from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
-    from ccnl_engine.sickness.integration.models import SicknessRules
-    from ccnl_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.integration.band.models import (
+        SicknessSeniorityBand,
+    )
+    from italian_payroll_engine.sickness.integration.cumulation import (
+        SicknessCumulation,
+    )
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.sickness.models import SicknessEpisode
 
 __all__ = [
     "CcnlDay",
@@ -133,7 +141,7 @@ class CumulativeTreatment:
 
         Returns:
             The chain's earlier days plus the episode's, measured as every
-            count of the cumulation (:func:`~ccnl_engine.sickness.cumulation.
+            count of the cumulation (:func:`~italian_payroll_engine.sickness.cumulation.
             limits.counter`) and at most the sick days of the band's own
             ``window_days``; a window's sick days without a chain.
         """

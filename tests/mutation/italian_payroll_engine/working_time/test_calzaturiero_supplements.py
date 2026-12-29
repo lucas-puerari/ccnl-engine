@@ -18,7 +18,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -27,11 +27,11 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.event.facade import NightShiftEvent, ShiftWorkEvent
-from ccnl_engine.events import OvertimeEvent
-from ccnl_engine.inputs import Permanent, WeeklyHours
-from ccnl_engine.working_time.inputs import ShiftKind
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.event.facade import NightShiftEvent, ShiftWorkEvent
+from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.inputs import Permanent, WeeklyHours
+from italian_payroll_engine.working_time.inputs import ShiftKind
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 _DAY = date(2026, 3, 10)
 _EIGHT = Decimal(8)

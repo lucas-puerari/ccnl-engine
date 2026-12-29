@@ -6,20 +6,24 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.employment.rest_day.inputs import Weekday
-from ccnl_engine.event.facade import OvertimeEvent, OvertimeKind, ShiftWorkEvent
-from ccnl_engine.working_time.event_kinds import ShiftKind
-from ccnl_engine.working_time.models import WorkKind
-from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
-from ccnl_engine.working_time.overtime.policies import resolve_overtime_rate
-from ccnl_engine.working_time.overtime.tier.policies import exception_notices
-from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
+from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.event.facade import (
+    OvertimeEvent,
+    OvertimeKind,
+    ShiftWorkEvent,
+)
+from italian_payroll_engine.working_time.event_kinds import ShiftKind
+from italian_payroll_engine.working_time.models import WorkKind
+from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
+from italian_payroll_engine.working_time.overtime.policies import resolve_overtime_rate
+from italian_payroll_engine.working_time.overtime.tier.policies import exception_notices
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
 
 _BANDS = CCNLOvertimeBands.of(load_ccnl("metalmeccanico-federmeccanica"), 2026)
 _EVENT = OvertimeEvent(

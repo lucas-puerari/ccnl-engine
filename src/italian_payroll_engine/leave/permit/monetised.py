@@ -19,24 +19,24 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.element.indemnity import in_tfr, outside_tfr
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.extra_month.settlement.services import ExtraMonthSettlement
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.facade import FixedAllowanceEarning
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.compensation.element.indemnity import in_tfr, outside_tfr
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.extra_month.settlement.services import ExtraMonthSettlement
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.facade import FixedAllowanceEarning
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import (
     _apply_extra_month_policy,
     _make_entry,
     _require_resolution,
     _treatment_from_resolution,
 )
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.leave.permit.supplements import PermitExtraHours
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.leave.permit.supplements import PermitExtraHours
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["monetised_permit_payment"]
 

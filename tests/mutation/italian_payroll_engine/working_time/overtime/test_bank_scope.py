@@ -14,7 +14,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -23,13 +23,13 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.fixed_term.inputs import NaspiExclusion
-from ccnl_engine.employment.rest_day.inputs import Weekday
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.events import OvertimeEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fixed_term.inputs import NaspiExclusion
+from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     NoPensionFund,
@@ -37,7 +37,7 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
+from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
 
 _HIRED = date(2026, 6, 1)
 _FIPE = "pubblici-esercizi-fipe-angem"

@@ -1,10 +1,10 @@
 """Rewrite one element of a provincial table into the model a pay path reads.
 
 An hourly or monthly allowance becomes an
-:class:`~ccnl_engine.compensation.models.Allowance` of the level, a daily
+:class:`~italian_payroll_engine.compensation.models.Allowance` of the level, a daily
 allowance a
-:class:`~ccnl_engine.compensation.presence.models.DailyPresenceAllowance`,
-a fund rate a :class:`~ccnl_engine.fund.health.models.ContractualFund`.
+:class:`~italian_payroll_engine.compensation.presence.models.DailyPresenceAllowance`,
+a fund rate a :class:`~italian_payroll_engine.fund.health.models.ContractualFund`.
 The share of an allowance the employer states owed
 (``EmployerProfile.territorial_shares``) scales its amounts.
 """
@@ -14,21 +14,21 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import (
+from italian_payroll_engine.agreement.validity.rules import (
     SalaryGapKind,
     TimeSeries,
     ValidityPeriod,
 )
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.compensation.presence.models import DailyPresenceAllowance
-from ccnl_engine.fund.health.models import ContractualFund, FundAmount
-from ccnl_engine.territorial.absence import less_absences
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.compensation.presence.models import DailyPresenceAllowance
+from italian_payroll_engine.fund.health.models import ContractualFund, FundAmount
+from italian_payroll_engine.territorial.absence import less_absences
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
-    from ccnl_engine.territorial.models import TerritorialElement
+    from italian_payroll_engine.territorial.models import TerritorialElement
 
 __all__ = [
     "allowance_of",

@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -25,21 +25,21 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.fact.hours.inputs import ContributableHours
-from ccnl_engine.employment.fact.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
+from italian_payroll_engine.employment.fact.inputs import (
     WeeklyHours,
 )
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.inputs import EmploymentPeriod, Permanent
-from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
-from ccnl_engine.termination.notice.selection import _unstated
-from ccnl_engine.withholding.agent.rules import NOT_WITHHOLDING_AGENT
-from tests.mutation.ccnl_engine.termination.notice.test_worker import _terms
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.inputs import EmploymentPeriod, Permanent
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
+from italian_payroll_engine.termination.notice.selection import _unstated
+from italian_payroll_engine.withholding.agent.rules import NOT_WITHHOLDING_AGENT
+from tests.mutation.italian_payroll_engine.termination.notice.test_worker import _terms
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
 _NON = "lavoro-domestico-non-convivente"

@@ -28,10 +28,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.coverage.models import CCNLWorkRules
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import OvertimeEvent, OvertimeKind
-from tests.knowledge.ccnl_engine.turismo_cases import MAIN, SMALL, amount, run
+from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import OvertimeEvent, OvertimeKind
+from tests.knowledge.italian_payroll_engine.turismo_cases import (
+    MAIN,
+    SMALL,
+    amount,
+    run,
+)
 
 
 def _work() -> CCNLWorkRules:

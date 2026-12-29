@@ -12,22 +12,22 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine import (
-    CcnlEngineError,
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
     PayrollEngine,
+    PayrollEngineError,
     PayrollRun,
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.catalog import RulesetKind
-from ccnl_engine.inputs import Permanent
-from ccnl_engine.period.repositories import (
+from italian_payroll_engine.catalog import RulesetKind
+from italian_payroll_engine.inputs import Permanent
+from italian_payroll_engine.period.repositories import (
     BundledKnowledgeRepository,
 )
-from ccnl_engine.results import BlockerCode
+from italian_payroll_engine.results import BlockerCode
 
 type Pair = tuple[PeriodResult, PeriodResult]
 
@@ -44,7 +44,7 @@ def _june(engine: PayrollEngine, slug: str, level: str) -> PeriodResult | None:
                 employer=EmployerProfile(headcount=Headcount(50)),
             )
         )
-    except (CcnlEngineError, ValueError):
+    except (PayrollEngineError, ValueError):
         return None
 
 

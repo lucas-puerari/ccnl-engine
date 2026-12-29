@@ -15,7 +15,7 @@ from enum import StrEnum
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.pay_item.models import PayItem
+    from italian_payroll_engine.pay_item.models import PayItem
 
 __all__ = ["VoceSide", "VoceUnit", "measure", "side", "unit", "unit_rate", "voce_code"]
 

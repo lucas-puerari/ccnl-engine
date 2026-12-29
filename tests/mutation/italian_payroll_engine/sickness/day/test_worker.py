@@ -12,10 +12,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.sickness.cumulation.rules import CcnlDay
-from ccnl_engine.sickness.day.worker import part_lost, rate_below_inps, worker_rate
-from ccnl_engine.sickness.event.models import YearBandPay
-from ccnl_engine.sickness.integration.models import SicknessRules
+from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
+from italian_payroll_engine.sickness.day.worker import (
+    part_lost,
+    rate_below_inps,
+    worker_rate,
+)
+from italian_payroll_engine.sickness.event.models import YearBandPay
+from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 _ZERO = Decimal(0)
 _HALF = Decimal("0.5")

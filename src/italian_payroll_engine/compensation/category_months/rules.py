@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.employment.category.models import WorkerCategory
 
 __all__ = ["subsector_months", "with_category_months"]
 

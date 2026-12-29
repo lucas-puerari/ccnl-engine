@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
 
 if TYPE_CHECKING:
-    from ccnl_engine.employer.inputs import EmployerProfile
-    from ccnl_engine.leave.deadline.models import PermitDeadline
-    from ccnl_engine.leave.models import LeaveRules
-    from ccnl_engine.run.types import PeriodId
+    from italian_payroll_engine.employer.inputs import EmployerProfile
+    from italian_payroll_engine.leave.deadline.models import PermitDeadline
+    from italian_payroll_engine.leave.models import LeaveRules
+    from italian_payroll_engine.run.types import PeriodId
 
 __all__ = [
     "PERMIT_CARRYOVER_UNKNOWN",

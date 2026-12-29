@@ -7,12 +7,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.compensation.individual.inputs import (
+from italian_payroll_engine.compensation.individual.inputs import (
     IndividualElement,
     check_individual_elements,
 )
-from ccnl_engine.employment.inputs import Employment, Permanent
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.employment.inputs import Employment, Permanent
+from italian_payroll_engine.errors import InvalidInputError
 
 
 def test_defaults_pay_every_month_and_enter_the_tfr() -> None:

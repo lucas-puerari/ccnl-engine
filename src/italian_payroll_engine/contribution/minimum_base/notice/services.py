@@ -10,19 +10,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.contribution.minimum_base.results import MinimumBaseReason
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.contribution.minimum_base.results import MinimumBaseReason
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.contribution.minimum_base.results import MinimumBase
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.contribution.minimum_base.results import MinimumBase
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = [
     "DAYS_CODE",

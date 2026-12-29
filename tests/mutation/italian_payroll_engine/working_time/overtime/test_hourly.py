@@ -14,22 +14,22 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.event.facade import OvertimeEvent
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
-from ccnl_engine.working_time.overtime.hourly import hourly_paid
-from ccnl_engine.working_time.overtime.policies import OvertimeRate
-from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.event.facade import OvertimeEvent
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.overtime.hourly import hourly_paid
+from italian_payroll_engine.working_time.overtime.policies import OvertimeRate
+from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.working_time.hourly.base import HourlyBase
-    from ccnl_engine.working_time.models import OvertimeBand
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.working_time.hourly.base import HourlyBase
+    from italian_payroll_engine.working_time.models import OvertimeBand
 
 _DAY = date(2026, 3, 10)
 _FIELD = "OvertimeEvent.hourly_rate"

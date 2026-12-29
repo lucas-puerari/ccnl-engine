@@ -14,7 +14,7 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 _REGISTRY = (
     ("metalmeccanico-federmeccanica", "C011", date(2025, 11, 22), date(2028, 6, 30)),

@@ -28,7 +28,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -37,20 +37,23 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.employment.period.causes import TerminationCause
-from ccnl_engine.events import AbsenceEvent, PollingDutyEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.employment.period.causes import TerminationCause
+from italian_payroll_engine.events import AbsenceEvent, PollingDutyEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
     WorkerCategory,
 )
-from ccnl_engine.personal_withholding.inputs import (
+from italian_payroll_engine.personal_withholding.inputs import (
     PersonalWithholding,
     PersonalWithholdingKind,
 )
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
-from tests.knowledge.ccnl_engine.termination.builders import Leaver, terminate
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.termination.builders import (
+    Leaver,
+    terminate,
+)
 
 pytestmark = pytest.mark.census("terziario-confesercenti")
 

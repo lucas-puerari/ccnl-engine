@@ -6,8 +6,11 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.absence.paid import AbsenceReason, PaidShare
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from italian_payroll_engine.absence.paid import AbsenceReason, PaidShare
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 
 def test_paid_reason_cannot_accrue_unpaid_tfr() -> None:

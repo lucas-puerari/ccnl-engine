@@ -17,34 +17,34 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.posting.services import post_lines
-from ccnl_engine.absence.insured.weather.farm.rules import (
+from italian_payroll_engine.absence.insured.posting.services import post_lines
+from italian_payroll_engine.absence.insured.weather.farm.rules import (
     contractual_wage,
     day_share,
     days_possible_before,
     farm_pay,
     paid_by_inps,
 )
-from ccnl_engine.absence.insured.weather.inputs import FEATURE
-from ccnl_engine.absence.payer.models import DayCover
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.absence.insured.weather.inputs import FEATURE
+from italian_payroll_engine.absence.payer.models import DayCover
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.absence.insured.weather.farm.models import (
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.absence.insured.weather.farm.models import (
         FarmGuarantee,
         FarmStopRules,
     )
-    from ccnl_engine.absence.insured.weather.farm.rules import FarmPay
-    from ccnl_engine.absence.insured.weather.inputs import WeatherStopEvent
-    from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
+    from italian_payroll_engine.absence.insured.weather.farm.rules import FarmPay
+    from italian_payroll_engine.absence.insured.weather.inputs import WeatherStopEvent
+    from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
 
 __all__ = ["DAYS_UNKNOWN", "PAY_BEFORE_UNKNOWN", "REQUIREMENT", "farm_stop"]
 

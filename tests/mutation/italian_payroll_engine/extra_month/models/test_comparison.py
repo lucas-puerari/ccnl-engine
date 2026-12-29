@@ -6,16 +6,16 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.compensation.models import AccrualComparison
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.extra_month.models import (
+from italian_payroll_engine.compensation.models import AccrualComparison
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.extra_month.models import (
     DEFAULT_ACCRUAL_RULE_ID,
     DEFAULT_MONTH_ACCRUAL_RULE,
     ExtraMonthAccrual,
     MonthAccrualRule,
     partial_months,
 )
-from ccnl_engine.extra_month.schedule.models import (
+from italian_payroll_engine.extra_month.schedule.models import (
     ExtraMonthKind,
     ExtraMonthSchedule,
 )

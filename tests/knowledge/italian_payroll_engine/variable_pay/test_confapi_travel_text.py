@@ -12,10 +12,10 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.events import TravelAllowanceEvent
-from ccnl_engine.inputs import Apprentice
-from tests.knowledge.ccnl_engine.confapi_cases import run
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
+from italian_payroll_engine.events import TravelAllowanceEvent
+from italian_payroll_engine.inputs import Apprentice
+from tests.knowledge.italian_payroll_engine.confapi_cases import run
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid
 
 pytestmark = pytest.mark.census("metalmeccanico-confapi")
 

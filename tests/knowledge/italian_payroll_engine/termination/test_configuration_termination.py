@@ -25,9 +25,9 @@ from datetime import date
 from decimal import ROUND_DOWN, ROUND_HALF_UP, Decimal
 from functools import cache
 
-from ccnl_engine import CompetenceYearResult, PayrollEngine, PeriodResult
-from ccnl_engine.inputs import EmploymentPeriod, NaspiCase, TerminationCause
-from tests.knowledge.ccnl_engine.builders_configuration import (
+from italian_payroll_engine import CompetenceYearResult, PayrollEngine, PeriodResult
+from italian_payroll_engine.inputs import EmploymentPeriod, NaspiCase, TerminationCause
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
     HIRED,
     commercio_l4,
     year,

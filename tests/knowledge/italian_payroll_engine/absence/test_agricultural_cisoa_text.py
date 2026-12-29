@@ -24,10 +24,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import WeatherStopDay, WeatherStopEvent
-from ccnl_engine.inputs import EmploymentPeriod
-from tests.knowledge.ccnl_engine.employment.agri_builders import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import WeatherStopDay, WeatherStopEvent
+from italian_payroll_engine.inputs import EmploymentPeriod
+from tests.knowledge.italian_payroll_engine.employment.agri_builders import (
     PART_TIME,
     agri_run,
     otd_run,
@@ -36,7 +36,7 @@ from tests.knowledge.ccnl_engine.employment.agri_builders import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = pytest.mark.census("operai-agricoli-florovivaisti")
 

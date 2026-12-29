@@ -3,9 +3,9 @@
 The assessment is fail-closed.  The capability report holds, besides the
 gaps of the capabilities that apply, the capabilities required in every run
 whose applicability fact was left to its default and that no decision of
-the run ruled out (:mod:`~ccnl_engine.capability.requirement.rules`): a
+the run ruled out (:mod:`~italian_payroll_engine.capability.requirement.rules`): a
 default never decides a capability.  Each such requirement and each recorded condition
-is one :class:`~ccnl_engine.assurance.models.ResultBlocker`:
+is one :class:`~italian_payroll_engine.assurance.models.ResultBlocker`:
 
 - an issue, whatever its status: ``missing_fact`` when it names the fact,
   ``missing_rule`` when its cause is a rule the bundle or the engine lacks,
@@ -30,7 +30,8 @@ is one :class:`~ccnl_engine.assurance.models.ResultBlocker`:
   current for that run, whatever the installed bundle says.
 
 A cause is reported once.  A missing fact keeps its key of
-:data:`~ccnl_engine.decision.fact.models.PUBLIC_FACTS` as detail, names its public
+:data:`~italian_payroll_engine.decision.fact.models.PUBLIC_FACTS` as detail, names its
+public
 field (``Employment.seniority``) in the remediation and the capability it
 leaves open as feature; the other blockers of that capability (its decision that is not
 final, its gap) follow from the fact and are not repeated.  Likewise an
@@ -48,8 +49,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.assurance.blocker.rules import REVIEW_OVERDUE, blocker
-from ccnl_engine.assurance.models import (
+from italian_payroll_engine.assurance.blocker.rules import REVIEW_OVERDUE, blocker
+from italian_payroll_engine.assurance.models import (
     BlockerCode,
     CoverageStatus,
     EvidenceStatus,
@@ -57,19 +58,21 @@ from ccnl_engine.assurance.models import (
     ResultBlocker,
     decide_payability,
 )
-from ccnl_engine.assurance.policies import EngineMode
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.assurance.policies import EngineMode
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 
 if TYPE_CHECKING:
     import datetime as dt
 
-    from ccnl_engine.capability.results import CapabilityReport
-    from ccnl_engine.decision.models import (
+    from italian_payroll_engine.capability.results import CapabilityReport
+    from italian_payroll_engine.decision.models import (
         CalculationDecision,
         CalculationIssue,
     )
-    from ccnl_engine.limitation.models import ModelLimitation
-    from ccnl_engine.provenance.ruleset.assurance.models import RulesetAssurance
+    from italian_payroll_engine.limitation.models import ModelLimitation
+    from italian_payroll_engine.provenance.ruleset.assurance.models import (
+        RulesetAssurance,
+    )
 
 __all__ = ["assess", "assess_nothing_computed"]
 

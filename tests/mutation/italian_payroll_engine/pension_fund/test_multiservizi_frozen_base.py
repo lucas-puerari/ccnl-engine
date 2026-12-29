@@ -9,7 +9,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -17,9 +17,9 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     PensionFundEnrolment,
     Permanent,
@@ -27,9 +27,9 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.pension_fund.models import ComplementaryPensionRules
-from ccnl_engine.pension_fund.rules import resolve_terms
-from ccnl_engine.results import AccountKind
+from italian_payroll_engine.pension_fund.models import ComplementaryPensionRules
+from italian_payroll_engine.pension_fund.rules import resolve_terms
+from italian_payroll_engine.results import AccountKind
 
 _HIRED = date(2025, 1, 1)
 

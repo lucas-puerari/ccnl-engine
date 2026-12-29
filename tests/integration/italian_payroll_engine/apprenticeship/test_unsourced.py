@@ -15,11 +15,11 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.errors import OutOfScopeError
-from ccnl_engine.inputs import Apprentice, EmploymentPeriod, NoPensionFund
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine import Employment
+from italian_payroll_engine.errors import OutOfScopeError
+from italian_payroll_engine.inputs import Apprentice, EmploymentPeriod, NoPensionFund
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 _CCNL = "farmacie-municipalizzate-assofarm"
 

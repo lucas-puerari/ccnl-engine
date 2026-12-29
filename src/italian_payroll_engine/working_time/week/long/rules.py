@@ -11,14 +11,14 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.compensation.allowance.models import Allowance
-from ccnl_engine.working_time.week.long.models import LONG_WEEK_RATE
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.compensation.allowance.models import Allowance
+from italian_payroll_engine.working_time.week.long.models import LONG_WEEK_RATE
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.working_time.models import OvertimeBand
-    from ccnl_engine.working_time.week.long.models import LongWeekRate
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.working_time.models import OvertimeBand
+    from italian_payroll_engine.working_time.week.long.models import LongWeekRate
 
 __all__ = ["long_week_bands", "with_role_rate"]
 

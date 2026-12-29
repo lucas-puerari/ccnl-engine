@@ -15,7 +15,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 _LEVELS = ("A", "B", "1", "2", "3", "4", "5", "6s", "6", "7")
 _TABLE = {

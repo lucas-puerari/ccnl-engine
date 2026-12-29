@@ -8,7 +8,7 @@ from datetime import date
 from decimal import Decimal
 from enum import Enum
 
-from ccnl_engine.validators import (
+from italian_payroll_engine.validators import (
     reject,
     require_decimal,
     require_int,
@@ -52,7 +52,7 @@ class ExtraMonthKind(Enum):
     """Typed kind for an extra contractual month.
 
     Used by :class:`ExtraMonthSchedule` and :class:`PayrollSchedule` to
-    determine which :class:`~ccnl_engine.run.models.PayrollRun`
+    determine which :class:`~italian_payroll_engine.run.models.PayrollRun`
     factory to call.  Do not infer the kind from the human-readable name.
     """
 

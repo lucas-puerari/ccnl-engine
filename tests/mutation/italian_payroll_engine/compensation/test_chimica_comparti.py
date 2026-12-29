@@ -6,7 +6,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -15,12 +15,12 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.catalog.services import list_levels
-from ccnl_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
-from ccnl_engine.limitation.scope.models import LimitationFacts
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.period.services import bundled_repository
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.services import list_levels
+from italian_payroll_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
+from italian_payroll_engine.limitation.scope.models import LimitationFacts
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.period.services import bundled_repository
 
 _ID = "chimica-farmaceutica-federchimica"
 _ENGINE = PayrollEngine.bundled()

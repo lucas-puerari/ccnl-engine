@@ -12,10 +12,10 @@ from dataclasses import replace
 
 import pytest
 
-from ccnl_engine import PayrollEngine, PeriodInput
-from ccnl_engine.results import FactEnforcement, RequiredFact
-from tests.integration.ccnl_engine.default.builders import DEFAULT_CASES
-from tests.knowledge.ccnl_engine.builders_configuration import (
+from italian_payroll_engine import PayrollEngine, PeriodInput
+from italian_payroll_engine.results import FactEnforcement, RequiredFact
+from tests.integration.italian_payroll_engine.default.builders import DEFAULT_CASES
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
     RESIDENT_ALGHERO,
     commercio_l4,
     period,

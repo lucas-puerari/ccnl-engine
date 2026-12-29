@@ -18,7 +18,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -26,13 +26,18 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.apprenticeship.ladder import track_level
-from ccnl_engine.apprenticeship.models import ApprenticeshipUnderClassification
-from ccnl_engine.apprenticeship.rules import _apprentice_chain, apprentice_pay_level
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import OutOfScopeError
-from ccnl_engine.inputs import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.apprenticeship.ladder import track_level
+from italian_payroll_engine.apprenticeship.models import (
+    ApprenticeshipUnderClassification,
+)
+from italian_payroll_engine.apprenticeship.rules import (
+    _apprentice_chain,
+    apprentice_pay_level,
+)
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import OutOfScopeError
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     NoPensionFund,

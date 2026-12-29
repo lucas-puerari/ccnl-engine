@@ -10,13 +10,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.facade import NoteKind
-from ccnl_engine.limitation.loaders import load_engine_limitations
+from italian_payroll_engine.agreement.facade import NoteKind
+from italian_payroll_engine.limitation.loaders import load_engine_limitations
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.limitation.models import ModelLimitation
-    from ccnl_engine.limitation.scope.models import LimitationScope
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.limitation.models import ModelLimitation
+    from italian_payroll_engine.limitation.scope.models import LimitationScope
 
 _INTRO = (
     "Ogni voce è un limite noto del modello. Un limite aperto che può cambiare"

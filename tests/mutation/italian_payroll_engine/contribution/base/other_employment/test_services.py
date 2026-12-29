@@ -12,23 +12,23 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.balance.competence.models import EmploymentAccrualState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.contribution.base.models import InpsBaseYtd
-from ccnl_engine.contribution.ceiling.inputs import ContributionHistory
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from ccnl_engine.period.services import (
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.contribution.base.models import InpsBaseYtd
+from italian_payroll_engine.contribution.ceiling.inputs import ContributionHistory
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from tests.integration.ccnl_engine.period.builders import (
+from tests.integration.italian_payroll_engine.period.builders import (
     period_request,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import TaxSector
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.agreement.facade import TaxSector
+    from italian_payroll_engine.sector.models import YearRules
 
 _CODE = "other_employment_inps_base_unknown"
 #: Enrolled in 1990: the massimale does not apply, the 1% threshold does.

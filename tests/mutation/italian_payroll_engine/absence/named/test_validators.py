@@ -7,11 +7,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.named.validators import within_their_clause
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import AbsenceEvent, BonusEvent, WorkEvent
-from ccnl_engine.inputs import WorkerCategory
+from italian_payroll_engine.absence.named.validators import within_their_clause
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import AbsenceEvent, BonusEvent, WorkEvent
+from italian_payroll_engine.inputs import WorkerCategory
 
 _CCNL = load_ccnl("multiservizi-anip")
 _OPERAIO, _IMPIEGATO = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO

@@ -5,25 +5,25 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.offset.services import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.offset.services import (
     offset_fourteenth,
     prior_extra_issue,
 )
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.period.services import (
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.models import PayrollRun
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.run.types import PeriodId
 
 
 def _june(

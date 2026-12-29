@@ -3,7 +3,7 @@
 An allowance quoted per hour (the indennità territoriale di settore and the
 EVR of the edilizia provincial tables) carries a zero monthly placeholder
 that the run replaces with the rate times the paid hours
-(:func:`~ccnl_engine.compensation.allowance.hourly.pay_hourly_allowances`):
+(:func:`~italian_payroll_engine.compensation.allowance.hourly.pay_hourly_allowances`):
 a share of its pay is a share of its rate.
 """
 
@@ -11,13 +11,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.compensation.models import Allowance
+    from italian_payroll_engine.compensation.models import Allowance
 
 __all__ = ["apprentice_share", "scaled_rate"]
 

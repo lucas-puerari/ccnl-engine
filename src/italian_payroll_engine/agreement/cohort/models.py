@@ -20,11 +20,11 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.apprenticeship.models import ApprenticeshipTrack
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.seniority.models import SeniorityIncrements
-from ccnl_engine.sickness.integration.models import SicknessRules
+from italian_payroll_engine.apprenticeship.models import ApprenticeshipTrack
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.seniority.models import SeniorityIncrements
+from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 __all__ = ["HireCohort"]
 

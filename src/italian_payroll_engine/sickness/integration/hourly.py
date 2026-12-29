@@ -8,15 +8,15 @@ from typing import TYPE_CHECKING
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.compensation.hourly.base import hourly_elements
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.sickness.day.rules import SickDayKind
+from italian_payroll_engine.compensation.hourly.base import hourly_elements
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.sickness.day.rules import SickDayKind
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.sickness.day.rules import SickDaySegment
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.sickness.day.rules import SickDaySegment
 
 
 class HourlyWaitingTier(BaseModel):

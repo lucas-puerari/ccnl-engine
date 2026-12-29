@@ -10,17 +10,17 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.inputs import Employment, Permanent
-from ccnl_engine.errors import UnknownLevelError
-from ccnl_engine.period.repositories import (
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.inputs import Employment, Permanent
+from italian_payroll_engine.errors import UnknownLevelError
+from italian_payroll_engine.period.repositories import (
     BundledKnowledgeRepository,
 )
-from ccnl_engine.period.services import bundled_policies
-from ccnl_engine.year.competence.inputs import CompetenceYearPlan
-from ccnl_engine.year.payment.services import prepare_year
-from ccnl_engine.year.tax_year.inputs import TaxYearPlan
-from ccnl_engine.year.tax_year.services import calculate_tax_year
+from italian_payroll_engine.period.services import bundled_policies
+from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
+from italian_payroll_engine.year.payment.services import prepare_year
+from italian_payroll_engine.year.tax_year.inputs import TaxYearPlan
+from italian_payroll_engine.year.tax_year.services import calculate_tax_year
 
 _REPO = BundledKnowledgeRepository()
 _EMPLOYER = EmployerProfile(headcount=Headcount(50))

@@ -14,8 +14,8 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.sector.loaders import load_year_rules
 from scripts.provenance.rules import KNOWLEDGE_DIR
 
 _AGREEMENTS = sorted((KNOWLEDGE_DIR / "agreement").glob("*.json"))

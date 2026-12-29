@@ -10,7 +10,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 
 @pytest.mark.census("dirigenza-sanitaria-area-sanita-aran")

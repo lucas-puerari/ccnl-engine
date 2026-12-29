@@ -19,20 +19,20 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import EmploymentPeriod, Permanent, WorkerCategory
-from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-from ccnl_engine.sickness.day.models import SickPayRules
-from ccnl_engine.sickness.day.rules import classify_days
-from ccnl_engine.sickness.history import SicknessHistory
-from ccnl_engine.sickness.indemnity.models import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import EmploymentPeriod, Permanent, WorkerCategory
+from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.day.rules import classify_days
+from italian_payroll_engine.sickness.history import SicknessHistory
+from italian_payroll_engine.sickness.indemnity.models import (
     InpsSickPayRates,
     SickPayBand,
     SickPayCoverage,
 )
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.sickness.variant.rules import with_sickness_variant
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.variant.rules import with_sickness_variant
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("afam-aran")
 _START = date(2026, 1, 1)

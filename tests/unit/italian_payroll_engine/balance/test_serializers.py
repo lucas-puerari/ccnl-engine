@@ -10,10 +10,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.balance import serializers
-from ccnl_engine.balance.migrations import tfr_quotas_unknown
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.balance.serializers import (
+from italian_payroll_engine.balance import serializers
+from italian_payroll_engine.balance.migrations import tfr_quotas_unknown
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.balance.serializers import (
     FIRST_SCHEMA_VERSION,
     STATE_MIGRATIONS,
     STATE_TYPES,
@@ -21,13 +21,13 @@ from ccnl_engine.balance.serializers import (
     period_state_from_json,
     period_state_to_json,
 )
-from ccnl_engine.contribution.base.models import InpsBaseYtd
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.run.models import PayrollRunId, RunKind
-from ccnl_engine.sickness.models import SicknessEpisode
-from tests.unit.ccnl_engine import support
+from italian_payroll_engine.contribution.base.models import InpsBaseYtd
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.balance.models import ExtraMonthWindow
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.run.models import PayrollRunId, RunKind
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from tests.unit.italian_payroll_engine import support
 
 _ENVELOPE = {"producer": {"engine_version": "1.0.0"}, "note": "kept"}
 
@@ -161,7 +161,7 @@ _RUN = {"$type": "PayrollRunId", "fields": {"year": 2026, "month": 1}}
         pytest.param(_with_state({"$type": "dict", "fields": {}}), id="foreign"),
         pytest.param(
             _with_state({
-                "$type": "ccnl_engine.balance.models.PeriodState",
+                "$type": "italian_payroll_engine.balance.models.PeriodState",
                 "fields": {},
             }),
             id="module-path",

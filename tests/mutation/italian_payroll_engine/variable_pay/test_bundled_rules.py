@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.variable_pay.loaders import load_variable_pay_rules
+from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 
 _RULES = load_variable_pay_rules(2026)
 _LIRE_PER_EURO = Decimal("1936.27")

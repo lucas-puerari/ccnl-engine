@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.employment.category.models import WorkerCategory
 
 __all__ = ["LevelSummary"]
 

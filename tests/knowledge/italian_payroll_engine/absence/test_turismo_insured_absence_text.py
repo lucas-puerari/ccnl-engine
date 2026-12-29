@@ -24,12 +24,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.models import CCNL
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.events import MaternityLeaveEvent
-from ccnl_engine.sickness.base.inputs import InpsSicknessBase
-from tests.knowledge.ccnl_engine.turismo_cases import amount, run
+from italian_payroll_engine.agreement.models import CCNL
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.events import MaternityLeaveEvent
+from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
+from tests.knowledge.italian_payroll_engine.turismo_cases import amount, run
 
 
 def _work() -> CCNL:

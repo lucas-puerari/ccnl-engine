@@ -30,10 +30,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount, PayrollRun
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import (
+from italian_payroll_engine import EmployerProfile, Headcount, PayrollRun
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import (
     LeaveHours,
     MaternityLeaveEvent,
     MilitaryRecallEvent,
@@ -42,20 +42,20 @@ from ccnl_engine.events import (
     ParentalLeaveTaken,
     PaternityLeaveEvent,
 )
-from ccnl_engine.extra_month.liquidation.services import run_settlements
-from ccnl_engine.inputs import (
+from italian_payroll_engine.extra_month.liquidation.services import run_settlements
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     NaspiExclusion,
     WorkerCategory,
 )
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.run.types import PeriodId
-from tests.knowledge.ccnl_engine.federturismo_cases import CCNL, run
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.run.types import PeriodId
+from tests.knowledge.italian_payroll_engine.federturismo_cases import CCNL, run
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census("industria-turistica-federturismo")
 

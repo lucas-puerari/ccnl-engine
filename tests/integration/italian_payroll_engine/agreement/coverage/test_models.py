@@ -11,12 +11,15 @@ from collections import Counter
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.coverage.rules import required_series
-from ccnl_engine.agreement.validity.rules import SalaryGapKind, SeriesGapError
-from ccnl_engine.catalog.loaders import list_contracts, load_ccnl
+from italian_payroll_engine.agreement.coverage.rules import required_series
+from italian_payroll_engine.agreement.validity.rules import (
+    SalaryGapKind,
+    SeriesGapError,
+)
+from italian_payroll_engine.catalog.loaders import list_contracts, load_ccnl
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 _ALL_CCNL: list[CCNL] = [load_ccnl(c.ccnl_id) for c in list_contracts()]
 _MISSING, _NOT_APPLICABLE = SalaryGapKind.MISSING, SalaryGapKind.NOT_APPLICABLE

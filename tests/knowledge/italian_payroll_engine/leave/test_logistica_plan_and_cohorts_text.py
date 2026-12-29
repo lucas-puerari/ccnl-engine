@@ -26,7 +26,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -35,7 +35,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -43,11 +43,11 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.seniority.earned import EarnedIncrements
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
+from italian_payroll_engine.seniority.earned import EarnedIncrements
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _STAFF = ("logistica-trasporto-confetra", "3")
 _DRIVER = ("logistica-trasporto-confetra-viaggiante", "C3")

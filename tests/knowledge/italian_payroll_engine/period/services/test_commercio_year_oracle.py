@@ -38,18 +38,18 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.inputs import (
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.inputs import (
     EmploymentChange,
     EmploymentPeriod,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.run.models import RunKind
-from tests.unit.ccnl_engine.builders import year_plan
+from italian_payroll_engine.run.models import RunKind
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 type Runs = dict[tuple[int, RunKind], PeriodResult]
 

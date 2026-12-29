@@ -21,9 +21,11 @@ def _data() -> tuple[dict[str, Any], dict[str, Any]]:
         The agreement and census rows by identifier.
     """
     agreement = json.loads(
-        (ROOT / "src/ccnl_engine/knowledge/agreement" / SLUG).read_text()
+        (ROOT / "src/italian_payroll_engine/knowledge/agreement" / SLUG).read_text()
     )
-    census = json.loads((ROOT / "src/ccnl_engine/knowledge/census" / SLUG).read_text())
+    census = json.loads(
+        (ROOT / "src/italian_payroll_engine/knowledge/census" / SLUG).read_text()
+    )
     return agreement, {row["id"]: row for row in census["requirements"]}
 
 

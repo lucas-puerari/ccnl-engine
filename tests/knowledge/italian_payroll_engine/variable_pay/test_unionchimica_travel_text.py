@@ -14,8 +14,8 @@ from functools import partial
 
 import pytest
 
-from ccnl_engine.events import TravelAllowanceEvent
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid, run
+from italian_payroll_engine.events import TravelAllowanceEvent
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid, run
 
 insulation = partial(
     run, ccnl="chimica-affini-pmi-unionchimica", level="D", subsector="coibentazione"

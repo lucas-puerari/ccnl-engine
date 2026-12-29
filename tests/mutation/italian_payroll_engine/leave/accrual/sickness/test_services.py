@@ -8,18 +8,18 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.leave.accrual.sickness import services
-from ccnl_engine.leave.accrual.sickness.services import LeaveCut, leave_cut
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.types import present
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.leave.accrual.sickness import services
+from italian_payroll_engine.leave.accrual.sickness.services import LeaveCut, leave_cut
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.context.services import RunContext
 
 _CCNL = load_ccnl("informatica-pmi-unimatica")
 _WORK = present(_CCNL.work_rules)

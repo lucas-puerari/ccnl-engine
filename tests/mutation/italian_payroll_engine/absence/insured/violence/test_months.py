@@ -14,23 +14,26 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.absence.insured.days.rules import (
+from italian_payroll_engine.absence.insured.days.rules import (
     deducted_days,
     month_of_leave,
     part_month_of_leave,
 )
-from ccnl_engine.absence.insured.rules import MonthPay
-from ccnl_engine.absence.insured.violence.models import GenderViolenceRules
-from ccnl_engine.absence.insured.violence.rules import clause_pay, split_leave
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import GenderViolenceLeaveEvent
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.sickness.term.rules import DailyQuota
-from tests.unit.ccnl_engine.builders import _series
+from italian_payroll_engine.absence.insured.rules import MonthPay
+from italian_payroll_engine.absence.insured.violence.models import GenderViolenceRules
+from italian_payroll_engine.absence.insured.violence.rules import (
+    clause_pay,
+    split_leave,
+)
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import GenderViolenceLeaveEvent
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.sickness.term.rules import DailyQuota
+from tests.unit.italian_payroll_engine.builders import _series
 
 _MISSING = RuleProvenance.model_validate({"status": "missing"})
 _MARCH = date(2026, 3, 2)

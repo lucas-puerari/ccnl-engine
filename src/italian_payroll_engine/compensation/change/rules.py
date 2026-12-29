@@ -16,20 +16,22 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING, NoReturn
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.proration.hourly_rules import selected_hourly_rate
-from ccnl_engine.compensation.proration.rules import payable_days
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.proration.hourly_rules import (
+    selected_hourly_rate,
+)
+from italian_payroll_engine.compensation.proration.rules import payable_days
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.allowance.models import Allowance
-    from ccnl_engine.employment.fact.inputs import WeeklyHours
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.seniority.inputs import SeniorityFact
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.allowance.models import Allowance
+    from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.seniority.inputs import SeniorityFact
 
 __all__ = [
     "MonthChange",

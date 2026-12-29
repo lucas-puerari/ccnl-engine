@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -24,12 +24,12 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.absence.inputs import (
+from italian_payroll_engine.absence.inputs import (
     DISCIPLINARY_SUSPENSION,
     IMPUTABLE_ABSENCE,
     UNJUSTIFIED_ABSENCE,
 )
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     AbsenceEvent,
     BonusEvent,
     ParentalLeaveEvent,
@@ -37,9 +37,9 @@ from ccnl_engine.events import (
     SicknessEpisode,
     WorkEvent,
 )
-from ccnl_engine.fund.health.default import IDLE_SHARE
-from ccnl_engine.fund.health.suspension.rules import SUSPENDED
-from ccnl_engine.inputs import (
+from italian_payroll_engine.fund.health.default import IDLE_SHARE
+from italian_payroll_engine.fund.health.suspension.rules import SUSPENDED
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     NoPensionFund,
@@ -48,11 +48,11 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.period.context.outcome.rules import _leave_days
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.context.outcome.rules import _leave_days
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.term.rules import SicknessTerms
+    from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 _D = Decimal
 _HIRED = date(2015, 1, 1)

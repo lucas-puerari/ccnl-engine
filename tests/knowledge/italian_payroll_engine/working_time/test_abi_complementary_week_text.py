@@ -13,8 +13,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment, PayrollRun, PeriodFacts, PeriodInput
-from ccnl_engine.inputs import (
+from italian_payroll_engine import Employment, PayrollRun, PeriodFacts, PeriodInput
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -22,8 +22,8 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WeeklyHours,
 )
-from ccnl_engine.working_time.inputs import OvertimeEvent, OvertimeKind
-from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE
+from italian_payroll_engine.working_time.inputs import OvertimeEvent, OvertimeKind
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER, ENGINE
 
 pytestmark = pytest.mark.census("bancari-abi")
 

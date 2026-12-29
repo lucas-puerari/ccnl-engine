@@ -4,12 +4,12 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.entry.models import RoleTransition
-from ccnl_engine.compensation.entry.role.rules import with_role_transitions
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import Permanent
+from italian_payroll_engine import Employment
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.entry.models import RoleTransition
+from italian_payroll_engine.compensation.entry.role.rules import with_role_transitions
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import Permanent
 
 _CCNL = load_ccnl("gomma-plastica-federazione-gomma-plastica")
 

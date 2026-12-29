@@ -4,8 +4,12 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.termination.death.rules import (
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.termination.death.rules import (
     death_service_shortfall,
     survivor_unknown,
 )

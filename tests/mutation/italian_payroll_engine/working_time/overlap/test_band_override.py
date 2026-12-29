@@ -5,21 +5,24 @@ from __future__ import annotations
 from dataclasses import dataclass
 from decimal import Decimal
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.provenance.source.rule.models import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
 )
-from ccnl_engine.working_time.models import (
+from italian_payroll_engine.working_time.models import (
     OvertimeBand,
     TimeSupplementKind,
     WorkKind,
 )
-from ccnl_engine.working_time.overlap import rules as overlap
-from ccnl_engine.working_time.overtime.day.rules import DailyCount
-from ccnl_engine.working_time.supplement.models import SupplementBand, SupplementWork
-from tests.unit.ccnl_engine.builders import _series
+from italian_payroll_engine.working_time.overlap import rules as overlap
+from italian_payroll_engine.working_time.overtime.day.rules import DailyCount
+from italian_payroll_engine.working_time.supplement.models import (
+    SupplementBand,
+    SupplementWork,
+)
+from tests.unit.italian_payroll_engine.builders import _series
 
 OPERAIO = WorkerCategory.OPERAIO
 IMPIEGATO = WorkerCategory.IMPIEGATO

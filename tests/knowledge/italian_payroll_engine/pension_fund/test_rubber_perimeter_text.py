@@ -7,8 +7,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.inputs import (
+from italian_payroll_engine import Employment
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     PensionFundEnrolment,
@@ -16,9 +16,13 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from tests.knowledge.ccnl_engine.pension_fund.builders import member_run, posted, shares
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.pension_fund.builders import (
+    member_run,
+    posted,
+    shares,
+)
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 _ID = "gomma-plastica-federazione-gomma-plastica"

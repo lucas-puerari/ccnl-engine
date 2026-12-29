@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -26,11 +26,11 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
-from ccnl_engine.absence.insured.parental.rules import allocate
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.events import ParentalLeaveEvent, ParentalLeaveTaken
-from ccnl_engine.inputs import (
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
+from italian_payroll_engine.absence.insured.parental.rules import allocate
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.events import ParentalLeaveEvent, ParentalLeaveTaken
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -38,10 +38,10 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.sickness.base.inputs import InpsSicknessBase
+from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _USED = ParentalLeaveTaken(90, 90, 90)
 _NOTICE = "parental_prolongation_unstated"

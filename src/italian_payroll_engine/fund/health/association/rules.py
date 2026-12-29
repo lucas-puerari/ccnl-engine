@@ -11,13 +11,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.employer.option.models import (
+from italian_payroll_engine.employer.option.models import (
     ASSOCIATION_SHARE,
     ASSOCIATION_SHARE_NOT_DUE,
 )
@@ -25,7 +25,7 @@ from ccnl_engine.employer.option.models import (
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.fund.health.models import ContractualFund
 
 __all__ = ["ASSOCIATION_UNSTATED", "association_notice", "less_association_share"]
 

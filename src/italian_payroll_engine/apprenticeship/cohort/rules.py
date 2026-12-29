@@ -6,14 +6,14 @@ from dataclasses import replace
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.apprenticeship.models import ApprenticeshipPercentage
-from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme
-from ccnl_engine.errors import InvalidInputError, MissingRequiredFactError
+from italian_payroll_engine.apprenticeship.models import ApprenticeshipPercentage
+from italian_payroll_engine.employment.apprentice.inputs import ApprenticeshipProgramme
+from italian_payroll_engine.errors import InvalidInputError, MissingRequiredFactError
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.employment.inputs import Apprentice
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.employment.inputs import Apprentice
 
 _DUAL = frozenset({
     ApprenticeshipProgramme.FIRST_LEVEL,

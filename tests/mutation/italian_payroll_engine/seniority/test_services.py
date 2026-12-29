@@ -7,12 +7,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.seniority.inputs import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.seniority.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.seniority.services import (
+from italian_payroll_engine.seniority.services import (
     FACT,
     INCREMENTS_APPLIED,
     NOT_APPLICABLE_BY_CONTRACT,

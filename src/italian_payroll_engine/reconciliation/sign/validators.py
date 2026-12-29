@@ -38,15 +38,17 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.additional_ivs.rules import SETTLEMENT_COMPONENT
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.reconciliation.types import (
+from italian_payroll_engine.contribution.additional_ivs.rules import (
+    SETTLEMENT_COMPONENT,
+)
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.reconciliation.types import (
     InvariantCode,
     ReconciliationViolation,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 __all__: list[str] = []
 

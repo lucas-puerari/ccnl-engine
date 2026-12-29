@@ -19,11 +19,11 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 __all__ = ["derived_wages"]
 

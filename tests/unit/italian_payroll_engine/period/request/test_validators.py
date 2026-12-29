@@ -8,14 +8,14 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.period.request.validators import employment_gap
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.run.models import PayrollRun
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.period.request.validators import employment_gap
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.run.types import PeriodId
 
 _YEAR = 2026
 

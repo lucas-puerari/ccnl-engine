@@ -1,9 +1,12 @@
 """The pay count, the prolonged pay and the disability days of a treatment.
 
-The pieces of :class:`~ccnl_engine.sickness.cumulation.rules.CumulativeTreatment`
-that read :class:`~ccnl_engine.sickness.cumulation.pay_count.PayCountRules`,
-the full pay of a :class:`~ccnl_engine.sickness.comporto.models.ProlongedComporto`
-band and :class:`~ccnl_engine.sickness.comporto.disability.DisabilityExtension`
+The pieces of
+:class:`~italian_payroll_engine.sickness.cumulation.rules.CumulativeTreatment`
+that read :class:`~italian_payroll_engine.sickness.cumulation.pay_count.PayCountRules`,
+the full pay of a
+:class:`~italian_payroll_engine.sickness.comporto.models.ProlongedComporto`
+band and
+:class:`~italian_payroll_engine.sickness.comporto.disability.DisabilityExtension`
 (Unionmeccanica-Confapi art. 55).
 """
 
@@ -13,20 +16,27 @@ from dataclasses import replace
 from datetime import timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.cumulation.doubling.rules import doubled_window_days
-from ccnl_engine.sickness.cumulation.pay_count import (
+from italian_payroll_engine.sickness.cumulation.doubling.rules import (
+    doubled_window_days,
+)
+from italian_payroll_engine.sickness.cumulation.pay_count import (
     doubled_short_days,
     excluded_pay_days,
 )
-from ccnl_engine.sickness.cumulation.term import disabled_limit
+from italian_payroll_engine.sickness.cumulation.term import disabled_limit
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Sequence
     from datetime import date
 
-    from ccnl_engine.sickness.cumulation.rules import CcnlDay, CumulativeTreatment
-    from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
-    from ccnl_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.cumulation.rules import (
+        CcnlDay,
+        CumulativeTreatment,
+    )
+    from italian_payroll_engine.sickness.integration.cumulation import (
+        SicknessCumulation,
+    )
+    from italian_payroll_engine.sickness.models import SicknessEpisode
 
 __all__ = [
     "disability_day",

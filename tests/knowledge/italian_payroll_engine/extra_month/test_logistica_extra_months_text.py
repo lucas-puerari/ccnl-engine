@@ -23,13 +23,16 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.extra_month.models import ExtraMonthAccrual
-from ccnl_engine.extra_month.qualification.services import month_accrual_rule
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind, ExtraMonthSchedule
-from tests.unit.ccnl_engine.builders import year_plan
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.qualification.services import month_accrual_rule
+from italian_payroll_engine.extra_month.schedule.models import (
+    ExtraMonthKind,
+    ExtraMonthSchedule,
+)
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 _ENGINE = PayrollEngine.bundled()
 

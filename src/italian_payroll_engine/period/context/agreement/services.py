@@ -6,52 +6,64 @@ from dataclasses import dataclass
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.cohort.rules import with_cohorts
-from ccnl_engine.catalog.level.rules import level_in_force
-from ccnl_engine.catalog.services import resolve_ccnl
-from ccnl_engine.compensation.category_months.rules import with_category_months
-from ccnl_engine.compensation.entry.absences import known_absences
-from ccnl_engine.compensation.entry.role.rules import with_role_transitions
-from ccnl_engine.compensation.entry.step.rules import category_step
-from ccnl_engine.compensation.entry.term.comporto.rules import with_term_comporto
-from ccnl_engine.compensation.entry.transition import require_effective_salary
-from ccnl_engine.compensation.fixed_term.rules import with_fixed_term_tfr
-from ccnl_engine.compensation.payment_day.rules import with_pay_day
-from ccnl_engine.contribution.cigo.activity import cigo_activity, with_activity_cigo
-from ccnl_engine.contribution.fpls.rules import with_fpls_discontinuity
-from ccnl_engine.contribution.insured_group.models import with_insured_group
-from ccnl_engine.contribution.rate.rules import with_employer_facts
-from ccnl_engine.contribution.special_fund.models import with_special_fund
-from ccnl_engine.employer.option.rules import check_options
-from ccnl_engine.employment.context.models import EffectiveDateContext, TemporalContext
-from ccnl_engine.errors import InvalidInputError, UnknownLevelError
-from ccnl_engine.fund.solidarity.coverage import fund_covers, outside_cigo
-from ccnl_engine.fund.solidarity.models import (
+from italian_payroll_engine.agreement.cohort.rules import with_cohorts
+from italian_payroll_engine.catalog.level.rules import level_in_force
+from italian_payroll_engine.catalog.services import resolve_ccnl
+from italian_payroll_engine.compensation.category_months.rules import (
+    with_category_months,
+)
+from italian_payroll_engine.compensation.entry.absences import known_absences
+from italian_payroll_engine.compensation.entry.role.rules import with_role_transitions
+from italian_payroll_engine.compensation.entry.step.rules import category_step
+from italian_payroll_engine.compensation.entry.term.comporto.rules import (
+    with_term_comporto,
+)
+from italian_payroll_engine.compensation.entry.transition import (
+    require_effective_salary,
+)
+from italian_payroll_engine.compensation.fixed_term.rules import with_fixed_term_tfr
+from italian_payroll_engine.compensation.payment_day.rules import with_pay_day
+from italian_payroll_engine.contribution.cigo.activity import (
+    cigo_activity,
+    with_activity_cigo,
+)
+from italian_payroll_engine.contribution.fpls.rules import with_fpls_discontinuity
+from italian_payroll_engine.contribution.insured_group.models import with_insured_group
+from italian_payroll_engine.contribution.rate.rules import with_employer_facts
+from italian_payroll_engine.contribution.special_fund.models import with_special_fund
+from italian_payroll_engine.employer.option.rules import check_options
+from italian_payroll_engine.employment.context.models import (
+    EffectiveDateContext,
+    TemporalContext,
+)
+from italian_payroll_engine.errors import InvalidInputError, UnknownLevelError
+from italian_payroll_engine.fund.solidarity.coverage import fund_covers, outside_cigo
+from italian_payroll_engine.fund.solidarity.models import (
     select_solidarity_fund,
     with_solidarity_headcount,
     with_solidarity_tiers,
 )
-from ccnl_engine.period.context.agreement.elements import with_pay_elements
-from ccnl_engine.period.context.agreement.hire_day import from_the_hire_day
-from ccnl_engine.period.context.agreement.sector import with_employer_sector
-from ccnl_engine.period.context.agreement.week.services import (
+from italian_payroll_engine.period.context.agreement.elements import with_pay_elements
+from italian_payroll_engine.period.context.agreement.hire_day import from_the_hire_day
+from italian_payroll_engine.period.context.agreement.sector import with_employer_sector
+from italian_payroll_engine.period.context.agreement.week.services import (
     with_role_hours,
     with_worker_week,
 )
-from ccnl_engine.period.context.agreement.worker.rules import with_worker_pay
-from ccnl_engine.sickness.counting.rules import with_window_counting
-from ccnl_engine.sickness.variant import rules as sickness_variant
-from ccnl_engine.working_time.subsector.rules import with_subsector
+from italian_payroll_engine.period.context.agreement.worker.rules import with_worker_pay
+from italian_payroll_engine.sickness.counting.rules import with_window_counting
+from italian_payroll_engine.sickness.variant import rules as sickness_variant
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL, TaxSector
-    from ccnl_engine.capability.registry.models import CapabilityCatalog
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.period.ports import KnowledgeRepository
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.sector.models import YearRules
-    from ccnl_engine.territorial.rules import TerritorialGap
+    from italian_payroll_engine.agreement.facade import CCNL, TaxSector
+    from italian_payroll_engine.capability.registry.models import CapabilityCatalog
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.period.ports import KnowledgeRepository
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.sector.models import YearRules
+    from italian_payroll_engine.territorial.rules import TerritorialGap
 
 __all__ = [
     "RunContract",
@@ -288,7 +300,7 @@ def with_competence_contributions(
         ``rules`` when they are of ``competence_year``; otherwise a copy
         whose contribution fields come from the rules of that year.  A
         competence year without bundled rules raises
-        :class:`~ccnl_engine.errors.UnsupportedTaxYearError`.
+        :class:`~italian_payroll_engine.errors.UnsupportedTaxYearError`.
     """
     if rules.year == competence_year:
         return rules

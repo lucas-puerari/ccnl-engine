@@ -9,21 +9,24 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.compensation.overrun.rules import (
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.compensation.overrun.rules import (
     converted_on,
     in_scope,
     overrun_days,
     short_service,
     surcharge_units,
 )
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm, NaspiExclusion
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.regime.models import EmploymentSector
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fixed_term.inputs import (
+    FixedTerm,
+    NaspiExclusion,
+)
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.regime.models import EmploymentSector
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _TERM = date(2026, 4, 30)
 _YEAR = date(2025, 5, 1)

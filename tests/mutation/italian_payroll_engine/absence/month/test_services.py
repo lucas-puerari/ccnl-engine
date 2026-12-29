@@ -15,7 +15,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -25,13 +25,13 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.absence.month.services import month_deductions
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.events import AbsenceEvent, SicknessEpisode
-from ccnl_engine.inputs import (
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.month.services import month_deductions
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.events import AbsenceEvent, SicknessEpisode
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -41,15 +41,15 @@ from ccnl_engine.inputs import (
     WorkerCategory,
     WorkPattern,
 )
-from ccnl_engine.types import present
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.types import present
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.absence.month.models import MonthDeduction
-    from ccnl_engine.compensation.allowance.models import Allowance
-    from ccnl_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.absence.month.models import MonthDeduction
+    from italian_payroll_engine.compensation.allowance.models import Allowance
+    from italian_payroll_engine.decision.models import CalculationIssue
 
 _D = Decimal
 _HIRED = date(2015, 1, 1)

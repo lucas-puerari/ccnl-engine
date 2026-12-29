@@ -16,23 +16,23 @@ from dataclasses import replace
 from itertools import starmap
 from typing import TYPE_CHECKING
 
-from ccnl_engine.period.context.request.chain import base_chain
-from ccnl_engine.seniority.promotion.rules import before_promotion
-from ccnl_engine.variable_pay.commission.rules import (
+from italian_payroll_engine.period.context.request.chain import base_chain
+from italian_payroll_engine.seniority.promotion.rules import before_promotion
+from italian_payroll_engine.variable_pay.commission.rules import (
     extra_month_chain,
     extra_month_commission,
     with_commission,
 )
-from ccnl_engine.variable_pay.shift_average.rules import extra_month_average
-from ccnl_engine.variable_pay.shift_premium.rules import (
+from italian_payroll_engine.variable_pay.shift_average.rules import extra_month_average
+from italian_payroll_engine.variable_pay.shift_premium.rules import (
     thirteenth_presence_average,
     thirteenth_shift_average,
     with_shift_average,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["window_chains"]
 

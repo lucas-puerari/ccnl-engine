@@ -1,7 +1,7 @@
 """Ascendant deduction of art. 12 c. 1 lett. d TUIR on the 2026 bundle.
 
 Expected values computed by hand from the text quoted in
-:mod:`tests.knowledge.ccnl_engine.family.oracles`: 750 x (80,000 - R) /
+:mod:`tests.knowledge.italian_payroll_engine.family.oracles`: 750 x (80,000 - R) /
 80,000, the ratio truncated to four decimals (c. 4).
 """
 
@@ -12,13 +12,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.family.ascendant.rules import ascendant_deductions
-from ccnl_engine.family.inputs import Dependent, DependentRelationship
-from ccnl_engine.family.loaders import load_family_deduction_rules
-from tests.integration.ccnl_engine.family.builders import (
+from italian_payroll_engine.family.ascendant.rules import ascendant_deductions
+from italian_payroll_engine.family.inputs import Dependent, DependentRelationship
+from italian_payroll_engine.family.loaders import load_family_deduction_rules
+from tests.integration.italian_payroll_engine.family.builders import (
     declared_dependent,
 )
-from tests.knowledge.ccnl_engine.family import oracles as family_2026
+from tests.knowledge.italian_payroll_engine.family import oracles as family_2026
 
 _D = Decimal
 _RULES = load_family_deduction_rules(2026)

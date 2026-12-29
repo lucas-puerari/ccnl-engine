@@ -1,6 +1,6 @@
 """The pay of the days of a workplace injury: deduction, INAIL and the CCNL.
 
-Split from :mod:`ccnl_engine.absence.insured.rules`: the day of the injury
+Split from :mod:`italian_payroll_engine.absence.insured.rules`: the day of the injury
 and the carenza the employer pays, the INAIL indemnity and the CCNL top-up
 of the days the insurer pays.
 """
@@ -11,27 +11,27 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.average.rules import average_top_up
-from ccnl_engine.absence.insured.inail.earnings.rules import (
+from italian_payroll_engine.absence.insured.average.rules import average_top_up
+from italian_payroll_engine.absence.insured.inail.earnings.rules import (
     counted_daily,
     monthly_daily,
 )
-from ccnl_engine.absence.insured.inail.rules import netted_apart
-from ccnl_engine.absence.insured.injury_integration import (
+from italian_payroll_engine.absence.insured.inail.rules import netted_apart
+from italian_payroll_engine.absence.insured.injury_integration import (
     holiday_extra,
     part_integration,
 )
-from ccnl_engine.absence.insured.insurer.services import insured_last
-from ccnl_engine.absence.insured.payer.rules import advanced_part
-from ccnl_engine.absence.insured.rules import InsuredPay, MonthPay
-from ccnl_engine.absence.insured.waiting.rules import (
+from italian_payroll_engine.absence.insured.insurer.services import insured_last
+from italian_payroll_engine.absence.insured.payer.rules import advanced_part
+from italian_payroll_engine.absence.insured.rules import InsuredPay, MonthPay
+from italian_payroll_engine.absence.insured.waiting.rules import (
     waiting_days_off,
     waiting_pay,
 )
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.models import (
+    from italian_payroll_engine.absence.insured.models import (
         InjuryRates,
         InjuryRules,
     )

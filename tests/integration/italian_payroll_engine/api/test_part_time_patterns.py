@@ -19,7 +19,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -29,7 +29,12 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.inputs import EmploymentPeriod, Permanent, WeeklyHours, WorkPattern
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    Permanent,
+    WeeklyHours,
+    WorkPattern,
+)
 
 _ENGINE = PayrollEngine.bundled()
 # A firm with a second-level premium: no elemento perequativo on the TEM.

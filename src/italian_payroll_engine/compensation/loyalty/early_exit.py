@@ -11,20 +11,23 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.loyalty.cause.rules import _missing
-from ccnl_engine.compensation.loyalty.rules import LoyaltySettlement, _award_amount
-from ccnl_engine.compensation.loyalty.termination import (
+from italian_payroll_engine.compensation.loyalty.cause.rules import _missing
+from italian_payroll_engine.compensation.loyalty.rules import (
+    LoyaltySettlement,
+    _award_amount,
+)
+from italian_payroll_engine.compensation.loyalty.termination import (
     _closes,
     _posted,
     _whole_years,
 )
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.loyalty.models import LoyaltyPremium
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.compensation.loyalty.models import LoyaltyPremium
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["early_exit_award"]
 

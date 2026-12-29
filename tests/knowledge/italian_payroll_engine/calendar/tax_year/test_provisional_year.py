@@ -4,7 +4,7 @@ The 2027 sector, INPS, family, somma esente, surtax and variable pay files
 carry the 2026 values until the sources of 2027 are published.  The engine
 blocks a run on them through two limitations only, one for the tax ruleset
 and one for the INPS ruleset of the run
-(:func:`~ccnl_engine.assurance.ruleset.services.provisional_paths`): the
+(:func:`~italian_payroll_engine.assurance.ruleset.services.provisional_paths`): the
 other rulesets of a year are assumed provisional together with its tax
 ruleset.  These tests hold the data to that assumption and check that a run
 of every tax sector is blocked.
@@ -17,9 +17,9 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine.results import BlockerCode
+from italian_payroll_engine.results import BlockerCode
 from scripts.provenance.rules import KNOWLEDGE_DIR
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:
     from pathlib import Path

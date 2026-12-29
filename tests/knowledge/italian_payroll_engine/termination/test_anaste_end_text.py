@@ -26,12 +26,21 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import HolidayWorkEvent, HolidayWorkKind, OvertimeEvent
-from ccnl_engine.inputs import Apprentice, FixedTerm, NaspiCase, TerminationCause
-from ccnl_engine.working_time.event_kinds import OvertimeKind
-from tests.knowledge.ccnl_engine.anaste_cases import CCNL, HIRED, anaste_run
-from tests.knowledge.ccnl_engine.employment.builders import amounts
-from tests.knowledge.ccnl_engine.termination.builders import (
+from italian_payroll_engine.events import (
+    HolidayWorkEvent,
+    HolidayWorkKind,
+    OvertimeEvent,
+)
+from italian_payroll_engine.inputs import (
+    Apprentice,
+    FixedTerm,
+    NaspiCase,
+    TerminationCause,
+)
+from italian_payroll_engine.working_time.event_kinds import OvertimeKind
+from tests.knowledge.italian_payroll_engine.anaste_cases import CCNL, HIRED, anaste_run
+from tests.knowledge.italian_payroll_engine.employment.builders import amounts
+from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     decision,
     terminate,

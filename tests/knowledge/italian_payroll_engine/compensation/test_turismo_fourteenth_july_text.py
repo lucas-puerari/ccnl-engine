@@ -17,9 +17,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollEngine
-from tests.knowledge.ccnl_engine.turismo_cases import run
-from tests.unit.ccnl_engine.builders import year_plan
+from italian_payroll_engine import PayrollEngine
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 
 @pytest.mark.census("turismo-federalberghi")

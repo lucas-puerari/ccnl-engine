@@ -25,11 +25,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveTaken
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import MaternityLeaveEvent, ParentalLeaveEvent
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from italian_payroll_engine.absence.insured.parental.inputs import ParentalLeaveTaken
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import MaternityLeaveEvent, ParentalLeaveEvent
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 _WORK = load_ccnl("commercio-confcommercio").work_rules
 _ABSENCE = None if _WORK is None else _WORK.insured_absence

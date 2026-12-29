@@ -5,13 +5,13 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.provenance.source.rule.models import RuleProvenance
+    from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = ["CAPABILITY", "AssistanceContribution", "AssistanceTerms", "run_assistance"]
 

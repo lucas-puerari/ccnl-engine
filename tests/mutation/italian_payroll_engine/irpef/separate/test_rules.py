@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.irpef.separate.rules import separate_tax_rule
+from italian_payroll_engine.irpef.separate.rules import separate_tax_rule
 
 
 @pytest.mark.parametrize(

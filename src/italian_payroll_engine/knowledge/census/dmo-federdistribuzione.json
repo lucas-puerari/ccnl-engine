@@ -11,12 +11,12 @@
         "section": "Art. 144"
       },
       "discriminant": "commission",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.commission_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.commission_pay",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_commission_text.py::test_an_institute_of_the_month_holds_its_window[ferie]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_commission_text.py::test_the_ferie_of_an_operatore_di_vendita_read_the_twelve_months"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_commission_text.py::test_an_institute_of_the_month_holds_its_window[ferie]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_commission_text.py::test_the_ferie_of_an_operatore_di_vendita_read_the_twelve_months"
       ],
       "remediation": "Recheck the linked tests against art. 144 cc. 2-4 (PDF p. 45) when the text changes. The average of the colleagues, or of the worker, is stated by the caller (CommissionFacts)."
     },
@@ -29,11 +29,11 @@
         "section": "Art. 187"
       },
       "discriminant": "fraction_15_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.ferie_accrual",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.ferie_accrual",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/leave/test_dmo_ferie_fraction.py::test_the_january_fraction_of_a_hire[fifteen-days]"
+        "tests/mutation/italian_payroll_engine/leave/test_dmo_ferie_fraction.py::test_the_january_fraction_of_a_hire[fifteen-days]"
       ],
       "remediation": "Recheck 15-day threshold."
     },
@@ -46,15 +46,15 @@
         "section": "Art. 142"
       },
       "discriminant": "general",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.ferie_accrual",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.ferie_accrual",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_dmo_permits_text.py::test_the_hours_of_a_year[first-two-years]",
-        "tests/knowledge/ccnl_engine/leave/test_dmo_permits_text.py::test_the_hours_of_a_year[large-half]",
-        "tests/knowledge/ccnl_engine/leave/test_dmo_permits_text.py::test_the_hours_of_a_year[large]",
-        "tests/knowledge/ccnl_engine/leave/test_dmo_permits_text.py::test_the_hours_of_a_year[small-half]",
-        "tests/knowledge/ccnl_engine/leave/test_dmo_permits_text.py::test_the_hours_of_a_year[small]"
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_permits_text.py::test_the_hours_of_a_year[first-two-years]",
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_permits_text.py::test_the_hours_of_a_year[large-half]",
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_permits_text.py::test_the_hours_of_a_year[large]",
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_permits_text.py::test_the_hours_of_a_year[small-half]",
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_permits_text.py::test_the_hours_of_a_year[small]"
       ],
       "remediation": "Recheck the linked tests against art. 142 (PDF p. 45) when the text changes. The caller states the working days from Monday to Saturday taken, the holidays left out."
     },
@@ -67,14 +67,14 @@
         "section": "Art. 83"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.ferie_accrual",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.ferie_accrual",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_dmo_recall_text.py::test_the_suspension_of_art_212_pays_nothing",
-        "tests/knowledge/ccnl_engine/leave/test_dmo_permits_text.py::test_a_part_timer_has_whole_ferie_and_half_the_permits",
-        "tests/knowledge/ccnl_engine/leave/test_part_time_hours_of_accrual_text.py::test_ten_days_of_a_seller_and_an_operator_of_dmo[IV-349.76]",
-        "tests/knowledge/ccnl_engine/leave/test_part_time_hours_of_accrual_text.py::test_ten_days_of_a_seller_and_an_operator_of_dmo[OV2-298.25]"
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_recall_text.py::test_the_suspension_of_art_212_pays_nothing",
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_permits_text.py::test_a_part_timer_has_whole_ferie_and_half_the_permits",
+        "tests/knowledge/italian_payroll_engine/leave/test_part_time_hours_of_accrual_text.py::test_ten_days_of_a_seller_and_an_operator_of_dmo[IV-349.76]",
+        "tests/knowledge/italian_payroll_engine/leave/test_part_time_hours_of_accrual_text.py::test_ten_days_of_a_seller_and_an_operator_of_dmo[OV2-298.25]"
       ],
       "remediation": "Recheck the linked tests against art. 83 (PDF p. 30) when the text changes. C. 1 sizes the pay of the ferie on the hours of the months they matured in (work_rules.leave_rules.period_hours); c. 2, full months alternated with months not worked: the caller states each month not worked as an absence that suspends the accrual."
     },
@@ -102,12 +102,12 @@
         "section": "Allegato 3 Art. 4"
       },
       "discriminant": "sales_operator_week",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules_by_level",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules_by_level",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_dmo_sales_operators_text.py::test_a_new_hire_accrues_the_thirteen_days",
-        "tests/knowledge/ccnl_engine/leave/test_dmo_permits_text.py::test_the_hours_of_a_year[large]"
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_sales_operators_text.py::test_a_new_hire_accrues_the_thirteen_days",
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_permits_text.py::test_the_hours_of_a_year[large]"
       ],
       "remediation": "Recheck the linked tests against Allegato 3 art. 4 (PDF p. 72) when the text changes. The week of five days, or of four and two halves, changes no amount: the ferie are those of art. 142, 26 days of the six-day week, and the caller states the days taken."
     },
@@ -120,12 +120,12 @@
         "section": "Art. 145"
       },
       "discriminant": "termination",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.ferie_accrual.month_credit",
-      "calculation": "src/ccnl_engine: leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.ferie_accrual.month_credit",
+      "calculation": "src/italian_payroll_engine: leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_month_fraction_general_clause_text.py::test_the_month_counts_from_the_day_the_clause_names[dmo-federdistribuzione]",
-        "tests/knowledge/ccnl_engine/leave/test_month_fraction_general_clause_text.py::test_an_unpaid_absence_takes_its_own_days_only[dmo-federdistribuzione]"
+        "tests/knowledge/italian_payroll_engine/leave/test_month_fraction_general_clause_text.py::test_the_month_counts_from_the_day_the_clause_names[dmo-federdistribuzione]",
+        "tests/knowledge/italian_payroll_engine/leave/test_month_fraction_general_clause_text.py::test_an_unpaid_absence_takes_its_own_days_only[dmo-federdistribuzione]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
@@ -138,14 +138,14 @@
         "section": "Art. 61 bis"
       },
       "discriminant": "first_level",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#dual_apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#dual_apprenticeship",
       "calculation": "apprentice_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_dmo_dual_text.py::test_the_pay_of_the_hours_at_the_employer[first]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_dmo_dual_text.py::test_the_pay_of_the_hours_at_the_employer[fourth]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_dmo_dual_text.py::test_the_pay_of_the_hours_at_the_employer[second]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_dmo_dual_text.py::test_the_pay_of_the_hours_at_the_employer[third]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_dmo_dual_text.py::test_the_pay_of_the_hours_at_the_employer[first]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_dmo_dual_text.py::test_the_pay_of_the_hours_at_the_employer[fourth]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_dmo_dual_text.py::test_the_pay_of_the_hours_at_the_employer[second]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_dmo_dual_text.py::test_the_pay_of_the_hours_at_the_employer[third]"
       ],
       "remediation": "Recheck the linked tests against art. 61 bis c. 1 (PDF p. 27) when the text changes. After the title a worker kept on is one level below for 12 months: the caller states that level."
     },
@@ -158,13 +158,13 @@
         "section": "Art. 46"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#apprenticeship",
       "calculation": "apprentice_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_dmo_training_text.py::test_the_sixth_level_is_paid_from_half_the_training[month-12]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_dmo_training_text.py::test_the_sixth_level_is_paid_from_half_the_training[month-13]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_dmo_training_text.py::test_the_sixth_level_is_paid_from_half_the_training[month-24]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_dmo_training_text.py::test_the_sixth_level_is_paid_from_half_the_training[month-12]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_dmo_training_text.py::test_the_sixth_level_is_paid_from_half_the_training[month-13]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_dmo_training_text.py::test_the_sixth_level_is_paid_from_half_the_training[month-24]"
       ],
       "remediation": "Recheck the linked tests against art. 46 (PDF p. 24) when the text changes."
     },
@@ -177,14 +177,14 @@
         "section": "Art. 57"
       },
       "discriminant": "standard_duration",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#apprenticeship",
       "calculation": "apprentice_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_dmo_training_text.py::test_a_long_illness_moves_the_end_of_the_training[30-days]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_dmo_training_text.py::test_a_long_illness_moves_the_end_of_the_training[60-days]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_dmo_training_text.py::test_a_long_illness_moves_the_end_of_the_training[none]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_dmo_training_text.py::test_the_sixth_level_is_paid_from_half_the_training[month-24]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_dmo_training_text.py::test_a_long_illness_moves_the_end_of_the_training[30-days]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_dmo_training_text.py::test_a_long_illness_moves_the_end_of_the_training[60-days]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_dmo_training_text.py::test_a_long_illness_moves_the_end_of_the_training[none]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_dmo_training_text.py::test_the_sixth_level_is_paid_from_half_the_training[month-24]"
       ],
       "remediation": "Recheck the linked tests against arts. 42 and 57 (PDF pp. 23 and 25) when the text changes."
     },
@@ -197,11 +197,11 @@
         "section": "Art. 61 Tabella B"
       },
       "discriminant": "tabella_b",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.apprenticeship_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.apprenticeship_rules",
       "calculation": "apprentice_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_tabella_b_profiles.py::test_the_long_profile_halves_its_own_duration[IV-tabella_b_42_mesi-21-V-dmo-federdistribuzione]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_tabella_b_profiles.py::test_the_long_profile_halves_its_own_duration[IV-tabella_b_42_mesi-21-V-dmo-federdistribuzione]"
       ],
       "remediation": "Recheck 42/48-month tracks and paid level."
     },
@@ -214,12 +214,12 @@
         "section": "Art. 61 bis"
       },
       "discriminant": "third_level",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#dual_apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#dual_apprenticeship",
       "calculation": "apprentice_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_dmo_dual_text.py::test_the_pay_of_the_hours_at_the_employer[third-level-half]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_dmo_dual_text.py::test_the_pay_of_the_hours_at_the_employer[third-level]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_dmo_dual_text.py::test_the_pay_of_the_hours_at_the_employer[third-level-half]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_dmo_dual_text.py::test_the_pay_of_the_hours_at_the_employer[third-level]"
       ],
       "remediation": "Recheck the linked tests against art. 61 bis c. 2 (PDF p. 27) when the text changes."
     },
@@ -232,18 +232,18 @@
         "section": "Art. 47"
       },
       "discriminant": "carenza_and_hospital",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.apprentice_sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.apprentice_sickness_rules",
       "calculation": "apprentice_sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_dmo_apprentice_absence_text.py::test_the_sickness_of_art_47[home]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_dmo_apprentice_absence_text.py::test_the_sickness_of_art_47[hospital]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_dmo_apprentice_absence_text.py::test_the_waiting_days_stop_after_six_illnesses",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-apprentice-monday-wednesday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-apprentice-thursday-friday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-apprentice-thursday-sunday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-apprentice-wednesday-friday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-apprentice-whole-week]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_dmo_apprentice_absence_text.py::test_the_sickness_of_art_47[home]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_dmo_apprentice_absence_text.py::test_the_sickness_of_art_47[hospital]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_dmo_apprentice_absence_text.py::test_the_waiting_days_stop_after_six_illnesses",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-apprentice-monday-wednesday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-apprentice-thursday-friday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-apprentice-thursday-sunday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-apprentice-wednesday-friday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-apprentice-whole-week]"
       ],
       "remediation": "Recheck the linked tests against art. 47 (PDF p. 24) when the text changes."
     },
@@ -256,14 +256,14 @@
         "section": "Art. 201"
       },
       "discriminant": "commission_floor",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.commission_guarantee",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.commission_guarantee",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_commission_text.py::test_the_minimum_of_105_per_cent[ferie]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_commission_text.py::test_the_minimum_of_105_per_cent[sales]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_commission_text.py::test_the_minimum_of_105_per_cent[sick-at-400]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_commission_text.py::test_the_minimum_of_105_per_cent[sick-at-800]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_commission_text.py::test_the_minimum_of_105_per_cent[ferie]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_commission_text.py::test_the_minimum_of_105_per_cent[sales]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_commission_text.py::test_the_minimum_of_105_per_cent[sick-at-400]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_commission_text.py::test_the_minimum_of_105_per_cent[sick-at-800]"
       ],
       "remediation": "Recheck the linked tests against art. 201 (PDF p. 59) when the text changes."
     },
@@ -276,22 +276,22 @@
         "section": "Artt. 189-192"
       },
       "discriminant": "contingency_and_actual_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#levels[*].fixed_allowances",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[I-2555.81]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[II-2281.31]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[III-2027.81]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[IV-1825.07]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[OV1-1750.11]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[OV2-1552.06]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[Q-3037.21]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[V-1700.68]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[VI-1581.23]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[VII-1436.90]",
-        "tests/knowledge/ccnl_engine/employment/test_dmo_level_and_elements_text.py::test_the_raise_for_merit_is_in_the_day_of_the_retribuzione_di_fatto",
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_overtime_text.py::test_the_overtime_of_art_132[41-48]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[I-2555.81]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[II-2281.31]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[III-2027.81]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[IV-1825.07]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[OV1-1750.11]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[OV2-1552.06]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[Q-3037.21]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[V-1700.68]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[VI-1581.23]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[VII-1436.90]",
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_level_and_elements_text.py::test_the_raise_for_merit_is_in_the_day_of_the_retribuzione_di_fatto",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_overtime_text.py::test_the_overtime_of_art_132[41-48]"
       ],
       "remediation": "Recheck the linked tests against arts. 189-192 (PDF p. 57) when the text changes."
     },
@@ -304,12 +304,12 @@
         "section": "Artt. 79-80"
       },
       "discriminant": "daily_hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_holidays_on_a_sunday[half]",
-        "tests/knowledge/ccnl_engine/employment/test_dmo_part_time_text.py::test_the_hours_of_the_part_time[supplementary]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_holidays_on_a_sunday[half]",
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_part_time_text.py::test_the_hours_of_the_part_time[supplementary]"
       ],
       "remediation": "Recheck the linked tests against arts. 79 and 80 (PDF p. 30) when the text changes."
     },
@@ -322,13 +322,13 @@
         "section": "Artt. 193-194"
       },
       "discriminant": "daily_hourly_divisors",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.hourly_divisor",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_dmo_absences_text.py::test_an_absence_deducts_a_quota_a_day",
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_overtime_text.py::test_the_hour_of_a_week_of_45_hours",
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_reduced_week_text.py::test_the_hour_of_a_reduced_week[late-40]"
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_absences_text.py::test_an_absence_deducts_a_quota_a_day",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_overtime_text.py::test_the_hour_of_a_week_of_45_hours",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_reduced_week_text.py::test_the_hour_of_a_reduced_week[late-40]"
       ],
       "remediation": "Recheck the linked tests against arts. 193 and 194 (PDF p. 58) when the text changes."
     },
@@ -360,7 +360,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[dmo-federdistribuzione]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[dmo-federdistribuzione]"
       ],
       "remediation": "Recheck art. 100 (the pay of the duties done, definitive after 3 to 6 months by level); the promotion after the months the clause sets is a new level the caller states"
     },
@@ -373,30 +373,30 @@
         "section": "Allegato 11"
       },
       "discriminant": "minimum_levels_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[I-54.74-62.56]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[II-47.35-54.11]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[III-40.47-46.25]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[IV-35.00-40.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[OV1-33.04-37.76]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[OV2-27.74-31.70]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[Q-60.76-69.44]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[V-31.62-36.14]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[VI-28.39-32.44]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[VII-24.31-27.78]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[I-2555.81]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[II-2281.31]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[III-2027.81]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[IV-1825.07]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[OV1-1750.11]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[OV2-1552.06]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[Q-3037.21]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[V-1700.68]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[VI-1581.23]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[VII-1436.90]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[I-54.74-62.56]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[II-47.35-54.11]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[III-40.47-46.25]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[IV-35.00-40.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[OV1-33.04-37.76]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[OV2-27.74-31.70]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[Q-60.76-69.44]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[V-31.62-36.14]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[VI-28.39-32.44]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[VII-24.31-27.78]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[I-2555.81]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[II-2281.31]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[III-2027.81]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[IV-1825.07]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[OV1-1750.11]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[OV2-1552.06]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[Q-3037.21]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[V-1700.68]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[VI-1581.23]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[VII-1436.90]"
       ],
       "remediation": "Recheck the linked tests against Allegato 11 (PDF p. 98) when the text changes."
     },
@@ -409,20 +409,20 @@
         "section": "Art.199"
       },
       "discriminant": "national_terzo",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#levels[*].fixed_allowances",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[I-2555.81]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[II-2281.31]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[III-2027.81]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[IV-1825.07]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[OV1-1750.11]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[OV2-1552.06]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[Q-3037.21]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[V-1700.68]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[VI-1581.23]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[VII-1436.90]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[I-2555.81]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[II-2281.31]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[III-2027.81]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[IV-1825.07]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[OV1-1750.11]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[OV2-1552.06]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[Q-3037.21]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[V-1700.68]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[VI-1581.23]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[VII-1436.90]"
       ],
       "remediation": "Recheck the linked tests against art. 199 (PDF p. 59) when the text changes. The provincial element in its place is the row territorial_supplement_provincial."
     },
@@ -439,10 +439,10 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_dmo_level_and_elements_text.py::test_a_promotion_pays_the_table_of_the_new_level[after]",
-        "tests/knowledge/ccnl_engine/employment/test_dmo_level_and_elements_text.py::test_a_promotion_pays_the_table_of_the_new_level[before]",
-        "tests/knowledge/ccnl_engine/employment/test_dmo_level_and_elements_text.py::test_the_excess_of_a_promotion_is_kept[november]",
-        "tests/knowledge/ccnl_engine/employment/test_dmo_level_and_elements_text.py::test_the_excess_of_a_promotion_is_kept[october]"
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_level_and_elements_text.py::test_a_promotion_pays_the_table_of_the_new_level[after]",
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_level_and_elements_text.py::test_a_promotion_pays_the_table_of_the_new_level[before]",
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_level_and_elements_text.py::test_the_excess_of_a_promotion_is_kept[november]",
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_level_and_elements_text.py::test_the_excess_of_a_promotion_is_kept[october]"
       ],
       "remediation": "Recheck the linked tests against art. 102 (PDF p. 36) when the text changes. The caller states the excess as an IndividualElement that cannot be absorbed."
     },
@@ -455,11 +455,11 @@
         "section": "Art. 113"
       },
       "discriminant": "quadro_function",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#levels.Q.fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#levels.Q.fixed_allowances",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[Q-3037.21]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[Q-3037.21]"
       ],
       "remediation": "Recheck the linked tests against art. 113 (PDF p. 38) when the text changes. What an individual element absorbs is stated by the caller as the lower allowance."
     },
@@ -472,14 +472,14 @@
         "section": "Allegato 3 Art. 15"
       },
       "discriminant": "sales_operator",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[OV1-1750.11]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[OV2-1552.06]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_commission_text.py::test_the_ferie_of_an_operatore_di_vendita_read_the_twelve_months",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_commission_text.py::test_the_illness_of_an_operatore_di_vendita"
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[OV1-1750.11]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[OV2-1552.06]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_commission_text.py::test_the_ferie_of_an_operatore_di_vendita_read_the_twelve_months",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_commission_text.py::test_the_illness_of_an_operatore_di_vendita"
       ],
       "remediation": "Recheck the linked tests against Allegato 3 art. 15 (PDF p. 75) when the text changes."
     },
@@ -496,8 +496,8 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_dmo_level_and_elements_text.py::test_the_support_contract_of_art_70[seventh-month]",
-        "tests/knowledge/ccnl_engine/employment/test_dmo_level_and_elements_text.py::test_the_support_contract_of_art_70[sixth-month]"
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_level_and_elements_text.py::test_the_support_contract_of_art_70[seventh-month]",
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_level_and_elements_text.py::test_the_support_contract_of_art_70[sixth-month]"
       ],
       "remediation": "Recheck the linked tests against art. 70 cc. 5-7 (PDF pp. 28-29) when the text changes. The employer states the lowered level of each stretch, VII and then VI for a job of level VI."
     },
@@ -510,21 +510,21 @@
         "section": "Art. 196"
       },
       "discriminant": "table_tranches",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[I-54.74-62.56]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[II-47.35-54.11]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[III-40.47-46.25]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[IV-35.00-40.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[OV1-33.04-37.76]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[OV2-27.74-31.70]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[Q-60.76-69.44]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[V-31.62-36.14]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[VI-28.39-32.44]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[VII-24.31-27.78]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_minimo_of_november"
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[I-54.74-62.56]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[II-47.35-54.11]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[III-40.47-46.25]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[IV-35.00-40.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[OV1-33.04-37.76]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[OV2-27.74-31.70]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[Q-60.76-69.44]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[V-31.62-36.14]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[VI-28.39-32.44]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_last_two_increments_of_art_196[VII-24.31-27.78]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_minimo_of_november"
       ],
       "remediation": "Recheck the linked tests against art. 196 (PDF p. 58) when the text changes."
     },
@@ -552,12 +552,12 @@
         "section": "Art. 18"
       },
       "discriminant": "ebidim",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.health_funds",
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_dmo_monthly_funds_text.py::test_the_month_of_each_fund[ebidim]",
-        "tests/knowledge/ccnl_engine/fund/test_dmo_omitted_fund_text.py::test_the_element_is_paid_as_pay_of_the_month[ebidim]"
+        "tests/knowledge/italian_payroll_engine/fund/test_dmo_monthly_funds_text.py::test_the_month_of_each_fund[ebidim]",
+        "tests/knowledge/italian_payroll_engine/fund/test_dmo_omitted_fund_text.py::test_the_element_is_paid_as_pay_of_the_month[ebidim]"
       ],
       "remediation": "Recheck the linked tests against art. 18 (PDF p. 15) when the text changes."
     },
@@ -570,18 +570,18 @@
         "section": "Art. 19"
       },
       "discriminant": "est_non_quadri",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.health_funds",
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_dmo_monthly_funds_text.py::test_an_unpaid_leave_suspends_the_fondo_est",
-        "tests/knowledge/ccnl_engine/fund/test_dmo_monthly_funds_text.py::test_the_fee_of_the_first_enrolment[est-firm-joins]",
-        "tests/knowledge/ccnl_engine/fund/test_dmo_monthly_funds_text.py::test_the_fee_of_the_first_enrolment[est-later-hire]",
-        "tests/knowledge/ccnl_engine/fund/test_dmo_monthly_funds_text.py::test_the_month_of_each_fund[fondo-est-apprentice]",
-        "tests/knowledge/ccnl_engine/fund/test_dmo_monthly_funds_text.py::test_the_month_of_each_fund[fondo_est]",
-        "tests/knowledge/ccnl_engine/fund/test_dmo_monthly_funds_text.py::test_the_month_of_each_fund[no-fondo-est-for-quadri]",
-        "tests/knowledge/ccnl_engine/fund/test_dmo_omitted_fund_text.py::test_the_element_is_paid_as_pay_of_the_month[fondo-est-of-a-seller]",
-        "tests/knowledge/ccnl_engine/fund/test_dmo_omitted_fund_text.py::test_the_end_of_the_employment_holds_it"
+        "tests/knowledge/italian_payroll_engine/fund/test_dmo_monthly_funds_text.py::test_an_unpaid_leave_suspends_the_fondo_est",
+        "tests/knowledge/italian_payroll_engine/fund/test_dmo_monthly_funds_text.py::test_the_fee_of_the_first_enrolment[est-firm-joins]",
+        "tests/knowledge/italian_payroll_engine/fund/test_dmo_monthly_funds_text.py::test_the_fee_of_the_first_enrolment[est-later-hire]",
+        "tests/knowledge/italian_payroll_engine/fund/test_dmo_monthly_funds_text.py::test_the_month_of_each_fund[fondo-est-apprentice]",
+        "tests/knowledge/italian_payroll_engine/fund/test_dmo_monthly_funds_text.py::test_the_month_of_each_fund[fondo_est]",
+        "tests/knowledge/italian_payroll_engine/fund/test_dmo_monthly_funds_text.py::test_the_month_of_each_fund[no-fondo-est-for-quadri]",
+        "tests/knowledge/italian_payroll_engine/fund/test_dmo_omitted_fund_text.py::test_the_element_is_paid_as_pay_of_the_month[fondo-est-of-a-seller]",
+        "tests/knowledge/italian_payroll_engine/fund/test_dmo_omitted_fund_text.py::test_the_end_of_the_employment_holds_it"
       ],
       "remediation": "Recheck the linked tests against art. 19 (PDF p. 16) when the text changes."
     },
@@ -594,12 +594,12 @@
         "section": "Art. 114"
       },
       "discriminant": "quadrifor",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.health_funds",
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_dmo_monthly_funds_text.py::test_quadrifor_is_not_posted_unless_the_employer_names_it",
-        "tests/knowledge/ccnl_engine/fund/test_dmo_monthly_funds_text.py::test_the_month_of_each_fund[quadrifor]"
+        "tests/knowledge/italian_payroll_engine/fund/test_dmo_monthly_funds_text.py::test_quadrifor_is_not_posted_unless_the_employer_names_it",
+        "tests/knowledge/italian_payroll_engine/fund/test_dmo_monthly_funds_text.py::test_the_month_of_each_fund[quadrifor]"
       ],
       "remediation": "Recheck the linked tests against art. 114 (PDF p. 39) when the text changes. Voluntary by our reading of c. 1."
     },
@@ -612,14 +612,14 @@
         "section": "Art. 20"
       },
       "discriminant": "quas_quadri",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.health_funds",
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_dmo_monthly_funds_text.py::test_the_fee_of_the_first_enrolment[quas-enrolled]",
-        "tests/knowledge/ccnl_engine/fund/test_dmo_monthly_funds_text.py::test_the_fee_of_the_first_enrolment[quas-new-quadro]",
-        "tests/knowledge/ccnl_engine/fund/test_dmo_monthly_funds_text.py::test_the_month_of_each_fund[quadri]",
-        "tests/knowledge/ccnl_engine/fund/test_dmo_omitted_fund_text.py::test_the_element_is_paid_as_pay_of_the_month[quas]"
+        "tests/knowledge/italian_payroll_engine/fund/test_dmo_monthly_funds_text.py::test_the_fee_of_the_first_enrolment[quas-enrolled]",
+        "tests/knowledge/italian_payroll_engine/fund/test_dmo_monthly_funds_text.py::test_the_fee_of_the_first_enrolment[quas-new-quadro]",
+        "tests/knowledge/italian_payroll_engine/fund/test_dmo_monthly_funds_text.py::test_the_month_of_each_fund[quadri]",
+        "tests/knowledge/italian_payroll_engine/fund/test_dmo_omitted_fund_text.py::test_the_element_is_paid_as_pay_of_the_month[quas]"
       ],
       "remediation": "Recheck the linked tests against art. 20 (PDF p. 16) when the text changes. Recheck the 340.00 on the regulation of QuAS each year."
     },
@@ -632,14 +632,14 @@
         "section": "Dichiarazione Cassa SANIMPRESA"
       },
       "discriminant": "sanimpresa_rome",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.health_funds",
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_dmo_monthly_funds_text.py::test_sanimpresa_is_of_rome_and_its_province[latina]",
-        "tests/knowledge/ccnl_engine/fund/test_dmo_monthly_funds_text.py::test_sanimpresa_is_of_rome_and_its_province[milan]",
-        "tests/knowledge/ccnl_engine/fund/test_dmo_monthly_funds_text.py::test_sanimpresa_is_of_rome_and_its_province[rome-omitted]",
-        "tests/knowledge/ccnl_engine/fund/test_dmo_monthly_funds_text.py::test_sanimpresa_is_of_rome_and_its_province[rome-paid]"
+        "tests/knowledge/italian_payroll_engine/fund/test_dmo_monthly_funds_text.py::test_sanimpresa_is_of_rome_and_its_province[latina]",
+        "tests/knowledge/italian_payroll_engine/fund/test_dmo_monthly_funds_text.py::test_sanimpresa_is_of_rome_and_its_province[milan]",
+        "tests/knowledge/italian_payroll_engine/fund/test_dmo_monthly_funds_text.py::test_sanimpresa_is_of_rome_and_its_province[rome-omitted]",
+        "tests/knowledge/italian_payroll_engine/fund/test_dmo_monthly_funds_text.py::test_sanimpresa_is_of_rome_and_its_province[rome-paid]"
       ],
       "remediation": "Recheck the linked tests against the declaration under art. 20 (PDF p. 17) when the text changes. Recheck the 11.00 on the circulars of Fondo Est: the CCNL prints no quota."
     },
@@ -652,14 +652,14 @@
         "section": "Art. 213"
       },
       "discriminant": "combined",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.live_in_board",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.live_in_board",
       "calculation": "board_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_live_in_board_text.py::test_the_shares_of_art_213[board_and_lodging-911.50]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_live_in_board_text.py::test_the_shares_of_art_213[lodging-364.60]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_live_in_board_text.py::test_the_shares_of_art_213[one_meal-455.75]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_live_in_board_text.py::test_the_shares_of_art_213[two_meals-607.67]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_live_in_board_text.py::test_the_shares_of_art_213[board_and_lodging-911.50]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_live_in_board_text.py::test_the_shares_of_art_213[lodging-364.60]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_live_in_board_text.py::test_the_shares_of_art_213[one_meal-455.75]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_live_in_board_text.py::test_the_shares_of_art_213[two_meals-607.67]"
       ],
       "remediation": "Recheck the linked tests against art. 213 (PDF p. 61) when the text changes."
     },
@@ -672,13 +672,13 @@
         "section": "Allegato 3 Art. 17"
       },
       "discriminant": "sales_operator",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.commission_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.commission_pay",
       "calculation": "bonus_commissions",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_commission_text.py::test_the_ferie_of_an_operatore_di_vendita_read_the_twelve_months",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_commission_text.py::test_the_illness_of_an_operatore_di_vendita",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_commission_text.py::test_the_minimum_of_105_per_cent[sales]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_commission_text.py::test_the_ferie_of_an_operatore_di_vendita_read_the_twelve_months",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_commission_text.py::test_the_illness_of_an_operatore_di_vendita",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_commission_text.py::test_the_minimum_of_105_per_cent[sales]"
       ],
       "remediation": "Recheck the linked tests against Allegato 3 art. 17 (PDF p. 75) when the text changes. The caller states the commissions that matured, on the deals that went through, in the month that pays them."
     },
@@ -691,14 +691,14 @@
         "section": "Art. 202"
       },
       "discriminant": "cashier",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#levels[*].fixed_allowances",
       "calculation": "cashier_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_renewal_allowances_text.py::test_a_cash_indemnity_rises_with_the_minimo[dmo-january]",
-        "tests/knowledge/ccnl_engine/compensation/test_renewal_allowances_text.py::test_a_cash_indemnity_rises_with_the_minimo[dmo-november]",
-        "tests/knowledge/ccnl_engine/compensation/test_renewal_allowances_text.py::test_a_cash_indemnity_rises_with_the_minimo[dmo-thirteenth]",
-        "tests/mutation/ccnl_engine/compensation/test_cashier_allowance.py::test_the_cashier_is_paid_five_percent_of_the_paga_base[dmo-federdistribuzione-IV]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_renewal_allowances_text.py::test_a_cash_indemnity_rises_with_the_minimo[dmo-january]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_renewal_allowances_text.py::test_a_cash_indemnity_rises_with_the_minimo[dmo-november]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_renewal_allowances_text.py::test_a_cash_indemnity_rises_with_the_minimo[dmo-thirteenth]",
+        "tests/mutation/italian_payroll_engine/compensation/test_cashier_allowance.py::test_the_cashier_is_paid_five_percent_of_the_paga_base[dmo-federdistribuzione-IV]"
       ],
       "remediation": "Recheck cash custody and responsibility precondition."
     },
@@ -726,11 +726,11 @@
         "section": "Art. 239"
       },
       "discriminant": "unspecified_rate",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.health_funds",
       "calculation": "contractual_assistance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_dmo_monthly_funds_text.py::test_the_contractual_assistance_takes_the_rate_the_employer_states"
+        "tests/knowledge/italian_payroll_engine/fund/test_dmo_monthly_funds_text.py::test_the_contractual_assistance_takes_the_rate_the_employer_states"
       ],
       "remediation": "Recheck the linked tests against art. 239 (PDF p. 66) when the text changes. The text prints no rate: the employer that pays it states the one of its agreement."
     },
@@ -762,7 +762,7 @@
       "calculation": "disability_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_dmo_parents_text.py::test_the_permits_of_art_159"
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_parents_text.py::test_the_permits_of_art_159"
       ],
       "remediation": "Recheck the linked tests against art. 159 c. 3 (PDF p. 49) when the text changes."
     },
@@ -779,8 +779,8 @@
       "calculation": "disability_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_dmo_parents_text.py::test_the_daily_rests_of_art_182",
-        "tests/knowledge/ccnl_engine/absence/test_dmo_parents_text.py::test_the_permits_of_art_159"
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_parents_text.py::test_the_daily_rests_of_art_182",
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_parents_text.py::test_the_permits_of_art_159"
       ],
       "remediation": "Recheck the linked tests against art. 159 (PDF p. 49) when the text changes. The two hours a day up to the third year are stated as hours the INPS pays, like the daily rests."
     },
@@ -793,12 +793,12 @@
         "section": "Art. 205"
       },
       "discriminant": "commission_and_cohort",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.fourteenth_prior_extra_offset",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.fourteenth_prior_extra_offset",
       "calculation": "fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_fourteenth[less-600-already-had]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_commission_text.py::test_an_extra_month_holds_the_average_of_its_window[quattordicesima]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_fourteenth[less-600-already-had]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_commission_text.py::test_an_extra_month_holds_the_average_of_its_window[quattordicesima]"
       ],
       "remediation": "Recheck the linked tests against art. 205 cc. 3-5 (PDF p. 60) when the text changes."
     },
@@ -811,13 +811,13 @@
         "section": "Art. 205"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.additional_months",
       "calculation": "fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_fourteenth[less-600-already-had]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_fourteenth[six]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_fourteenth[twelve]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_fourteenth[less-600-already-had]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_fourteenth[six]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_fourteenth[twelve]"
       ],
       "remediation": "Recheck the linked tests against art. 205 (PDF p. 59) when the text changes."
     },
@@ -830,12 +830,12 @@
         "section": "Art. 15 bis"
       },
       "discriminant": "additional_90_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.insured_absence.gender_violence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.insured_absence.gender_violence",
       "calculation": "gender_violence_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_dmo_protected_leaves_text.py::test_a_day_past_the_hundred_and_eightieth_is_refused",
-        "tests/knowledge/ccnl_engine/absence/test_dmo_protected_leaves_text.py::test_the_further_ninety_days[further-90]"
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_protected_leaves_text.py::test_a_day_past_the_hundred_and_eightieth_is_refused",
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_protected_leaves_text.py::test_the_further_ninety_days[further-90]"
       ],
       "remediation": "Recheck the linked tests against art. 15 bis c. 6 (PDF p. 15) when the text changes."
     },
@@ -848,11 +848,11 @@
         "section": "Art. 15 bis"
       },
       "discriminant": "statutory_90_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.insured_absence.gender_violence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.insured_absence.gender_violence",
       "calculation": "gender_violence_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_dmo_protected_leaves_text.py::test_the_further_ninety_days[first-90]"
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_protected_leaves_text.py::test_the_further_ninety_days[first-90]"
       ],
       "remediation": "Recheck the linked tests against art. 15 bis (PDF p. 15) when the text changes."
     },
@@ -865,11 +865,11 @@
         "section": "Art. 172"
       },
       "discriminant": "after_day_180_of_injury",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.insured_absence.injury.extra_months_until",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.insured_absence.injury.extra_months_until",
       "calculation": "leave_permits",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_twelfths_unpaid_permits_text.py::test_the_permits_stop_after_day_180_of_an_injury[dmo-federdistribuzione]"
+        "tests/knowledge/italian_payroll_engine/leave/test_twelfths_unpaid_permits_text.py::test_the_permits_stop_after_day_180_of_an_injury[dmo-federdistribuzione]"
       ],
       "remediation": "The ferie of the law and the TFR go on: maintainer criterion. Recheck the linked tests against the clause (PDF p. 53) when the text changes."
     },
@@ -882,11 +882,11 @@
         "section": "Art. 45"
       },
       "discriminant": "apprentice_ramp",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.permits",
       "calculation": "leave_permits",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_dmo_training_text.py::test_the_permits_of_an_apprentice"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_dmo_training_text.py::test_the_permits_of_an_apprentice"
       ],
       "remediation": "Recheck the linked tests against art. 45 (PDF p. 24) when the text changes."
     },
@@ -899,15 +899,15 @@
         "section": "Art. 141"
       },
       "discriminant": "ex_holidays_rol",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.permits",
       "calculation": "leave_permits",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_dmo_motorway_fuel_text.py::test_the_week_absorbs_24_hours[motorway-15]",
-        "tests/knowledge/ccnl_engine/leave/test_dmo_motorway_fuel_text.py::test_the_week_absorbs_24_hours[motorway-16]",
-        "tests/knowledge/ccnl_engine/leave/test_dmo_motorway_fuel_text.py::test_the_week_absorbs_24_hours[other-16]",
-        "tests/knowledge/ccnl_engine/leave/test_dmo_permits_text.py::test_the_hours_of_a_year[large]",
-        "tests/knowledge/ccnl_engine/leave/test_dmo_permits_text.py::test_the_hours_of_a_year[small]"
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_motorway_fuel_text.py::test_the_week_absorbs_24_hours[motorway-15]",
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_motorway_fuel_text.py::test_the_week_absorbs_24_hours[motorway-16]",
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_motorway_fuel_text.py::test_the_week_absorbs_24_hours[other-16]",
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_permits_text.py::test_the_hours_of_a_year[large]",
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_permits_text.py::test_the_hours_of_a_year[small]"
       ],
       "remediation": "Recheck the linked tests against art. 141 (PDF p. 44) when the text changes."
     },
@@ -920,15 +920,15 @@
         "section": "Art. 122"
       },
       "discriminant": "flexibility",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.flexibility",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.flexibility",
       "calculation": "leave_permits",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_dmo_flexibility_text.py::test_the_permit_of_each_programme[44-for-16]",
-        "tests/knowledge/ccnl_engine/leave/test_dmo_flexibility_text.py::test_the_permit_of_each_programme[44-for-24]",
-        "tests/knowledge/ccnl_engine/leave/test_dmo_flexibility_text.py::test_the_permit_of_each_programme[48-for-16]",
-        "tests/knowledge/ccnl_engine/leave/test_dmo_flexibility_text.py::test_the_permit_of_each_programme[48-for-24]",
-        "tests/knowledge/ccnl_engine/leave/test_dmo_flexibility_text.py::test_the_permit_of_each_programme[normal-week]"
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_flexibility_text.py::test_the_permit_of_each_programme[44-for-16]",
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_flexibility_text.py::test_the_permit_of_each_programme[44-for-24]",
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_flexibility_text.py::test_the_permit_of_each_programme[48-for-16]",
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_flexibility_text.py::test_the_permit_of_each_programme[48-for-24]",
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_flexibility_text.py::test_the_permit_of_each_programme[normal-week]"
       ],
       "remediation": "Recheck the linked tests against art. 122 (PDF pp. 40-41) when the text changes."
     },
@@ -941,11 +941,11 @@
         "section": "Art. 180"
       },
       "discriminant": "maternity_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.permits",
       "calculation": "leave_permits",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_dmo_protected_leaves_text.py::test_a_month_of_maternity_accrues_like_a_month_of_work"
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_protected_leaves_text.py::test_a_month_of_maternity_accrues_like_a_month_of_work"
       ],
       "remediation": "Recheck the linked tests against art. 180 c. 7 (PDF p. 54) when the text changes."
     },
@@ -958,11 +958,11 @@
         "section": "Art. 82"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.permits",
       "calculation": "leave_permits",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_dmo_permits_text.py::test_a_part_timer_has_whole_ferie_and_half_the_permits"
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_permits_text.py::test_a_part_timer_has_whole_ferie_and_half_the_permits"
       ],
       "remediation": "Recheck the linked tests against art. 82 (PDF p. 30) when the text changes."
     },
@@ -979,9 +979,9 @@
       "calculation": "leave_permits",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_reduced_week_text.py::test_the_permits_a_reduced_week_absorbs[38-hours]",
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_reduced_week_text.py::test_the_permits_a_reduced_week_absorbs[39-hours]",
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_reduced_week_text.py::test_the_permits_a_reduced_week_absorbs[large-shops]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_reduced_week_text.py::test_the_permits_a_reduced_week_absorbs[38-hours]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_reduced_week_text.py::test_the_permits_a_reduced_week_absorbs[39-hours]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_reduced_week_text.py::test_the_permits_a_reduced_week_absorbs[large-shops]"
       ],
       "remediation": "Recheck the linked tests against arts. 118 and 119 when the text changes."
     },
@@ -994,11 +994,11 @@
         "section": "Allegato 3 Art. 6"
       },
       "discriminant": "sales_operators",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules_by_level",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules_by_level",
       "calculation": "leave_permits",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_dmo_sales_operators_text.py::test_a_new_hire_accrues_the_thirteen_days"
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_sales_operators_text.py::test_a_new_hire_accrues_the_thirteen_days"
       ],
       "remediation": "Recheck the linked tests against Allegato 3 art. 6 (PDF p. 72) when the text changes."
     },
@@ -1011,13 +1011,13 @@
         "section": "Art. 141"
       },
       "discriminant": "tenure_ramp",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.permits",
       "calculation": "leave_permits",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_dmo_permits_text.py::test_the_hours_of_a_year[first-two-years]",
-        "tests/knowledge/ccnl_engine/leave/test_dmo_permits_text.py::test_the_hours_of_a_year[large-half]",
-        "tests/knowledge/ccnl_engine/leave/test_dmo_permits_text.py::test_the_hours_of_a_year[small-half]"
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_permits_text.py::test_the_hours_of_a_year[first-two-years]",
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_permits_text.py::test_the_hours_of_a_year[large-half]",
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_permits_text.py::test_the_hours_of_a_year[small-half]"
       ],
       "remediation": "Recheck the linked tests against art. 141 c. 8 (PDF p. 45) when the text changes."
     },
@@ -1030,12 +1030,12 @@
         "section": "Art. 141"
       },
       "discriminant": "unpaid_absence",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.permits",
       "calculation": "leave_permits",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_twelfths_unpaid_permits_text.py::test_a_month_without_pay_matures_no_permit[dmo-federdistribuzione]",
-        "tests/knowledge/ccnl_engine/leave/test_twelfths_unpaid_permits_text.py::test_a_month_without_pay_matures_no_permit[dmo-operatori-di-vendita]"
+        "tests/knowledge/italian_payroll_engine/leave/test_twelfths_unpaid_permits_text.py::test_a_month_without_pay_matures_no_permit[dmo-federdistribuzione]",
+        "tests/knowledge/italian_payroll_engine/leave/test_twelfths_unpaid_permits_text.py::test_a_month_without_pay_matures_no_permit[dmo-operatori-di-vendita]"
       ],
       "remediation": "The days without any pay are not served. Recheck the linked tests against the clause (PDF p. 45) when the text changes."
     },
@@ -1067,7 +1067,7 @@
       "calculation": "maternity_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_dmo_protected_leaves_text.py::test_a_month_of_maternity_accrues_like_a_month_of_work"
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_protected_leaves_text.py::test_a_month_of_maternity_accrues_like_a_month_of_work"
       ],
       "remediation": "Recheck the linked tests against art. 180 c. 7 (PDF p. 54) when the text changes."
     },
@@ -1080,12 +1080,12 @@
         "section": "Art. 180"
       },
       "discriminant": "net_top_up",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.insured_absence.maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.insured_absence.maternity",
       "calculation": "maternity_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_dmo_maternity_text.py::test_the_top_up_lasts_five_calendar_months[birth_on_the_day]",
-        "tests/knowledge/ccnl_engine/absence/test_dmo_maternity_text.py::test_the_top_up_lasts_five_calendar_months[ten_days_late]"
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_maternity_text.py::test_the_top_up_lasts_five_calendar_months[birth_on_the_day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_maternity_text.py::test_the_top_up_lasts_five_calendar_months[ten_days_late]"
       ],
       "remediation": "Recheck the linked tests against art. 180 c. 9 (PDF p. 54) when the text changes."
     },
@@ -1098,12 +1098,12 @@
         "section": "Art. 161"
       },
       "discriminant": "inps",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.insured_absence.military_recall",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.insured_absence.military_recall",
       "calculation": "military_recall",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_dmo_recall_text.py::test_the_recall_to_arms_of_art_161[impiegato]",
-        "tests/knowledge/ccnl_engine/absence/test_dmo_recall_text.py::test_the_recall_to_arms_of_art_161[operaio]"
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_recall_text.py::test_the_recall_to_arms_of_art_161[impiegato]",
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_recall_text.py::test_the_recall_to_arms_of_art_161[operaio]"
       ],
       "remediation": "Recheck the linked tests against art. 161 (PDF p. 50) when the text changes."
     },
@@ -1116,11 +1116,11 @@
         "section": "Art. 134"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_dmo_ordinary_premiums.py::test_the_night_premium_is_on_the_actual_pay"
+        "tests/mutation/italian_payroll_engine/working_time/test_dmo_ordinary_premiums.py::test_the_night_premium_is_on_the_actual_pay"
       ],
       "remediation": "Recheck actual-pay base and 15%."
     },
@@ -1137,7 +1137,7 @@
       "calculation": "nursing_breaks",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_dmo_parents_text.py::test_the_daily_rests_of_art_182"
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_parents_text.py::test_the_daily_rests_of_art_182"
       ],
       "remediation": "Recheck the linked tests against art. 182 (PDF p. 55) when the text changes."
     },
@@ -1150,11 +1150,11 @@
         "section": "Art. 123"
       },
       "discriminant": "banked_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_dmo_flexibility_text.py::test_the_hours_left_are_paid_with_the_overtime_premium"
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_flexibility_text.py::test_the_hours_left_are_paid_with_the_overtime_premium"
       ],
       "remediation": "Recheck the linked tests against art. 123 (PDF p. 41) when the text changes. The employer states the hours left as overtime of the month that pays them."
     },
@@ -1167,12 +1167,12 @@
         "section": "Art. 132"
       },
       "discriminant": "commission",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.commission_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.commission_pay",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_commission_text.py::test_an_institute_of_the_month_holds_its_window[overtime]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_commission_text.py::test_the_supplementary_hours_of_a_part_time_worker"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_commission_text.py::test_an_institute_of_the_month_holds_its_window[overtime]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_commission_text.py::test_the_supplementary_hours_of_a_part_time_worker"
       ],
       "remediation": "Recheck the linked tests against art. 132 c. 4 (PDF p. 42) when the text changes."
     },
@@ -1189,19 +1189,19 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_quadri_overtime_text.py::test_four_overtime_hours[quadro-weekday]",
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_quadri_overtime_text.py::test_four_overtime_hours[quadro-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_quadri_overtime_text.py::test_four_overtime_hours[quadro-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_quadri_overtime_text.py::test_four_overtime_hours[quadro-night]",
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_quadri_overtime_text.py::test_four_overtime_hours[level-four-weekday]",
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_quadri_overtime_text.py::test_four_overtime_hours[level-four-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_duties_not_stated[past-48-dmo]",
-        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_duties_not_stated[saturday-dmo]",
-        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_duties_not_stated[sunday-dmo]",
-        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_duties_not_stated[weekday-dmo]",
-        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_overtime_of_a_manager[dmo-II]",
-        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_overtime_of_a_manager[dmo-I]",
-        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_third_level_has_no_manager[dmo]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_quadri_overtime_text.py::test_four_overtime_hours[quadro-weekday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_quadri_overtime_text.py::test_four_overtime_hours[quadro-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_quadri_overtime_text.py::test_four_overtime_hours[quadro-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_quadri_overtime_text.py::test_four_overtime_hours[quadro-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_quadri_overtime_text.py::test_four_overtime_hours[level-four-weekday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_quadri_overtime_text.py::test_four_overtime_hours[level-four-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_terziario_managers_overtime_text.py::test_the_duties_not_stated[past-48-dmo]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_terziario_managers_overtime_text.py::test_the_duties_not_stated[saturday-dmo]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_terziario_managers_overtime_text.py::test_the_duties_not_stated[sunday-dmo]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_terziario_managers_overtime_text.py::test_the_duties_not_stated[weekday-dmo]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_terziario_managers_overtime_text.py::test_the_overtime_of_a_manager[dmo-II]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_terziario_managers_overtime_text.py::test_the_overtime_of_a_manager[dmo-I]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_terziario_managers_overtime_text.py::test_the_third_level_has_no_manager[dmo]"
       ],
       "remediation": "Recheck the linked tests against arts. 99 and 129 when the text changes. The bands are at the levels where the classification places the gerenti, the capi ufficio and the capi reparto; at a lower level a manager keeps the ordinary overtime."
     },
@@ -1214,11 +1214,11 @@
         "section": "Art. 130"
       },
       "discriminant": "discontinuous_45h",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.hourly_divisor",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_overtime_text.py::test_the_hour_of_a_week_of_45_hours"
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_overtime_text.py::test_the_hour_of_a_week_of_45_hours"
       ],
       "remediation": "Recheck the linked tests against art. 130 (PDF p. 42) when the text changes. The week of 45 hours is a fact of the worker (Employment.weekly_hours)."
     },
@@ -1231,11 +1231,11 @@
         "section": "Art. 122"
       },
       "discriminant": "flexible_workweek",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_dmo_flexibility_text.py::test_the_hours_left_are_paid_with_the_overtime_premium"
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_flexibility_text.py::test_the_hours_left_are_paid_with_the_overtime_premium"
       ],
       "remediation": "Recheck the linked tests against art. 122 (PDF pp. 40-41) when the text changes. The employer states the hours not given back as overtime of the month that pays them."
     },
@@ -1248,14 +1248,14 @@
         "section": "Art. 115"
       },
       "discriminant": "fuel_station_workweek",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.hourly_divisor",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_dmo_motorway_fuel_text.py::test_the_week_absorbs_24_hours[motorway-15]",
-        "tests/knowledge/ccnl_engine/leave/test_dmo_motorway_fuel_text.py::test_the_week_absorbs_24_hours[motorway-16]",
-        "tests/knowledge/ccnl_engine/leave/test_dmo_motorway_fuel_text.py::test_the_week_absorbs_24_hours[other-16]",
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_overtime_text.py::test_the_hour_of_a_week_of_45_hours"
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_motorway_fuel_text.py::test_the_week_absorbs_24_hours[motorway-15]",
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_motorway_fuel_text.py::test_the_week_absorbs_24_hours[motorway-16]",
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_motorway_fuel_text.py::test_the_week_absorbs_24_hours[other-16]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_overtime_text.py::test_the_hour_of_a_week_of_45_hours"
       ],
       "remediation": "Recheck the linked tests against art. 115 cc. 2-4 (PDF p. 39) when the text changes. The week of 45 hours of a fuel station is a fact of the worker (Employment.weekly_hours)."
     },
@@ -1268,12 +1268,12 @@
         "section": "Art. 132"
       },
       "discriminant": "night",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_overtime_text.py::test_the_overtime_of_art_132[night-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_overtime_text.py::test_the_overtime_of_art_132[night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_overtime_text.py::test_the_overtime_of_art_132[night-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_overtime_text.py::test_the_overtime_of_art_132[night]"
       ],
       "remediation": "Recheck the linked tests against art. 132 c. 3 (PDF p. 42) when the text changes."
     },
@@ -1286,12 +1286,12 @@
         "section": "Art. 132"
       },
       "discriminant": "ordinary_weekday",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_overtime_text.py::test_the_overtime_of_art_132[41-48]",
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_overtime_text.py::test_the_overtime_of_art_132[past-48]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_overtime_text.py::test_the_overtime_of_art_132[41-48]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_overtime_text.py::test_the_overtime_of_art_132[past-48]"
       ],
       "remediation": "Recheck the linked tests against art. 132 c. 1 (PDF p. 42) when the text changes."
     },
@@ -1304,12 +1304,12 @@
         "section": "Art. 120"
       },
       "discriminant": "reduced_workweek",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_reduced_week_text.py::test_the_hour_of_a_reduced_week[overtime-38]",
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_reduced_week_text.py::test_the_hour_of_a_reduced_week[overtime-39]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_reduced_week_text.py::test_the_hour_of_a_reduced_week[overtime-38]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_reduced_week_text.py::test_the_hour_of_a_reduced_week[overtime-39]"
       ],
       "remediation": "Recheck the linked tests against art. 120 when the text changes."
     },
@@ -1322,15 +1322,15 @@
         "section": "Art. 132"
       },
       "discriminant": "sunday_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_overtime_text.py::test_the_ordinary_hours_of_a_day_of_rest[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_overtime_text.py::test_the_ordinary_hours_of_a_day_of_rest[rest-day]",
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_overtime_text.py::test_the_ordinary_hours_of_a_day_of_rest[sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_overtime_text.py::test_the_overtime_of_art_132[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_overtime_text.py::test_the_overtime_of_art_132[sunday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_overtime_text.py::test_the_ordinary_hours_of_a_day_of_rest[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_overtime_text.py::test_the_ordinary_hours_of_a_day_of_rest[rest-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_overtime_text.py::test_the_ordinary_hours_of_a_day_of_rest[sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_overtime_text.py::test_the_overtime_of_art_132[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_overtime_text.py::test_the_overtime_of_art_132[sunday]"
       ],
       "remediation": "Recheck the linked tests against arts. 132 c. 2, 138 and 139 (PDF pp. 42 and 44) when the text changes."
     },
@@ -1347,9 +1347,9 @@
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_dmo_parents_text.py::test_the_indemnity_of_a_month[first-month-80]",
-        "tests/knowledge/ccnl_engine/absence/test_dmo_parents_text.py::test_the_indemnity_of_a_month[fourth-month-30]",
-        "tests/knowledge/ccnl_engine/absence/test_dmo_parents_text.py::test_the_month_of_leave_keeps_the_fourteenth_whole"
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_parents_text.py::test_the_indemnity_of_a_month[first-month-80]",
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_parents_text.py::test_the_indemnity_of_a_month[fourth-month-30]",
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_parents_text.py::test_the_month_of_leave_keeps_the_fourteenth_whole"
       ],
       "remediation": "Recheck the linked tests against art. 181 c. 8 (PDF p. 55) when the text changes."
     },
@@ -1366,8 +1366,8 @@
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_dmo_parents_text.py::test_the_indemnity_of_a_month[first-month-80]",
-        "tests/knowledge/ccnl_engine/absence/test_dmo_parents_text.py::test_the_indemnity_of_a_month[fourth-month-30]"
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_parents_text.py::test_the_indemnity_of_a_month[first-month-80]",
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_parents_text.py::test_the_indemnity_of_a_month[fourth-month-30]"
       ],
       "remediation": "Recheck the linked tests against art. 181 (PDF p. 55) when the text changes."
     },
@@ -1380,13 +1380,13 @@
         "section": "Art. 86"
       },
       "discriminant": "elastic_annual_allowance",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_dmo_part_time_text.py::test_the_allowance_in_place_of_the_premium",
-        "tests/knowledge/ccnl_engine/employment/test_dmo_part_time_text.py::test_the_hours_of_the_part_time[added-allowance]",
-        "tests/knowledge/ccnl_engine/employment/test_dmo_part_time_text.py::test_the_hours_of_the_part_time[moved-allowance]"
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_part_time_text.py::test_the_allowance_in_place_of_the_premium",
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_part_time_text.py::test_the_hours_of_the_part_time[added-allowance]",
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_part_time_text.py::test_the_hours_of_the_part_time[moved-allowance]"
       ],
       "remediation": "Recheck the linked tests against art. 86 c. 12 (PDF p. 31) when the text changes."
     },
@@ -1399,11 +1399,11 @@
         "section": "Art. 86"
       },
       "discriminant": "elastic_extension",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_dmo_part_time_text.py::test_the_hours_of_the_part_time[added]"
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_part_time_text.py::test_the_hours_of_the_part_time[added]"
       ],
       "remediation": "Recheck the linked tests against art. 86 c. 10 (PDF p. 31) when the text changes."
     },
@@ -1416,11 +1416,11 @@
         "section": "Art. 86"
       },
       "discriminant": "elastic_placement",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_dmo_part_time_text.py::test_the_hours_of_the_part_time[moved]"
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_part_time_text.py::test_the_hours_of_the_part_time[moved]"
       ],
       "remediation": "Recheck the linked tests against art. 86 c. 8 (PDF p. 31) when the text changes."
     },
@@ -1448,11 +1448,11 @@
         "section": "Art. 77"
       },
       "discriminant": "proportional",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules",
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_a_part_timer_has_half_of_each_element"
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_a_part_timer_has_half_of_each_element"
       ],
       "remediation": "Recheck the linked tests against art. 77 (PDF p. 30) when the text changes."
     },
@@ -1465,11 +1465,11 @@
         "section": "Art. 85"
       },
       "discriminant": "supplemental_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_dmo_part_time_text.py::test_the_hours_of_the_part_time[supplementary]"
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_part_time_text.py::test_the_hours_of_the_part_time[supplementary]"
       ],
       "remediation": "Recheck the linked tests against art. 85 (PDF p. 31) when the text changes."
     },
@@ -1482,11 +1482,11 @@
         "section": "Art. 50"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.employer_funds",
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_fonte_enrolment_fees_text.py::test_the_apprentice_rate[dmo-federdistribuzione]"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_fonte_enrolment_fees_text.py::test_the_apprentice_rate[dmo-federdistribuzione]"
       ],
       "remediation": "Recheck art. 50 c. 2 at the next renewal: employer 1.05% of the TFR base for the whole apprenticeship, the 22 EUR of quota associativa included in it."
     },
@@ -1499,11 +1499,11 @@
         "section": "Art. 95"
       },
       "discriminant": "standard",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.employer_funds",
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_fonte_enrolment_fees_text.py::test_dmo_art_95"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_fonte_enrolment_fees_text.py::test_dmo_art_95"
       ],
       "remediation": "Recheck art. 95 at the next renewal: 1.55% and 0.55% of the TFR base. The enrolment fee, 11.88 EUR of the employer and 3.62 of the worker (Fon.Te. instructions of 28 November 2025, p. 11), falls in the month of PensionFundEnrolment.enrolled_on."
     },
@@ -1516,11 +1516,11 @@
         "section": "Art. 70"
       },
       "discriminant": "support_contract",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.employer_funds",
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/pension_fund/test_support_contract.py::test_the_support_contract_rate[support]"
+        "tests/mutation/italian_payroll_engine/pension_fund/test_support_contract.py::test_the_support_contract_rate[support]"
       ],
       "remediation": "Recheck 24-month continuation and wage base."
     },
@@ -1537,7 +1537,7 @@
       "calculation": "polling_duty",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/period/test_dmo_other_clauses_text.py::test_the_days_of_rest_at_a_polling_station"
+        "tests/knowledge/italian_payroll_engine/period/test_dmo_other_clauses_text.py::test_the_days_of_rest_at_a_polling_station"
       ],
       "remediation": "Recheck the linked tests against art. 150 (PDF p. 46) when the text changes."
     },
@@ -1565,20 +1565,20 @@
         "section": "Art. 188"
       },
       "discriminant": "ordinary_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[I-2555.81]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[II-2281.31]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[III-2027.81]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[IV-1825.07]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[Q-3037.21]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[V-1700.68]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[VI-1581.23]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[VII-1436.90]",
-        "tests/knowledge/ccnl_engine/employment/test_dmo_level_and_elements_text.py::test_an_operaio_who_becomes_impiegato_keeps_the_seniority",
-        "tests/knowledge/ccnl_engine/seniority/test_dmo_promotion_text.py::test_the_scatti_matured_keep_the_former_level"
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[I-2555.81]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[II-2281.31]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[III-2027.81]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[IV-1825.07]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[Q-3037.21]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[V-1700.68]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[VI-1581.23]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[VII-1436.90]",
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_level_and_elements_text.py::test_an_operaio_who_becomes_impiegato_keeps_the_seniority",
+        "tests/knowledge/italian_payroll_engine/seniority/test_dmo_promotion_text.py::test_the_scatti_matured_keep_the_former_level"
       ],
       "remediation": "Recheck the linked tests against art. 188 (PDF pp. 56-57) when the text changes."
     },
@@ -1591,12 +1591,12 @@
         "section": "Allegato 3 Art. 14"
       },
       "discriminant": "sales_operators",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[OV1-1750.11]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[OV2-1552.06]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[OV1-1750.11]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_month_of_each_level[OV2-1552.06]"
       ],
       "remediation": "Recheck the linked tests against Allegato 3 art. 14 (PDF p. 74) when the text changes."
     },
@@ -1609,13 +1609,13 @@
         "section": "Art. 169"
       },
       "discriminant": "comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_dmo_sickness_year_text.py::test_the_year_of_art_169[january]",
-        "tests/knowledge/ccnl_engine/sickness/test_dmo_sickness_year_text.py::test_the_year_of_art_169[february]",
-        "tests/knowledge/ccnl_engine/sickness/test_dmo_sickness_year_text.py::test_the_year_of_art_169[march]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_dmo_sickness_year_text.py::test_the_year_of_art_169[january]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_dmo_sickness_year_text.py::test_the_year_of_art_169[february]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_dmo_sickness_year_text.py::test_the_year_of_art_169[march]"
       ],
       "remediation": "Recheck the linked tests against art. 169 when the text changes."
     },
@@ -1628,24 +1628,24 @@
         "section": "Art. 170"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_dmo_absences_text.py::test_a_hospital_stay_without_dependants",
-        "tests/knowledge/ccnl_engine/absence/test_dmo_absences_text.py::test_the_illness_inps_denies",
-        "tests/knowledge/ccnl_engine/sickness/test_dmo_sickness_text.py::test_a_sickness_of_twelve_days[abs-771.27]",
-        "tests/knowledge/ccnl_engine/sickness/test_dmo_sickness_text.py::test_a_sickness_of_twelve_days[crnz-210.35]",
-        "tests/knowledge/ccnl_engine/sickness/test_dmo_sickness_text.py::test_a_sickness_of_twelve_days[inps-280.46]",
-        "tests/knowledge/ccnl_engine/sickness/test_dmo_sickness_text.py::test_a_sickness_of_twelve_days[intg-109.91]",
-        "tests/knowledge/ccnl_engine/sickness/test_dmo_sickness_text.py::test_the_carenza_of_five_events[exempt]",
-        "tests/knowledge/ccnl_engine/sickness/test_dmo_sickness_text.py::test_the_carenza_of_five_events[ordinary]",
-        "tests/knowledge/ccnl_engine/sickness/test_dmo_sickness_text.py::test_the_top_up_grows_from_day_21",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-monday-wednesday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-thursday-friday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-thursday-sunday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-wednesday-friday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-whole-week]"
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_absences_text.py::test_a_hospital_stay_without_dependants",
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_absences_text.py::test_the_illness_inps_denies",
+        "tests/knowledge/italian_payroll_engine/sickness/test_dmo_sickness_text.py::test_a_sickness_of_twelve_days[abs-771.27]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_dmo_sickness_text.py::test_a_sickness_of_twelve_days[crnz-210.35]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_dmo_sickness_text.py::test_a_sickness_of_twelve_days[inps-280.46]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_dmo_sickness_text.py::test_a_sickness_of_twelve_days[intg-109.91]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_dmo_sickness_text.py::test_the_carenza_of_five_events[exempt]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_dmo_sickness_text.py::test_the_carenza_of_five_events[ordinary]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_dmo_sickness_text.py::test_the_top_up_grows_from_day_21",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-monday-wednesday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-thursday-friday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-thursday-sunday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-wednesday-friday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-whole-week]"
       ],
       "remediation": "Recheck the linked tests against art. 170 (PDF p. 52) when the text changes."
     },
@@ -1658,11 +1658,11 @@
         "section": "Art. 78"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_dmo_serious_illness_text.py::test_the_vertical_comporto_is_half_the_agreed_days"
+        "tests/knowledge/italian_payroll_engine/sickness/test_dmo_serious_illness_text.py::test_the_vertical_comporto_is_half_the_agreed_days"
       ],
       "remediation": "Recheck the linked tests against art. 78 (PDF p. 30) when the text changes."
     },
@@ -1675,16 +1675,16 @@
         "section": "Allegato 3 Art. 12"
       },
       "discriminant": "sales_operators",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.sickness_rules_by_level",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.sickness_rules_by_level",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_dmo_sales_operators_text.py::test_an_illness_is_paid_in_full_from_the_first_day",
-        "tests/knowledge/ccnl_engine/employment/test_dmo_sales_operators_text.py::test_an_injury_reaches_the_pay_of_the_table[full-pay]",
-        "tests/knowledge/ccnl_engine/employment/test_dmo_sales_operators_text.py::test_an_injury_reaches_the_pay_of_the_table[half-pay-below-inail]",
-        "tests/knowledge/ccnl_engine/employment/test_dmo_sales_operators_text.py::test_an_injury_reaches_the_pay_of_the_table[waiting-days]",
-        "tests/knowledge/ccnl_engine/employment/test_dmo_sales_operators_text.py::test_the_months_of_the_table[OV1]",
-        "tests/knowledge/ccnl_engine/employment/test_dmo_sales_operators_text.py::test_the_months_of_the_table[OV2]"
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_sales_operators_text.py::test_an_illness_is_paid_in_full_from_the_first_day",
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_sales_operators_text.py::test_an_injury_reaches_the_pay_of_the_table[full-pay]",
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_sales_operators_text.py::test_an_injury_reaches_the_pay_of_the_table[half-pay-below-inail]",
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_sales_operators_text.py::test_an_injury_reaches_the_pay_of_the_table[waiting-days]",
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_sales_operators_text.py::test_the_months_of_the_table[OV1]",
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_sales_operators_text.py::test_the_months_of_the_table[OV2]"
       ],
       "remediation": "Recheck the linked tests against Allegato 3 art. 12 (PDF p. 73) when the text changes."
     },
@@ -1697,16 +1697,16 @@
         "section": "Art. 176"
       },
       "discriminant": "serious_illness",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_dmo_serious_illness_text.py::test_the_sixty_paid_days_of_art_176[False-180-False-1]",
-        "tests/knowledge/ccnl_engine/sickness/test_dmo_serious_illness_text.py::test_the_sixty_paid_days_of_art_176[False-181-True-1]",
-        "tests/knowledge/ccnl_engine/sickness/test_dmo_serious_illness_text.py::test_the_sixty_paid_days_of_art_176[True-181-False-1]",
-        "tests/knowledge/ccnl_engine/sickness/test_dmo_serious_illness_text.py::test_the_sixty_paid_days_of_art_176[True-240-False-1]",
-        "tests/knowledge/ccnl_engine/sickness/test_dmo_serious_illness_text.py::test_the_sixty_paid_days_of_art_176[True-241-True-1]",
-        "tests/knowledge/ccnl_engine/sickness/test_dmo_serious_illness_text.py::test_the_sixty_paid_days_of_art_176[True-4-False-0.75]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_dmo_serious_illness_text.py::test_the_sixty_paid_days_of_art_176[False-180-False-1]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_dmo_serious_illness_text.py::test_the_sixty_paid_days_of_art_176[False-181-True-1]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_dmo_serious_illness_text.py::test_the_sixty_paid_days_of_art_176[True-181-False-1]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_dmo_serious_illness_text.py::test_the_sixty_paid_days_of_art_176[True-240-False-1]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_dmo_serious_illness_text.py::test_the_sixty_paid_days_of_art_176[True-241-True-1]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_dmo_serious_illness_text.py::test_the_sixty_paid_days_of_art_176[True-4-False-0.75]"
       ],
       "remediation": "Recheck the linked tests against arts. 175 c. 3 and 176 (PDF p. 53) when the text changes."
     },
@@ -1719,11 +1719,11 @@
         "section": "Art. 154"
       },
       "discriminant": "courses",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.study_permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.study_permits",
       "calculation": "study_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_dmo_study_permits_text.py::test_the_hours_of_study[right_to_study-40-150-1823.00]"
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_study_permits_text.py::test_the_hours_of_study[right_to_study-40-150-1823.00]"
       ],
       "remediation": "Recheck the linked tests against art. 154 (PDF p. 47) when the text changes."
     },
@@ -1736,11 +1736,11 @@
         "section": "Art. 149"
       },
       "discriminant": "exams",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.study_permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.study_permits",
       "calculation": "study_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_dmo_study_permits_text.py::test_the_hours_of_study[exam_preparation-40-40-1823.00]"
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_study_permits_text.py::test_the_hours_of_study[exam_preparation-40-40-1823.00]"
       ],
       "remediation": "Recheck the linked tests against art. 149 (PDF p. 46) when the text changes."
     },
@@ -1753,12 +1753,12 @@
         "section": "Art. 84"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.study_permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.study_permits",
       "calculation": "study_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_dmo_study_permits_text.py::test_the_hours_of_study[exam_preparation-20-20-911.50]",
-        "tests/knowledge/ccnl_engine/leave/test_dmo_study_permits_text.py::test_the_hours_of_study[right_to_study-20-75-911.50]"
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_study_permits_text.py::test_the_hours_of_study[exam_preparation-20-20-911.50]",
+        "tests/knowledge/italian_payroll_engine/leave/test_dmo_study_permits_text.py::test_the_hours_of_study[right_to_study-20-75-911.50]"
       ],
       "remediation": "Recheck the linked tests against art. 84 (PDF p. 30) when the text changes."
     },
@@ -1771,11 +1771,11 @@
         "section": "Art. 140"
       },
       "discriminant": "fuel_station_motorway",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_overtime_text.py::test_the_sunday_of_a_motorway_fuel_station"
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_overtime_text.py::test_the_sunday_of_a_motorway_fuel_station"
       ],
       "remediation": "Recheck the linked tests against art. 140 (PDF p. 44) when the text changes."
     },
@@ -1788,13 +1788,13 @@
         "section": "Art. 183"
       },
       "discriminant": "maternity",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.insured_absence.maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.insured_absence.maternity",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_dmo_maternity_text.py::test_the_holidays_of_art_183[compulsory-sunday]",
-        "tests/knowledge/ccnl_engine/absence/test_dmo_maternity_text.py::test_the_holidays_of_art_183[compulsory]",
-        "tests/knowledge/ccnl_engine/absence/test_dmo_maternity_text.py::test_the_holidays_of_art_183[optional]"
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_maternity_text.py::test_the_holidays_of_art_183[compulsory-sunday]",
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_maternity_text.py::test_the_holidays_of_art_183[compulsory]",
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_maternity_text.py::test_the_holidays_of_art_183[optional]"
       ],
       "remediation": "Recheck the linked tests against art. 183 c. 12 (PDF p. 56) when the text changes."
     },
@@ -1807,16 +1807,16 @@
         "section": "Art. 137"
       },
       "discriminant": "national_and_local",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_dmo_absences_text.py::test_the_holidays_of_a_disciplinary_suspension[another-reason]",
-        "tests/knowledge/ccnl_engine/absence/test_dmo_absences_text.py::test_the_holidays_of_a_disciplinary_suspension[imputable]",
-        "tests/knowledge/ccnl_engine/absence/test_dmo_absences_text.py::test_the_holidays_of_a_disciplinary_suspension[suspended]",
-        "tests/knowledge/ccnl_engine/absence/test_dmo_absences_text.py::test_the_holidays_of_a_disciplinary_suspension[unjustified]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_holidays_on_a_sunday[full]",
-        "tests/knowledge/ccnl_engine/compensation/test_patron_saint_sunday_text.py::test_a_patron_saint_day_on_a_sunday_pays_a_day_more[dmo-federdistribuzione]"
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_absences_text.py::test_the_holidays_of_a_disciplinary_suspension[another-reason]",
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_absences_text.py::test_the_holidays_of_a_disciplinary_suspension[imputable]",
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_absences_text.py::test_the_holidays_of_a_disciplinary_suspension[suspended]",
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_absences_text.py::test_the_holidays_of_a_disciplinary_suspension[unjustified]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_holidays_on_a_sunday[full]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_patron_saint_sunday_text.py::test_a_patron_saint_day_on_a_sunday_pays_a_day_more[dmo-federdistribuzione]"
       ],
       "remediation": "Recheck the linked tests against art. 137 (PDF p. 44) when the text changes. A holiday not worked on a weekday leaves the monthly pay whole."
     },
@@ -1829,11 +1829,11 @@
         "section": "Nota Art. 137"
       },
       "discriminant": "october_four",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_patron_saint_sunday_text.py::test_the_fourth_of_october_on_a_sunday_pays_a_day_more[dmo-federdistribuzione]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_patron_saint_sunday_text.py::test_the_fourth_of_october_on_a_sunday_pays_a_day_more[dmo-federdistribuzione]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
@@ -1846,11 +1846,11 @@
         "section": "Art. 81"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_holidays_on_a_sunday[half]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_holidays_on_a_sunday[half]"
       ],
       "remediation": "Recheck the linked tests against art. 81 (PDF p. 30) when the text changes."
     },
@@ -1863,12 +1863,12 @@
         "section": "Art. 174"
       },
       "discriminant": "sick_or_injured",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.sickness_rules",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_dmo_absences_text.py::test_a_holiday_in_an_injury",
-        "tests/knowledge/ccnl_engine/absence/test_dmo_absences_text.py::test_the_holiday_in_an_illness"
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_absences_text.py::test_a_holiday_in_an_injury",
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_absences_text.py::test_the_holiday_in_an_illness"
       ],
       "remediation": "Recheck the linked tests against art. 174 (PDF p. 53) when the text changes."
     },
@@ -1881,11 +1881,11 @@
         "section": "Art. 136"
       },
       "discriminant": "sunday",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_dmo_ordinary_premiums.py::test_the_ordinary_hour_premiums[event0-holiday_work-DMO_DOMENICA-25.45]"
+        "tests/mutation/italian_payroll_engine/working_time/test_dmo_ordinary_premiums.py::test_the_ordinary_hour_premiums[event0-holiday_work-DMO_DOMENICA-25.45]"
       ],
       "remediation": "Recheck 30% base, alternative rest-day schedules."
     },
@@ -1898,12 +1898,12 @@
         "section": "Art. 137"
       },
       "discriminant": "sunday_coincident",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_patron_saint_sunday_text.py::test_a_patron_saint_day_on_a_sunday_pays_a_day_more[dmo-federdistribuzione]",
-        "tests/knowledge/ccnl_engine/compensation/test_patron_saint_sunday_text.py::test_the_fourth_of_october_on_a_sunday_pays_a_day_more[dmo-federdistribuzione]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_patron_saint_sunday_text.py::test_a_patron_saint_day_on_a_sunday_pays_a_day_more[dmo-federdistribuzione]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_patron_saint_sunday_text.py::test_the_fourth_of_october_on_a_sunday_pays_a_day_more[dmo-federdistribuzione]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes; the patron saint day is EmployerProfile.patron_saint_day, and a run without it gives a notice."
     },
@@ -1916,13 +1916,13 @@
         "section": "Artt. 138-139"
       },
       "discriminant": "worked",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_overtime_text.py::test_the_ordinary_hours_of_a_day_of_rest[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_overtime_text.py::test_the_ordinary_hours_of_a_day_of_rest[rest-day]",
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_overtime_text.py::test_the_ordinary_hours_of_a_day_of_rest[sunday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_overtime_text.py::test_the_ordinary_hours_of_a_day_of_rest[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_overtime_text.py::test_the_ordinary_hours_of_a_day_of_rest[rest-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_overtime_text.py::test_the_ordinary_hours_of_a_day_of_rest[sunday]"
       ],
       "remediation": "Recheck the linked tests against arts. 138 and 139 (PDF p. 44) when the text changes."
     },
@@ -1935,11 +1935,11 @@
         "section": "Art. 42"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_start_and_the_apprentice"
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_start_and_the_apprentice"
       ],
       "remediation": "Recheck the linked tests against art. 42 c. 6 (PDF p. 24) when the text changes."
     },
@@ -1952,36 +1952,36 @@
         "section": "Art. 231"
       },
       "discriminant": "employer",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_days_of_notice_missing",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_start_and_the_apprentice",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-I-120-90]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-I-121-120]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-I-60-60]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-II-120-45]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-II-121-60]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-II-60-30]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-III-120-45]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-III-121-60]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-III-60-30]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-IV-120-30]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-IV-121-45]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-IV-60-20]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-Q-120-90]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-Q-121-120]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-Q-60-60]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-V-120-30]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-V-121-45]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-V-60-20]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-VI-120-20]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-VI-121-20]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-VI-60-15]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-VII-120-20]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-VII-121-20]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-VII-60-15]"
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_days_of_notice_missing",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_start_and_the_apprentice",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-I-120-90]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-I-121-120]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-I-60-60]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-II-120-45]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-II-121-60]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-II-60-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-III-120-45]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-III-121-60]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-III-60-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-IV-120-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-IV-121-45]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-IV-60-20]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-Q-120-90]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-Q-121-120]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-Q-60-60]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-V-120-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-V-121-45]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-V-60-20]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-VI-120-20]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-VI-121-20]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-VI-60-15]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-VII-120-20]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-VII-121-20]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[dismissal-VII-60-15]"
       ],
       "remediation": "Recheck the linked tests against arts. 231 and 232 (PDF p. 64) when the text changes."
     },
@@ -1998,7 +1998,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/period/test_dmo_other_clauses_text.py::test_a_resignation_for_just_cause_is_paid_the_notice"
+        "tests/knowledge/italian_payroll_engine/period/test_dmo_other_clauses_text.py::test_a_resignation_for_just_cause_is_paid_the_notice"
       ],
       "remediation": "Recheck the linked tests against art. 226 (PDF p. 63) when the text changes."
     },
@@ -2015,7 +2015,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_protected_period_resignation_text.py::test_the_other_ccnls_pay_the_notice_of_a_dismissal[dmo-federdistribuzione]"
+        "tests/knowledge/italian_payroll_engine/termination/test_protected_period_resignation_text.py::test_the_other_ccnls_pay_the_notice_of_a_dismissal[dmo-federdistribuzione]"
       ],
       "remediation": "Recheck the resignation in the protected period of a parent (EmploymentPeriod.naspi_case protected_maternity: dismissal notice paid, none owed, D.Lgs. 151/2001 art. 55) at the next renewal"
     },
@@ -2028,11 +2028,11 @@
         "section": "Art. 89"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_dmo_part_time_text.py::test_the_notice_of_art_89"
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_part_time_text.py::test_the_notice_of_art_89"
       ],
       "remediation": "Recheck the linked tests against art. 89 (PDF p. 32) when the text changes."
     },
@@ -2045,35 +2045,35 @@
         "section": "Art. 236"
       },
       "discriminant": "resignation",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_days_of_notice_missing",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-I-120-60]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-I-121-90]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-I-60-45]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-II-120-30]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-II-121-45]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-II-60-20]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-III-120-30]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-III-121-45]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-III-60-20]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-IV-120-20]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-IV-121-30]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-IV-60-15]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-Q-120-60]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-Q-121-90]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-Q-60-45]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-V-120-20]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-V-121-30]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-V-60-15]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-VI-120-15]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-VI-121-15]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-VI-60-10]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-VII-120-15]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-VII-121-15]",
-        "tests/knowledge/ccnl_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-VII-60-10]"
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_days_of_notice_missing",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-I-120-60]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-I-121-90]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-I-60-45]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-II-120-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-II-121-45]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-II-60-20]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-III-120-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-III-121-45]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-III-60-20]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-IV-120-20]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-IV-121-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-IV-60-15]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-Q-120-60]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-Q-121-90]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-Q-60-45]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-V-120-20]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-V-121-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-V-60-15]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-VI-120-15]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-VI-121-15]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-VI-60-10]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-VII-120-15]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-VII-121-15]",
+        "tests/knowledge/italian_payroll_engine/termination/test_dmo_notice_text.py::test_the_tables_of_arts_231_and_236[resignation-VII-60-10]"
       ],
       "remediation": "Recheck the linked tests against art. 236 (PDF p. 65) when the text changes."
     },
@@ -2086,13 +2086,13 @@
         "section": "Allegato 3 Art. 20"
       },
       "discriminant": "sales_operators",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_dmo_sales_operators_text.py::test_the_notice_not_given[30-days]",
-        "tests/knowledge/ccnl_engine/employment/test_dmo_sales_operators_text.py::test_the_notice_not_given[45-days]",
-        "tests/knowledge/ccnl_engine/employment/test_dmo_sales_operators_text.py::test_the_notice_not_given[60-days]"
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_sales_operators_text.py::test_the_notice_not_given[30-days]",
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_sales_operators_text.py::test_the_notice_not_given[45-days]",
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_sales_operators_text.py::test_the_notice_not_given[60-days]"
       ],
       "remediation": "Recheck the linked tests against Allegato 3 art. 20 (PDF p. 75) when the text changes."
     },
@@ -2120,19 +2120,19 @@
         "section": "Art. 233"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules",
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_dmo_omitted_fund_text.py::test_the_tfr_base_leaves_out_the_ferie_paid",
-        "tests/knowledge/ccnl_engine/fund/test_dmo_omitted_fund_text.py::test_the_tfr_base_leaves_out_the_overtime",
-        "tests/knowledge/ccnl_engine/severance/test_dmo_tfr_text.py::test_the_days_the_institutes_pay_count_whole[injury]",
-        "tests/knowledge/ccnl_engine/severance/test_dmo_tfr_text.py::test_the_days_the_institutes_pay_count_whole[paternity]",
-        "tests/knowledge/ccnl_engine/severance/test_dmo_tfr_text.py::test_the_days_the_institutes_pay_count_whole[sickness]",
-        "tests/knowledge/ccnl_engine/severance/test_dmo_tfr_text.py::test_the_ferie_left_stay_out_of_the_base",
-        "tests/knowledge/ccnl_engine/severance/test_dmo_tfr_text.py::test_the_work_in_the_base[holiday]",
-        "tests/knowledge/ccnl_engine/severance/test_dmo_tfr_text.py::test_the_work_in_the_base[overtime]",
-        "tests/knowledge/ccnl_engine/severance/test_dmo_tfr_text.py::test_the_work_in_the_base[regular-night]"
+        "tests/knowledge/italian_payroll_engine/fund/test_dmo_omitted_fund_text.py::test_the_tfr_base_leaves_out_the_ferie_paid",
+        "tests/knowledge/italian_payroll_engine/fund/test_dmo_omitted_fund_text.py::test_the_tfr_base_leaves_out_the_overtime",
+        "tests/knowledge/italian_payroll_engine/severance/test_dmo_tfr_text.py::test_the_days_the_institutes_pay_count_whole[injury]",
+        "tests/knowledge/italian_payroll_engine/severance/test_dmo_tfr_text.py::test_the_days_the_institutes_pay_count_whole[paternity]",
+        "tests/knowledge/italian_payroll_engine/severance/test_dmo_tfr_text.py::test_the_days_the_institutes_pay_count_whole[sickness]",
+        "tests/knowledge/italian_payroll_engine/severance/test_dmo_tfr_text.py::test_the_ferie_left_stay_out_of_the_base",
+        "tests/knowledge/italian_payroll_engine/severance/test_dmo_tfr_text.py::test_the_work_in_the_base[holiday]",
+        "tests/knowledge/italian_payroll_engine/severance/test_dmo_tfr_text.py::test_the_work_in_the_base[overtime]",
+        "tests/knowledge/italian_payroll_engine/severance/test_dmo_tfr_text.py::test_the_work_in_the_base[regular-night]"
       ],
       "remediation": "Recheck the linked tests against art. 233 (PDF p. 64) when the text changes."
     },
@@ -2149,7 +2149,7 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_terziario_end_of_employment_text.py::test_the_interest_of_a_tfr_paid_late[dmo]"
+        "tests/knowledge/italian_payroll_engine/termination/test_terziario_end_of_employment_text.py::test_the_interest_of_a_tfr_paid_late[dmo]"
       ],
       "remediation": "Recheck the linked test when the text changes. The caller states the official rate: the act that names it after 2003 (D.Lgs. 213/1998 art. 2) was not read."
     },
@@ -2177,11 +2177,11 @@
         "section": "Art. 105"
       },
       "discriminant": "probation",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules",
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/severance/test_dmo_tfr_text.py::test_the_end_in_the_probation_pays_ratei_ferie_and_tfr"
+        "tests/knowledge/italian_payroll_engine/severance/test_dmo_tfr_text.py::test_the_end_in_the_probation_pays_ratei_ferie_and_tfr"
       ],
       "remediation": "Recheck the linked tests against art. 105 c. 4 (PDF p. 37) when the text changes."
     },
@@ -2198,24 +2198,24 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/severance/test_dmo_sales_operators_tfr_text.py::test_the_tfr_net_of_the_employer_policy_is_paid[OV1]",
-        "tests/knowledge/ccnl_engine/severance/test_dmo_sales_operators_tfr_text.py::test_the_tfr_net_of_the_employer_policy_is_paid[OV2]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[injury-month-dmo-federdistribuzione]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[injury-week-dmo-federdistribuzione]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[maternity-month-dmo-federdistribuzione]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[maternity-week-dmo-federdistribuzione]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[paternity-dmo-federdistribuzione]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[sickness-month-dmo-federdistribuzione]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[sickness-week-dmo-federdistribuzione]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[violence-dmo-federdistribuzione]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[injury-month-dmo-federdistribuzione]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[injury-week-dmo-federdistribuzione]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[maternity-month-dmo-federdistribuzione]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[maternity-week-dmo-federdistribuzione]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[paternity-dmo-federdistribuzione]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[sickness-month-dmo-federdistribuzione]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[sickness-week-dmo-federdistribuzione]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[violence-dmo-federdistribuzione]"
+        "tests/knowledge/italian_payroll_engine/severance/test_dmo_sales_operators_tfr_text.py::test_the_tfr_net_of_the_employer_policy_is_paid[OV1]",
+        "tests/knowledge/italian_payroll_engine/severance/test_dmo_sales_operators_tfr_text.py::test_the_tfr_net_of_the_employer_policy_is_paid[OV2]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[injury-month-dmo-federdistribuzione]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[injury-week-dmo-federdistribuzione]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[maternity-month-dmo-federdistribuzione]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[maternity-week-dmo-federdistribuzione]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[paternity-dmo-federdistribuzione]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[sickness-month-dmo-federdistribuzione]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[sickness-week-dmo-federdistribuzione]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[violence-dmo-federdistribuzione]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[injury-month-dmo-federdistribuzione]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[injury-week-dmo-federdistribuzione]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[maternity-month-dmo-federdistribuzione]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[maternity-week-dmo-federdistribuzione]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[paternity-dmo-federdistribuzione]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[sickness-month-dmo-federdistribuzione]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[sickness-week-dmo-federdistribuzione]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[violence-dmo-federdistribuzione]"
       ],
       "remediation": "Recheck the linked tests against Allegato 3 art. 21 (PDF p. 75) when the text changes. The employer states the TFR net of what its policy pays."
     },
@@ -2228,11 +2228,11 @@
         "section": "Art. 198"
       },
       "discriminant": "provincial",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules",
       "calculation": "territorial_supplement",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_provincial_third_element.py::test_the_provincial_element_replaces_the_national_one[run0-dmo-federdistribuzione]"
+        "tests/mutation/italian_payroll_engine/compensation/test_provincial_third_element.py::test_the_provincial_element_replaces_the_national_one[run0-dmo-federdistribuzione]"
       ],
       "remediation": "Supply province-specific contractual amount through employer second-level facts."
     },
@@ -2245,17 +2245,17 @@
         "section": "Art. 204"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.additional_months",
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_dmo_absences_text.py::test_no_rateo_after_the_180th_day[ends-on-day-180]",
-        "tests/knowledge/ccnl_engine/absence/test_dmo_absences_text.py::test_no_rateo_after_the_180th_day[whole-year]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_thirteenth[nine]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_thirteenth[twelve]",
-        "tests/knowledge/ccnl_engine/severance/test_dmo_tfr_text.py::test_the_fraction_of_a_month_of_art_187[fifteen-days]",
-        "tests/knowledge/ccnl_engine/severance/test_dmo_tfr_text.py::test_the_fraction_of_a_month_of_art_187[fourteen-days]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_commission_text.py::test_an_extra_month_holds_the_average_of_its_window[tredicesima]"
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_absences_text.py::test_no_rateo_after_the_180th_day[ends-on-day-180]",
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_absences_text.py::test_no_rateo_after_the_180th_day[whole-year]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_thirteenth[nine]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_thirteenth[twelve]",
+        "tests/knowledge/italian_payroll_engine/severance/test_dmo_tfr_text.py::test_the_fraction_of_a_month_of_art_187[fifteen-days]",
+        "tests/knowledge/italian_payroll_engine/severance/test_dmo_tfr_text.py::test_the_fraction_of_a_month_of_art_187[fourteen-days]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_commission_text.py::test_an_extra_month_holds_the_average_of_its_window[tredicesima]"
       ],
       "remediation": "Recheck the linked tests against art. 204 (PDF p. 59) when the text changes."
     },
@@ -2268,13 +2268,13 @@
         "section": "Art. 88"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.additional_months",
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_pay_text.py::test_the_thirteenth_of_a_part_timer",
-        "tests/knowledge/ccnl_engine/employment/test_dmo_part_time_year_text.py::test_the_fourteenth_of_hours_changed_in_the_year[half-time-before]",
-        "tests/knowledge/ccnl_engine/employment/test_dmo_part_time_year_text.py::test_the_fourteenth_of_hours_changed_in_the_year[whole-time-before]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_the_thirteenth_of_a_part_timer",
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_part_time_year_text.py::test_the_fourteenth_of_hours_changed_in_the_year[half-time-before]",
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_part_time_year_text.py::test_the_fourteenth_of_hours_changed_in_the_year[whole-time-before]"
       ],
       "remediation": "Recheck the linked tests against art. 88 (PDF p. 32) when the text changes."
     },
@@ -2287,12 +2287,12 @@
         "section": "Allegato 3 Art. 18"
       },
       "discriminant": "sales_operator",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.additional_months",
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_dmo_sales_operators_text.py::test_an_illness_leaves_the_extra_months_whole[fourteenth]",
-        "tests/knowledge/ccnl_engine/employment/test_dmo_sales_operators_text.py::test_an_illness_leaves_the_extra_months_whole[thirteenth]"
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_sales_operators_text.py::test_an_illness_leaves_the_extra_months_whole[fourteenth]",
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_sales_operators_text.py::test_an_illness_leaves_the_extra_months_whole[thirteenth]"
       ],
       "remediation": "Recheck the linked tests against Allegato 3 art. 18 (PDF p. 75) when the text changes."
     },
@@ -2305,12 +2305,12 @@
         "section": "Artt. 204-205"
       },
       "discriminant": "unpaid_periods",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.accrual_rule",
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/extra_month/test_twelfths_unpaid_periods_text.py::test_a_month_without_pay_is_a_twelfth_less[dmo-federdistribuzione]",
-        "tests/knowledge/ccnl_engine/extra_month/test_twelfths_unpaid_periods_text.py::test_a_month_without_pay_is_a_twelfth_less[dmo-operatori-di-vendita]"
+        "tests/knowledge/italian_payroll_engine/extra_month/test_twelfths_unpaid_periods_text.py::test_a_month_without_pay_is_a_twelfth_less[dmo-federdistribuzione]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_twelfths_unpaid_periods_text.py::test_a_month_without_pay_is_a_twelfth_less[dmo-operatori-di-vendita]"
       ],
       "remediation": "The quattordicesima follows the same clause. Every day absent whole without pay counts, a strike too: our reading, in the note of the rule. Recheck the linked tests against the clause (PDF p. 59) when the text changes."
     },
@@ -2323,12 +2323,12 @@
         "section": "Art. 165"
       },
       "discriminant": "family",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.travel_allowance",
       "calculation": "transfer_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_travel_text.py::test_the_transfer_of_art_165[alone]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_travel_text.py::test_the_transfer_of_art_165[family]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_travel_text.py::test_the_transfer_of_art_165[alone]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_travel_text.py::test_the_transfer_of_art_165[family]"
       ],
       "remediation": "Recheck the linked tests against art. 165 (PDF pp. 50-51) when the text changes. The travel, the removal and the months of rent are refunds of costs, which no run posts."
     },
@@ -2341,11 +2341,11 @@
         "section": "Art. 111"
       },
       "discriminant": "quadro",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.travel_allowance",
       "calculation": "transfer_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_travel_text.py::test_the_notice_of_a_transfer_not_given_to_a_quadro"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_travel_text.py::test_the_notice_of_a_transfer_not_given_to_a_quadro"
       ],
       "remediation": "Recheck the linked tests against art. 111 (PDF p. 38) when the text changes. The rent difference, up to twelve months, is a refund of a cost, which no run posts."
     },
@@ -2373,12 +2373,12 @@
         "section": "Allegato 3 Art. 10"
       },
       "discriminant": "sales_operator",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.travel_allowance",
       "calculation": "transfer_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_travel_text.py::test_the_transfer_of_an_operatore_di_vendita[alone]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_travel_text.py::test_the_transfer_of_an_operatore_di_vendita[family-two-children]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_travel_text.py::test_the_transfer_of_an_operatore_di_vendita[alone]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_travel_text.py::test_the_transfer_of_an_operatore_di_vendita[family-two-children]"
       ],
       "remediation": "Recheck the linked tests against Allegato 3 art. 10 (PDF p. 73) when the text changes. The travel, the removal and the months of rent are refunds of costs, which no run posts."
     },
@@ -2391,14 +2391,14 @@
         "section": "Art. 164"
       },
       "discriminant": "freight",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.travel_allowance",
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_travel_text.py::test_the_flat_shares_of_arts_163_and_164[11]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_travel_text.py::test_the_flat_shares_of_arts_163_and_164[past-11]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_travel_text.py::test_the_flat_shares_of_arts_163_and_164[past-16]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_travel_text.py::test_the_flat_shares_of_arts_163_and_164[under-9]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_travel_text.py::test_the_flat_shares_of_arts_163_and_164[11]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_travel_text.py::test_the_flat_shares_of_arts_163_and_164[past-11]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_travel_text.py::test_the_flat_shares_of_arts_163_and_164[past-16]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_travel_text.py::test_the_flat_shares_of_arts_163_and_164[under-9]"
       ],
       "remediation": "Recheck the linked tests against art. 164 (PDF p. 50) when the text changes."
     },
@@ -2411,11 +2411,11 @@
         "section": "Art. 163"
       },
       "discriminant": "furniture",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.travel_allowance",
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_travel_text.py::test_the_flat_shares_of_arts_163_and_164[furniture]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_travel_text.py::test_the_flat_shares_of_arts_163_and_164[furniture]"
       ],
       "remediation": "Recheck the linked tests against art. 163 (PDF p. 50) when the text changes."
     },
@@ -2428,14 +2428,14 @@
         "section": "Art. 162"
       },
       "discriminant": "mission",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.travel_allowance",
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_travel_text.py::test_the_diaria_of_art_162[habitual]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_travel_text.py::test_the_diaria_of_art_162[long-no-night]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_travel_text.py::test_the_diaria_of_art_162[night-away]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_travel_text.py::test_the_diaria_of_art_162[no-night]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_travel_text.py::test_the_diaria_of_art_162[habitual]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_travel_text.py::test_the_diaria_of_art_162[long-no-night]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_travel_text.py::test_the_diaria_of_art_162[night-away]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_travel_text.py::test_the_diaria_of_art_162[no-night]"
       ],
       "remediation": "Recheck the linked tests against art. 162 (PDF p. 50) when the text changes."
     },
@@ -2463,18 +2463,18 @@
         "section": "Allegato 3 Art. 11"
       },
       "discriminant": "sales_operator_diaria",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.travel_allowance",
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_travel_text.py::test_a_day_not_travelled_pays_two_fifths",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_travel_text.py::test_an_operatore_di_vendita_has_no_diaria_of_art_162",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_travel_text.py::test_half_of_the_average_is_pay[ferie]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_travel_text.py::test_half_of_the_average_is_pay[notice]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_travel_text.py::test_half_of_the_average_is_pay[quattordicesima]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_travel_text.py::test_half_of_the_average_is_pay[sickness]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_travel_text.py::test_half_of_the_average_is_pay[tredicesima]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_dmo_travel_text.py::test_half_of_the_diaria_enters_the_tfr_base"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_travel_text.py::test_a_day_not_travelled_pays_two_fifths",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_travel_text.py::test_an_operatore_di_vendita_has_no_diaria_of_art_162",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_travel_text.py::test_half_of_the_average_is_pay[ferie]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_travel_text.py::test_half_of_the_average_is_pay[notice]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_travel_text.py::test_half_of_the_average_is_pay[quattordicesima]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_travel_text.py::test_half_of_the_average_is_pay[sickness]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_travel_text.py::test_half_of_the_average_is_pay[tredicesima]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_dmo_travel_text.py::test_half_of_the_diaria_enters_the_tfr_base"
       ],
       "remediation": "Recheck the linked tests against Allegato 3 art. 11 (PDF pp. 73-74) when the text changes."
     },
@@ -2487,19 +2487,19 @@
         "section": "Art. 197"
       },
       "discriminant": "renewal_2024",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.una_tantum",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.una_tantum",
       "calculation": "una_tantum",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_una_tantum_text.py::test_each_rate_of_the_table[IV-175.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_una_tantum_text.py::test_each_rate_of_the_table[OV1-165.20]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_una_tantum_text.py::test_each_rate_of_the_table[Q-303.81]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_una_tantum_text.py::test_each_rate_of_the_table[VII-121.53]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_una_tantum_text.py::test_the_fifteen_quotas[after]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_una_tantum_text.py::test_the_fifteen_quotas[fifteen-days]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_una_tantum_text.py::test_the_fifteen_quotas[fourteen-days]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_una_tantum_text.py::test_the_fifteen_quotas[hired-january]",
-        "tests/knowledge/ccnl_engine/compensation/test_dmo_una_tantum_text.py::test_the_fifteen_quotas[months-lost]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_una_tantum_text.py::test_each_rate_of_the_table[IV-175.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_una_tantum_text.py::test_each_rate_of_the_table[OV1-165.20]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_una_tantum_text.py::test_each_rate_of_the_table[Q-303.81]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_una_tantum_text.py::test_each_rate_of_the_table[VII-121.53]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_una_tantum_text.py::test_the_fifteen_quotas[after]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_una_tantum_text.py::test_the_fifteen_quotas[fifteen-days]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_una_tantum_text.py::test_the_fifteen_quotas[fourteen-days]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_una_tantum_text.py::test_the_fifteen_quotas[hired-january]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_una_tantum_text.py::test_the_fifteen_quotas[months-lost]"
       ],
       "remediation": "Recheck the linked tests against art. 197 (PDF p. 58) when the text changes."
     },
@@ -2516,8 +2516,8 @@
       "calculation": "union_dues",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_delegated_union_dues_text.py::test_the_amount_not_stated[dmo]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_delegated_union_dues_text.py::test_the_amount_of_the_delegation[dmo]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_delegated_union_dues_text.py::test_the_amount_not_stated[dmo]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_delegated_union_dues_text.py::test_the_amount_of_the_delegation[dmo]"
       ],
       "remediation": "Recheck the linked tests when the text changes. The clause does not say on how many payments: the twelve monthly payslips are a declared reading."
     },
@@ -2639,7 +2639,7 @@
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_dmo_recall_text.py::test_the_suspension_of_art_212_pays_nothing"
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_recall_text.py::test_the_suspension_of_art_212_pays_nothing"
       ],
       "remediation": "Recheck the linked tests against art. 212 (PDF p. 61) when the text changes."
     },
@@ -2656,8 +2656,8 @@
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_dmo_level_and_elements_text.py::test_a_month_of_training_leave_is_unpaid",
-        "tests/knowledge/ccnl_engine/period/test_dmo_other_clauses_text.py::test_the_days_of_an_aspettativa_are_not_paid"
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_level_and_elements_text.py::test_a_month_of_training_leave_is_unpaid",
+        "tests/knowledge/italian_payroll_engine/period/test_dmo_other_clauses_text.py::test_the_days_of_an_aspettativa_are_not_paid"
       ],
       "remediation": "Recheck the linked tests against arts. 155, 158, 175 and 177 (PDF pp. 48-53) when the text changes."
     },
@@ -2670,18 +2670,18 @@
         "section": "Artt. 219-222"
       },
       "discriminant": "absence_lateness_fines",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.fine_caps",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.fine_caps",
       "calculation": "wage_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_dmo_absences_text.py::test_an_absence_deducts_a_quota_a_day",
-        "tests/knowledge/ccnl_engine/absence/test_dmo_recall_text.py::test_the_suspension_of_art_212_pays_nothing",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_dmo_fine_text.py::test_the_fine_stops_at_four_hours[above]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_dmo_fine_text.py::test_the_fine_stops_at_four_hours[four-hours]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_dmo_fine_text.py::test_the_fine_stops_at_four_hours[one-hour]",
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_reduced_week_text.py::test_the_hour_of_a_reduced_week[late-38]",
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_reduced_week_text.py::test_the_hour_of_a_reduced_week[late-39]",
-        "tests/knowledge/ccnl_engine/working_time/test_dmo_reduced_week_text.py::test_the_hour_of_a_reduced_week[late-40]"
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_absences_text.py::test_an_absence_deducts_a_quota_a_day",
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_recall_text.py::test_the_suspension_of_art_212_pays_nothing",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_dmo_fine_text.py::test_the_fine_stops_at_four_hours[above]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_dmo_fine_text.py::test_the_fine_stops_at_four_hours[four-hours]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_dmo_fine_text.py::test_the_fine_stops_at_four_hours[one-hour]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_reduced_week_text.py::test_the_hour_of_a_reduced_week[late-38]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_reduced_week_text.py::test_the_hour_of_a_reduced_week[late-39]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_reduced_week_text.py::test_the_hour_of_a_reduced_week[late-40]"
       ],
       "remediation": "Recheck the linked tests against arts. 219, 220 and 222 (PDF p. 62) when the text changes. A caller states the suspension of at most ten days as an absence."
     },
@@ -2698,7 +2698,7 @@
       "calculation": "wage_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/period/test_dmo_other_clauses_text.py::test_the_premium_of_the_policy_is_taken_from_the_net"
+        "tests/knowledge/italian_payroll_engine/period/test_dmo_other_clauses_text.py::test_the_premium_of_the_policy_is_taken_from_the_net"
       ],
       "remediation": "Recheck the linked tests against art. 206 (PDF p. 60) when the text changes. The premium is a PersonalWithholding of kind employer advance; the deposit itself is no pay of the month."
     },
@@ -2715,7 +2715,7 @@
       "calculation": "wage_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/period/test_dmo_other_clauses_text.py::test_the_premium_of_the_policy_is_taken_from_the_net"
+        "tests/knowledge/italian_payroll_engine/period/test_dmo_other_clauses_text.py::test_the_premium_of_the_policy_is_taken_from_the_net"
       ],
       "remediation": "Recheck the linked tests against art. 214 (PDF p. 61) when the text changes. The refund of a lost uniform has no amount in the text: the caller states it like the premium of art. 206."
     },
@@ -2728,12 +2728,12 @@
         "section": "Allegato 3 Art. 7"
       },
       "discriminant": "sales_operator_absence",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.fine_caps",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.fine_caps",
       "calculation": "wage_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_dmo_sales_operators_text.py::test_a_fine_stops_at_the_cap_of_the_protocol[absence-commissions]",
-        "tests/knowledge/ccnl_engine/employment/test_dmo_sales_operators_text.py::test_a_fine_stops_at_the_cap_of_the_protocol[absence]"
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_sales_operators_text.py::test_a_fine_stops_at_the_cap_of_the_protocol[absence-commissions]",
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_sales_operators_text.py::test_a_fine_stops_at_the_cap_of_the_protocol[absence]"
       ],
       "remediation": "Recheck the linked tests against Allegato 3 art. 7 (PDF p. 73) when the text changes."
     },
@@ -2746,12 +2746,12 @@
         "section": "Allegato 3 Art. 23"
       },
       "discriminant": "sales_operator_fines",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.fine_caps",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.fine_caps",
       "calculation": "wage_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_dmo_sales_operators_text.py::test_a_fine_stops_at_the_cap_of_the_protocol[other-commissions]",
-        "tests/knowledge/ccnl_engine/employment/test_dmo_sales_operators_text.py::test_a_fine_stops_at_the_cap_of_the_protocol[other]"
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_sales_operators_text.py::test_a_fine_stops_at_the_cap_of_the_protocol[other-commissions]",
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_sales_operators_text.py::test_a_fine_stops_at_the_cap_of_the_protocol[other]"
       ],
       "remediation": "Recheck the linked tests against Allegato 3 art. 23 (PDF p. 76) when the text changes."
     },
@@ -2764,14 +2764,14 @@
         "section": "Art. 97"
       },
       "discriminant": "classifications",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#levels",
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_dmo_categories_text.py::test_a_category_not_stated_stops_the_payslip",
-        "tests/knowledge/ccnl_engine/employment/test_dmo_categories_text.py::test_the_category_of_each_level",
-        "tests/knowledge/ccnl_engine/employment/test_dmo_categories_text.py::test_the_inps_share_of_an_illness[impiegato]",
-        "tests/knowledge/ccnl_engine/employment/test_dmo_categories_text.py::test_the_inps_share_of_an_illness[operaio]"
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_categories_text.py::test_a_category_not_stated_stops_the_payslip",
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_categories_text.py::test_the_category_of_each_level",
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_categories_text.py::test_the_inps_share_of_an_illness[impiegato]",
+        "tests/knowledge/italian_payroll_engine/employment/test_dmo_categories_text.py::test_the_inps_share_of_an_illness[operaio]"
       ],
       "remediation": "Recheck the linked tests against art. 97 (PDF p. 33) when the text changes."
     },
@@ -2844,12 +2844,12 @@
         "section": "Art. 172"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.insured_absence.injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_dmo_absences_text.py::test_the_measures_of_an_injury[apprentice]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_dmo_apprentice_absence_text.py::test_the_injury_of_art_172"
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_absences_text.py::test_the_measures_of_an_injury[apprentice]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_dmo_apprentice_absence_text.py::test_the_injury_of_art_172"
       ],
       "remediation": "Recheck the linked tests against art. 172 c. 5 (PDF p. 53) when the text changes."
     },
@@ -2862,18 +2862,18 @@
         "section": "Art. 172"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.insured_absence.injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_dmo_absences_text.py::test_a_holiday_in_an_injury",
-        "tests/knowledge/ccnl_engine/absence/test_dmo_absences_text.py::test_an_injury_past_the_180th_day",
-        "tests/knowledge/ccnl_engine/absence/test_dmo_absences_text.py::test_no_rateo_after_the_180th_day[ends-on-day-180]",
-        "tests/knowledge/ccnl_engine/absence/test_dmo_absences_text.py::test_no_rateo_after_the_180th_day[whole-year]",
-        "tests/knowledge/ccnl_engine/absence/test_dmo_absences_text.py::test_the_measures_of_an_injury[qualified]",
-        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[dmo-federdistribuzione-monday]",
-        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[dmo-federdistribuzione-tuesday]",
-        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[dmo-federdistribuzione-wednesday]"
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_absences_text.py::test_a_holiday_in_an_injury",
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_absences_text.py::test_an_injury_past_the_180th_day",
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_absences_text.py::test_no_rateo_after_the_180th_day[ends-on-day-180]",
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_absences_text.py::test_no_rateo_after_the_180th_day[whole-year]",
+        "tests/knowledge/italian_payroll_engine/absence/test_dmo_absences_text.py::test_the_measures_of_an_injury[qualified]",
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[dmo-federdistribuzione-monday]",
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[dmo-federdistribuzione-tuesday]",
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[dmo-federdistribuzione-wednesday]"
       ],
       "remediation": "Recheck the linked tests against art. 172 (PDF p. 53) when the text changes."
     },

@@ -6,13 +6,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.sickness.agricultural.inputs import AgriculturalDays
-from ccnl_engine.sickness.agricultural.rules import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.sickness.agricultural.inputs import AgriculturalDays
+from italian_payroll_engine.sickness.agricultural.rules import (
     AgriculturalLimit,
     agricultural_limit,
 )
-from ccnl_engine.sickness.indemnity.models import (
+from italian_payroll_engine.sickness.indemnity.models import (
     InpsSickPayRates,
     SickPayBand,
     SickPayCoverage,

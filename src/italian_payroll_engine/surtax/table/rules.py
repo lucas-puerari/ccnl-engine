@@ -12,20 +12,23 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.family.inputs import DependentRelationship
-from ccnl_engine.irpef import rules as _irpef
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.family.inputs import DependentRelationship
+from italian_payroll_engine.irpef import rules as _irpef
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.family.inputs import FamilyComposition
-    from ccnl_engine.provenance.ruleset.models import RulesetIdentity
-    from ccnl_engine.surtax.table.models import RegionalDeduction, RegionaleEntry
+    from italian_payroll_engine.family.inputs import FamilyComposition
+    from italian_payroll_engine.provenance.ruleset.models import RulesetIdentity
+    from italian_payroll_engine.surtax.table.models import (
+        RegionalDeduction,
+        RegionaleEntry,
+    )
 
 __all__ = [
     "DEPENDENT_PROVISIONS_ISSUE",

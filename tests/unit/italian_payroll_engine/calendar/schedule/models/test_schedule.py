@@ -7,16 +7,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.calendar.models import WorkCalendar
-from ccnl_engine.calendar.schedule.models import PayrollSchedule
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.schedule.models import (
+from italian_payroll_engine.calendar.models import WorkCalendar
+from italian_payroll_engine.calendar.schedule.models import PayrollSchedule
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.schedule.models import (
     AccrualWindow,
     ExtraMonthKind,
     ExtraMonthSchedule,
 )
-from ccnl_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.run.models import PayrollRun, RunKind
 
 
 class TestPayrollScheduleFromCalendar:

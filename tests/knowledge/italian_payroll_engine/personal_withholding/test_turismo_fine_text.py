@@ -29,12 +29,15 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import DisciplinaryFineEvent
-from tests.knowledge.ccnl_engine.turismo_cases import MAIN, SMALL, run
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import DisciplinaryFineEvent
+from tests.knowledge.italian_payroll_engine.turismo_cases import MAIN, SMALL, run
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
+    from italian_payroll_engine.decision.models import (
+        CalculationDecision,
+        CalculationIssue,
+    )
 
 _DAY = date(2026, 3, 10)
 _ABOVE = "disciplinary_fine_above_cap"

@@ -5,24 +5,24 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.fixed_term.inputs import NaspiExclusion
-from ccnl_engine.employment.inputs import FixedTerm
-from ccnl_engine.validators import reject
-from ccnl_engine.working_time.inputs import OvertimeEvent
-from ccnl_engine.working_time.tfr.models import SupplementTfr
+from italian_payroll_engine.employment.fixed_term.inputs import NaspiExclusion
+from italian_payroll_engine.employment.inputs import FixedTerm
+from italian_payroll_engine.validators import reject
+from italian_payroll_engine.working_time.inputs import OvertimeEvent
+from italian_payroll_engine.working_time.tfr.models import SupplementTfr
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
-    from ccnl_engine.agreement.coverage.models import CCNLWorkRules
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.fixed_term.models import FixedTermPay
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.leave.models import LeaveRules
-    from ccnl_engine.sector.models import YearRules
-    from ccnl_engine.working_time.models import TimeSupplements
-    from ccnl_engine.working_time.tfr.models import SupplementTfrRule
+    from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.fixed_term.models import FixedTermPay
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.leave.models import LeaveRules
+    from italian_payroll_engine.sector.models import YearRules
+    from italian_payroll_engine.working_time.models import TimeSupplements
+    from italian_payroll_engine.working_time.tfr.models import SupplementTfrRule
 
 __all__ = [
     "covers",

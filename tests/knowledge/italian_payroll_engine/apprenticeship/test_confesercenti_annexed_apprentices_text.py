@@ -35,16 +35,19 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import CcnlEngineError
-from ccnl_engine.events import SicknessEpisode
-from ccnl_engine.inputs import (
+from italian_payroll_engine.errors import PayrollEngineError
+from italian_payroll_engine.events import SicknessEpisode
+from italian_payroll_engine.inputs import (
     Apprentice,
     ApprenticeshipProgramme,
     DualHours,
     EmploymentPeriod,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 pytestmark = pytest.mark.census("terziario-confesercenti")
 
@@ -143,7 +146,7 @@ def test_the_long_profiles_of_art_69(level: str, months: int, pay: str) -> None:
 @pytest.mark.parametrize("level", ["Q", "I", "VII"])
 def test_no_apprentice_outside_the_levels_of_art_65(level: str) -> None:
     """The training is for the levels from the second to the sixth."""
-    with pytest.raises(CcnlEngineError):
+    with pytest.raises(PayrollEngineError):
         _base(level, Apprentice(3))
 
 

@@ -4,15 +4,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.family.loaders import load_family_catalog
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import require_str
+from italian_payroll_engine.agreement.family.loaders import load_family_catalog
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import require_str
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.agreement.family.models import ContractFamily
-    from ccnl_engine.catalog.loaders import ContractSummary
+    from italian_payroll_engine.agreement.family.models import ContractFamily
+    from italian_payroll_engine.catalog.loaders import ContractSummary
 
 __all__ = ["list_families", "of_family"]
 

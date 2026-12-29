@@ -20,15 +20,15 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.rounding.policies import money
-from tests.knowledge.ccnl_engine.period.validation_packet.runner import (
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.rounding.policies import money
+from tests.knowledge.italian_payroll_engine.period.validation_packet.runner import (
     FOLDER,
     compute_result,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("informatica-pmi-unimatica")
 

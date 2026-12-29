@@ -7,20 +7,20 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.competence.models import EmploymentAccrualState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.balance.obligation.models import (
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.balance.obligation.models import (
     EmploymentObligations,
     RecoveryObligation,
 )
-from ccnl_engine.balance.opening.rules import (
+from italian_payroll_engine.balance.opening.rules import (
     opening_gap,
     opening_state_issue,
 )
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.run.models import PayrollRunId, RunKind
-from ccnl_engine.tax_credit.recovery.models import RecoveryPlan
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.run.models import PayrollRunId, RunKind
+from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
 
 _JUNE = PayrollRunId(2026, 6, RunKind.REGULAR)
 _JANUARY = PayrollRunId(2026, 1, RunKind.REGULAR)

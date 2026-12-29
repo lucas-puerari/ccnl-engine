@@ -1,4 +1,4 @@
-"""Contract tests for ccnl_engine's public API surface.
+"""Contract tests for italian_payroll_engine's public API surface.
 
 The public API is the package root plus four namespaces.  The root holds the
 common path; every other public name lives in exactly one namespace.  These
@@ -18,13 +18,13 @@ from pathlib import Path
 
 import pytest
 
-import ccnl_engine
-from ccnl_engine import errors as errors_module
-from ccnl_engine.decision.fact.models import PUBLIC_FACTS
-from ccnl_engine.errors import PUBLIC_ERROR_CODES, CcnlEngineError
+import italian_payroll_engine
+from italian_payroll_engine import errors as errors_module
+from italian_payroll_engine.decision.fact.models import PUBLIC_FACTS
+from italian_payroll_engine.errors import PUBLIC_ERROR_CODES, PayrollEngineError
 
 _REPO = Path(__file__).parents[4]
-ROOT_PACKAGE = "ccnl_engine"
+ROOT_PACKAGE = "italian_payroll_engine"
 #: Public namespace modules next to the package root.
 PUBLIC_NAMESPACES = frozenset({
     f"{ROOT_PACKAGE}.inputs",
@@ -35,7 +35,7 @@ PUBLIC_NAMESPACES = frozenset({
 })
 
 EXPECTED_PUBLIC: dict[str, frozenset[str]] = {
-    "ccnl_engine.repository": frozenset({
+    "italian_payroll_engine.repository": frozenset({
         "CCNL",
         "BundledKnowledgeRepository",
         "FamilyDeductionRules",
@@ -48,8 +48,8 @@ EXPECTED_PUBLIC: dict[str, frozenset[str]] = {
         "YearRules",
         "bundled_policies",
     }),
-    "ccnl_engine": frozenset({
-        "CcnlEngineError",
+    "italian_payroll_engine": frozenset({
+        "PayrollEngineError",
         "CompetenceYearPlan",
         "CompetenceYearResult",
         "DataIntegrityError",
@@ -73,7 +73,7 @@ EXPECTED_PUBLIC: dict[str, frozenset[str]] = {
         "bundle_version",
         "engine_version",
     }),
-    "ccnl_engine.inputs": frozenset({
+    "italian_payroll_engine.inputs": frozenset({
         "Apprentice",
         "ContributionExemption",
         "ExemptionMeasure",
@@ -170,7 +170,7 @@ EXPECTED_PUBLIC: dict[str, frozenset[str]] = {
         "stored_state_to_json",
         "validate_request_json",
     }),
-    "ccnl_engine.events": frozenset({
+    "italian_payroll_engine.events": frozenset({
         "AbsenceEvent",
         "AgriculturalDays",
         "ArrearsEvent",
@@ -236,7 +236,7 @@ EXPECTED_PUBLIC: dict[str, frozenset[str]] = {
         "WorkEvent",
         "WorkInjuryEvent",
     }),
-    "ccnl_engine.results": frozenset({
+    "italian_payroll_engine.results": frozenset({
         "FactEnforcement",
         "RequiredFact",
         "ExtraMonthProgress",
@@ -275,7 +275,7 @@ EXPECTED_PUBLIC: dict[str, frozenset[str]] = {
         "VoceUnit",
         "result_to_json",
     }),
-    "ccnl_engine.catalog": frozenset({
+    "italian_payroll_engine.catalog": frozenset({
         "Jurisdiction",
         "SourceDocument",
         "municipalities",
@@ -308,7 +308,9 @@ _PUBLIC_SNIPPETS: tuple[Path, ...] = (
     *sorted((_REPO / "docs" / "examples").rglob("*.py")),
 )
 
-_IMPORT = re.compile(r"^\s*(?:from|import)\s+(ccnl_engine(?:\.\w+)*)", re.MULTILINE)
+_IMPORT = re.compile(
+    r"^\s*(?:from|import)\s+(italian_payroll_engine(?:\.\w+)*)", re.MULTILINE
+)
 
 
 def _module(name: str) -> types.ModuleType:
@@ -368,11 +370,11 @@ def test_public_modules_are_disjoint() -> None:
 
 def test_root_stays_the_common_path() -> None:
     """The root stays a short list; anything else goes in a namespace."""
-    assert len(ccnl_engine.__all__) <= 25
+    assert len(italian_payroll_engine.__all__) <= 25
 
 
-def _engine_errors() -> list[type[CcnlEngineError]]:
-    pending, found = [CcnlEngineError], []
+def _engine_errors() -> list[type[PayrollEngineError]]:
+    pending, found = [PayrollEngineError], []
     while pending:
         for sub in pending.pop().__subclasses__():
             found.append(sub)
@@ -385,18 +387,18 @@ def test_every_engine_error_is_public_with_a_public_code() -> None:
 
     Its code is a :data:`PUBLIC_ERROR_CODES` commitment and it is not a
     builtin error such as ``ValueError``: one hierarchy, caught as
-    :class:`CcnlEngineError`.
+    :class:`PayrollEngineError`.
     """
     errors = _engine_errors()
     assert errors
     for error in errors:
         assert error.__module__ == errors_module.__name__, error
-        assert error.__name__ in ccnl_engine.__all__, error
+        assert error.__name__ in italian_payroll_engine.__all__, error
         assert not issubclass(error, ValueError | TypeError | LookupError), error
     assert {_code_of(error) for error in errors} == PUBLIC_ERROR_CODES
 
 
-def _code_of(error: type[CcnlEngineError]) -> str:
+def _code_of(error: type[PayrollEngineError]) -> str:
     source = inspect.getsource(error)
     codes: list[str] = re.findall(r'code="([a-z_]+)"', source)
     (code,) = codes

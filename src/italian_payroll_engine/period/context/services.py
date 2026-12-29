@@ -6,39 +6,44 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.recall.rules import unpaid_days
-from ccnl_engine.balance.opening.rules import opening_state_issue
-from ccnl_engine.compensation.hourly.inclusive import inclusive_tfr_excluded
-from ccnl_engine.employment.inputs import FixedTerm
-from ccnl_engine.employment.spell.models import EmploymentSpell, spells_with
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.period.context.last_run.rules import installment_run, settles_tax_year
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.absence.insured.recall.rules import unpaid_days
+from italian_payroll_engine.balance.opening.rules import opening_state_issue
+from italian_payroll_engine.compensation.hourly.inclusive import inclusive_tfr_excluded
+from italian_payroll_engine.employment.inputs import FixedTerm
+from italian_payroll_engine.employment.spell.models import EmploymentSpell, spells_with
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.period.context.last_run.rules import (
+    installment_run,
+    settles_tax_year,
+)
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.calendar.payment.models import PaymentId
-    from ccnl_engine.compensation.change.stretch.models import MonthChains
-    from ccnl_engine.compensation.element.types import (
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.calendar.payment.models import PaymentId
+    from italian_payroll_engine.compensation.change.stretch.models import MonthChains
+    from italian_payroll_engine.compensation.element.types import (
         ApprenticeshipScaling,
         MonthlyPayChain,
     )
-    from ccnl_engine.compensation.proration.results import RunProration
-    from ccnl_engine.compensation.renewal_minimum.rules import RenewalMinimumAssessment
-    from ccnl_engine.decision.models import CalculationIssue
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.employment.inputs import Apprentice
-    from ccnl_engine.extra_month.models import ExtraMonthAccrual
-    from ccnl_engine.fund.health.services import FundOutcome
-    from ccnl_engine.pay_item.facade import CompetencePeriod
-    from ccnl_engine.pay_item.policies import PolicyContext, PolicyResolver
-    from ccnl_engine.period.context.agreement.services import RunContract
-    from ccnl_engine.period.ports import KnowledgeRepository
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.regime.room.rules import SubstituteRoom
-    from ccnl_engine.tax_credit.recovery.models import InstallmentRun
-    from ccnl_engine.variable_pay.models import VariablePayRules
-    from ccnl_engine.withholding.schedule.models import (
+    from italian_payroll_engine.compensation.proration.results import RunProration
+    from italian_payroll_engine.compensation.renewal_minimum.rules import (
+        RenewalMinimumAssessment,
+    )
+    from italian_payroll_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.employment.inputs import Apprentice
+    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.fund.health.services import FundOutcome
+    from italian_payroll_engine.pay_item.facade import CompetencePeriod
+    from italian_payroll_engine.pay_item.policies import PolicyContext, PolicyResolver
+    from italian_payroll_engine.period.context.agreement.services import RunContract
+    from italian_payroll_engine.period.ports import KnowledgeRepository
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.regime.room.rules import SubstituteRoom
+    from italian_payroll_engine.tax_credit.recovery.models import InstallmentRun
+    from italian_payroll_engine.variable_pay.models import VariablePayRules
+    from italian_payroll_engine.withholding.schedule.models import (
         WithholdingPosition,
         WithholdingSchedule,
     )
@@ -254,7 +259,7 @@ class RunContext:
         """Whether the employer withholds tax: false for a household employer.
 
         The only place a run reads it from the CCNL; see
-        :mod:`~ccnl_engine.withholding.agent.rules`.
+        :mod:`~italian_payroll_engine.withholding.agent.rules`.
         """
         return self.contract.ccnl.meta.withholding_agent
 

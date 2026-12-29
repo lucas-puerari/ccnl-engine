@@ -6,13 +6,13 @@ from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.errors import InvalidInputError, MissingRequiredFactError
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.errors import InvalidInputError, MissingRequiredFactError
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.models import Level
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.models import Level
 
 __all__ = [
     "COMMISSION_GUARANTEE",

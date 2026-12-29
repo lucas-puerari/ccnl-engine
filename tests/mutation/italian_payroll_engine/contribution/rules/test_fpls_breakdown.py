@@ -4,16 +4,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.contribution.results import (
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.contribution.results import (
     ContributionBreakdown,
     ContributionComponent,
 )
-from ccnl_engine.contribution.rules import resolve_contributions
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.sector.loaders import load_year_rules
-from ccnl_engine.sector.models import YearRules
-from tests.unit.ccnl_engine.builders import make_year_rules
+from italian_payroll_engine.contribution.rules import resolve_contributions
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.sector.models import YearRules
+from tests.unit.italian_payroll_engine.builders import make_year_rules
 
 _D = Decimal
 

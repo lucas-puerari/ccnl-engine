@@ -18,15 +18,18 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.exemption.inputs import EXEMPTION_FEATURE
-from ccnl_engine.contribution.results import ContributionComponent
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.contribution.exemption.inputs import EXEMPTION_FEATURE
+from italian_payroll_engine.contribution.results import ContributionComponent
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
-    from ccnl_engine.contribution.results import ContributionBreakdown
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.contribution.results import ContributionBreakdown
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = [
     "MOTHERS_COMPONENT",

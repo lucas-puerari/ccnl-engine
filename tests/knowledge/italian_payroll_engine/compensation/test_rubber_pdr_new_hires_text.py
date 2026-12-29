@@ -14,7 +14,7 @@ def test_new_hire_company_premium_is_not_permanently_excluded() -> None:
     """Full after four years; prior pro rata is local."""
     path = (
         Path(__file__).resolve().parents[4]
-        / "src/ccnl_engine/knowledge/census"
+        / "src/italian_payroll_engine/knowledge/census"
         / "gomma-plastica-federazione-gomma-plastica.json"
     )
     rows = json.loads(path.read_text())["requirements"]

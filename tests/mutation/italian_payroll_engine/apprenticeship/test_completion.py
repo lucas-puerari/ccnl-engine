@@ -5,11 +5,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.apprenticeship.completion import completed_contract, training_end
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.services import _resolve_chain
-from ccnl_engine.employment.inputs import Apprentice, Permanent
-from ccnl_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.apprenticeship.completion import (
+    completed_contract,
+    training_end,
+)
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.services import _resolve_chain
+from italian_payroll_engine.employment.inputs import Apprentice, Permanent
+from italian_payroll_engine.errors import MissingRequiredFactError
 
 _CCNL = load_ccnl("farmacie-municipalizzate-assofarm")
 _LEVEL = _CCNL.level_by_code("4")

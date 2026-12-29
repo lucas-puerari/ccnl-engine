@@ -7,17 +7,20 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.sickness.day.rules import SickDayKind
-from ccnl_engine.sickness.history import SicknessHistory
-from ccnl_engine.sickness.pay.handlers import episode_pay
-from ccnl_engine.types import present
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.sickness.day.rules import SickDayKind
+from italian_payroll_engine.sickness.history import SicknessHistory
+from italian_payroll_engine.sickness.pay.handlers import episode_pay
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.sickness.term.rules import SicknessTerms
+    from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 
 def _owed(

@@ -11,11 +11,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.compensation.change.rules import MonthSegment
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.compensation.test_abi_tables_and_hours_text import _run
-from tests.knowledge.ccnl_engine.compensation.test_higher_duties_stretch_text import (
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.compensation.change.rules import MonthSegment
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.compensation.test_abi_tables_and_hours_text import (  # noqa: E501
+    _run,
+)
+from tests.knowledge.italian_payroll_engine.compensation.test_higher_duties_stretch_text import (  # noqa: E501
     _base,
 )
 

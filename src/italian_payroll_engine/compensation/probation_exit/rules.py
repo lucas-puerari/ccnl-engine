@@ -5,16 +5,18 @@ from __future__ import annotations
 import calendar
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.sickness.window.rules import months_after
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.sickness.window.rules import months_after
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.compensation.probation_exit.models import ProbationExitPay
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.compensation.probation_exit.models import (
+        ProbationExitPay,
+    )
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 
 __all__ = ["owed_clause", "paid_until", "probation_unknown"]
 

@@ -13,17 +13,17 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.equalisation.models import EqualisationElement
-from ccnl_engine.compensation.equalisation.rules import equalisation_outcome
-from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
-from ccnl_engine.run.models import RunKind
-from tests.mutation.ccnl_engine.compensation.equalisation import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.equalisation.models import EqualisationElement
+from italian_payroll_engine.compensation.equalisation.rules import equalisation_outcome
+from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
+from italian_payroll_engine.run.models import RunKind
+from tests.mutation.italian_payroll_engine.compensation.equalisation import (
     test_multiple_yearly_elements as multiple,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 _CCNL = load_ccnl("metalmeccanica-cooperative")
 _TAPERED = _CCNL.parameters.equalisation_elements[0]

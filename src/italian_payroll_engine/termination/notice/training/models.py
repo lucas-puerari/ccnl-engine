@@ -7,7 +7,7 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.category.models import WorkerCategory
 
 __all__ = ["TrainingExtension"]
 

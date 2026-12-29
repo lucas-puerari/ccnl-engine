@@ -11,9 +11,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.working_time.models import OvertimeBand
-    from ccnl_engine.working_time.supplement.models import SupplementBand
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.working_time.models import OvertimeBand
+    from italian_payroll_engine.working_time.supplement.models import SupplementBand
 
 __all__ = ["band_applies", "stated_subsector"]
 

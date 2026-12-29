@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.inputs import Apprentice
+from italian_payroll_engine.employment.inputs import Apprentice
 
 if TYPE_CHECKING:
-    from ccnl_engine.capability.rule.services import Rule
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.capability.rule.services import Rule
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["insured_group_rules", "sick_pay_supplement_rules"]
 

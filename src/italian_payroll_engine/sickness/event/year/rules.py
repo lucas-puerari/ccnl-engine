@@ -15,12 +15,12 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.history import relapse_chain
+from italian_payroll_engine.sickness.history import relapse_chain
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
-    from ccnl_engine.sickness.event.year.models import YearBandPay
-    from ccnl_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
+    from italian_payroll_engine.sickness.event.year.models import YearBandPay
+    from italian_payroll_engine.sickness.models import SicknessEpisode
 
 __all__ = ["band_rate"]
 

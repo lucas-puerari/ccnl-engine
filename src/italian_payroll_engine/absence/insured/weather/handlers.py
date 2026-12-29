@@ -20,29 +20,29 @@ import calendar
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.handlers import _INTEGRATION, _span
-from ccnl_engine.absence.insured.posting.services import post_lines
-from ccnl_engine.absence.insured.weather.farm.handlers import farm_stop
-from ccnl_engine.absence.insured.weather.inputs import FEATURE
-from ccnl_engine.absence.insured.weather.rules import month_hours, stop_pay
-from ccnl_engine.absence.payer.models import DayCover
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.absence.insured.handlers import _INTEGRATION, _span
+from italian_payroll_engine.absence.insured.posting.services import post_lines
+from italian_payroll_engine.absence.insured.weather.farm.handlers import farm_stop
+from italian_payroll_engine.absence.insured.weather.inputs import FEATURE
+from italian_payroll_engine.absence.insured.weather.rules import month_hours, stop_pay
+from italian_payroll_engine.absence.payer.models import DayCover
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.handlers import EventEffect
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.handlers import EventEffect
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.insured.weather.inputs import WeatherStopEvent
-    from ccnl_engine.absence.insured.weather.rules import StopPay
-    from ccnl_engine.absence.insured.weather.services import WeatherTerms
-    from ccnl_engine.event.handlers import _EventHandlerCtx
+    from italian_payroll_engine.absence.insured.weather.inputs import WeatherStopEvent
+    from italian_payroll_engine.absence.insured.weather.rules import StopPay
+    from italian_payroll_engine.absence.insured.weather.services import WeatherTerms
+    from italian_payroll_engine.event.handlers import _EventHandlerCtx
 
 __all__ = [
     "MAXIMUM_UNPUBLISHED",

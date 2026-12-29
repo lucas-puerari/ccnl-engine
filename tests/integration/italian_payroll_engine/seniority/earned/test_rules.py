@@ -13,7 +13,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -21,16 +21,16 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import (
     EarnedIncrements,
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.seniority.repricing.rules import earned_seniority
+from italian_payroll_engine.seniority.repricing.rules import earned_seniority
 
 
 def _seniority(month: int, year: int, earned: EarnedIncrements | None) -> Decimal:

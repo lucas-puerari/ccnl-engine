@@ -14,43 +14,52 @@ from dataclasses import dataclass, replace
 from datetime import timedelta
 from typing import TYPE_CHECKING, cast
 
-from ccnl_engine.absence.hour.rules import share_on
-from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
-from ccnl_engine.absence.month.room.models import StretchQuota
-from ccnl_engine.absence.month.room.quota.rules import day_quota
-from ccnl_engine.absence.month.room.rules import PAID_SUSPENSIONS, quota_days
-from ccnl_engine.absence.month.room.services import month_room, rest_deductions
-from ccnl_engine.absence.month.services import month_deductions
-from ccnl_engine.compensation.polling_duty.inputs import PollingDutyEvent
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.absence.hour.rules import share_on
+from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
+from italian_payroll_engine.absence.month.room.models import StretchQuota
+from italian_payroll_engine.absence.month.room.quota.rules import day_quota
+from italian_payroll_engine.absence.month.room.rules import PAID_SUSPENSIONS, quota_days
+from italian_payroll_engine.absence.month.room.services import (
+    month_room,
+    rest_deductions,
+)
+from italian_payroll_engine.absence.month.services import month_deductions
+from italian_payroll_engine.compensation.polling_duty.inputs import PollingDutyEvent
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.event.facade import AbsenceEvent, ArrearsEvent, NoticeIndemnityEvent
-from ccnl_engine.event.total.policies import EVENT_FEATURES
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.types import present
+from italian_payroll_engine.event.facade import (
+    AbsenceEvent,
+    ArrearsEvent,
+    NoticeIndemnityEvent,
+)
+from italian_payroll_engine.event.total.policies import EVENT_FEATURES
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator, Mapping
     from datetime import date
     from decimal import Decimal
 
-    from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.absence.month.models import MonthDeduction
-    from ccnl_engine.absence.month.room.models import MonthRoom
-    from ccnl_engine.compensation.change.stretch.models import MonthChains
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.polling_duty.rules import PollingDutyTerms
-    from ccnl_engine.event.facade import WorkEvent
-    from ccnl_engine.event.handlers import _EventHandlerCtx
-    from ccnl_engine.sickness.term.rules import SicknessTerms
-    from ccnl_engine.variable_pay.travel.terms import TravelTerms
-    from ccnl_engine.working_time.availability.handlers import AvailabilityTerms
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
-    from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
-    from ccnl_engine.working_time.standby.handlers import StandbyTerms
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.absence.month.models import MonthDeduction
+    from italian_payroll_engine.absence.month.room.models import MonthRoom
+    from italian_payroll_engine.compensation.change.stretch.models import MonthChains
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.polling_duty.rules import PollingDutyTerms
+    from italian_payroll_engine.event.facade import WorkEvent
+    from italian_payroll_engine.event.handlers import _EventHandlerCtx
+    from italian_payroll_engine.sickness.term.rules import SicknessTerms
+    from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+    from italian_payroll_engine.working_time.availability.handlers import (
+        AvailabilityTerms,
+    )
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
+    from italian_payroll_engine.working_time.standby.handlers import StandbyTerms
 
 __all__ = [
     "MEAN_PAY",
@@ -135,7 +144,7 @@ def changed_room(
     """Return what the leaves without employer pay may deduct in the month.
 
     Returns:
-        :func:`~ccnl_engine.absence.month.room.services.month_room` of the
+        :func:`~italian_payroll_engine.absence.month.room.services.month_room` of the
         run, with the quota of each stretch of a month whose terms change.
     """
     quotas: tuple[StretchQuota, ...] = ()

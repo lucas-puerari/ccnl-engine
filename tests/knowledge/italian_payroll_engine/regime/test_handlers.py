@@ -29,15 +29,15 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from ccnl_engine import EmployerProfile, Employment, Headcount
-from ccnl_engine.events import (
+from italian_payroll_engine import EmployerProfile, Employment, Headcount
+from italian_payroll_engine.events import (
     BonusEvent,
     HolidayWorkEvent,
     NightShiftEvent,
     ShiftWorkEvent,
     WorkEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmployerActivity,
     EmploymentSector,
     InailCoverage,
@@ -46,16 +46,16 @@ from ccnl_engine.inputs import (
     PriorYearTaxFacts,
     SubstituteTaxRegime,
 )
-from ccnl_engine.results import CalculationDecision, CalculationStatus
-from tests.integration.ccnl_engine.surtax.residence.builders import (
+from italian_payroll_engine.results import CalculationDecision, CalculationStatus
+from tests.integration.italian_payroll_engine.surtax.residence.builders import (
     COMUNE_BELFIORE,
     REGIONE,
 )
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import (
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import (
     COMMERCIO,
     PA_FUNZIONI_CENTRALI,
     history,
@@ -65,8 +65,8 @@ from tests.knowledge.ccnl_engine.support import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.inputs import PeriodState
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.inputs import PeriodState
 
 pytestmark = pytest.mark.legal_scenario
 
@@ -129,7 +129,7 @@ def _period(
     """Return the run of ``month`` of ``worker``, with ``events``.
 
     Without ``opening`` the run opens with the months before it, computed
-    without events (:func:`~tests.knowledge.ccnl_engine.support.history`).
+    without events (:func:`~tests.knowledge.italian_payroll_engine.support.history`).
 
     Returns:
         The regular run of ``month`` 2026.

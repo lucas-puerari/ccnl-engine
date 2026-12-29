@@ -1,6 +1,6 @@
 # Esempi { #examples }
 
-Usa questi script per integrare il motore nei casi più comuni. Ogni file in `docs/examples/` viene eseguito in CI da `tests/integration/ccnl_engine/api/test_docs_examples.py`: se cambia l'API e un esempio si rompe, la build fallisce.
+Usa questi script per integrare il motore nei casi più comuni. Ogni file in `docs/examples/` viene eseguito in CI da `tests/integration/italian_payroll_engine/api/test_docs_examples.py`: se cambia l'API e un esempio si rompe, la build fallisce.
 
 ## Verifica: perché questo importo? { #trust-why-this-number }
 

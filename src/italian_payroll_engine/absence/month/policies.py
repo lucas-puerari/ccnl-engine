@@ -6,27 +6,33 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.absence.month.rules import week_of_five
-from ccnl_engine.absence.policies import verified_rules
-from ccnl_engine.absence.unit.rules import DAILY_DIVISORS
-from ccnl_engine.compensation.proration.rules import month_working_days, payable_days
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.month.rules import week_of_five
+from italian_payroll_engine.absence.policies import verified_rules
+from italian_payroll_engine.absence.unit.rules import DAILY_DIVISORS
+from italian_payroll_engine.compensation.proration.rules import (
+    month_working_days,
+    payable_days,
+)
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.types import present
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Mapping
     from datetime import date
 
-    from ccnl_engine.absence.inputs import AbsenceEvent
-    from ccnl_engine.absence.models import AbsenceRules
-    from ccnl_engine.absence.policies import AbsenceQuota
-    from ccnl_engine.working_time.hourly.policies import HourlyBase, HourlyTerms
+    from italian_payroll_engine.absence.inputs import AbsenceEvent
+    from italian_payroll_engine.absence.models import AbsenceRules
+    from italian_payroll_engine.absence.policies import AbsenceQuota
+    from italian_payroll_engine.working_time.hourly.policies import (
+        HourlyBase,
+        HourlyTerms,
+    )
 
 __all__ = [
     "FIVE_DAY_WEEK",
@@ -45,7 +51,7 @@ def day_quota(base: HourlyBase, rules: AbsenceRules, day: date) -> Decimal:
 
     Args:
         base: The pay a day of absence divides
-            (:func:`~ccnl_engine.absence.policies.day_base`).
+            (:func:`~italian_payroll_engine.absence.policies.day_base`).
         rules: The verified absence rule of the CCNL.
         day: A day of the month.
 

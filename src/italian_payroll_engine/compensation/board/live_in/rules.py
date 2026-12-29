@@ -19,7 +19,7 @@ al prestatore di lavoro").  The value changes no tax or INPS base: the meals
 the employer provides are not income (art. 51 c. 2 lett. c TUIR), and the
 taxable value of a lodging is the fringe benefit of art. 51 c. 4 lett. c
 TUIR, built on the rendita catastale, which the caller states as a
-:class:`~ccnl_engine.variable_pay.inputs.FringeEvent`.
+:class:`~italian_payroll_engine.variable_pay.inputs.FringeEvent`.
 """
 
 from __future__ import annotations
@@ -28,20 +28,23 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.board.price.inputs import FEATURE, BoardTakenEvent
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.compensation.board.price.inputs import (
+    FEATURE,
+    BoardTakenEvent,
+)
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.agreement.validity.rules import TimeSeries
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.agreement.validity.rules import TimeSeries
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = [
     "CHARGE_UNSTATED",

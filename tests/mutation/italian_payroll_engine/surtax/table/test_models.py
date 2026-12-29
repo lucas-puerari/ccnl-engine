@@ -4,12 +4,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.surtax.table.models import (
+from italian_payroll_engine.surtax.table.models import (
     ComunaleEntry,
     RegionaleEntry,
     _validate_surtax_brackets,
 )
-from ccnl_engine.types import Bracket
+from italian_payroll_engine.types import Bracket
 
 
 def _b(up_to: float | None, rate: float) -> Bracket:

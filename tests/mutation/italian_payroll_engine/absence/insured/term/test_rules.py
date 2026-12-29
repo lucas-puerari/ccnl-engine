@@ -8,19 +8,19 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.absence.insured.injury_models import InjuryRules
-from ccnl_engine.absence.insured.rules import MonthPay
-from ccnl_engine.absence.insured.services import InsuredTerms
-from ccnl_engine.absence.insured.term.models import FixedTermInjury
-from ccnl_engine.absence.insured.term.rules import (
+from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+from italian_payroll_engine.absence.insured.rules import MonthPay
+from italian_payroll_engine.absence.insured.services import InsuredTerms
+from italian_payroll_engine.absence.insured.term.models import FixedTermInjury
+from italian_payroll_engine.absence.insured.term.rules import (
     fixed_term_rules,
     hourly_percentages,
     with_percentages,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.inputs import EmploymentPeriod
-from ccnl_engine.period.services import bundled_repository
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.period.services import bundled_repository
 
 D = Decimal
 _INJURY = date(2026, 3, 2)

@@ -23,26 +23,26 @@ from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine import Employment, Headcount
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.inputs import (
+from italian_payroll_engine import Employment, Headcount
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.inputs import (
     ContributableHours,
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.pay_item.models import (
+from italian_payroll_engine.pay_item.models import (
     BaseSalaryEarning,
     FixedAllowanceEarning,
     HourlyPercentageEarning,
     SeniorityEarning,
     TfrAccrualItem,
 )
-from tests.knowledge.ccnl_engine.support import EMPLOYER, regular_period
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER, regular_period
 
 if TYPE_CHECKING:
-    from ccnl_engine.contribution.results import ContributionComponent
+    from italian_payroll_engine.contribution.results import ContributionComponent
 
 _CENT = Decimal("0.01")
 

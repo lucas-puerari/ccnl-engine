@@ -10,15 +10,15 @@ from typing import TYPE_CHECKING, cast
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.absence.insured.injury_integration import injury_issues
-from ccnl_engine.absence.insured.injury_models import InjuryIntegrationBand
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.absence.insured.injury_integration import injury_issues
+from italian_payroll_engine.absence.insured.injury_models import InjuryIntegrationBand
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.employment.category.models import WorkerCategory
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.injury_models import InjuryRules
-    from ccnl_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
 
 _ON = date(2026, 1, 9)
 

@@ -7,7 +7,7 @@ holds them in four shapes, and each reaches the result its own way:
 - a CCNL rule recorded ``assumed``: a ``rule_source_weak`` blocker of the
   capability that read it;
 - a CCNL series with a ``missing`` gap: the run on a date inside the gap is
-  refused (:class:`~ccnl_engine.errors.MissingRuleError`), no amount comes
+  refused (:class:`~italian_payroll_engine.errors.MissingRuleError`), no amount comes
   out; no gap of the bundle falls in 2026 or 2027, so the refusal is
   shown on a declared gap in the public error contract tests;
 - an ``assumed`` block of a 2026 INPS file (the agricultural apprentice
@@ -26,7 +26,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -35,7 +35,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodResult,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     Apprentice,
     CurrentYearTaxFacts,
     EmploymentPeriod,
@@ -45,15 +45,15 @@ from ccnl_engine.inputs import (
     PriorYearTaxFacts,
     WorkerCategory,
 )
-from ccnl_engine.results import BlockerCode
-from tests.integration.ccnl_engine.period.degraded import (
+from italian_payroll_engine.results import BlockerCode
+from tests.integration.italian_payroll_engine.period.degraded import (
     DEGRADED,
     DegradedRepository,
     with_assumed_seniority,
 )
-from tests.integration.ccnl_engine.surtax.open_list import OpenListRepository
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.integration.italian_payroll_engine.surtax.open_list import OpenListRepository
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 pytestmark = pytest.mark.legal_scenario
 

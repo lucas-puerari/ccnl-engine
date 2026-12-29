@@ -24,7 +24,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -32,7 +32,7 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     DamageClaim,
     DamagedThing,
     EmploymentPeriod,
@@ -46,7 +46,7 @@ from ccnl_engine.inputs import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _HIRED = date(2025, 1, 1)
 _HEAVY = DamageClaim(DamagedThing.HEAVY_VEHICLE, gross_fault=False)

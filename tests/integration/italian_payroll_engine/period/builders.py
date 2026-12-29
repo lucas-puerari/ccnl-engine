@@ -12,21 +12,21 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.fact.hours.inputs import ContributableHours
-from ccnl_engine.employment.fact.inputs import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
+from italian_payroll_engine.employment.fact.inputs import (
     WeeklyHours,
 )
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.contribution.ceiling.inputs import ContributionHistory
-    from ccnl_engine.ledger.models import AccountKind
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.contribution.ceiling.inputs import ContributionHistory
+    from italian_payroll_engine.ledger.models import AccountKind
+    from italian_payroll_engine.period.results import PeriodResult
 
 __all__ = ["METALMECCANICO", "YEAR", "account_total", "period_request"]
 

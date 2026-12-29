@@ -18,21 +18,21 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.events import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.events import (
     MaternityLeaveEvent,
     ParentalLeaveEvent,
     ParentalLeaveTaken,
     PaternityLeaveEvent,
     WorkEvent,
 )
-from ccnl_engine.extra_month.liquidation.services import run_settlements
-from ccnl_engine.inputs import EmploymentPeriod
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.run.models import PayrollRun
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.extra_month.liquidation.services import run_settlements
+from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.run.types import PeriodId
 
 _PATERNITY_DAYS = tuple(date(2026, 2, d) for d in (2, 3, 4, 5, 6, 9, 10, 11, 12, 13))
 

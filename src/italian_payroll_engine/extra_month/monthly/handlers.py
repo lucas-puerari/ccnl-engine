@@ -4,14 +4,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.event.handlers import EventEffect
-from ccnl_engine.extra_month.monthly.inputs import FEATURE
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.event.handlers import EventEffect
+from italian_payroll_engine.extra_month.monthly.inputs import FEATURE
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.handlers import _EventHandlerCtx
-    from ccnl_engine.extra_month.monthly.inputs import MonthlyRateiEvent
+    from italian_payroll_engine.event.handlers import _EventHandlerCtx
+    from italian_payroll_engine.extra_month.monthly.inputs import MonthlyRateiEvent
 
 __all__ = ["_handle_monthly_ratei"]
 
@@ -23,7 +26,7 @@ def _handle_monthly_ratei(
 
     Returns:
         No item and no posting: the ratei are paid as extra-month earnings of
-        the run (:mod:`~ccnl_engine.extra_month.monthly.services`).
+        the run (:mod:`~italian_payroll_engine.extra_month.monthly.services`).
 
     Raises:
         MissingRuleError: When the CCNL does not let the employer pay them so.

@@ -8,14 +8,17 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.category_months.rules import subsector_months
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.working_time.subsector.rules import subsectors_of, with_subsector
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.category_months.rules import subsector_months
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.working_time.subsector.rules import (
+    subsectors_of,
+    with_subsector,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 _PMI = load_ccnl("tessile-pmi-uniontessile")
 _ART = load_ccnl("tessile-moda-artigianato-confartigianato")

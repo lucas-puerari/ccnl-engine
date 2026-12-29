@@ -13,15 +13,15 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.working_time.models import WorkKind
-from ccnl_engine.working_time.subsector.rules import with_subsector
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.working_time.models import WorkKind
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.working_time.models import OvertimeBand
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.working_time.models import OvertimeBand
 
 _OPERAIO, _IMPIEGATO = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO
 _CCNL = load_ccnl("alimentari-federalimentare")

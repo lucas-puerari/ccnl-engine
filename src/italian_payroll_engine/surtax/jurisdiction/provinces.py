@@ -4,7 +4,7 @@ The MEF list of the addizionale comunale names the province of each
 municipality (column ``PR``, the sigla automobilistica); the bundled
 municipal table of the tax year keeps it as ``ComunaleEntry.provincia``.
 This map takes a province to the region code of
-:data:`~ccnl_engine.surtax.jurisdiction.types.REGION_CODES` (``IT-BZ`` and
+:data:`~italian_payroll_engine.surtax.jurisdiction.types.REGION_CODES` (``IT-BZ`` and
 ``IT-TN`` for the autonomous provinces), so a comune and a regione stated
 together can be checked against each other.
 
@@ -21,12 +21,12 @@ from __future__ import annotations
 from types import MappingProxyType
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.surtax.table.models import ComunaleEntry
+    from italian_payroll_engine.surtax.table.models import ComunaleEntry
 
 __all__ = ["PROVINCE_REGIONS", "check_domicile"]
 

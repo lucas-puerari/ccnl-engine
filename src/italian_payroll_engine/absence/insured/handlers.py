@@ -17,71 +17,84 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.base.rules import leave_base, withheld_share
-from ccnl_engine.absence.insured.count.rules import counted_from, first_day_notice
-from ccnl_engine.absence.insured.disease.rules import disease_notice, paid_span
-from ccnl_engine.absence.insured.holiday.rules import injury_holidays, leave_holidays
-from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
-from ccnl_engine.absence.insured.injury_hourly import with_hourly_injury
-from ccnl_engine.absence.insured.injury_integration import (
+from italian_payroll_engine.absence.insured.base.rules import leave_base, withheld_share
+from italian_payroll_engine.absence.insured.count.rules import (
+    counted_from,
+    first_day_notice,
+)
+from italian_payroll_engine.absence.insured.disease.rules import (
+    disease_notice,
+    paid_span,
+)
+from italian_payroll_engine.absence.insured.holiday.rules import (
+    injury_holidays,
+    leave_holidays,
+)
+from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
+from italian_payroll_engine.absence.insured.injury_hourly import with_hourly_injury
+from italian_payroll_engine.absence.insured.injury_integration import (
     injury_issues,
     worker_rules,
 )
-from ccnl_engine.absence.insured.inputs import (
+from italian_payroll_engine.absence.insured.inputs import (
     MaternityLeaveEvent,
     PaternityLeaveEvent,
 )
-from ccnl_engine.absence.insured.issue.rules import no_quota, not_modelled
-from ccnl_engine.absence.insured.maternity.rules import top_up_of_category
-from ccnl_engine.absence.insured.payer.rules import (
+from italian_payroll_engine.absence.insured.issue.rules import no_quota, not_modelled
+from italian_payroll_engine.absence.insured.maternity.rules import top_up_of_category
+from italian_payroll_engine.absence.insured.payer.rules import (
     advance_line,
     advanced_amount,
     employer_advances,
     payer_inputs,
 )
-from ccnl_engine.absence.insured.posting.services import post_lines
-from ccnl_engine.absence.insured.probation.rules import (
+from italian_payroll_engine.absence.insured.posting.services import post_lines
+from italian_payroll_engine.absence.insured.probation.rules import (
     insurer_issues,
     probation_issues,
 )
-from ccnl_engine.absence.insured.qualified.rules import injury_month
-from ccnl_engine.absence.insured.ratei.handlers import with_injury_ratei
-from ccnl_engine.absence.insured.reference.rules import on_february_wage
-from ccnl_engine.absence.insured.rules import InsuredPay, maternity_pay
-from ccnl_engine.absence.insured.term.policies import term_issues
-from ccnl_engine.absence.insured.term.rules import with_percentages
-from ccnl_engine.absence.payer.rules import day_cover
-from ccnl_engine.compensation.hourly.absence.handlers import post_absence
-from ccnl_engine.compensation.hourly.absence.rules import span_days
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.absence.insured.qualified.rules import injury_month
+from italian_payroll_engine.absence.insured.ratei.handlers import with_injury_ratei
+from italian_payroll_engine.absence.insured.reference.rules import on_february_wage
+from italian_payroll_engine.absence.insured.rules import InsuredPay, maternity_pay
+from italian_payroll_engine.absence.insured.term.policies import term_issues
+from italian_payroll_engine.absence.insured.term.rules import with_percentages
+from italian_payroll_engine.absence.payer.rules import day_cover
+from italian_payroll_engine.compensation.hourly.absence.handlers import post_absence
+from italian_payroll_engine.compensation.hourly.absence.rules import span_days
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.handlers import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.handlers import (
     EventEffect,
     _EventHandlerCtx,
 )
-from ccnl_engine.variable_pay.reflection.policies import suspension_tfr
+from italian_payroll_engine.variable_pay.reflection.policies import suspension_tfr
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.insured.extraordinary.inputs import (
+    from italian_payroll_engine.absence.insured.extraordinary.inputs import (
         ExtraordinaryLeaveEvent,
     )
-    from ccnl_engine.absence.insured.parental.hourly.inputs import (
+    from italian_payroll_engine.absence.insured.parental.hourly.inputs import (
         HourlyParentalLeaveEvent,
     )
-    from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
-    from ccnl_engine.absence.insured.permit.inputs import DisabilityPermitEvent
-    from ccnl_engine.absence.insured.recall.inputs import MilitaryRecallEvent
-    from ccnl_engine.absence.insured.rest.inputs import NursingRestEvent
-    from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.absence.insured.violence.inputs import (
+    from italian_payroll_engine.absence.insured.parental.inputs import (
+        ParentalLeaveEvent,
+    )
+    from italian_payroll_engine.absence.insured.permit.inputs import (
+        DisabilityPermitEvent,
+    )
+    from italian_payroll_engine.absence.insured.recall.inputs import MilitaryRecallEvent
+    from italian_payroll_engine.absence.insured.rest.inputs import NursingRestEvent
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.absence.insured.violence.inputs import (
         GenderViolenceLeaveEvent,
     )
-    from ccnl_engine.absence.insured.weather.inputs import WeatherStopEvent
+    from italian_payroll_engine.absence.insured.weather.inputs import WeatherStopEvent
 
 __all__ = [
     "INJURY",

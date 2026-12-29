@@ -6,11 +6,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.compensation.allowance.models import Allowance
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.proration.month.results import CountedHours
-from ccnl_engine.compensation.proration.month.rules import worker_week
-from ccnl_engine.decision.models import CalculationStatus
+from italian_payroll_engine.compensation.allowance.models import Allowance
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.proration.month.results import CountedHours
+from italian_payroll_engine.compensation.proration.month.rules import worker_week
+from italian_payroll_engine.decision.models import CalculationStatus
 
 _D = Decimal
 

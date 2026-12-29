@@ -8,9 +8,9 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.events import AbsenceEvent, BonusEvent
-from ccnl_engine.working_time.hourly.services import hourly_terms
-from tests.mutation.ccnl_engine.working_time.category.builders import (
+from italian_payroll_engine.events import AbsenceEvent, BonusEvent
+from italian_payroll_engine.working_time.hourly.services import hourly_terms
+from tests.mutation.italian_payroll_engine.working_time.category.builders import (
     TERME,
     WEEKDAY,
     context,

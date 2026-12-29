@@ -7,13 +7,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.working_time.models import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.working_time.models import (
     OvertimeBand,
     TimeSupplementKind,
     WorkKind,
 )
-from ccnl_engine.working_time.overtime.band.rules import rate_on
+from italian_payroll_engine.working_time.overtime.band.rules import rate_on
 
 _RATE = TimeSeries(
     periods=(

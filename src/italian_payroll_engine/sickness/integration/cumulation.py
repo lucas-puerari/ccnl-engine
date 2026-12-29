@@ -6,29 +6,35 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.sickness.comporto.chain import ChainComporto
-from ccnl_engine.sickness.comporto.disability import DisabilityExtension
-from ccnl_engine.sickness.comporto.leave.models import LeavePastComporto
-from ccnl_engine.sickness.comporto.models import HospitalComportoRule
-from ccnl_engine.sickness.comporto.prolonged import ProlongedComporto
-from ccnl_engine.sickness.cumulation.doubling.models import ShortAbsenceDoubling
-from ccnl_engine.sickness.cumulation.exclusions import CountExclusions
-from ccnl_engine.sickness.cumulation.pay_count import PayCountRules
-from ccnl_engine.sickness.cumulation.vertical.models import VerticalLimits
-from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
-from ccnl_engine.sickness.integration.band.models import (
+from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.sickness.comporto.chain import ChainComporto
+from italian_payroll_engine.sickness.comporto.disability import DisabilityExtension
+from italian_payroll_engine.sickness.comporto.leave.models import LeavePastComporto
+from italian_payroll_engine.sickness.comporto.models import HospitalComportoRule
+from italian_payroll_engine.sickness.comporto.prolonged import ProlongedComporto
+from italian_payroll_engine.sickness.cumulation.doubling.models import (
+    ShortAbsenceDoubling,
+)
+from italian_payroll_engine.sickness.cumulation.exclusions import CountExclusions
+from italian_payroll_engine.sickness.cumulation.pay_count import PayCountRules
+from italian_payroll_engine.sickness.cumulation.vertical.models import VerticalLimits
+from italian_payroll_engine.sickness.diagnosis import SeriousIllnessKind
+from italian_payroll_engine.sickness.integration.band.models import (
     SicknessSeniorityBand,
     SicknessTermBand,
 )
-from ccnl_engine.sickness.integration.condition.models import (
+from italian_payroll_engine.sickness.integration.condition.models import (
     HospitalStayRule,
     SeriousIllnessRule,
     ShortAbsenceReduction,
 )
-from ccnl_engine.sickness.integration.contract.models import ContractShareComporto
-from ccnl_engine.sickness.integration.proportion.models import ContractProportion
+from italian_payroll_engine.sickness.integration.contract.models import (
+    ContractShareComporto,
+)
+from italian_payroll_engine.sickness.integration.proportion.models import (
+    ContractProportion,
+)
 
 __all__ = ["SicknessCumulation"]
 

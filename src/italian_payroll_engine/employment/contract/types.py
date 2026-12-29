@@ -3,10 +3,10 @@
 from dataclasses import dataclass, field
 from typing import Literal
 
-from ccnl_engine.employment.apprentice.inputs import Apprentice
-from ccnl_engine.employment.fact.inputs import FEATURE
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.validators import reject, require_str
+from italian_payroll_engine.employment.apprentice.inputs import Apprentice
+from italian_payroll_engine.employment.fact.inputs import FEATURE
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.validators import reject, require_str
 
 
 @dataclass(frozen=True, slots=True)

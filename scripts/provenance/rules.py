@@ -59,7 +59,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
 
 KNOWLEDGE_DIR: Final = (
-    Path(__file__).resolve().parents[2] / "src" / "ccnl_engine" / "knowledge"
+    Path(__file__).resolve().parents[2] / "src" / "italian_payroll_engine" / "knowledge"
 )
 STATUSES: Final = ("verified", "derived", "assumed", "missing")
 #: Readiness of a CCNL whose values were checked, by an AI model or a person.

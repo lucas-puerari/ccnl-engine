@@ -5,16 +5,16 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.balance.competence.models import EmploymentAccrualState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.contribution.base.models import InpsBaseYtd
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.irpef.other_income.inputs import (
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.contribution.base.models import InpsBaseYtd
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.irpef.other_income.inputs import (
     CurrentYearTaxFacts,
     IncomeEstimateQuality,
 )
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.run.types import PeriodId
 
 _IMPORTED = PeriodState(
     accrual=EmploymentAccrualState(

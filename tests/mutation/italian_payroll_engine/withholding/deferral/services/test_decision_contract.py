@@ -10,36 +10,39 @@ from typing import TYPE_CHECKING, Any, cast
 
 import pytest
 
-from ccnl_engine.balance.cash.account.models import WithholdingShortfall
-from ccnl_engine.balance.obligation.models import EmploymentObligations
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.balance.cash.account.models import WithholdingShortfall
+from italian_payroll_engine.balance.obligation.models import EmploymentObligations
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.employment.inputs import Employment, Permanent
-from ccnl_engine.errors import OutOfScopeError
-from ccnl_engine.irpef.declaration.inputs import (
+from italian_payroll_engine.employment.inputs import Employment, Permanent
+from italian_payroll_engine.errors import OutOfScopeError
+from italian_payroll_engine.irpef.declaration.inputs import (
     PriorYearTaxFacts,
     ShortfallDeferralRequest,
 )
-from ccnl_engine.period.context.request.services import build_context
-from ccnl_engine.period.inputs import PeriodInput
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.run.models import PayrollRun
-from ccnl_engine.withholding.cap.services import CappedWithholding
-from ccnl_engine.withholding.deferral.inputs import DeferredShortfall
-from ccnl_engine.withholding.deferral.services import defer_shortfall, post_deferred
-from ccnl_engine.withholding.rules import WithholdingTopic, withholding_rule
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.inputs import PeriodInput
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.withholding.cap.services import CappedWithholding
+from italian_payroll_engine.withholding.deferral.inputs import DeferredShortfall
+from italian_payroll_engine.withholding.deferral.services import (
+    defer_shortfall,
+    post_deferred,
+)
+from italian_payroll_engine.withholding.rules import WithholdingTopic, withholding_rule
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
-from tests.mutation.ccnl_engine.withholding.deferral.builders import (
+from tests.mutation.italian_payroll_engine.withholding.deferral.builders import (
     opening_with_deferral,
 )
-from tests.unit.ccnl_engine.builders import EMPLOYER_50
+from tests.unit.italian_payroll_engine.builders import EMPLOYER_50
 
 pytestmark = pytest.mark.legal_scenario
 

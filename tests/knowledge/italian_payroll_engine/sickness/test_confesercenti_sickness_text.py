@@ -21,10 +21,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import SicknessEpisode
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
-from tests.mutation.ccnl_engine.sickness.cumulation.year.test_serious_illness import (
+from italian_payroll_engine.events import SicknessEpisode
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
+from tests.mutation.italian_payroll_engine.sickness.cumulation.year.test_serious_illness import (  # noqa: E501
     _day,
     _rules,
 )

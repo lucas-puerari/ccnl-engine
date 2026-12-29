@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.pay_item.models import (
+from italian_payroll_engine.pay_item.models import (
     AbsenceDeduction,
     BaseSalaryEarning,
     EmployeeWithholdingItem,
@@ -20,8 +20,8 @@ from ccnl_engine.pay_item.models import (
     PayItem,
     TaxCreditItem,
 )
-from ccnl_engine.pay_item.selection.policies import CompetencePeriod
-from ccnl_engine.pay_item.voce.rules import VoceSide, VoceUnit
+from italian_payroll_engine.pay_item.selection.policies import CompetencePeriod
+from italian_payroll_engine.pay_item.voce.rules import VoceSide, VoceUnit
 
 _COMMON: dict[str, Any] = {
     "item_id": "x",

@@ -18,15 +18,19 @@ from typing import TYPE_CHECKING, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.types import present
-from ccnl_engine.working_time.event_kinds import OvertimeKind
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.types import present
+from italian_payroll_engine.working_time.event_kinds import OvertimeKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.event.facade import OvertimeEvent
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.event.facade import OvertimeEvent
 
 __all__ = [
     "SUPPLEMENTARY_UNKNOWN",

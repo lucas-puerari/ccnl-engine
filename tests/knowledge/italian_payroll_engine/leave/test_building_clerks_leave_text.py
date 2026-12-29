@@ -28,7 +28,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -38,9 +38,9 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.events import LeaveBucket
-from ccnl_engine.inputs import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.events import LeaveBucket
+from italian_payroll_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     LeaveBalance,
@@ -50,7 +50,7 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
 
 _ENGINE = PayrollEngine.bundled()
 _CNA, _ANIEM = "edilizia-artigianato-cna", "edilizia-pmi-confapi-aniem"

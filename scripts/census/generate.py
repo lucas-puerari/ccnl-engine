@@ -32,20 +32,20 @@ from typing import TYPE_CHECKING, Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from ccnl_engine.catalog.loaders import list_contracts, load_ccnl
-from ccnl_engine.limitation.loaders import load_engine_limitations
-from ccnl_engine.limitation.models import MonetaryImpact
+from italian_payroll_engine.catalog.loaders import list_contracts, load_ccnl
+from italian_payroll_engine.limitation.loaders import load_engine_limitations
+from italian_payroll_engine.limitation.models import MonetaryImpact
 from scripts.completeness.report import _today, covered_rules, rule_id, still_open
 from scripts.provenance.rules import PayableRule, inventory
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.limitation.models import ModelLimitation
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.limitation.models import ModelLimitation
 
 ROOT = Path(__file__).resolve().parents[2]
-CENSUS_DIR = ROOT / "src" / "ccnl_engine" / "knowledge" / "census"
+CENSUS_DIR = ROOT / "src" / "italian_payroll_engine" / "knowledge" / "census"
 COMMON = "common"
 SCHEMA = 1
 WEAK = frozenset({"assumed", "missing"})

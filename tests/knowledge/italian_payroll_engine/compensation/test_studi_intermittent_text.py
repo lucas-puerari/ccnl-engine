@@ -25,20 +25,23 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine import PayrollRun, PeriodFacts
-from ccnl_engine.errors import MissingRequiredFactError, OutOfScopeError
-from ccnl_engine.events import IntermittentAvailabilityEvent, NoticeIndemnityEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import PayrollRun, PeriodFacts
+from italian_payroll_engine.errors import MissingRequiredFactError, OutOfScopeError
+from italian_payroll_engine.events import (
+    IntermittentAvailabilityEvent,
+    NoticeIndemnityEvent,
+)
+from italian_payroll_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     TerminationCause,
 )
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
-from tests.knowledge.ccnl_engine.termination.builders import decision
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.termination.builders import decision
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("studi-professionali-confprofessioni")
 

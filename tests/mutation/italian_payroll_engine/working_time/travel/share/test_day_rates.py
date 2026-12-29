@@ -17,14 +17,14 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from ccnl_engine.working_time.travel.quotas import share_amount
-from ccnl_engine.working_time.travel.share.models import (
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+from italian_payroll_engine.working_time.travel.quotas import share_amount
+from italian_payroll_engine.working_time.travel.share.models import (
     MissionDayRate,
     TravelDailyShare,
 )
-from ccnl_engine.working_time.travel.share.rules import day_rate
+from italian_payroll_engine.working_time.travel.share.rules import day_rate
 
 _VETRO = TravelDailyShare(
     rate=Decimal("0.40"),

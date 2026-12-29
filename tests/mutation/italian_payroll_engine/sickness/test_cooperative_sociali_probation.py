@@ -17,18 +17,18 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.errors import OutOfScopeError
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.errors import OutOfScopeError
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from tests.integration.ccnl_engine.sickness.builders import sickness_episode
-from tests.mutation.ccnl_engine.sickness.test_handlers import _req, _sick
+from tests.integration.italian_payroll_engine.sickness.builders import sickness_episode
+from tests.mutation.italian_payroll_engine.sickness.test_handlers import _req, _sick
 
 
 def _request(*events: object) -> PeriodCalculationRequest:

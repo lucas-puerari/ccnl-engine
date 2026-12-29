@@ -10,12 +10,12 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from tests.knowledge.ccnl_engine.variable_pay import (
+from tests.knowledge.italian_payroll_engine.variable_pay import (
     test_commercio_agreed_diaria_absences_text as text,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.types import WorkEvent
+    from italian_payroll_engine.event.types import WorkEvent
 
 pytestmark = pytest.mark.census("commercio-confcommercio")
 

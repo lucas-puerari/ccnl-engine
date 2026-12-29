@@ -12,10 +12,12 @@ from datetime import date, timedelta
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.sickness.cumulation.doubling.rules import doubled_window_days
-from ccnl_engine.sickness.cumulation.exclusions import excluded_days
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.sickness.cumulation.doubling.rules import (
+    doubled_window_days,
+)
+from italian_payroll_engine.sickness.cumulation.exclusions import excluded_days
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 _RULES = load_ccnl("informatica-pmi-unimatica").work_rules
 assert _RULES is not None

@@ -17,30 +17,30 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.amount.types import PublicTerms
-from ccnl_engine.contribution.results import (
+from italian_payroll_engine.amount.types import PublicTerms
+from italian_payroll_engine.contribution.results import (
     ContributionBreakdown,
     ContributionComponent,
 )
-from ccnl_engine.contribution.special_fund.models import (
+from italian_payroll_engine.contribution.special_fund.models import (
     FundAssistance,
     SpecialPensionFund,
     with_special_fund,
 )
-from ccnl_engine.contribution.special_fund.services import (
+from italian_payroll_engine.contribution.special_fund.services import (
     ASSISTANCE_EMPLOYEE,
     UPLIFT_EMPLOYEE,
     UPLIFT_EMPLOYER,
     FundContributions,
     with_fund_contributions,
 )
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from tests.mutation.ccnl_engine.contribution.builders import inps_year_rules
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from tests.mutation.italian_payroll_engine.contribution.builders import inps_year_rules
 
 if TYPE_CHECKING:
-    from ccnl_engine.amount.types import _AmountsInput
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.amount.types import _AmountsInput
+    from italian_payroll_engine.sector.models import YearRules
 
 _PROVENANCE = RuleProvenance.model_validate({"status": "assumed", "location": None})
 _FUND = SpecialPensionFund(

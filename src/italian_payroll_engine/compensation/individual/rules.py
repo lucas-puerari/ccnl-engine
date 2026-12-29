@@ -1,6 +1,6 @@
 """Individual pay elements as fixed allowances of the level of a run.
 
-Each :class:`~ccnl_engine.compensation.individual.inputs.IndividualElement`
+Each :class:`~italian_payroll_engine.compensation.individual.inputs.IndividualElement`
 of the employment joins the fixed allowances of every level, so the pay chain
 treats it like a CCNL allowance: part time, a partial month and the ratei
 of an extra month scale it, and its flags decide the extra months and the
@@ -23,18 +23,21 @@ from datetime import date, timedelta
 from decimal import ROUND_DOWN, Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.compensation.individual.inputs import FEATURE
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.working_time.tfr.models import SupplementTfr
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.compensation.individual.inputs import FEATURE
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.working_time.tfr.models import SupplementTfr
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.individual.inputs import IndividualElement
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = [
     "individual_element_decisions",

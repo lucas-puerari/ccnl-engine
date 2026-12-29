@@ -9,7 +9,7 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -18,7 +18,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodResult,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     EmploymentSector,
     FamilyComposition,
@@ -29,9 +29,9 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.withholding.assistance.inputs import (
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.withholding.assistance.inputs import (
     Form730Kind,
     Form730Line,
     Form730Settlement,

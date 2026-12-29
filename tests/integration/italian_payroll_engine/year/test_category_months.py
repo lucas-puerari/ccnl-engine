@@ -14,11 +14,18 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine import CompetenceYearPlan, PayrollEngine, TaxYearPlan
-from ccnl_engine.employment.change.inputs import EmploymentChange
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import EmploymentPeriod, TerminationCause, WorkerCategory
-from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, year
+from italian_payroll_engine import CompetenceYearPlan, PayrollEngine, TaxYearPlan
+from italian_payroll_engine.employment.change.inputs import EmploymentChange
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    TerminationCause,
+    WorkerCategory,
+)
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
+    commercio_l4,
+    year,
+)
 
 _ENGINE = PayrollEngine.bundled()
 _EXTRA = {"2026-06-fourteenth", "2026-12-thirteenth"}

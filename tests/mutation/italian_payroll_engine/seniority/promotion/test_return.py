@@ -27,8 +27,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import CompetenceYearPlan, EmployerProfile, Employment, Headcount
-from ccnl_engine.inputs import (
+from italian_payroll_engine import (
+    CompetenceYearPlan,
+    EmployerProfile,
+    Employment,
+    Headcount,
+)
+from italian_payroll_engine.inputs import (
     EmploymentChange,
     EmploymentPeriod,
     NoPensionFund,
@@ -37,9 +42,11 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.pay_item.facade import SeniorityEarning
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
-from tests.mutation.ccnl_engine.seniority.promotion.test_pilots import _ENGINE
+from italian_payroll_engine.pay_item.facade import SeniorityEarning
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
+from tests.mutation.italian_payroll_engine.seniority.promotion.test_pilots import (
+    _ENGINE,
+)
 
 _TEN_DAYS = ((3, 10), (3, 21))
 

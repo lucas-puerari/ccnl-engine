@@ -18,13 +18,15 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.sickness.cumulation.term import capped
-from ccnl_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.sickness.cumulation.term import capped
+from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
+    from italian_payroll_engine.sickness.integration.cumulation import (
+        SicknessCumulation,
+    )
 
 _WORKER = SicknessWorker(fixed_term=True, holidays=load_national_holidays())
 

@@ -9,20 +9,27 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING, Final
 
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx, _treatment_deltas
-from ccnl_engine.ledger.models import AccountKind, PostingIntent
-from ccnl_engine.pay_item.models import BonusEarning
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.event.handlers import (
+    EventEffect,
+    _EventHandlerCtx,
+    _treatment_deltas,
+)
+from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
+from italian_payroll_engine.pay_item.models import BonusEarning
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import (
     _require_resolution,
     _treatment_from_resolution,
 )
-from ccnl_engine.variable_pay.crew.inputs import FEATURE
+from italian_payroll_engine.variable_pay.crew.inputs import FEATURE
 
 if TYPE_CHECKING:
-    from ccnl_engine.variable_pay.crew.inputs import AbsentTeammateEvent
+    from italian_payroll_engine.variable_pay.crew.inputs import AbsentTeammateEvent
 
 __all__ = ["CREW_SHARE_PAID", "_handle_absent_teammate"]
 

@@ -35,9 +35,9 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount, PayrollRun
-from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine import EmployerProfile, Headcount, PayrollRun
+from italian_payroll_engine.inputs import EmploymentPeriod, WeeklyHours
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("terziario-confesercenti")
 

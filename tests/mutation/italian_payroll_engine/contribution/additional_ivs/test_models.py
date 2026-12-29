@@ -5,7 +5,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.contribution.additional_ivs.models import AdditionalIvsRule
+from italian_payroll_engine.contribution.additional_ivs.models import AdditionalIvsRule
 
 _RULE = {
     "rate": "0.01",

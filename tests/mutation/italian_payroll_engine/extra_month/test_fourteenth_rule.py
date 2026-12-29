@@ -11,11 +11,14 @@ from __future__ import annotations
 
 from datetime import date
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.extra_month.models import ExtraMonthAccrual
-from ccnl_engine.extra_month.qualification.services import month_accrual_rule
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind, ExtraMonthSchedule
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.qualification.services import month_accrual_rule
+from italian_payroll_engine.extra_month.schedule.models import (
+    ExtraMonthKind,
+    ExtraMonthSchedule,
+)
 
 _HIRED = EmploymentPeriod(date(2025, 7, 15), None)
 _RULE = month_accrual_rule(load_ccnl("recapito-corrispondenza-fise"))

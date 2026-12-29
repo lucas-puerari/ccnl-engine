@@ -10,12 +10,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.accrual.rules import unaccrued_days
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import GenderViolenceLeaveEvent
-from ccnl_engine.inputs import WorkerCategory
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from italian_payroll_engine.absence.insured.accrual.rules import unaccrued_days
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import GenderViolenceLeaveEvent
+from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 

@@ -14,29 +14,32 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.contribution.results import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.contribution.results import (
     ContributionBreakdown,
     ContributionComponent,
 )
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import Apprentice, FixedTerm, Permanent
-from ccnl_engine.fund.solidarity.models import SolidarityFund, SolidarityTier
-from ccnl_engine.fund.solidarity.services import (
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm, Permanent
+from italian_payroll_engine.fund.solidarity.models import SolidarityFund, SolidarityTier
+from italian_payroll_engine.fund.solidarity.services import (
     EMPLOYEE_COMPONENT,
     EMPLOYER_COMPONENT,
     FIXED_COMPONENT,
     with_solidarity_fund,
 )
-from ccnl_engine.provenance.source.models import (
+from italian_payroll_engine.provenance.source.models import (
     SourceDocument,
     SourceKind,
     SourceLocation,
 )
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.amount.types import _AmountsInput
+    from italian_payroll_engine.amount.types import _AmountsInput
 
 _FUND = SolidarityFund(
     code="FONDO_SOLIDARIETA_CREDITO",

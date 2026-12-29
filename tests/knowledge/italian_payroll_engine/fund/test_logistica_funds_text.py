@@ -19,7 +19,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -27,8 +27,8 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     NoPensionFund,
@@ -38,7 +38,7 @@ from ccnl_engine.inputs import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.fund.health.models import ContractualFund
 
 _STAFF = "logistica-trasporto-confetra"
 _TRAVEL = "logistica-trasporto-confetra-viaggiante"

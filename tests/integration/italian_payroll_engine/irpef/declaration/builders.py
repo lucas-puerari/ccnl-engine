@@ -14,7 +14,7 @@ the 2025 income stays unknown, as for the other regimes.
 
 from __future__ import annotations
 
-from ccnl_engine.inputs import PriorYearTaxFacts, SubstituteTaxRegime
+from italian_payroll_engine.inputs import PriorYearTaxFacts, SubstituteTaxRegime
 
 __all__ = ["RENEWAL_WAIVED"]
 

@@ -22,10 +22,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import InpsSicknessBase, MaternityLeaveEvent
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import InpsSicknessBase, MaternityLeaveEvent
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 _FIPE = "pubblici-esercizi-fipe-angem"
 _LEAVE = MaternityLeaveEvent(

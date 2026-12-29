@@ -11,8 +11,8 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.inputs import (
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.inputs import (
     InpsBaseYtd,
     OpeningBalances,
     PeriodState,

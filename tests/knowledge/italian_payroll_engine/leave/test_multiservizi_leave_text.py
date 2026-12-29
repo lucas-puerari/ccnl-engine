@@ -14,8 +14,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import LeaveBucket
-from tests.knowledge.ccnl_engine.multiservizi_cases import ANIP, COOP, HIRED, month
+from italian_payroll_engine.events import LeaveBucket
+from tests.knowledge.italian_payroll_engine.multiservizi_cases import (
+    ANIP,
+    COOP,
+    HIRED,
+    month,
+)
 
 pytestmark = [
     pytest.mark.census("multiservizi-anip"),

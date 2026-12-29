@@ -31,7 +31,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -40,8 +40,8 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.events import OvertimeEvent, OvertimeKind
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     IndividualElement,
     NoPensionFund,
@@ -49,7 +49,7 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.pay_item.facade import OvertimeEarning
+from italian_payroll_engine.pay_item.facade import OvertimeEarning
 
 _HIRED = date(2025, 1, 1)
 _SUPERMINIMO = IndividualElement(

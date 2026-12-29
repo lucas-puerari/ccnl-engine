@@ -35,15 +35,18 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     FixedTerm,
     NaspiCase,
     TerminationCause,
 )
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
-from tests.knowledge.ccnl_engine.termination.builders import (
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
+from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     decision,
     terminate,
@@ -51,7 +54,7 @@ from tests.knowledge.ccnl_engine.termination.builders import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = pytest.mark.census("uneba-uneba")
 

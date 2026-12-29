@@ -11,12 +11,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.rules import _level_chain, allowance_in_month
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.employment.category.models import WorkerCategory
-from tests.unit.ccnl_engine.builders import _series
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.rules import (
+    _level_chain,
+    allowance_in_month,
+)
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from tests.unit.italian_payroll_engine.builders import _series
 
 _FROM = date(2024, 3, 1)
 

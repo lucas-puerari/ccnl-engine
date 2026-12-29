@@ -4,7 +4,7 @@ A run reads the base salary of its level, then the other series of the
 level and of the CCNL, on the competence date: each covers the dates of its
 pay table, from the first base salary value of the level (of any level, for
 a CCNL-wide series), a range with no value declared as a gap period
-(:class:`~ccnl_engine.agreement.validity.rules.SalaryGapKind`).  The hourly
+(:class:`~italian_payroll_engine.agreement.validity.rules.SalaryGapKind`).  The hourly
 divisor is not required: only a domestic CCNL reads it, with no gap.
 """
 
@@ -16,9 +16,9 @@ if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
     from datetime import date
 
-    from ccnl_engine.agreement.validity.rules import TimeSeries
-    from ccnl_engine.compensation.models import CCNLParameters, Level
-    from ccnl_engine.seniority.models import SeniorityIncrements
+    from italian_payroll_engine.agreement.validity.rules import TimeSeries
+    from italian_payroll_engine.compensation.models import CCNLParameters, Level
+    from italian_payroll_engine.seniority.models import SeniorityIncrements
 
 __all__ = ["assert_series_coverage", "required_series"]
 

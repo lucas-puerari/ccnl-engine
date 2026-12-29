@@ -18,7 +18,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -27,12 +27,12 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.absence.insured.extraordinary.handlers import _indemnity
-from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.events import ExtraordinaryLeaveEvent, WorkEvent
-from ccnl_engine.extra_month.qualification.services import non_accruing_days
-from ccnl_engine.inputs import (
+from italian_payroll_engine.absence.insured.extraordinary.handlers import _indemnity
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.events import ExtraordinaryLeaveEvent, WorkEvent
+from italian_payroll_engine.extra_month.qualification.services import non_accruing_days
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -41,11 +41,11 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkPattern,
 )
-from ccnl_engine.pay_item.facade import AbsenceDeduction, MaternityItem
-from tests.integration.ccnl_engine.year.builders import NextYearRepository
+from italian_payroll_engine.pay_item.facade import AbsenceDeduction, MaternityItem
+from tests.integration.italian_payroll_engine.year.builders import NextYearRepository
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _HIRED = date(2025, 1, 1)
 

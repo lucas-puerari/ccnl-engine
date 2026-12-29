@@ -27,7 +27,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -36,12 +36,17 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.events import OvertimeEvent, OvertimeKind, ShiftKind, ShiftWorkEvent
-from ccnl_engine.inputs import NoPensionFund, Permanent, WorkerCategory
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.events import (
+    OvertimeEvent,
+    OvertimeKind,
+    ShiftKind,
+    ShiftWorkEvent,
+)
+from italian_payroll_engine.inputs import NoPensionFund, Permanent, WorkerCategory
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine.events import WorkEvent
 
 _STAFF = ("logistica-trasporto-confetra", "3", WorkerCategory.IMPIEGATO)
 _OPERAIO = ("logistica-trasporto-confetra", "3", WorkerCategory.OPERAIO)

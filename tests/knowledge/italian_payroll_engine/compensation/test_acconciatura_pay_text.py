@@ -23,20 +23,23 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.events import AbsenceEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     SeniorityFact,
     SenioritySource,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("acconciatura-estetica-confartigianato")
 

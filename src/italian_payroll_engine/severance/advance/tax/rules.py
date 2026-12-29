@@ -22,16 +22,16 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.severance.advance.rules import total
-from ccnl_engine.severance.settlement.fund.services import _rules_of
-from ccnl_engine.severance.settlement.gap.models import (
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.severance.advance.rules import total
+from italian_payroll_engine.severance.settlement.fund.services import _rules_of
+from italian_payroll_engine.severance.settlement.gap.models import (
     _ADVANCE_NO_RULES,
     _ADVANCES_OF_YEAR,
     _REVALUATIONS_UNKNOWN,
     _Gap,
 )
-from ccnl_engine.severance.settlement.tax.rules import (
+from italian_payroll_engine.severance.settlement.tax.rules import (
     _rate_gap,
     average_rate,
     months_of_service,
@@ -40,10 +40,10 @@ from ccnl_engine.severance.settlement.tax.rules import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.severance.provision.models import TfrAdvancePaid
-    from ccnl_engine.severance.settlement.fund.services import _Fund
-    from ccnl_engine.severance.settlement.models import TfrSettlementRules
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.severance.provision.models import TfrAdvancePaid
+    from italian_payroll_engine.severance.settlement.fund.services import _Fund
+    from italian_payroll_engine.severance.settlement.models import TfrSettlementRules
 
 __all__ = ["AccruedTfr", "AdvanceTax", "advance_tax"]
 

@@ -8,14 +8,14 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.leave.accrual.ferie.models import FerieAccrual
-from ccnl_engine.leave.accrual.ferie.rules import leave_year
-from ccnl_engine.leave.accrual.models import AccrualFacts, MonthService
-from ccnl_engine.leave.accrual.rules import accrue_month
-from ccnl_engine.leave.balance.models import LeaveAccount
-from ccnl_engine.leave.models import LeaveRules
-from ccnl_engine.leave.types import MonthCredit
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.leave.accrual.ferie.models import FerieAccrual
+from italian_payroll_engine.leave.accrual.ferie.rules import leave_year
+from italian_payroll_engine.leave.accrual.models import AccrualFacts, MonthService
+from italian_payroll_engine.leave.accrual.rules import accrue_month
+from italian_payroll_engine.leave.balance.models import LeaveAccount
+from italian_payroll_engine.leave.models import LeaveRules
+from italian_payroll_engine.leave.types import MonthCredit
 
 
 def _rules(**stated: object) -> LeaveRules:

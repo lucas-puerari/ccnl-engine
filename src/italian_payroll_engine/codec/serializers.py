@@ -16,9 +16,10 @@ that names its type:
 
 A tag is the class name, independent of the module that defines the class.
 :func:`encode` writes a tree;
-:func:`~ccnl_engine.codec.tree.serializers.read_tree` reads one back through the
+:func:`~italian_payroll_engine.codec.tree.serializers.read_tree` reads one back through
+the
 constructors of a closed registry, so every invariant is checked again, and
-collects one :class:`~ccnl_engine.errors.InvalidInputError` per rejected
+collects one :class:`~italian_payroll_engine.errors.InvalidInputError` per rejected
 node, each with the path of the node, e.g.
 ``"PeriodInput.facts.events[1].hours"``.
 """
@@ -35,7 +36,7 @@ from typing import Any, NoReturn
 
 from pydantic import BaseModel
 
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 __all__ = ["encode", "loads", "reject"]
 
@@ -110,7 +111,7 @@ def loads(text: str, *, subject: str, feature: str) -> dict[str, Any]:
         feature: Feature of the rejected input.
 
     A text that is not JSON, or not an object, raises
-    :class:`~ccnl_engine.errors.InvalidInputError`.
+    :class:`~italian_payroll_engine.errors.InvalidInputError`.
 
     Returns:
         The decoded object.

@@ -3,7 +3,7 @@
 The clause lowers the classification, not the minimum alone, so the whole run
 reads the lower level: the increments, the hour, the sick pay, the extra
 months and the TFR.  A part that starts inside a month splits it as a change
-of level does (:class:`~ccnl_engine.compensation.change.rules.MonthSegment`);
+of level does (:class:`~italian_payroll_engine.compensation.change.rules.MonthSegment`);
 it is no promotion, so no increment is priced again.
 
 The parts are whole months, the earlier ones shorter in an odd term: fifteen
@@ -19,21 +19,21 @@ from dataclasses import replace
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.change.rules import MonthSegment
-from ccnl_engine.compensation.entry.service import months_later
-from ccnl_engine.compensation.ladder.rules import level_below, levels_for
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.errors import (
+from italian_payroll_engine.compensation.change.rules import MonthSegment
+from italian_payroll_engine.compensation.entry.service import months_later
+from italian_payroll_engine.compensation.ladder.rules import level_below, levels_for
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.errors import (
     InvalidInputError,
     MissingRequiredFactError,
     UnknownLevelError,
 )
-from ccnl_engine.run.models import RunKind, run_identifier
+from italian_payroll_engine.run.models import RunKind, run_identifier
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.entry.term.models import FixedTermEntryPay
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.entry.term.models import FixedTermEntryPay
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["on_term_level", "part_starts"]
 

@@ -15,18 +15,20 @@ from calendar import monthrange
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.apprenticeship.cohort.validators import require_cohort
-from ccnl_engine.apprenticeship.models import ApprenticeshipUnderClassification
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.employment.inputs import Apprentice, Permanent
-from ccnl_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.apprenticeship.cohort.validators import require_cohort
+from italian_payroll_engine.apprenticeship.models import (
+    ApprenticeshipUnderClassification,
+)
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.employment.inputs import Apprentice, Permanent
+from italian_payroll_engine.errors import MissingRequiredFactError
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.apprenticeship.models import ApprenticeshipPercentage
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.employment.inputs import FixedTerm
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.apprenticeship.models import ApprenticeshipPercentage
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.employment.inputs import FixedTerm
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = [
     "BENEFIT_HIRE_UNKNOWN",

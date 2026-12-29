@@ -25,15 +25,19 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.inputs import DISCIPLINARY_SUSPENSION
-from ccnl_engine.events import AbsenceEvent, LeaveBucket, NoticeIndemnityEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.absence.inputs import DISCIPLINARY_SUSPENSION
+from italian_payroll_engine.events import (
+    AbsenceEvent,
+    LeaveBucket,
+    NoticeIndemnityEvent,
+)
+from italian_payroll_engine.inputs import (
     Apprentice,
     PersonalWithholding,
     PersonalWithholdingKind,
     TerminationCause,
 )
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid, run
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid, run
 
 pytestmark = pytest.mark.census("metalmeccanico-federmeccanica")
 

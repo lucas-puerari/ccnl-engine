@@ -21,7 +21,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -30,21 +30,21 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     HolidayWorkEvent,
     NightShiftEvent,
     OvertimeEvent,
     OvertimeKind,
     WorkEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.working_time.inputs import HolidayWorkKind
+from italian_payroll_engine.working_time.inputs import HolidayWorkKind
 
 _HIRED = date(2025, 1, 1)
 _HOUR = Decimal("1652.69") / 172

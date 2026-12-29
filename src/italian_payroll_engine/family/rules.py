@@ -12,10 +12,10 @@ from dataclasses import dataclass
 from decimal import ROUND_DOWN, Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.family.inputs import Dependent
+    from italian_payroll_engine.family.inputs import Dependent
 
 __all__ = [
     "MONTHS_IN_YEAR",

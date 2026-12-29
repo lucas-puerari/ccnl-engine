@@ -27,11 +27,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.sickness.cumulation.rules import SicknessWorker
-from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.sickness.cumulation.rules import SicknessWorker
+from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 pytestmark = pytest.mark.census("calzaturiero-assocalzaturifici")
 

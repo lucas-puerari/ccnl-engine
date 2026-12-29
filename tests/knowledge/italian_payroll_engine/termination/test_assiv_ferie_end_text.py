@@ -12,9 +12,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.employment.builders import amounts
-from tests.knowledge.ccnl_engine.termination.builders import Leaver, terminate
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.builders import amounts
+from tests.knowledge.italian_payroll_engine.termination.builders import (
+    Leaver,
+    terminate,
+)
 
 pytestmark = pytest.mark.census("vigilanza-privata-assiv")
 

@@ -25,12 +25,14 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import SicknessEpisode, WorkInjuryEvent
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
+from italian_payroll_engine.events import SicknessEpisode, WorkInjuryEvent
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census("edilizia-ance")
 

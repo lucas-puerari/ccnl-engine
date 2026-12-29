@@ -1,7 +1,7 @@
 """Every reference between bundled resources points to something that exists.
 
 Overlapping, uncovered and duplicate periods of a series are rejected when a
-series loads (``ccnl_engine.types``, an ordered and contiguous sequence), so
+series loads (``italian_payroll_engine.types``, an ordered and contiguous sequence), so
 :mod:`test_whole_bundle` covers them.  What a single file cannot check is a
 name that points into another file or another part of the same file: a
 level of an apprenticeship track, a CCNL in the sick-pay cover or in an
@@ -14,8 +14,8 @@ import json
 from collections import Counter
 from typing import Any
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.employment.category.models import WorkerCategory
 from scripts.provenance.rules import KNOWLEDGE_DIR
 
 _AGREEMENTS: dict[str, dict[str, Any]] = {

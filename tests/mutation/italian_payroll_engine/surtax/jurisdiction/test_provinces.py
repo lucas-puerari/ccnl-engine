@@ -6,10 +6,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.surtax.jurisdiction.provinces import PROVINCE_REGIONS, check_domicile
-from ccnl_engine.surtax.loaders import load_surtax_rules
-from ccnl_engine.surtax.table.models import ComunaleEntry, SurtaxBracket
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.surtax.jurisdiction.provinces import (
+    PROVINCE_REGIONS,
+    check_domicile,
+)
+from italian_payroll_engine.surtax.loaders import load_surtax_rules
+from italian_payroll_engine.surtax.table.models import ComunaleEntry, SurtaxBracket
 
 _COMUNALE = load_surtax_rules(2026).comunale
 _ALGHERO = "A192"

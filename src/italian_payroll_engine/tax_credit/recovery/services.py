@@ -7,7 +7,7 @@ recover a credit of N: they are posted to ``CREDIT_RECOVERIES`` and
 deducted on the payslip, but do not enter the credit account of N+1, whose own
 conguaglio runs as for any other year.  On the last run of the employment
 the whole residual is recovered at once
-(:meth:`~ccnl_engine.tax_credit.recovery.models.RecoveryPlan.post`).
+(:meth:`~italian_payroll_engine.tax_credit.recovery.models.RecoveryPlan.post`).
 """
 
 from __future__ import annotations
@@ -16,20 +16,20 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.balance.obligation.models import (
+from italian_payroll_engine.balance.obligation.models import (
     RECOVERY_RULES,
     SOMMA_ESENTE_RECOVERY,
     RecoveryObligation,
     carried_item_id,
 )
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
-from ccnl_engine.ledger.models import AccountKind, LedgerEntry
-from ccnl_engine.ledger.remittance.models import SOMMA_ESENTE_CREDIT
-from ccnl_engine.pay_item.facade import PayItem, TaxCreditItem
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry
+from italian_payroll_engine.ledger.remittance.models import SOMMA_ESENTE_CREDIT
+from italian_payroll_engine.pay_item.facade import PayItem, TaxCreditItem
+from italian_payroll_engine.pay_item.services import (
     _make_entry,
     _require_resolution,
 )
@@ -37,10 +37,10 @@ from ccnl_engine.pay_item.services import (
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.balance.obligation.models import EmploymentObligations
-    from ccnl_engine.pay_item.facade import CompetencePeriod
-    from ccnl_engine.pay_item.policies import PolicyContext, PolicyResolver
-    from ccnl_engine.tax_credit.recovery.models import (
+    from italian_payroll_engine.balance.obligation.models import EmploymentObligations
+    from italian_payroll_engine.pay_item.facade import CompetencePeriod
+    from italian_payroll_engine.pay_item.policies import PolicyContext, PolicyResolver
+    from italian_payroll_engine.tax_credit.recovery.models import (
         InstallmentRun,
         PostedInstallment,
     )
@@ -59,7 +59,7 @@ class CarriedRecoveries:
         items: One negative tax credit item per carried recovery.
         entries: The matching ``CREDIT_RECOVERIES`` ledger entries, coded
             1704 for the somma esente and uncoded otherwise (see
-            :mod:`~ccnl_engine.ledger.remittance.models`).
+            :mod:`~italian_payroll_engine.ledger.remittance.models`).
         remaining: The carried recoveries after this run, without those
             whose last installment was just posted.
         decisions: One decision per installment posted, capability

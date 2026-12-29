@@ -6,15 +6,17 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.maternity_holiday import holiday_quota
-from ccnl_engine.compensation.proration.rules import SUNDAY
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.absence.insured.maternity_holiday import holiday_quota
+from italian_payroll_engine.compensation.proration.rules import SUNDAY
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.maternity_holiday import MaternityHoliday
-    from ccnl_engine.absence.insured.maternity_rules import MaternityRules
-    from ccnl_engine.absence.insured.parental.top_up import ParentalTopUp
-    from ccnl_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.absence.insured.maternity_holiday import (
+        MaternityHoliday,
+    )
+    from italian_payroll_engine.absence.insured.maternity_rules import MaternityRules
+    from italian_payroll_engine.absence.insured.parental.top_up import ParentalTopUp
+    from italian_payroll_engine.absence.insured.rules import MonthPay
 
 
 def parental_target(maternity: MaternityRules | None) -> MaternityHoliday | None:

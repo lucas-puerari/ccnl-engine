@@ -7,7 +7,7 @@ from datetime import date
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.limitation.models import (
+from italian_payroll_engine.limitation.models import (
     AwaitedPublication,
     LimitationStatus,
     ModelLimitation,

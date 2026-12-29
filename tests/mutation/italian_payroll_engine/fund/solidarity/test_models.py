@@ -13,21 +13,24 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.contribution.rate.models import ApprenticeRates, InpsRates
-from ccnl_engine.fund.solidarity.models import (
+from italian_payroll_engine.contribution.rate.models import ApprenticeRates, InpsRates
+from italian_payroll_engine.fund.solidarity.models import (
     SolidarityFund,
     SolidarityTier,
     with_solidarity_tiers,
 )
-from ccnl_engine.provenance.source.models import (
+from italian_payroll_engine.provenance.source.models import (
     SourceDocument,
     SourceKind,
     SourceLocation,
 )
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.sector.models import YearRules
 
 _PROVENANCE = RuleProvenance(
     status=ProvenanceStatus.DERIVED,

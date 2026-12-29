@@ -8,8 +8,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.facade import (
     AbsenceEvent,
     BonusEvent,
     FringeEvent,

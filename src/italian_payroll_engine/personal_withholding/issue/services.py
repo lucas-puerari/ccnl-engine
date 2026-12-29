@@ -4,18 +4,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.personal_withholding.advance.rules import is_advance
-from ccnl_engine.personal_withholding.inputs import FEATURE, INSTALLMENT_KINDS
+from italian_payroll_engine.personal_withholding.advance.rules import is_advance
+from italian_payroll_engine.personal_withholding.inputs import (
+    FEATURE,
+    INSTALLMENT_KINDS,
+)
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.personal_withholding.inputs import PersonalWithholding
+    from italian_payroll_engine.personal_withholding.inputs import PersonalWithholding
 
 __all__ = ["UNASSIGNED", "residual_issue", "unassigned_issue"]
 

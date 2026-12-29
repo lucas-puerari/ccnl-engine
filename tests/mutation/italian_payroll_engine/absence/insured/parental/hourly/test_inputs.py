@@ -7,12 +7,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.hours.inputs import LeaveHours
-from ccnl_engine.absence.insured.parental.hourly.inputs import (
+from italian_payroll_engine.absence.insured.hours.inputs import LeaveHours
+from italian_payroll_engine.absence.insured.parental.hourly.inputs import (
     HourlyParentalLeaveEvent,
 )
-from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveTaken
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.absence.insured.parental.inputs import ParentalLeaveTaken
+from italian_payroll_engine.errors import InvalidInputError
 
 _BORN = date(2025, 6, 1)
 _TAKEN = ParentalLeaveTaken(0, 0, 0)

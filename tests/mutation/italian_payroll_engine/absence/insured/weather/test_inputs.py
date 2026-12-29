@@ -8,13 +8,15 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.absence.insured.weather.inputs import (
+from italian_payroll_engine.absence.insured.weather.inputs import (
     FEATURE,
     WeatherStopDay,
     WeatherStopEvent,
 )
-from ccnl_engine.absence.insured.weather.validators import weather_stop_errors
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.absence.insured.weather.validators import (
+    weather_stop_errors,
+)
+from italian_payroll_engine.errors import InvalidInputError
 
 _DAY = WeatherStopDay(date(2026, 3, 3), Decimal(8), Decimal(3))
 _NEXT = WeatherStopDay(date(2026, 3, 5), Decimal("2.5"))

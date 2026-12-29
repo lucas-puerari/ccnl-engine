@@ -32,12 +32,12 @@ from typing import TYPE_CHECKING
 
 from pydantic import BaseModel, ConfigDict
 
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.types import NonNegativeRate
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.types import NonNegativeRate
 
 if TYPE_CHECKING:
-    from ccnl_engine.contribution.rate.models import InpsRates
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.contribution.rate.models import InpsRates
+    from italian_payroll_engine.sector.models import YearRules
 
 __all__ = ["FundAssistance", "SpecialPensionFund", "with_special_fund"]
 
@@ -100,7 +100,7 @@ def _fund_rates(inps: InpsRates, fund: SpecialPensionFund) -> InpsRates:
         The rates moved by the IVS difference and the excluded rate, every
         employer rate by category alike, with the credit rate of the fund.
     """
-    from ccnl_engine.contribution.rate.models import PublicCreditRate  # noqa: PLC0415
+    from italian_payroll_engine.contribution.rate.models import PublicCreditRate  # noqa: PLC0415
 
     employee = fund.employee_ivs_rate - inps.employee_ivs_rate
     employer = fund.employer_ivs_rate - inps.employer_ivs_rate

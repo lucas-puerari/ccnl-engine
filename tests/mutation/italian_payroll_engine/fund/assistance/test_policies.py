@@ -7,15 +7,18 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.fund.assistance.policies import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.fund.assistance.policies import (
     assistance_decision,
     assistance_rules,
     assistance_terms,
 )
-from ccnl_engine.fund.assistance.rules import AssistanceTerms, run_assistance
+from italian_payroll_engine.fund.assistance.rules import AssistanceTerms, run_assistance
 
 
 def test_assistance_terms_and_gap_context() -> None:

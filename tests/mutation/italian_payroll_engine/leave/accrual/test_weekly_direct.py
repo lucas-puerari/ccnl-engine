@@ -7,10 +7,10 @@ from typing import cast
 
 import pytest
 
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.leave.accrual.models import AccrualFacts
-from ccnl_engine.leave.accrual.rules import _weekly_permit, worked_weeks
-from ccnl_engine.leave.permit.models import PermitRules, WorkedWeekHours
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.leave.accrual.models import AccrualFacts
+from italian_payroll_engine.leave.accrual.rules import _weekly_permit, worked_weeks
+from italian_payroll_engine.leave.permit.models import PermitRules, WorkedWeekHours
 
 _HOURS = (Decimal(8),) * 5 + (Decimal(0), Decimal(0))
 

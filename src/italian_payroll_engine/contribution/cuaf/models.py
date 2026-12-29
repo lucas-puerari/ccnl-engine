@@ -5,7 +5,7 @@ guarantee their workers a treatment for family dependants not lower than
 the assegno per il nucleo familiare (INPS circ. 104/2023, point 2.c).  The
 employer rate of their sector holds the CUAF; whether the consortium meets
 the condition is known to it only:
-:attr:`~ccnl_engine.employer.inputs.EmployerProfile.cuaf_exemption` states
+:attr:`~italian_payroll_engine.employer.inputs.EmployerProfile.cuaf_exemption` states
 it.
 """
 
@@ -15,11 +15,11 @@ from typing import TYPE_CHECKING
 
 from pydantic import BaseModel, ConfigDict
 
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.types import NonNegativeRate
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.types import NonNegativeRate
 
 if TYPE_CHECKING:
-    from ccnl_engine.contribution.rate.models import InpsRates
+    from italian_payroll_engine.contribution.rate.models import InpsRates
 
 __all__ = ["CuafExemption", "with_cuaf_exemption"]
 

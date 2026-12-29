@@ -13,11 +13,14 @@ from datetime import date, timedelta
 
 import pytest
 
-from ccnl_engine.absence.insured.paternity.models import PaternityRules, statutory_days
-from ccnl_engine.absence.insured.paternity.rules import employer_split
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import PaternityLeaveEvent
-from ccnl_engine.provenance.source.rule.models import (
+from italian_payroll_engine.absence.insured.paternity.models import (
+    PaternityRules,
+    statutory_days,
+)
+from italian_payroll_engine.absence.insured.paternity.rules import employer_split
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import PaternityLeaveEvent
+from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
 )

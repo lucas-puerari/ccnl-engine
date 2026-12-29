@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.agreement.validity.rules import rule_scope
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
-from ccnl_engine.decision.rules import _ccnl_rule
-from ccnl_engine.fund.assistance.rules import (
+from italian_payroll_engine.decision.rules import _ccnl_rule
+from italian_payroll_engine.fund.assistance.rules import (
     CAPABILITY,
     AssistanceTerms,
 )
@@ -18,9 +18,9 @@ from ccnl_engine.fund.assistance.rules import (
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.capability.rule.services import Rule
-    from ccnl_engine.fund.assistance.rules import (
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.capability.rule.services import Rule
+    from italian_payroll_engine.fund.assistance.rules import (
         AssistanceContribution,
     )
 

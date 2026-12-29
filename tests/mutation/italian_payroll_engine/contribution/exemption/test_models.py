@@ -10,13 +10,19 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.contribution.exemption.models import ReliefExclusion
-from ccnl_engine.contribution.fis.models import FisReduction, with_fis_reduction
-from ccnl_engine.contribution.rate.models import InpsRates
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
-from ccnl_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.contribution.exemption.models import ReliefExclusion
+from italian_payroll_engine.contribution.fis.models import (
+    FisReduction,
+    with_fis_reduction,
+)
+from italian_payroll_engine.contribution.rate.models import InpsRates
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.sector.loaders import load_year_rules
 
 _PROVENANCE = RuleProvenance(status=ProvenanceStatus.MISSING)
 _EXCLUSION = ReliefExclusion(

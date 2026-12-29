@@ -3,7 +3,7 @@
 A regular run credits its competence month: a twelfth of the yearly days
 of ferie and of the yearly hours of each permit bucket, when the month is
 credited under the month rule of the bucket
-(:class:`~ccnl_engine.leave.models.MonthCredit`).  The days of the month
+(:class:`~italian_payroll_engine.leave.models.MonthCredit`).  The days of the month
 served are the days of the employment within it, less the days of the
 absences that suspend the accrual.  The credit is kept in twelfths (the
 yearly entitlement itself), so the accrual of a year is exact.
@@ -13,7 +13,8 @@ month fraction under a bucket whose month rule the text leaves open
 accrues nothing, an unknown seniority gives the days of the default tier,
 an unknown hire date the first step of a new-hire ramp, an absence whose
 effect on the accrual is not stated counts as served; each of them marks
-the balance inexact (:attr:`~ccnl_engine.leave.balance.models.LeaveBalance.exact`).
+the balance inexact
+(:attr:`~italian_payroll_engine.leave.balance.models.LeaveBalance.exact`).
 """
 
 from __future__ import annotations
@@ -23,22 +24,25 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.extra_month.days import week_days
-from ccnl_engine.leave.accrual.abolished.rules import festivity_twelfths
-from ccnl_engine.leave.accrual.credit.rules import month_credit, paid_month_credit
-from ccnl_engine.leave.accrual.ferie.rules import leave_year
-from ccnl_engine.leave.accrual.models import MonthService
-from ccnl_engine.leave.accrual.ramp import ramp_factor
-from ccnl_engine.leave.permit.seniority.rules import seniority_hours
-from ccnl_engine.leave.qualification.rules import ferie_months
-from ccnl_engine.leave.types import LeaveBucket
+from italian_payroll_engine.extra_month.days import week_days
+from italian_payroll_engine.leave.accrual.abolished.rules import festivity_twelfths
+from italian_payroll_engine.leave.accrual.credit.rules import (
+    month_credit,
+    paid_month_credit,
+)
+from italian_payroll_engine.leave.accrual.ferie.rules import leave_year
+from italian_payroll_engine.leave.accrual.models import MonthService
+from italian_payroll_engine.leave.accrual.ramp import ramp_factor
+from italian_payroll_engine.leave.permit.seniority.rules import seniority_hours
+from italian_payroll_engine.leave.qualification.rules import ferie_months
+from italian_payroll_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.leave.accrual.models import AccrualFacts
-    from ccnl_engine.leave.balance.models import LeaveAccount
-    from ccnl_engine.leave.models import LeaveRules
-    from ccnl_engine.leave.permit.models import PermitRules
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.leave.accrual.models import AccrualFacts
+    from italian_payroll_engine.leave.balance.models import LeaveAccount
+    from italian_payroll_engine.leave.models import LeaveRules
+    from italian_payroll_engine.leave.permit.models import PermitRules
 
 __all__ = ["accrue_month", "month_service", "worked_weeks"]
 

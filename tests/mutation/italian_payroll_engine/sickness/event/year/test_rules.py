@@ -7,12 +7,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.sickness.cumulation.rules import SicknessWorker
-from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
-from ccnl_engine.sickness.event.models import YearBandPay
-from ccnl_engine.sickness.event.rules import event_unsure, on_event_base
-from ccnl_engine.sickness.integration.models import SicknessRules
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.cumulation.rules import SicknessWorker
+from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
+from italian_payroll_engine.sickness.event.models import YearBandPay
+from italian_payroll_engine.sickness.event.rules import event_unsure, on_event_base
+from italian_payroll_engine.sickness.integration.models import SicknessRules
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 _PAY = YearBandPay(
     first_days=20, first_rate=Decimal("0.90"), waiting_days=21, year_days=180

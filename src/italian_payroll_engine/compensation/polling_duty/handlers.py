@@ -25,24 +25,28 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.polling_duty.inputs import FEATURE
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.compensation.polling_duty.inputs import FEATURE
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx, _treatment_deltas
-from ccnl_engine.ledger.models import AccountKind, PostingIntent
-from ccnl_engine.pay_item.models import OneOffEarning
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.event.handlers import (
+    EventEffect,
+    _EventHandlerCtx,
+    _treatment_deltas,
+)
+from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
+from italian_payroll_engine.pay_item.models import OneOffEarning
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import (
     _require_resolution,
     _treatment_from_resolution,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.polling_duty.inputs import PollingDutyEvent
+    from italian_payroll_engine.compensation.polling_duty.inputs import PollingDutyEvent
 
 __all__ = [
     "DUTY_PAID",

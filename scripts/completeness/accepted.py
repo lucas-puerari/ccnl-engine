@@ -8,7 +8,8 @@ value may replace.  Two kinds are not a gap of the model:
   absences, travel allowance): accepted for a CCNL whose rule the engine
   computes, a gap for one that does not.  A band computes when it is a
   fixed amount, or a share of an hourly base the engine derives for every
-  level (:func:`~ccnl_engine.working_time.hourly.components.derives_hourly_base`),
+  level
+  (:func:`~italian_payroll_engine.working_time.hourly.components.derives_hourly_base`),
   and when what the hours are due is settled (``SupplementBand.paid_apart``):
   hours paid on top of the monthly pay are priced at that base;
 - a capability whose amount is a fact only the employer knows (a
@@ -25,15 +26,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.working_time.hourly.components import derives_hourly_base
-from ccnl_engine.working_time.models import TimeSupplementKind
-from ccnl_engine.working_time.supplement.models import SupplementWork
+from italian_payroll_engine.working_time.hourly.components import derives_hourly_base
+from italian_payroll_engine.working_time.models import TimeSupplementKind
+from italian_payroll_engine.working_time.supplement.models import SupplementWork
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.working_time.supplement.models import SupplementBand
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.working_time.supplement.models import SupplementBand
 
 __all__ = ["BY_DESIGN", "RULE_BACKED", "accepted"]
 

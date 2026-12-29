@@ -8,20 +8,20 @@ from unittest.mock import patch
 
 import pytest
 
-import ccnl_engine.capability.loaders as _catalog_mod
-from ccnl_engine.assurance.models import EvidenceStatus
-from ccnl_engine.capability.loaders import (
+import italian_payroll_engine.capability.loaders as _catalog_mod
+from italian_payroll_engine.assurance.models import EvidenceStatus
+from italian_payroll_engine.capability.loaders import (
     load_capability_catalog,
     parse_capability_catalog,
 )
-from ccnl_engine.capability.registry.models import (
+from italian_payroll_engine.capability.registry.models import (
     CapabilityApplicability,
     CapabilityCatalog,
     CapabilityHandler,
     CapabilityImplementation,
     CapabilityLayer,
 )
-from ccnl_engine.errors import DataIntegrityError
+from italian_payroll_engine.errors import DataIntegrityError
 
 _IRPEF: dict[str, Any] = {
     "feature": "irpef",

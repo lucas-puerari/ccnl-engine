@@ -6,10 +6,10 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.working_time.models import OvertimeBand
-from ccnl_engine.working_time.supplement.models import SupplementBand
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.working_time.models import OvertimeBand
+from italian_payroll_engine.working_time.supplement.models import SupplementBand
 
 __all__ = ["PartTimePay", "PermitIndemnity", "WeekendPartTime"]
 

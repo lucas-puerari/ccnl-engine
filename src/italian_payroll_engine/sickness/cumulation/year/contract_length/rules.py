@@ -5,19 +5,20 @@ Terme art. 44 point 4 c. III: a contract of up to four months has the 100%
 malattia in poi si applica unicamente quanto previsto dalla lettera d)",
 the rates the other workers have from the fifth event.  Multiservizi art. 11:
 the comporto is "limitata ad un periodo massimo pari ad un terzo della durata
-del contratto iniziale" (:func:`~ccnl_engine.sickness.comporto.rules.for_worker`).
+del contratto iniziale"
+(:func:`~italian_payroll_engine.sickness.comporto.rules.for_worker`).
 """
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-    from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
-    from ccnl_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+    from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 __all__ = ["CONTRACT_LENGTH_UNKNOWN", "contract_length_issues", "for_contract"]
 

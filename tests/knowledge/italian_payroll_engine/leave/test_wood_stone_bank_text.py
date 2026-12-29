@@ -10,13 +10,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PeriodResult
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.events import OvertimeEvent
-from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.working_time.inputs import OvertimeKind
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine import PeriodResult
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.working_time.inputs import OvertimeKind
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 

@@ -26,21 +26,21 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     AbsenceEvent,
     GenderViolenceLeaveEvent,
     InpsSicknessBase,
     SicknessEpisode,
     StudyPermitEvent,
 )
-from ccnl_engine.inputs import WorkerCategory
-from ccnl_engine.leave.study.models import StudyPermitKind
-from tests.knowledge.ccnl_engine.federturismo_cases import CCNL, items, run
+from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.leave.study.models import StudyPermitKind
+from tests.knowledge.italian_payroll_engine.federturismo_cases import CCNL, items, run
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = pytest.mark.census("industria-turistica-federturismo")
 

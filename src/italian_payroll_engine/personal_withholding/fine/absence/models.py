@@ -8,7 +8,7 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
 
 __all__ = ["AbsenceFineBand", "AbsenceFineCap"]
 

@@ -9,21 +9,24 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from ccnl_engine.calendar.models import WorkCalendar
-from ccnl_engine.calendar.payment.models import PaymentId
-from ccnl_engine.calendar.schedule.models import PayrollRunCount, PayrollSchedule
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.irpef.computation.services import compute_tax
-from ccnl_engine.run.models import PayrollRun, PayrollRunId, RunKind
-from ccnl_engine.withholding.schedule.models import (
+from italian_payroll_engine.calendar.models import WorkCalendar
+from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.calendar.schedule.models import (
+    PayrollRunCount,
+    PayrollSchedule,
+)
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.irpef.computation.services import compute_tax
+from italian_payroll_engine.run.models import PayrollRun, PayrollRunId, RunKind
+from italian_payroll_engine.withholding.schedule.models import (
     WithholdingSchedule,
     WithholdingSlot,
 )
-from tests.integration.ccnl_engine.withholding.builders import (
+from tests.integration.italian_payroll_engine.withholding.builders import (
     calendar_schedule,
     paid_on_day,
 )
-from tests.unit.ccnl_engine.builders import make_year_rules
+from tests.unit.italian_payroll_engine.builders import make_year_rules
 
 _YEAR = 2026
 _FRACTIONAL = st.decimals(

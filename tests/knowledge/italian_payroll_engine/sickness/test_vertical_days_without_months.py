@@ -3,11 +3,11 @@
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.fact.inputs import WorkPattern
-from ccnl_engine.events import SicknessEpisode
-from ccnl_engine.sickness.cumulation.rules import SicknessWorker
-from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.fact.inputs import WorkPattern
+from italian_payroll_engine.events import SicknessEpisode
+from italian_payroll_engine.sickness.cumulation.rules import SicknessWorker
+from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
 
 
 def test_vertical_week_without_season_scales_by_hours_only() -> None:

@@ -9,9 +9,9 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, model_validator
 
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.types import validate_open_sequence
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.types import validate_open_sequence
 
 
 class SalaryGapKind(StrEnum):
@@ -40,7 +40,7 @@ class SeriesGapError(ValueError):
     The date precedes the first period, or falls in a gap period.  It stays
     a ``ValueError`` so that Pydantic validators reading a series keep
     working; a run translates it into
-    :class:`~ccnl_engine.errors.MissingRuleError` with
+    :class:`~italian_payroll_engine.errors.MissingRuleError` with
     :func:`rule_scope`.
 
     Attributes:

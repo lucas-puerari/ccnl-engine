@@ -41,12 +41,12 @@
         "section": "Art. 35 c. 4"
       },
       "discriminant": "first_public_employment",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_sanita_end_text.py::test_the_ferie_of_the_year[five-days-first-job]",
-        "tests/knowledge/ccnl_engine/termination/test_sanita_end_text.py::test_the_ferie_of_the_year[six-days-first-job]"
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_ferie_of_the_year[five-days-first-job]",
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_ferie_of_the_year[six-days-first-job]"
       ],
       "remediation": "Recheck art. 35 c. 4 (PDF p. 52). State the seniority with the earlier public service included."
     },
@@ -59,11 +59,11 @@
         "section": "Art. 35 cc. 2-4"
       },
       "discriminant": "five_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_sanita_end_text.py::test_the_ferie_of_the_year[five-days]"
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_ferie_of_the_year[five-days]"
       ],
       "remediation": "Recheck art. 35 cc. 2-4 (PDF p. 52)."
     },
@@ -76,13 +76,13 @@
         "section": "Art. 51 c. 1 lett. a"
       },
       "discriminant": "fixed_term",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_sanita_end_text.py::test_the_ferie_of_a_fixed_term_worker",
-        "tests/knowledge/ccnl_engine/termination/test_sanita_end_text.py::test_the_ferie_of_the_month_of_the_hiring[15-days]",
-        "tests/knowledge/ccnl_engine/termination/test_sanita_end_text.py::test_the_ferie_of_the_month_of_the_hiring[16-days]"
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_ferie_of_a_fixed_term_worker",
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_ferie_of_the_month_of_the_hiring[15-days]",
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_ferie_of_the_month_of_the_hiring[16-days]"
       ],
       "remediation": "Recheck art. 51 c. 1 lett. a (PDF p. 74). State the seniority with the earlier public service included."
     },
@@ -155,12 +155,12 @@
         "section": "Art. 35 cc. 3-4"
       },
       "discriminant": "six_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_sanita_end_text.py::test_the_ferie_of_the_year[six-days-first-job]",
-        "tests/knowledge/ccnl_engine/termination/test_sanita_end_text.py::test_the_ferie_of_the_year[six-days]"
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_ferie_of_the_year[six-days-first-job]",
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_ferie_of_the_year[six-days]"
       ],
       "remediation": "Recheck art. 35 cc. 3-4 (PDF p. 52)."
     },
@@ -188,11 +188,11 @@
         "section": "Art. 35 c. 11"
       },
       "discriminant": "termination_cashout",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.leave_rules.termination",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.leave_rules.termination",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_sanita_end_text.py::test_the_ferie_left_at_the_end"
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_ferie_left_at_the_end"
       ],
       "remediation": "Recheck art. 35 c. 11 (PDF p. 53). The run pays every day left; those the worker could take and did not are stated as taken (D.L. 95/2012 art. 5 c. 8)."
     },
@@ -205,15 +205,15 @@
         "section": "Art. 61-62"
       },
       "discriminant": "2024_tables",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[ASSISTENTI]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[ELEVATA_QUALIFICAZIONE]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[OPERATORI]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[PROFESSIONISTI]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[SUPPORTO]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[ASSISTENTI]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[ELEVATA_QUALIFICAZIONE]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[OPERATORI]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[PROFESSIONISTI]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[SUPPORTO]"
       ],
       "remediation": "Recheck art. 61-62 (PDF p. 89)."
     },
@@ -226,11 +226,11 @@
         "section": "Art. 59 c. 3"
       },
       "discriminant": "daily_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.absence_rules",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_a_strike_of_a_day"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_a_strike_of_a_day"
       ],
       "remediation": "Recheck art. 59 c. 3 (PDF p. 87)."
     },
@@ -243,15 +243,15 @@
         "section": "Tabella 2a"
       },
       "discriminant": "five_areas",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[ASSISTENTI]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[ELEVATA_QUALIFICAZIONE]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[OPERATORI]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[PROFESSIONISTI]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[SUPPORTO]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[ASSISTENTI]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[ELEVATA_QUALIFICAZIONE]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[OPERATORI]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[PROFESSIONISTI]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[SUPPORTO]"
       ],
       "remediation": "Recheck tabella 2a (PDF p. 107)."
     },
@@ -279,12 +279,12 @@
         "section": "Art. 59 c. 4"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_a_strike_of_some_hours[two]",
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_the_overtime_hour[day]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_a_strike_of_some_hours[two]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_overtime_hour[day]"
       ],
       "remediation": "Recheck art. 59 c. 4 (PDF p. 87)."
     },
@@ -297,15 +297,15 @@
         "section": "Tabelle 1a-1b"
       },
       "discriminant": "increments_2024",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[ASSISTENTI]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[ELEVATA_QUALIFICAZIONE]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[OPERATORI]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[PROFESSIONISTI]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[SUPPORTO]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[ASSISTENTI]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[ELEVATA_QUALIFICAZIONE]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[OPERATORI]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[PROFESSIONISTI]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_tabellare_of_the_five_areas[SUPPORTO]"
       ],
       "remediation": "Recheck tabelle 1a-1b (PDF p. 106)."
     },
@@ -333,12 +333,12 @@
         "section": "Art. 93-94"
       },
       "discriminant": "monthly_definition",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_a_nurse_item_by_item",
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_the_differenziale_in_the_pay_and_in_its_hour"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_a_nurse_item_by_item",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_differenziale_in_the_pay_and_in_its_hour"
       ],
       "remediation": "Recheck art. 93-94 (PDF p. 137)."
     },
@@ -456,16 +456,16 @@
         "section": "Art. 39 c. 1"
       },
       "discriminant": "law_104",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "disability_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfs-law-104]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-inps-law-104]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-ente-law-104]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfs-law-104-by-the-hour]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-inps-law-104-by-the-hour]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-ente-law-104-by-the-hour]"
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfs-law-104]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-inps-law-104]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-ente-law-104]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfs-law-104-by-the-hour]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-inps-law-104-by-the-hour]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-ente-law-104-by-the-hour]"
       ],
       "remediation": "Recheck art. 39 c. 1 (PDF p. 57)."
     },
@@ -482,8 +482,8 @@
       "calculation": "disciplinary_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_a_fine_stops_at_four_hours[above]",
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_a_fine_stops_at_four_hours[within]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_a_fine_stops_at_four_hours[above]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_a_fine_stops_at_four_hours[within]"
       ],
       "remediation": "Recheck art. 84 c. 3 (PDF p. 122)."
     },
@@ -496,12 +496,12 @@
         "section": "Art. 84 c. 8"
       },
       "discriminant": "eleven_days_to_six_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.absence_rules",
       "calculation": "disciplinary_suspension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_an_unpaid_absence_takes_off_the_whole_pay[a-day]",
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_an_unpaid_absence_takes_off_the_whole_pay[a-suspension-of-ten-days]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_an_unpaid_absence_takes_off_the_whole_pay[a-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_an_unpaid_absence_takes_off_the_whole_pay[a-suspension-of-ten-days]"
       ],
       "remediation": "Recheck Art. 84 c. 8 (CCNL 2.11.2022, PDF p. 125): \"privazione della retribuzione\". The caller states the days as an AbsenceEvent of reason disciplinary_suspension."
     },
@@ -514,12 +514,12 @@
         "section": "Art. 84 c. 4"
       },
       "discriminant": "ten_days_unpaid",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.absence_rules",
       "calculation": "disciplinary_suspension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_an_unpaid_absence_takes_off_the_whole_pay[a-day]",
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_an_unpaid_absence_takes_off_the_whole_pay[a-suspension-of-ten-days]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_an_unpaid_absence_takes_off_the_whole_pay[a-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_an_unpaid_absence_takes_off_the_whole_pay[a-suspension-of-ten-days]"
       ],
       "remediation": "Recheck Art. 84 c. 4 (CCNL 2.11.2022, PDF p. 124): \"privazione della retribuzione\". The caller states the days as an AbsenceEvent of reason disciplinary_suspension."
     },
@@ -562,11 +562,11 @@
         "section": "Art. 68 c. 2"
       },
       "discriminant": "sanitary",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements",
       "calculation": "hazardous_unit_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_twenty_days_in_a_unit_of_art_68[nurse]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_twenty_days_in_a_unit_of_art_68[nurse]"
       ],
       "remediation": "Recheck art. 68 c. 2 (PDF p. 93). The caller states the days of presence as shifts of the service unita_disagiata."
     },
@@ -579,11 +579,11 @@
         "section": "Art. 68 c. 2"
       },
       "discriminant": "technical_support",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements",
       "calculation": "hazardous_unit_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_twenty_days_in_a_unit_of_art_68[ota]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_twenty_days_in_a_unit_of_art_68[ota]"
       ],
       "remediation": "Recheck art. 68 c. 2 (PDF p. 93). The caller states the days of presence as shifts of the service unita_disagiata."
     },
@@ -626,11 +626,11 @@
         "section": "Art. 67 c. 3"
       },
       "discriminant": "hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements",
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_sanita_time_supplements.py::test_the_indennita_are_fixed_amounts[night]"
+        "tests/mutation/italian_payroll_engine/working_time/test_sanita_time_supplements.py::test_the_indennita_are_fixed_amounts[night]"
       ],
       "remediation": "Recheck the collected test against the cited signed clause."
     },
@@ -643,15 +643,15 @@
         "section": "Tabella 3"
       },
       "discriminant": "qualified_nurses",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "nursing_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[childcare-sr]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[childcare]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[eq-nurse]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[general-nurse]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[nurse]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[childcare-sr]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[childcare]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[eq-nurse]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[general-nurse]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[nurse]"
       ],
       "remediation": "Recheck tabella 3 (PDF p. 108)."
     },
@@ -664,13 +664,13 @@
         "section": "Art. 15"
       },
       "discriminant": "profile_eligibility",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "occupational_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[eq-nurse]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[not-listed]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_unstated_roles_leave_the_net_incomplete"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[eq-nurse]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[not-listed]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_unstated_roles_leave_the_net_incomplete"
       ],
       "remediation": "Recheck art. 15 (PDF p. 26)."
     },
@@ -683,11 +683,11 @@
         "section": "Art. 45 c. 7"
       },
       "discriminant": "five_day_nonworking_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_the_overtime_hour[day]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_overtime_hour[day]"
       ],
       "remediation": "Recheck art. 45 c. 7 (PDF p. 68). The caller states the hours as overtime, or as banked, or nothing when a rest was taken instead."
     },
@@ -700,12 +700,12 @@
         "section": "Art. 47 c. 8"
       },
       "discriminant": "night_holiday_30",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_the_overtime_hour[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_the_overtime_hour[night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_overtime_hour[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_overtime_hour[night]"
       ],
       "remediation": "Recheck art. 47 c. 8 (PDF p. 70)."
     },
@@ -718,11 +718,11 @@
         "section": "Art. 47 c. 8"
       },
       "discriminant": "night_holiday_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_the_overtime_hour[holiday-night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_overtime_hour[holiday-night]"
       ],
       "remediation": "Recheck art. 47 c. 8 (PDF p. 70)."
     },
@@ -739,7 +739,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_public_sector_text.py::test_the_sunday_overtime_of_the_public_sector[sanita-aran]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_public_sector_text.py::test_the_sunday_overtime_of_the_public_sector[sanita-aran]"
       ],
       "remediation": "Recheck 30%, at night 50%."
     },
@@ -752,11 +752,11 @@
         "section": "Art. 48 cc. 1-3"
       },
       "discriminant": "time_bank",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.leave_rules.banked_overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.leave_rules.banked_overtime",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_the_banked_overtime"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_banked_overtime"
       ],
       "remediation": "Recheck art. 48 cc. 1-3 (PDF p. 71). The hours left at the end of the next year are paid with its December pay: the text does not say."
     },
@@ -769,11 +769,11 @@
         "section": "Art. 47 cc. 7-8"
       },
       "discriminant": "weekday_15",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_sanita_time_supplements.py::test_overtime_hour_holds_the_rateo_of_the_tredicesima"
+        "tests/mutation/italian_payroll_engine/working_time/test_sanita_time_supplements.py::test_overtime_hour_holds_the_rateo_of_the_tredicesima"
       ],
       "remediation": "Recheck the collected test against the cited signed clause."
     },
@@ -816,12 +816,12 @@
         "section": "Art. 50 c. 2"
       },
       "discriminant": "marriage",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_permits_text.py::test_a_marriage_of_fifteen_days_is_paid_whole[sanita-aran]",
-        "tests/knowledge/ccnl_engine/absence/test_public_permits_text.py::test_a_sixteenth_day_of_marriage_leave_is_refused[sanita-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_permits_text.py::test_a_marriage_of_fifteen_days_is_paid_whole[sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_permits_text.py::test_a_sixteenth_day_of_marriage_leave_is_refused[sanita-aran]"
       ],
       "remediation": "Recheck Art. 50 cc. 2 and 4 (permessi giornalieri retribuiti), CCNL Comparto Sanità 2019-2021, 2 novembre 2022 (PDF p. 74)."
     },
@@ -849,23 +849,23 @@
         "section": "Art. 44 c. 4"
       },
       "discriminant": "child_sickness_thirty_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfs-child-sickness]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-inps-child-sickness]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-ente-child-sickness]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfs-child-sickness-to-the-thirtieth-day]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-inps-child-sickness-to-the-thirtieth-day]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-ente-child-sickness-to-the-thirtieth-day]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_days_without_pay[child-past-thirty-days]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_days_without_pay[child-of-three]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_sickness_of_the_child_paid_in_part_is_split[thirty-days]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_sickness_of_the_child_paid_in_part_is_split[third-birthday]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_an_unknown_fact_blocks_the_run[child]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_an_unknown_fact_blocks_the_run[child-days]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_an_unknown_fact_blocks_the_run[child-birth]"
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfs-child-sickness]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-inps-child-sickness]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-ente-child-sickness]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfs-child-sickness-to-the-thirtieth-day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-inps-child-sickness-to-the-thirtieth-day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-ente-child-sickness-to-the-thirtieth-day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_days_without_pay[child-past-thirty-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_days_without_pay[child-of-three]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_sickness_of_the_child_paid_in_part_is_split[thirty-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_sickness_of_the_child_paid_in_part_is_split[third-birthday]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_an_unknown_fact_blocks_the_run[child]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_an_unknown_fact_blocks_the_run[child-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_an_unknown_fact_blocks_the_run[child-birth]"
       ],
       "remediation": "Recheck art. 44 c. 4 (PDF p. 64)."
     },
@@ -878,24 +878,24 @@
         "section": "Art. 44 c. 3"
       },
       "discriminant": "first_thirty_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfs-parental-first-days]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-inps-parental-first-days]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-ente-parental-first-days]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfs-parental-to-the-thirtieth-day]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-inps-parental-to-the-thirtieth-day]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-ente-parental-to-the-thirtieth-day]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfs-parental-by-the-hour]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-inps-parental-by-the-hour]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-ente-parental-by-the-hour]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_the_later_days_of_parental_leave[day-31]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_the_later_days_of_parental_leave[day-29-to-33]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_the_later_days_of_parental_leave[after-three-months]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_the_later_days_of_parental_leave[by-the-hour]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_an_unknown_fact_blocks_the_run[parental]"
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfs-parental-first-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-inps-parental-first-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-ente-parental-first-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfs-parental-to-the-thirtieth-day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-inps-parental-to-the-thirtieth-day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-ente-parental-to-the-thirtieth-day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfs-parental-by-the-hour]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-inps-parental-by-the-hour]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-ente-parental-by-the-hour]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_later_days_of_parental_leave[day-31]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_later_days_of_parental_leave[day-29-to-33]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_later_days_of_parental_leave[after-three-months]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_later_days_of_parental_leave[by-the-hour]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_an_unknown_fact_blocks_the_run[parental]"
       ],
       "remediation": "Recheck art. 44 c. 3 (PDF p. 64). The thirty days take the place of the first month at 80% of art. 34 D.Lgs. 151/2001."
     },
@@ -908,12 +908,12 @@
         "section": "Art. 45 cc. 2-3"
       },
       "discriminant": "hourly_part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.parental_hourly",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.parental_hourly",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_sanita_absences_text.py::test_the_days_of_parental_leave_by_the_hour[five-day-week]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_absences_text.py::test_the_days_of_parental_leave_by_the_hour[six-day-week]"
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_absences_text.py::test_the_days_of_parental_leave_by_the_hour[five-day-week]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_absences_text.py::test_the_days_of_parental_leave_by_the_hour[six-day-week]"
       ],
       "remediation": "Recheck art. 45 cc. 2-3 (PDF p. 65). The tests check the days the hours count for; their pay is in the row parental_leave_first_thirty_days."
     },
@@ -926,16 +926,16 @@
         "section": "Art. 44 c. 2"
       },
       "discriminant": "maternity_paternity_full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfs-maternity]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-inps-maternity]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-ente-maternity]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfs-paternity]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-inps-paternity]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-ente-paternity]"
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfs-maternity]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-inps-maternity]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-ente-maternity]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfs-paternity]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-inps-paternity]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-ente-paternity]"
       ],
       "remediation": "Recheck art. 44 c. 2 (PDF p. 64). The ente pays the pay of art. 59 c. 2 lett. c) with every contribution; the accessory pay tied to the presence is not in it."
     },
@@ -948,11 +948,11 @@
         "section": "Art. 75 c. 10"
       },
       "discriminant": "fixed_periodic_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_a_part_timer_has_the_base_assignment_in_proportion"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_a_part_timer_has_the_base_assignment_in_proportion"
       ],
       "remediation": "Recheck art. 75 c. 10 (PDF p. 113)."
     },
@@ -1025,14 +1025,14 @@
         "section": "Tabella 4"
       },
       "discriminant": "eligible_profiles",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "patient_care_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[health]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[midwife]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[oss]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[radiology]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[health]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[midwife]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[oss]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[radiology]"
       ],
       "remediation": "Recheck tabella 4 (PDF p. 108)."
     },
@@ -1090,11 +1090,11 @@
         "section": "Art. 111 c. 1"
       },
       "discriminant": "judicial_police",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "police_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_accessory_allowances[police]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_accessory_allowances[police]"
       ],
       "remediation": "Recheck art. 111 c. 1 (PDF p. 153)."
     },
@@ -1107,14 +1107,14 @@
         "section": "Art. 24 c. 7"
       },
       "discriminant": "assistants",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "position_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_function_allowance[assistenti-high]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_function_allowance[assistenti-mid]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_function_allowance[assistenti-none]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_function_allowance[assistenti]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_function_allowance[assistenti-high]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_function_allowance[assistenti-mid]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_function_allowance[assistenti-none]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_function_allowance[assistenti]"
       ],
       "remediation": "Recheck art. 24 c. 7 (PDF p. 37)."
     },
@@ -1127,11 +1127,11 @@
         "section": "Art. 23 c. 8"
       },
       "discriminant": "base",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "position_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_function_allowance[base]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_function_allowance[base]"
       ],
       "remediation": "Recheck art. 23 c. 8 (PDF p. 35)."
     },
@@ -1144,11 +1144,11 @@
         "section": "Art. 22 c. 1 lett. a"
       },
       "discriminant": "base_assignment",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "position_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_function_allowance[base]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_function_allowance[base]"
       ],
       "remediation": "Recheck art. 22 c. 1 lett. a (PDF p. 30)."
     },
@@ -1161,12 +1161,12 @@
         "section": "Art. 26 cc. 5-6"
       },
       "discriminant": "high_qualification",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "position_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_fixed_part_of_the_position[on-probation]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_fixed_part_of_the_position[position]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_fixed_part_of_the_position[on-probation]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_fixed_part_of_the_position[position]"
       ],
       "remediation": "Recheck art. 26 cc. 5-6 (PDF p. 39). 10,000 a year of fixed part; the variable part, up to 20,000 in all, is set by the ente and the caller states it."
     },
@@ -1209,14 +1209,14 @@
         "section": "Art. 23 cc. 3-7"
       },
       "discriminant": "medium_high",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "position_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_function_allowance[high]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_function_allowance[mid]",
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_an_assignment_over_5000_absorbs_the_overtime[4000-a-year]",
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_an_assignment_over_5000_absorbs_the_overtime[9501-a-year]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_function_allowance[high]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_function_allowance[mid]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_an_assignment_over_5000_absorbs_the_overtime[4000-a-year]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_an_assignment_over_5000_absorbs_the_overtime[9501-a-year]"
       ],
       "remediation": "Recheck art. 23 cc. 3-7 (PDF p. 35). The amounts are the least of each band: the value the ente sets above it is a second-level element the caller states. An assignment over 5,000 a year absorbs the overtime (c. 6): always the elevata complessità; for a media one that the ente brings over 5,000 the caller states no overtime."
     },
@@ -1229,13 +1229,13 @@
         "section": "Art. 24 c. 7"
       },
       "discriminant": "operators",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "position_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_function_allowance[operatori-high]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_function_allowance[operatori-mid]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_function_allowance[operatori]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_function_allowance[operatori-high]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_function_allowance[operatori-mid]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_function_allowance[operatori]"
       ],
       "remediation": "Recheck art. 24 c. 7 (PDF p. 37)."
     },
@@ -1248,11 +1248,11 @@
         "section": "Art. 22 c. 3"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "position_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_a_part_timer_has_the_base_assignment_in_proportion"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_a_part_timer_has_the_base_assignment_in_proportion"
       ],
       "remediation": "Recheck art. 22 c. 3 (PDF p. 31)."
     },
@@ -1265,12 +1265,12 @@
         "section": "Tabella J"
       },
       "discriminant": "childcare_worker",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[childcare-senior]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[childcare]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[childcare-senior]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[childcare]"
       ],
       "remediation": "Recheck tabella J (PDF p. 171)."
     },
@@ -1283,12 +1283,12 @@
         "section": "Tabella J"
       },
       "discriminant": "general_psychiatric_nurse",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[general-nurse-senior]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[general-nurse]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[general-nurse-senior]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[general-nurse]"
       ],
       "remediation": "Recheck tabella J (PDF p. 171)."
     },
@@ -1301,12 +1301,12 @@
         "section": "Tabella J"
       },
       "discriminant": "massage_physiotherapist",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[masseur-sr]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[masseur]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[masseur-sr]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[masseur]"
       ],
       "remediation": "Recheck tabella J (PDF p. 171)."
     },
@@ -1319,13 +1319,13 @@
         "section": "Tabella J"
       },
       "discriminant": "nurse",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[health]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[midwife]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[nurse]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[health]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[midwife]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[nurse]"
       ],
       "remediation": "Recheck tabella J (PDF p. 171)."
     },
@@ -1338,11 +1338,11 @@
         "section": "Tabella J"
       },
       "discriminant": "radiology_technician",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[radiology]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[radiology]"
       ],
       "remediation": "Recheck tabella J (PDF p. 171)."
     },
@@ -1355,11 +1355,11 @@
         "section": "Tabella J"
       },
       "discriminant": "specialized_auxiliary",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[auxiliary]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[auxiliary]"
       ],
       "remediation": "Recheck tabella J (PDF p. 171)."
     },
@@ -1372,13 +1372,13 @@
         "section": "Tabella J"
       },
       "discriminant": "support_technical_administrative",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[clerk]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[ota]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[technical]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[clerk]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[ota]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[technical]"
       ],
       "remediation": "Recheck tabella J (PDF p. 171)."
     },
@@ -1391,11 +1391,11 @@
         "section": "Tabella J"
       },
       "discriminant": "technical_coordinator",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[coordinator]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_specific_allowance[coordinator]"
       ],
       "remediation": "Recheck tabella J (PDF p. 171)."
     },
@@ -1408,11 +1408,11 @@
         "section": "Tabella K"
       },
       "discriminant": "assistants",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "qualification_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_qualification_allowance[assistenti]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_qualification_allowance[assistenti]"
       ],
       "remediation": "Recheck tabella K (PDF p. 171)."
     },
@@ -1425,11 +1425,11 @@
         "section": "Tabella K"
       },
       "discriminant": "operators",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "qualification_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_qualification_allowance[operatori]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_qualification_allowance[operatori]"
       ],
       "remediation": "Recheck tabella K (PDF p. 171)."
     },
@@ -1442,11 +1442,11 @@
         "section": "Tabella K"
       },
       "discriminant": "support",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "qualification_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_qualification_allowance[supporto]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_qualification_allowance[supporto]"
       ],
       "remediation": "Recheck tabella K (PDF p. 171)."
     },
@@ -1459,12 +1459,12 @@
         "section": "Art. 109 c. 1"
       },
       "discriminant": "exposed_non_technicians",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "radiological_risk",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_accessory_allowances[radiation-technician]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_accessory_allowances[radiation]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_accessory_allowances[radiation-technician]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_accessory_allowances[radiation]"
       ],
       "remediation": "Recheck art. 109 c. 1 (PDF p. 152)."
     },
@@ -1477,14 +1477,14 @@
         "section": "Art. 61 c. 1 lett. a"
       },
       "discriminant": "therapy_sickness_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.sickness_rules",
       "calculation": "recovery_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_sanita_absences_text.py::test_a_whole_month_of_sickness[first-nine-months]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_absences_text.py::test_a_whole_month_of_sickness[past-eighteen]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_absences_text.py::test_a_whole_month_of_sickness[six-at-50]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_absences_text.py::test_a_whole_month_of_sickness[three-at-90]"
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_absences_text.py::test_a_whole_month_of_sickness[first-nine-months]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_absences_text.py::test_a_whole_month_of_sickness[past-eighteen]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_absences_text.py::test_a_whole_month_of_sickness[six-at-50]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_absences_text.py::test_a_whole_month_of_sickness[three-at-90]"
       ],
       "remediation": "Recheck art. 61 c. 1 lett. a (PDF p. 87). The pay of the sickness: the caller states the days as an illness. The job is kept for the whole project, past the 18 months, which the run does not check."
     },
@@ -1512,15 +1512,15 @@
         "section": "Art. 2 c. 6"
       },
       "discriminant": "statutory_advance",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "salary_anticipation",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_advance_of_the_renewal[ASSISTENTI]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_advance_of_the_renewal[ELEVATA_QUALIFICAZIONE]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_advance_of_the_renewal[OPERATORI]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_advance_of_the_renewal[PROFESSIONISTI]",
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_the_advance_of_the_renewal[SUPPORTO]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_advance_of_the_renewal[ASSISTENTI]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_advance_of_the_renewal[ELEVATA_QUALIFICAZIONE]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_advance_of_the_renewal[OPERATORI]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_advance_of_the_renewal[PROFESSIONISTI]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_advance_of_the_renewal[SUPPORTO]"
       ],
       "remediation": "Recheck art. 2 c. 6 (PDF p. 7)."
     },
@@ -1612,7 +1612,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_the_differenziale_in_the_pay_and_in_its_hour"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_differenziale_in_the_pay_and_in_its_hour"
       ],
       "remediation": "Recheck art. 19 cc. 1-4 (PDF p. 29). The caller states the differenziali awarded, at the amount of Tabella E over 13."
     },
@@ -1640,11 +1640,11 @@
         "section": "Art. 67 c. 2"
       },
       "discriminant": "daily",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements.supplement_bands[U_DAY_SHIFT_3]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements.supplement_bands[U_DAY_SHIFT_3]",
       "calculation": "shift_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_sanita_time_supplements.py::test_the_indennita_are_fixed_amounts[shift]"
+        "tests/mutation/italian_payroll_engine/working_time/test_sanita_time_supplements.py::test_the_indennita_are_fixed_amounts[shift]"
       ],
       "remediation": "No calculation gap for the tested €2.07 daily shift allowance; test eligibility exclusions, night-shift duplication and local increases separately."
     },
@@ -1657,12 +1657,12 @@
         "section": "Art. 40 cc. 1-2"
       },
       "discriminant": "comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_sanita_absences_text.py::test_a_whole_month_of_sickness[past-eighteen]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_absences_text.py::test_a_whole_month_of_sickness[six-at-50]"
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_absences_text.py::test_a_whole_month_of_sickness[past-eighteen]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_absences_text.py::test_a_whole_month_of_sickness[six-at-50]"
       ],
       "remediation": "Recheck art. 40 cc. 1-2 (PDF p. 58)."
     },
@@ -1690,14 +1690,14 @@
         "section": "Art. 41 c. 1"
       },
       "discriminant": "lifesaving_therapy",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.sickness_rules.cumulation.excluded_from_counts",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.sickness_rules.cumulation.excluded_from_counts",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_sanita_life_saving_text.py::test_a_month_of_therapies_is_paid_whole[270]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_life_saving_text.py::test_a_month_of_therapies_is_paid_whole[540]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_life_saving_text.py::test_earlier_therapies_put_off_the_reduction",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_life_saving_text.py::test_the_other_sick_days_stay_reduced"
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_life_saving_text.py::test_a_month_of_therapies_is_paid_whole[270]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_life_saving_text.py::test_a_month_of_therapies_is_paid_whole[540]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_life_saving_text.py::test_earlier_therapies_put_off_the_reduction",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_life_saving_text.py::test_the_other_sick_days_stay_reduced"
       ],
       "remediation": "Recheck art. 41 on a renewal. The caller states the days in SicknessEpisode.excluded_comporto_days."
     },
@@ -1710,7 +1710,7 @@
         "section": "Art. 40 c. 11"
       },
       "discriminant": "nine_three_six",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.absence_rules",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -1725,11 +1725,11 @@
         "section": "Art. 25 c. 3"
       },
       "discriminant": "probation",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_sanita_absences_text.py::test_the_same_sick_pay_in_probation"
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_absences_text.py::test_the_same_sick_pay_in_probation"
       ],
       "remediation": "Recheck art. 25 c. 3 (PDF p. 36)."
     },
@@ -1742,12 +1742,12 @@
         "section": "Art. 31 c. 7"
       },
       "discriminant": "hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.standby_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.standby_rules",
       "calculation": "standby",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_the_standby_at_1_80_an_hour[half-turn]",
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_the_standby_at_1_80_an_hour[turn]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_standby_at_1_80_an_hour[half-turn]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_standby_at_1_80_an_hour[turn]"
       ],
       "remediation": "Recheck art. 31 c. 7 (PDF p. 48)."
     },
@@ -1760,12 +1760,12 @@
         "section": "Art. 57 c. 2"
       },
       "discriminant": "daily",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.absence_rules",
       "calculation": "strike_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_a_strike_of_a_day",
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_the_differenziale_in_the_pay_and_in_its_hour"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_a_strike_of_a_day",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_differenziale_in_the_pay_and_in_its_hour"
       ],
       "remediation": "Recheck art. 57 c. 2 (PDF p. 84)."
     },
@@ -1778,11 +1778,11 @@
         "section": "Art. 57 c. 1"
       },
       "discriminant": "hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.absence_rules",
       "calculation": "strike_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_a_strike_of_some_hours[two]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_a_strike_of_some_hours[two]"
       ],
       "remediation": "Recheck art. 57 c. 1 (PDF p. 84)."
     },
@@ -1795,11 +1795,11 @@
         "section": "Art. 62 c. 1"
       },
       "discriminant": "annual_150_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.study_permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.study_permits",
       "calculation": "study_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_sanita_absences_text.py::test_the_150_hours_of_study"
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_absences_text.py::test_the_150_hours_of_study"
       ],
       "remediation": "Recheck art. 62 c. 1 (PDF p. 88)."
     },
@@ -1827,11 +1827,11 @@
         "section": "Art. 67 c. 4"
       },
       "discriminant": "holiday_hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_sanita_time_supplements.py::test_the_indennita_are_fixed_amounts[holiday]"
+        "tests/mutation/italian_payroll_engine/working_time/test_sanita_time_supplements.py::test_the_indennita_are_fixed_amounts[holiday]"
       ],
       "remediation": "Recheck the collected test against the cited signed clause."
     },
@@ -1874,13 +1874,13 @@
         "section": "Art. 40 c. 5"
       },
       "discriminant": "incapacity_indemnity",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_sanita_end_text.py::test_the_indemnity_of_the_notice[2-months]",
-        "tests/knowledge/ccnl_engine/termination/test_sanita_end_text.py::test_the_indemnity_of_the_notice[3-months]",
-        "tests/knowledge/ccnl_engine/termination/test_sanita_end_text.py::test_the_indemnity_of_the_notice[4-months]"
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_indemnity_of_the_notice[2-months]",
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_indemnity_of_the_notice[3-months]",
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_indemnity_of_the_notice[4-months]"
       ],
       "remediation": "Recheck art. 40 c. 5 (PDF p. 59). The same indemnity as a dismissal without notice: the caller states a dismissal with the notice not given."
     },
@@ -1893,16 +1893,16 @@
         "section": "Art. 53 c. 1"
       },
       "discriminant": "service_bands",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_sanita_end_text.py::test_the_indemnity_of_the_notice[2-months]",
-        "tests/knowledge/ccnl_engine/termination/test_sanita_end_text.py::test_the_indemnity_of_the_notice[3-months]",
-        "tests/knowledge/ccnl_engine/termination/test_sanita_end_text.py::test_the_indemnity_of_the_notice[4-months]",
-        "tests/knowledge/ccnl_engine/termination/test_sanita_end_text.py::test_the_indemnity_of_the_notice[resign-1.5]",
-        "tests/knowledge/ccnl_engine/termination/test_sanita_end_text.py::test_the_indemnity_of_the_notice[resign-1]",
-        "tests/knowledge/ccnl_engine/termination/test_sanita_end_text.py::test_the_indemnity_of_the_notice[resign-2]"
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_indemnity_of_the_notice[2-months]",
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_indemnity_of_the_notice[3-months]",
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_indemnity_of_the_notice[4-months]",
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_indemnity_of_the_notice[resign-1.5]",
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_indemnity_of_the_notice[resign-1]",
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_indemnity_of_the_notice[resign-2]"
       ],
       "remediation": "Recheck art. 53 c. 1 (PDF p. 80)."
     },
@@ -1915,11 +1915,11 @@
         "section": "Art. 53 c. 9"
       },
       "discriminant": "substitute_pay_basis",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_sanita_end_text.py::test_the_indemnity_of_the_notice[2-months]"
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_indemnity_of_the_notice[2-months]"
       ],
       "remediation": "Recheck art. 53 c. 9 (PDF p. 81)."
     },
@@ -1932,11 +1932,11 @@
         "section": "Art. 62 c. 1"
       },
       "discriminant": "salary_increase_basis",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].base_salary",
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_sanita_end_text.py::test_the_end_of_service_is_on_the_tabellare_in_force"
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_end_of_service_is_on_the_tabellare_in_force"
       ],
       "remediation": "Recheck art. 62 c. 1 (PDF p. 89)."
     },
@@ -1949,11 +1949,11 @@
         "section": "Art. 60 c. 4"
       },
       "discriminant": "accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#parameters.extra_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#parameters.extra_months",
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_sanita_end_text.py::test_the_tredicesima_of_a_part_of_the_year[confirmed]"
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_tredicesima_of_a_part_of_the_year[confirmed]"
       ],
       "remediation": "Recheck art. 60 c. 4 (PDF p. 88)."
     },
@@ -1966,11 +1966,11 @@
         "section": "Art. 25 c. 8"
       },
       "discriminant": "probation_exit",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#parameters.extra_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#parameters.extra_months",
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_sanita_end_text.py::test_the_tredicesima_of_a_part_of_the_year[in-probation]"
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_tredicesima_of_a_part_of_the_year[in-probation]"
       ],
       "remediation": "Recheck art. 25 c. 8 (PDF p. 37)."
     },
@@ -2133,11 +2133,11 @@
         "section": "Art. 12 cc. 2-4"
       },
       "discriminant": "voluntary_deduction",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.union_dues",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.union_dues",
       "calculation": "union_dues",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_sanita_end_text.py::test_the_dues_of_the_delegation"
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_dues_of_the_delegation"
       ],
       "remediation": "Recheck art. 12 cc. 2-4 (PDF p. 21)."
     },
@@ -2165,16 +2165,16 @@
         "section": "Art. 53 cc. 1, 3-5"
       },
       "discriminant": "ninety_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "violence_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfs-violence]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-inps-violence]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-ente-violence]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfs-violence-half-day]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-inps-violence-half-day]",
-        "tests/knowledge/ccnl_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-ente-violence-half-day]"
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfs-violence]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-inps-violence]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-ente-violence]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfs-violence-half-day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-inps-violence-half-day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-ente-violence-half-day]"
       ],
       "remediation": "Recheck CCNL 2.11.2022 art. 53 c. 3 (PDF p. 77)."
     },
@@ -2217,12 +2217,12 @@
         "section": "Art. 27 c. 1"
       },
       "discriminant": "weekly",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#parameters",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#parameters",
       "calculation": "working_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_sanita_fixed_pay_text.py::test_a_part_timer_has_the_base_assignment_in_proportion",
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_the_supplementary_hour_of_a_clerk"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_a_part_timer_has_the_base_assignment_in_proportion",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_supplementary_hour_of_a_clerk"
       ],
       "remediation": "Recheck art. 27 c. 1 (PDF p. 39)."
     },
@@ -2235,11 +2235,11 @@
         "section": "Art. 42 c. 1"
       },
       "discriminant": "full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.insured_absence.injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_sanita_absences_text.py::test_an_injury_keeps_the_whole_pay"
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_absences_text.py::test_an_injury_keeps_the_whole_pay"
       ],
       "remediation": "Recheck art. 42 c. 1 (PDF p. 62). The 18 months of the comporto of the injury are not checked."
     }

@@ -9,10 +9,10 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.variable_pay.reflection.policies import suspension_tfr
+from italian_payroll_engine.variable_pay.reflection.policies import suspension_tfr
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
 
 
 _DAY = date(2026, 3, 2)

@@ -11,13 +11,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.contribution.rate.models import InpsRates
-from ccnl_engine.contribution.zone.models import (
+from italian_payroll_engine.contribution.rate.models import InpsRates
+from italian_payroll_engine.contribution.zone.models import (
     AgriculturalZone,
     ZoneReduction,
     with_zone_reduction,
 )
-from ccnl_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.category.models import WorkerCategory
 
 _CUT = ZoneReduction(
     disadvantaged=Decimal("0.68"),

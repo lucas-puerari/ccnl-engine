@@ -24,19 +24,19 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.contribution.rate.rules import resolve_rates
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import Apprentice, Permanent
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.period.context.agreement.sector import with_employer_sector
-from ccnl_engine.sector.loaders import load_year_rules
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.contribution.rate.rules import resolve_rates
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import Apprentice, Permanent
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.period.context.agreement.sector import with_employer_sector
+from italian_payroll_engine.sector.loaders import load_year_rules
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 _YEAR = 2026
 #: Above the nine employees of the reduced apprentice rates.

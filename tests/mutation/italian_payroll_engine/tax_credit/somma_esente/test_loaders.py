@@ -8,17 +8,19 @@ from unittest.mock import patch
 
 import pytest
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.errors import DataIntegrityError, UnsupportedTaxYearError
-from ccnl_engine.provenance.ruleset.models import SourceType
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
-from ccnl_engine.sector.loaders import load_year_rules
-from ccnl_engine.tax_credit.somma_esente.loaders import load_somma_esente_rules
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.errors import DataIntegrityError, UnsupportedTaxYearError
+from italian_payroll_engine.provenance.ruleset.models import SourceType
+from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.tax_credit.somma_esente.loaders import (
+    load_somma_esente_rules,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-_READER = "ccnl_engine.tax_credit.somma_esente.loaders.read_year_json"
+_READER = "italian_payroll_engine.tax_credit.somma_esente.loaders.read_year_json"
 _CACHED = (load_somma_esente_rules,)
 
 

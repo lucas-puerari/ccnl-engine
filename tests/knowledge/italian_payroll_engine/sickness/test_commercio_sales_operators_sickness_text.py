@@ -24,14 +24,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment
-from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.sickness.variant.rules import with_sickness_variant
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.sickness.cumulation.rules import CumulativeTreatment
+from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.variant.rules import with_sickness_variant
 
 _CCNL = with_sickness_variant(
     load_ccnl("commercio-confcommercio"), WorkerCategory.IMPIEGATO, Permanent(), "OV1"

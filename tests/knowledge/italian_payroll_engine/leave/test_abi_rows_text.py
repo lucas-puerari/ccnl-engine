@@ -7,16 +7,19 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     AbsenceEvent,
     BonusEvent,
     GenderViolenceLeaveEvent,
     LeaveBucket,
 )
-from ccnl_engine.inputs import EmploymentPeriod, LeaveBalance
-from ccnl_engine.ledger.models import AccountKind
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from italian_payroll_engine.inputs import EmploymentPeriod, LeaveBalance
+from italian_payroll_engine.ledger.models import AccountKind
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 pytestmark = pytest.mark.census("bancari-abi")
 

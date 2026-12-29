@@ -9,7 +9,7 @@ Logistica art. 61 c. 3, Multiservizi art. 19, BCC art. 114 alike).
 
 from __future__ import annotations
 
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 __all__ = ["WEEK_DAYS", "check_week_days"]
 

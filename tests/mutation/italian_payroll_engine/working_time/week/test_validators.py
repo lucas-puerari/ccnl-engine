@@ -8,19 +8,19 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.events import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.events import (
     HolidayWorkEvent,
     HolidayWorkKind,
     NightShiftEvent,
     OvertimeEvent,
 )
-from ccnl_engine.inputs import WeeklyHours
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.inputs import WeeklyHours
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.types import WorkEvent
+    from italian_payroll_engine.event.types import WorkEvent
 
 _DAY = date(2026, 3, 10)
 _FISM = "scuole-materne-fism"

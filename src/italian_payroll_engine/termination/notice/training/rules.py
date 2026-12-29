@@ -5,15 +5,17 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.employment.period.inputs import TerminationCause
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.termination.notice.band.models import NoticeBand
-    from ccnl_engine.termination.notice.models import NoticeRules
-    from ccnl_engine.termination.notice.services import NoticeTerms
-    from ccnl_engine.termination.notice.training.models import TrainingExtension
+    from italian_payroll_engine.termination.notice.band.models import NoticeBand
+    from italian_payroll_engine.termination.notice.models import NoticeRules
+    from italian_payroll_engine.termination.notice.services import NoticeTerms
+    from italian_payroll_engine.termination.notice.training.models import (
+        TrainingExtension,
+    )
 
 __all__ = ["by_role", "extended", "extension"]
 

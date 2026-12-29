@@ -7,21 +7,21 @@ from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
-from ccnl_engine.working_time.travel.agreed.models import AgreedDiaria
-from ccnl_engine.working_time.travel.band.models import TravelAllowanceBand
-from ccnl_engine.working_time.travel.hours.models import TravelHoursTiers
-from ccnl_engine.working_time.travel.quota.models import TravelQuotas
-from ccnl_engine.working_time.travel.relocation.models import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
+from italian_payroll_engine.working_time.travel.agreed.models import AgreedDiaria
+from italian_payroll_engine.working_time.travel.band.models import TravelAllowanceBand
+from italian_payroll_engine.working_time.travel.hours.models import TravelHoursTiers
+from italian_payroll_engine.working_time.travel.quota.models import TravelQuotas
+from italian_payroll_engine.working_time.travel.relocation.models import (
     RelocationDays,
     RelocationMonths,
     RelocationShare,
 )
-from ccnl_engine.working_time.travel.replaced.models import TravelReplacement
-from ccnl_engine.working_time.travel.share.models import TravelDailyShare
+from italian_payroll_engine.working_time.travel.replaced.models import TravelReplacement
+from italian_payroll_engine.working_time.travel.share.models import TravelDailyShare
 
 __all__ = [
     "CcnlTravelAllowance",

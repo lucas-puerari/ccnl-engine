@@ -3,7 +3,8 @@
 A year plan passes the ratei each run liquidates.  A run computed on its own
 (``PeriodCalculationRequest.extra_month_settlements`` left ``None``) derives
 them from the CCNL calendar with the same rule
-(:func:`~ccnl_engine.extra_month.qualification.services.termination_settlements`): the
+(:func:`~italian_payroll_engine.extra_month.qualification.\
+services.termination_settlements`): the
 run that pays the termination month
 liquidates every extra month whose next payment falls outside the
 employment, so chained runs pay what the year plan pays.  An extra-month run
@@ -20,30 +21,36 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.calendar.services import effective_calendar
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.calendar.services import effective_calendar
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.balance.models import absences_unknown, window_days
-from ccnl_engine.extra_month.balance.rules import with_weighted_balance
-from ccnl_engine.extra_month.leave_share import leave_share, maternity_share
-from ccnl_engine.extra_month.liquidation.weight.rules import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.balance.models import (
+    absences_unknown,
+    window_days,
+)
+from italian_payroll_engine.extra_month.balance.rules import with_weighted_balance
+from italian_payroll_engine.extra_month.leave_share import leave_share, maternity_share
+from italian_payroll_engine.extra_month.liquidation.weight.rules import (
     run_ratio,
     weighted_settlements,
 )
-from ccnl_engine.extra_month.monthly.services import run_ratei
-from ccnl_engine.extra_month.parental.services import kind_non_accruing, with_recorded
-from ccnl_engine.extra_month.qualification.services import (
+from italian_payroll_engine.extra_month.monthly.services import run_ratei
+from italian_payroll_engine.extra_month.parental.services import (
+    kind_non_accruing,
+    with_recorded,
+)
+from italian_payroll_engine.extra_month.qualification.services import (
     run_non_accruing_days,
     termination_settlements,
     unknown_accrual_days,
     worker_accrual_rule,
 )
-from ccnl_engine.extra_month.schedule.rules import extra_payment_date
-from ccnl_engine.run.models import (
+from italian_payroll_engine.extra_month.schedule.rules import extra_payment_date
+from italian_payroll_engine.run.models import (
     PayrollRun,
     PayrollRunId,
     RunKind,
@@ -53,11 +60,11 @@ from ccnl_engine.run.models import (
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.calendar.models import WorkCalendar
-    from ccnl_engine.extra_month.models import ExtraMonthAccrual
-    from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.calendar.models import WorkCalendar
+    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["ABSENCES_UNKNOWN", "run_settlements", "settlement_issues"]
 
@@ -85,7 +92,7 @@ def run_settlements(
         ``extra_month_settlements`` is ``None``, an extra-month run at or
         after the termination month of an extra month the run of that month
         liquidates raises
-        :class:`~ccnl_engine.errors.InvalidInputError`.
+        :class:`~italian_payroll_engine.errors.InvalidInputError`.
     """
     if request.extra_month_settlements is not None:
         return request.extra_month_settlements

@@ -13,18 +13,22 @@ from typing import TYPE_CHECKING, Any, cast
 
 import pytest
 
-from ccnl_engine.agreement.models import CCNL
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.entry.models import LevelPassage
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.fact.passage.rules import passage_issues
-from ccnl_engine.employment.inputs import Apprentice, Permanent
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.inputs import SeniorityFact, SenioritySource, TerminationCause
+from italian_payroll_engine.agreement.models import CCNL
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.entry.models import LevelPassage
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fact.passage.rules import passage_issues
+from italian_payroll_engine.employment.inputs import Apprentice, Permanent
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.inputs import (
+    SeniorityFact,
+    SenioritySource,
+    TerminationCause,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _CCNL = load_ccnl("metalmeccanico-federmeccanica")
 _HIRED = date(2024, 12, 31)

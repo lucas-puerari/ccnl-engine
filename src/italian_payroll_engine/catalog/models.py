@@ -9,14 +9,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.provenance.ruleset.assurance.models import (
+from italian_payroll_engine.provenance.ruleset.assurance.models import (
     AssuranceAxes,
     RulesetAssurance,
     RulesetKind,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 __all__ = ["ccnl_axes", "ccnl_ruleset_assurance"]
 

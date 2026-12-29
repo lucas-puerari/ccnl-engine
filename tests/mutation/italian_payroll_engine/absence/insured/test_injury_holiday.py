@@ -10,18 +10,21 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.injury_integration import part_integration
-from ccnl_engine.absence.insured.injury_pay import injury_pay
-from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
-from ccnl_engine.absence.insured.models import InjuryIntegrationBand, InjuryRules
-from ccnl_engine.absence.insured.rules import InsuredPay, MonthPay
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.sickness.holiday.rules import covered_target_holidays
-from ccnl_engine.sickness.term.rules import DailyQuota
+from italian_payroll_engine.absence.insured.injury_integration import part_integration
+from italian_payroll_engine.absence.insured.injury_pay import injury_pay
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
+from italian_payroll_engine.absence.insured.models import (
+    InjuryIntegrationBand,
+    InjuryRules,
+)
+from italian_payroll_engine.absence.insured.rules import InsuredPay, MonthPay
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.sickness.holiday.rules import covered_target_holidays
+from italian_payroll_engine.sickness.term.rules import DailyQuota
 
 _PAY = MonthPay(
     chain=MonthlyPayChain(base=Decimal(3000), seniority=Decimal(0), allowances=()),

@@ -13,7 +13,10 @@ from decimal import Decimal
 
 import pytest
 
-from tests.knowledge.ccnl_engine.absence.parental_cases import NURSING, decision
+from tests.knowledge.italian_payroll_engine.absence.parental_cases import (
+    NURSING,
+    decision,
+)
 
 
 @pytest.mark.census("pubblici-esercizi-fipe-angem")

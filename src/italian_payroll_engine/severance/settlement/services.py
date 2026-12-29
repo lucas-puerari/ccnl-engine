@@ -1,6 +1,6 @@
 """TFR due at the termination and its separate taxation (artt. 17 and 19 TUIR).
 
-A :class:`~ccnl_engine.events.TerminationTFREvent` without a caller payout
+A :class:`~italian_payroll_engine.events.TerminationTFREvent` without a caller payout
 asks the engine for the TFR it pays and the tax it withholds:
 
 - the TFR due is the fund at 31 December of the year before
@@ -42,15 +42,15 @@ from dataclasses import dataclass, field, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
-from ccnl_engine.severance.advance.rules import advances_before, total
-from ccnl_engine.severance.settlement.death.rules import death_supplement
-from ccnl_engine.severance.settlement.decision.services import (
+from italian_payroll_engine.decision.models import CalculationDecision, CalculationIssue
+from italian_payroll_engine.severance.advance.rules import advances_before, total
+from italian_payroll_engine.severance.settlement.death.rules import death_supplement
+from italian_payroll_engine.severance.settlement.decision.services import (
     _issues,
     _payout_decision,
     _tax_decision,
 )
-from ccnl_engine.severance.settlement.fund.services import (
+from italian_payroll_engine.severance.settlement.fund.services import (
     _destination_gap,
     _Fund,
     _fund,
@@ -58,30 +58,30 @@ from ccnl_engine.severance.settlement.fund.services import (
     _revaluation,
     _rules_of,
 )
-from ccnl_engine.severance.settlement.gap.models import (
+from italian_payroll_engine.severance.settlement.gap.models import (
     _ADVANCES_ABOVE_TFR,
     _FUND_UNKNOWN,
     _PERIOD_UNKNOWN,
     _QUOTAS_UNKNOWN,
     _Gap,
 )
-from ccnl_engine.severance.settlement.posting.services import _postings
-from ccnl_engine.severance.settlement.tax.rules import (
+from italian_payroll_engine.severance.settlement.posting.services import _postings
+from italian_payroll_engine.severance.settlement.tax.rules import (
     _tax_gap,
     average_rate,
     months_of_service,
     separate_tax,
     with_advances,
 )
-from ccnl_engine.termination.death.rules import survivor_unknown
-from ccnl_engine.termination.inputs import TerminationTFREvent
+from italian_payroll_engine.termination.death.rules import survivor_unknown
+from italian_payroll_engine.termination.inputs import TerminationTFREvent
 
 if TYPE_CHECKING:
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.severance.provision.models import TfrAdvancePaid
-    from ccnl_engine.severance.settlement.models import TfrSettlementRules
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.severance.provision.models import TfrAdvancePaid
+    from italian_payroll_engine.severance.settlement.models import TfrSettlementRules
 
 __all__ = [
     "CAPABILITY",

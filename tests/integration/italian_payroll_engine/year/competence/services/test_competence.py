@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -16,54 +16,54 @@ from ccnl_engine import (
     PayrollEngine,
     PeriodFacts,
 )
-from ccnl_engine.assurance.models import BlockerCode
-from ccnl_engine.calendar.inputs import (
+from italian_payroll_engine.assurance.models import BlockerCode
+from italian_payroll_engine.calendar.inputs import (
     CalendarOverride,
     CalendarOverrideReason,
 )
-from ccnl_engine.calendar.models import WorkCalendar
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.employment.period.inputs import (
+from italian_payroll_engine.calendar.models import WorkCalendar
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.employment.period.inputs import (
     EmploymentPeriod,
     NaspiCase,
     TerminationCause,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.facade import AbsenceEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.facade import AbsenceEvent
+from italian_payroll_engine.inputs import (
     FamilyComposition,
     NoPensionFund,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.period.services import (
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.year.competence.services import (
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.year.competence.services import (
     calculate_competence_year,
 )
-from ccnl_engine.year.payment.sequence import services as sequence_module
-from tests.integration.ccnl_engine.period.degraded import (
+from italian_payroll_engine.year.payment.sequence import services as sequence_module
+from tests.integration.italian_payroll_engine.period.degraded import (
     DEGRADED,
     DegradedRepository,
     without_daily_quota,
 )
-from tests.integration.ccnl_engine.surtax.residence.builders import resident
-from tests.knowledge.ccnl_engine.balance.builders import (
+from tests.integration.italian_payroll_engine.surtax.residence.builders import resident
+from tests.knowledge.italian_payroll_engine.balance.builders import (
     fresh_tax_year,
 )
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.unit.ccnl_engine.builders import year_plan
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.results import PeriodResult
 
 _CCNL = "metalmeccanico-federmeccanica"
 _LEVEL = "C3"

@@ -7,21 +7,30 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.compensation.proration.hourly_rules import hourly_ratio, hourly_rule
-from ccnl_engine.compensation.proration.month.results import CountedHours
-from ccnl_engine.compensation.proration.month.rules import month_time, worker_week
-from ccnl_engine.compensation.proration.results import RunProration
-from ccnl_engine.compensation.sunday_holiday.ccnl_days import day_of
-from ccnl_engine.compensation.sunday_holiday.coincidence import PATRON, patron_holiday
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.facade import AbsenceEvent, LeaveTakenEvent
+from italian_payroll_engine.agreement.validity.rules import rule_scope
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.compensation.proration.hourly_rules import (
+    hourly_ratio,
+    hourly_rule,
+)
+from italian_payroll_engine.compensation.proration.month.results import CountedHours
+from italian_payroll_engine.compensation.proration.month.rules import (
+    month_time,
+    worker_week,
+)
+from italian_payroll_engine.compensation.proration.results import RunProration
+from italian_payroll_engine.compensation.sunday_holiday.ccnl_days import day_of
+from italian_payroll_engine.compensation.sunday_holiday.coincidence import (
+    PATRON,
+    patron_holiday,
+)
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.facade import AbsenceEvent, LeaveTakenEvent
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.hourly.month.models import MonthHours
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.hourly.month.models import MonthHours
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["counted_month"]
 

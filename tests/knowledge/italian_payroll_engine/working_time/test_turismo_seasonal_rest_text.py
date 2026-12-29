@@ -39,7 +39,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -48,11 +48,11 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.events import OvertimeEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     NaspiExclusion,

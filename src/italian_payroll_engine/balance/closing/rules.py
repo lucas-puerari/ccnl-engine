@@ -4,15 +4,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.services import _sum_ledger
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.services import _sum_ledger
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.balance.termination.models import TerminationState
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.run.models import PayrollRunId
+    from italian_payroll_engine.balance.termination.models import TerminationState
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.run.models import PayrollRunId
 
 __all__ = ["held_tfr", "settled"]
 
@@ -33,7 +33,7 @@ def held_tfr(entries: tuple[LedgerEntry, ...]) -> Decimal:
     Returns:
         The quota posted to the company accrual and to the Fondo Tesoreria
         INPS, the two parts of the fund
-        (:class:`~ccnl_engine.severance.provision.models.TfrFundBalance`);
+        (:class:`~italian_payroll_engine.severance.provision.models.TfrFundBalance`);
         the TFR paid to a pension fund is left out.
     """
     return _sum_ledger(entries, AccountKind.TFR_ACCRUAL) + _sum_ledger(

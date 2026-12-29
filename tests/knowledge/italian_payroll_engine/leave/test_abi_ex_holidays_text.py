@@ -14,21 +14,24 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.events import AbsenceEvent, LeaveBucket, LeaveTakenEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import Employment
+from italian_payroll_engine.events import AbsenceEvent, LeaveBucket, LeaveTakenEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     LeaveBalance,
     NoPensionFund,
     Permanent,
     WorkPattern,
 )
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("bancari-abi")
 

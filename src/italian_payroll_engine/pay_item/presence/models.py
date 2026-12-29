@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from ccnl_engine.pay_item.base.models import PayItemBase
+from italian_payroll_engine.pay_item.base.models import PayItemBase
 
 __all__ = ["PresenceWorkEarning"]
 

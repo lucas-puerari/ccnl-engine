@@ -22,29 +22,29 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.employment.fact.inputs import PublicEndOfService
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.severance.advance.rules import advances_of_year
-from ccnl_engine.severance.revaluation.rules import (
+from italian_payroll_engine.employment.fact.inputs import PublicEndOfService
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.severance.advance.rules import advances_of_year
+from italian_payroll_engine.severance.revaluation.rules import (
     TERMINATION,
     YEAR_END,
     TfrRevaluation,
     not_computed,
     revalue,
 )
-from ccnl_engine.severance.services import (
+from italian_payroll_engine.severance.services import (
     revaluation_rule_name,
     revaluation_rules,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = [
     "NO_OPENING_FUND",
@@ -104,7 +104,7 @@ def run_tfr_revaluation(ctx: RunContext) -> TfrRevaluation | None:
     (``Employment.tfr_fund``); an employment that starts in the year of
     the run has none.  An advance of the year, the run's own included, is
     revalued up to its payment and not after
-    (:func:`~ccnl_engine.severance.revaluation.rules.revalue`).
+    (:func:`~italian_payroll_engine.severance.revaluation.rules.revalue`).
 
     Returns:
         ``None`` on a run that does not revalue the fund; otherwise the

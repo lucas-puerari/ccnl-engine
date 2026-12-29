@@ -4,13 +4,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.leave.settlement.models import (
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.leave.settlement.models import (
     PERMIT_DEADLINE,
     TERMINATION_RESIDUAL_LEAVE,
     SettlementTerms,
 )
-from ccnl_engine.leave.types import LeaveBucket
+from italian_payroll_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
     from decimal import Decimal

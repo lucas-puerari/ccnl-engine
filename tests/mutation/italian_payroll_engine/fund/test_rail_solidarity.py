@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -20,16 +20,16 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.contribution.results import ContributionComponent
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.fund.solidarity.coverage import solidarity_coverage_issue
-from ccnl_engine.inputs import FixedTerm, Permanent
-from ccnl_engine.period.results import PeriodResult
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.contribution.results import ContributionComponent
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.fund.solidarity.coverage import solidarity_coverage_issue
+from italian_payroll_engine.inputs import FixedTerm, Permanent
+from italian_payroll_engine.period.results import PeriodResult
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _ENGINE = PayrollEngine.bundled()
 

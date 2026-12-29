@@ -6,9 +6,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
-from ccnl_engine.leave.types import LeaveBucket
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
+from italian_payroll_engine.leave.types import LeaveBucket
 
 _FERIE = LeaveBucket.FERIE
 

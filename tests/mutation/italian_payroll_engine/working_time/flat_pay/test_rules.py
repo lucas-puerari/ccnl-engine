@@ -6,11 +6,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import SharedWeeklyHours, WeeklyHours
-from ccnl_engine.working_time.flat_pay.rules import job_shared
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import SharedWeeklyHours, WeeklyHours
+from italian_payroll_engine.working_time.flat_pay.rules import job_shared
 
 _REDUCED = load_ccnl("lavoro-domestico-convivente-orario-ridotto")
 _CHAIN = MonthlyPayChain(base=Decimal(900), seniority=Decimal(90), allowances=())

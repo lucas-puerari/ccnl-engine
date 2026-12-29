@@ -176,7 +176,7 @@
         "section": "Art. 21(2)"
       },
       "discriminant": "five_day",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/default_annual_days",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/default_annual_days",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -236,7 +236,7 @@
         "section": "Art. 21(4)"
       },
       "discriminant": "new_public_hire_five_days_2026",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/entitlement_tiers",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/entitlement_tiers",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -371,7 +371,7 @@
         "section": "Tabella 4"
       },
       "discriminant": "agency_annual",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -386,7 +386,7 @@
         "section": "Tabella 2"
       },
       "discriminant": "agency_increases",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -420,10 +420,10 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[ELEVATE_PROFESSIONALITA-annual0]",
-        "tests/mutation/ccnl_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[FUNZIONARI-annual1]",
-        "tests/mutation/ccnl_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[ASSISTENTI-annual2]",
-        "tests/mutation/ccnl_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[OPERATORI-annual3]"
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[ELEVATE_PROFESSIONALITA-annual0]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[FUNZIONARI-annual1]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[ASSISTENTI-annual2]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[OPERATORI-annual3]"
       ],
       "remediation": "Verified dated values 2025–27 in bundle and exact archive test for each of four areas."
     },
@@ -436,7 +436,7 @@
         "section": "Tabella 1"
       },
       "discriminant": "four_area_increases",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -451,7 +451,7 @@
         "section": "Art. 35"
       },
       "discriminant": "four_areas_2025_2027",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -526,12 +526,12 @@
         "section": "Art. 26(4)"
       },
       "discriminant": "first_30_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "child_sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-centrali-aran-child-sickness]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[funzioni-centrali-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-centrali-aran-child-sickness]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[funzioni-centrali-aran]"
       ],
       "remediation": "Recheck Art. 26 c. 4 (congedi dei genitori), CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026 (PDF p. 36)."
     },
@@ -544,12 +544,12 @@
         "section": "Art. 29(4)"
       },
       "discriminant": "thirty",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/absence_rules/daily_divisor_method",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/absence_rules/daily_divisor_method",
       "calculation": "daily_divisor",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_funzioni_centrali_absence_text.py::test_an_unpaid_absence_and_a_strike[a-day]",
-        "tests/knowledge/ccnl_engine/absence/test_funzioni_centrali_absence_text.py::test_an_unpaid_absence_and_a_strike[a-week]"
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_centrali_absence_text.py::test_an_unpaid_absence_and_a_strike[a-day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_centrali_absence_text.py::test_an_unpaid_absence_and_a_strike[a-week]"
       ],
       "remediation": "Recheck CCNL 27.1.2025 art. 29 c. 4 (PDF p. 46)."
     },
@@ -817,7 +817,7 @@
         "section": "Art. 29(3)"
       },
       "discriminant": "standard_156",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/parameters/hourly_divisor/periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/parameters/hourly_divisor/periods",
       "calculation": "hourly_divisor",
       "state": "unverified",
       "scenarios": [],
@@ -832,12 +832,12 @@
         "section": "Art. 26(2)"
       },
       "discriminant": "full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-centrali-aran-maternity]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-centrali-aran-paternity]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-centrali-aran-maternity]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-centrali-aran-paternity]"
       ],
       "remediation": "Recheck Art. 26 c. 2 (congedi dei genitori), CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026 (PDF p. 35)."
     },
@@ -1075,11 +1075,11 @@
         "section": "Art. 21(4)"
       },
       "discriminant": "non_shift_20",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_NIGHT_0]/rate/periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_NIGHT_0]/rate/periods",
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-centrali-aran-night]"
+        "tests/mutation/italian_payroll_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-centrali-aran-night]"
       ],
       "remediation": "Bundle value matches source; exact CCNL-specific collected test exercises the computed clause."
     },
@@ -1092,7 +1092,7 @@
         "section": "Art. 21(4)"
       },
       "discriminant": "non_shift_holiday_30",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_NIGHT_HOLIDAY_2]/rate/periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_NIGHT_HOLIDAY_2]/rate/periods",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
@@ -1152,11 +1152,11 @@
         "section": "Art. 25(5)(a)"
       },
       "discriminant": "daytime_15",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/overtime_bands[OT_DIURNO]/rate/periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/overtime_bands[OT_DIURNO]/rate/periods",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-centrali-aran-overtime]"
+        "tests/mutation/italian_payroll_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-centrali-aran-overtime]"
       ],
       "remediation": "Bundle value matches source; exact CCNL-specific collected test exercises the computed clause."
     },
@@ -1169,7 +1169,7 @@
         "section": "Art. 25(5)(b)"
       },
       "discriminant": "night_holiday_30",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/overtime_bands[OT_NOTTURNO,OT_FESTIVO]/rate/periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/overtime_bands[OT_NOTTURNO,OT_FESTIVO]/rate/periods",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
@@ -1184,7 +1184,7 @@
         "section": "Art. 25(5)(c)"
       },
       "discriminant": "night_holiday_50",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/overtime_bands[OT_NOTTURNO_FESTIVO]/rate/periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/overtime_bands[OT_NOTTURNO_FESTIVO]/rate/periods",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
@@ -1203,7 +1203,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_festive_day_text.py::test_the_overtime_of_a_sunday[funzioni-centrali-aran]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_festive_day_text.py::test_the_overtime_of_a_sunday[funzioni-centrali-aran]"
       ],
       "remediation": "Recheck 30%, at night 50%."
     },
@@ -1216,11 +1216,11 @@
         "section": "Art. 25(4)"
       },
       "discriminant": "thirteenth_in_base",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/hourly_base_yearly_payments",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/hourly_base_yearly_payments",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-centrali-aran-overtime]"
+        "tests/mutation/italian_payroll_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-centrali-aran-overtime]"
       ],
       "remediation": "Bundle value matches source; exact CCNL-specific collected test exercises the computed clause."
     },
@@ -1248,12 +1248,12 @@
         "section": "Art. 33(1)"
       },
       "discriminant": "disability_104",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-centrali-aran-law-104]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-centrali-aran-law-104-by-the-hour]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-centrali-aran-law-104]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-centrali-aran-law-104-by-the-hour]"
       ],
       "remediation": "Recheck Art. 33 c. 1 (permessi previsti da particolari disposizioni di legge), CCNL Comparto Funzioni Centrali 2016-2018, 12 febbraio 2018 (PDF p. 37)."
     },
@@ -1326,12 +1326,12 @@
         "section": "Art. 24(2)"
       },
       "discriminant": "marriage",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_permits_text.py::test_a_marriage_of_fifteen_days_is_paid_whole[funzioni-centrali-aran]",
-        "tests/knowledge/ccnl_engine/absence/test_public_permits_text.py::test_a_sixteenth_day_of_marriage_leave_is_refused[funzioni-centrali-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_permits_text.py::test_a_marriage_of_fifteen_days_is_paid_whole[funzioni-centrali-aran]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_permits_text.py::test_a_sixteenth_day_of_marriage_leave_is_refused[funzioni-centrali-aran]"
       ],
       "remediation": "Recheck Art. 24 cc. 2 and 4 (permessi retribuiti), CCNL Comparto Funzioni Centrali 2019-2021, 9 maggio 2022 (PDF p. 31-32)."
     },
@@ -1359,12 +1359,12 @@
         "section": "Art. 26(3)"
       },
       "discriminant": "first_30_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-centrali-aran-parental]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[funzioni-centrali-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-centrali-aran-parental]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[funzioni-centrali-aran]"
       ],
       "remediation": "Recheck Art. 26 c. 3 (congedi dei genitori), CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026 (PDF p. 36)."
     },
@@ -1377,7 +1377,7 @@
         "section": "Art. 26(7)"
       },
       "discriminant": "hourly",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/parental_hourly/day_hours",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/parental_hourly/day_hours",
       "calculation": "parental_leave",
       "state": "unverified",
       "scenarios": [],
@@ -1422,7 +1422,7 @@
         "section": "Art. 29(13)"
       },
       "discriminant": "fixed_pay",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
       "calculation": "part_time",
       "state": "unverified",
       "scenarios": [],
@@ -1632,7 +1632,7 @@
         "section": "Art. 21(1)"
       },
       "discriminant": "non_shift_50",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_REST_DAY_3]/rate/periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_REST_DAY_3]/rate/periods",
       "calculation": "rest_day",
       "state": "unverified",
       "scenarios": [],
@@ -1647,7 +1647,7 @@
         "section": "Art. 29(2)(c)"
       },
       "discriminant": "annual_global",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/parameters/additional_months/periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/parameters/additional_months/periods",
       "calculation": "salary_base",
       "state": "unverified",
       "scenarios": [],
@@ -1662,7 +1662,7 @@
         "section": "Art. 29(2)(a)"
       },
       "discriminant": "monthly_definition",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
       "calculation": "salary_base",
       "state": "unverified",
       "scenarios": [],
@@ -1677,7 +1677,7 @@
         "section": "Art. 29(2)(b)"
       },
       "discriminant": "monthly_individual",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
       "calculation": "salary_base",
       "state": "unverified",
       "scenarios": [],
@@ -1842,11 +1842,11 @@
         "section": "Art. 28(5)(a)"
       },
       "discriminant": "daytime",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_DAY_SHIFT_4]/rate/periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_DAY_SHIFT_4]/rate/periods",
       "calculation": "shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-centrali-aran-shift]"
+        "tests/mutation/italian_payroll_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-centrali-aran-shift]"
       ],
       "remediation": "Bundle value matches source; exact CCNL-specific collected test exercises the computed clause."
     },
@@ -1874,7 +1874,7 @@
         "section": "Art. 28(5)(c)"
       },
       "discriminant": "night_holiday",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_NIGHT_HOLIDAY_SHIFT_6]/rate/periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_NIGHT_HOLIDAY_SHIFT_6]/rate/periods",
       "calculation": "shift_work",
       "state": "unverified",
       "scenarios": [],
@@ -1889,7 +1889,7 @@
         "section": "Art. 28(5)(b)"
       },
       "discriminant": "night_or_holiday",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_NIGHT_SHIFT_5]/rate/periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_NIGHT_SHIFT_5]/rate/periods",
       "calculation": "shift_work",
       "state": "unverified",
       "scenarios": [],
@@ -1919,7 +1919,7 @@
         "section": "Art. 24(10)(a)"
       },
       "discriminant": "first_nine_months",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -1964,7 +1964,7 @@
         "section": "Art. 24(10)(c)"
       },
       "discriminant": "next_six_months",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -1979,7 +1979,7 @@
         "section": "Art. 24(10)(b)"
       },
       "discriminant": "next_three_months",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -2024,7 +2024,7 @@
         "section": "Art. 24(1)"
       },
       "discriminant": "rolling_comporto",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -2054,11 +2054,11 @@
         "section": "Art. 81(1)"
       },
       "discriminant": "minimum_hour",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#work_rules.absence_rules",
       "calculation": "strike_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_funzioni_centrali_absence_text.py::test_an_unpaid_absence_and_a_strike[strike-of-two-hours]"
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_centrali_absence_text.py::test_an_unpaid_absence_and_a_strike[strike-of-two-hours]"
       ],
       "remediation": "Recheck CCNL 12.2.2018 art. 81 c. 1 (PDF p. 93). The caller states at least one hour."
     },
@@ -2101,7 +2101,7 @@
         "section": "Art. 29(1)"
       },
       "discriminant": "patron_saint",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sunday_holidays/holidays",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sunday_holidays/holidays",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -2176,7 +2176,7 @@
         "section": "Art. 28(1)(c)"
       },
       "discriminant": "over_10_years",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/notice/bands",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/notice/bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -2221,7 +2221,7 @@
         "section": "Art. 28(1)(b)"
       },
       "discriminant": "up_to_10_years",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/notice/bands",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/notice/bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -2236,7 +2236,7 @@
         "section": "Art. 28(1)(a)"
       },
       "discriminant": "up_to_5_years",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/notice/bands",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/notice/bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -2251,7 +2251,7 @@
         "section": "Art. 29(11)"
       },
       "discriminant": "vertical_part_time",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/notice/bands",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/notice/bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -2266,7 +2266,7 @@
         "section": "Art. 36(1)"
       },
       "discriminant": "salary_increase",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
       "calculation": "termination_tfr",
       "state": "unverified",
       "scenarios": [],
@@ -2296,7 +2296,7 @@
         "section": "Art. 36(1)"
       },
       "discriminant": "salary_increase",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/parameters/additional_months/periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/parameters/additional_months/periods",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -2386,7 +2386,7 @@
         "section": "Art. 39(1)(h)"
       },
       "discriminant": "statutory_eligible",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/capability_basis/travel_allowance",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/capability_basis/travel_allowance",
       "calculation": "travel_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -2446,12 +2446,12 @@
         "section": "Art. 27(1-4)"
       },
       "discriminant": "days_90",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "violence_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-centrali-aran-violence]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[funzioni-centrali-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-centrali-aran-violence]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[funzioni-centrali-aran]"
       ],
       "remediation": "Recheck Art. 27 c. 3 (congedi per le donne vittime di violenza), CCNL Comparto Funzioni Centrali 2019-2021, 9 maggio 2022 (PDF p. 35)."
     },

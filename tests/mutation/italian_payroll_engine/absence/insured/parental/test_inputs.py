@@ -6,11 +6,11 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.absence.insured.parental.inputs import (
+from italian_payroll_engine.absence.insured.parental.inputs import (
     ParentalLeaveEvent,
     ParentalLeaveTaken,
 )
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 _BORN = date(2025, 6, 1)
 

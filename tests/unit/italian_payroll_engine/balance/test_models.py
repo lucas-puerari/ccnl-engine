@@ -6,12 +6,12 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.competence.models import EmploymentAccrualState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.calendar.payment.models import PaymentId
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.run.models import PayrollRunId
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.run.models import PayrollRunId
 
 _JANUARY = PayrollRunId.parse("2026-01-regular")
 _PAID = PaymentId(_JANUARY, date(2026, 1, 27))

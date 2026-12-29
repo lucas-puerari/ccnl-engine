@@ -7,18 +7,18 @@ logic.
 
 from decimal import Decimal
 
-from ccnl_engine.tax_credit.models import (
+from italian_payroll_engine.tax_credit.models import (
     SommaEsenteBand,
     SommaEsenteRules,
     TrattamentoIntegrativoRules,
     UlterioreDetrazioneRules,
 )
-from ccnl_engine.tax_credit.rules import (
+from italian_payroll_engine.tax_credit.rules import (
     somma_esente,
     trattamento_integrativo,
     ulteriore_detrazione_lavoro,
 )
-from tests.unit.ccnl_engine.builders import WORK_DEDUCTION_2026
+from tests.unit.italian_payroll_engine.builders import WORK_DEDUCTION_2026
 
 # ---------------------------------------------------------------------------
 # Fixture helpers

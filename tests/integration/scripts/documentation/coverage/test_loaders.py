@@ -6,7 +6,7 @@ what is the same for every contract is listed once, by scope.
 
 from __future__ import annotations
 
-from ccnl_engine.capability.loaders import (
+from italian_payroll_engine.capability.loaders import (
     load_capability_catalog,
 )
 from scripts.documentation.coverage.listing import render_contracts_index

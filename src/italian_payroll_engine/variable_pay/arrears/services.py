@@ -21,17 +21,19 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.ledger.remittance.models import ARREARS_WITHHOLDING
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import _make_entry
-from ccnl_engine.withholding.agent.rules import not_withholding_agent_decision
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.ledger.remittance.models import ARREARS_WITHHOLDING
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import _make_entry
+from italian_payroll_engine.withholding.agent.rules import (
+    not_withholding_agent_decision,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.variable_pay.arrears.models import ApartArrears
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.variable_pay.arrears.models import ApartArrears
 
 __all__ = ["ArrearsTax", "arrears_tax"]
 

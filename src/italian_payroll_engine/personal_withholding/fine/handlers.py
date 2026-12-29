@@ -5,7 +5,7 @@ The law caps a fine at four hours of base pay (art. 7 c. 4 L. 300/1970,
 della retribuzione base"); Commercio art. 242 point 3 repeats it on the
 normal pay of art. 210.  A CCNL may cap the fines of some levels lower, at a
 share of one day or some hours of pay
-(:mod:`~ccnl_engine.personal_withholding.fine.rules`).
+(:mod:`~italian_payroll_engine.personal_withholding.fine.rules`).
 The handler values four hours at the CCNL hourly base and records the fine,
 the caps and the amount to withhold in a ``disciplinary_fine`` decision; a
 fine above the lowest cap is withheld up to it, and a notice reports the
@@ -19,17 +19,17 @@ from dataclasses import dataclass, field, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.personal_withholding.fine.inputs import FEATURE
-from ccnl_engine.personal_withholding.fine.rules import (
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.personal_withholding.fine.inputs import FEATURE
+from italian_payroll_engine.personal_withholding.fine.rules import (
     cap_amount,
     cap_name,
     ccnl_cap,
@@ -37,10 +37,12 @@ from ccnl_engine.personal_withholding.fine.rules import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.personal_withholding.fine.inputs import DisciplinaryFineEvent
-    from ccnl_engine.personal_withholding.fine.rules import CcnlFineCap
-    from ccnl_engine.provenance.source.models import SourceLocation
-    from ccnl_engine.working_time.hourly.policies import HourlyBase
+    from italian_payroll_engine.personal_withholding.fine.inputs import (
+        DisciplinaryFineEvent,
+    )
+    from italian_payroll_engine.personal_withholding.fine.rules import CcnlFineCap
+    from italian_payroll_engine.provenance.source.models import SourceLocation
+    from italian_payroll_engine.working_time.hourly.policies import HourlyBase
 
 __all__ = ["CAP_HOURS", "FINE_WITHHELD", "_handle_disciplinary_fine"]
 

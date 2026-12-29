@@ -13,20 +13,20 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.change.stretch.models import MonthChains
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.leave.handlers import LeaveTerms
-from ccnl_engine.leave.services import _settlement_terms
-from ccnl_engine.pay_item.facade import CompetencePeriod
-from ccnl_engine.pay_item.loaders import load_policy_resolver
-from ccnl_engine.pay_item.policies import PolicyContext
-from tests.unit.ccnl_engine.builders import _series
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.change.stretch.models import MonthChains
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.leave.handlers import LeaveTerms
+from italian_payroll_engine.leave.services import _settlement_terms
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
+from italian_payroll_engine.pay_item.loaders import load_policy_resolver
+from italian_payroll_engine.pay_item.policies import PolicyContext
+from tests.unit.italian_payroll_engine.builders import _series
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _CCNL = load_ccnl("trasporto-aereo-assaeroporti")
 _RESOLVER = load_policy_resolver()

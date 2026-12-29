@@ -5,11 +5,11 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.services import _sum_ledger
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.services import _sum_ledger
 
 if TYPE_CHECKING:
-    from ccnl_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.ledger.models import LedgerEntry
 
 __all__ = ["employer_cost"]
 

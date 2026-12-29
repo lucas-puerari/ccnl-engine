@@ -4,7 +4,8 @@ Rules, D.Lgs. 252/2005 unless stated:
 
 - the fund is financed by the worker, the employer and the TFR (art. 8
   c. 1) at the rates of the CCNL (art. 8 c. 2), stored as a fraction of the
-  base the fund names (:class:`~ccnl_engine.compensation.models.EmployerFund`);
+  base the fund names
+  (:class:`~italian_payroll_engine.compensation.models.EmployerFund`);
 - the contributions are deductible up to an annual cap (art. 8 c. 4; TUIR
   art. 10 c. 1 lett. e-bis); the employer part beyond it is employment
   income (TUIR art. 51 c. 2 lett. h); the TFR paid does not count;
@@ -18,31 +19,34 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.fund.models import EmployerFund
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pension_fund.enrolment.fee.rules import NO_FEE, EnrolmentFeeDue
-from ccnl_engine.pension_fund.enrolment.rules import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.fund.models import EmployerFund
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pension_fund.enrolment.fee.rules import (
+    NO_FEE,
+    EnrolmentFeeDue,
+)
+from italian_payroll_engine.pension_fund.enrolment.rules import (
     check_category,
     checked_minimum,
     employer_series,
     fund_of,
     in_force,
 )
-from ccnl_engine.pension_fund.fixed_base import fixed_level_base
-from ccnl_engine.pension_fund.inputs import PENSION_FEATURE
+from italian_payroll_engine.pension_fund.fixed_base import fixed_level_base
+from italian_payroll_engine.pension_fund.inputs import PENSION_FEATURE
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.agreement.validity.rules import ValidityPeriod
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.pension_fund.inputs import (
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.validity.rules import ValidityPeriod
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.pension_fund.inputs import (
         PensionFundEnrolment,
     )
-    from ccnl_engine.pension_fund.models import ComplementaryPensionRules
+    from italian_payroll_engine.pension_fund.models import ComplementaryPensionRules
 
 _ZERO = Decimal(0)
 
@@ -125,7 +129,9 @@ class PensionContribution:
         deductible: Part of ``employer + employee`` deducted from the
             taxable income of the run, within the cap left.
         contractual: Fixed contribution the CCNL owes the fund for every
-            worker (:class:`~ccnl_engine.fund.models.ContractualFundContribution`), part
+            worker
+            (:class:`~italian_payroll_engine.fund.models.ContractualFundContribution`),
+            part
             of ``employer``.
     """
 

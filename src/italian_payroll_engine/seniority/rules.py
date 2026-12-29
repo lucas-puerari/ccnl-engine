@@ -5,22 +5,22 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.inputs import Apprentice, FixedTerm
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.seniority.cadence.rules import count_across_change
-from ccnl_engine.seniority.ladder.rules import (
+from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.seniority.cadence.rules import count_across_change
+from italian_payroll_engine.seniority.ladder.rules import (
     count_from_tiers,
     resolve_tier_amount,
 )
-from ccnl_engine.seniority.maturation import matured_amount
+from italian_payroll_engine.seniority.maturation import matured_amount
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.employment.inputs import Permanent
-    from ccnl_engine.seniority.models import SeniorityIncrements
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.employment.inputs import Permanent
+    from italian_payroll_engine.seniority.models import SeniorityIncrements
 
 _ZERO = Decimal(0)
 
@@ -145,7 +145,7 @@ def _resolve_seniority_count(
 
     Under a ``cadence_change`` the months count across it, with
     ``months_at_change`` the months completed on its eve
-    (:func:`~ccnl_engine.seniority.cadence.rules.months_before_change`).
+    (:func:`~italian_payroll_engine.seniority.cadence.rules.months_before_change`).
     Also applies the ``excluded_categories`` guard: returns 0 when
     ``worker_category`` is in ``seniority_rules.excluded_categories``.
 

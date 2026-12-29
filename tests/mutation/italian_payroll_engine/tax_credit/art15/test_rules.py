@@ -6,9 +6,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.tax_credit.art15.inputs import Art15Expense, Art15Kind
-from ccnl_engine.tax_credit.art15.rules import art15_deduction
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.tax_credit.art15.inputs import Art15Expense, Art15Kind
+from italian_payroll_engine.tax_credit.art15.rules import art15_deduction
 
 _INCOME = Decimal(30000)
 

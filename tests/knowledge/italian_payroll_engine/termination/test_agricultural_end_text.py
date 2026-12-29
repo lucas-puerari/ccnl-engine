@@ -26,8 +26,8 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import BilateralFundEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import BilateralFundEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FundRate,
     FundRateBase,
@@ -37,22 +37,22 @@ from ccnl_engine.inputs import (
     TerminationCause,
     WorkerCategory,
 )
-from ccnl_engine.ledger.models import AccountKind
-from tests.knowledge.ccnl_engine.employment.agri_builders import (
+from italian_payroll_engine.ledger.models import AccountKind
+from tests.knowledge.italian_payroll_engine.employment.agri_builders import (
     AGRI,
     agri_run,
     otd_run,
     posted,
 )
-from tests.knowledge.ccnl_engine.employment.builders import amounts
-from tests.knowledge.ccnl_engine.termination.builders import (
+from tests.knowledge.italian_payroll_engine.employment.builders import amounts
+from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     decision,
     terminate,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("operai-agricoli-florovivaisti")
 

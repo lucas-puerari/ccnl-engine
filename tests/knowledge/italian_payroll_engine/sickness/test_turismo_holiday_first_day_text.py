@@ -19,8 +19,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import SicknessEpisode
-from tests.knowledge.ccnl_engine.turismo_cases import MAIN, SMALL, run
+from italian_payroll_engine.events import SicknessEpisode
+from tests.knowledge.italian_payroll_engine.turismo_cases import MAIN, SMALL, run
 
 _FIPE = "pubblici-esercizi-fipe-angem"
 _CATERING = "pubblici-esercizi-fipe-angem-ristorazione-collettiva"

@@ -14,17 +14,17 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.contribution.services import run_contributions
-from ccnl_engine.contribution.tfr.services import (
+from italian_payroll_engine.contribution.services import run_contributions
+from italian_payroll_engine.contribution.tfr.services import (
     TFR_TREASURY_FUND_CODE,
     TfrAccrual,
     tfr_accrual,
 )
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.fact.inputs import PublicEndOfService
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.ledger.models import AccountKind
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.fact.inputs import PublicEndOfService
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.ledger.models import AccountKind
 
 _QUOTA = Decimal("152.02")
 

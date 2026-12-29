@@ -8,24 +8,24 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
-from ccnl_engine.absence.insured.parental.handlers import _top_up_days
-from ccnl_engine.absence.insured.parental.inputs import (
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
+from italian_payroll_engine.absence.insured.parental.handlers import _top_up_days
+from italian_payroll_engine.absence.insured.parental.inputs import (
     ParentalLeaveEvent,
     ParentalLeaveTaken,
 )
-from ccnl_engine.absence.insured.parental.rules import (
+from italian_payroll_engine.absence.insured.parental.rules import (
     allocate,
     indemnity,
     vertical_leave_days,
 )
-from ccnl_engine.absence.insured.parental.top_up import (
+from italian_payroll_engine.absence.insured.parental.top_up import (
     ParentalTopUp,
     top_up_integration,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.absence.insured.rules import MonthPay
 
 _ZERO, _EIGHT = Decimal(0), Decimal(8)
 _MON_WED = (_EIGHT,) * 3 + (_ZERO,) * 4

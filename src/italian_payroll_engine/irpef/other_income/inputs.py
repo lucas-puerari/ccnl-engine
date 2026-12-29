@@ -14,11 +14,11 @@ from datetime import date
 from decimal import Decimal
 from enum import StrEnum
 
-from ccnl_engine.collection.validators import items_of_type, tuple_of
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.irpef.prior.inputs import PriorEmployerIncome
-from ccnl_engine.tax_credit.art15.inputs import Art15Expense
-from ccnl_engine.validators import (
+from italian_payroll_engine.collection.validators import items_of_type, tuple_of
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.irpef.prior.inputs import PriorEmployerIncome
+from italian_payroll_engine.tax_credit.art15.inputs import Art15Expense
+from italian_payroll_engine.validators import (
     parse_enum,
     require_date,
     require_decimal,
@@ -80,7 +80,7 @@ class CurrentYearTaxFacts:
             ``>= 0``.  It counts toward the IVS massimale and the
             additional 1% threshold of the runs whose competence year is
             :attr:`tax_year`, and is carried in their closing state
-            (:class:`~ccnl_engine.contribution.base.models.InpsBaseYtd`).
+            (:class:`~italian_payroll_engine.contribution.base.models.InpsBaseYtd`).
         other_income: Every other income of the tax year in the reddito
             complessivo (land and buildings, self-employment, rents under
             cedolare secca, art. 3 c. 7 D.Lgs. 23/2011), ``>= 0``.
@@ -99,7 +99,8 @@ class CurrentYearTaxFacts:
             worker asks the conguaglio to take in (art. 23 c. 4 DPR
             600/1973), from their CU; their taxable income is part of
             ``other_employment_income`` and the conguaglio moves it into
-            the tax of this employment (:mod:`~ccnl_engine.irpef.prior.rules`).
+            the tax of this employment
+            (:mod:`~italian_payroll_engine.irpef.prior.rules`).
         art15_expenses: The art. 15 TUIR charges of the year the employer
             withheld or paid under an agreement, which the conguaglio
             deducts (art. 23 c. 3 DPR 600/1973).

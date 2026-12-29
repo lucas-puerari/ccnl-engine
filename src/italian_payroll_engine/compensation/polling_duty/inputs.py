@@ -5,8 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import require_date, require_instance
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import require_date, require_instance
 
 __all__ = ["FEATURE", "PollingDutyEvent"]
 

@@ -4,15 +4,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.sunday_holiday.absence.rules import worked_sundays
+from italian_payroll_engine.compensation.sunday_holiday.absence.rules import (
+    worked_sundays,
+)
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.insured.models import InsuredAbsenceRules
-    from ccnl_engine.agreement.coverage.models import CCNLWorkRules
-    from ccnl_engine.employer.inputs import EmployerProfile
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.absence.insured.models import InsuredAbsenceRules
+    from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
+    from italian_payroll_engine.employer.inputs import EmployerProfile
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["injury_by_category", "injury_sundays", "of_section"]
 

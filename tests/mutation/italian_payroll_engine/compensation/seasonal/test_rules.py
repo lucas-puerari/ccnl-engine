@@ -8,7 +8,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -18,19 +18,22 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.seasonal.models import SeasonalBand, SeasonalSupplement
-from ccnl_engine.compensation.seasonal.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.seasonal.models import (
+    SeasonalBand,
+    SeasonalSupplement,
+)
+from italian_payroll_engine.compensation.seasonal.rules import (
     SEASONAL_SUPPLEMENT,
     _element,
     engagement_rate,
     seasonal_worker,
 )
-from ccnl_engine.compensation.seasonal.services import SEASONAL_RATE_UNKNOWN
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.fixed_term.inputs import NaspiExclusion
-from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.inputs import (
+from italian_payroll_engine.compensation.seasonal.services import SEASONAL_RATE_UNKNOWN
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fixed_term.inputs import NaspiExclusion
+from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     NoPensionFund,
@@ -38,7 +41,10 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 _PERIOD = EmploymentPeriod(date(2026, 7, 1))
 _SOURCE = RuleProvenance(status=ProvenanceStatus.MISSING)

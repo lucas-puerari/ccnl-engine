@@ -15,16 +15,21 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.termination.notice.band.models import NoticeBand
-from ccnl_engine.termination.notice.service.rules import counted_service, per_year
-from tests.mutation.ccnl_engine.termination.notice.test_handlers import _march
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.termination.notice.band.models import NoticeBand
+from italian_payroll_engine.termination.notice.service.rules import (
+    counted_service,
+    per_year,
+)
+from tests.mutation.italian_payroll_engine.termination.notice.test_handlers import (
+    _march,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.termination.notice.models import NoticeRules
+    from italian_payroll_engine.termination.notice.models import NoticeRules
 
 _BAND = NoticeBand(
     levels=("1",),

@@ -7,13 +7,17 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.public.child.rules import other_absence
-from ccnl_engine.absence.insured.public.services import unpriced
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.events import AbsenceEvent, PaternityLeaveEvent
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.absence.insured.public.child.rules import other_absence
+from italian_payroll_engine.absence.insured.public.services import unpriced
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.events import AbsenceEvent, PaternityLeaveEvent
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 _DAY = date(2026, 3, 2)
 

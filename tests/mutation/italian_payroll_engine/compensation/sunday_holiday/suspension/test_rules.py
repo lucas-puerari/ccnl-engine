@@ -11,13 +11,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
-from ccnl_engine.compensation.sunday_holiday.suspension.rules import (
+from italian_payroll_engine.compensation.sunday_holiday.models import SundayHolidayPay
+from italian_payroll_engine.compensation.sunday_holiday.suspension.rules import (
     owed_days,
     suspension_issue,
 )
-from ccnl_engine.events import AbsenceEvent, NightShiftEvent
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from italian_payroll_engine.events import AbsenceEvent, NightShiftEvent
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 _ALL_SAINTS = ("11-01", date(2026, 11, 1))
 _FOURTH = ("11-04", date(2026, 11, 4))

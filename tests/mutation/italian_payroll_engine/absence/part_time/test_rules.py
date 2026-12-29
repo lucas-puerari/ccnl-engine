@@ -8,17 +8,17 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.absence.month.models import MonthDeduction
-from ccnl_engine.absence.part_time.rules import absence_notices
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.absence.month.models import MonthDeduction
+from italian_payroll_engine.absence.part_time.rules import absence_notices
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.inputs import WorkPattern
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.inputs import WorkPattern
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 _DAY = date(2026, 4, 8)
 _OF_MONTH = CalculationIssue(

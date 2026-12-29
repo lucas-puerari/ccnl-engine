@@ -12,19 +12,19 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.seniority.definitions import PromotionRepricing
-from ccnl_engine.seniority.inputs import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.seniority.definitions import PromotionRepricing
+from italian_payroll_engine.seniority.inputs import (
     SeniorityFact,
     SeniorityPromotion,
     SenioritySource,
 )
-from ccnl_engine.seniority.maturation import matured_amount
-from ccnl_engine.seniority.models import SeniorityIncrements
-from ccnl_engine.seniority.repricing.rules import promoted_seniority
-from ccnl_engine.seniority.rules import _seniority_amount
+from italian_payroll_engine.seniority.maturation import matured_amount
+from italian_payroll_engine.seniority.models import SeniorityIncrements
+from italian_payroll_engine.seniority.repricing.rules import promoted_seniority
+from italian_payroll_engine.seniority.rules import _seniority_amount
 
 _RULES = load_ccnl("multiservizi-anip").parameters.seniority_increments
 

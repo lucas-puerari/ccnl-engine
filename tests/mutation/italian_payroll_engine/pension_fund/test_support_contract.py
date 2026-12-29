@@ -13,11 +13,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
-from ccnl_engine.pension_fund.rules import resolve_terms
-from tests.mutation.ccnl_engine.pension_fund.test_rules import _RULES
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
+from italian_payroll_engine.pension_fund.rules import resolve_terms
+from tests.mutation.italian_payroll_engine.pension_fund.test_rules import _RULES
 
 _DMO = load_ccnl("dmo-federdistribuzione")
 _DAY = date(2026, 3, 1)

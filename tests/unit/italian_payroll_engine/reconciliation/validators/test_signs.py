@@ -6,9 +6,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.reconciliation.validators import reconcile
-from tests.unit.ccnl_engine.reconciliation.builders import (
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.reconciliation.validators import reconcile
+from tests.unit.italian_payroll_engine.reconciliation.builders import (
     OPENING,
     ResultBuilder,
     ledger_entry,

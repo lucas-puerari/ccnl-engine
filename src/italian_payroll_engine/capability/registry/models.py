@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from enum import StrEnum
 from typing import TYPE_CHECKING
 
-from ccnl_engine.assurance.models import EvidenceStatus
+from italian_payroll_engine.assurance.models import EvidenceStatus
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -138,7 +138,7 @@ class CapabilityEntry:
             whether a ``decided`` capability applies.  The capability is
             then required in every run: left to its default, each of them
             blocks a run that did not rule the capability out (see
-            :mod:`~ccnl_engine.capability.requirement.rules`).
+            :mod:`~italian_payroll_engine.capability.requirement.rules`).
 
     Raises:
         ValueError: When the handler disagrees with the implementation or

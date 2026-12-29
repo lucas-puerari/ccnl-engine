@@ -7,21 +7,25 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.compensation.individual.inputs import IndividualElement
-from ccnl_engine.events import (
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+from italian_payroll_engine.events import (
     AbsenceEvent,
     NoticeIndemnityEvent,
     OvertimeEvent,
     OvertimeKind,
 )
-from ccnl_engine.inputs import EmploymentPeriod, TerminationCause, WorkerCategory
-from ccnl_engine.sickness.models import SicknessEpisode
-from tests.knowledge.ccnl_engine.employment.builders import (
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    TerminationCause,
+    WorkerCategory,
+)
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from tests.knowledge.italian_payroll_engine.employment.builders import (
     dismissed,
     march_run,
     notice_paid,
 )
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 _ID = "gomma-plastica-federazione-gomma-plastica"

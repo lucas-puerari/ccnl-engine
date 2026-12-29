@@ -5,7 +5,8 @@ Commercio, protocollo operatori di vendita art. 12: the treatment is of the
 diaria fissa part of it for the istituti riflessi.  INPS pays nothing for
 that half, so the CCNL rate is applied to the whole pay and INPS is set
 against the result.  An illness INPS does not recognise leaves the employer its
-own part of the other pay (:mod:`ccnl_engine.sickness.day.recognition`), but the
+own part of the other pay (:mod:`italian_payroll_engine.sickness.day.recognition`), but
+the
 whole CCNL rate of that half: INPS never pays any of it.
 """
 
@@ -14,16 +15,18 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.day.condition import day_conditions
-from ccnl_engine.sickness.day.rules import SickDayKind
-from ccnl_engine.sickness.owed.rules import kept_share, owed_treatment
-from ccnl_engine.variable_pay.piecework.average.policies import profit_between
+from italian_payroll_engine.sickness.day.condition import day_conditions
+from italian_payroll_engine.sickness.day.rules import SickDayKind
+from italian_payroll_engine.sickness.owed.rules import kept_share, owed_treatment
+from italian_payroll_engine.variable_pay.piecework.average.policies import (
+    profit_between,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.day.models import SickPayRules
-    from ccnl_engine.sickness.day.rules import SickDaySegment
-    from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.sickness.term.rules import SicknessTerms
+    from italian_payroll_engine.sickness.day.models import SickPayRules
+    from italian_payroll_engine.sickness.day.rules import SickDaySegment
+    from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 __all__ = ["ccnl_rate", "treatment_pay"]
 

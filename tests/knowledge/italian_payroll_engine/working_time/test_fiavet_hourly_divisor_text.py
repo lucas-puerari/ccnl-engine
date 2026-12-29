@@ -16,7 +16,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -24,8 +24,8 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.event.facade import OvertimeEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.event.facade import OvertimeEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -33,7 +33,7 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WeeklyHours,
 )
-from ccnl_engine.period.inputs import PeriodFacts
+from italian_payroll_engine.period.inputs import PeriodFacts
 
 pytestmark = pytest.mark.census("agenzie-viaggio-fiavet")
 

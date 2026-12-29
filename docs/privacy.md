@@ -4,9 +4,9 @@
 
 ## Chi gestisce il sito
 
-Il titolare del trattamento è Lucas Puerari, che cura il progetto `ccnl-engine`.
+Il titolare del trattamento è Lucas Puerari, che cura il progetto `italian-payroll-engine`.
 
-Per una domanda sulla privacy [apri una segnalazione su GitHub](https://github.com/lucas-puerari/ccnl-engine/issues). È pubblica: non scrivere dati personali, basta chiedere di essere ricontattato.
+Per una domanda sulla privacy [apri una segnalazione su GitHub](https://github.com/lucas-puerari/italian-payroll-engine/issues). È pubblica: non scrivere dati personali, basta chiedere di essere ricontattato.
 
 ## Quali dati circolano
 

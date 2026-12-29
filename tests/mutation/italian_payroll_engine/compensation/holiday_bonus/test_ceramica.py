@@ -25,36 +25,36 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import CompetenceYearPlan, Employment, PeriodFacts
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.apprentice.inputs import Apprentice
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.inputs import (
+from italian_payroll_engine import CompetenceYearPlan, Employment, PeriodFacts
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.apprentice.inputs import Apprentice
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.inputs import (
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.reconciliation.validators import reconcile
-from ccnl_engine.run.models import PayrollRun, RunKind
-from ccnl_engine.run.types import PeriodId
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from italian_payroll_engine.reconciliation.validators import reconcile
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.run.types import PeriodId
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER, ENGINE
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _INDUSTRIA = "ceramica-industria-confindustria"
 _SANITARIA = "ceramica-sanitaria-stoviglieria-confindustria"

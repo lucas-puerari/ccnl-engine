@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.working_time.hourly.base import HourlyBase
-from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
+from italian_payroll_engine.working_time.hourly.base import HourlyBase
+from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
 _BASE = HourlyBase(
     rate=Decimal(13),

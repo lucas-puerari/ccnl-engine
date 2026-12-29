@@ -41,7 +41,7 @@
         "section": "Art. 30, punto 1"
       },
       "discriminant": "years_over_eight",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -56,7 +56,7 @@
         "section": "Art. 30, punto 1"
       },
       "discriminant": "years_upto_eight",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -191,8 +191,8 @@
         "section": "Art. 68, punto 3.1"
       },
       "discriminant": "conglobated",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#levels[*].base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect an exact variant-specific pytest node proving the quoted values; check all eligibility details."
@@ -206,8 +206,8 @@
         "section": "Art. 68, punto 6"
       },
       "discriminant": "divisors",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.hourly_divisor; work_rules.absence_rules.daily_divisor_method",
-      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.hourly_divisor; work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.hourly_divisor; work_rules.absence_rules.daily_divisor_method",
+      "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.hourly_divisor; work_rules.absence_rules",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a CCNL-specific pytest node checking both hourly divisor 160 and daily divisor 26 for this clause."
@@ -266,11 +266,11 @@
         "section": "Art. 26, punto 1.1"
       },
       "discriminant": "level_positions",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a CCNL-specific pytest node for base_salary_level_positions verifying the quoted amount and all eligibility/position conditions; current bundle field src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#levels[*].base_salary alone does not prove the full clause."
+      "remediation": "Collect a CCNL-specific pytest node for base_salary_level_positions verifying the quoted amount and all eligibility/position conditions; current bundle field src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#levels[*].base_salary alone does not prove the full clause."
     },
     {
       "id": "base_salary_levels_2026",
@@ -281,8 +281,8 @@
         "section": "Art. 68, punto 3"
       },
       "discriminant": "levels_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#levels[*].base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect an exact variant-specific pytest node proving the quoted values; check all eligibility details."
@@ -326,8 +326,8 @@
         "section": "Art. 27"
       },
       "discriminant": "ordinary_38_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.absence_rules",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the quoted base_salary_ordinary_38_hours values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
@@ -731,8 +731,8 @@
         "section": "Art. 70"
       },
       "discriminant": "general",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.additional_months",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect an exact variant-specific pytest node proving the quoted values; check all eligibility details."
@@ -851,11 +851,11 @@
         "section": "Art. 75"
       },
       "discriminant": "hourly_2_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[trasporto-ferroviario-agens-F1-event6-night_work-20.00]"
+        "tests/mutation/italian_payroll_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[trasporto-ferroviario-agens-F1-event6-night_work-20.00]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text."
     },
@@ -868,8 +868,8 @@
         "section": "Art. 27, punto 1.9"
       },
       "discriminant": "hours_22_06",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect an exact variant-specific pytest node proving the quoted values; check all eligibility details."
@@ -928,11 +928,11 @@
         "section": "artt. 73-75"
       },
       "discriminant": "holiday_night_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_ferroviario_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_ferroviario_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -975,14 +975,14 @@
         "section": "Art. 74"
       },
       "discriminant": "night_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_ferroviario_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_ferroviario_overtime_text.py::test_overtime_by_kind_of_day[night-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_ferroviario_overtime_text.py::test_overtime_by_kind_of_day[night]",
-        "tests/knowledge/ccnl_engine/working_time/test_ferroviario_overtime_text.py::test_overtime_by_kind_of_day[rest-day]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_ferroviario_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ferroviario_overtime_text.py::test_overtime_by_kind_of_day[night-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ferroviario_overtime_text.py::test_overtime_by_kind_of_day[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ferroviario_overtime_text.py::test_overtime_by_kind_of_day[rest-day]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1055,12 +1055,12 @@
         "section": "Art. 74"
       },
       "discriminant": "weekday_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_ferroviario_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_ferroviario_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_ferroviario_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ferroviario_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1463,11 +1463,11 @@
         "section": "art. 26"
       },
       "discriminant": "level_b",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.B1",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.B1",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a CCNL-specific pytest node for seniority_level_b verifying progression conditions as well as src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.B1."
+      "remediation": "Collect a CCNL-specific pytest node for seniority_level_b verifying progression conditions as well as src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.B1."
     },
     {
       "id": "seniority_level_c",
@@ -1478,11 +1478,11 @@
         "section": "art. 26"
       },
       "discriminant": "level_c",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.C1",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.C1",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a CCNL-specific pytest node for seniority_level_c verifying progression conditions as well as src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.C1."
+      "remediation": "Collect a CCNL-specific pytest node for seniority_level_c verifying progression conditions as well as src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.C1."
     },
     {
       "id": "seniority_level_d",
@@ -1493,11 +1493,11 @@
         "section": "art. 26"
       },
       "discriminant": "level_d",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.D1",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.D1",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a CCNL-specific pytest node for seniority_level_d verifying progression conditions as well as src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.D1."
+      "remediation": "Collect a CCNL-specific pytest node for seniority_level_d verifying progression conditions as well as src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.D1."
     },
     {
       "id": "seniority_level_e",
@@ -1508,11 +1508,11 @@
         "section": "art. 26"
       },
       "discriminant": "level_e",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.E1",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.E1",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a CCNL-specific pytest node for seniority_level_e verifying progression conditions as well as src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.E1."
+      "remediation": "Collect a CCNL-specific pytest node for seniority_level_e verifying progression conditions as well as src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.E1."
     },
     {
       "id": "seniority_level_f",
@@ -1523,11 +1523,11 @@
         "section": "art. 26"
       },
       "discriminant": "level_f",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.F1",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.F1",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a CCNL-specific pytest node for seniority_level_f verifying progression conditions as well as src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.F1."
+      "remediation": "Collect a CCNL-specific pytest node for seniority_level_f verifying progression conditions as well as src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.F1."
     },
     {
       "id": "seniority_seven_steps_levels",
@@ -1538,8 +1538,8 @@
         "section": "Art. 69"
       },
       "discriminant": "seven_steps_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect an exact variant-specific pytest node proving the quoted values; check all eligibility details."
@@ -1553,11 +1553,11 @@
         "section": "artt. 79-81"
       },
       "discriminant": "mobile_245",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands[4]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands[4]",
       "calculation": "shift_allowance",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a CCNL-specific pytest node verifying shift_allowance_mobile_245 against the signed clause and check eligibility; bundle field src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands[4] is not a clause-specific test."
+      "remediation": "Collect a CCNL-specific pytest node verifying shift_allowance_mobile_245 against the signed clause and check eligibility; bundle field src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands[4] is not a clause-specific test."
     },
     {
       "id": "shift_work_rotating_24h",
@@ -1568,11 +1568,11 @@
         "section": "Art. 81"
       },
       "discriminant": "rotating_24h",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/supplement/test_agens_rotation.py::test_the_rotation_sets_the_daily_allowance[rotating_24h-6.60]"
+        "tests/mutation/italian_payroll_engine/working_time/supplement/test_agens_rotation.py::test_the_rotation_sets_the_daily_allowance[rotating_24h-6.60]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text."
     },
@@ -1585,11 +1585,11 @@
         "section": "Art. 81"
       },
       "discriminant": "two_shifts",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/supplement/test_agens_rotation.py::test_the_rotation_sets_the_daily_allowance[two_periods-3.90]"
+        "tests/mutation/italian_payroll_engine/working_time/supplement/test_agens_rotation.py::test_the_rotation_sets_the_daily_allowance[two_periods-3.90]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text."
     },
@@ -1602,8 +1602,8 @@
         "section": "Art. 31, punto 6"
       },
       "discriminant": "first_nine_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.sickness_rules",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect an exact variant-specific pytest node proving the quoted values; check all eligibility details."
@@ -1632,8 +1632,8 @@
         "section": "Art. 31, punto 6"
       },
       "discriminant": "next_three_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.sickness_rules",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect an exact variant-specific pytest node proving the quoted values; check all eligibility details."
@@ -1767,11 +1767,11 @@
         "section": "Art. 76"
       },
       "discriminant": "holiday_35",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[trasporto-ferroviario-agens-F1-event5-holiday_work-28.47]"
+        "tests/mutation/italian_payroll_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[trasporto-ferroviario-agens-F1-event5-holiday_work-28.47]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text."
     },
@@ -1784,8 +1784,8 @@
         "section": "Art. 29, punto 2.4"
       },
       "discriminant": "rest_coincidence",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.sunday_holidays",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect an exact variant-specific pytest node proving the quoted values; check all eligibility details."
@@ -1829,11 +1829,11 @@
         "section": "Art. 54"
       },
       "discriminant": "bc",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.notice",
-      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_tables_in_months[trasporto-ferroviario-agens-C1-300-dismissal-3]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[trasporto-ferroviario-agens-C1-300-dismissal-3]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text."
     },
@@ -1861,11 +1861,11 @@
         "section": "Art. 54"
       },
       "discriminant": "def",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.notice",
-      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_tables_in_months[trasporto-ferroviario-agens-F1-1-dismissal-2]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[trasporto-ferroviario-agens-F1-1-dismissal-2]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text."
     },
@@ -1908,11 +1908,11 @@
         "section": "Art. 54"
       },
       "discriminant": "quadri_a",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.notice",
-      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_tables_in_months[trasporto-ferroviario-agens-Q1-1-resignation-4]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[trasporto-ferroviario-agens-Q1-1-resignation-4]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text."
     },
@@ -1985,8 +1985,8 @@
         "section": "Art. 70"
       },
       "discriminant": "general",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.additional_months",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect an exact variant-specific pytest node proving the quoted values; check all eligibility details."
@@ -2090,7 +2090,7 @@
         "section": "art. 77"
       },
       "discriminant": "domestic_flat_45",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.bands[1].abroad",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.bands[1].abroad",
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
@@ -2120,11 +2120,11 @@
         "section": "art. 77"
       },
       "discriminant": "domestic_long_35",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.bands[1].italy",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.bands[1].italy",
       "calculation": "travel_allowance",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a CCNL-specific pytest node verifying travel_allowance_domestic_long_35 against the signed clause and check eligibility; bundle field src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.bands[1].italy is not a clause-specific test."
+      "remediation": "Collect a CCNL-specific pytest node verifying travel_allowance_domestic_long_35 against the signed clause and check eligibility; bundle field src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.bands[1].italy is not a clause-specific test."
     },
     {
       "id": "travel_allowance_domestic_short",
@@ -2135,11 +2135,11 @@
         "section": "Art. 77"
       },
       "discriminant": "domestic_short",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.bands",
-      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.bands",
+      "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.bands",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/supplement/test_agens_rotation.py::test_the_hours_away_choose_the_trasferta_band[5-False-16.00]"
+        "tests/mutation/italian_payroll_engine/working_time/supplement/test_agens_rotation.py::test_the_hours_away_choose_the_trasferta_band[5-False-16.00]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text."
     },
@@ -2152,11 +2152,11 @@
         "section": "Art. 77"
       },
       "discriminant": "foreign",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.bands",
-      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.bands",
+      "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.bands",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/supplement/test_agens_rotation.py::test_the_hours_away_choose_the_trasferta_band[13-True-45.50]"
+        "tests/mutation/italian_payroll_engine/working_time/supplement/test_agens_rotation.py::test_the_hours_away_choose_the_trasferta_band[13-True-45.50]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text."
     },

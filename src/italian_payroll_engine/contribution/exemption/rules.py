@@ -13,11 +13,11 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import ROUND_DOWN, Decimal
 
-from ccnl_engine.contribution.exemption.inputs import (
+from italian_payroll_engine.contribution.exemption.inputs import (
     ContributionExemption,
     ExemptionMeasure,
 )
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 __all__ = ["MeasureRule", "measure_rule", "month_cap", "months_of"]
 

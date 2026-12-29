@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.payer.models import DayCover
+from italian_payroll_engine.absence.payer.models import DayCover
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.rules import InsuredPay
+    from italian_payroll_engine.absence.insured.rules import InsuredPay
 
 __all__ = ["day_cover"]
 

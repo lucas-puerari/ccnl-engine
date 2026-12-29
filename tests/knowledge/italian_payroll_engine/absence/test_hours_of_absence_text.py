@@ -25,8 +25,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import AbsenceEvent, SicknessEpisode
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine.events import AbsenceEvent, SicknessEpisode
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 _ANCE = "edilizia-ance-impiegati"
 _MATERIALI = "materiali-costruzione-lapidei-confapi"

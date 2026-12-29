@@ -18,8 +18,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 | Livello | Dal 17 dicembre 2020 | Dal 1° gennaio 2024 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
-| **DIRIGENTE** | 3.616,60 € | 3.846,60 € | +230,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Dirigenza+Funzioni+Locali+2022-2024+%E2%80%94+ARAN&level=DIRIGENTE&shown=3616.60+from+2020-12-17%3B+3846.60+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
-| **SEGRETARIO C** | 2.893,28 € | 3.077,28 € | +184,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Dirigenza+Funzioni+Locali+2022-2024+%E2%80%94+ARAN&level=SEGRETARIO_C&shown=2893.28+from+2020-12-17%3B+3077.28+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
+| **DIRIGENTE** | 3.616,60 € | 3.846,60 € | +230,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Dirigenza+Funzioni+Locali+2022-2024+%E2%80%94+ARAN&level=DIRIGENTE&shown=3616.60+from+2020-12-17%3B+3846.60+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
+| **SEGRETARIO C** | 2.893,28 € | 3.077,28 € | +184,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Dirigenza+Funzioni+Locali+2022-2024+%E2%80%94+ARAN&level=SEGRETARIO_C&shown=2893.28+from+2020-12-17%3B+3077.28+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
 
 **Fonte dei minimi:** [dirigenza-funzioni-locali-aran](https://www.truenumbers.it/ccnl-dirigenti-enti-locali-aumenti-arretrati/); [CCNL dell'Area Funzioni Locali, triennio 2022-2024, 23 febbraio 2026 (ARAN)](https://www.aranagenzia.it/wp-content/uploads/2026/02/2026_02_23_AREA-FL-2022-2024.pdf), p. 50-51.
 

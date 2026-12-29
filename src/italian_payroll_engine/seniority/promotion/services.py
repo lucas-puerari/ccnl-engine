@@ -1,7 +1,8 @@
 """The issues of the seniority of a run: a fact missing, or an amount to check.
 
 A CCNL that keeps the matured increments at the amounts of the level left
-(:class:`~ccnl_engine.seniority.definitions.PromotionRepricing`) keeps them on a
+(:class:`~italian_payroll_engine.seniority.definitions.PromotionRepricing`) keeps them
+on a
 move to a lower level too.  A plan that starts while the worker does the duties of
 a higher level cannot tell the return to the level of the contract, which gives the
 increments of that level back, from a move down for good.
@@ -11,14 +12,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.employment.apprentice.inputs import Apprentice
-from ccnl_engine.seniority.cadence.rules import months_before_change
-from ccnl_engine.seniority.repricing.rules import promoted_seniority
-from ccnl_engine.seniority.services import run_seniority, seniority_months_at
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.employment.apprentice.inputs import Apprentice
+from italian_payroll_engine.seniority.cadence.rules import months_before_change
+from italian_payroll_engine.seniority.repricing.rules import promoted_seniority
+from italian_payroll_engine.seniority.services import run_seniority, seniority_months_at
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["KEPT_FROM_HIGHER_LEVEL", "seniority_issues"]
 

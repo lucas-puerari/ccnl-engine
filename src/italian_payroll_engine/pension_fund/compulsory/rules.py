@@ -12,11 +12,11 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.fund.health.coverage.rules import covers_worker
+from italian_payroll_engine.fund.health.coverage.rules import covers_worker
 
 if TYPE_CHECKING:
-    from ccnl_engine.pension_fund.rules import PensionFundTerms
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.pension_fund.rules import PensionFundTerms
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["beside_compulsory"]
 

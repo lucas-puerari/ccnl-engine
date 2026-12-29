@@ -13,13 +13,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.cohort.models import ClassTable, SalaryClass
-from ccnl_engine.compensation.cohort.rules import hire_date, with_hire_cohort
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.cohort.models import ClassTable, SalaryClass
+from italian_payroll_engine.compensation.cohort.rules import hire_date, with_hire_cohort
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 
 _CCNL = load_ccnl("consorzi-di-bonifica-snebi")
 _JANUARY = date(2026, 1, 1)

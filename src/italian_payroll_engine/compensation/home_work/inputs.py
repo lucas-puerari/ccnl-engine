@@ -5,8 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from decimal import Decimal
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import require_decimal
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import require_decimal
 
 __all__ = ["HomeWorkFacts"]
 

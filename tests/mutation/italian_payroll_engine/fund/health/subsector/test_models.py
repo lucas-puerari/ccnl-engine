@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.fund.health.subsector.models import EmployerSubsectors
+from italian_payroll_engine.fund.health.subsector.models import EmployerSubsectors
 
 _ARTISAN = frozenset({"artigianato"})
 

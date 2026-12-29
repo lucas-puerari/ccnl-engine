@@ -11,7 +11,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -19,9 +19,9 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.inputs import EmploymentPeriod, Permanent, WorkerCategory
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
-from tests.knowledge.ccnl_engine.termination.builders import tfr_quota
+from italian_payroll_engine.inputs import EmploymentPeriod, Permanent, WorkerCategory
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.termination.builders import tfr_quota
 
 _ENGINE = PayrollEngine.bundled()
 

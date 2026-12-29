@@ -21,25 +21,27 @@ import datetime as dt
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.calendar.holiday.models import easter_sunday
-from ccnl_engine.compensation.sunday_holiday.coincidence import (
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.calendar.holiday.models import easter_sunday
+from italian_payroll_engine.compensation.sunday_holiday.coincidence import (
     PATRON,
     extra_day,
     patron_day,
     patron_holiday,
     unworked_weekdays,
 )
-from ccnl_engine.compensation.sunday_holiday.models import STATUTORY
-from ccnl_engine.employment.rest_day.models import RestDays
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.compensation.sunday_holiday.models import STATUTORY
+from italian_payroll_engine.employment.rest_day.models import RestDays
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.coverage.models import CCNLWorkRules
-    from ccnl_engine.calendar.holiday.models import NationalHoliday
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
+    from italian_payroll_engine.calendar.holiday.models import NationalHoliday
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.sunday_holiday.models import (
+        SundayHolidayPay,
+    )
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = [
     "EASTER",

@@ -15,9 +15,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.fund.health.models import ContractualFund
-from tests.knowledge.ccnl_engine.support import EMPLOYER, regular_period
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.fund.health.models import ContractualFund
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER, regular_period
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 

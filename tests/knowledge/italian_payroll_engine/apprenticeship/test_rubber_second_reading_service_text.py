@@ -16,9 +16,9 @@ SLUG = "gomma-plastica-federazione-gomma-plastica.json"
 
 def test_renewal_reductions_and_old_cohort_are_not_added() -> None:
     """R25 Art. 2 cc. 18-19 pp. 21-22; Art. 70 p. 38."""
-    rows = json.loads((ROOT / "src/ccnl_engine/knowledge/census" / SLUG).read_text())[
-        "requirements"
-    ]
+    rows = json.loads(
+        (ROOT / "src/italian_payroll_engine/knowledge/census" / SLUG).read_text()
+    )["requirements"]
     row = next(item for item in rows if item["id"] == "worker_category_apprentice")
     words = row["remediation"]
     assert "EQF 4/5" in words
@@ -36,11 +36,11 @@ def test_renewal_reductions_and_old_cohort_are_not_added() -> None:
 def test_confirmed_service_and_promotion_do_not_restart_steps() -> None:
     """Base Art. 2 c. 14 p. 22 / R25 c. 12 p. 20; Art. 23 p. 51."""
     agreement = json.loads(
-        (ROOT / "src/ccnl_engine/knowledge/agreement" / SLUG).read_text()
+        (ROOT / "src/italian_payroll_engine/knowledge/agreement" / SLUG).read_text()
     )
-    rows = json.loads((ROOT / "src/ccnl_engine/knowledge/census" / SLUG).read_text())[
-        "requirements"
-    ]
+    rows = json.loads(
+        (ROOT / "src/italian_payroll_engine/knowledge/census" / SLUG).read_text()
+    )["requirements"]
     seniority = next(item for item in rows if item["id"] == "seniority_biennial_levels")
     promotion = next(
         item for item in rows if item["id"] == "seniority_level_change_keeps_matured"

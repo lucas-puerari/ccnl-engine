@@ -15,7 +15,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 _CCNL = load_ccnl("cooperative-consorzi-agricoli")
 _TRANCHES = (date(2024, 4, 1), date(2025, 5, 1), date(2026, 5, 1), date(2027, 2, 1))

@@ -18,7 +18,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -27,10 +27,10 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.errors import InvalidInputError, OutOfScopeError
-from ccnl_engine.events import LeaveBucket
-from ccnl_engine.inputs import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError, OutOfScopeError
+from italian_payroll_engine.events import LeaveBucket
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     LeaveBalance,
     NoPensionFund,
@@ -38,10 +38,10 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _HIRED = date(2026, 1, 1)
 

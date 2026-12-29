@@ -34,7 +34,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -42,8 +42,8 @@ from ccnl_engine import (
     PayrollEngine,
     PeriodFacts,
 )
-from ccnl_engine.events import SicknessEpisode
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import SicknessEpisode
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -53,12 +53,15 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkPattern,
 )
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.federmeccanica_cases import IMPIEGATO, OPERAIO
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import (
+    IMPIEGATO,
+    OPERAIO,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.inputs import WorkerCategory
-    from ccnl_engine.year.results import CompetenceYearResult
+    from italian_payroll_engine.inputs import WorkerCategory
+    from italian_payroll_engine.year.results import CompetenceYearResult
 
 pytestmark = pytest.mark.census("chimica-affini-pmi-unionchimica")
 

@@ -5,10 +5,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.rules import _level_chain
-from ccnl_engine.working_time.hourly.components import components
-from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.rules import _level_chain
+from italian_payroll_engine.working_time.hourly.components import components
+from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
 
 @pytest.mark.census("autorimesse-ic35")

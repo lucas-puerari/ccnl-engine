@@ -13,13 +13,13 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.change.rules import blended_segments
+from italian_payroll_engine.compensation.change.rules import blended_segments
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.compensation.change.rules import MonthSegment
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.change.rules import MonthSegment
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 
 __all__ = ["MonthChains"]
 

@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.apprenticeship.models import ApprenticeshipPercentage
-from ccnl_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.apprenticeship.models import ApprenticeshipPercentage
+from italian_payroll_engine.errors import MissingRequiredFactError
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.apprenticeship.models import ApprenticeshipTrack
-    from ccnl_engine.employment.inputs import Apprentice
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.apprenticeship.models import ApprenticeshipTrack
+    from italian_payroll_engine.employment.inputs import Apprentice
 
 __all__ = ["of_area"]
 

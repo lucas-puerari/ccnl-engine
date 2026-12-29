@@ -30,31 +30,38 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import (
     HolidayWorkEvent,
     NoticeIndemnityEvent,
     OvertimeEvent,
     OvertimeKind,
 )
-from ccnl_engine.inputs import EmploymentPeriod, TerminationCause, WeeklyHours
-from ccnl_engine.ledger.models import AccountKind
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
-from tests.knowledge.ccnl_engine.termination.builders import (
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    TerminationCause,
+    WeeklyHours,
+)
+from italian_payroll_engine.ledger.models import AccountKind
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
+from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     length,
     terminate,
     tfr_quota,
 )
-from tests.knowledge.ccnl_engine.termination.test_commercio_end_of_employment_text import (  # noqa: E501
+from tests.knowledge.italian_payroll_engine.termination.test_commercio_end_of_employment_text import (  # noqa: E501
     interest,
     notice,
     settled,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("studi-professionali-confprofessioni")
 

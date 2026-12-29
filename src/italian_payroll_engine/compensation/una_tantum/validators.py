@@ -17,27 +17,27 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.una_tantum.decisions import CAPABILITY
-from ccnl_engine.compensation.una_tantum.policies import (
+from italian_payroll_engine.compensation.una_tantum.decisions import CAPABILITY
+from italian_payroll_engine.compensation.una_tantum.policies import (
     due_installments,
     exit_cause_missing,
     installment_level,
     level_amount,
 )
-from ccnl_engine.compensation.una_tantum.rules import (
+from italian_payroll_engine.compensation.una_tantum.rules import (
     owed_months,
     reductions_missing,
     subsector_missing,
     una_tantum_events,
 )
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["una_tantum_hire_issue", "una_tantum_issues"]
 

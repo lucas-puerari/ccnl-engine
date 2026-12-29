@@ -2,9 +2,9 @@
 
 from decimal import Decimal
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.working_time.subsector.rules import with_subsector
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
 
 
 def test_wood_home_worker_clause_is_selected_only_for_wood() -> None:

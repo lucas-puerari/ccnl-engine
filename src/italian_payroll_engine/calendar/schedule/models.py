@@ -3,15 +3,17 @@
 A :class:`PayrollSchedule` describes exactly which payroll runs happen during
 a tax year and in what order, including extra months (tredicesima, quattordicesima).
 It is the single source of truth used by :func:`calculate_year` to determine
-how many :class:`~ccnl_engine.run.models.PayrollRun` to compute.
+how many :class:`~italian_payroll_engine.run.models.PayrollRun` to compute.
 
 Three quantities are kept apart because they differ as soon as an extra month
 is fractional (13.5 equivalent months, 14 payslips):
 
-- :class:`~ccnl_engine.extra_month.entitlement.models.ExtraMonthEntitlement`: how many
+- :class:`~italian_payroll_engine.extra_month.entitlement.models.ExtraMonthEntitlement`:
+how many
   months of pay the year grants;
 - :class:`PayrollRunCount`: how many payslips the year issues;
-- :class:`~ccnl_engine.withholding.schedule.models.WithholdingSchedule`: the IRPEF
+- :class:`~italian_payroll_engine.withholding.schedule.models.WithholdingSchedule`: the
+IRPEF
   withholding slots that the annual
   projection and the year-end conguaglio run on: the payments of the tax
   year, a late payment of an earlier competence year included.
@@ -27,12 +29,12 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.run.models import PayrollRun
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.run.models import PayrollRun
 
 if TYPE_CHECKING:
-    from ccnl_engine.calendar.models import WorkCalendar
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.calendar.models import WorkCalendar
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 
 __all__ = ["PayrollRunCount", "PayrollSchedule"]
 
@@ -42,7 +44,8 @@ class PayrollRunCount:
     """Number of payslips issued in a payroll year.
 
     An integer, never derived by truncating an
-    :class:`~ccnl_engine.extra_month.entitlement.models.ExtraMonthEntitlement`: half a
+    :class:`~italian_payroll_engine.extra_month.entitlement.\
+models.ExtraMonthEntitlement`: half a
     quattordicesima is still one payslip.
 
     Attributes:
@@ -65,13 +68,13 @@ class PayrollSchedule:
     """Ordered sequence of payroll runs for one tax year.
 
     The schedule is built once per year and is consumed by
-    :func:`~ccnl_engine.year.tax_year.services.calculate_tax_year`
+    :func:`~italian_payroll_engine.year.tax_year.services.calculate_tax_year`
     to determine how many periods to compute and in what order.
 
     Attributes:
         year: The tax year.
         runs: Ordered tuple of
-            :class:`~ccnl_engine.run.models.PayrollRun`
+            :class:`~italian_payroll_engine.run.models.PayrollRun`
             for this year.  Regular runs appear before extra runs in the month
             in which the extra run is paid.
     """
@@ -100,7 +103,9 @@ class PayrollSchedule:
         """Build a :class:`PayrollSchedule` from a :class:`WorkCalendar`.
 
         Generates twelve regular runs (one per calendar month) plus one extra
-        run per :class:`~ccnl_engine.extra_month.schedule.models.ExtraMonthSchedule` in
+        run per
+        :class:`~italian_payroll_engine.extra_month.schedule.models.ExtraMonthSchedule`
+        in
         the calendar.  The extra run is inserted directly
         after the regular run for its ``payment_month``.  With
         ``employment``, only the runs of months the employment overlaps are

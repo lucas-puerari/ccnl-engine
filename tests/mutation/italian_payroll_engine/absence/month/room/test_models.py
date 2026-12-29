@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.absence.month.room.models import MonthRoom
+from italian_payroll_engine.absence.month.room.models import MonthRoom
 
 _ROOM = MonthRoom(Decimal(2600), Decimal(2500), 1, covered=False)
 

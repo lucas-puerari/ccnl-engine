@@ -39,23 +39,25 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import Employment, PayrollRun, PeriodFacts, PeriodInput
-from ccnl_engine.agreement.cohort.rules import with_cohorts
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.inputs import NoPensionFund, PeriodState, Permanent
-from ccnl_engine.period.input.services import period_request
-from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.sickness.day.models import SickPayRules
-from ccnl_engine.sickness.history import SicknessHistory
-from ccnl_engine.sickness.indemnity.loaders import load_sick_pay_rates
-from ccnl_engine.sickness.models import SicknessEpisode
-from tests.integration.ccnl_engine.irpef.declaration.builders import RENEWAL_WAIVED
-from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
-from tests.knowledge.ccnl_engine.support import EMPLOYER
+from italian_payroll_engine import Employment, PayrollRun, PeriodFacts, PeriodInput
+from italian_payroll_engine.agreement.cohort.rules import with_cohorts
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.inputs import NoPensionFund, PeriodState, Permanent
+from italian_payroll_engine.period.input.services import period_request
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.history import SicknessHistory
+from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from tests.integration.italian_payroll_engine.irpef.declaration.builders import (
+    RENEWAL_WAIVED,
+)
+from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 _CCNL = load_ccnl("commercio-confcommercio")
 _EPISODE = SicknessEpisode("long", date(2026, 1, 1), date(2026, 12, 31))

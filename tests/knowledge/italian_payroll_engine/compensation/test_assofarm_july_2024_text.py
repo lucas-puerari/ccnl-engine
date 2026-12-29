@@ -13,7 +13,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 #: p. 44, "Retribuzione Base al 01.07.2024".
 _TABLE = {

@@ -5,13 +5,13 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import ClassVar, final
 
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.competence.models import EmploymentAccrualState
-from ccnl_engine.balance.termination.models import TerminationState
-from ccnl_engine.calendar.payment.models import PaymentId
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.run.models import PayrollRunId
-from ccnl_engine.validators import require_bool, require_instances
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.termination.models import TerminationState
+from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.run.models import PayrollRunId
+from italian_payroll_engine.validators import require_bool, require_instances
 
 __all__ = ["PeriodState"]
 
@@ -26,7 +26,7 @@ class PeriodState:
     Pass :meth:`zero` for the first run of an employment.  Between runs,
     pass the ``closing_state`` of the previous run.  To open the next tax
     year, pass the closing state of the last run of the year to
-    :func:`~ccnl_engine.year.tax_year.closing.rules.close_tax_year`:
+    :func:`~italian_payroll_engine.year.tax_year.closing.rules.close_tax_year`:
     it restarts :attr:`cash` with its obligations and keeps :attr:`accrual`.
 
     A run that opens without the history of the employment before it (a

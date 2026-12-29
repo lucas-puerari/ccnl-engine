@@ -1,5 +1,5 @@
 # ruff: file-ignore[implicit-namespace-package]
-"""ccnl-engine Pyodide glue: runs in the browser via Pyodide.
+"""italian-payroll-engine Pyodide glue: runs in the browser via Pyodide.
 
 Every public function returns a JSON string, so that values cross the
 Python/JS boundary without type ambiguity (Decimal, date, ...).  The demo
@@ -17,7 +17,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 from urllib.parse import unquote, urlsplit
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     CompetenceYearResult,
     EmployerProfile,
@@ -27,14 +27,14 @@ from ccnl_engine import (
     PeriodFacts,
     engine_version,
 )
-from ccnl_engine.catalog import (
+from italian_payroll_engine.catalog import (
     RulesetKind,
     get_ccnl,
     municipalities,
     regions,
     supported_tax_years,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     Apprentice,
     ContributableHours,
     ContributionHistory,
@@ -45,15 +45,15 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.surtax.jurisdiction.provinces import PROVINCE_REGIONS
-from ccnl_engine.surtax.loaders import load_surtax_rules
-from ccnl_engine.territorial.loaders import load_territorial_tables
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.surtax.jurisdiction.provinces import PROVINCE_REGIONS
+from italian_payroll_engine.surtax.loaders import load_surtax_rules
+from italian_payroll_engine.territorial.loaders import load_territorial_tables
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.surtax.table.models import ComunaleEntry
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine.surtax.table.models import ComunaleEntry
+    from italian_payroll_engine import PeriodResult
 
 #: First day of the cohort the IVS massimale applies to (L. 335/1995 art. 2 c. 18).
 _IVS_COHORT_START = date(1996, 1, 1)
@@ -793,7 +793,7 @@ def scenario_snippet(params_json: str) -> str:
             else []
         ),
         "",
-        "from ccnl_engine import (",
+        "from italian_payroll_engine import (",
         "    CompetenceYearPlan,",
         "    EmployerProfile,",
         "    Employment,",
@@ -801,7 +801,7 @@ def scenario_snippet(params_json: str) -> str:
         "    PayrollEngine,",
         "    PeriodFacts,",
         ")",
-        f"from ccnl_engine.inputs import {', '.join(sorted(inputs))}",
+        f"from italian_payroll_engine.inputs import {', '.join(sorted(inputs))}",
         "",
         "engine = PayrollEngine.bundled()  # simulation: readiness reported, not enforced",
         "year = engine.calculate_competence_year(",

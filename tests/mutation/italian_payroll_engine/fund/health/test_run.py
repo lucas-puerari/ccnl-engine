@@ -9,11 +9,14 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.compensation.renewal_minimum.services import assess_run
-from ccnl_engine.fund.health.services import contractual_funds
-from ccnl_engine.period.context.outcome import services as outcome
-from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, period
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.compensation.renewal_minimum.services import assess_run
+from italian_payroll_engine.fund.health.services import contractual_funds
+from italian_payroll_engine.period.context.outcome import services as outcome
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
+    commercio_l4,
+    period,
+)
 
 
 @pytest.mark.census("commercio-confcommercio")

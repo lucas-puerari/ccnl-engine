@@ -19,15 +19,15 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.inputs import Employment, Permanent
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.fund.health.rules import with_opt_ins
-from ccnl_engine.fund.health.services import FundOutcome
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.inputs import Employment, Permanent
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.fund.health.rules import with_opt_ins
+from italian_payroll_engine.fund.health.services import FundOutcome
 
 if TYPE_CHECKING:
-    from ccnl_engine.fund.health.models import ContractualFund
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.period.context.services import RunContext
 
 _FUNDS = load_ccnl("alimentari-federalimentare").parameters.health_funds
 _FASA = next(f for f in _FUNDS if f.code == "fasa")

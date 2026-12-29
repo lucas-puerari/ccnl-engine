@@ -19,13 +19,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment, PeriodResult
-from ccnl_engine.inputs import CurrentYearTaxFacts, Permanent
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from italian_payroll_engine import Employment, PeriodResult
+from italian_payroll_engine.inputs import CurrentYearTaxFacts, Permanent
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 pytestmark = pytest.mark.legal_scenario
 

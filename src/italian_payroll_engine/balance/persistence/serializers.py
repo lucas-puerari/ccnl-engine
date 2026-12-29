@@ -1,4 +1,6 @@
-"""Persist a :class:`~ccnl_engine.balance.persistence.models.StoredState` as JSON.
+(
+    """Persist a :class:`~italian_payroll_engine.balance.persistence.models."""
+    """StoredState` as JSON.
 
 The public pair of the domain codec.  The text carries the state, its
 schema version, the producer of the state and the schema migrations it went
@@ -19,21 +21,22 @@ applied.  A text of the first envelope, with ``engine_version`` and
 ``bundle_version`` at the top and no producer, is read as a state the
 engine produced with those versions.
 """
+)
 
 from __future__ import annotations
 
 from collections.abc import Callable
 from typing import Any
 
-from ccnl_engine.balance import serializers as state_codec
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.balance.persistence.models import (
+from italian_payroll_engine.balance import serializers as state_codec
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.balance.persistence.models import (
     SchemaMigration,
     StateOrigin,
     StateProducer,
     StoredState,
 )
-from ccnl_engine.version import __version__ as engine_version
+from italian_payroll_engine.version import __version__ as engine_version
 
 __all__ = ["stored_state_from_json", "stored_state_to_json"]
 
@@ -76,9 +79,9 @@ def stored_state_from_json(text: str) -> StoredState:
     engine's version.  A text that is not such JSON, of a schema newer than
     this engine or older than the first one persisted, whose producer or
     migrations are malformed, or that names a type outside the persisted
-    state raises :class:`~ccnl_engine.errors.InvalidInputError`: recompute
+    state raises :class:`~italian_payroll_engine.errors.InvalidInputError`: recompute
     the runs, or import the balances with
-    :class:`~ccnl_engine.balance.opening.provider.services.OpeningBalances`.
+    :class:`~italian_payroll_engine.balance.opening.provider.services.OpeningBalances`.
 
     Returns:
         The stored state, its invariants checked by its constructors.

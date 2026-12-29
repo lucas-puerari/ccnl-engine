@@ -20,25 +20,25 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.contribution.enam.services import enam_stipendio
-from ccnl_engine.inputs import (
+from italian_payroll_engine import Employment
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.contribution.enam.services import enam_stipendio
+from italian_payroll_engine.inputs import (
     FixedTerm,
     NaspiExclusion,
     NoPensionFund,
     Permanent,
     PublicEndOfService,
 )
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.period.context.services import RunContext
 
 pytestmark = pytest.mark.legal_scenario
 

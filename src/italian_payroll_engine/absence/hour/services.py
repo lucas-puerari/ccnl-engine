@@ -4,21 +4,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.part_time.rules import DAY_TAKEN_AS_HORIZONTAL
-from ccnl_engine.absence.policies import (
+from italian_payroll_engine.absence.part_time.rules import DAY_TAKEN_AS_HORIZONTAL
+from italian_payroll_engine.absence.policies import (
     resolve_absence,
     stated_rules,
     verified_rules,
 )
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.inputs import AbsenceEvent
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.absence.inputs import AbsenceEvent
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = ["HOUR_WITHOUT_CLAUSE", "hour_notices"]
 

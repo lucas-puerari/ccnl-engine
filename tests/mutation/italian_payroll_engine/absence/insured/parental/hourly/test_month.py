@@ -8,13 +8,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     HourlyParentalLeaveEvent,
     InpsSicknessBase,
     LeaveHours,
     ParentalLeaveTaken,
 )
-from tests.mutation.ccnl_engine.absence.insured.parental.test_handlers import (
+from tests.mutation.italian_payroll_engine.absence.insured.parental.test_handlers import (  # noqa: E501
     _amounts,
     _run,
 )

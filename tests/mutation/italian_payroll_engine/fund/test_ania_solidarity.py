@@ -14,7 +14,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -22,8 +22,8 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.inputs import Permanent
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.inputs import Permanent
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 pytestmark = pytest.mark.census("assicurazioni-ania")
 

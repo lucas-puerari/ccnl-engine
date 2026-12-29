@@ -6,13 +6,13 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.hourly.base import hour_pay, percentage_due
+from italian_payroll_engine.compensation.hourly.base import hour_pay, percentage_due
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.insured.weather.models import WeatherStopRules
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.absence.insured.weather.models import WeatherStopRules
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["WeatherTerms", "weather_terms"]
 

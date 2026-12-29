@@ -15,12 +15,12 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING, Any
 
-from ccnl_engine import Headcount
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from italian_payroll_engine import Headcount
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
 
 CCNL = "chimica-farmaceutica-federchimica"
 HIRED = date(2025, 1, 1)

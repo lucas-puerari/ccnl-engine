@@ -15,7 +15,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -23,12 +23,12 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.fund.solidarity.coverage import fund_covers
-from ccnl_engine.fund.solidarity.models import select_solidarity_fund
-from ccnl_engine.inputs import (
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.fund.solidarity.coverage import fund_covers
+from italian_payroll_engine.fund.solidarity.models import select_solidarity_fund
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     NoPensionFund,
@@ -38,8 +38,8 @@ from ccnl_engine.inputs import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.fund.solidarity.models import SolidarityFund
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.fund.solidarity.models import SolidarityFund
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _CCNL = load_ccnl("telecomunicazioni-asstel")
 

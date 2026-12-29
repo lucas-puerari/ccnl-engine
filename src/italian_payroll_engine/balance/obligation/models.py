@@ -1,18 +1,19 @@
 """Obligations of the employment that survive the change of tax year.
 
 Unlike the payments and YTD accounts of
-:class:`~ccnl_engine.balance.cash.models.TaxCashState`, which
+:class:`~italian_payroll_engine.balance.cash.models.TaxCashState`, which
 carries them, nothing here restarts on 1 January: an installment
 recovery opened by the conguaglio of year N keeps running on the payslips
 of year N+1 until its last installment (D.L. 3/2020 art. 1 c. 3 for the
 trattamento integrativo, L. 207/2024 art. 1 c. 7 for the somma esente and the ulteriore
 detrazione).  On the last run of the employment the whole residual is
-recovered instead (:meth:`~ccnl_engine.tax_credit.recovery.models.RecoveryPlan.post`),
+recovered instead
+(:meth:`~italian_payroll_engine.tax_credit.recovery.models.RecoveryPlan.post`),
 so no recovery outlives the employment.  The surtax a
 conguaglio of year N determines is withheld the same way on the payslips of
-N+1 (:mod:`~ccnl_engine.surtax.obligation.models`), and so is the
+N+1 (:mod:`~italian_payroll_engine.surtax.obligation.models`), and so is the
 IRPEF of a conguaglio the worker asked in writing to defer
-(:mod:`~ccnl_engine.withholding.deferral.inputs`).  What the payslips
+(:mod:`~italian_payroll_engine.withholding.deferral.inputs`).  What the payslips
 withheld to date under a garnishment or a salary assignment runs on too.
 """
 
@@ -22,22 +23,22 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING, final
 
-from ccnl_engine.tax_credit.recovery.models import RecoveryPlan
-from ccnl_engine.validators import (
+from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
+from italian_payroll_engine.validators import (
     reject,
     require_instance,
     require_int,
 )
-from ccnl_engine.withholding.assistance.inputs import Form730Installment
+from italian_payroll_engine.withholding.assistance.inputs import Form730Installment
 
 if TYPE_CHECKING:
-    from ccnl_engine.personal_withholding.models import WithheldToDate
-    from ccnl_engine.surtax.obligation.models import SurtaxObligation
-    from ccnl_engine.tax_credit.recovery.models import (
+    from italian_payroll_engine.personal_withholding.models import WithheldToDate
+    from italian_payroll_engine.surtax.obligation.models import SurtaxObligation
+    from italian_payroll_engine.tax_credit.recovery.models import (
         InstallmentRun,
         PostedInstallment,
     )
-    from ccnl_engine.withholding.deferral.inputs import (
+    from italian_payroll_engine.withholding.deferral.inputs import (
         DeferredShortfall,
     )
 
@@ -92,7 +93,8 @@ class RecoveryObligation:
     Attributes:
         tax_year: Tax year whose conguaglio found the credit not due.  The
             installments posted in that year enter the ``recovered`` total
-            of its :class:`~ccnl_engine.balance.cash.account.models.CreditAccount`;
+            of its
+            :class:`~italian_payroll_engine.balance.cash.account.models.CreditAccount`;
             those posted in a later year are carried: they are
             deducted on the payslip but belong to no account of the later
             year.
@@ -110,7 +112,7 @@ class RecoveryObligation:
 
         A ``tax_year`` before 2020 or a ``plan.kind`` that is not a key of
         :data:`RECOVERY_RULES` raises
-        :class:`~ccnl_engine.errors.InvalidInputError`.
+        :class:`~italian_payroll_engine.errors.InvalidInputError`.
         """
         feature = "recovery"
         require_int(
@@ -159,9 +161,9 @@ class EmploymentObligations:
             written request, at most one per tax year of the conguaglio.
         personal_withholdings: Amount withheld to date under each
             garnishment or salary assignment, at most one per id
-            (:mod:`~ccnl_engine.personal_withholding.services`).
+            (:mod:`~italian_payroll_engine.personal_withholding.services`).
         form730: Installments of a 730-4 statement still to settle on the
-            payslips (:mod:`~ccnl_engine.withholding.assistance`).
+            payslips (:mod:`~italian_payroll_engine.withholding.assistance`).
     """
 
     recoveries: tuple[RecoveryObligation, ...] = ()

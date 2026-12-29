@@ -17,8 +17,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import OvertimeEvent
-from tests.knowledge.ccnl_engine.chimica_cases import month
+from italian_payroll_engine.events import OvertimeEvent
+from tests.knowledge.italian_payroll_engine.chimica_cases import month
 
 pytestmark = pytest.mark.census("chimica-farmaceutica-federchimica")
 

@@ -20,17 +20,17 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.sickness.cumulation.extended import disability_unpaid
-from ccnl_engine.sickness.cumulation.handlers import cumulation_issues
-from ccnl_engine.sickness.cumulation.results import cumulation_report
-from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment
-from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.sickness.term.rules import SicknessTerms
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.sickness.cumulation.extended import disability_unpaid
+from italian_payroll_engine.sickness.cumulation.handlers import cumulation_issues
+from italian_payroll_engine.sickness.cumulation.results import cumulation_report
+from italian_payroll_engine.sickness.cumulation.rules import CumulativeTreatment
+from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 _START = date(2026, 1, 12)
 _LATE = date(2025, 12, 15)

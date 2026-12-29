@@ -34,9 +34,13 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine import PeriodFacts
-from ccnl_engine.events import NoticeIndemnityEvent, SicknessEpisode, WorkEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import PeriodFacts
+from italian_payroll_engine.events import (
+    NoticeIndemnityEvent,
+    SicknessEpisode,
+    WorkEvent,
+)
+from italian_payroll_engine.inputs import (
     Apprentice,
     ContributableHours,
     EmploymentPeriod,
@@ -44,15 +48,15 @@ from ccnl_engine.inputs import (
     NaspiCase,
     TerminationCause,
 )
-from tests.knowledge.ccnl_engine.fism_cases import (
+from tests.knowledge.italian_payroll_engine.fism_cases import (
     NO_ROLES,
     item,
     school,
 )
-from tests.knowledge.ccnl_engine.termination.builders import decision
+from tests.knowledge.italian_payroll_engine.termination.builders import decision
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("scuole-materne-fism")
 

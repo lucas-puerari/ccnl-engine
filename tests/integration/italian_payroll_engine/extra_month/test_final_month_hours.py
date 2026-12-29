@@ -17,15 +17,19 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentChange,
     EmploymentPeriod,
     NaspiCase,
     TerminationCause,
     WeeklyHours,
 )
-from tests.knowledge.ccnl_engine.builders_configuration import HIRED, commercio_l4, year
-from tests.knowledge.ccnl_engine.paths import four_paths
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
+    HIRED,
+    commercio_l4,
+    year,
+)
+from tests.knowledge.italian_payroll_engine.paths import four_paths
 
 
 @pytest.mark.parametrize(

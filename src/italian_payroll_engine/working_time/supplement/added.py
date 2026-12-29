@@ -12,17 +12,20 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.working_time.hourly.validators import Unstated, reject_underived
-from ccnl_engine.working_time.supplement.bands import band_for
-from ccnl_engine.working_time.supplement.policies import (
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.working_time.hourly.validators import (
+    Unstated,
+    reject_underived,
+)
+from italian_payroll_engine.working_time.supplement.bands import band_for
+from italian_payroll_engine.working_time.supplement.policies import (
     SupplementEvent,
     SupplementPay,
     work_of,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = ["added_supplement"]
 

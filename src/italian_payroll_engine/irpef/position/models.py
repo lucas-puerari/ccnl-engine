@@ -11,8 +11,8 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.family.inputs import FamilyComposition
-    from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
+    from italian_payroll_engine.family.inputs import FamilyComposition
+    from italian_payroll_engine.irpef.other_income.inputs import CurrentYearTaxFacts
 
 __all__ = ["FiscalPosition"]
 

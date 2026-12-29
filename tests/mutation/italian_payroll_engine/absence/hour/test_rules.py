@@ -7,16 +7,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.hour.rules import (
+from italian_payroll_engine.absence.hour.rules import (
     beyond_its_dates,
     days_deducted,
     mean_share,
     over_an_even_day,
     share_on,
 )
-from ccnl_engine.event.facade import AbsenceEvent
-from ccnl_engine.inputs import WorkPattern
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.event.facade import AbsenceEvent
+from italian_payroll_engine.inputs import WorkPattern
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 _EVEN = HourlyTerms()
 

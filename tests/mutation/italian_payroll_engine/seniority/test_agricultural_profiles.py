@@ -7,17 +7,17 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.agreement.validators import _check_category_level_codes
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.comparison.ruleset.rules import _seniority_rules
-from ccnl_engine.compensation.element.rules import _level_chain
-from ccnl_engine.compensation.element.services import _resolve_chain
-from ccnl_engine.employment.fact.roles import roles_issue
-from ccnl_engine.employment.inputs import FixedTerm, Permanent
-from ccnl_engine.seniority.rules import _resolve_seniority_count
+from italian_payroll_engine.agreement.validators import _check_category_level_codes
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.comparison.ruleset.rules import _seniority_rules
+from italian_payroll_engine.compensation.element.rules import _level_chain
+from italian_payroll_engine.compensation.element.services import _resolve_chain
+from italian_payroll_engine.employment.fact.roles import roles_issue
+from italian_payroll_engine.employment.inputs import FixedTerm, Permanent
+from italian_payroll_engine.seniority.rules import _resolve_seniority_count
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _CCNL = load_ccnl("operai-agricoli-florovivaisti")
 _AS_OF = date(2026, 7, 1)

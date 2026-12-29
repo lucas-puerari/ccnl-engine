@@ -12,14 +12,14 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
-from ccnl_engine.surtax.loaders import load_surtax_rules
-from ccnl_engine.surtax.stage.rules import SurtaxOutcome, compute_surtax
-from tests.integration.ccnl_engine.surtax.open_list import open_list
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
+from italian_payroll_engine.surtax.loaders import load_surtax_rules
+from italian_payroll_engine.surtax.stage.rules import SurtaxOutcome, compute_surtax
+from tests.integration.italian_payroll_engine.surtax.open_list import open_list
 
 if TYPE_CHECKING:
-    from ccnl_engine.surtax.models import SurtaxRules
+    from italian_payroll_engine.surtax.models import SurtaxRules
 
 _INCOME = Decimal("21927.83")
 

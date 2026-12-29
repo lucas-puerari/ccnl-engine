@@ -8,20 +8,20 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import AbsenceEvent
-from ccnl_engine.extra_month.days import twenty_sixths
-from ccnl_engine.extra_month.qualification.services import (
+from italian_payroll_engine import Employment
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.extra_month.days import twenty_sixths
+from italian_payroll_engine.extra_month.qualification.services import (
     month_accrual_rule,
     unknown_accrual_days,
 )
-from ccnl_engine.extra_month.unpaid.rules import (
+from italian_payroll_engine.extra_month.unpaid.rules import (
     deducts_unpaid_periods,
     unpaid_days,
     unplaced_days,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,

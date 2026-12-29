@@ -7,14 +7,20 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.apprenticeship.progress.rules import in_second_half, request_half
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.apprentice.inputs import Apprentice, ApprenticeshipProgramme
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import Permanent
+from italian_payroll_engine.apprenticeship.progress.rules import (
+    in_second_half,
+    request_half,
+)
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.apprentice.inputs import (
+    Apprentice,
+    ApprenticeshipProgramme,
+)
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import Permanent
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _COMMERCIO = load_ccnl("commercio-confcommercio")
 

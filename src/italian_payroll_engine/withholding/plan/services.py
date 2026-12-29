@@ -1,7 +1,7 @@
 """Withholding plan of a period: its slots, the pay still to come, per-slot shares.
 
 The IRPEF projection and the year-end conguaglio run on the
-:class:`~ccnl_engine.withholding.schedule.models.WithholdingSchedule`,
+:class:`~italian_payroll_engine.withholding.schedule.models.WithholdingSchedule`,
 one slot per payment of the tax year.  The CCNL ``additional_months``
 parameter is an equivalent-months entitlement (13.5 for Cooperative Sociali)
 and is never used as a slot count.
@@ -13,38 +13,40 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.calendar.payment.models import PaymentId
-from ccnl_engine.calendar.schedule.models import PayrollSchedule
-from ccnl_engine.calendar.services import standard_calendar
-from ccnl_engine.calendar.tax_year.rules import (
+from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.calendar.schedule.models import PayrollSchedule
+from italian_payroll_engine.calendar.services import standard_calendar
+from italian_payroll_engine.calendar.tax_year.rules import (
     LAST_PAYMENT_DAY,
     monthly_payment_date,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.models import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.models import (
     DEFAULT_MONTH_ACCRUAL_RULE,
     ExtraMonthAccrual,
     MonthAccrualRule,
 )
-from ccnl_engine.extra_month.offset.services import offset_fourteenth
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.extra_month.schedule.rules import extra_payment_date
-from ccnl_engine.extra_month.services import run_schedule
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import _apply_extra_month_policy
-from ccnl_engine.withholding.schedule.models import WithholdingSchedule
+from italian_payroll_engine.extra_month.offset.services import offset_fourteenth
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.extra_month.schedule.rules import extra_payment_date
+from italian_payroll_engine.extra_month.services import run_schedule
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import _apply_extra_month_policy
+from italian_payroll_engine.withholding.schedule.models import WithholdingSchedule
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.calendar.models import WorkCalendar
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.employment.fact.inputs import WorkPattern
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.extra_month.offset.models import FourteenthPriorExtraOffset
-    from ccnl_engine.extra_month.parental.services import KindDays
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.run.models import PayrollRunId
-    from ccnl_engine.withholding.schedule.models import WithholdingSlot
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.calendar.models import WorkCalendar
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.employment.fact.inputs import WorkPattern
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.extra_month.offset.models import (
+        FourteenthPriorExtraOffset,
+    )
+    from italian_payroll_engine.extra_month.parental.services import KindDays
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.run.models import PayrollRunId
+    from italian_payroll_engine.withholding.schedule.models import WithholdingSlot
 
 _ZERO = Decimal(0)
 _FEATURE = "withholding_schedule"
@@ -82,7 +84,7 @@ def resolve_withholding_schedule(
 
     A planned payment of another tax year, already paid, or of the run of
     this payment raises
-    :class:`~ccnl_engine.errors.InvalidInputError`.
+    :class:`~italian_payroll_engine.errors.InvalidInputError`.
     """
     if request.withholding_schedule is not None:
         return request.withholding_schedule
@@ -111,7 +113,7 @@ def _projected(
     Returns:
         :func:`standard_payments` after the run of ``payment``, excluding
         extra months payable after the employment ends
-        (:func:`~ccnl_engine.extra_month.schedule.rules.extra_payment_date`).
+        (:func:`~italian_payroll_engine.extra_month.schedule.rules.extra_payment_date`).
     """
     projected = standard_payments(
         calendar,
@@ -152,7 +154,7 @@ def standard_payments(
         exclude: Runs left out: those already paid and the current one.
             An extra month is left out when the extra month of its kind and
             year is, whatever month it was paid in
-            (:attr:`~ccnl_engine.run.models.PayrollRunId.payment_key`).
+            (:attr:`~italian_payroll_engine.run.models.PayrollRunId.payment_key`).
         employment: Employment period; runs of months outside it are left
             out.
         day: Day of the month each projected run is paid on, capped at 28.

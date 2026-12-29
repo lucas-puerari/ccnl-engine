@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.tax_credit.recovery.models import InstallmentRun
-from ccnl_engine.withholding.cap.services import ends_in_year
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.tax_credit.recovery.models import InstallmentRun
+from italian_payroll_engine.withholding.cap.services import ends_in_year
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 
 __all__ = ["installment_run", "settles_tax_year"]
 

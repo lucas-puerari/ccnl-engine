@@ -5,10 +5,10 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.sickness.day.rules import SickDayKind, SickDaySegment
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.sickness.pay.daily_share import with_daily_share
-from ccnl_engine.sickness.term.rules import SicknessTerms
+from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.pay.daily_share import with_daily_share
+from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 _DAY = date(2026, 3, 2)
 _SEGMENT = SickDaySegment(

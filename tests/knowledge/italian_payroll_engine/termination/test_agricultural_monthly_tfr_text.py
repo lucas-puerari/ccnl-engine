@@ -21,20 +21,20 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.employment.fixed_term.inputs import NaspiExclusion
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import TerminationTFREvent, TfrAdvanceEvent
-from ccnl_engine.inputs import EmploymentPeriod, FixedTerm
-from ccnl_engine.ledger.models import AccountKind
-from tests.knowledge.ccnl_engine.employment.agri_builders import (
+from italian_payroll_engine.employment.fixed_term.inputs import NaspiExclusion
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import TerminationTFREvent, TfrAdvanceEvent
+from italian_payroll_engine.inputs import EmploymentPeriod, FixedTerm
+from italian_payroll_engine.ledger.models import AccountKind
+from tests.knowledge.italian_payroll_engine.employment.agri_builders import (
     agri_run,
     otd_run,
     posted,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("operai-agricoli-florovivaisti")
 

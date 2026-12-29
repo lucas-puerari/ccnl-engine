@@ -6,7 +6,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -15,7 +15,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     NoPensionFund,
@@ -29,9 +29,9 @@ from ccnl_engine.inputs import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.inputs import TfrFundBalance
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.inputs import TfrFundBalance
 
 _ENGINE = PayrollEngine.bundled()
 #: Full-time week of each domestic CCNL (art. 14 cc. 1-2).

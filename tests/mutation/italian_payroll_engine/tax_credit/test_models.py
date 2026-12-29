@@ -5,7 +5,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.tax_credit.models import SommaEsenteBand, SommaEsenteRules
+from italian_payroll_engine.tax_credit.models import SommaEsenteBand, SommaEsenteRules
 
 _VALID_BAND_LIST: list[SommaEsenteBand] = [
     SommaEsenteBand(up_to=Decimal(8500), rate=Decimal("0.071")),

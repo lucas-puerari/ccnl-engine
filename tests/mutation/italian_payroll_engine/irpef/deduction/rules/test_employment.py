@@ -17,8 +17,8 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import InvalidInputError, PayrollRun
-from ccnl_engine.inputs import (
+from italian_payroll_engine import InvalidInputError, PayrollRun
+from italian_payroll_engine.inputs import (
     DependentRelationship,
     EmploymentPeriod,
     FamilyComposition,
@@ -27,41 +27,41 @@ from ccnl_engine.inputs import (
     PeriodState,
     Permanent,
 )
-from tests.integration.ccnl_engine.family.builders import (
+from tests.integration.italian_payroll_engine.family.builders import (
     declared_dependent,
 )
-from tests.knowledge.ccnl_engine.family.oracles import (
+from tests.knowledge.italian_payroll_engine.family.oracles import (
     child_deduction,
     spouse_deduction,
 )
-from tests.knowledge.ccnl_engine.irpef.oracles import (
+from tests.knowledge.italian_payroll_engine.irpef.oracles import (
     EMPLOYMENT_DEDUCTION_FLOOR,
     FIXED_TERM_EMPLOYMENT_DEDUCTION_FLOOR,
     employment_deduction,
     gross_irpef,
     net_irpef,
 )
-from tests.knowledge.ccnl_engine.period.builders import (
+from tests.knowledge.italian_payroll_engine.period.builders import (
     CONCIA_D2,
     FACTS,
     competence_year,
     regular_run,
 )
-from tests.knowledge.ccnl_engine.support import COMMERCIO, ENGINE
-from tests.knowledge.ccnl_engine.withholding.oracles import (
+from tests.knowledge.italian_payroll_engine.support import COMMERCIO, ENGINE
+from tests.knowledge.italian_payroll_engine.withholding.oracles import (
     trattamento_integrativo_above_15000,
 )
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine import (
+    from italian_payroll_engine import (
         CompetenceYearResult,
         Employment,
         PeriodFacts,
         PeriodResult,
     )
-    from ccnl_engine.results import CalculationDecision
+    from italian_payroll_engine.results import CalculationDecision
 
 pytestmark = pytest.mark.legal_scenario
 
@@ -375,7 +375,7 @@ def test_trattamento_integrativo_counts_the_family_deductions(
     spouse between 15,000 and 40,000.  On the year's taxable (about 17,200
     EUR at level 7, 19,000 at level 6) art. 12 + art. 13 exceed the gross
     tax, so the credit is their difference capped at 1,200, computed by
-    :func:`~tests.knowledge.ccnl_engine.withholding.oracles.trattamento_integrativo_above_15000`.
+    :func:`~tests.knowledge.italian_payroll_engine.withholding.oracles.trattamento_integrativo_above_15000`.
     """
     employment = replace(
         CONCIA_D2, category=None, ccnl_id=COMMERCIO, level_code=level_code

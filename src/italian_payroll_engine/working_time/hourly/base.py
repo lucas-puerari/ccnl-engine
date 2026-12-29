@@ -6,7 +6,7 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
+from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
 if TYPE_CHECKING:
     from collections.abc import Collection

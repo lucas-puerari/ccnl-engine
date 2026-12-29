@@ -1,6 +1,6 @@
 """Build ``knowledge/manifest.json``, the one index of the knowledge bundle.
 
-Every JSON resource under ``src/ccnl_engine/knowledge`` is listed once, with
+Every JSON resource under ``src/italian_payroll_engine/knowledge`` is listed once, with
 its stable identity, path, dataset, model, validity, ruleset and the name it
 takes in the wheel.  The manifest is derived from the files: the path gives
 the dataset, the year and the scope (``domain/dataset/year/scope.json``,
@@ -21,13 +21,13 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from ccnl_engine.provenance.ruleset.models import source_hash
+from italian_payroll_engine.provenance.ruleset.models import source_hash
 
-KNOWLEDGE_DIR = Path("src/ccnl_engine/knowledge")
+KNOWLEDGE_DIR = Path("src/italian_payroll_engine/knowledge")
 MANIFEST_NAME = "manifest.json"
 SCHEMA_VERSION = 1
 #: Owner of a resource whose file names none.
-DEFAULT_OWNER = "ccnl-engine maintainers"
+DEFAULT_OWNER = "italian-payroll-engine maintainers"
 
 #: Dataset -> (model the loader validates it with, has a year directory).
 DATASETS: dict[str, tuple[str, bool]] = {

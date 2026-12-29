@@ -7,14 +7,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.events import (
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.events import (
     DisciplinaryFineEvent,
     NoticeIndemnityEvent,
     TerminationTFREvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     PersonalWithholding,
     PersonalWithholdingKind,
@@ -24,8 +24,11 @@ from ccnl_engine.inputs import (
     TfrFundBalance,
     WorkerCategory,
 )
-from ccnl_engine.personal_withholding.damage.inputs import DamageClaim
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from italian_payroll_engine.personal_withholding.damage.inputs import DamageClaim
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 _ID = "legno-lapidei-artigianato-confartigianato"

@@ -5,8 +5,8 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.contribution.minimum_base.models import MinimumBaseRule
-from ccnl_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.contribution.minimum_base.models import MinimumBaseRule
+from italian_payroll_engine.employment.category.models import WorkerCategory
 
 #: Circ. INPS 6/2026 par. 1 (58.13 a day) and par. 4 (58.13 x 6/40 = 8.72).
 _RULE = {

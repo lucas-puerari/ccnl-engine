@@ -18,11 +18,14 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.withholding.assistance.inputs import Form730Installment, Form730Kind
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.withholding.assistance.inputs import (
+    Form730Installment,
+    Form730Kind,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.withholding.assistance.inputs import Form730Settlement
+    from italian_payroll_engine.withholding.assistance.inputs import Form730Settlement
 
 __all__ = [
     "INSTALLMENT_RATE",

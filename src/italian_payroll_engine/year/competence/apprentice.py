@@ -12,14 +12,14 @@ from dataclasses import replace
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.apprentice.inputs import Apprentice
-from ccnl_engine.employment.apprentice.rules import on_month
-from ccnl_engine.employment.change.services import in_force_on, terms_day
+from italian_payroll_engine.employment.apprentice.inputs import Apprentice
+from italian_payroll_engine.employment.apprentice.rules import on_month
+from italian_payroll_engine.employment.change.services import in_force_on, terms_day
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.change.services import Timeline
-    from ccnl_engine.employment.inputs import Employment
-    from ccnl_engine.run.models import PayrollRun
+    from italian_payroll_engine.employment.change.services import Timeline
+    from italian_payroll_engine.employment.inputs import Employment
+    from italian_payroll_engine.run.models import PayrollRun
 
 __all__ = ["employment_on", "plan_apprentice"]
 
@@ -49,7 +49,7 @@ def employment_on(
 
     Returns:
         The employment of ``timeline`` with the changes up to
-        :func:`~ccnl_engine.employment.change.services.terms_day`, an
+        :func:`~italian_payroll_engine.employment.change.services.terms_day`, an
         apprentice with the months of ``run`` (:func:`plan_apprentice`).
     """
     return plan_apprentice(in_force_on(timeline, terms_day(run, paid_on)), year, run)

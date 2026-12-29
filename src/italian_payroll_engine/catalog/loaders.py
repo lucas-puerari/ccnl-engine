@@ -8,27 +8,27 @@ from dataclasses import dataclass
 from functools import cache
 from typing import TYPE_CHECKING, Any, NewType
 
-from ccnl_engine.agreement.facade import CCNL
-from ccnl_engine.agreement.validity.models import (
+from italian_payroll_engine.agreement.facade import CCNL
+from italian_payroll_engine.agreement.validity.models import (
     ValidityWindow,
     model_window,
 )
-from ccnl_engine.bundle.loaders import read_resource, resources
-from ccnl_engine.bundle.validators import (
+from italian_payroll_engine.bundle.loaders import read_resource, resources
+from italian_payroll_engine.bundle.validators import (
     verify_provenance_labels,
     verify_ruleset_hash,
 )
-from ccnl_engine.catalog.family.services import of_family
-from ccnl_engine.errors import UnknownCcnlError
-from ccnl_engine.surtax.jurisdiction.types import REGION_CODES
-from ccnl_engine.surtax.loaders import load_surtax_rules
-from ccnl_engine.validators import require_str
+from italian_payroll_engine.catalog.family.services import of_family
+from italian_payroll_engine.errors import UnknownCcnlError
+from italian_payroll_engine.surtax.jurisdiction.types import REGION_CODES
+from italian_payroll_engine.surtax.loaders import load_surtax_rules
+from italian_payroll_engine.validators import require_str
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.provenance.ruleset.models import RulesetReadiness
-    from ccnl_engine.provenance.source.models import SourceDocument
+    from italian_payroll_engine.provenance.ruleset.models import RulesetReadiness
+    from italian_payroll_engine.provenance.source.models import SourceDocument
 
 
 #: Dataset of the CCNL files in the knowledge manifest.
@@ -75,8 +75,9 @@ def load_ccnl(ccnl_id: str) -> CCNL:
 def _verify_payload(payload: dict[str, Any], filename: str) -> None:
     """Verify the ``ruleset.source_hash`` and the provenance labels.
 
-    Delegates to :func:`~ccnl_engine.bundle.validators.verify_ruleset_hash` and
-    :func:`~ccnl_engine.bundle.validators.verify_provenance_labels`.
+    Delegates to :func:`~italian_payroll_engine.bundle.validators.verify_ruleset_hash`
+    and
+    :func:`~italian_payroll_engine.bundle.validators.verify_provenance_labels`.
     """
     verify_ruleset_hash(payload, filename)
     verify_provenance_labels(payload, filename)
@@ -102,7 +103,7 @@ class ContractSummary:
         validity: Dates on which every rule of the CCNL has a value in the
             bundle (pay tables, parameters, work rules), both ends included.
             A run inside it never raises
-            :class:`~ccnl_engine.errors.MissingRuleError`; a
+            :class:`~italian_payroll_engine.errors.MissingRuleError`; a
             run outside it raises that error when it reads a rule not in
             force on its date, and a competence year skips the runs before
             the base salary of the level starts.  ``None`` when no date

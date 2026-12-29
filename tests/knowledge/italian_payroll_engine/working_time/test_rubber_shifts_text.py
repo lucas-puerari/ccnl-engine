@@ -12,11 +12,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.coverage.models import CCNLWorkRules
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.working_time.supplement.models import SupplementBand
-from ccnl_engine.working_time.tfr.models import SupplementTfr
+from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.working_time.supplement.models import SupplementBand
+from italian_payroll_engine.working_time.tfr.models import SupplementTfr
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 

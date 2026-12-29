@@ -17,9 +17,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.period.causes import TerminationCause
-from tests.knowledge.ccnl_engine.termination.builders import (
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.period.causes import TerminationCause
+from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     decision,
     terminate,

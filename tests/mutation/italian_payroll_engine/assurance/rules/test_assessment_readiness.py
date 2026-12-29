@@ -7,20 +7,22 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.assurance.models import BlockerCode
-from ccnl_engine.assurance.policies import EngineMode
-from ccnl_engine.assurance.rules import NO_TRACKED_READINESS, assess
-from ccnl_engine.capability.results import CapabilityReport
-from ccnl_engine.provenance.ruleset.models import RulesetReadiness
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
-from tests.unit.ccnl_engine.provenance.ruleset.builders import (
+from italian_payroll_engine.assurance.models import BlockerCode
+from italian_payroll_engine.assurance.policies import EngineMode
+from italian_payroll_engine.assurance.rules import NO_TRACKED_READINESS, assess
+from italian_payroll_engine.capability.results import CapabilityReport
+from italian_payroll_engine.provenance.ruleset.models import RulesetReadiness
+from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
+from tests.unit.italian_payroll_engine.provenance.ruleset.builders import (
     ccnl_ruleset,
     tax_ruleset,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.assurance.models import ResultAssurance
-    from ccnl_engine.provenance.ruleset.assurance.models import RulesetAssurance
+    from italian_payroll_engine.assurance.models import ResultAssurance
+    from italian_payroll_engine.provenance.ruleset.assurance.models import (
+        RulesetAssurance,
+    )
 
 _SIMULATION = EngineMode.SIMULATION
 _OPERATIONAL = EngineMode.OPERATIONAL

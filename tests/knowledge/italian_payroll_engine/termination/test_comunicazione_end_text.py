@@ -23,9 +23,13 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine.inputs import DismissalGround, TerminationCause, WorkerCategory
-from tests.knowledge.ccnl_engine.comunicazione_cases import CCNL_ID, issues
-from tests.knowledge.ccnl_engine.termination.builders import (
+from italian_payroll_engine.inputs import (
+    DismissalGround,
+    TerminationCause,
+    WorkerCategory,
+)
+from tests.knowledge.italian_payroll_engine.comunicazione_cases import CCNL_ID, issues
+from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     decision,
     length,
@@ -33,7 +37,7 @@ from tests.knowledge.ccnl_engine.termination.builders import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("comunicazione-artigianato-confartigianato")
 

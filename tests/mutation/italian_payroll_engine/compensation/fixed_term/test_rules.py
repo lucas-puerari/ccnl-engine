@@ -15,7 +15,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -23,15 +23,15 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.fixed_term.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.fixed_term.rules import (
     overtime_hours,
     with_fixed_term_pay,
 )
-from ccnl_engine.compensation.fixed_term.tfr.rules import overtime_tfr
-from ccnl_engine.errors import InvalidInputError, OutOfScopeError
-from ccnl_engine.events import OvertimeEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.compensation.fixed_term.tfr.rules import overtime_tfr
+from italian_payroll_engine.errors import InvalidInputError, OutOfScopeError
+from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     FixedTerm,
@@ -41,11 +41,13 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.working_time.tfr.models import SupplementTfr
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import employment_only
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.working_time.tfr.models import SupplementTfr
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
+    employment_only,
+)
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 _CCNL_ID = "operai-agricoli-florovivaisti"
 

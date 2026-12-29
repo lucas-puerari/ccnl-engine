@@ -13,11 +13,18 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.inputs import EmploymentPeriod, TerminationCause, WorkerCategory
-from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    TerminationCause,
+    WorkerCategory,
+)
+from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 pytestmark = pytest.mark.census("vigilanza-privata-assiv")
 

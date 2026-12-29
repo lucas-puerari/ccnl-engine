@@ -7,7 +7,7 @@ from decimal import Decimal
 from pathlib import Path
 
 CENSUS = Path(__file__).resolve().parents[4] / (
-    "src/ccnl_engine/knowledge/census/gomma-plastica-federazione-gomma-plastica.json"
+    "src/italian_payroll_engine/knowledge/census/gomma-plastica-federazione-gomma-plastica.json"
 )
 
 

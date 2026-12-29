@@ -7,24 +7,24 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
-from ccnl_engine.absence.insured.rules import MonthPay
-from ccnl_engine.absence.insured.weather.farm.models import FarmStopRules
-from ccnl_engine.absence.insured.weather.farm.rules import (
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
+from italian_payroll_engine.absence.insured.rules import MonthPay
+from italian_payroll_engine.absence.insured.weather.farm.models import FarmStopRules
+from italian_payroll_engine.absence.insured.weather.farm.rules import (
     contractual_wage,
     day_share,
     days_possible_before,
     farm_pay,
     paid_by_inps,
 )
-from ccnl_engine.absence.insured.weather.inputs import (
+from italian_payroll_engine.absence.insured.weather.inputs import (
     WeatherStopDay,
     WeatherStopEvent,
 )
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.sickness.term.rules import DailyQuota
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.sickness.term.rules import DailyQuota
 
 D = Decimal
 _GUARANTEE = load_insured_absence_rates().wage_guarantee

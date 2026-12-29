@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.fund.health.alternative.rules import element_holder
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.fund.health.alternative.rules import element_holder
 
 if TYPE_CHECKING:
-    from ccnl_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.fund.health.models import ContractualFund
 
 _FUNDS = {
     f.code: f

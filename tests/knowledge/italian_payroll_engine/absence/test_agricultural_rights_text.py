@@ -18,15 +18,18 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.events import (
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.events import (
     AbsenceEvent,
     MaternityLeaveEvent,
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.inputs import IndividualElement, PensionFundEnrolment
-from tests.knowledge.ccnl_engine.employment.agri_builders import agri_run, posted
+from italian_payroll_engine.inputs import IndividualElement, PensionFundEnrolment
+from tests.knowledge.italian_payroll_engine.employment.agri_builders import (
+    agri_run,
+    posted,
+)
 
 pytestmark = pytest.mark.census("operai-agricoli-florovivaisti")
 

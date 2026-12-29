@@ -20,15 +20,18 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import FlexibilityWeekEvent
-from ccnl_engine.leave.flexibility.services import flexibility_premiums, payout_month
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.types import present
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import FlexibilityWeekEvent
+from italian_payroll_engine.leave.flexibility.services import (
+    flexibility_premiums,
+    payout_month,
+)
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.types import present
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = pytest.mark.census("commercio-confcommercio")
 

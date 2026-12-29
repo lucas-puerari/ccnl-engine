@@ -13,17 +13,17 @@ from __future__ import annotations
 from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.absence.month.rules import payable
-from ccnl_engine.absence.policies import applied_rules
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.month.rules import payable
+from italian_payroll_engine.absence.policies import applied_rules
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
     from datetime import date
 
-    from ccnl_engine.absence.inputs import AbsenceEvent
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.absence.inputs import AbsenceEvent
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = ["DAY_HOURS_TAKEN_AS_EVEN", "days_worked", "hours_notices", "own_week"]
 
@@ -97,7 +97,7 @@ def hours_notices(
         The provisional notice, on the first; empty for a full-time worker,
         with the hours stated, up to half of the pay, or when an absence deducts
         daily quotas, which has its own
-        (:mod:`~ccnl_engine.absence.part_time.rules`).
+        (:mod:`~italian_payroll_engine.absence.part_time.rules`).
     """
     first = min(absences)
     rules = applied_rules(absences[first], terms)

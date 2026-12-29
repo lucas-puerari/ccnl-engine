@@ -6,27 +6,27 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.family.services import resolve_family
-from ccnl_engine.irpef.computation.services import (
+from italian_payroll_engine.family.services import resolve_family
+from italian_payroll_engine.irpef.computation.services import (
     TaxResolution,
     compute_tax,
 )
-from ccnl_engine.pay_item.services import _ZERO
-from ccnl_engine.tax_credit.art15.rules import art15_deduction
-from ccnl_engine.tax_credit.trattamento_integrativo.rules import (
+from italian_payroll_engine.pay_item.services import _ZERO
+from italian_payroll_engine.tax_credit.art15.rules import art15_deduction
+from italian_payroll_engine.tax_credit.trattamento_integrativo.rules import (
     increment_reading_open,
 )
-from ccnl_engine.withholding.rules import PayPeriod
+from italian_payroll_engine.withholding.rules import PayPeriod
 
 if TYPE_CHECKING:
-    from ccnl_engine.amount.types import _AmountsInput
-    from ccnl_engine.family.services import RunFamily
-    from ccnl_engine.irpef.taxable.services import _Taxable
+    from italian_payroll_engine.amount.types import _AmountsInput
+    from italian_payroll_engine.family.services import RunFamily
+    from italian_payroll_engine.irpef.taxable.services import _Taxable
 
 
 @dataclass(frozen=True)

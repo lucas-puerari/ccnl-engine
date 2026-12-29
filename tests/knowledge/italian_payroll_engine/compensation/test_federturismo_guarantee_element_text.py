@@ -19,9 +19,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import WeeklyHours
-from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
-from tests.knowledge.ccnl_engine.federturismo_cases import run
+from italian_payroll_engine.inputs import WeeklyHours
+from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
+from tests.knowledge.italian_payroll_engine.federturismo_cases import run
 
 pytestmark = pytest.mark.census("industria-turistica-federturismo")
 

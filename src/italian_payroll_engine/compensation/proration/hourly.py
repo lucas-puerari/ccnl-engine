@@ -6,14 +6,14 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.compensation.proration.duties.models import LevelPay
+    from italian_payroll_engine.compensation.proration.duties.models import LevelPay
 
 __all__ = ["HOURS_UNKNOWN", "PAID_BY_THE_HOUR", "HourlyBasis"]
 

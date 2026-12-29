@@ -8,7 +8,7 @@ Il pacchetto è organizzato per concetti come `sickness`, `contribution` e `irpe
 
 - Dai alla directory il nome del concetto o sottodominio, al file quello del ruolo tecnico. Non usare `<role>_<subject>.py` né `<subject>_<role>.py`: per due file con lo stesso ruolo scendi di un livello, per esempio `contribution/pension_fund/decision/services.py`. La profondità segue il dominio, senza limite.
 - Scegli i nomi dalla sezione "Directory names" del [glossario](../domain/glossary.md). Subito sotto la radice metti solo concetti. Usa lo stesso termine e significato nel codice, nei dati, negli script e nei test.
-- Non iniziare nomi di file con `_`, salvo `src/ccnl_engine/__init__.py` e i marcatori di pacchetto. Ogni directory sorgente ha un `__init__.py` con sola docstring: griffe, usato da mkdocstrings, non carica directory namespace dentro un pacchetto normale. I test non hanno marcatori: pytest li importa dal percorso.
+- Non iniziare nomi di file con `_`, salvo `src/italian_payroll_engine/__init__.py` e i marcatori di pacchetto. Ogni directory sorgente ha un `__init__.py` con sola docstring: griffe, usato da mkdocstrings, non carica directory namespace dentro un pacchetto normale. I test non hanno marcatori: pytest li importa dal percorso.
 - In una directory foglia crea solo i ruoli necessari, senza file vuoti per simmetria.
 - Spostare un modulo non cambia identità persistenti: id degli insiemi di regole (`tax/2026/...`, `inps/2026/...`), valori `ccnl_id` e tag del codec di stato.
 
@@ -16,8 +16,8 @@ Il pacchetto è organizzato per concetti come `sickness`, `contribution` e `irpe
 
 | Tema | Regola |
 |---|---|
-| Radice | `src/ccnl_engine/__init__.py` contiene docstring e riesportazioni pubbliche. |
-| API pubblica | La radice e `ccnl_engine.inputs`, `ccnl_engine.events`, `ccnl_engine.results`, `ccnl_engine.catalog`, `ccnl_engine.repository` mantengono i percorsi fissati da `tests/integration/ccnl_engine/api/test_public_exports.py`. |
+| Radice | `src/italian_payroll_engine/__init__.py` contiene docstring e riesportazioni pubbliche. |
+| API pubblica | La radice e `italian_payroll_engine.inputs`, `italian_payroll_engine.events`, `italian_payroll_engine.results`, `italian_payroll_engine.catalog`, `italian_payroll_engine.repository` mantengono i percorsi fissati da `tests/integration/italian_payroll_engine/api/test_public_exports.py`. |
 | `catalog` | `catalog/__init__.py` espone il namespace pubblico. Solo questo inizializzatore e quello della radice contengono codice. Accanto stanno `loaders`, `models`, `services`. |
 | Moduli di radice | `api`, `inputs`, `results`, `events`, `errors`, `version`, `types`, `validators`; la convalida delle raccolte sta in `collection/validators.py`. |
 | Import profondi | I percorsi sotto i sei moduli pubblici non sono pubblici. Gli spostamenti non hanno shim né alias di deprecazione. |
@@ -26,7 +26,7 @@ Il pacchetto è organizzato per concetti come `sickness`, `contribution` e `irpe
 ## Albero di produzione { #production-tree }
 
 ```text
-src/ccnl_engine/
+src/italian_payroll_engine/
 ├── __init__.py  api.py  inputs.py  events.py  results.py
 ├── errors.py  types.py  validators.py  version.py
 ├── catalog/  collection/
@@ -46,7 +46,7 @@ src/ccnl_engine/
 ├── provenance/  comparison/
 ```
 
-I sottodomini sono le cartelle sotto ogni concetto nell'[albero dei sorgenti](https://github.com/lucas-puerari/ccnl-engine/tree/main/src/ccnl_engine).
+I sottodomini sono le cartelle sotto ogni concetto nell'[albero dei sorgenti](https://github.com/lucas-puerari/italian-payroll-engine/tree/main/src/italian_payroll_engine).
 
 ## Concetti { #concepts }
 
@@ -115,7 +115,7 @@ Ogni modulo di radice (`api.py`, `inputs.py`) è un concetto a sé; `__init__.py
 | `seniority/services.py` | `capability/rule/services.py` | La decisione sugli scatti cita le regole pagabili tramite la stessa ricerca |
 | `version.py` | `bundle/loaders.py` | La versione del bundle combina serie e digest del manifest, letto solo dal loader |
 
-Un modulo in `src/ccnl_engine` non supera 500 righe. `scripts/architecture/baseline.json` è vuoto: nessuna eccezione. `scripts/quality/baseline/check.py` respinge una PR che aggiunge eccezioni o aumenta la lunghezza, salvo giustificazione nel corpo con `allow-growth:`.
+Un modulo in `src/italian_payroll_engine` non supera 500 righe. `scripts/architecture/baseline.json` è vuoto: nessuna eccezione. `scripts/quality/baseline/check.py` respinge una PR che aggiunge eccezioni o aumenta la lunghezza, salvo giustificazione nel corpo con `allow-growth:`.
 
 All'interno del concetto, segui la direzione dei ruoli:
 

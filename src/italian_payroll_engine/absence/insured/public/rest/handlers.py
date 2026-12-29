@@ -13,19 +13,22 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.handlers import _span
-from ccnl_engine.absence.insured.hours.rules import hours_pay
-from ccnl_engine.absence.insured.issue.rules import no_quota
-from ccnl_engine.absence.insured.public.rules import PublicPay
-from ccnl_engine.absence.insured.public.services import post_public_leave, unpriced
-from ccnl_engine.absence.insured.rest.handlers import RESTS, RESTS_UNDERIVED
-from ccnl_engine.decision.models import CalculationIssue
+from italian_payroll_engine.absence.insured.handlers import _span
+from italian_payroll_engine.absence.insured.hours.rules import hours_pay
+from italian_payroll_engine.absence.insured.issue.rules import no_quota
+from italian_payroll_engine.absence.insured.public.rules import PublicPay
+from italian_payroll_engine.absence.insured.public.services import (
+    post_public_leave,
+    unpriced,
+)
+from italian_payroll_engine.absence.insured.rest.handlers import RESTS, RESTS_UNDERIVED
+from italian_payroll_engine.decision.models import CalculationIssue
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.public.rules import PublicPayer
-    from ccnl_engine.absence.insured.rest.inputs import NursingRestEvent
-    from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
+    from italian_payroll_engine.absence.insured.public.rules import PublicPayer
+    from italian_payroll_engine.absence.insured.rest.inputs import NursingRestEvent
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
 
 __all__ = ["handle_public_rest"]
 

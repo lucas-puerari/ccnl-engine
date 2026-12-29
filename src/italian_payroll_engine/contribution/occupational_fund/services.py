@@ -8,15 +8,15 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.results import (
+from italian_payroll_engine.contribution.results import (
     ContributionBreakdown,
     ContributionComponent,
 )
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.amount.types import _AmountsInput
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.amount.types import _AmountsInput
+    from italian_payroll_engine.period.context.services import RunContext
 
 _ZERO = Decimal(0)
 

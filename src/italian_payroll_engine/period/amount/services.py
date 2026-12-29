@@ -6,34 +6,34 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.amount.types import _PeriodAmounts
-from ccnl_engine.contribution.exemption.mothers import with_mother_exemption
-from ccnl_engine.contribution.exemption.social import with_social_relief
-from ccnl_engine.contribution.services import (
+from italian_payroll_engine.amount.types import _PeriodAmounts
+from italian_payroll_engine.contribution.exemption.mothers import with_mother_exemption
+from italian_payroll_engine.contribution.exemption.social import with_social_relief
+from italian_payroll_engine.contribution.services import (
     AGRICULTURAL_ZONE_UNKNOWN,
     CIGS_INDOTTO_UNKNOWN,
     CUAF_EXEMPTION_UNKNOWN,
     FIS_REDUCTION_UNKNOWN,
     run_contributions,
 )
-from ccnl_engine.contribution.tfr.services import tfr_accrual
-from ccnl_engine.decision.rules import pdr_decision
-from ccnl_engine.end_of_service.services import (
+from italian_payroll_engine.contribution.tfr.services import tfr_accrual
+from italian_payroll_engine.decision.rules import pdr_decision
+from italian_payroll_engine.end_of_service.services import (
     end_of_service_issue,
     life_insurance_issue,
 )
-from ccnl_engine.fund.assistance.rules import run_assistance
-from ccnl_engine.irpef.prior.rules import prior_decision
-from ccnl_engine.irpef.services import (
+from italian_payroll_engine.fund.assistance.rules import run_assistance
+from italian_payroll_engine.irpef.prior.rules import prior_decision
+from italian_payroll_engine.irpef.services import (
     trattamento_issues,
     ulteriore_issues,
     withhold_irpef,
 )
-from ccnl_engine.irpef.taxable.services import (
+from italian_payroll_engine.irpef.taxable.services import (
     pdr_split,
     taxable_income,
 )
-from ccnl_engine.pension_fund.services import (
+from italian_payroll_engine.pension_fund.services import (
     CONVENTIONAL_BASE_UNKNOWN,
     ENROLLED_ON_UNKNOWN,
     ERC_UNKNOWN,
@@ -44,25 +44,25 @@ from ccnl_engine.pension_fund.services import (
     extra_deduction_issue,
     run_pension,
 )
-from ccnl_engine.regime.impatriati.issues import IMPATRIATI_CHILD_UNKNOWN
-from ccnl_engine.severance.relief.services import (
+from italian_payroll_engine.regime.impatriati.issues import IMPATRIATI_CHILD_UNKNOWN
+from italian_payroll_engine.severance.relief.services import (
     with_tfr_compensation,
 )
-from ccnl_engine.surtax.rules import run_surtax
-from ccnl_engine.withholding.agent.services import untaxed_amounts
+from italian_payroll_engine.surtax.rules import run_surtax
+from italian_payroll_engine.withholding.agent.services import untaxed_amounts
 
 if TYPE_CHECKING:
-    from ccnl_engine.amount.types import _AmountsInput
-    from ccnl_engine.contribution.results import ContributionBreakdown
-    from ccnl_engine.decision.models import (
+    from italian_payroll_engine.amount.types import _AmountsInput
+    from italian_payroll_engine.contribution.results import ContributionBreakdown
+    from italian_payroll_engine.decision.models import (
         CalculationDecision,
         CalculationIssue,
     )
-    from ccnl_engine.irpef.results import TaxComputation
-    from ccnl_engine.irpef.services import _Irpef
-    from ccnl_engine.irpef.taxable.services import _PdrSplit
-    from ccnl_engine.surtax.rules import RunSurtax
-    from ccnl_engine.tax_credit.recovery.models import RecoveryPlan
+    from italian_payroll_engine.irpef.results import TaxComputation
+    from italian_payroll_engine.irpef.services import _Irpef
+    from italian_payroll_engine.irpef.taxable.services import _PdrSplit
+    from italian_payroll_engine.surtax.rules import RunSurtax
+    from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
 
 
 def _decisions(

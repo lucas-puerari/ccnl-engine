@@ -18,16 +18,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employer.option.rules import option_choice
+from italian_payroll_engine.employer.option.rules import option_choice
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.allowance.models import Allowance
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.employer.option.models import EmployerOption
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.allowance.models import Allowance
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.employer.option.models import EmployerOption
 
 __all__ = ["with_option_elements"]
 

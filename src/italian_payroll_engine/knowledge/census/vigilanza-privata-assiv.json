@@ -11,11 +11,11 @@
         "section": "Art. 85"
       },
       "discriminant": "five_plus_one",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.leave_rules.rota_annual_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.leave_rules.rota_annual_days",
       "calculation": "leave days by rota",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_gpg_ferie_of_the_rota[5+1-25]"
+        "tests/mutation/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_gpg_ferie_of_the_rota[5+1-25]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
       "origin": "text",
@@ -33,11 +33,11 @@
         "section": "Art. 85"
       },
       "discriminant": "five_plus_two_administrative",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.leave_rules.rota_annual_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.leave_rules.rota_annual_days",
       "calculation": "leave days by rota",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_gpg_ferie_of_the_rota[5+2-22]"
+        "tests/mutation/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_gpg_ferie_of_the_rota[5+2-22]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
       "origin": "text",
@@ -55,11 +55,11 @@
         "section": "Art. 85"
       },
       "discriminant": "six_plus_one_plus_one",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.leave_rules.rota_annual_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.leave_rules.rota_annual_days",
       "calculation": "leave days by rota",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_gpg_ferie_of_the_rota[6+1+1-23]"
+        "tests/mutation/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_gpg_ferie_of_the_rota[6+1+1-23]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
       "origin": "text",
@@ -77,12 +77,12 @@
         "section": "Art. 87"
       },
       "discriminant": "termination_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.leave_rules.ferie_accrual",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.leave_rules.ferie_accrual",
       "calculation": "leave termination",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_assiv_ferie_end_text.py::test_ferie_left_at_the_end_of_a_full_month",
-        "tests/knowledge/ccnl_engine/termination/test_assiv_ferie_end_text.py::test_no_month_of_ferie_for_fifteen_days_of_service"
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_ferie_end_text.py::test_ferie_left_at_the_end_of_a_full_month",
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_ferie_end_text.py::test_no_month_of_ferie_for_fifteen_days_of_service"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
       "origin": "text",
@@ -100,14 +100,14 @@
         "section": "Art. 34, produttori/esattori subordinati"
       },
       "discriminant": "commission_producers",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.commission_guarantee",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.commission_guarantee",
       "calculation": "Monthly floor and annual commission floor for extra months and ferie",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_assiv_commission_text.py::test_a_subordinate_producer_receives_the_monthly_minimum",
-        "tests/knowledge/ccnl_engine/variable_pay/test_assiv_commission_text.py::test_producer_extra_month_uses_annual_commissions_or_minimum[thirteenth-1000]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_assiv_commission_text.py::test_producer_extra_month_uses_annual_commissions_or_minimum[fourteenth-1800]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_assiv_commission_text.py::test_producer_ferie_hold_annual_floor_instead_of_fixed_pay"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_assiv_commission_text.py::test_a_subordinate_producer_receives_the_monthly_minimum",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_assiv_commission_text.py::test_producer_extra_month_uses_annual_commissions_or_minimum[thirteenth-1000]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_assiv_commission_text.py::test_producer_extra_month_uses_annual_commissions_or_minimum[fourteenth-1800]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_assiv_commission_text.py::test_producer_ferie_hold_annual_floor_instead_of_fixed_pay"
       ],
       "remediation": "The caller supplies annual commissions divided by the months of service (up to 12) as CommissionFacts.year_average; other annual windows not checked.",
       "origin": "text",
@@ -125,17 +125,17 @@
         "section": "Art. 106; accordo integrativo 16 febbraio 2024, tabella"
       },
       "discriminant": "gpg_levels_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#levels[*].base_salary",
       "calculation": "base salary by level",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_the_2026_tranches_at_each_level[6-1293.87-1350.44]",
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_the_2026_tranches_at_each_level[5-1393.87-1450.44]",
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_the_2026_tranches_at_each_level[4-1468.88-1528.88]",
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_the_2026_tranches_at_each_level[3-1651.31-1723.31]",
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_the_2026_tranches_at_each_level[2-1860.38-1946.09]",
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_the_2026_tranches_at_each_level[1-1992.60-2086.89]",
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_the_2026_tranches_at_each_level[Q-2319.03-2434.74]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_gpg_pay_text.py::test_the_2026_tranches_at_each_level[6-1293.87-1350.44]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_gpg_pay_text.py::test_the_2026_tranches_at_each_level[5-1393.87-1450.44]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_gpg_pay_text.py::test_the_2026_tranches_at_each_level[4-1468.88-1528.88]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_gpg_pay_text.py::test_the_2026_tranches_at_each_level[3-1651.31-1723.31]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_gpg_pay_text.py::test_the_2026_tranches_at_each_level[2-1860.38-1946.09]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_gpg_pay_text.py::test_the_2026_tranches_at_each_level[1-1992.60-2086.89]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_gpg_pay_text.py::test_the_2026_tranches_at_each_level[Q-2319.03-2434.74]"
       ],
       "remediation": "Recheck the 2024 table and 2013 parameters when amended",
       "origin": "text",
@@ -153,11 +153,11 @@
         "section": "Art. 31, chiarimento a verbale"
       },
       "discriminant": "legacy_ad_personam",
-      "rule": "src/ccnl_engine/inputs.py#Employment.individual_elements",
+      "rule": "src/italian_payroll_engine/inputs.py#Employment.individual_elements",
       "calculation": "Employer states the already matured and indexed individual amount using IndividualElement(code='assegno_ad_personam'); it enters the monthly and extra-month pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_legacy_personal_text.py::test_a_declared_legacy_element_enters_normal_and_extra_pay[classification-gap]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_legacy_personal_text.py::test_a_declared_legacy_element_enters_normal_and_extra_pay[classification-gap]"
       ],
       "remediation": "2013 art. 31, PDF p. 41: \"Gli importi degli ad personam di cui al presente articolo, seguiranno la dinamica dei futuri aumenti contrattuali\". The employer must supply the already indexed personal amount: neither the old classification table nor individual history is in the signed texts.",
       "origin": "text",
@@ -175,11 +175,11 @@
         "section": "Art. 56 c. 3"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters",
       "calculation": "monthly pay prorating",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_a_half_time_guard_gets_half_the_minimum"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_gpg_pay_text.py::test_a_half_time_guard_gets_half_the_minimum"
       ],
       "remediation": "Recheck the linked test against the cited clause when the text changes.",
       "origin": "text",
@@ -197,17 +197,17 @@
         "section": "VIGILANZA PRIVATA, Paga Conglobata 01/06/23, p. 38; 2024 replacement p. 2"
       },
       "discriminant": "renewal_minimum_before_all_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.renewals",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.renewals",
       "calculation": "Five-percent substitute tax on the level-specific increase against the last signed pre-renewal minimum",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[6-1108.06-242.38-12.12]",
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[5-1261.87-188.57-9.43]",
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[4-1328.88-200.00-10.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[3-1483.31-240.00-12.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[2-1660.38-285.71-14.29]",
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[1-1772.60-314.29-15.71]",
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[Q-2049.03-385.71-19.29]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[6-1108.06-242.38-12.12]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[5-1261.87-188.57-9.43]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[4-1328.88-200.00-10.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[3-1483.31-240.00-12.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[2-1660.38-285.71-14.29]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[1-1772.60-314.29-15.71]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[Q-2049.03-385.71-19.29]"
       ],
       "remediation": "Recheck the signed 2023 p. 38 baseline and the 2024 p. 2 replacement when amended.",
       "origin": "text",
@@ -225,11 +225,11 @@
         "section": "Art. 110"
       },
       "discriminant": "third_element_pre_1996",
-      "rule": "src/ccnl_engine/inputs.py#Employment.individual_elements",
+      "rule": "src/italian_payroll_engine/inputs.py#Employment.individual_elements",
       "calculation": "Employer states the surviving capped amount using IndividualElement(code='terzo_elemento'); it enters normal and extra-month pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_legacy_personal_text.py::test_a_declared_legacy_element_enters_normal_and_extra_pay[third-element]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_legacy_personal_text.py::test_a_declared_legacy_element_enters_normal_and_extra_pay[third-element]"
       ],
       "remediation": "2013 art. 110, PDF p. 76: \"ove esistenti, e fino ad un massimo di 20,66 Euro sono trasformati in assegno ad personam da corrispondersi esclusivamente al personale in forza alla data del 31 dicembre 1995.\" Employer verifies cohort and amount before supplying the individual element; this test uses EUR 20.66.",
       "origin": "text",
@@ -247,11 +247,11 @@
         "section": "2023 Permessi decesso"
       },
       "discriminant": "three_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.16",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.16",
       "calculation": "Full monthly wage on a paid day; no unpaid AbsenceEvent after caller verifies eligibility.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_family_civic_text.py::test_a_paid_day_keeps_the_month_whole[bereavement]"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_paid_family_civic_text.py::test_a_paid_day_keeps_the_month_whole[bereavement]"
       ],
       "remediation": "Recheck the signed clause and paid-day scenario if entitlement changes.",
       "origin": "text",
@@ -269,11 +269,11 @@
         "section": "2023 Articolo 3"
       },
       "discriminant": "employer_default",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.health_funds[0]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.health_funds[0]",
       "calculation": "Monthly contribution or worker replacement, as stated in the signed 2023 renewal",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_assiv_funds_text.py::test_bilateral_default_pays_the_worker"
+        "tests/knowledge/italian_payroll_engine/fund/test_assiv_funds_text.py::test_bilateral_default_pays_the_worker"
       ],
       "remediation": "Check the cited signed replacement article when it changes",
       "origin": "text",
@@ -291,11 +291,11 @@
         "section": "2023 Articolo 3"
       },
       "discriminant": "employer_employee",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.health_funds[0]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.health_funds[0]",
       "calculation": "Monthly contribution or worker replacement, as stated in the signed 2023 renewal",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_assiv_funds_text.py::test_bilateral_and_contractual_assistance_shares"
+        "tests/knowledge/italian_payroll_engine/fund/test_assiv_funds_text.py::test_bilateral_and_contractual_assistance_shares"
       ],
       "remediation": "Check the cited signed replacement article when it changes",
       "origin": "text",
@@ -313,11 +313,11 @@
         "section": "2023 Permessi sangue"
       },
       "discriminant": "day",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.17",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.17",
       "calculation": "Full monthly wage on a paid day; no unpaid AbsenceEvent after caller verifies eligibility.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_family_civic_text.py::test_a_paid_day_keeps_the_month_whole[blood]"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_paid_family_civic_text.py::test_a_paid_day_keeps_the_month_whole[blood]"
       ],
       "remediation": "Recheck the signed clause and paid-day scenario if entitlement changes.",
       "origin": "text",
@@ -335,11 +335,11 @@
         "section": "Art. 74"
       },
       "discriminant": "paid_ten_minutes",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.38",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.38",
       "calculation": "paid ten-minute break retained in monthly wage; interrupted break earns ten minutes of compensatory rest within 30 days",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_assiv_paid_break_text.py::test_a_shift_break_is_paid_without_reducing_the_month"
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_paid_break_text.py::test_a_shift_break_is_paid_without_reducing_the_month"
       ],
       "remediation": "The caller schedules recovery of a break interrupted by service within 30 days; this does not change the wage.",
       "origin": "text",
@@ -381,7 +381,7 @@
       "calculation": "Caller verifies hospitalization, cancels the booked ferie day and enters unpaid child sickness instead; one April level-4 day saves one ferie but deducts EUR 56.50 pay.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_assiv_child_hospital_ferie_text.py::test_a_child_in_hospital_preserves_the_booked_ferie_day"
+        "tests/knowledge/italian_payroll_engine/leave/test_assiv_child_hospital_ferie_text.py::test_a_child_in_hospital_preserves_the_booked_ferie_day"
       ],
       "remediation": "2013 art. 132 p. 93: caller certifies admission; 2023 p. 42 replaces child illness pay and accrual, not the hospital/ferie interruption condition.",
       "origin": "text",
@@ -399,11 +399,11 @@
         "section": "2023 Congedo malattia figlio"
       },
       "discriminant": "unpaid",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules.reasons",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules.reasons",
       "calculation": "Unpaid absence excludes ferie, extra months and TFR",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_child_sickness_text.py::test_a_month_caring_for_a_sick_child_excludes_deferred_pay"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_child_sickness_text.py::test_a_month_caring_for_a_sick_child_excludes_deferred_pay"
       ],
       "remediation": "Recheck the linked test against the cited clause when the text changes",
       "origin": "text",
@@ -421,11 +421,11 @@
         "section": "2023 Assunzione del personale (1)-(3), PDF p. 19"
       },
       "discriminant": "exit",
-      "rule": "src/ccnl_engine/employment/period/causes.py#NaspiCase.CONTRACTOR_CHANGE; Employment.individual_elements",
+      "rule": "src/italian_payroll_engine/employment/period/causes.py#NaspiCase.CONTRACTOR_CHANGE; Employment.individual_elements",
       "calculation": "The caller states a contractor change without a notice-indemnity event and passes retained personal EUR 40 monthly to the successor; April level 4 pays EUR 1508.88.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_assiv_contractor_exit_text.py::test_contract_change_has_no_outgoing_notice_and_retains_personal_pay"
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_contractor_exit_text.py::test_contract_change_has_no_outgoing_notice_and_retains_personal_pay"
       ],
       "remediation": "2023 p. 19: caller checks contractor transfer and retained personal pay; no notice event on outgoing exit; inherited steps covered separately.",
       "origin": "text",
@@ -463,11 +463,11 @@
         "section": "2023 Articolo 6"
       },
       "discriminant": "employer_employee",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.health_funds[1]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.health_funds[1]",
       "calculation": "Monthly contribution or worker replacement, as stated in the signed 2023 renewal",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_assiv_funds_text.py::test_bilateral_and_contractual_assistance_shares"
+        "tests/knowledge/italian_payroll_engine/fund/test_assiv_funds_text.py::test_bilateral_and_contractual_assistance_shares"
       ],
       "remediation": "Check the cited signed replacement article when it changes",
       "origin": "text",
@@ -489,7 +489,7 @@
       "calculation": "OvertimeEvent(kind=DAILY_REST_LATE_RECOVERY, hours=late recovered hours): 40% of normal hourly wage per hour, premium only.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_assiv_daily_rest_late_text.py::test_two_late_hours_pay_forty_percent_only"
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_daily_rest_late_text.py::test_two_late_hours_pay_forty_percent_only"
       ],
       "remediation": "Caller supplies OvertimeEvent.kind=DAILY_REST_LATE_RECOVERY only for hours recovered after day 30; test covers two hours, not the 12 yearly occurrences cap.",
       "origin": "text",
@@ -507,11 +507,11 @@
         "section": "2023 testi condivisi, Art. Congedi e permessi handicap"
       },
       "discriminant": "hourly_daily",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.26",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.26",
       "calculation": "Keep normal pay for two authorised hours (one under six daily hours) or three days monthly for the disabled worker; caller verifies the choice.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[disabled-worker-hourly]"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[disabled-worker-hourly]"
       ],
       "remediation": "Recheck the signed clause and paid-time scenario if eligibility changes.",
       "origin": "text",
@@ -529,11 +529,11 @@
         "section": "2023 Permessi handicap"
       },
       "discriminant": "three_days_monthly",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.25",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.25",
       "calculation": "Keep normal pay for up to three authorised monthly disability-care leave days; statutory INPS financing and eligibility checked upstream.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[disabled-relative]"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[disabled-relative]"
       ],
       "remediation": "Recheck the signed clause and paid-time scenario if eligibility changes.",
       "origin": "text",
@@ -551,11 +551,11 @@
         "section": "Art. 102"
       },
       "discriminant": "four_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.fine_caps",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.fine_caps",
       "calculation": "Four hourly shares maximum fine or up to six unpaid suspension days",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_discipline_text.py::test_four_hours_cap_the_fine[over-cap]"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_discipline_text.py::test_four_hours_cap_the_fine[over-cap]"
       ],
       "remediation": "Recheck the signed disciplinary clause if changed",
       "origin": "text",
@@ -573,11 +573,11 @@
         "section": "Art. 102"
       },
       "discriminant": "six_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules",
       "calculation": "Four hourly shares maximum fine or up to six unpaid suspension days",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_discipline_text.py::test_six_days_are_the_maximum_disciplinary_suspension"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_discipline_text.py::test_six_days_are_the_maximum_disciplinary_suspension"
       ],
       "remediation": "Recheck the signed disciplinary clause if changed",
       "origin": "text",
@@ -595,11 +595,11 @@
         "section": "2023 Congedo per tossicodipendenza"
       },
       "discriminant": "family_unpaid_three_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.32",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.32",
       "calculation": "unpaid absence with worker-favourable deferred accrual",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_rehabilitation_text.py::test_family_rehabilitation_month_is_unpaid_but_keeps_deferred_accrual"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_rehabilitation_text.py::test_family_rehabilitation_month_is_unpaid_but_keeps_deferred_accrual"
       ],
       "remediation": "Caller verifies certification and the non-repeatable three-month limit; revisit deferred accrual if an authoritative text resolves the silence.",
       "origin": "text",
@@ -617,11 +617,11 @@
         "section": "2023 Art. ... - Permessi sindacali non retribuiti (3), PDF p. 5"
       },
       "discriminant": "unpaid",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.36",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.36",
       "calculation": "unpaid elected office day with continued deferred accrual",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_elected_office_text.py::test_elected_office_leave_deducts_pay_but_preserves_extra_months"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_elected_office_text.py::test_elected_office_leave_deducts_pay_but_preserves_extra_months"
       ],
       "remediation": "Caller must verify election, duration and entitlement before stating the named absence.",
       "origin": "text",
@@ -639,11 +639,11 @@
         "section": "2023 Permessi elezioni"
       },
       "discriminant": "days_worked",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.19",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.19",
       "calculation": "Full monthly wage on a paid day; no unpaid AbsenceEvent after caller verifies eligibility.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_family_civic_text.py::test_a_paid_day_keeps_the_month_whole[election]"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_paid_family_civic_text.py::test_a_paid_day_keeps_the_month_whole[election]"
       ],
       "remediation": "Recheck the signed clause and paid-day scenario if entitlement changes.",
       "origin": "text",
@@ -661,11 +661,11 @@
         "section": "Art. 117"
       },
       "discriminant": "gpg_normal_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.additional_months",
       "calculation": "additional monthly pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_the_fourteenth_pays_the_normal_month"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_gpg_pay_text.py::test_the_fourteenth_pays_the_normal_month"
       ],
       "remediation": "Recheck the linked test against the cited clause when the text changes.",
       "origin": "text",
@@ -683,11 +683,11 @@
         "section": "Art. 31 tabella B"
       },
       "discriminant": "airport_xray",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.daily_presence_allowances",
-      "calculation": "src/ccnl_engine/compensation/presence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.daily_presence_allowances",
+      "calculation": "src/italian_payroll_engine/compensation/presence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_functions_text.py::test_a_daily_function_is_paid[RADIOGENO-2.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_functions_text.py::test_a_daily_function_is_paid[RADIOGENO-2.00]"
       ],
       "remediation": "Compared against 2013 art. 31 table B p. 40; day count and role required.",
       "origin": "text",
@@ -705,11 +705,11 @@
         "section": "Art. 31 tabella B"
       },
       "discriminant": "control_room",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.daily_presence_allowances",
-      "calculation": "src/ccnl_engine/compensation/presence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.daily_presence_allowances",
+      "calculation": "src/italian_payroll_engine/compensation/presence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_functions_text.py::test_a_daily_function_is_paid[CENTRALE_BC-4.50]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_functions_text.py::test_a_daily_function_is_paid[CENTRALE_BC-4.50]"
       ],
       "remediation": "Compared against 2013 art. 31 table B p. 40; day count and role required.",
       "origin": "text",
@@ -727,11 +727,11 @@
         "section": "Art. 31 tabella B"
       },
       "discriminant": "coordinator",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.daily_presence_allowances",
-      "calculation": "src/ccnl_engine/compensation/presence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.daily_presence_allowances",
+      "calculation": "src/italian_payroll_engine/compensation/presence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_functions_text.py::test_a_daily_function_is_paid[COORDINAMENTO-3.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_functions_text.py::test_a_daily_function_is_paid[COORDINAMENTO-3.00]"
       ],
       "remediation": "Compared against 2013 art. 31 table B p. 40; day count and role required.",
       "origin": "text",
@@ -749,11 +749,11 @@
         "section": "Art. 31 tabella B"
       },
       "discriminant": "escort_lead",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.task_allowances",
       "calculation": "Actual head-escort service hours times EUR 0.50",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_escort_text.py::test_eight_head_escort_hours_pay_four_euros"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_escort_text.py::test_eight_head_escort_hours_pay_four_euros"
       ],
       "remediation": "Recheck the signed art. 31 table B when amended.",
       "origin": "text",
@@ -771,11 +771,11 @@
         "section": "2023 Congedi violenza"
       },
       "discriminant": "extension_ninety_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.insured_absence.gender_violence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.insured_absence.gender_violence",
       "calculation": "protected leave indemnity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_violence_text.py::test_the_two_ninety_day_spans[90-absence_integration_item-amount1]"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_violence_text.py::test_the_two_ninety_day_spans[90-absence_integration_item-amount1]"
       ],
       "remediation": "Recheck the signed 2023 p. 28 against the test when amended.",
       "origin": "text",
@@ -793,11 +793,11 @@
         "section": "2023 Congedi violenza"
       },
       "discriminant": "first_ninety_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.insured_absence.gender_violence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.insured_absence.gender_violence",
       "calculation": "protected leave indemnity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_violence_text.py::test_the_two_ninety_day_spans[0-maternity_item-amount0]"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_violence_text.py::test_the_two_ninety_day_spans[0-maternity_item-amount0]"
       ],
       "remediation": "Recheck the signed 2023 p. 28 against the test when amended.",
       "origin": "text",
@@ -815,13 +815,13 @@
         "section": "GPG, PDF p. 2; 2013 art. 31, PDF p. 39"
       },
       "discriminant": "gpg_level_6_or_5",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#levels.6.transition_after_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#levels.6.transition_after_months",
       "calculation": "Promote from 6 to 5 and from 5 to 4 on the first of the month after 18 months in level.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_level_progression_text.py::test_the_guard_advances_after_eighteen_months[sixth-promoted]",
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_level_progression_text.py::test_the_guard_advances_after_eighteen_months[fifth-promoted]",
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_level_progression_text.py::test_protected_pre_2013_junior_cohort_cannot_be_advanced_by_new_rule"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_level_progression_text.py::test_the_guard_advances_after_eighteen_months[sixth-promoted]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_level_progression_text.py::test_the_guard_advances_after_eighteen_months[fifth-promoted]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_level_progression_text.py::test_protected_pre_2013_junior_cohort_cannot_be_advanced_by_new_rule"
       ],
       "remediation": "2013 art. 31 p. 39 protects workers in service on 8 April 2013; prior terms absent. Reject junior auto-promotion; caller verifies grade.",
       "origin": "text",
@@ -879,11 +879,11 @@
         "section": "Art. 120"
       },
       "discriminant": "unpaid_suspension_180_calendar_days",
-      "rule": "src/ccnl_engine/inputs.py#PeriodFacts.events",
+      "rule": "src/italian_payroll_engine/inputs.py#PeriodFacts.events",
       "calculation": "Caller declares employer-elected unpaid absence; after 180 calendar days the employer may choose termination without notice unless local agreement changes the term",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_licence_loss_text.py::test_a_month_of_employer_elected_licence_suspension_is_unpaid"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_licence_loss_text.py::test_a_month_of_employer_elected_licence_suspension_is_unpaid"
       ],
       "remediation": "2013 art. 120, PDF p. 82: \"il datore di lavoro potrà sospendere dal servizio e dalla retribuzione il lavoratore\"; \"Trascorso un periodo di 180 giorni di calendario ... potrà risolvere il rapporto di lavoro per tale motivo senza preavviso o indennità sostitutiva. Diversi termini potranno essere concordati in sede locale.\" Optional end and local term are employer facts, not an automatic payroll event; caller declares the end when exercised.",
       "origin": "text",
@@ -901,11 +901,11 @@
         "section": "2023 Congedo matrimonio"
       },
       "discriminant": "fifteen_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.20",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.20",
       "calculation": "Full monthly wage on a paid day; no unpaid AbsenceEvent after caller verifies eligibility.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_family_civic_text.py::test_a_paid_day_keeps_the_month_whole[marriage]"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_paid_family_civic_text.py::test_a_paid_day_keeps_the_month_whole[marriage]"
       ],
       "remediation": "Recheck the signed clause and paid-day scenario if entitlement changes.",
       "origin": "text",
@@ -923,11 +923,11 @@
         "section": "2023 Permessi midollo"
       },
       "discriminant": "recovery",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.18",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.18",
       "calculation": "Full monthly wage on a paid day; no unpaid AbsenceEvent after caller verifies eligibility.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_family_civic_text.py::test_a_paid_day_keeps_the_month_whole[marrow]"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_paid_family_civic_text.py::test_a_paid_day_keeps_the_month_whole[marrow]"
       ],
       "remediation": "Recheck the signed clause and paid-day scenario if entitlement changes.",
       "origin": "text",
@@ -945,11 +945,11 @@
         "section": "2023 testi condivisi, Art. Festività"
       },
       "discriminant": "holiday_integration",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.insured_absence.maternity.holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.insured_absence.maternity.holiday",
       "calculation": "Employer tops up listed holidays inside maternity or parental leave to 100% of daily actual pay net of INPS indemnity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_maternity_text.py::test_a_month_with_two_maternity_holidays_has_the_daily_top_up"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_maternity_text.py::test_a_month_with_two_maternity_holidays_has_the_daily_top_up"
       ],
       "remediation": "Signed renewal 2023 p. 41: \"per le festività cadenti nel periodo di congedo di maternità e congedo parentale, il genitore ha diritto a un'indennità integrativa di quella a carico dell’INPS ... in modo da raggiungere complessivamente il cento per cento della quota giornaliera della retribuzione di fatto\". Two April holidays yield EUR 21.60 extra at level 4; 4 October is not in the closed contractual holiday list.",
       "origin": "text",
@@ -967,11 +967,11 @@
         "section": "2023 Congedo maternità"
       },
       "discriminant": "net_full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.insured_absence.maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.insured_absence.maternity",
       "calculation": "Five calendar months, INPS advance and net full-pay floor",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_maternity_text.py::test_a_month_of_compulsory_maternity_with_inps_above_net_pay"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_maternity_text.py::test_a_month_of_compulsory_maternity_with_inps_above_net_pay"
       ],
       "remediation": "Recheck the signed renewal if its maternity article changes",
       "origin": "text",
@@ -989,7 +989,7 @@
         "section": "Art. 137 - Richiamo alle armi - Servizio civile, PDF p. 96"
       },
       "discriminant": "previous_agreement",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.29",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.29",
       "calculation": "No historical compulsory military service event in 2026",
       "state": "not_applicable",
       "scenarios": [],
@@ -1009,11 +1009,11 @@
         "section": "Art. 108 tabella"
       },
       "discriminant": "fixed_watch_count_room",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.supplement_bands[NOTTE_FIXED_WATCH_COUNT_ROOM]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.supplement_bands[NOTTE_FIXED_WATCH_COUNT_ROOM]",
       "calculation": "night shift by service",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_assiv.py::test_each_night_pays_the_allowance_of_its_service[fixed_watch_count_room-3-12.54]"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_assiv.py::test_each_night_pays_the_allowance_of_its_service[fixed_watch_count_room-3-12.54]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
       "origin": "text",
@@ -1031,11 +1031,11 @@
         "section": "Art. 108, tabella"
       },
       "discriminant": "road_zone_escort",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.supplement_bands[NOTTE_ROAD_ZONE_ESCORT]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.supplement_bands[NOTTE_ROAD_ZONE_ESCORT]",
       "calculation": "night shift by service",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_assiv.py::test_each_night_pays_the_allowance_of_its_service[road_zone_escort-2-11.22]"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_assiv.py::test_each_night_pays_the_allowance_of_its_service[road_zone_escort-2-11.22]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
       "origin": "text",
@@ -1053,12 +1053,12 @@
         "section": "2023 Riposi giornalieri"
       },
       "discriminant": "first_year",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.27",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.27",
       "calculation": "Advance the INPS full-pay indemnity for authorised first-year daily nursing rests, offsetting wage deduction.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_nursing_rests_text.py::test_first_year_daily_rests_are_advanced_at_whole_pay",
-        "tests/knowledge/ccnl_engine/absence/test_assiv_nursing_rests_text.py::test_a_four_hour_shift_has_only_one_paid_nursing_rest_hour"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_nursing_rests_text.py::test_first_year_daily_rests_are_advanced_at_whole_pay",
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_nursing_rests_text.py::test_a_four_hour_shift_has_only_one_paid_nursing_rest_hour"
       ],
       "remediation": "Recheck the signed renewal and the ten-hour advance test if the rest changes.",
       "origin": "text",
@@ -1096,13 +1096,13 @@
         "section": "UNA TANTUM GPG; one-off 2 December 2024, clauses 2-6"
       },
       "discriminant": "GPG employed 30 May 2023; instalments September 2023, 2024 and 2025",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.una_tantum",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.una_tantum",
       "calculation": "September 2025 full signed tranche when employed on 30 May 2023 and in payment month; weekly hours prorate part time.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_one_off_text.py::test_eligible_worker_receives_the_third_tranche[4-130]",
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_one_off_text.py::test_eligible_worker_receives_the_third_tranche[Q-250.71]",
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_one_off_text.py::test_part_timer_and_later_hire"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_one_off_text.py::test_eligible_worker_receives_the_third_tranche[4-130]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_one_off_text.py::test_eligible_worker_receives_the_third_tranche[Q-250.71]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_one_off_text.py::test_part_timer_and_later_hire"
       ],
       "remediation": "Contractor-transfer exits from October 2024 to September 2025 need the outgoing firm to pay its pro-rata EUR 130 share at exit; not tested.",
       "origin": "text",
@@ -1120,11 +1120,11 @@
         "section": "Art. 116 e"
       },
       "discriminant": "holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.overtime_bands[OT_FESTIVO]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.overtime_bands[OT_FESTIVO]",
       "calculation": "hourly overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_assiv.py::test_overtime_takes_the_band_of_art_116[holiday-OT_FESTIVO-1.40]"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_assiv.py::test_overtime_takes_the_band_of_art_116[holiday-OT_FESTIVO-1.40]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
       "origin": "text",
@@ -1142,11 +1142,11 @@
         "section": "Art. 116 d"
       },
       "discriminant": "rest_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.overtime_bands[OT_RIPOSO]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.overtime_bands[OT_RIPOSO]",
       "calculation": "hourly overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_assiv.py::test_overtime_takes_the_band_of_art_116[rest_day-OT_RIPOSO-1.35]"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_assiv.py::test_overtime_takes_the_band_of_art_116[rest_day-OT_RIPOSO-1.35]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
       "origin": "text",
@@ -1164,11 +1164,11 @@
         "section": "Art. 80"
       },
       "discriminant": "union_data_noncompliance",
-      "rule": "src/ccnl_engine/working_time/inputs.py#OvertimeEvent.multiplier",
+      "rule": "src/italian_payroll_engine/working_time/inputs.py#OvertimeEvent.multiplier",
       "calculation": "Caller verifies noncompliance for 30 days and states multiplier=1.50 on each overtime event instead of the ordinary CCNL band",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_assiv_union_overtime_text.py::test_union_data_noncompliance_replaces_the_overtime_premium"
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_union_overtime_text.py::test_union_data_noncompliance_replaces_the_overtime_premium"
       ],
       "remediation": "2013 art. 80, PDF p. 59: \"della normale maggiorazione prevista dal CCNL, quella del 50% su tutte le ore di straordinario effettuate.\" The union request and missed deadline are employer facts. Two level-4 hours pay EUR 25.47 rather than EUR 22.08, a gain of EUR 3.39.",
       "origin": "text",
@@ -1186,12 +1186,12 @@
         "section": "Art. 116 c"
       },
       "discriminant": "weekday",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]",
       "calculation": "hourly overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_assiv.py::test_overtime_takes_the_band_of_art_116[weekday-OT_DIURNO-1.30]",
-        "tests/knowledge/ccnl_engine/working_time/test_assiv_section_boundary_text.py::test_a_gpg_hour_does_not_inherit_the_sf_overtime_rate"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_assiv.py::test_overtime_takes_the_band_of_art_116[weekday-OT_DIURNO-1.30]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_section_boundary_text.py::test_a_gpg_hour_does_not_inherit_the_sf_overtime_rate"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
       "origin": "text",
@@ -1209,12 +1209,12 @@
         "section": "Art. 84 B"
       },
       "discriminant": "administrative",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.leave_rules.permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.leave_rules.permits",
       "calculation": "Employment.roles selects amministrativo: nine days in ex_festivita, no ROL; January pays unused days.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_assiv_permits_text.py::test_one_month_of_permits_on_exit[administrative]",
-        "tests/knowledge/ccnl_engine/leave/test_assiv_permits_text.py::test_last_years_days_are_paid_with_january"
+        "tests/knowledge/italian_payroll_engine/leave/test_assiv_permits_text.py::test_one_month_of_permits_on_exit[administrative]",
+        "tests/knowledge/italian_payroll_engine/leave/test_assiv_permits_text.py::test_last_years_days_are_paid_with_january"
       ],
       "remediation": "Employment.roles must state amministrativo; a worker with 39 or fewer weekly hours needs the art. 84 C locally applied difference.",
       "origin": "text",
@@ -1232,11 +1232,11 @@
         "section": "Art. 121"
       },
       "discriminant": "court_witness",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.22",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.22",
       "calculation": "Treat qualifying service-related testimony as paid working time; the caller checks eligibility and sends no unpaid absence.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[court-witness]"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[court-witness]"
       ],
       "remediation": "Recheck the signed clause and paid-time scenario if eligibility changes.",
       "origin": "text",
@@ -1254,13 +1254,13 @@
         "section": "Arts. 76, 84"
       },
       "discriminant": "gpg_five_plus_one",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.leave_rules.permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.leave_rules.permits",
       "calculation": "Employment.roles selects gpg_5_1: six ex-holiday and seven GPG days, otherwise six plus six; January pays unused days.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_assiv_permits_text.py::test_one_month_of_permits_on_exit[guard-5-plus-1]",
-        "tests/knowledge/ccnl_engine/leave/test_assiv_permits_text.py::test_one_month_of_permits_on_exit[guard-other]",
-        "tests/knowledge/ccnl_engine/leave/test_assiv_permits_text.py::test_last_years_days_are_paid_with_january"
+        "tests/knowledge/italian_payroll_engine/leave/test_assiv_permits_text.py::test_one_month_of_permits_on_exit[guard-5-plus-1]",
+        "tests/knowledge/italian_payroll_engine/leave/test_assiv_permits_text.py::test_one_month_of_permits_on_exit[guard-other]",
+        "tests/knowledge/italian_payroll_engine/leave/test_assiv_permits_text.py::test_last_years_days_are_paid_with_january"
       ],
       "remediation": "Employment.roles must state gpg_5_1 for the seventh day; 39-hour local rota adjustment of art. 84 C is not tested.",
       "origin": "text",
@@ -1278,11 +1278,11 @@
         "section": "2023 Congedo parentale, (1)(d) and second (4), PDF p. 41"
       },
       "discriminant": "adoption_fostering",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.parental_leave_accrual",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.parental_leave_accrual",
       "calculation": "The caller supplies the adoptive or fostering parent and the arrival date; parental leave keeps 25/12 ferie days and both extra months per full April 2026 month.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_adoption_accrual_text.py::test_adoptive_parents_keep_leave_and_both_extra_months"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_adoption_accrual_text.py::test_adoptive_parents_keep_leave_and_both_extra_months"
       ],
       "remediation": "2023 p. 41 contradictory (4): worker-favourable full ratei EUR 244.81 at level 4 per month; caller validates adoption and legal limits.",
       "origin": "text",
@@ -1300,11 +1300,11 @@
         "section": "2023 Congedo parentale"
       },
       "discriminant": "hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.parental_hourly",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.parental_hourly",
       "calculation": "Eight hours over two half-days deduct EUR 67.93 and pay EUR 45.70 INPS on the stated base; caller supplies parental_base_pay and prior leave eligibility.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_parental_text.py::test_two_half_days_of_parental_leave"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_parental_text.py::test_two_half_days_of_parental_leave"
       ],
       "remediation": "Minimum four hours and accrued deferred months remain secondary limits; DECLARED READING preserves accrual, EUR 244.81 for one level-4 month. The caller must state parental_base_pay, protection_ended_on and local_hourly_agreement for a definitive statutory payment.",
       "origin": "text",
@@ -1322,11 +1322,11 @@
         "section": "Art. 59"
       },
       "discriminant": "changed_schedule",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.overtime_bands",
       "calculation": "20% of normal hourly wage for all hours moved under a signed elastic placement agreement",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_assiv_elastic_placement_text.py::test_four_shifted_hours_receive_twenty_percent_of_normal_hour"
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_elastic_placement_text.py::test_four_shifted_hours_receive_twenty_percent_of_normal_hour"
       ],
       "remediation": "Recheck the linked test against art. 59 when the agreement changes",
       "origin": "text",
@@ -1344,11 +1344,11 @@
         "section": "2023 Congedo paternità"
       },
       "discriminant": "ten_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.28",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.28",
       "calculation": "ten working days of mandatory paternity leave, statutory INPS indemnity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_paternity_text.py::test_ten_working_days_of_paternity_leave"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_paternity_text.py::test_ten_working_days_of_paternity_leave"
       ],
       "remediation": "Recheck the signed 2023 p. 40-41 and the linked scenario when the text changes",
       "origin": "text",
@@ -1366,11 +1366,11 @@
         "section": "Art. 125"
       },
       "discriminant": "AbsenceEvent.no_pay_due and AbsenceEvent.suspends_accrual; caller states event and eligibility",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules",
       "calculation": "Deduct the month of wages; suspend additional-month and leave accrual only when the text excludes seniority.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_unpaid_extensions_text.py::test_an_unpaid_month_and_its_accrual[post-comporto]"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_unpaid_extensions_text.py::test_an_unpaid_month_and_its_accrual[post-comporto]"
       ],
       "remediation": "The six-month limit and periodic certification are caller-verified; this test prices one full April month only.",
       "origin": "text",
@@ -1388,11 +1388,11 @@
         "section": "Art. 102, PDF p. 72"
       },
       "discriminant": "paid",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.37",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.37",
       "calculation": "retain normal pay during precautionary suspension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_precautionary_text.py::test_precautionary_suspension_retains_pay"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_precautionary_text.py::test_precautionary_suspension_retains_pay"
       ],
       "remediation": "Caller verifies the absence is precautionary, not a disciplinary sanction.",
       "origin": "text",
@@ -1410,11 +1410,11 @@
         "section": "Art. 129 n. 6"
       },
       "discriminant": "paid_visits",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.24",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.24",
       "calculation": "Keep ordinary wage for documented prenatal visits during working hours, without an unpaid absence.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[prenatal-visit]"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[prenatal-visit]"
       ],
       "remediation": "Recheck the signed clause and paid-time scenario if eligibility changes.",
       "origin": "text",
@@ -1432,12 +1432,12 @@
         "section": "Art. 108, tabella"
       },
       "discriminant": "administrative",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.daily_presence_allowances[PRESENZA_AMMINISTRATIVA]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.daily_presence_allowances[PRESENZA_AMMINISTRATIVA]",
       "calculation": "0.63 euros per administrative presence day",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_presence_text.py::test_administrative_presence_for_ten_days",
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_presence_text.py::test_no_administrative_presence_without_qualifying_days"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_presence_text.py::test_administrative_presence_for_ten_days",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_presence_text.py::test_no_administrative_presence_without_qualifying_days"
       ],
       "remediation": "Verified against art. 108, PDF p. 75: \"Indennità presenza (giornaliera) Euro 0,63\".",
       "origin": "text",
@@ -1455,11 +1455,11 @@
         "section": "Art. 111, PDF p. 77"
       },
       "discriminant": "GPG promotion; employer states date, level and personal amount",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.seniority_increments.on_promotion",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.seniority_increments.on_promotion",
       "calculation": "Pay the new minimum plus frozen pre-promotion scatti and any personal excess stated in Employment.individual_elements.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/seniority/test_assiv_promotion_text.py::test_old_steps_hold_until_the_first_new_step"
+        "tests/knowledge/italian_payroll_engine/seniority/test_assiv_promotion_text.py::test_old_steps_hold_until_the_first_new_step"
       ],
       "remediation": "Earlier steps stay fixed until next step; test does not check the six-step ceiling for an imported balance.",
       "origin": "text",
@@ -1477,11 +1477,11 @@
         "section": "Art. 32, PDF pp. 41-42"
       },
       "discriminant": "GPG promotion; employer states date, level and personal amount",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#levels.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#levels.base_salary",
       "calculation": "Pay the new minimum plus frozen pre-promotion scatti and any personal excess stated in Employment.individual_elements.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/seniority/test_assiv_promotion_text.py::test_the_excess_of_actual_pay_over_the_new_minimum_is_kept"
+        "tests/knowledge/italian_payroll_engine/seniority/test_assiv_promotion_text.py::test_the_excess_of_actual_pay_over_the_new_minimum_is_kept"
       ],
       "remediation": "Caller states the promotion date and new level after three continuous months; exceptions for absent-worker replacement are caller verified.",
       "origin": "text",
@@ -1499,7 +1499,7 @@
         "section": "Congedi violenza, PDF p. 28"
       },
       "discriminant": "protected_transfer_no_lump_sum",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.30",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.30",
       "calculation": "",
       "state": "not_applicable",
       "scenarios": [],
@@ -1519,11 +1519,11 @@
         "section": "Art. 108, tabella"
       },
       "discriminant": "fixed_watch_count_room",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.daily_presence_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.daily_presence_allowances",
       "calculation": "EUR 0.65 per actual day on caller-stated role rischio_fisso",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_risk_text.py::test_ten_days_of_risk[rischio_fisso-RISCHIO_FISSO-0.65-6.50]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_risk_text.py::test_ten_days_of_risk[rischio_fisso-RISCHIO_FISSO-0.65-6.50]"
       ],
       "remediation": "Verify the actual risk assignment and noncumulation; the caller states the role.",
       "origin": "text",
@@ -1541,11 +1541,11 @@
         "section": "Art. 108, tabella"
       },
       "discriminant": "road_zone_escort",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.daily_presence_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.daily_presence_allowances",
       "calculation": "EUR 3.12 per actual day on caller-stated role rischio_strada",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_risk_text.py::test_ten_days_of_risk[rischio_strada-RISCHIO_STRADA-3.12-31.20]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_risk_text.py::test_ten_days_of_risk[rischio_strada-RISCHIO_STRADA-3.12-31.20]"
       ],
       "remediation": "Verify the actual risk assignment and noncumulation; the caller states the role.",
       "origin": "text",
@@ -1563,11 +1563,11 @@
         "section": "Art. 68 - Norme e documentazione per l'assunzione, PDF p. 52"
       },
       "discriminant": "actual_first_service",
-      "rule": "src/ccnl_engine/employment/period/inputs.py#EmploymentPeriod.started_on",
+      "rule": "src/italian_payroll_engine/employment/period/inputs.py#EmploymentPeriod.started_on",
       "calculation": "The caller states the first actual day of service in employment_period.started_on, not the formal hire date; 15/30 April days pay EUR 734.44 at level 4.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_first_service_text.py::test_a_guard_waiting_for_a_licence_starts_pay_on_first_service"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_first_service_text.py::test_a_guard_waiting_for_a_licence_starts_pay_on_first_service"
       ],
       "remediation": "Art. 68 p. 52: the caller verifies the guard's first actual service date; no wages or contractual tenure before that date (EUR 734.44 for 15/30 April days).",
       "origin": "text",
@@ -1585,11 +1585,11 @@
         "section": "Art. 27 c. 4"
       },
       "discriminant": "change_of_contract",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.seniority_increments",
       "calculation": "Retain conventional tenure for up to six triennial scatti while the employment period starts with the incoming employer",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_contractor_seniority_text.py::test_old_contractors_steps_survive_the_new_hire"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_contractor_seniority_text.py::test_old_contractors_steps_survive_the_new_hire"
       ],
       "remediation": "Keep conventional step tenure distinct from actual hire at the incoming employer for TFR; art. 27 c. 4, PDF p. 30.",
       "origin": "text",
@@ -1607,11 +1607,11 @@
         "section": "Art. 111 norma transitoria"
       },
       "discriminant": "legacy_2013_cohort",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.seniority_increments",
       "calculation": "Pre-2013 hire at six steps receives the revalued level-4 maximum: 6 times EUR 21.13; employer supplies any atypical historical residual as an individual element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_a_pre_2013_hire_at_the_six_step_maximum"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_gpg_pay_text.py::test_a_pre_2013_hire_at_the_six_step_maximum"
       ],
       "remediation": "2013 art. 111, PDF p. 77: \"In occasione del nuovo scatto, l’importo degli scatti già maturati è ricalcolato in base ai valori indicati nel comma precedente senza liquidazione di arretrati\"; \"Fermo restando che il tetto massimo degli scatti è la risultante del valore unitario relativo ad ogni livello moltiplicato per il numero degli stessi (sei)\". Any fraction arising from older lower ceilings must be stated by employer; the six-step ceiling is paid.",
       "origin": "text",
@@ -1629,11 +1629,11 @@
         "section": "Art. 111 table"
       },
       "discriminant": "six_steps_by_level",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.seniority_increments",
       "calculation": "seniority increments",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_six_triennial_steps_at_most[hired1-6]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_gpg_pay_text.py::test_six_triennial_steps_at_most[hired1-6]"
       ],
       "remediation": "Recheck the linked test against the cited clause when the text changes.",
       "origin": "text",
@@ -1651,11 +1651,11 @@
         "section": "Art. 124"
       },
       "discriminant": "net_180_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.sickness_rules",
       "calculation": "sickness daily integration",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_sickness_pays_the_full_net_pay_for_180_days[vigilanza-privata-assiv]"
+        "tests/mutation/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_sickness_pays_the_full_net_pay_for_180_days[vigilanza-privata-assiv]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
       "origin": "text",
@@ -1673,11 +1673,11 @@
         "section": "Art. 125"
       },
       "discriminant": "ordinary_comporto_240_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.sickness_rules",
       "calculation": "240 calendar-year days of job preservation, 180 paid days",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_comporto_text.py::test_ordinary_comporto_outlasts_the_paid_period"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_comporto_text.py::test_ordinary_comporto_outlasts_the_paid_period"
       ],
       "remediation": "Recheck the linked test against the cited clause when the text changes",
       "origin": "text",
@@ -1699,8 +1699,8 @@
       "calculation": "240 calendar-year days; 300 for one certified episode when certified before day 240; no extension of 180 paid days.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_single_episode_text.py::test_a_timely_certificate_extends_job_preservation_not_pay",
-        "tests/knowledge/ccnl_engine/absence/test_assiv_single_episode_text.py::test_a_second_illness_keeps_the_240_day_limit"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_single_episode_text.py::test_a_timely_certificate_extends_job_preservation_not_pay",
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_single_episode_text.py::test_a_second_illness_keeps_the_240_day_limit"
       ],
       "remediation": "Caller must state SicknessEpisode.same_episode_certified_on before day 240; day 301 is outside preservation; 180 paid days unchanged.",
       "origin": "text",
@@ -1718,11 +1718,11 @@
         "section": "Art. 93"
       },
       "discriminant": "exam_six_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.study_permits.exam_preparation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.study_permits.exam_preparation",
       "calculation": "Paid study hours with individual entitlement cap",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_assiv_study_text.py::test_paid_study_hours[exam_preparation]"
+        "tests/knowledge/italian_payroll_engine/leave/test_assiv_study_text.py::test_paid_study_hours[exam_preparation]"
       ],
       "remediation": "Employer verifies available pool, course duration and probation before entering the event.",
       "origin": "text",
@@ -1740,11 +1740,11 @@
         "section": "Art. 92"
       },
       "discriminant": "triennial_150_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.study_permits.right_to_study",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.study_permits.right_to_study",
       "calculation": "Paid study hours with individual entitlement cap; employer-wide pool, simultaneous attendance and course length checked by employer",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_assiv_study_text.py::test_paid_study_hours[right_to_study]"
+        "tests/knowledge/italian_payroll_engine/leave/test_assiv_study_text.py::test_paid_study_hours[right_to_study]"
       ],
       "remediation": "2013 art. 92, PDF p. 64: individual 150 hours per three years are paid by the existing study permit input. Employer must check the ten-hour-per-employee annual pool, two-percent concurrent attendance and course eligibility before submitting hours; these secondary limits do not change the pay of an eligible hour.",
       "origin": "text",
@@ -1766,7 +1766,7 @@
       "calculation": "Level 4 April 2026: 1,468.88 / 26 = EUR 56.50 for Easter Monday within three days of ferie.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_assiv_ferie_holiday_text.py::test_easter_monday_inside_ferie_adds_one_daily_quota"
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_ferie_holiday_text.py::test_easter_monday_inside_ferie_adds_one_daily_quota"
       ],
       "remediation": "Art. 85 p. 61: EUR 56.50 tested for April 2026. A ferie span started in a prior month and crossing a holiday in this month needs a new leave event.",
       "origin": "text",
@@ -1784,11 +1784,11 @@
         "section": "Art. 89; art. 116 a"
       },
       "discriminant": "holiday_ordinary_work",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_2]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_2]",
       "calculation": "holiday ordinary work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_ordinary_holiday_hours_pay_the_thirty_five_percent_premium"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_gpg_pay_text.py::test_ordinary_holiday_hours_pay_the_thirty_five_percent_premium"
       ],
       "remediation": "Recheck the signed clause and its payroll test after amendments",
       "origin": "text",
@@ -1806,11 +1806,11 @@
         "section": "Art. 89 c. 2"
       },
       "discriminant": "holiday_rest_overlap",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.sunday_holidays",
       "calculation": "holiday rest-day pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_the_holiday_on_the_weekly_rest_day_pays_one_daily_quota"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_gpg_pay_text.py::test_the_holiday_on_the_weekly_rest_day_pays_one_daily_quota"
       ],
       "remediation": "Recheck the linked test against the cited clause when the text changes.",
       "origin": "text",
@@ -1828,11 +1828,11 @@
         "section": "Art. 73"
       },
       "discriminant": "rest_day_recovered",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.supplement_bands[GPG_RIPOSO_SETTIMANALE]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.supplement_bands[GPG_RIPOSO_SETTIMANALE]",
       "calculation": "daily rest premium",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_assiv_sf_rest_day.py::test_gpg_rest_day_daily_quota[recovered-GPG_RIPOSO_SETTIMANALE-16.37]"
+        "tests/mutation/italian_payroll_engine/working_time/test_assiv_sf_rest_day.py::test_gpg_rest_day_daily_quota[recovered-GPG_RIPOSO_SETTIMANALE-16.37]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
       "origin": "text",
@@ -1850,11 +1850,11 @@
         "section": "Art. 73"
       },
       "discriminant": "rest_day_recovered_late",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.supplement_bands[GPG_RIPOSO_SETTIMANALE_OLTRE_7]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.supplement_bands[GPG_RIPOSO_SETTIMANALE_OLTRE_7]",
       "calculation": "daily rest premium",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_assiv_sf_rest_day.py::test_gpg_rest_day_daily_quota[recovered_after_seven_days-GPG_RIPOSO_SETTIMANALE_OLTRE_7-21.83]"
+        "tests/mutation/italian_payroll_engine/working_time/test_assiv_sf_rest_day.py::test_gpg_rest_day_daily_quota[recovered_after_seven_days-GPG_RIPOSO_SETTIMANALE_OLTRE_7-21.83]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
       "origin": "text",
@@ -1872,11 +1872,11 @@
         "section": "Art. 108 c. 3"
       },
       "discriminant": "sunday_hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_3]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_3]",
       "calculation": "Sunday hourly EUR 0.71",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_sunday_hours_pay_the_printed_hourly_allowance"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_gpg_pay_text.py::test_sunday_hours_pay_the_printed_hourly_allowance"
       ],
       "remediation": "Recheck the linked test against the cited clause when the text changes.",
       "origin": "text",
@@ -1894,11 +1894,11 @@
         "section": "Art. 61"
       },
       "discriminant": "beyond_120_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.overtime_bands",
       "calculation": "With OvertimeEvent.yearly_overtime_hours_before=120, pay 38% plus an extra 50% of hourly pay; caller must state the prior hours.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_assiv_supplementary_text.py::test_two_hours_after_the_yearly_120"
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_supplementary_text.py::test_two_hours_after_the_yearly_120"
       ],
       "remediation": "Check the caller supplied yearly overtime hours and the optional 38% settlement election.",
       "origin": "text",
@@ -1936,11 +1936,11 @@
         "section": "Art. 61"
       },
       "discriminant": "up_to_120_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.overtime_bands[OT_SUPPLEMENTARE]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.overtime_bands[OT_SUPPLEMENTARE]",
       "calculation": "Immediate 38% settlement of supplementary-hour accruals, through annual hour 120",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_assiv_supplementary_text.py::test_two_supplementary_hours_with_immediate_settlement"
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_supplementary_text.py::test_two_supplementary_hours_with_immediate_settlement"
       ],
       "remediation": "Immediate settlement only; see supplemental_work_deferred_accruals for the other option.",
       "origin": "text",
@@ -1958,11 +1958,11 @@
         "section": "2023 Assistenza sanitaria"
       },
       "discriminant": "employer_default",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.health_funds[2]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.health_funds[2]",
       "calculation": "Monthly contribution or worker replacement, as stated in the signed 2023 renewal",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_assiv_funds_text.py::test_fasiv_default_pays_thirty_even_to_part_timer"
+        "tests/knowledge/italian_payroll_engine/fund/test_assiv_funds_text.py::test_fasiv_default_pays_thirty_even_to_part_timer"
       ],
       "remediation": "Check the cited signed replacement article when it changes",
       "origin": "text",
@@ -1980,11 +1980,11 @@
         "section": "2023 Assistenza sanitaria"
       },
       "discriminant": "full_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.health_funds[2]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.health_funds[2]",
       "calculation": "Monthly contribution or worker replacement, as stated in the signed 2023 renewal",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_assiv_funds_text.py::test_fasiv_full_and_part_time[False-10.00]"
+        "tests/knowledge/italian_payroll_engine/fund/test_assiv_funds_text.py::test_fasiv_full_and_part_time[False-10.00]"
       ],
       "remediation": "Check the cited signed replacement article when it changes",
       "origin": "text",
@@ -2002,11 +2002,11 @@
         "section": "2023 Assistenza sanitaria"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.health_funds[2]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.health_funds[2]",
       "calculation": "Monthly contribution or worker replacement, as stated in the signed 2023 renewal",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_assiv_funds_text.py::test_fasiv_full_and_part_time[True-7.00]"
+        "tests/knowledge/italian_payroll_engine/fund/test_assiv_funds_text.py::test_fasiv_full_and_part_time[True-7.00]"
       ],
       "remediation": "Check the cited signed replacement article when it changes",
       "origin": "text",
@@ -2024,11 +2024,11 @@
         "section": "Art. 33"
       },
       "discriminant": "quadri_quas",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.health_funds",
       "calculation": "annual QuAS fund employer and employee shares for level Q",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_assiv_quas_text.py::test_quadri_quas_is_not_fasiv"
+        "tests/knowledge/italian_payroll_engine/fund/test_assiv_quas_text.py::test_quadri_quas_is_not_fasiv"
       ],
       "remediation": "Recheck art. 33 PDF p. 43 and the 2023 exclusion of Quadri from FASIV when the text changes",
       "origin": "text",
@@ -2046,13 +2046,13 @@
         "section": "2023 Previdenza Integrativa"
       },
       "discriminant": "voluntary",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.employer_funds",
       "calculation": "PensionFundEnrolment chooses the fund, enrolment date, worker rate and TFR share; both 0.5% TFR-base contributions and the first fee.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_assiv_pension_text.py::test_enrolled_worker_pays_both_shares_and_joining_fee[FONTE]",
-        "tests/knowledge/ccnl_engine/fund/test_assiv_pension_text.py::test_enrolled_worker_pays_both_shares_and_joining_fee[PREVIDENZA_COOPERATIVA]",
-        "tests/knowledge/ccnl_engine/fund/test_assiv_pension_text.py::test_no_election_does_not_infer_a_worker_contribution"
+        "tests/knowledge/italian_payroll_engine/fund/test_assiv_pension_text.py::test_enrolled_worker_pays_both_shares_and_joining_fee[FONTE]",
+        "tests/knowledge/italian_payroll_engine/fund/test_assiv_pension_text.py::test_enrolled_worker_pays_both_shares_and_joining_fee[PREVIDENZA_COOPERATIVA]",
+        "tests/knowledge/italian_payroll_engine/fund/test_assiv_pension_text.py::test_no_election_does_not_infer_a_worker_contribution"
       ],
       "remediation": "The caller supplies 3.45% or 6.91% TFR transfer in PensionFundEnrolment; enrolment fee and 0.5% rates have no stated end date.",
       "origin": "text",
@@ -2070,11 +2070,11 @@
         "section": "Art. 138 - Recesso, p. 96"
       },
       "discriminant": "dismissal_no_notice",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.21",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.21",
       "calculation": "Notice indemnity EUR 0 for dismissal for just cause.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_assiv_notice_text.py::test_a_dismissal_for_just_cause_has_no_notice_indemnity"
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_notice_text.py::test_a_dismissal_for_just_cause_has_no_notice_indemnity"
       ],
       "remediation": "Recheck art. 138 and the termination test if the notice clause changes.",
       "origin": "text",
@@ -2092,11 +2092,11 @@
         "section": "Arts. 138-139, PDF p. 96"
       },
       "discriminant": "resignation_notice",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.35",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.35",
       "calculation": "Half a normal month at level 4 for the 15 days of notice not worked when resignation has just cause.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_assiv_notice_text.py::test_a_resignation_for_just_cause_is_paid_the_notice"
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_notice_text.py::test_a_resignation_for_just_cause_is_paid_the_notice"
       ],
       "remediation": "DECLARED READING: art. 138 does not explicitly say the indemnity is owed on resignation; use the worker-favourable general termination rule. EUR 734.44 difference for level 4 with no steps.",
       "origin": "text",
@@ -2118,7 +2118,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_assiv_notice_text.py::test_a_protected_resignation_is_paid_the_notice"
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_notice_text.py::test_a_protected_resignation_is_paid_the_notice"
       ],
       "remediation": "Recheck the protected-period resignation (EmploymentPeriod.naspi_case protected_maternity, D.Lgs. 151/2001 art. 55) at the next renewal",
       "origin": "text",
@@ -2140,7 +2140,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_assiv_notice_text.py::test_the_band_of_the_level_and_the_service[fourth]"
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_notice_text.py::test_the_band_of_the_level_and_the_service[fourth]"
       ],
       "remediation": "Recheck art. 139 bands and the mid or end of month start at the next renewal",
       "origin": "text",
@@ -2162,9 +2162,9 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_assiv_notice_text.py::test_the_band_of_the_level_and_the_service[quadro-over-ten]",
-        "tests/knowledge/ccnl_engine/termination/test_assiv_notice_text.py::test_the_band_of_the_level_and_the_service[first-five-to-ten]",
-        "tests/knowledge/ccnl_engine/termination/test_assiv_notice_text.py::test_the_band_of_the_level_and_the_service[first-up-to-five]"
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_notice_text.py::test_the_band_of_the_level_and_the_service[quadro-over-ten]",
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_notice_text.py::test_the_band_of_the_level_and_the_service[first-five-to-ten]",
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_notice_text.py::test_the_band_of_the_level_and_the_service[first-up-to-five]"
       ],
       "remediation": "Recheck art. 139 bands and the mid or end of month start at the next renewal",
       "origin": "text",
@@ -2186,7 +2186,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_assiv_notice_text.py::test_the_band_of_the_level_and_the_service[second]"
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_notice_text.py::test_the_band_of_the_level_and_the_service[second]"
       ],
       "remediation": "Recheck art. 139 bands and the mid or end of month start at the next renewal",
       "origin": "text",
@@ -2204,11 +2204,11 @@
         "section": "Periodo di prova, p. 22"
       },
       "discriminant": "probation_no_notice_and_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.notice",
       "calculation": "termination in probation without notice, with additional months and ferie",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_assiv_probation_end_text.py::test_a_guard_leaving_during_probation_keeps_the_accrued_month"
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_probation_end_text.py::test_a_guard_leaving_during_probation_keeps_the_accrued_month"
       ],
       "remediation": "Recheck the linked test against the replacement clause when it changes.",
       "origin": "text",
@@ -2226,12 +2226,12 @@
         "section": "Art. 141"
       },
       "discriminant": "post_1990",
-      "rule": "src/ccnl_engine/contribution/tfr/services.py#tfr_accrual",
+      "rule": "src/italian_payroll_engine/contribution/tfr/services.py#tfr_accrual",
       "calculation": "Monthly eligible pay / 13.5 less 0.5% IVS on its own statutory contribution base; overtime excluded from eligible pay.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_assiv_tfr_text.py::test_ivs_minimum_explains_the_tfr_difference",
-        "tests/knowledge/ccnl_engine/termination/test_assiv_tfr_text.py::test_the_personal_element_enters_and_overtime_stays_out"
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_tfr_text.py::test_ivs_minimum_explains_the_tfr_difference",
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_tfr_text.py::test_the_personal_element_enters_and_overtime_stays_out"
       ],
       "remediation": "Death beneficiary and 1982-1989 opening balance need caller facts; April 2026 statutory IVS base EUR 1,511 produces EUR 101.25, not EUR 101.47.",
       "origin": "text",
@@ -2273,8 +2273,8 @@
       "calculation": "PeriodFacts.thirteenth_presence_average states the monthly average of actual qualifying days in the year: twelve months of 10 x EUR 5.61 plus 10 x EUR 3.12 pay EUR 87.30 in the thirteenth, zero in the fourteenth.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_assiv_thirteenth_presence_text.py::test_only_the_thirteenth_holds_the_gpg_average",
-        "tests/knowledge/ccnl_engine/variable_pay/test_assiv_thirteenth_presence_text.py::test_other_agreements_cannot_accept_this_average"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_assiv_thirteenth_presence_text.py::test_only_the_thirteenth_holds_the_gpg_average",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_assiv_thirteenth_presence_text.py::test_other_agreements_cannot_accept_this_average"
       ],
       "remediation": "The caller must supply PeriodFacts.thirteenth_presence_average from actual days; this test covers 12 months at EUR 87.30, not a shorter year.",
       "origin": "text",
@@ -2296,9 +2296,9 @@
       "calculation": "OvertimeEvent.banked pays 5% immediately, banks one hour; unused hours in December pay 1 + their own overtime tier + another 5%.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_assiv_bank_text.py::test_two_banked_hours_pay_five_percent_now_and_their_own_tiers_later",
-        "tests/knowledge/ccnl_engine/leave/test_assiv_bank_text.py::test_one_rested_hour_leaves_its_proportional_kind_premiums",
-        "tests/knowledge/ccnl_engine/leave/test_assiv_bank_text.py::test_end_of_employment_pays_unused_hours_with_their_tier"
+        "tests/knowledge/italian_payroll_engine/leave/test_assiv_bank_text.py::test_two_banked_hours_pay_five_percent_now_and_their_own_tiers_later",
+        "tests/knowledge/italian_payroll_engine/leave/test_assiv_bank_text.py::test_one_rested_hour_leaves_its_proportional_kind_premiums",
+        "tests/knowledge/italian_payroll_engine/leave/test_assiv_bank_text.py::test_end_of_employment_pays_unused_hours_with_their_tier"
       ],
       "remediation": "Caller states banked hours and rest taken; imported hours need LeaveBalance.premium_twelfths. Tests omit the 2-hour daily cap and 15-day notice.",
       "origin": "text",
@@ -2316,11 +2316,11 @@
         "section": "Art. 100"
       },
       "discriminant": "beyond_jurisdiction",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.travel_allowance.daily_share",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.travel_allowance.daily_share",
       "calculation": "travel daily share",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_assiv.py::test_a_day_of_trasferta_pays_thirty_percent_of_the_daily_pay"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_assiv.py::test_a_day_of_trasferta_pays_thirty_percent_of_the_daily_pay"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
       "origin": "text",
@@ -2358,13 +2358,13 @@
         "section": "2023 Art. ... - Contributi Associativi Sindacali"
       },
       "discriminant": "delegated_employee",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.union_dues",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.union_dues",
       "calculation": "one per cent of January bundled table pay on fourteen payments when delegated",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_assiv_union_dues_text.py::test_delegated_dues_on_fourteen_payments[None]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_assiv_union_dues_text.py::test_delegated_dues_on_fourteen_payments[thirteenth]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_assiv_union_dues_text.py::test_delegated_dues_on_fourteen_payments[fourteenth]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_assiv_union_dues_text.py::test_delegated_dues_on_fourteen_payments[None]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_assiv_union_dues_text.py::test_delegated_dues_on_fourteen_payments[thirteenth]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_assiv_union_dues_text.py::test_delegated_dues_on_fourteen_payments[fourteenth]"
       ],
       "remediation": "Recheck art. 22 and these scenarios when the signed text changes",
       "origin": "text",
@@ -2382,11 +2382,11 @@
         "section": "Art. 20"
       },
       "discriminant": "assembly_thirteen_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.23",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.23",
       "calculation": "Keep full monthly pay for an authorised assembly hour within the thirteen-hour annual cap; caller tracks the cap per unit.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[union-assembly]"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[union-assembly]"
       ],
       "remediation": "Recheck the signed clause and paid-time scenario if eligibility changes.",
       "origin": "text",
@@ -2404,11 +2404,11 @@
         "section": "2023 Art. ... - Permessi sindacali retribuiti, PDF p. 4"
       },
       "discriminant": "committee_seventy_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.41",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.41",
       "calculation": "Retain ordinary pay for authorised committee meeting hours; caller tracks the 70-hour annual cap.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[union-committee]"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[union-committee]"
       ],
       "remediation": "Recheck the signed 2023 renewal and the committee scenario when eligibility changes.",
       "origin": "text",
@@ -2426,11 +2426,11 @@
         "section": "2023 testi condivisi, Art. Rappresentanti lavoratori sicurezza"
       },
       "discriminant": "safety_representative",
-      "rule": "src/ccnl_engine/inputs.py#PeriodFacts.events",
+      "rule": "src/italian_payroll_engine/inputs.py#PeriodFacts.events",
       "calculation": "Paid elected-representative time remains ordinary pay; employer checks annual hours and election; no unpaid AbsenceEvent",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[safety-representative]"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[safety-representative]"
       ],
       "remediation": "2023 replacement p. 32: \"Ogni componente avrà a disposizione il seguente monte ore di permessi retribuiti\". OCR reads '300re'/'400ore'; 30/40 hours is not treated as a verified limit. Employer validates the elected representative and signed quota before reporting paid hours. Two paid hours at level 4 preserve EUR 16.98.",
       "origin": "text",
@@ -2448,12 +2448,12 @@
         "section": "2023 Art. ... - Permessi sindacali retribuiti (2)-(5), PDF p. 4"
       },
       "discriminant": "rsa_rsu_permits",
-      "rule": "src/ccnl_engine/inputs.py#PeriodFacts.events; paid authorised hours are not AbsenceEvent",
+      "rule": "src/italian_payroll_engine/inputs.py#PeriodFacts.events; paid authorised hours are not AbsenceEvent",
       "calculation": "The caller states RSA/RSU membership, workforce size and paid hours within the cap; two paid hours preserve EUR 16.98 of level-4 ordinary pay.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[union-rsa]",
-        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[union-rsu]"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[union-rsa]",
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[union-rsu]"
       ],
       "remediation": "2023 p. 4: caller validates headcount and twelve monthly or two hours yearly per employee at <=200; two paid hours preserve EUR 16.98.",
       "origin": "text",
@@ -2471,11 +2471,11 @@
         "section": "Arts. 113 and 115"
       },
       "discriminant": "day",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules",
       "calculation": "unpaid day deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_assiv_unpaid_absence_text.py::test_an_unpaid_day_or_hour[day]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_unpaid_absence_text.py::test_an_unpaid_day_or_hour[day]"
       ],
       "remediation": "Recheck the linked test against arts. 113 and 115 when the text changes.",
       "origin": "text",
@@ -2493,11 +2493,11 @@
         "section": "Arts. 113 and 115"
       },
       "discriminant": "hour",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules",
       "calculation": "unpaid hour deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_assiv_unpaid_absence_text.py::test_an_unpaid_day_or_hour[hour]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_unpaid_absence_text.py::test_an_unpaid_day_or_hour[hour]"
       ],
       "remediation": "Recheck the linked test against arts. 113 and 115 when the text changes.",
       "origin": "text",
@@ -2515,11 +2515,11 @@
         "section": "Art. 98, p. 68"
       },
       "discriminant": "serious_reasons",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules.reasons[serious_family_leave]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules.reasons[serious_family_leave]",
       "calculation": "Deduct pay and stop accrual for serious family leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_unpaid_family_text.py::test_serious_family_leave_has_no_pay_or_accrual"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_unpaid_family_text.py::test_serious_family_leave_has_no_pay_or_accrual"
       ],
       "remediation": "Caller confirms documented reason and two-year limit.",
       "origin": "text",
@@ -2537,11 +2537,11 @@
         "section": "2023 Art. ... - Norma generale"
       },
       "discriminant": "AbsenceEvent.no_pay_due and AbsenceEvent.suspends_accrual; caller states event and eligibility",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules",
       "calculation": "Deduct the month of wages; suspend additional-month and leave accrual only when the text excludes seniority.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_unpaid_extensions_text.py::test_an_unpaid_month_and_its_accrual[special]"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_unpaid_extensions_text.py::test_an_unpaid_month_and_its_accrual[special]"
       ],
       "remediation": "The caller verifies the special reason; the signed text does not suspend accrual; declared worker-favourable EUR 244.81 per month.",
       "origin": "text",
@@ -2559,11 +2559,11 @@
         "section": "2023 Art. ... - Congedi per formazione"
       },
       "discriminant": "AbsenceEvent.no_pay_due and AbsenceEvent.suspends_accrual; caller states event and eligibility",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules",
       "calculation": "Deduct the month of wages; suspend additional-month and leave accrual only when the text excludes seniority.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_unpaid_extensions_text.py::test_an_unpaid_month_and_its_accrual[training]"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_unpaid_extensions_text.py::test_an_unpaid_month_and_its_accrual[training]"
       ],
       "remediation": "Five years seniority and the maximum eleven months during the worker lifetime are caller-verified.",
       "origin": "text",
@@ -2581,11 +2581,11 @@
         "section": "Art. 127"
       },
       "discriminant": "full_net_advance",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.insured_absence.injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.insured_absence.injury",
       "calculation": "Full net injury wage, employer advances INAIL and pays carenza",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_injury_text.py::test_the_employer_advances_the_whole_net_injury_pay"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_injury_text.py::test_the_employer_advances_the_whole_net_injury_pay"
       ],
       "remediation": "Recheck the signed art. 127 if amended",
       "origin": "text",

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from ccnl_engine.territorial.models import TerritorialTable
+from italian_payroll_engine.territorial.models import TerritorialTable
 
 FAMILY = "edilizia-industria"
 #: Assumed provenance: a fixture, not a sourced value.

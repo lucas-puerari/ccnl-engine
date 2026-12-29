@@ -13,23 +13,23 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
-from ccnl_engine.balance.cash.account.models import EarningsYtd
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.ledger.models import AccountKind, LedgerEntry
-from ccnl_engine.pay_item.facade import BaseSalaryEarning
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.balance.cash.account.models import EarningsYtd
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry
+from italian_payroll_engine.pay_item.facade import BaseSalaryEarning
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.reconciliation.validators import reconcile
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.reconciliation.validators import reconcile
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _CCNL = "metalmeccanico-federmeccanica"
 _LEVEL = "C3"

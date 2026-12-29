@@ -6,9 +6,13 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.inputs import WorkerCategory
-from ccnl_engine.seniority.age.models import SeniorityAge
-from ccnl_engine.seniority.age.rules import _birthday, age_rule, months_from_age
+from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.seniority.age.models import SeniorityAge
+from italian_payroll_engine.seniority.age.rules import (
+    _birthday,
+    age_rule,
+    months_from_age,
+)
 
 _RULE = SeniorityAge(age=18, hired_from=date(1986, 6, 1))
 _MARCH = date(2026, 3, 1)

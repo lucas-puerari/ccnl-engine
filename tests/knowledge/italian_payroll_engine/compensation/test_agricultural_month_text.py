@@ -25,23 +25,23 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount, PayrollRun, PeriodFacts
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.change.rules import MonthSegment
-from ccnl_engine.extra_month.schedule.rules import extra_payment_date
-from ccnl_engine.inputs import (
+from italian_payroll_engine import EmployerProfile, Headcount, PayrollRun, PeriodFacts
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.change.rules import MonthSegment
+from italian_payroll_engine.extra_month.schedule.rules import extra_payment_date
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     TerminationCause,
 )
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
-from tests.knowledge.ccnl_engine.employment.agri_builders import (
+from italian_payroll_engine.run.types import PeriodId
+from tests.knowledge.italian_payroll_engine.employment.agri_builders import (
     AGRI,
     FLOWERS,
     PART_TIME,
@@ -51,7 +51,7 @@ from tests.knowledge.ccnl_engine.employment.agri_builders import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.inputs import SecondLevelElement
+    from italian_payroll_engine.inputs import SecondLevelElement
 
 pytestmark = pytest.mark.census("operai-agricoli-florovivaisti")
 

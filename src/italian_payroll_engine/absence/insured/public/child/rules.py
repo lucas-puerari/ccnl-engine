@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, TypeGuard
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.absence.insured.public.models import PublicLeave
-from ccnl_engine.agreement.types import TaxSector
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.absence.insured.public.models import PublicLeave
+from italian_payroll_engine.agreement.types import TaxSector
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 __all__ = ["other_absence"]
 

@@ -19,11 +19,11 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.inputs import Weekday
-from tests.knowledge.ccnl_engine.turismo_cases import MAIN, SMALL, run
+from italian_payroll_engine.inputs import Weekday
+from tests.knowledge.italian_payroll_engine.turismo_cases import MAIN, SMALL, run
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 
 @pytest.mark.census("turismo-federalberghi")

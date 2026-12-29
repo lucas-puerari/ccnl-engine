@@ -4500,7 +4500,7 @@
     "version": "2024.1",
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
-    "source_hash": "39e13a9045fc488483a006021f364f44bf7bf0ae87f6fb614c55f3b6f7c2828d",
+    "source_hash": "1922317b218a42cd8e7fb1472c6c46fdef137318abdd50aba3e442eb7c04996a",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -7882,21 +7882,21 @@
             "subject": "Tax of March 2026, level 3: 28.77 in PagheOpen, 98.17 in the engine.",
             "decision": "accepted_external_variance",
             "cause": "69.46: PagheOpen counts the increase taxed at 5% in the income presumed for the deductions, 21,452 and not 19,461, and so gives the further deduction in place of the somma esente. AdE circ. 2/E of 24 February 2026 (p. 7) leaves that income out. 0.06 the other way: 14 equal months, where art. 83 II (PDF p. 69) pays the EDR 'per 13 mensilità'.",
-            "evidence": "tests/knowledge/ccnl_engine/period/reference_case/aziende-termali-federterme_3_2026_generated.json, and its packet, run by tests/knowledge/ccnl_engine/period/validation_packet/test_packets.py",
+            "evidence": "tests/knowledge/italian_payroll_engine/period/reference_case/aziende-termali-federterme_3_2026_generated.json, and its packet, run by tests/knowledge/italian_payroll_engine/period/validation_packet/test_packets.py",
             "review_by": "2027-06-23"
           },
           {
             "subject": "Net pay of March 2026, level 3: 1503.50 in PagheOpen, 1499.15 in the engine.",
             "decision": "accepted_external_variance",
             "cause": "2.74 is the same income in the deductions: 69.46 of tax less 66.72 of somma esente. 1.67 is the worker's 0.10% for the Osservatorio nazionale (art. 1 C, PDF p. 10), which the program does not hold; 0.06 the other way is the EDR in the tax.",
-            "evidence": "tests/knowledge/ccnl_engine/period/reference_case/aziende-termali-federterme_3_2026_generated.json, and its packet, run by tests/knowledge/ccnl_engine/period/validation_packet/test_packets.py",
+            "evidence": "tests/knowledge/italian_payroll_engine/period/reference_case/aziende-termali-federterme_3_2026_generated.json, and its packet, run by tests/knowledge/italian_payroll_engine/period/validation_packet/test_packets.py",
             "review_by": "2027-06-23"
           },
           {
             "subject": "TFR of March 2026, level 3: 117.28 in PagheOpen, 116.52 in the engine.",
             "decision": "accepted_external_variance",
             "cause": "The EDR, 10.32 / 13.5: the program counts it; art. 43 II (PDF p. 51) builds the base 'esclusivamente' from a list that does not name it. Both count the 16.00 of art. 77 VIII (PDF p. 68), which 'rientra nella retribuzione, di cui all'artt. 82 e 83'.",
-            "evidence": "tests/knowledge/ccnl_engine/period/reference_case/aziende-termali-federterme_3_2026_generated.json, and its packet, run by tests/knowledge/ccnl_engine/period/validation_packet/test_packets.py",
+            "evidence": "tests/knowledge/italian_payroll_engine/period/reference_case/aziende-termali-federterme_3_2026_generated.json, and its packet, run by tests/knowledge/italian_payroll_engine/period/validation_packet/test_packets.py",
             "review_by": "2027-06-23"
           }
         ]

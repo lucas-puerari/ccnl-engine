@@ -23,21 +23,24 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.policies import RULE_PATH, verified_rules
-from ccnl_engine.absence.unit.rules import DAILY_DIVISORS
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.working_time.hourly.policies import BASE_PATH
-from ccnl_engine.working_time.hourly.validators import reject_underived
+from italian_payroll_engine.absence.policies import RULE_PATH, verified_rules
+from italian_payroll_engine.absence.unit.rules import DAILY_DIVISORS
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.working_time.hourly.policies import BASE_PATH
+from italian_payroll_engine.working_time.hourly.validators import reject_underived
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.models import DailyDivisorMethod
-    from ccnl_engine.event.facade import (
+    from italian_payroll_engine.absence.models import DailyDivisorMethod
+    from italian_payroll_engine.event.facade import (
         HolidayWorkEvent,
         NightShiftEvent,
         ShiftWorkEvent,
     )
-    from ccnl_engine.working_time.hourly.policies import HourlyBase, HourlyTerms
-    from ccnl_engine.working_time.supplement.models import SupplementBand
+    from italian_payroll_engine.working_time.hourly.policies import (
+        HourlyBase,
+        HourlyTerms,
+    )
+    from italian_payroll_engine.working_time.supplement.models import SupplementBand
 
 __all__ = ["DailyQuota", "day_pay"]
 

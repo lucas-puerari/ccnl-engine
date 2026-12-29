@@ -11,10 +11,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.events import OvertimeEvent
-from ccnl_engine.working_time.event_kinds import OvertimeKind
-from ccnl_engine.working_time.overtime.validators import check_banked
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.working_time.event_kinds import OvertimeKind
+from italian_payroll_engine.working_time.overtime.validators import check_banked
 
 _DAY = date(2026, 3, 10)
 

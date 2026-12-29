@@ -6,7 +6,7 @@ of the monthly pay.  The withholding agent withholds what the pay covers and
 takes the rest on the next runs of the tax year: the cumulative method of the
 conguaglio settles the tax on the whole year (art. 23 c. 3 DPR 600/1973,
 in force for 2026; art. 33 c. 4 D.Lgs. 33/2025 from 1 January 2027, see
-:mod:`~ccnl_engine.withholding.rules`).
+:mod:`~italian_payroll_engine.withholding.rules`).
 The credit recoveries of the run (``CREDIT_RECOVERIES`` lines) are taken
 first, then the IRPEF and the surtax from what is left.  The carried
 amount is withheld in full on the next run, before any new share.  A
@@ -22,7 +22,7 @@ comunicato all'interessato che deve provvedere al versamento entro il 15
 gennaio dell'anno successivo" (art. 23 c. 3).  The engine reports it as a
 provisional issue.  When the worker asked in writing to defer it, the IRPEF
 part is withheld on the payslips of the next year instead
-(:mod:`~ccnl_engine.withholding.deferral.services`).
+(:mod:`~italian_payroll_engine.withholding.deferral.services`).
 """
 
 from __future__ import annotations
@@ -31,25 +31,25 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.balance.cash.account.models import WithholdingShortfall
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.balance.cash.account.models import WithholdingShortfall
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.services import _sum_ledger
-from ccnl_engine.withholding.rules import (
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.services import _sum_ledger
+from italian_payroll_engine.withholding.rules import (
     WithholdingTopic,
     withholding_rule,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.amount.types import _PeriodAmounts
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.amount.types import _PeriodAmounts
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.sector.models import YearRules
 
 __all__ = [
     "CappedWithholding",

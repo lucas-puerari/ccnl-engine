@@ -9,23 +9,26 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.pay_item.models import BaseSalaryEarning, FixedAllowanceEarning
-from ccnl_engine.pay_item.selection.policies import CompetencePeriod
-from ccnl_engine.personal_withholding.union.models import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.pay_item.models import (
+    BaseSalaryEarning,
+    FixedAllowanceEarning,
+)
+from italian_payroll_engine.pay_item.selection.policies import CompetencePeriod
+from italian_payroll_engine.personal_withholding.union.models import (
     UnionDues,
     UnionDuesReference,
 )
-from ccnl_engine.personal_withholding.union.services import (
+from italian_payroll_engine.personal_withholding.union.services import (
     post_union_dues,
     union_dues_due,
 )
-from ccnl_engine.run.types import RunKind
+from italian_payroll_engine.run.types import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.period.context.services import RunContext
 
 _JULY = date(2026, 7, 15)
 _CP = CompetencePeriod(year=2026, month=7)

@@ -12,15 +12,19 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.compensation.sunday_holiday.former import services
-from ccnl_engine.compensation.sunday_holiday.rules import clause_of
-from ccnl_engine.events import MaternityLeaveEvent
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
+from italian_payroll_engine.compensation.sunday_holiday.former import services
+from italian_payroll_engine.compensation.sunday_holiday.rules import clause_of
+from italian_payroll_engine.events import MaternityLeaveEvent
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.compensation.sunday_holiday.models import (
+        SundayHolidayPay,
+    )
+    from italian_payroll_engine.period.context.services import RunContext
 
 _OPERAIO = "edilizia-ance 3 operaio"
 

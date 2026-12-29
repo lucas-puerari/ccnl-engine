@@ -3,7 +3,7 @@
 Commercio level 4, hired on 1 January 2026.  The previous payroll paid
 January to March and states the ratei it matured: one rateo of the June
 quattordicesima, none paid.  The balances name them with
-:class:`~ccnl_engine.inputs.ImportedRatei`; the imported state is stored as
+:class:`~italian_payroll_engine.inputs.ImportedRatei`; the imported state is stored as
 JSON and read back unchanged, and the year resumed on it pays April
 onwards, the quattordicesima with four ratei: the imported one and April to
 June.
@@ -12,7 +12,7 @@ June.
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -20,7 +20,7 @@ from ccnl_engine import (
     PayrollEngine,
     PeriodFacts,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     ContributionHistory,
     CurrentYearTaxFacts,
     EmployerActivity,

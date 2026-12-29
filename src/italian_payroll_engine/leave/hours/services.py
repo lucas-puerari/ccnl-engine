@@ -1,6 +1,6 @@
 """What the leave of a run is worth at the hours it matured at.
 
-Only for a CCNL with :class:`~ccnl_engine.leave.hours.models.PeriodHours`:
+Only for a CCNL with :class:`~italian_payroll_engine.leave.hours.models.PeriodHours`:
 the buckets counted in days mature the same days at any hours, so the pay in
 force on the day they are taken or settled is not that of the months they
 matured in.  The buckets in hours mature at the hours of the month and are
@@ -19,26 +19,29 @@ from decimal import Decimal
 from itertools import pairwise
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.element.indemnity import in_tfr
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.employment.full_time.rules import part_time_ratio
-from ccnl_engine.leave.hours.rules import days_gap
-from ccnl_engine.leave.settlement.models import LeaveSettlement
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.facade import FixedAllowanceEarning
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.compensation.element.indemnity import in_tfr
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.employment.full_time.rules import part_time_ratio
+from italian_payroll_engine.leave.hours.rules import days_gap
+from italian_payroll_engine.leave.settlement.models import LeaveSettlement
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.facade import FixedAllowanceEarning
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import (
     _make_entry,
     _require_resolution,
     _treatment_from_resolution,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
-    from ccnl_engine.leave.hours.models import PeriodHours
-    from ccnl_engine.leave.settlement.models import SettlementTerms
-    from ccnl_engine.leave.types import LeaveBucket
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
+    from italian_payroll_engine.leave.hours.models import PeriodHours
+    from italian_payroll_engine.leave.settlement.models import SettlementTerms
+    from italian_payroll_engine.leave.types import LeaveBucket
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["day_ratio", "hours_shares", "month_ratio", "taken_difference"]
 

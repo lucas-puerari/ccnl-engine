@@ -9,15 +9,15 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.fact.diaria.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.fact.diaria.rules import (
     DIARIA_DAYS_FACT,
     DIARIA_FACT,
     diaria_issue,
 )
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     GenderViolenceLeaveEvent,
     LeaveTakenEvent,
     MaternityLeaveEvent,
@@ -28,15 +28,15 @@ from ccnl_engine.events import (
     StudyPermitEvent,
     WorkInjuryEvent,
 )
-from ccnl_engine.leave.study.models import StudyPermitKind
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.leave.study.models import StudyPermitKind
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.leave.models import LeaveRules
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.leave.models import LeaveRules
+    from italian_payroll_engine.period.context.services import RunContext
 
 pytestmark = pytest.mark.census("commercio-confcommercio")
 

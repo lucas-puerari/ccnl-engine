@@ -10,15 +10,15 @@ from __future__ import annotations
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.inputs import FixedTerm
-from ccnl_engine.event.facade import AbsenceEvent, SicknessEpisode
-from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
+from italian_payroll_engine.employment.inputs import FixedTerm
+from italian_payroll_engine.event.facade import AbsenceEvent, SicknessEpisode
+from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
 
 if TYPE_CHECKING:
-    from ccnl_engine.fund.models import (
+    from italian_payroll_engine.fund.models import (
         ContractualFundContribution,
     )
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = [
     "contributing",

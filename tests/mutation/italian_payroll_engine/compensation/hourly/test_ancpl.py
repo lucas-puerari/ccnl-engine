@@ -22,24 +22,26 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.category_months.rules import with_category_months
-from ccnl_engine.events import NightShiftEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import Employment
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.category_months.rules import (
+    with_category_months,
+)
+from italian_payroll_engine.events import NightShiftEvent
+from italian_payroll_engine.inputs import (
     ContributableHours,
     NoPensionFund,
     Permanent,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = [
     pytest.mark.legal_scenario,

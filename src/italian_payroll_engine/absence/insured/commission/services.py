@@ -20,37 +20,40 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.count.rules import counted_from
-from ccnl_engine.absence.insured.injury_integration import tops_up, worker_rules
-from ccnl_engine.absence.insured.maternity.rules import top_up_of_category
-from ccnl_engine.absence.insured.maternity_base import maternity_daily_base
-from ccnl_engine.absence.insured.services import insured_terms
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.absence.insured.count.rules import counted_from
+from italian_payroll_engine.absence.insured.injury_integration import (
+    tops_up,
+    worker_rules,
+)
+from italian_payroll_engine.absence.insured.maternity.rules import top_up_of_category
+from italian_payroll_engine.absence.insured.maternity_base import maternity_daily_base
+from italian_payroll_engine.absence.insured.services import insured_terms
+from italian_payroll_engine.event.facade import (
     MaternityLeaveEvent,
     PaternityLeaveEvent,
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.sickness.cure.rules import cure_terms
-from ccnl_engine.sickness.day.rules import SickDayKind
-from ccnl_engine.sickness.handlers import _span as episode_span
-from ccnl_engine.sickness.history import SicknessHistory
-from ccnl_engine.sickness.pay.handlers import episode_pay
-from ccnl_engine.sickness.services import sickness_terms
-from ccnl_engine.variable_pay.commission.rules import monthly_commission
-from ccnl_engine.variable_pay.commission.window.rules import Window
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.sickness.cure.rules import cure_terms
+from italian_payroll_engine.sickness.day.rules import SickDayKind
+from italian_payroll_engine.sickness.handlers import _span as episode_span
+from italian_payroll_engine.sickness.history import SicknessHistory
+from italian_payroll_engine.sickness.pay.handlers import episode_pay
+from italian_payroll_engine.sickness.services import sickness_terms
+from italian_payroll_engine.variable_pay.commission.rules import monthly_commission
+from italian_payroll_engine.variable_pay.commission.window.rules import Window
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
     from datetime import date
 
-    from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.sickness.base.inputs import InpsSicknessBase
-    from ccnl_engine.sickness.day.rules import SickDaySegment
-    from ccnl_engine.sickness.pay.handlers import EpisodePay
-    from ccnl_engine.sickness.term.rules import SicknessTerms
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
+    from italian_payroll_engine.sickness.day.rules import SickDaySegment
+    from italian_payroll_engine.sickness.pay.handlers import EpisodePay
+    from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 __all__ = ["days_without_commissions"]
 

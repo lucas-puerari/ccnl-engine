@@ -11,11 +11,11 @@
         "section": "Articolo 135, rinnovo 2024"
       },
       "discriminant": "parental_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ristorazione_collettiva_absences_text.py::test_the_parental_leave_keeps_the_ferie"
+        "tests/knowledge/italian_payroll_engine/absence/test_ristorazione_collettiva_absences_text.py::test_the_parental_leave_keeps_the_ferie"
       ],
       "remediation": "Recheck against art. 199 c. 8 of the renewal of 5 June 2024 (p. 21) at the next renewal"
     },
@@ -28,13 +28,13 @@
         "section": "Articolo 135 comma 9"
       },
       "discriminant": "proration",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules.ferie_accrual",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules.ferie_accrual",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/leave/test_fipe_cumulated_fractions.py::test_two_fractions_make_one_rateo_of_ferie_and_permits[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/integration/italian_payroll_engine/leave/test_fipe_cumulated_fractions.py::test_two_fractions_make_one_rateo_of_ferie_and_permits[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
-      "remediation": "Review a contract-specific test of annual_leave:proration and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules.ferie_accrual."
+      "remediation": "Review a contract-specific test of annual_leave:proration and confirm each value in src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules.ferie_accrual."
     },
     {
       "id": "annual_leave_sickness_interrupt",
@@ -60,11 +60,11 @@
         "section": "Articolo 134"
       },
       "discriminant": "twenty_six_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_ristorazione_collettiva_leave_text.py::test_the_ferie_are_twenty_six_days"
+        "tests/knowledge/italian_payroll_engine/leave/test_ristorazione_collettiva_leave_text.py::test_the_ferie_are_twenty_six_days"
       ],
       "remediation": "Recheck against art. 134 c. 1 (PDF p. 104) at the next renewal"
     },
@@ -92,12 +92,12 @@
         "section": "Articolo 230"
       },
       "discriminant": "catering_transfer_guarantee",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contractor_text.py::test_the_pay_of_the_old_duties_is_kept[8-1543.86]",
-        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contractor_text.py::test_the_pay_of_the_old_duties_is_kept[9-1580.09]"
+        "tests/knowledge/italian_payroll_engine/employment/test_ristorazione_collettiva_contractor_text.py::test_the_pay_of_the_old_duties_is_kept[8-1543.86]",
+        "tests/knowledge/italian_payroll_engine/employment/test_ristorazione_collettiva_contractor_text.py::test_the_pay_of_the_old_duties_is_kept[9-1580.09]"
       ],
       "remediation": "Recheck against art. 230 cc. 1 and 3 (PDF p. 156) at the next renewal. The caller states the level of the new duties and the pay above it as an IndividualElement that the rises do not absorb; at a change of level it states the amount left. The difference of the company agreements before 9 April 1979 (c. 2) is an absorbable one"
     },
@@ -110,13 +110,13 @@
         "section": "Articolo 161, tabella paragrafo II settembre 2026"
       },
       "discriminant": "collective_catering_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_increase_is_taxed_at_five_per_cent[march]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_increase_is_taxed_at_five_per_cent[september]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_tables_of_paragraph_two[sept-2026]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_increase_is_taxed_at_five_per_cent[march]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_increase_is_taxed_at_five_per_cent[september]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_tables_of_paragraph_two[sept-2026]"
       ],
       "remediation": "Recheck the table of September 2026 (accordo integrativo p. 3) and parameters.renewals at the next renewal"
     },
@@ -129,12 +129,12 @@
         "section": "Articolo 161, tabella paragrafo II giugno/dicembre 2027"
       },
       "discriminant": "collective_catering_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_tables_of_paragraph_two[dec-2027]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_tables_of_paragraph_two[june-2027]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_tables_of_paragraph_two[dec-2027]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_tables_of_paragraph_two[june-2027]"
       ],
       "remediation": "Recheck the tables of June and December 2027 (accordo integrativo p. 4) at the next renewal"
     },
@@ -147,12 +147,12 @@
         "section": "Articolo 161, rinnovo 2024"
       },
       "discriminant": "collective_catering_tranches",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_tables_of_paragraph_two[june-2024]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_tables_of_paragraph_two[sept-2025]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_tables_of_paragraph_two[june-2024]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_tables_of_paragraph_two[sept-2025]"
       ],
       "remediation": "Recheck the tables of pp. 3-4 of the accordo integrativo of 26 June 2024 at the next renewal"
     },
@@ -165,11 +165,11 @@
         "section": "Articolo 163"
       },
       "discriminant": "contingency",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_contingency_is_in_the_monthly_amount"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_contingency_is_in_the_monthly_amount"
       ],
       "remediation": "Recheck against art. 163 (PDF p. 119) at the next renewal"
     },
@@ -182,13 +182,13 @@
         "section": "Articoli 159-160"
       },
       "discriminant": "daily_hourly_divisors",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.hourly_divisor",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_day_and_the_hour[holiday-worked]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_day_and_the_hour[night-hours-over-172]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_day_and_the_hour[two-days-over-26]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_day_and_the_hour[holiday-worked]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_day_and_the_hour[night-hours-over-172]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_day_and_the_hour[two-days-over-26]"
       ],
       "remediation": "Recheck against arts. 159-160 (PDF p. 116) at the next renewal"
     },
@@ -216,13 +216,13 @@
         "section": "Articoli 68 e 72"
       },
       "discriminant": "professional_apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#apprenticeship",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_professional_apprentice_has_a_share_of_the_level[18-1404.79]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_professional_apprentice_has_a_share_of_the_level[30-1487.42]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_professional_apprentice_has_a_share_of_the_level[6-1322.15]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_professional_apprentice_has_a_share_of_the_level[18-1404.79]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_professional_apprentice_has_a_share_of_the_level[30-1487.42]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_professional_apprentice_has_a_share_of_the_level[6-1322.15]"
       ],
       "remediation": "Recheck against arts. 68 c. 1 and 72 (PDF pp. 74-75) at the next renewal"
     },
@@ -235,11 +235,11 @@
         "section": "Articolo 75"
       },
       "discriminant": "qualification_apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#dual_apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#dual_apprenticeship",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_pay_of_the_other_apprentices[first-level]"
+        "tests/knowledge/italian_payroll_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_pay_of_the_other_apprentices[first-level]"
       ],
       "remediation": "Recheck dual_apprenticeship primo_livello against art. 75 c. 1 (PDF p. 77) at the next renewal; the caller states the hours of the month (Apprentice.hours)"
     },
@@ -252,11 +252,11 @@
         "section": "Articolo 24 comma 1"
       },
       "discriminant": "employee_employer",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_ristorazione_collettiva_funds_text.py::test_the_bilateral_body_is_paid_half_each"
+        "tests/knowledge/italian_payroll_engine/fund/test_ristorazione_collettiva_funds_text.py::test_the_bilateral_body_is_paid_half_each"
       ],
       "remediation": "Recheck the fund ebt against art. 24 c. 1 (PDF p. 40) at the next renewal"
     },
@@ -269,11 +269,11 @@
         "section": "Articolo 24 comma 3"
       },
       "discriminant": "omitted_contribution",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_ristorazione_collettiva_funds_text.py::test_an_employer_that_pays_neither_owes_the_two_elements"
+        "tests/knowledge/italian_payroll_engine/fund/test_ristorazione_collettiva_funds_text.py::test_an_employer_that_pays_neither_owes_the_two_elements"
       ],
       "remediation": "Recheck the element of the fund ebt against art. 24 c. 3 (PDF p. 40) at the next renewal"
     },
@@ -286,11 +286,11 @@
         "section": "Articolo 151"
       },
       "discriminant": "meal",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.board_prices",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.board_prices",
       "calculation": "board_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_meals_taken_come_off_the_net"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_meals_taken_come_off_the_net"
       ],
       "remediation": "Art. 151 (p. 114) names 'le aziende della ristorazione in generale'; the caller states the meals taken (BoardTakenEvent). Recheck at the next renewal"
     },
@@ -303,12 +303,12 @@
         "section": "Allegato C"
       },
       "discriminant": "meal_price_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.board_prices",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.board_prices",
       "calculation": "board_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_meals_taken_come_off_the_net",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_price_of_a_meal_follows_allegato_c"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_meals_taken_come_off_the_net",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_price_of_a_meal_follows_allegato_c"
       ],
       "remediation": "Recheck work_rules.board_prices against allegato C c. 2 (PDF p. 201) at the next renewal; a different price in force in the firm or the province is BoardTakenEvent.meal_price"
     },
@@ -325,7 +325,7 @@
       "calculation": "bonus_pdr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_ristorazione_collettiva_bonus_text.py::test_the_premio_counts_for_no_other_institute"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_ristorazione_collettiva_bonus_text.py::test_the_premio_counts_for_no_other_institute"
       ],
       "remediation": "Recheck against art. 11 (PDF p. 27) at the next renewal: the amount is of the second-level agreement, stated by the caller as a BonusEvent"
     },
@@ -402,7 +402,7 @@
       "calculation": "damage_recovery",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_ristorazione_collettiva_end_text.py::test_a_proven_damage_is_withheld_from_the_net"
+        "tests/knowledge/italian_payroll_engine/termination/test_ristorazione_collettiva_end_text.py::test_a_proven_damage_is_withheld_from_the_net"
       ],
       "remediation": "Recheck against art. 147 cc. 3-4 (PDF p. 112) at the next renewal. The territorial agreement sets the amount; the caller states it as a PersonalWithholding after the damage is established"
     },
@@ -419,7 +419,7 @@
       "calculation": "disciplinary_fine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[other-reason-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[other-reason-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
       "remediation": "Recheck the linked tests against art. 144 c. 1 c) (2018 text, p. 110) when the text changes"
     },
@@ -436,10 +436,10 @@
       "calculation": "disciplinary_fine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[five-days-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[four-days-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[one-day-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[six-days-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[five-days-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[four-days-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[one-day-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[six-days-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
       "remediation": "Recheck the linked tests against art. 145 c. 2 (2018 text, p. 112) when the text changes"
     },
@@ -452,15 +452,15 @@
         "section": "Articolo 13, commi 1-9"
       },
       "discriminant": "company",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.equalisation_element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.equalisation_element",
       "calculation": "equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_guarantee_element_of_november_2027[cash]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_guarantee_element_of_november_2027[no-platform]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_guarantee_element_of_november_2027[seasonal-business]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_guarantee_element_of_november_2027[unpaid-days]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_guarantee_element_of_november_2027[welfare]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_guarantee_element_of_november_2027[cash]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_guarantee_element_of_november_2027[no-platform]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_guarantee_element_of_november_2027[seasonal-business]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_guarantee_element_of_november_2027[unpaid-days]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_guarantee_element_of_november_2027[welfare]"
       ],
       "remediation": "Recheck against art. 13 cc. 5-13 of the 2024 renewal (pp. 7-8) and art. 11 c. 6 of the 2018 text (PDF p. 27) when the text changes"
     },
@@ -488,13 +488,13 @@
         "section": "Articolo 13 comma 10, rinnovo 2024"
       },
       "discriminant": "company_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.equalisation_element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.equalisation_element",
       "calculation": "equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/unit/ccnl_engine/compensation/equalisation/test_rules.py::test_the_fipe_guarantee_premium_of_november_2027[4-140.00-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/unit/italian_payroll_engine/compensation/equalisation/test_rules.py::test_the_fipe_guarantee_premium_of_november_2027[4-140.00-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
-      "remediation": "Review a contract-specific test of equalisation_element:company_2027 and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.equalisation_element."
+      "remediation": "Review a contract-specific test of equalisation_element:company_2027 and confirm each value in src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.equalisation_element."
     },
     {
       "id": "extra_work_service",
@@ -505,16 +505,16 @@
         "section": "Articolo 164"
       },
       "discriminant": "service",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.hourly_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.hourly_pay",
       "calculation": "extra_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_an_extra_is_paid_by_the_service",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[december-2027]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[june-2024]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[june-2025]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[june-2026]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[june-2027]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_an_extra_is_paid_by_the_service",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[december-2027]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[june-2024]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[june-2025]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[june-2026]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[june-2027]"
       ],
       "remediation": "Recheck parameters.hourly_pay against art. 164 c. 3 (PDF pp. 119-120) at the next renewal; the territorial pay of c. 1 is a fact of the employer (PeriodFacts.hourly_pay_elements)"
     },
@@ -527,16 +527,16 @@
         "section": "Articolo 164"
       },
       "discriminant": "service_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.hourly_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.hourly_pay",
       "calculation": "extra_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_an_extra_is_paid_by_the_service",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[december-2027]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[june-2024]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[june-2025]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[june-2026]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[june-2027]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_an_extra_is_paid_by_the_service",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[december-2027]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[june-2024]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[june-2025]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[june-2026]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[june-2027]"
       ],
       "remediation": "Recheck the table of the accordo integrativo of 26 June 2024 (p. 7), which has no apart one for the companies of par. II: the June tranches are theirs too (declared reading, the more favourable to the worker)"
     },
@@ -579,13 +579,13 @@
         "section": "Articolo 154"
       },
       "discriminant": "quadri",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].fixed_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_function_allowance_of_the_quadri[1-allowance2]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_function_allowance_of_the_quadri[Qa-allowance0]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_function_allowance_of_the_quadri[Qb-allowance1]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_function_allowance_of_the_quadri[1-allowance2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_function_allowance_of_the_quadri[Qa-allowance0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_function_allowance_of_the_quadri[Qb-allowance1]"
       ],
       "remediation": "Recheck against art. 154 (PDF p. 114) at the next renewal"
     },
@@ -602,8 +602,8 @@
       "calculation": "fixed_term",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fixed_term_end_text.py::test_collective_catering_pays_half_on_a_seasonal_closure[ordinary]",
-        "tests/knowledge/ccnl_engine/termination/test_fixed_term_end_text.py::test_collective_catering_pays_half_on_a_seasonal_closure[seasonal]"
+        "tests/knowledge/italian_payroll_engine/termination/test_fixed_term_end_text.py::test_collective_catering_pays_half_on_a_seasonal_closure[ordinary]",
+        "tests/knowledge/italian_payroll_engine/termination/test_fixed_term_end_text.py::test_collective_catering_pays_half_on_a_seasonal_closure[seasonal]"
       ],
       "remediation": "Recheck the linked tests against arts. 89 c. 1 and 96 c. 1 (2018 text, pp. 85 and 87) when the text changes. The indemnity is in the INPS base (maintainer decision, 2026-12-23)"
     },
@@ -620,8 +620,8 @@
       "calculation": "fixed_term",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fixed_term_end_text.py::test_collective_catering_pays_the_season_left_with_its_supplement",
-        "tests/knowledge/ccnl_engine/termination/test_fixed_term_end_text.py::test_collective_catering_pays_the_term_left"
+        "tests/knowledge/italian_payroll_engine/termination/test_fixed_term_end_text.py::test_collective_catering_pays_the_season_left_with_its_supplement",
+        "tests/knowledge/italian_payroll_engine/termination/test_fixed_term_end_text.py::test_collective_catering_pays_the_term_left"
       ],
       "remediation": "Recheck the linked test against art. 97 c. 1 (2018 text, p. 88) when the text changes. The indemnity is in the INPS base (maintainer decision, 2026-12-23)"
     },
@@ -634,11 +634,11 @@
         "section": "Articolo 85 comma 5"
       },
       "discriminant": "proportional_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.additional_months",
       "calculation": "fixed_term",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_ristorazione_collettiva_end_text.py::test_a_fixed_term_has_the_extra_months_by_the_months_worked"
+        "tests/knowledge/italian_payroll_engine/termination/test_ristorazione_collettiva_end_text.py::test_a_fixed_term_has_the_extra_months_by_the_months_worked"
       ],
       "remediation": "Recheck against art. 85 c. 5 (PDF p. 83) at the next renewal"
     },
@@ -651,15 +651,15 @@
         "section": "Articolo 95"
       },
       "discriminant": "seasonal",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.seasonal_supplement",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.seasonal_supplement",
       "calculation": "fixed_term",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_seasonal_text.py::test_the_seasonal_pay_is_raised_by_the_engagement[one-month]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_seasonal_text.py::test_the_seasonal_pay_is_raised_by_the_engagement[open-all-year]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_seasonal_text.py::test_the_seasonal_pay_is_raised_by_the_engagement[permanent]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_seasonal_text.py::test_the_seasonal_pay_is_raised_by_the_engagement[season]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_seasonal_text.py::test_the_seasonal_pay_is_raised_by_the_engagement[two-months]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_seasonal_text.py::test_the_seasonal_pay_is_raised_by_the_engagement[one-month]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_seasonal_text.py::test_the_seasonal_pay_is_raised_by_the_engagement[open-all-year]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_seasonal_text.py::test_the_seasonal_pay_is_raised_by_the_engagement[permanent]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_seasonal_text.py::test_the_seasonal_pay_is_raised_by_the_engagement[season]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_seasonal_text.py::test_the_seasonal_pay_is_raised_by_the_engagement[two-months]"
       ],
       "remediation": "Recheck parameters.seasonal_supplement against art. 95 c. 1 (PDF p. 87) at the next renewal: that the collective catering is among 'il personale dei Pubblici Esercizi' is a declared reading, in the note of the block. The employer states the seasonal business (art. 89 c. 1) and the agreed term; a more favourable provincial agreement is EmployerProfile.seasonal_rate"
     },
@@ -672,7 +672,7 @@
         "section": "Articolo 97"
       },
       "discriminant": "seasonal_caution_withholding",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.notice",
       "calculation": "fixed_term",
       "state": "not_applicable",
       "scenarios": [],
@@ -687,11 +687,11 @@
         "section": "Articolo 184"
       },
       "discriminant": "excludes_seniority",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.additional_months",
       "calculation": "fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_thirteenth_has_the_increments_and_the_fourteenth_does_not"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_thirteenth_has_the_increments_and_the_fourteenth_does_not"
       ],
       "remediation": "Recheck against art. 184 (PDF p. 128) at the next renewal"
     },
@@ -704,11 +704,11 @@
         "section": "Articoli 184 e 201, rinnovo 2024"
       },
       "discriminant": "parental_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.parental_leave_accrual",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.parental_leave_accrual",
       "calculation": "fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ristorazione_collettiva_absences_text.py::test_the_fourteenth_counts_the_parental_leave_from_december_2027"
+        "tests/knowledge/italian_payroll_engine/absence/test_ristorazione_collettiva_absences_text.py::test_the_fourteenth_counts_the_parental_leave_from_december_2027"
       ],
       "remediation": "Recheck against arts. 184 c. 6 and 199 c. 8 of the renewal (pp. 17 and 21) at the next renewal"
     },
@@ -721,17 +721,17 @@
         "section": "Articolo 186"
       },
       "discriminant": "fondo_est",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_ristorazione_collettiva_funds_text.py::test_a_fixed_term_joins_the_health_fund_on_request[not-asked]",
-        "tests/knowledge/ccnl_engine/fund/test_ristorazione_collettiva_funds_text.py::test_a_fixed_term_joins_the_health_fund_on_request[on-request]",
-        "tests/knowledge/ccnl_engine/fund/test_ristorazione_collettiva_funds_text.py::test_a_fixed_term_joins_the_health_fund_on_request[three-months]",
-        "tests/knowledge/ccnl_engine/fund/test_ristorazione_collettiva_funds_text.py::test_the_bilateral_body_is_paid_half_each",
-        "tests/knowledge/ccnl_engine/fund/test_ristorazione_collettiva_funds_text.py::test_the_month_of_hiring_adds_the_enrolment_quota[full-time]",
-        "tests/knowledge/ccnl_engine/fund/test_ristorazione_collettiva_funds_text.py::test_the_month_of_hiring_adds_the_enrolment_quota[part-time]",
-        "tests/mutation/ccnl_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[before-the-rise]"
+        "tests/knowledge/italian_payroll_engine/fund/test_ristorazione_collettiva_funds_text.py::test_a_fixed_term_joins_the_health_fund_on_request[not-asked]",
+        "tests/knowledge/italian_payroll_engine/fund/test_ristorazione_collettiva_funds_text.py::test_a_fixed_term_joins_the_health_fund_on_request[on-request]",
+        "tests/knowledge/italian_payroll_engine/fund/test_ristorazione_collettiva_funds_text.py::test_a_fixed_term_joins_the_health_fund_on_request[three-months]",
+        "tests/knowledge/italian_payroll_engine/fund/test_ristorazione_collettiva_funds_text.py::test_the_bilateral_body_is_paid_half_each",
+        "tests/knowledge/italian_payroll_engine/fund/test_ristorazione_collettiva_funds_text.py::test_the_month_of_hiring_adds_the_enrolment_quota[full-time]",
+        "tests/knowledge/italian_payroll_engine/fund/test_ristorazione_collettiva_funds_text.py::test_the_month_of_hiring_adds_the_enrolment_quota[part-time]",
+        "tests/mutation/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[before-the-rise]"
       ],
       "remediation": "Recheck the fund fondo_est against art. 186 of the 2024 renewal (pp. 17-18) at the next renewal"
     },
@@ -744,18 +744,18 @@
         "section": "Articolo 186, rinnovo 2024"
       },
       "discriminant": "fondo_est_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/health/reduced/test_rules.py::test_the_fifteen_euro_start_again_in_2029",
-        "tests/mutation/ccnl_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[before-the-rise]",
-        "tests/mutation/ccnl_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[full-time-by-day]",
-        "tests/mutation/ccnl_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[full-time]",
-        "tests/mutation/ccnl_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[horizontal]",
-        "tests/mutation/ccnl_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[months-off]",
-        "tests/mutation/ccnl_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[other-canteen]",
-        "tests/mutation/ccnl_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[vertical]"
+        "tests/mutation/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_fifteen_euro_start_again_in_2029",
+        "tests/mutation/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[before-the-rise]",
+        "tests/mutation/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[full-time-by-day]",
+        "tests/mutation/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[full-time]",
+        "tests/mutation/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[horizontal]",
+        "tests/mutation/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[months-off]",
+        "tests/mutation/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[other-canteen]",
+        "tests/mutation/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[vertical]"
       ],
       "remediation": "Recheck against art. 186 c. 5 (renewal p. 17) and par. 4.1.2 of the regulation of Fondo Est: 15 euro from 2027, 12 until the end of 2028 for the vertical and mixed part time of the school canteens (EmployerProfile.subsector ristorazione_scolastica)"
     },
@@ -768,11 +768,11 @@
         "section": "Articolo 153"
       },
       "discriminant": "quadri",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_ristorazione_collettiva_funds_text.py::test_the_quadri_have_their_own_funds"
+        "tests/knowledge/italian_payroll_engine/fund/test_ristorazione_collettiva_funds_text.py::test_the_quadri_have_their_own_funds"
       ],
       "remediation": "Recheck the fund quas against art. 153 (PDF p. 114) at the next renewal"
     },
@@ -785,11 +785,11 @@
         "section": "Articolo 153, rinnovo 2024"
       },
       "discriminant": "quadri_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_ristorazione_collettiva_funds_text.py::test_the_quadri_have_their_own_funds"
+        "tests/knowledge/italian_payroll_engine/fund/test_ristorazione_collettiva_funds_text.py::test_the_quadri_have_their_own_funds"
       ],
       "remediation": "Recheck the fund quas against art. 153 of the 2024 renewal (p. 15) at the next renewal"
     },
@@ -802,11 +802,11 @@
         "section": "Articolo 186 comma 12, rinnovo 2024"
       },
       "discriminant": "unpaid_fund_compensation",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_ristorazione_collettiva_funds_text.py::test_an_employer_that_pays_neither_owes_the_two_elements"
+        "tests/knowledge/italian_payroll_engine/fund/test_ristorazione_collettiva_funds_text.py::test_an_employer_that_pays_neither_owes_the_two_elements"
       ],
       "remediation": "Recheck the element of the fund fondo_est against art. 186 c. 12 of the 2024 renewal (p. 18) at the next renewal"
     },
@@ -834,12 +834,12 @@
         "section": "Articolo 200, rinnovo 2024"
       },
       "discriminant": "net_topup",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.insured_absence.maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.insured_absence.maternity",
       "calculation": "maternity_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ristorazione_collettiva_maternity_text.py::test_the_five_months_are_topped_up[fifth-month]",
-        "tests/knowledge/ccnl_engine/absence/test_ristorazione_collettiva_maternity_text.py::test_the_five_months_are_topped_up[past-it]"
+        "tests/knowledge/italian_payroll_engine/absence/test_ristorazione_collettiva_maternity_text.py::test_the_five_months_are_topped_up[fifth-month]",
+        "tests/knowledge/italian_payroll_engine/absence/test_ristorazione_collettiva_maternity_text.py::test_the_five_months_are_topped_up[past-it]"
       ],
       "remediation": "Recheck work_rules.insured_absence.maternity against art. 200 of the 2024 renewal (p. 21) at the next renewal"
     },
@@ -856,7 +856,7 @@
       "calculation": "maternity_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_fipe_seasonal_payer_text.py::test_inps_pays_the_maternity_of_a_seasonal_worker[pubblici-esercizi-fipe-angem-ristorazione-collettiva-seasonal]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_fipe_seasonal_payer_text.py::test_inps_pays_the_maternity_of_a_seasonal_worker[pubblici-esercizi-fipe-angem-ristorazione-collettiva-seasonal]"
       ],
       "remediation": "Recheck the linked tests against art. 199 c. 10 (renewal of 5 June 2024, p. 21) and D.L. 663/1979 art. 1 c. 6 when the text changes"
     },
@@ -884,11 +884,11 @@
         "section": "Articolo 124"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_day_and_the_hour[night-hours-over-172]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_day_and_the_hour[night-hours-over-172]"
       ],
       "remediation": "Recheck against art. 124 (PDF p. 99) at the next renewal"
     },
@@ -901,12 +901,12 @@
         "section": "Articolo 126"
       },
       "discriminant": "day_night",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_ristorazione_collettiva_holiday_overtime_text.py::test_overtime_on_a_holiday_adds_its_20_percent[day]",
-        "tests/knowledge/ccnl_engine/working_time/test_ristorazione_collettiva_holiday_overtime_text.py::test_overtime_on_a_holiday_adds_its_20_percent[night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_ristorazione_collettiva_holiday_overtime_text.py::test_overtime_on_a_holiday_adds_its_20_percent[day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ristorazione_collettiva_holiday_overtime_text.py::test_overtime_on_a_holiday_adds_its_20_percent[night]"
       ],
       "remediation": "Recheck art. 126 when the text changes."
     },
@@ -919,12 +919,12 @@
         "section": "Articolo 117 comma 8"
       },
       "discriminant": "multiperiod_threshold",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_multi_period_schedule[past-it]",
-        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_multi_period_schedule[programme]"
+        "tests/knowledge/italian_payroll_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_multi_period_schedule[past-it]",
+        "tests/knowledge/italian_payroll_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_multi_period_schedule[programme]"
       ],
       "remediation": "Recheck against art. 117 c. 8 (PDF p. 97) at the next renewal; the caller states the hours of the programme (OvertimeKind.MULTIWEEK) apart from those past it"
     },
@@ -937,14 +937,14 @@
         "section": "Articolo 127"
       },
       "discriminant": "seasonal_compensatory_rest",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_ristorazione_collettiva_seasonal_rest_text.py::test_an_ordinary_business_pays_the_overtime",
-        "tests/knowledge/ccnl_engine/working_time/test_ristorazione_collettiva_seasonal_rest_text.py::test_the_rest_extends_the_term_and_the_ratei",
-        "tests/knowledge/ccnl_engine/working_time/test_ristorazione_collettiva_seasonal_rest_text.py::test_the_rested_overtime_is_not_paid[paid]",
-        "tests/knowledge/ccnl_engine/working_time/test_ristorazione_collettiva_seasonal_rest_text.py::test_the_rested_overtime_is_not_paid[rested]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_ristorazione_collettiva_seasonal_rest_text.py::test_an_ordinary_business_pays_the_overtime",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ristorazione_collettiva_seasonal_rest_text.py::test_the_rest_extends_the_term_and_the_ratei",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ristorazione_collettiva_seasonal_rest_text.py::test_the_rested_overtime_is_not_paid[paid]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ristorazione_collettiva_seasonal_rest_text.py::test_the_rested_overtime_is_not_paid[rested]"
       ],
       "remediation": "Recheck overtime_bank_share 0, overtime_bank_seasonal_only and rest_extension_26ths against arts. 89 and 127 (PDF pp. 85 and 100) at the next renewal; the caller states the rested hours banked and the extended last day"
     },
@@ -957,15 +957,15 @@
         "section": "Articolo 114 commi 1-6"
       },
       "discriminant": "accrual_ramp",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules.permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules.permits",
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_ristorazione_collettiva_leave_text.py::test_the_permits_follow_the_service_in_the_sector[new]",
-        "tests/knowledge/ccnl_engine/leave/test_ristorazione_collettiva_leave_text.py::test_the_permits_follow_the_service_in_the_sector[past-four]",
-        "tests/knowledge/ccnl_engine/leave/test_ristorazione_collettiva_leave_text.py::test_the_permits_follow_the_service_in_the_sector[past-two]",
-        "tests/knowledge/ccnl_engine/leave/test_ristorazione_collettiva_leave_text.py::test_the_permits_follow_the_service_in_the_sector[taken-over-30-months]",
-        "tests/knowledge/ccnl_engine/leave/test_ristorazione_collettiva_leave_text.py::test_the_permits_follow_the_service_in_the_sector[taken-over-60-months]"
+        "tests/knowledge/italian_payroll_engine/leave/test_ristorazione_collettiva_leave_text.py::test_the_permits_follow_the_service_in_the_sector[new]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ristorazione_collettiva_leave_text.py::test_the_permits_follow_the_service_in_the_sector[past-four]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ristorazione_collettiva_leave_text.py::test_the_permits_follow_the_service_in_the_sector[past-two]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ristorazione_collettiva_leave_text.py::test_the_permits_follow_the_service_in_the_sector[taken-over-30-months]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ristorazione_collettiva_leave_text.py::test_the_permits_follow_the_service_in_the_sector[taken-over-60-months]"
       ],
       "remediation": "Recheck against art. 114 cc. 1-6 (PDF p. 94) at the next renewal"
     },
@@ -982,8 +982,8 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_fipe_permit_deadline_text.py::test_the_hours_left_are_paid_in_september[ex-festivita-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
-        "tests/knowledge/ccnl_engine/leave/test_fipe_permit_deadline_text.py::test_the_hours_left_are_paid_in_september[rol-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_permit_deadline_text.py::test_the_hours_left_are_paid_in_september[ex-festivita-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_permit_deadline_text.py::test_the_hours_left_are_paid_in_september[rol-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
       "remediation": "Recheck the linked tests against art. 114 c. 12 (2018 text, p. 95) when the text changes"
     },
@@ -996,13 +996,13 @@
         "section": "Articolo 114 commi 13-14"
       },
       "discriminant": "proration",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules.permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules.permits",
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/leave/test_fipe_cumulated_fractions.py::test_two_fractions_make_one_rateo_of_ferie_and_permits[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/integration/italian_payroll_engine/leave/test_fipe_cumulated_fractions.py::test_two_fractions_make_one_rateo_of_ferie_and_permits[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
-      "remediation": "Review a contract-specific test of paid_leave:proration and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules.permits."
+      "remediation": "Review a contract-specific test of paid_leave:proration and confirm each value in src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules.permits."
     },
     {
       "id": "paid_leave_unpaid_absence",
@@ -1017,14 +1017,14 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_a_month_without_pay_leaves_no_hours_to_pay[pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
-        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_left_add_up_in_the_year[pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
-        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[half-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
-        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[hour-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
-        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[month-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
-        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[parental-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
-        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[strike-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
-        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[week-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_unpaid_permits_text.py::test_a_month_without_pay_leaves_no_hours_to_pay[pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_left_add_up_in_the_year[pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[half-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[hour-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[month-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[parental-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[strike-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[week-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
       "remediation": "The renewal of 5 June 2024 (p. 15) keeps the maternity, the paternity and the parental leave in. Recheck the linked tests against art. 114 cc. 13-14 (2018 text, PDF p. 95) when the text changes"
     },
@@ -1037,12 +1037,12 @@
         "section": "Articolo 201 commi 2-3"
       },
       "discriminant": "hourly_and_nursing",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.parental_hourly",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.parental_hourly",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ristorazione_collettiva_absences_text.py::test_the_daily_rests_are_paid_by_inps",
-        "tests/knowledge/ccnl_engine/absence/test_ristorazione_collettiva_absences_text.py::test_the_leave_by_the_hour_follows_the_law"
+        "tests/knowledge/italian_payroll_engine/absence/test_ristorazione_collettiva_absences_text.py::test_the_daily_rests_are_paid_by_inps",
+        "tests/knowledge/italian_payroll_engine/absence/test_ristorazione_collettiva_absences_text.py::test_the_leave_by_the_hour_follows_the_law"
       ],
       "remediation": "Recheck against arts. 201-202 (PDF p. 141) at the next renewal"
     },
@@ -1055,12 +1055,12 @@
         "section": "Articolo 199, rinnovo 2024"
       },
       "discriminant": "income_test",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.insured_absence.parental_none",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.insured_absence.parental_none",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ristorazione_collettiva_absences_text.py::test_the_further_parental_leave_asks_the_income[above]",
-        "tests/knowledge/ccnl_engine/absence/test_ristorazione_collettiva_absences_text.py::test_the_further_parental_leave_asks_the_income[below]"
+        "tests/knowledge/italian_payroll_engine/absence/test_ristorazione_collettiva_absences_text.py::test_the_further_parental_leave_asks_the_income[above]",
+        "tests/knowledge/italian_payroll_engine/absence/test_ristorazione_collettiva_absences_text.py::test_the_further_parental_leave_asks_the_income[below]"
       ],
       "remediation": "Recheck against art. 199 c. 2 d) of the renewal (pp. 19-20) and art. 34 c. 3 D.Lgs. 151/2001; the caller states the income (ParentalLeaveEvent.individual_income)"
     },
@@ -1073,12 +1073,12 @@
         "section": "Articolo 199, rinnovo 2024"
       },
       "discriminant": "maternity_paternity",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.insured_absence.maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.insured_absence.maternity",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ristorazione_collettiva_maternity_text.py::test_the_five_months_are_topped_up[fifth-month]",
-        "tests/knowledge/ccnl_engine/absence/test_ristorazione_collettiva_maternity_text.py::test_the_five_months_are_topped_up[past-it]"
+        "tests/knowledge/italian_payroll_engine/absence/test_ristorazione_collettiva_maternity_text.py::test_the_five_months_are_topped_up[fifth-month]",
+        "tests/knowledge/italian_payroll_engine/absence/test_ristorazione_collettiva_maternity_text.py::test_the_five_months_are_topped_up[past-it]"
       ],
       "remediation": "Recheck against arts. 199-200 of the renewal (pp. 18-21) at the next renewal; the alternative leave of the father has the treatment of the maternity"
     },
@@ -1095,7 +1095,7 @@
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ristorazione_collettiva_absences_text.py::test_the_daily_rests_are_paid_by_inps"
+        "tests/knowledge/italian_payroll_engine/absence/test_ristorazione_collettiva_absences_text.py::test_the_daily_rests_are_paid_by_inps"
       ],
       "remediation": "Recheck against art. 202 (PDF p. 141) at the next renewal"
     },
@@ -1112,7 +1112,7 @@
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ristorazione_collettiva_absences_text.py::test_the_ten_days_of_the_father_are_paid_by_inps"
+        "tests/knowledge/italian_payroll_engine/absence/test_ristorazione_collettiva_absences_text.py::test_the_ten_days_of_the_father_are_paid_by_inps"
       ],
       "remediation": "Recheck against art. 199 c. 2 c) of the renewal (p. 19) at the next renewal"
     },
@@ -1125,12 +1125,12 @@
         "section": "Articolo 83 comma 2"
       },
       "discriminant": "elastic_annual_allowance",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_elastic_clauses[added-allowance]",
-        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_elastic_clauses[moved-allowance]"
+        "tests/knowledge/italian_payroll_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_elastic_clauses[added-allowance]",
+        "tests/knowledge/italian_payroll_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_elastic_clauses[moved-allowance]"
       ],
       "remediation": "Recheck elastic_allowance against art. 83 c. 2 (PDF p. 81) at the next renewal; the caller states the amount agreed (Employment.elastic_clause_allowance)"
     },
@@ -1143,11 +1143,11 @@
         "section": "Articolo 82 comma 7"
       },
       "discriminant": "elastic_increase",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_elastic_clauses[added]"
+        "tests/knowledge/italian_payroll_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_elastic_clauses[added]"
       ],
       "remediation": "Recheck the band OT_CLAUSOLA_ELASTICA against art. 82 c. 7 (PDF p. 81) at the next renewal"
     },
@@ -1160,11 +1160,11 @@
         "section": "Articolo 82 comma 6"
       },
       "discriminant": "elastic_location",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_elastic_clauses[moved]"
+        "tests/knowledge/italian_payroll_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_elastic_clauses[moved]"
       ],
       "remediation": "Recheck the band OT_CLAUSOLA_FLESSIBILE against art. 82 c. 6 (PDF p. 81) at the next renewal"
     },
@@ -1177,11 +1177,11 @@
         "section": "Articolo 78"
       },
       "discriminant": "proportional",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary",
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_a_part_time_is_paid_by_its_share[half-time]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_a_part_time_is_paid_by_its_share[half-time]"
       ],
       "remediation": "Recheck against art. 78 (PDF p. 79) at the next renewal"
     },
@@ -1194,11 +1194,11 @@
         "section": "Articolo 79 commi 4-5"
       },
       "discriminant": "supplemental_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_supplementary_hours_have_thirty_percent"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_supplementary_hours_have_thirty_percent"
       ],
       "remediation": "Recheck against art. 79 c. 5 (PDF p. 80) at the next renewal"
     },
@@ -1211,11 +1211,11 @@
         "section": "Articolo 84"
       },
       "discriminant": "weekend",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary",
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_a_part_time_is_paid_by_its_share[weekend]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_a_part_time_is_paid_by_its_share[weekend]"
       ],
       "remediation": "Recheck against art. 84 c. 1 (PDF p. 82) at the next renewal"
     },
@@ -1232,8 +1232,8 @@
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_fipe_fonte_enrolment_fee_text.py::test_the_fee_falls_in_the_month_of_joining_alone[pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
-        "tests/knowledge/ccnl_engine/pension_fund/test_fipe_fonte_enrolment_fee_text.py::test_the_month_of_hiring_asks_for_the_day_of_joining[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_fipe_fonte_enrolment_fee_text.py::test_the_fee_falls_in_the_month_of_joining_alone[pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_fipe_fonte_enrolment_fee_text.py::test_the_month_of_hiring_asks_for_the_day_of_joining[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
       "remediation": "Recheck the linked tests against art. 185 c. 3 (PDF p. 129) and the operating instructions of Fon.Te. when either changes: 0.55% each side of the TFR base and the fee of 15.50 EUR at the enrolment, 11.88 of the employer and 3.62 of the worker"
     },
@@ -1250,9 +1250,9 @@
       "calculation": "protected_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fipe_gender_violence_text.py::test_a_day_past_the_ninety_added_is_refused[pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
-        "tests/knowledge/ccnl_engine/absence/test_fipe_gender_violence_text.py::test_the_ninetieth_day_is_split[pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
-        "tests/knowledge/ccnl_engine/absence/test_fipe_gender_violence_text.py::test_the_ninety_days_added_are_paid_by_the_employer[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_gender_violence_text.py::test_a_day_past_the_ninety_added_is_refused[pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_gender_violence_text.py::test_the_ninetieth_day_is_split[pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_gender_violence_text.py::test_the_ninety_days_added_are_paid_by_the_employer[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
       "remediation": "Recheck the linked tests against the renewal of 5 June 2024 (p. 3) when the text changes"
     },
@@ -1310,12 +1310,12 @@
         "section": "Articolo 230 comma 2"
       },
       "discriminant": "catering_transfer",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.notice",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contractor_text.py::test_the_old_service_counts_for_the_increments",
-        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contractor_text.py::test_the_old_service_does_not_count_for_the_notice"
+        "tests/knowledge/italian_payroll_engine/employment/test_ristorazione_collettiva_contractor_text.py::test_the_old_service_counts_for_the_increments",
+        "tests/knowledge/italian_payroll_engine/employment/test_ristorazione_collettiva_contractor_text.py::test_the_old_service_does_not_count_for_the_notice"
       ],
       "remediation": "Recheck against arts. 229 and 230 c. 2 (PDF pp. 155-156) at the next renewal; the caller states the hire with the new contractor and the whole service as the recognised seniority"
     },
@@ -1328,16 +1328,16 @@
         "section": "Articolo 182"
       },
       "discriminant": "level_amount",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_increments_of_art_182[4-hired0-amount0]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_increments_of_art_182[4-hired1-amount1]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_increments_of_art_182[4-hired5-amount5]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_increments_of_art_182[6s-hired3-amount3]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_increments_of_art_182[7-hired4-amount4]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_increments_of_art_182[Qa-hired2-amount2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_increments_of_art_182[4-hired0-amount0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_increments_of_art_182[4-hired1-amount1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_increments_of_art_182[4-hired5-amount5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_increments_of_art_182[6s-hired3-amount3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_increments_of_art_182[7-hired4-amount4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_increments_of_art_182[Qa-hired2-amount2]"
       ],
       "remediation": "Recheck against art. 182 c. 3 (PDF pp. 126-127) at the next renewal"
     },
@@ -1350,16 +1350,16 @@
         "section": "Articolo 182"
       },
       "discriminant": "six_quadrennial",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_increments_of_art_182[4-hired0-amount0]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_increments_of_art_182[4-hired1-amount1]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_increments_of_art_182[4-hired5-amount5]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_increments_of_art_182[6s-hired3-amount3]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_increments_of_art_182[7-hired4-amount4]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_increments_of_art_182[Qa-hired2-amount2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_increments_of_art_182[4-hired0-amount0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_increments_of_art_182[4-hired1-amount1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_increments_of_art_182[4-hired5-amount5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_increments_of_art_182[6s-hired3-amount3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_increments_of_art_182[7-hired4-amount4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_increments_of_art_182[Qa-hired2-amount2]"
       ],
       "remediation": "Recheck against art. 182 cc. 1-2 (PDF p. 126) at the next renewal"
     },
@@ -1376,10 +1376,10 @@
       "calculation": "severance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_nights_not_stated_as_regular_stay_out[catering]",
-        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[catering-nights]",
-        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[catering-overtime]",
-        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[catering-supplementary]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_supplement_tfr_texts.py::test_nights_not_stated_as_regular_stay_out[catering]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[catering-nights]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[catering-overtime]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[catering-supplementary]"
       ],
       "remediation": "Recheck that art. 217 names neither overtime nor premiums among the pay left out, so overtime and premiums are in when regular."
     },
@@ -1392,13 +1392,13 @@
         "section": "Articolo 190"
       },
       "discriminant": "inps_eighty_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ristorazione_collettiva_absences_text.py::test_the_first_three_days_are_paid_past_five[five-days]",
-        "tests/knowledge/ccnl_engine/absence/test_ristorazione_collettiva_absences_text.py::test_the_first_three_days_are_paid_past_five[fourteen-days]",
-        "tests/knowledge/ccnl_engine/absence/test_ristorazione_collettiva_absences_text.py::test_the_measures_of_the_sickness_and_the_comporto"
+        "tests/knowledge/italian_payroll_engine/absence/test_ristorazione_collettiva_absences_text.py::test_the_first_three_days_are_paid_past_five[five-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_ristorazione_collettiva_absences_text.py::test_the_first_three_days_are_paid_past_five[fourteen-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_ristorazione_collettiva_absences_text.py::test_the_measures_of_the_sickness_and_the_comporto"
       ],
       "remediation": "Recheck against art. 190 (PDF p. 134) at the next renewal"
     },
@@ -1411,11 +1411,11 @@
         "section": "Articolo 194"
       },
       "discriminant": "job_preservation",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.sickness_rules.comporto_calendar_year",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.sickness_rules.comporto_calendar_year",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ristorazione_collettiva_absences_text.py::test_the_measures_of_the_sickness_and_the_comporto"
+        "tests/knowledge/italian_payroll_engine/absence/test_ristorazione_collettiva_absences_text.py::test_the_measures_of_the_sickness_and_the_comporto"
       ],
       "remediation": "Recheck against art. 194 (PDF pp. 135-136) at the next renewal"
     },
@@ -1432,7 +1432,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_fipe_seasonal_payer_text.py::test_inps_pays_the_sickness_of_a_seasonal_worker[pubblici-esercizi-fipe-angem-ristorazione-collettiva-seasonal]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_fipe_seasonal_payer_text.py::test_inps_pays_the_sickness_of_a_seasonal_worker[pubblici-esercizi-fipe-angem-ristorazione-collettiva-seasonal]"
       ],
       "remediation": "Recheck the linked tests against art. 190 c. 3 a) (2018 text, p. 134) and D.L. 663/1979 art. 1 c. 6 when the text changes"
     },
@@ -1449,11 +1449,11 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-ristorazione-collettiva-monday-wednesday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-ristorazione-collettiva-thursday-friday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-ristorazione-collettiva-thursday-sunday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-ristorazione-collettiva-wednesday-friday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-ristorazione-collettiva-whole-week]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-ristorazione-collettiva-monday-wednesday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-ristorazione-collettiva-thursday-friday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-ristorazione-collettiva-thursday-sunday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-ristorazione-collettiva-wednesday-friday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-ristorazione-collettiva-whole-week]"
       ],
       "remediation": "Recheck the days off of a vertical part time in the waiting days: not taken off. The reading and the open point on the two INPS circulars are in the note of the sickness rules."
     },
@@ -1500,8 +1500,8 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_disciplinary_suspension[fourth-of-november-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
-        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_disciplinary_suspension[ognissanti-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_disciplinary_suspension[fourth-of-november-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_disciplinary_suspension[ognissanti-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
       "remediation": "Recheck the linked tests against art. 131 c. 6 (2018 text, p. 103) when the text changes"
     },
@@ -1514,12 +1514,12 @@
         "section": "Articolo 131"
       },
       "discriminant": "holiday_not_worked",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_a_holiday_on_the_rest_day_is_a_day_of_pay[rest-day]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_a_holiday_on_the_rest_day_is_a_day_of_pay[weekday]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_a_holiday_on_the_rest_day_is_a_day_of_pay[rest-day]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_a_holiday_on_the_rest_day_is_a_day_of_pay[weekday]"
       ],
       "remediation": "Recheck against art. 131 cc. 3-4 (PDF p. 102) at the next renewal"
     },
@@ -1532,11 +1532,11 @@
         "section": "Articolo 132"
       },
       "discriminant": "holiday_worked",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_day_and_the_hour[holiday-worked]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_day_and_the_hour[holiday-worked]"
       ],
       "remediation": "Recheck against art. 132 (PDF p. 103) at the next renewal"
     },
@@ -1553,9 +1553,9 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_sickness_is_a_whole_day[easter-monday-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
-        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_the_list_of_the_clause_covers_no_other_holiday[pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
-        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_denied_sickness_is_a_whole_day[easter-monday-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_sickness_is_a_whole_day[easter-monday-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_holiday_in_absence_text.py::test_the_list_of_the_clause_covers_no_other_holiday[pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_denied_sickness_is_a_whole_day[easter-monday-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
       "remediation": "Recheck the linked tests against art. 131 cc. 1 and 4 (2018 text, p. 102); the list is closed: 4 October (L. 151/2025) is not covered when the text changes"
     },
@@ -1568,13 +1568,13 @@
         "section": "Articolo 133"
       },
       "discriminant": "november_fourth",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_rest_day.py::test_the_same_clause_pays_a_holiday_on_the_rest_day[fourth-november-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_rest_day.py::test_the_same_clause_pays_a_holiday_on_the_rest_day[fourth-november-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
-      "remediation": "Review a contract-specific test of sunday_holiday:november_fourth and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.sunday_holidays."
+      "remediation": "Review a contract-specific test of sunday_holiday:november_fourth and confirm each value in src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.sunday_holidays."
     },
     {
       "id": "sunday_holiday_november_fourth_in_sickness",
@@ -1589,8 +1589,8 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_sickness_is_a_whole_day[fourth-of-november-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
-        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_denied_sickness_is_a_whole_day[fourth-of-november-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_sickness_is_a_whole_day[fourth-of-november-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_denied_sickness_is_a_whole_day[fourth-of-november-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
       "remediation": "Recheck the linked tests against art. 133 c. 5 (2018 text, p. 104) when the text changes"
     },
@@ -1603,11 +1603,11 @@
         "section": "Articolo 130"
       },
       "discriminant": "sunday",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_an_ordinary_sunday_hour_takes_ten_percent"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_an_ordinary_sunday_hour_takes_ten_percent"
       ],
       "remediation": "Recheck the band FIPE_DOMENICA against art. 130 cc. 1-2 (PDF p. 101) at the next renewal"
     },
@@ -1620,11 +1620,11 @@
         "section": "Articolo 60 comma 4"
       },
       "discriminant": "apprentice_end",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_notice_at_the_end_of_the_apprenticeship"
+        "tests/knowledge/italian_payroll_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_notice_at_the_end_of_the_apprenticeship"
       ],
       "remediation": "Recheck work_rules.notice.apprentice_end_days against art. 60 c. 4 (PDF p. 70) at the next renewal"
     },
@@ -1637,11 +1637,11 @@
         "section": "Articolo 199 comma 5, rinnovo 2024"
       },
       "discriminant": "parental_resignation",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_ristorazione_collettiva_end_text.py::test_a_resignation_in_the_protected_period_is_paid_the_notice"
+        "tests/knowledge/italian_payroll_engine/termination/test_ristorazione_collettiva_end_text.py::test_a_resignation_in_the_protected_period_is_paid_the_notice"
       ],
       "remediation": "Recheck against art. 199 c. 5 of the renewal (p. 20) at the next renewal"
     },
@@ -1658,7 +1658,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fipe_notice_start_and_early_end_text.py::test_the_employer_pays_the_days_it_took_off_a_resignation[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/knowledge/italian_payroll_engine/termination/test_fipe_notice_start_and_early_end_text.py::test_the_employer_pays_the_days_it_took_off_a_resignation[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
       "remediation": "Recheck the linked tests against art. 210 c. 3 (2018 text, p. 145) when the text changes"
     },
@@ -1671,14 +1671,14 @@
         "section": "Articolo 208"
       },
       "discriminant": "service_bands",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_notice_indemnity_by_level_and_service[20-days]",
-        "tests/knowledge/ccnl_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_notice_indemnity_by_level_and_service[30-days]",
-        "tests/knowledge/ccnl_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_notice_indemnity_by_level_and_service[45-days]",
-        "tests/knowledge/ccnl_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_notice_indemnity_by_level_and_service[level-six-15-days]"
+        "tests/knowledge/italian_payroll_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_notice_indemnity_by_level_and_service[20-days]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_notice_indemnity_by_level_and_service[30-days]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_notice_indemnity_by_level_and_service[45-days]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_notice_indemnity_by_level_and_service[level-six-15-days]"
       ],
       "remediation": "Recheck against art. 208 (PDF pp. 143-144) at the next renewal"
     },
@@ -1695,8 +1695,8 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fipe_notice_start_and_early_end_text.py::test_a_dismissal_notice_waits_for_the_end_of_the_absence[ferie-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
-        "tests/knowledge/ccnl_engine/termination/test_fipe_notice_start_and_early_end_text.py::test_a_dismissal_notice_waits_for_the_end_of_the_absence[sickness-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/knowledge/italian_payroll_engine/termination/test_fipe_notice_start_and_early_end_text.py::test_a_dismissal_notice_waits_for_the_end_of_the_absence[ferie-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/italian_payroll_engine/termination/test_fipe_notice_start_and_early_end_text.py::test_a_dismissal_notice_waits_for_the_end_of_the_absence[sickness-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
       "remediation": "Recheck the linked tests against art. 209 c. 4 (2018 text, pp. 144-145) when the text changes"
     },
@@ -1709,14 +1709,14 @@
         "section": "Articolo 209"
       },
       "discriminant": "substitute_payment",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_notice_indemnity_by_level_and_service[20-days]",
-        "tests/knowledge/ccnl_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_notice_indemnity_by_level_and_service[30-days]",
-        "tests/knowledge/ccnl_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_notice_indemnity_by_level_and_service[45-days]",
-        "tests/knowledge/ccnl_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_notice_indemnity_by_level_and_service[level-six-15-days]"
+        "tests/knowledge/italian_payroll_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_notice_indemnity_by_level_and_service[20-days]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_notice_indemnity_by_level_and_service[30-days]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_notice_indemnity_by_level_and_service[45-days]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_notice_indemnity_by_level_and_service[level-six-15-days]"
       ],
       "remediation": "Recheck against art. 209 (PDF pp. 144-145) at the next renewal"
     },
@@ -1729,13 +1729,13 @@
         "section": "Articolo 217"
       },
       "discriminant": "all_terminations",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary; src/ccnl_engine/severance/settlement/services.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary; src/italian_payroll_engine/severance/settlement/services.py",
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_tfr_is_due_whatever_the_cause[dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_tfr_is_due_whatever_the_cause[mutual_agreement]",
-        "tests/knowledge/ccnl_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_tfr_is_due_whatever_the_cause[resignation]"
+        "tests/knowledge/italian_payroll_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_tfr_is_due_whatever_the_cause[dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_tfr_is_due_whatever_the_cause[mutual_agreement]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_tfr_is_due_whatever_the_cause[resignation]"
       ],
       "remediation": "Recheck against art. 217 cc. 1-2 (PDF p. 148) at the next renewal"
     },
@@ -1748,13 +1748,13 @@
         "section": "Articolo 110"
       },
       "discriminant": "probation",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary; src/ccnl_engine/severance/settlement/services.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary; src/italian_payroll_engine/severance/settlement/services.py",
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_tfr_is_due_whatever_the_cause[dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_tfr_is_due_whatever_the_cause[mutual_agreement]",
-        "tests/knowledge/ccnl_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_tfr_is_due_whatever_the_cause[resignation]"
+        "tests/knowledge/italian_payroll_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_tfr_is_due_whatever_the_cause[dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_tfr_is_due_whatever_the_cause[mutual_agreement]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ristorazione_collettiva_end_text.py::test_the_tfr_is_due_whatever_the_cause[resignation]"
       ],
       "remediation": "Recheck against art. 110 c. 1 (PDF p. 93) at the next renewal"
     },
@@ -1767,11 +1767,11 @@
         "section": "Articolo 217 comma 3"
       },
       "discriminant": "proration",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary; src/ccnl_engine/severance/settlement/services.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary; src/italian_payroll_engine/severance/settlement/services.py",
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_ristorazione_collettiva_end_text.py::test_a_whole_month_and_a_part_accrue_the_tfr_on_their_pay"
+        "tests/knowledge/italian_payroll_engine/termination/test_ristorazione_collettiva_end_text.py::test_a_whole_month_and_a_part_accrue_the_tfr_on_their_pay"
       ],
       "remediation": "Recheck against art. 217 c. 3 (PDF p. 148) at the next renewal. Declared reading: the quota is the pay due over 13.5, so a part of a month under fifteen days accrues on its pay (43.91 for ten days) and is not left out"
     },
@@ -1784,11 +1784,11 @@
         "section": "Articolo 183"
       },
       "discriminant": "normal",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.additional_months",
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_thirteenth_has_the_increments_and_the_fourteenth_does_not"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_thirteenth_has_the_increments_and_the_fourteenth_does_not"
       ],
       "remediation": "Recheck against art. 183 (PDF p. 127) at the next renewal"
     },
@@ -1805,8 +1805,8 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/extra_month/test_calendar_unpaid_periods_text.py::test_a_month_with_fewer_than_fifteen_days_paid_is_lost[pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
-        "tests/knowledge/ccnl_engine/extra_month/test_calendar_unpaid_periods_text.py::test_fifteen_days_left_in_two_months[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/knowledge/italian_payroll_engine/extra_month/test_calendar_unpaid_periods_text.py::test_a_month_with_fewer_than_fifteen_days_paid_is_lost[pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_calendar_unpaid_periods_text.py::test_fifteen_days_left_in_two_months[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
       "remediation": "The quattordicesima follows the same clause. Every day absent whole without pay counts, a strike too: our reading, in the note of the rule. Recheck the linked tests against the clause when the text changes"
     },
@@ -1819,11 +1819,11 @@
         "section": "Articolo 155"
       },
       "discriminant": "quadrifor",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
       "calculation": "training_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_ristorazione_collettiva_funds_text.py::test_the_quadri_have_their_own_funds"
+        "tests/knowledge/italian_payroll_engine/fund/test_ristorazione_collettiva_funds_text.py::test_the_quadri_have_their_own_funds"
       ],
       "remediation": "Recheck the fund quadrifor against art. 155 (PDF pp. 114-115): no convention was found for its start (c. 3), so it is posted only when the employer names it"
     },
@@ -1836,11 +1836,11 @@
         "section": "Articolo 65 comma 3"
       },
       "discriminant": "apprentice_outside_shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.paid_training",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.paid_training",
       "calculation": "training_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_training_outside_the_shift_is_paid"
+        "tests/knowledge/italian_payroll_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_training_outside_the_shift_is_paid"
       ],
       "remediation": "Recheck work_rules.paid_training against art. 65 c. 3 (PDF p. 72) at the next renewal"
     },
@@ -1868,11 +1868,11 @@
         "section": "Articolo 53"
       },
       "discriminant": "membership",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.union_dues",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.union_dues",
       "calculation": "union_deductions",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_union_dues_are_one_per_cent_of_january"
+        "tests/knowledge/italian_payroll_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_union_dues_are_one_per_cent_of_january"
       ],
       "remediation": "Recheck work_rules.union_dues against art. 53 c. 1 (PDF p. 56) at the next renewal; a higher share agreed with the union is Employment.union_dues_amount"
     },
@@ -1945,12 +1945,12 @@
         "section": "Articolo 111"
       },
       "discriminant": "forty_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements.hourly_divisor_weekly_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements.hourly_divisor_weekly_hours",
       "calculation": "work_schedule",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_a_part_time_is_paid_by_its_share[half-time]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_day_and_the_hour[night-hours-over-172]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_a_part_time_is_paid_by_its_share[half-time]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_day_and_the_hour[night-hours-over-172]"
       ],
       "remediation": "Recheck against art. 111 (PDF p. 93) at the next renewal"
     },
@@ -1963,12 +1963,12 @@
         "section": "Articolo 117"
       },
       "discriminant": "multiperiod",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
       "calculation": "work_schedule",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_multi_period_schedule[past-it]",
-        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_multi_period_schedule[programme]"
+        "tests/knowledge/italian_payroll_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_multi_period_schedule[past-it]",
+        "tests/knowledge/italian_payroll_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_multi_period_schedule[programme]"
       ],
       "remediation": "Recheck against art. 117 cc. 4-7 (PDF pp. 96-97) at the next renewal"
     },
@@ -2011,11 +2011,11 @@
         "section": "Articolo 76 comma 4"
       },
       "discriminant": "higher_education_apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#dual_apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#dual_apprenticeship",
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_pay_of_the_other_apprentices[third-level]"
+        "tests/knowledge/italian_payroll_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_pay_of_the_other_apprentices[third-level]"
       ],
       "remediation": "Recheck dual_apprenticeship alta_formazione_ricerca against art. 75 cc. 3-4 (PDF p. 77) at the next renewal"
     },
@@ -2043,13 +2043,13 @@
         "section": "Articolo 54"
       },
       "discriminant": "quadri",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].code",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].code",
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_function_allowance_of_the_quadri[1-allowance2]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_function_allowance_of_the_quadri[Qa-allowance0]",
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_function_allowance_of_the_quadri[Qb-allowance1]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_function_allowance_of_the_quadri[1-allowance2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_function_allowance_of_the_quadri[Qa-allowance0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_function_allowance_of_the_quadri[Qb-allowance1]"
       ],
       "remediation": "Recheck against art. 54 of the renewal (p. 8) at the next renewal; the caller states the level"
     },
@@ -2062,12 +2062,12 @@
         "section": "Articolo 74"
       },
       "discriminant": "seasonal_apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#apprenticeship",
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_pay_of_the_other_apprentices[fourth-season]",
-        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_pay_of_the_other_apprentices[second-season]"
+        "tests/knowledge/italian_payroll_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_pay_of_the_other_apprentices[fourth-season]",
+        "tests/knowledge/italian_payroll_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_pay_of_the_other_apprentices[second-season]"
       ],
       "remediation": "Recheck the track professionalizzante_stagionale against arts. 68 c. 1 and 74 (PDF pp. 74 and 76) at the next renewal"
     },
@@ -2080,11 +2080,11 @@
         "section": "Articolo 58"
       },
       "discriminant": "superior_duties",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary",
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_higher_duties_have_their_own_pay"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_pay_text.py::test_the_higher_duties_have_their_own_pay"
       ],
       "remediation": "Recheck against art. 58 c. 1 (PDF p. 67) at the next renewal; the caller states the stretches of the month and, once definitive, the level"
     },
@@ -2101,7 +2101,7 @@
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fipe_injury_text.py::test_an_injury_of_ten_payable_days[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_injury_text.py::test_an_injury_of_ten_payable_days[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
       "remediation": "Recheck the linked test against arts. 191 and 193 (2018 text, pp. 134-135) when the text changes"
     },
@@ -2118,9 +2118,9 @@
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[pubblici-esercizi-fipe-angem-ristorazione-collettiva-monday]",
-        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[pubblici-esercizi-fipe-angem-ristorazione-collettiva-tuesday]",
-        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[pubblici-esercizi-fipe-angem-ristorazione-collettiva-wednesday]"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[pubblici-esercizi-fipe-angem-ristorazione-collettiva-monday]",
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[pubblici-esercizi-fipe-angem-ristorazione-collettiva-tuesday]",
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[pubblici-esercizi-fipe-angem-ristorazione-collettiva-wednesday]"
       ],
       "remediation": "Recheck a waiting day off of a vertical part time: neither taken off nor paid. The two other readings are in the note of the injury rules; from the fourth day a day off is still taken off."
     },
@@ -2137,7 +2137,7 @@
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fipe_injury_text.py::test_an_injury_of_ten_payable_days[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_injury_text.py::test_an_injury_of_ten_payable_days[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
       "remediation": "Recheck the linked test against arts. 191 and 193 (2018 text, pp. 134-135) when the text changes"
     }

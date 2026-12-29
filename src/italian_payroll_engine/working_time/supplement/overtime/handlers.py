@@ -9,19 +9,19 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.event.facade import OvertimeEvent, ShiftWorkEvent
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.working_time.event_kinds import ShiftKind
-from ccnl_engine.working_time.handlers import _handle_standard
-from ccnl_engine.working_time.supplement.policies import (
+from italian_payroll_engine.event.facade import OvertimeEvent, ShiftWorkEvent
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.working_time.event_kinds import ShiftKind
+from italian_payroll_engine.working_time.handlers import _handle_standard
+from italian_payroll_engine.working_time.supplement.policies import (
     SupplementPay,
     supplement_decision,
 )
-from ccnl_engine.working_time.tfr.rules import TfrShare, tfr_share
+from italian_payroll_engine.working_time.tfr.rules import TfrShare, tfr_share
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = ["_handle_overtime", "shift_amount"]
 

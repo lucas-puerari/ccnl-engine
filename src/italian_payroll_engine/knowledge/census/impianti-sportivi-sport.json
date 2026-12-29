@@ -41,8 +41,8 @@
         "section": "Art. 88"
       },
       "discriminant": "paid",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 88"
@@ -56,8 +56,8 @@
         "section": "Art. 51"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 51"
@@ -86,8 +86,8 @@
         "section": "Art. 85"
       },
       "discriminant": "standard",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 85"
@@ -101,7 +101,7 @@
         "section": "Art. 89"
       },
       "discriminant": "termination_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.leave_rules.default_annual_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.leave_rules.default_annual_days",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -131,8 +131,8 @@
         "section": "Art. 116 norma transitoria"
       },
       "discriminant": "ante_2015_ex_fourteenth",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 116 norma transitoria"
@@ -146,8 +146,8 @@
         "section": "Art. 116"
       },
       "discriminant": "ante_2015_superminimo",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 116"
@@ -161,8 +161,8 @@
         "section": "Tabella C"
       },
       "discriminant": "ante_2015_tranches",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Tabella C"
@@ -236,8 +236,8 @@
         "section": "Art. 64"
       },
       "discriminant": "daily_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 64"
@@ -251,11 +251,11 @@
         "section": "Art. 120"
       },
       "discriminant": "divisor_195",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements.week_divisors",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements.week_divisors",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_week_divisors.py::test_the_sport_ccnl_divides_by_173_or_195[45-195]"
+        "tests/mutation/italian_payroll_engine/working_time/test_week_divisors.py::test_the_sport_ccnl_divides_by_173_or_195[45-195]"
       ],
       "remediation": "Recheck the linked test and bundle values against Art. 120"
     },
@@ -283,8 +283,8 @@
         "section": "Art. 117"
       },
       "discriminant": "factual_components",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 117"
@@ -298,11 +298,11 @@
         "section": "Art. 64"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_week_divisors.py::test_the_sport_ccnl_divides_by_173_or_195[40-173]"
+        "tests/mutation/italian_payroll_engine/working_time/test_week_divisors.py::test_the_sport_ccnl_divides_by_173_or_195[40-173]"
       ],
       "remediation": "Recheck the linked test and bundle values against Art. 64"
     },
@@ -315,8 +315,8 @@
         "section": "Tabella B"
       },
       "discriminant": "level_tranches",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Tabella B"
@@ -330,8 +330,8 @@
         "section": "Art. 121 e Tabelle B-C"
       },
       "discriminant": "national_conglobata",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 121 e Tabelle B-C"
@@ -345,7 +345,7 @@
         "section": "Art. 50"
       },
       "discriminant": "part_time_hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#parameters.hourly_divisor.periods[0].value",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#parameters.hourly_divisor.periods[0].value",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -435,8 +435,8 @@
         "section": "Art. 60"
       },
       "discriminant": "quadro",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.capability_basis",
-      "calculation": "src/ccnl_engine: function_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.capability_basis",
+      "calculation": "src/italian_payroll_engine: function_allowance",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 60"
@@ -480,11 +480,11 @@
         "section": "Art. 84"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_supplement_batch_five.py::test_the_supplement_on_the_hourly_base[impianti-sportivi-sport-IV-event2-night_work-6.97]"
+        "tests/mutation/italian_payroll_engine/working_time/test_supplement_batch_five.py::test_the_supplement_on_the_hourly_base[impianti-sportivi-sport-IV-event2-night_work-6.97]"
       ],
       "remediation": "Recheck the linked test and bundle values against Art. 84"
     },
@@ -497,8 +497,8 @@
         "section": "Art. 74"
       },
       "discriminant": "directors_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 74"
@@ -512,8 +512,8 @@
         "section": "Art. 74"
       },
       "discriminant": "directors_night",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 74"
@@ -542,11 +542,11 @@
         "section": "Art. 83"
       },
       "discriminant": "holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_sport_holiday_night_overtime.py::test_short_week_overtime_is_paid[weekly_hours_before0-holiday-expected0]"
+        "tests/mutation/italian_payroll_engine/working_time/test_sport_holiday_night_overtime.py::test_short_week_overtime_is_paid[weekly_hours_before0-holiday-expected0]"
       ],
       "remediation": "Recheck the linked test and bundle values against Art. 83"
     },
@@ -559,11 +559,11 @@
         "section": "Art. 83"
       },
       "discriminant": "night",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_sport_holiday_night_overtime.py::test_short_week_overtime_is_paid[weekly_hours_before0-night-expected1]"
+        "tests/mutation/italian_payroll_engine/working_time/test_sport_holiday_night_overtime.py::test_short_week_overtime_is_paid[weekly_hours_before0-night-expected1]"
       ],
       "remediation": "Recheck the linked test and bundle values against Art. 83"
     },
@@ -576,11 +576,11 @@
         "section": "Art. 83"
       },
       "discriminant": "weekly_41_48",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_sport_overtime_bands.py::test_the_weekday_overtime_bands_of_art_83"
+        "tests/mutation/italian_payroll_engine/working_time/test_sport_overtime_bands.py::test_the_weekday_overtime_bands_of_art_83"
       ],
       "remediation": "Recheck the linked test and bundle values against Art. 83"
     },
@@ -593,11 +593,11 @@
         "section": "Art. 83"
       },
       "discriminant": "weekly_over_48",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_sport_weekly_overtime.py::test_week_crossing_48_hours"
+        "tests/mutation/italian_payroll_engine/working_time/test_sport_weekly_overtime.py::test_week_crossing_48_hours"
       ],
       "remediation": "Recheck the linked test and bundle values against Art. 83"
     },
@@ -850,8 +850,8 @@
         "section": "Art. 102"
       },
       "discriminant": "comporto_180",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 102"
@@ -865,8 +865,8 @@
         "section": "Art. 103"
       },
       "discriminant": "days_1_3",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 103"
@@ -880,8 +880,8 @@
         "section": "Art. 103"
       },
       "discriminant": "days_21_plus",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 103"
@@ -895,8 +895,8 @@
         "section": "Art. 103"
       },
       "discriminant": "days_4_20",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 103"
@@ -926,11 +926,11 @@
       },
       "discriminant": "holiday",
       "rule": "ccnl/impianti-sportivi-sport:work_rules.sickness_rules.holiday",
-      "calculation": "src/ccnl_engine: sickness",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_net_basis_holiday_text.py::test_the_holiday_reaches_the_gross_pay[sport-carenza]",
-        "tests/knowledge/ccnl_engine/sickness/test_net_basis_holiday_text.py::test_the_holiday_reaches_the_gross_pay[sport-paid-by-inps]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_net_basis_holiday_text.py::test_the_holiday_reaches_the_gross_pay[sport-carenza]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_net_basis_holiday_text.py::test_the_holiday_reaches_the_gross_pay[sport-paid-by-inps]"
       ],
       "remediation": "Recheck that the holiday is measured on the gross daily pay, less the INPS share, while the ordinary days are net."
     },
@@ -943,8 +943,8 @@
         "section": "Art. 74"
       },
       "discriminant": "directors_sunday",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 74"
@@ -958,8 +958,8 @@
         "section": "Art. 78"
       },
       "discriminant": "holiday_calendar",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 78"
@@ -973,8 +973,8 @@
         "section": "Art. 78"
       },
       "discriminant": "holiday_on_sunday",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 78"
@@ -988,11 +988,11 @@
         "section": "Art. 79"
       },
       "discriminant": "holiday_work",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_supplement_batch_five.py::test_the_supplement_on_the_hourly_base[impianti-sportivi-sport-IV-event3-holiday_work-20.90]"
+        "tests/mutation/italian_payroll_engine/working_time/test_supplement_batch_five.py::test_the_supplement_on_the_hourly_base[impianti-sportivi-sport-IV-event3-holiday_work-20.90]"
       ],
       "remediation": "Recheck the linked test and bundle values against Art. 79"
     },
@@ -1005,8 +1005,8 @@
         "section": "Art. 80"
       },
       "discriminant": "rest_day_work",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 80"
@@ -1020,8 +1020,8 @@
         "section": "Art. 77"
       },
       "discriminant": "sunday_rest_other_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 77"
@@ -1215,7 +1215,7 @@
         "section": "Art. 130"
       },
       "discriminant": "indemnity",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -1230,11 +1230,11 @@
         "section": "Art. 129"
       },
       "discriminant": "over_10y",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-impianti-sportivi-sport-I-121-120]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-impianti-sportivi-sport-I-121-120]"
       ],
       "remediation": "Recheck the linked test and bundle values against Art. 129"
     },
@@ -1247,8 +1247,8 @@
         "section": "Art. 53"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 53"
@@ -1277,11 +1277,11 @@
         "section": "Art. 129"
       },
       "discriminant": "up_to_5y",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-impianti-sportivi-sport-II-1-30]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-impianti-sportivi-sport-II-1-30]"
       ],
       "remediation": "Recheck the linked test and bundle values against Art. 129"
     },
@@ -1294,8 +1294,8 @@
         "section": "Art. 129"
       },
       "discriminant": "years_5_10",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 129"
@@ -1399,8 +1399,8 @@
         "section": "Art. 52"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 52"
@@ -1429,8 +1429,8 @@
         "section": "Art. 125"
       },
       "discriminant": "standard",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 125"
@@ -1444,8 +1444,8 @@
         "section": "Art. 97"
       },
       "discriminant": "long_mission",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.travel_allowance",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.travel_allowance",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 97"
@@ -1459,8 +1459,8 @@
         "section": "Art. 97"
       },
       "discriminant": "no_overnight",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.travel_allowance",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.travel_allowance",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 97"
@@ -1474,8 +1474,8 @@
         "section": "Art. 97"
       },
       "discriminant": "overnight",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.travel_allowance",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.travel_allowance",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 97"
@@ -1564,8 +1564,8 @@
         "section": "Art. 37"
       },
       "discriminant": "apprentice_duration",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#apprenticeship",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 37"
@@ -1579,8 +1579,8 @@
         "section": "Art. 30"
       },
       "discriminant": "apprentice_first_half",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#apprenticeship",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 30"
@@ -1594,8 +1594,8 @@
         "section": "Art. 30"
       },
       "discriminant": "apprentice_second_half",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#apprenticeship",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 30"
@@ -1609,7 +1609,7 @@
         "section": "Art. 30"
       },
       "discriminant": "apprentice_v_first_half",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#apprenticeship[1].periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#apprenticeship[1].periods",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -1624,7 +1624,7 @@
         "section": "Art. 30"
       },
       "discriminant": "apprentice_vi",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#apprenticeship[2].periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#apprenticeship[2].periods",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -1639,8 +1639,8 @@
         "section": "Art. 55 nota 2"
       },
       "discriminant": "athlete_first_18_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#apprenticeship",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 55 nota 2"
@@ -1654,8 +1654,8 @@
         "section": "Art. 55"
       },
       "discriminant": "fifth_level",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#levels",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 55"
@@ -1669,8 +1669,8 @@
         "section": "Art. 55"
       },
       "discriminant": "first_level",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#levels",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 55"
@@ -1684,8 +1684,8 @@
         "section": "Art. 55"
       },
       "discriminant": "fourth_level",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#levels",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 55"
@@ -1729,8 +1729,8 @@
         "section": "Art. 55"
       },
       "discriminant": "quadro",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#levels",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 55"
@@ -1744,8 +1744,8 @@
         "section": "Art. 55"
       },
       "discriminant": "second_level",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#levels",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 55"
@@ -1759,8 +1759,8 @@
         "section": "Art. 55"
       },
       "discriminant": "sixth_level",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#levels",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 55"
@@ -1774,8 +1774,8 @@
         "section": "Art. 55"
       },
       "discriminant": "third_level",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#levels",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 55"
@@ -1789,8 +1789,8 @@
         "section": "Art. 55 nota 1"
       },
       "discriminant": "trainer_first_18_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#levels",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 55 nota 1"
@@ -1819,7 +1819,7 @@
         "section": "Art. 75"
       },
       "discriminant": "discontinuous_45",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements.week_divisors[0]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements.week_divisors[0]",
       "calculation": "working_time",
       "state": "unverified",
       "scenarios": [],
@@ -1849,8 +1849,8 @@
         "section": "Art. 105"
       },
       "discriminant": "accident_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.insured_absence",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.insured_absence",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 105"
@@ -1864,11 +1864,11 @@
         "section": "Art. 105"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.insured_absence",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.insured_absence",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/absence/insured/test_injury_apprentice.py::test_apprentice_month_uses_the_80_and_90_bands[impianti-sportivi-sport]"
+        "tests/mutation/italian_payroll_engine/absence/insured/test_injury_apprentice.py::test_apprentice_month_uses_the_80_and_90_bands[impianti-sportivi-sport]"
       ],
       "remediation": "Recheck the linked test and bundle values against Art. 105"
     },
@@ -1881,8 +1881,8 @@
         "section": "Art. 105"
       },
       "discriminant": "days_1_3",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.insured_absence",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.insured_absence",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 105"
@@ -1896,8 +1896,8 @@
         "section": "Art. 105"
       },
       "discriminant": "days_21_plus",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.insured_absence",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.insured_absence",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 105"
@@ -1911,8 +1911,8 @@
         "section": "Art. 105"
       },
       "discriminant": "days_5_20",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.insured_absence",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.insured_absence",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test and verify the bundle against Art. 105"
@@ -1926,7 +1926,7 @@
         "section": "Art. 107"
       },
       "discriminant": "holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.insured_absence.injury.holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.insured_absence.injury.holiday",
       "calculation": "workplace_injury",
       "state": "unverified",
       "scenarios": [],

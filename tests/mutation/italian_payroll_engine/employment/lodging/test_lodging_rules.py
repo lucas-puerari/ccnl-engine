@@ -12,7 +12,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -21,10 +21,10 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.lodging.rules import _month_share
-from ccnl_engine.events import NightShiftEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.lodging.rules import _month_share
+from italian_payroll_engine.events import NightShiftEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     IndividualElement,
     LodgingHeating,
@@ -33,7 +33,7 @@ from ccnl_engine.inputs import (
     SenioritySource,
     ServiceLodging,
 )
-from ccnl_engine.period.results import PeriodResult
+from italian_payroll_engine.period.results import PeriodResult
 
 _CCNL = "portieri-fabbricati-confedilizia"
 _STATED = ServiceLodging(

@@ -28,17 +28,17 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     HolidayWorkEvent,
     HolidayWorkKind,
     OvertimeEvent,
     OvertimeKind,
 )
-from ccnl_engine.inputs import Weekday, WorkerCategory
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from italian_payroll_engine.inputs import Weekday, WorkerCategory
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 _SUNDAY = date(2026, 11, 8)
 _CHIMICA = "chimica-farmaceutica-federchimica"

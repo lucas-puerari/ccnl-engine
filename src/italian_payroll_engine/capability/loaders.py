@@ -1,10 +1,10 @@
 """Capability registry loader: reads versioned JSON from the knowledge bundle.
 
 The loader rejects an entry whose fields contradict each other (see
-:class:`~ccnl_engine.capability.registry.models.CapabilityEntry`).
+:class:`~italian_payroll_engine.capability.registry.models.CapabilityEntry`).
 That every implemented capability has a registered handler that the run
 traces is checked where the handlers live, before the first report of a
-run (:mod:`~ccnl_engine.capability.registry.services`).
+run (:mod:`~italian_payroll_engine.capability.registry.services`).
 """
 
 from __future__ import annotations
@@ -13,9 +13,9 @@ import json
 from functools import cache
 from typing import Any
 
-from ccnl_engine.assurance.models import EvidenceStatus
-from ccnl_engine.bundle.loaders import read_resource
-from ccnl_engine.capability.registry.models import (
+from italian_payroll_engine.assurance.models import EvidenceStatus
+from italian_payroll_engine.bundle.loaders import read_resource
+from italian_payroll_engine.capability.registry.models import (
     CapabilityApplicability,
     CapabilityCatalog,
     CapabilityEntry,
@@ -23,7 +23,7 @@ from ccnl_engine.capability.registry.models import (
     CapabilityImplementation,
     CapabilityLayer,
 )
-from ccnl_engine.errors import DataIntegrityError
+from italian_payroll_engine.errors import DataIntegrityError
 
 _SCHEMA_VERSION = 2
 
@@ -38,10 +38,10 @@ def load_capability_catalog(year: int) -> CapabilityCatalog:
         year: Fiscal year (e.g. ``2026``).
 
     Returns:
-        A :class:`~ccnl_engine.capability.registry.models.CapabilityCatalog`
+        A :class:`~italian_payroll_engine.capability.registry.models.CapabilityCatalog`
         with all declared capabilities for the requested year; a missing,
         malformed or inconsistent file raises
-        :class:`~ccnl_engine.errors.DataIntegrityError`.
+        :class:`~italian_payroll_engine.errors.DataIntegrityError`.
     """
     return _load_cached(year)
 

@@ -10,13 +10,13 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.collection.validators import items_of_type, tuple_of
-from ccnl_engine.employment.fact.inputs import FEATURE
-from ccnl_engine.personal_withholding.inputs import (
+from italian_payroll_engine.collection.validators import items_of_type, tuple_of
+from italian_payroll_engine.employment.fact.inputs import FEATURE
+from italian_payroll_engine.personal_withholding.inputs import (
     PersonalWithholding,
     check_personal_withholdings,
 )
-from ccnl_engine.withholding.assistance.inputs import Form730Settlement
+from italian_payroll_engine.withholding.assistance.inputs import Form730Settlement
 
 __all__ = ["WithheldSums"]
 

@@ -8,7 +8,7 @@ impiegati INPS does not cover.
 
 from __future__ import annotations
 
-from ccnl_engine.sickness.indemnity.models import SickPayCoverage
+from italian_payroll_engine.sickness.indemnity.models import SickPayCoverage
 
 _CINEMA = SickPayCoverage(
     ccnls=frozenset({"cinema-audiovisivi-industria"}), covered=True, source="INPS"

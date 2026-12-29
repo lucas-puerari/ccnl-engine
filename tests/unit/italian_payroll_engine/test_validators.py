@@ -8,8 +8,8 @@ from enum import StrEnum
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import (
     MAX_DECIMAL_MAGNITUDE,
     parse_enum,
     reject,

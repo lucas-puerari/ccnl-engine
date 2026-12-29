@@ -20,20 +20,27 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Employment, Headcount
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import OvertimeEvent
-from ccnl_engine.inputs import NoPensionFund, Permanent, SeniorityFact, SenioritySource
-from ccnl_engine.working_time.event_kinds import OvertimeKind
-from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
-from ccnl_engine.working_time.overtime.policies import resolve_overtime_rate
-from ccnl_engine.working_time.subsector.rules import with_subsector
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import employment_only
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine import EmployerProfile, Employment, Headcount
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.inputs import (
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+)
+from italian_payroll_engine.working_time.event_kinds import OvertimeKind
+from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
+from italian_payroll_engine.working_time.overtime.policies import resolve_overtime_rate
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
+    employment_only,
+)
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:
-    from ccnl_engine.working_time.models import TimeSupplements
+    from italian_payroll_engine.working_time.models import TimeSupplements
 
 _VETRO = "vetro-meccanizzato-assovetro"
 _DAY = date(2026, 6, 10)

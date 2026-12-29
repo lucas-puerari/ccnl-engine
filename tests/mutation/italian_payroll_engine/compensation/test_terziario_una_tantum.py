@@ -22,7 +22,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -30,30 +30,30 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.apprenticeship.rules import apprentice_pay_level
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.una_tantum.decisions import _status
-from ccnl_engine.compensation.una_tantum.rules import (
+from italian_payroll_engine.apprenticeship.rules import apprentice_pay_level
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.una_tantum.decisions import _status
+from italian_payroll_engine.compensation.una_tantum.rules import (
     reductions_missing,
     una_tantum_events,
 )
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.apprentice.inputs import ApprenticeshipProgramme
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     Permanent,
     PriorYearTaxFacts,
     WeeklyHours,
 )
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.run.types import PeriodId
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.run.types import PeriodId
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _TERZIARIO = load_ccnl("terziario-confesercenti")
 _ALWAYS = date(2020, 1, 1)

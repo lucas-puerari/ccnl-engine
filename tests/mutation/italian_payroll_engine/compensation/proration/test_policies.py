@@ -8,14 +8,17 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.compensation.proration.policies import partial_span, unposted
-from ccnl_engine.compensation.proration.results import RunProration
-from ccnl_engine.inputs import EmploymentPeriod
-from ccnl_engine.run.models import PayrollRun, RunKind
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.compensation.proration.policies import (
+    partial_span,
+    unposted,
+)
+from italian_payroll_engine.compensation.proration.results import RunProration
+from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _MARCH = PayrollRun.regular(2026, 3).identifier
 _FEBRUARY = PayrollRun.regular(2026, 2).identifier

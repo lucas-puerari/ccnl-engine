@@ -8,17 +8,17 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.compensation.duties.rules import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.compensation.duties.rules import (
     clause_of,
     duties_rules,
     split_month,
     terms_day,
 )
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.errors import InvalidInputError, UnknownLevelError
-from ccnl_engine.inputs import (
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.errors import InvalidInputError, UnknownLevelError
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     HigherDuties,
@@ -26,17 +26,17 @@ from ccnl_engine.inputs import (
     SeniorityPromotion,
     SenioritySource,
 )
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _ID = "informatica-pmi-unimatica"
 _CCNL = bundled_repository().load_ccnl(_ID)

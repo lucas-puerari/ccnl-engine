@@ -11,11 +11,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.irpef.net.rules import NetIrpef
-from ccnl_engine.sector.loaders import load_year_rules
-from ccnl_engine.tax_credit.foreign.inputs import EarlierYearTax, ForeignTaxPaid
-from ccnl_engine.tax_credit.foreign.rules import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.irpef.net.rules import NetIrpef
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.tax_credit.foreign.inputs import (
+    EarlierYearTax,
+    ForeignTaxPaid,
+)
+from italian_payroll_engine.tax_credit.foreign.rules import (
     foreign_credit_rule,
     foreign_tax_credit,
 )

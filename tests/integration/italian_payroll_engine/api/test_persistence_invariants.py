@@ -10,7 +10,7 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -20,7 +20,7 @@ from ccnl_engine import (
     PeriodResult,
     TaxYearPlan,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     InpsBaseYtd,
     OpeningBalances,
@@ -35,7 +35,7 @@ from ccnl_engine.inputs import (
     stored_state_from_json,
     stored_state_to_json,
 )
-from ccnl_engine.results import TOTALS, BlockerCode, result_to_json
+from italian_payroll_engine.results import TOTALS, BlockerCode, result_to_json
 
 _ENGINE = PayrollEngine.bundled()
 _CENT = Decimal("0.01")

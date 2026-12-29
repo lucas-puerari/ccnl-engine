@@ -15,7 +15,7 @@
       "calculation": "allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 25 F.e (allowance/prison) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 25 F.e (allowance/prison) and collect a scenario for this variant."
     },
     {
       "id": "allowance_residential_night",
@@ -30,7 +30,7 @@
       "calculation": "allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 25 F.d (allowance/residential_night) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 25 F.d (allowance/residential_night) and collect a scenario for this variant."
     },
     {
       "id": "allowance_safety_officer",
@@ -45,7 +45,7 @@
       "calculation": "allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 25 F.f (allowance/safety_officer) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 25 F.f (allowance/safety_officer) and collect a scenario for this variant."
     },
     {
       "id": "annual_leave_six_day",
@@ -56,11 +56,11 @@
         "section": "Art. 42 c.1-3"
       },
       "discriminant": "six_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/leave/test_formazione_ferie.py::test_the_ferie_are_36_days_of_a_six_day_week"
+        "tests/mutation/italian_payroll_engine/leave/test_formazione_ferie.py::test_the_ferie_are_36_days_of_a_six_day_week"
       ],
       "remediation": "Recheck the linked test and bundle values against Art. 42 c.1-3 on revision."
     },
@@ -73,11 +73,11 @@
         "section": "Art. 42 c.4"
       },
       "discriminant": "suppressed_holidays",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/leave/test_formazione_ferie.py::test_the_ferie_are_36_days_of_a_six_day_week"
+        "tests/mutation/italian_payroll_engine/leave/test_formazione_ferie.py::test_the_ferie_are_36_days_of_a_six_day_week"
       ],
       "remediation": "Art. 42 c.4 plus c.3: bundle combines 32+4=36 days. Recheck signed accrual rule."
     },
@@ -90,11 +90,11 @@
         "section": "Allegato 13 a.4"
       },
       "discriminant": "employer_training_ten_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[0].company_training_rate",
-      "calculation": "src/ccnl_engine: apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[0].company_training_rate",
+      "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare branch of src/ccnl_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[0].company_training_rate with the text and collect an exact variant-specific test."
+      "remediation": "Compare branch of src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[0].company_training_rate with the text and collect an exact variant-specific test."
     },
     {
       "id": "apprenticeship_first_level_year_four",
@@ -105,11 +105,11 @@
         "section": "Allegato 13 a.4"
       },
       "discriminant": "first_level_year_four",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[0].periods",
-      "calculation": "src/ccnl_engine: apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[0].periods",
+      "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare branch of src/ccnl_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[0].periods with the text and collect an exact variant-specific test."
+      "remediation": "Compare branch of src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[0].periods with the text and collect an exact variant-specific test."
     },
     {
       "id": "apprenticeship_first_level_year_one",
@@ -120,11 +120,11 @@
         "section": "Allegato 13 a.4"
       },
       "discriminant": "first_level_year_one",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[0].periods",
-      "calculation": "src/ccnl_engine: apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[0].periods",
+      "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/apprenticeship/dual/test_rules_ccnl_tracks.py::test_first_level[formazione-professionale-V-None-0-V-0.50]"
+        "tests/mutation/italian_payroll_engine/apprenticeship/dual/test_rules_ccnl_tracks.py::test_first_level[formazione-professionale-V-None-0-V-0.50]"
       ],
       "remediation": "Recheck the linked test and bundle values against Allegato 13 a.4 on revision."
     },
@@ -137,11 +137,11 @@
         "section": "Allegato 13 a.4"
       },
       "discriminant": "first_level_year_three",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[0].periods",
-      "calculation": "src/ccnl_engine: apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[0].periods",
+      "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare branch of src/ccnl_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[0].periods with the text and collect an exact variant-specific test."
+      "remediation": "Compare branch of src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[0].periods with the text and collect an exact variant-specific test."
     },
     {
       "id": "apprenticeship_first_level_year_two",
@@ -152,11 +152,11 @@
         "section": "Allegato 13 a.4"
       },
       "discriminant": "first_level_year_two",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[0].periods",
-      "calculation": "src/ccnl_engine: apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[0].periods",
+      "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare branch of src/ccnl_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[0].periods with the text and collect an exact variant-specific test."
+      "remediation": "Compare branch of src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[0].periods with the text and collect an exact variant-specific test."
     },
     {
       "id": "apprenticeship_paid_training",
@@ -171,7 +171,7 @@
       "calculation": "apprenticeship",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 12 G.2 (apprenticeship/paid_training) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 12 G.2 (apprenticeship/paid_training) and collect a scenario for this variant."
     },
     {
       "id": "apprenticeship_part_time",
@@ -186,7 +186,7 @@
       "calculation": "apprenticeship",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 12 I.1 (apprenticeship/part_time) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 12 I.1 (apprenticeship/part_time) and collect a scenario for this variant."
     },
     {
       "id": "apprenticeship_post_training",
@@ -201,7 +201,7 @@
       "calculation": "apprenticeship",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Annex 12 B p.135 prescribes 70%/75%/80% by year then full pay; src/ccnl_engine/knowledge/agreement/formazione-professionale.json#apprenticeship is empty. Add professionalising track, level eligibility, year boundaries and literal-rate tests."
+      "remediation": "Annex 12 B p.135 prescribes 70%/75%/80% by year then full pay; src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#apprenticeship is empty. Add professionalising track, level eligibility, year boundaries and literal-rate tests."
     },
     {
       "id": "apprenticeship_professionalising_year_one",
@@ -216,7 +216,7 @@
       "calculation": "apprenticeship",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Annex 12 B p.135 prescribes 70%/75%/80% by year then full pay; src/ccnl_engine/knowledge/agreement/formazione-professionale.json#apprenticeship is empty. Add professionalising track, level eligibility, year boundaries and literal-rate tests."
+      "remediation": "Annex 12 B p.135 prescribes 70%/75%/80% by year then full pay; src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#apprenticeship is empty. Add professionalising track, level eligibility, year boundaries and literal-rate tests."
     },
     {
       "id": "apprenticeship_professionalising_year_three",
@@ -231,7 +231,7 @@
       "calculation": "apprenticeship",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Annex 12 B p.135 prescribes 70%/75%/80% by year then full pay; src/ccnl_engine/knowledge/agreement/formazione-professionale.json#apprenticeship is empty. Add professionalising track, level eligibility, year boundaries and literal-rate tests."
+      "remediation": "Annex 12 B p.135 prescribes 70%/75%/80% by year then full pay; src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#apprenticeship is empty. Add professionalising track, level eligibility, year boundaries and literal-rate tests."
     },
     {
       "id": "apprenticeship_professionalising_year_two",
@@ -246,7 +246,7 @@
       "calculation": "apprenticeship",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Annex 12 B p.135 prescribes 70%/75%/80% by year then full pay; src/ccnl_engine/knowledge/agreement/formazione-professionale.json#apprenticeship is empty. Add professionalising track, level eligibility, year boundaries and literal-rate tests."
+      "remediation": "Annex 12 B p.135 prescribes 70%/75%/80% by year then full pay; src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#apprenticeship is empty. Add professionalising track, level eligibility, year boundaries and literal-rate tests."
     },
     {
       "id": "apprenticeship_third_level_entry_floor",
@@ -257,11 +257,11 @@
         "section": "Allegato 13 b.3"
       },
       "discriminant": "third_level_entry_floor",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[1].entry_floor",
-      "calculation": "src/ccnl_engine: apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[1].entry_floor",
+      "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/apprenticeship/dual/test_entry_floor.py::test_the_entry_rate_is_at_least_the_last_professionalising_one[prior0-rate0]"
+        "tests/mutation/italian_payroll_engine/apprenticeship/dual/test_entry_floor.py::test_the_entry_rate_is_at_least_the_last_professionalising_one[prior0-rate0]"
       ],
       "remediation": "Recheck the linked test and bundle values against Allegato 13 b.3 on revision."
     },
@@ -274,11 +274,11 @@
         "section": "Allegato 13 b.3"
       },
       "discriminant": "third_level_training_ten_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[1].company_training_rate",
-      "calculation": "src/ccnl_engine: apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[1].company_training_rate",
+      "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare branch of src/ccnl_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[1].company_training_rate with the text and collect an exact variant-specific test."
+      "remediation": "Compare branch of src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[1].company_training_rate with the text and collect an exact variant-specific test."
     },
     {
       "id": "apprenticeship_third_level_year_four",
@@ -289,11 +289,11 @@
         "section": "Allegato 13 b.3"
       },
       "discriminant": "third_level_year_four",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[1].periods",
-      "calculation": "src/ccnl_engine: apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[1].periods",
+      "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/apprenticeship/dual/test_rules_ccnl_tracks.py::test_third_level[formazione-professionale-V-40-None-0-1]"
+        "tests/mutation/italian_payroll_engine/apprenticeship/dual/test_rules_ccnl_tracks.py::test_third_level[formazione-professionale-V-40-None-0-1]"
       ],
       "remediation": "Recheck the linked test and bundle values against Allegato 13 b.3 on revision."
     },
@@ -306,11 +306,11 @@
         "section": "Allegato 13 b.3"
       },
       "discriminant": "third_level_year_one",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[1].periods",
-      "calculation": "src/ccnl_engine: apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[1].periods",
+      "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare branch of src/ccnl_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[1].periods with the text and collect an exact variant-specific test."
+      "remediation": "Compare branch of src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[1].periods with the text and collect an exact variant-specific test."
     },
     {
       "id": "apprenticeship_third_level_year_three",
@@ -321,11 +321,11 @@
         "section": "Allegato 13 b.3"
       },
       "discriminant": "third_level_year_three",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[1].periods",
-      "calculation": "src/ccnl_engine: apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[1].periods",
+      "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare branch of src/ccnl_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[1].periods with the text and collect an exact variant-specific test."
+      "remediation": "Compare branch of src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[1].periods with the text and collect an exact variant-specific test."
     },
     {
       "id": "apprenticeship_third_level_year_two",
@@ -336,11 +336,11 @@
         "section": "Allegato 13 b.3"
       },
       "discriminant": "third_level_year_two",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[1].periods",
-      "calculation": "src/ccnl_engine: apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[1].periods",
+      "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare branch of src/ccnl_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[1].periods with the text and collect an exact variant-specific test."
+      "remediation": "Compare branch of src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#dual_apprenticeship[1].periods with the text and collect an exact variant-specific test."
     },
     {
       "id": "base_salary_daily_divisor",
@@ -351,11 +351,11 @@
         "section": "Art. 28 c.5"
       },
       "discriminant": "daily_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare branch of src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.absence_rules with the text and collect an exact variant-specific test."
+      "remediation": "Compare branch of src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#work_rules.absence_rules with the text and collect an exact variant-specific test."
     },
     {
       "id": "base_salary_disability_reassignment",
@@ -370,7 +370,7 @@
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 35 (base_salary/disability_reassignment) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 35 (base_salary/disability_reassignment) and collect a scenario for this variant."
     },
     {
       "id": "base_salary_fixed_term_equal",
@@ -385,7 +385,7 @@
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 4 G (base_salary/fixed_term_equal) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 4 G (base_salary/fixed_term_equal) and collect a scenario for this variant."
     },
     {
       "id": "base_salary_full_time_divisor",
@@ -396,11 +396,11 @@
         "section": "Art. 36 A"
       },
       "discriminant": "full_time_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare branch of src/ccnl_engine/knowledge/agreement/formazione-professionale.json#parameters.hourly_divisor with the text and collect an exact variant-specific test."
+      "remediation": "Compare branch of src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#parameters.hourly_divisor with the text and collect an exact variant-specific test."
     },
     {
       "id": "base_salary_hourly_divisor",
@@ -411,11 +411,11 @@
         "section": "Art. 28 c.6"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare branch of src/ccnl_engine/knowledge/agreement/formazione-professionale.json#parameters.hourly_divisor with the text and collect an exact variant-specific test."
+      "remediation": "Compare branch of src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#parameters.hourly_divisor with the text and collect an exact variant-specific test."
     },
     {
       "id": "base_salary_levels",
@@ -426,11 +426,11 @@
         "section": "Art. 25 tabella 1"
       },
       "discriminant": "levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#levels[].base_salary.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#levels[].base_salary.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Salary table at src/ccnl_engine/knowledge/agreement/formazione-professionale.json#levels[].base_salary.periods matches printed September 2025 rates; add a test checking literal level amounts against the signed table (p.39)."
+      "remediation": "Salary table at src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#levels[].base_salary.periods matches printed September 2025 rates; add a test checking literal level amounts against the signed table (p.39)."
     },
     {
       "id": "base_salary_part_time",
@@ -441,8 +441,8 @@
         "section": "Art. 28 c.4"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Art. 28 c.4 requires thirty-sixths of full pay; the cited bundle absence_rules.daily_divisor_method=by_26 concerns daily pay, not the thirty-sixths part-time formula. Add the correct part-time rule and a formazione-professionale test of a 50% schedule."
@@ -460,7 +460,7 @@
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 5 art. 3 (base_salary/teleworker_equal) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 5 art. 3 (base_salary/teleworker_equal) and collect a scenario for this variant."
     },
     {
       "id": "base_salary_transfer_protection",
@@ -475,7 +475,7 @@
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 11 c.5 (base_salary/transfer_protection) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 11 c.5 (base_salary/transfer_protection) and collect a scenario for this variant."
     },
     {
       "id": "bilateral_funds_nonadherent",
@@ -490,7 +490,7 @@
       "calculation": "bilateral_funds",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 3 c.14 (bilateral_funds/nonadherent) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 3 c.14 (bilateral_funds/nonadherent) and collect a scenario for this variant."
     },
     {
       "id": "bilateral_funds_regional",
@@ -505,7 +505,7 @@
       "calculation": "bilateral_funds",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 3 c.10-11 (bilateral_funds/regional) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 3 c.10-11 (bilateral_funds/regional) and collect a scenario for this variant."
     },
     {
       "id": "bonus_pdr_indefinite",
@@ -520,7 +520,7 @@
       "calculation": "bonus_pdr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 25 E.2 (bonus_pdr/indefinite) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 25 E.2 (bonus_pdr/indefinite) and collect a scenario for this variant."
     },
     {
       "id": "bonus_pdr_regional",
@@ -535,7 +535,7 @@
       "calculation": "bonus_pdr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 1 A.2 (bonus_pdr/regional) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 1 A.2 (bonus_pdr/regional) and collect a scenario for this variant."
     },
     {
       "id": "child_sickness_age_three_eight",
@@ -550,7 +550,7 @@
       "calculation": "child_sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 50 C.3 (child_sickness/age_three_eight) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 50 C.3 (child_sickness/age_three_eight) and collect a scenario for this variant."
     },
     {
       "id": "child_sickness_under_three",
@@ -565,7 +565,7 @@
       "calculation": "child_sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 50 C.1 (child_sickness/under_three) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 50 C.1 (child_sickness/under_three) and collect a scenario for this variant."
     },
     {
       "id": "disciplinary_fine_three_hours",
@@ -580,7 +580,7 @@
       "calculation": "disciplinary_fine",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 55 c.2 (disciplinary_fine/three_hours) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 55 c.2 (disciplinary_fine/three_hours) and collect a scenario for this variant."
     },
     {
       "id": "disciplinary_suspension_three_days",
@@ -595,7 +595,7 @@
       "calculation": "disciplinary_suspension",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 55 c.2 (disciplinary_suspension/three_days) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 55 c.2 (disciplinary_suspension/three_days) and collect a scenario for this variant."
     },
     {
       "id": "fixed_term_overrun_after_ten_days",
@@ -610,7 +610,7 @@
       "calculation": "fixed_term_overrun",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 4 D.1 (fixed_term_overrun/after_ten_days) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 4 D.1 (fixed_term_overrun/after_ten_days) and collect a scenario for this variant."
     },
     {
       "id": "fixed_term_overrun_days_one_to_ten",
@@ -625,7 +625,7 @@
       "calculation": "fixed_term_overrun",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 4 D.1 (fixed_term_overrun/days_one_to_ten) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 4 D.1 (fixed_term_overrun/days_one_to_ten) and collect a scenario for this variant."
     },
     {
       "id": "health_fund_activation",
@@ -640,7 +640,7 @@
       "calculation": "health_fund",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add activated AGIDAE fund with €7/month from September 2024, €7.59/month x12 from January 2025, applicable cohorts and regional-better-terms override; src/ccnl_engine/knowledge/agreement/formazione-professionale.json coverage note incorrectly says activation not evidenced. Collect literal-value tests."
+      "remediation": "Add activated AGIDAE fund with €7/month from September 2024, €7.59/month x12 from January 2025, applicable cohorts and regional-better-terms override; src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json coverage note incorrectly says activation not evidenced. Collect literal-value tests."
     },
     {
       "id": "health_fund_fixed_term_over_three_months",
@@ -655,7 +655,7 @@
       "calculation": "health_fund",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add activated AGIDAE fund with €7/month from September 2024, €7.59/month x12 from January 2025, applicable cohorts and regional-better-terms override; src/ccnl_engine/knowledge/agreement/formazione-professionale.json coverage note incorrectly says activation not evidenced. Collect literal-value tests."
+      "remediation": "Add activated AGIDAE fund with €7/month from September 2024, €7.59/month x12 from January 2025, applicable cohorts and regional-better-terms override; src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json coverage note incorrectly says activation not evidenced. Collect literal-value tests."
     },
     {
       "id": "health_fund_from_2025_7_59",
@@ -670,7 +670,7 @@
       "calculation": "health_fund",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add activated AGIDAE fund with €7/month from September 2024, €7.59/month x12 from January 2025, applicable cohorts and regional-better-terms override; src/ccnl_engine/knowledge/agreement/formazione-professionale.json coverage note incorrectly says activation not evidenced. Collect literal-value tests."
+      "remediation": "Add activated AGIDAE fund with €7/month from September 2024, €7.59/month x12 from January 2025, applicable cohorts and regional-better-terms override; src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json coverage note incorrectly says activation not evidenced. Collect literal-value tests."
     },
     {
       "id": "health_fund_national_2024",
@@ -685,7 +685,7 @@
       "calculation": "health_fund",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add activated AGIDAE fund with €7/month from September 2024, €7.59/month x12 from January 2025, applicable cohorts and regional-better-terms override; src/ccnl_engine/knowledge/agreement/formazione-professionale.json coverage note incorrectly says activation not evidenced. Collect literal-value tests."
+      "remediation": "Add activated AGIDAE fund with €7/month from September 2024, €7.59/month x12 from January 2025, applicable cohorts and regional-better-terms override; src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json coverage note incorrectly says activation not evidenced. Collect literal-value tests."
     },
     {
       "id": "health_fund_regional_better_terms",
@@ -700,7 +700,7 @@
       "calculation": "health_fund",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add activated AGIDAE fund with €7/month from September 2024, €7.59/month x12 from January 2025, applicable cohorts and regional-better-terms override; src/ccnl_engine/knowledge/agreement/formazione-professionale.json coverage note incorrectly says activation not evidenced. Collect literal-value tests."
+      "remediation": "Add activated AGIDAE fund with €7/month from September 2024, €7.59/month x12 from January 2025, applicable cohorts and regional-better-terms override; src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json coverage note incorrectly says activation not evidenced. Collect literal-value tests."
     },
     {
       "id": "health_fund_regional_existing",
@@ -715,7 +715,7 @@
       "calculation": "health_fund",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add activated AGIDAE fund with €7/month from September 2024, €7.59/month x12 from January 2025, applicable cohorts and regional-better-terms override; src/ccnl_engine/knowledge/agreement/formazione-professionale.json coverage note incorrectly says activation not evidenced. Collect literal-value tests."
+      "remediation": "Add activated AGIDAE fund with €7/month from September 2024, €7.59/month x12 from January 2025, applicable cohorts and regional-better-terms override; src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json coverage note incorrectly says activation not evidenced. Collect literal-value tests."
     },
     {
       "id": "higher_duties_proportional",
@@ -730,7 +730,7 @@
       "calculation": "higher_duties",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 25 C (higher_duties/proportional) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 25 C (higher_duties/proportional) and collect a scenario for this variant."
     },
     {
       "id": "maternity_compulsory_full_pay",
@@ -745,7 +745,7 @@
       "calculation": "maternity",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 50 A.2 (maternity/compulsory_full_pay) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 50 A.2 (maternity/compulsory_full_pay) and collect a scenario for this variant."
     },
     {
       "id": "meal_allowance_six_hours",
@@ -760,7 +760,7 @@
       "calculation": "meal_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 27 (meal_allowance/six_hours) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 27 (meal_allowance/six_hours) and collect a scenario for this variant."
     },
     {
       "id": "medical_leave_eighteen_hours",
@@ -775,7 +775,7 @@
       "calculation": "medical_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 45 c.4 (medical_leave/eighteen_hours) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 45 c.4 (medical_leave/eighteen_hours) and collect a scenario for this variant."
     },
     {
       "id": "mileage_own_vehicle",
@@ -790,7 +790,7 @@
       "calculation": "mileage",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 48 c.2 (mileage/own_vehicle) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 48 c.2 (mileage/own_vehicle) and collect a scenario for this variant."
     },
     {
       "id": "night_work_ordinary",
@@ -801,11 +801,11 @@
         "section": "Art. 40 c.3"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare branch of src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.time_supplements.supplement_bands with the text and collect an exact variant-specific test."
+      "remediation": "Compare branch of src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#work_rules.time_supplements.supplement_bands with the text and collect an exact variant-specific test."
     },
     {
       "id": "nursing_leave_infancy",
@@ -820,7 +820,7 @@
       "calculation": "nursing_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 50 B.1 (nursing_leave/infancy) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 50 B.1 (nursing_leave/infancy) and collect a scenario for this variant."
     },
     {
       "id": "overtime_daytime",
@@ -831,12 +831,12 @@
         "section": "Art. 38 c.5"
       },
       "discriminant": "daytime",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_formazione_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_formazione_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_formazione_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_formazione_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -853,7 +853,7 @@
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 36 B.5 (overtime/extra_training) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 36 B.5 (overtime/extra_training) and collect a scenario for this variant."
     },
     {
       "id": "overtime_holiday",
@@ -864,12 +864,12 @@
         "section": "Art. 38 c.6"
       },
       "discriminant": "holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_formazione_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_formazione_overtime_text.py::test_overtime_by_kind_of_day[rest-day]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_formazione_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_formazione_overtime_text.py::test_overtime_by_kind_of_day[rest-day]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -882,11 +882,11 @@
         "section": "Art. 38 c.6"
       },
       "discriminant": "night",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_formazione_overtime_text.py::test_overtime_by_kind_of_day[night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_formazione_overtime_text.py::test_overtime_by_kind_of_day[night]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -899,11 +899,11 @@
         "section": "Art. 38 c.6"
       },
       "discriminant": "night_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_formazione_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_formazione_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -920,7 +920,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 43 c.1.b (paid_leave/bereavement) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 43 c.1.b (paid_leave/bereavement) and collect a scenario for this variant."
     },
     {
       "id": "paid_leave_exams",
@@ -935,7 +935,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 43 c.1.a (paid_leave/exams) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 43 c.1.a (paid_leave/exams) and collect a scenario for this variant."
     },
     {
       "id": "paid_leave_personal",
@@ -950,7 +950,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 43 c.1.c (paid_leave/personal) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 43 c.1.c (paid_leave/personal) and collect a scenario for this variant."
     },
     {
       "id": "parental_leave_thirty_days_full_pay",
@@ -965,7 +965,7 @@
       "calculation": "parental_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 50 A.8 (parental_leave/thirty_days_full_pay) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 50 A.8 (parental_leave/thirty_days_full_pay) and collect a scenario for this variant."
     },
     {
       "id": "part_time_flexible",
@@ -980,7 +980,7 @@
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 23 c.8 (part_time/flexible) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 23 c.8 (part_time/flexible) and collect a scenario for this variant."
     },
     {
       "id": "part_time_supplementary",
@@ -995,7 +995,7 @@
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 23 c.5 (part_time/supplementary) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 23 c.5 (part_time/supplementary) and collect a scenario for this variant."
     },
     {
       "id": "part_time_training_hours",
@@ -1010,7 +1010,7 @@
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 15 c.3 (part_time/training_hours) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 15 c.3 (part_time/training_hours) and collect a scenario for this variant."
     },
     {
       "id": "prenatal_leave_exams",
@@ -1025,7 +1025,7 @@
       "calculation": "prenatal_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 50 D (prenatal_leave/exams) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 50 D (prenatal_leave/exams) and collect a scenario for this variant."
     },
     {
       "id": "probation_pay_all_levels",
@@ -1040,7 +1040,7 @@
       "calculation": "probation_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 22 c.6 (probation_pay/all_levels) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 22 c.6 (probation_pay/all_levels) and collect a scenario for this variant."
     },
     {
       "id": "rehabilitation_leave_two_hours",
@@ -1055,7 +1055,7 @@
       "calculation": "rehabilitation_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 63 c.2.a (rehabilitation_leave/two_hours) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 63 c.2.a (rehabilitation_leave/two_hours) and collect a scenario for this variant."
     },
     {
       "id": "rehabilitation_pay_sickness_rate",
@@ -1070,7 +1070,7 @@
       "calculation": "rehabilitation_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 63 c.3 (rehabilitation_pay/sickness_rate) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 63 c.3 (rehabilitation_pay/sickness_rate) and collect a scenario for this variant."
     },
     {
       "id": "relocation_allowance_employer_transfer",
@@ -1085,7 +1085,7 @@
       "calculation": "relocation_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 47 c.3 (relocation_allowance/employer_transfer) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 47 c.3 (relocation_allowance/employer_transfer) and collect a scenario for this variant."
     },
     {
       "id": "safety_representative_leave_over_fifteen",
@@ -1100,7 +1100,7 @@
       "calculation": "safety_representative_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 7 punto 3.b (safety_representative_leave/over_fifteen) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 7 punto 3.b (safety_representative_leave/over_fifteen) and collect a scenario for this variant."
     },
     {
       "id": "safety_representative_leave_up_to_fifteen",
@@ -1115,7 +1115,7 @@
       "calculation": "safety_representative_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 7 punto 3.a (safety_representative_leave/up_to_fifteen) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 7 punto 3.a (safety_representative_leave/up_to_fifteen) and collect a scenario for this variant."
     },
     {
       "id": "seniority_apprentice_service",
@@ -1130,7 +1130,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 12 A.10 (seniority/apprentice_service) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 12 A.10 (seniority/apprentice_service) and collect a scenario for this variant."
     },
     {
       "id": "seniority_frozen_1994",
@@ -1145,7 +1145,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 25 A (seniority/frozen_1994) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 25 A (seniority/frozen_1994) and collect a scenario for this variant."
     },
     {
       "id": "seniority_level_rates",
@@ -1156,11 +1156,11 @@
         "section": "Art. 25 tabella 2"
       },
       "discriminant": "level_rates",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare branch of src/ccnl_engine/knowledge/agreement/formazione-professionale.json#parameters.seniority_increments with the text and collect an exact variant-specific test."
+      "remediation": "Compare branch of src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#parameters.seniority_increments with the text and collect an exact variant-specific test."
     },
     {
       "id": "seniority_quadrennial",
@@ -1171,11 +1171,11 @@
         "section": "Art. 25 D"
       },
       "discriminant": "quadrennial",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare branch of src/ccnl_engine/knowledge/agreement/formazione-professionale.json#parameters.seniority_increments with the text and collect an exact variant-specific test."
+      "remediation": "Compare branch of src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#parameters.seniority_increments with the text and collect an exact variant-specific test."
     },
     {
       "id": "short_leave_unrecovered",
@@ -1190,7 +1190,7 @@
       "calculation": "short_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 45 c.3 (short_leave/unrecovered) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 45 c.3 (short_leave/unrecovered) and collect a scenario for this variant."
     },
     {
       "id": "sickness_first_twelve_months",
@@ -1201,11 +1201,11 @@
         "section": "Art. 49 c.4"
       },
       "discriminant": "first_twelve_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_comporto_texts.py::test_formazione_pays_two_tiers_over_eighteen_months"
+        "tests/knowledge/italian_payroll_engine/sickness/test_comporto_texts.py::test_formazione_pays_two_tiers_over_eighteen_months"
       ],
       "remediation": "Recheck the linked test and bundle values against Art. 49 c.4 on revision."
     },
@@ -1218,11 +1218,11 @@
         "section": "Art. 49 c.4"
       },
       "discriminant": "months_thirteen_eighteen",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_comporto_texts.py::test_formazione_pays_two_tiers_over_eighteen_months"
+        "tests/knowledge/italian_payroll_engine/sickness/test_comporto_texts.py::test_formazione_pays_two_tiers_over_eighteen_months"
       ],
       "remediation": "Recheck the linked test and bundle values against Art. 49 c.4 on revision."
     },
@@ -1239,7 +1239,7 @@
       "calculation": "strike_deduction",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 29 (strike_deduction/hourly) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 29 (strike_deduction/hourly) and collect a scenario for this variant."
     },
     {
       "id": "study_leave_one_hundred_fifty",
@@ -1254,7 +1254,7 @@
       "calculation": "study_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 54 c.1 (study_leave/one_hundred_fifty) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 54 c.1 (study_leave/one_hundred_fifty) and collect a scenario for this variant."
     },
     {
       "id": "study_leave_regional_additional",
@@ -1269,7 +1269,7 @@
       "calculation": "study_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 54 c.2 (study_leave/regional_additional) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 54 c.2 (study_leave/regional_additional) and collect a scenario for this variant."
     },
     {
       "id": "sunday_holiday_ordinary",
@@ -1280,11 +1280,11 @@
         "section": "Art. 40 c.3"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare branch of src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.time_supplements.supplement_bands with the text and collect an exact variant-specific test."
+      "remediation": "Compare branch of src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#work_rules.time_supplements.supplement_bands with the text and collect an exact variant-specific test."
     },
     {
       "id": "sunday_holiday_sunday_festival",
@@ -1295,11 +1295,11 @@
         "section": "Art. 41"
       },
       "discriminant": "sunday_festival",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle holiday list and 26-day divisor feed src/ccnl_engine/compensation/sunday_holiday/rules.py, but the Sunday/holiday full-day payment must be checked against Art. 41; collect a formazione-professionale test for a Sunday festival."
+      "remediation": "Bundle holiday list and 26-day divisor feed src/italian_payroll_engine/compensation/sunday_holiday/rules.py, but the Sunday/holiday full-day payment must be checked against Art. 41; collect a formazione-professionale test for a Sunday festival."
     },
     {
       "id": "supplementary_pension_employer_one_percent",
@@ -1314,7 +1314,7 @@
       "calculation": "supplementary_pension",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 9 (supplementary_pension/employer_one_percent) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 9 (supplementary_pension/employer_one_percent) and collect a scenario for this variant."
     },
     {
       "id": "supplementary_pension_fund",
@@ -1329,7 +1329,7 @@
       "calculation": "supplementary_pension",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 25 A (supplementary_pension/fund) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 25 A (supplementary_pension/fund) and collect a scenario for this variant."
     },
     {
       "id": "supplementary_pension_worker_one_percent",
@@ -1344,7 +1344,7 @@
       "calculation": "supplementary_pension",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 9 (supplementary_pension/worker_one_percent) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 9 (supplementary_pension/worker_one_percent) and collect a scenario for this variant."
     },
     {
       "id": "telework_costs_communications",
@@ -1359,7 +1359,7 @@
       "calculation": "telework_costs",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 5 art. 6 (telework_costs/communications) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 5 art. 6 (telework_costs/communications) and collect a scenario for this variant."
     },
     {
       "id": "termination_notice_apprentice_forty_five_days",
@@ -1374,7 +1374,7 @@
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 12 A.9 (termination_notice/apprentice_forty_five_days) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 12 A.9 (termination_notice/apprentice_forty_five_days) and collect a scenario for this variant."
     },
     {
       "id": "termination_notice_dismissal_three_months",
@@ -1385,11 +1385,11 @@
         "section": "Art. 56 c.2"
       },
       "discriminant": "dismissal_three_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_tables_in_months[formazione-professionale-I-1-dismissal-3]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[formazione-professionale-I-1-dismissal-3]"
       ],
       "remediation": "Recheck the linked test and bundle values against Art. 56 c.2 on revision."
     },
@@ -1402,11 +1402,11 @@
         "section": "Art. 59 c.1-2"
       },
       "discriminant": "pay_in_lieu",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.notice.bands[].indemnity_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#work_rules.notice.bands[].indemnity_months",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/termination/notice/debt/rules.py reads the band and computes pay in lieu for 2/3 months; compare Art. 59 remuneration basis including recurring components, and collect a formazione-professionale Art. 59 payment test."
+      "remediation": "src/italian_payroll_engine/termination/notice/debt/rules.py reads the band and computes pay in lieu for 2/3 months; compare Art. 59 remuneration basis including recurring components, and collect a formazione-professionale Art. 59 payment test."
     },
     {
       "id": "termination_notice_resignation_i_iv",
@@ -1417,11 +1417,11 @@
         "section": "Art. 56 c.2"
       },
       "discriminant": "resignation_i_iv",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_tables_in_months[formazione-professionale-IV-1-resignation-2]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[formazione-professionale-IV-1-resignation-2]"
       ],
       "remediation": "Recheck the linked test and bundle values against Art. 56 c.2 on revision."
     },
@@ -1434,11 +1434,11 @@
         "section": "Art. 56 c.2"
       },
       "discriminant": "resignation_v_ix",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_tables_in_months[formazione-professionale-V-1-resignation-3]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[formazione-professionale-V-1-resignation-3]"
       ],
       "remediation": "Recheck the linked test and bundle values against Art. 56 c.2 on revision."
     },
@@ -1455,7 +1455,7 @@
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 56 c.4 (termination_notice/search_leave) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 56 c.4 (termination_notice/search_leave) and collect a scenario for this variant."
     },
     {
       "id": "termination_tfr_advance_seventy_percent",
@@ -1470,7 +1470,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 60 c.2 (termination_tfr/advance_seventy_percent) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 60 c.2 (termination_tfr/advance_seventy_percent) and collect a scenario for this variant."
     },
     {
       "id": "termination_tfr_regional_better_terms",
@@ -1485,7 +1485,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 60 c.7 (termination_tfr/regional_better_terms) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 60 c.7 (termination_tfr/regional_better_terms) and collect a scenario for this variant."
     },
     {
       "id": "termination_tfr_statutory_accrual",
@@ -1500,7 +1500,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 60 c.7 (termination_tfr/statutory_accrual) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 60 c.7 (termination_tfr/statutory_accrual) and collect a scenario for this variant."
     },
     {
       "id": "termination_tfr_transfer_of_undertaking",
@@ -1515,7 +1515,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 11 c.5 (termination_tfr/transfer_of_undertaking) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 11 c.5 (termination_tfr/transfer_of_undertaking) and collect a scenario for this variant."
     },
     {
       "id": "thirteenth_month_all",
@@ -1526,11 +1526,11 @@
         "section": "Art. 26"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#parameters.additional_months.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#parameters.additional_months.periods",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/calendar/services.py and src/ccnl_engine/extra_month; 13 monthly payments match Art. 26, but the bundle does not encode the mandatory 16 December payment day (its note incorrectly says 20 December). Add parameters.thirteenth_payment_day=16 and collect a formazione-professionale test checking both amount and date."
+      "remediation": "src/italian_payroll_engine/calendar/services.py and src/italian_payroll_engine/extra_month; 13 monthly payments match Art. 26, but the bundle does not encode the mandatory 16 December payment day (its note incorrectly says 20 December). Add parameters.thirteenth_payment_day=16 and collect a formazione-professionale test checking both amount and date."
     },
     {
       "id": "time_bank_balance",
@@ -1545,7 +1545,7 @@
       "calculation": "time_bank",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 39 c.6 (time_bank/balance) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 39 c.6 (time_bank/balance) and collect a scenario for this variant."
     },
     {
       "id": "travel_allowance_negotiated",
@@ -1560,7 +1560,7 @@
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 48 c.1 (travel_allowance/negotiated) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 48 c.1 (travel_allowance/negotiated) and collect a scenario for this variant."
     },
     {
       "id": "union_dues_delegated",
@@ -1575,7 +1575,7 @@
       "calculation": "union_dues",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 17 D.1 (union_dues/delegated) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 17 D.1 (union_dues/delegated) and collect a scenario for this variant."
     },
     {
       "id": "union_leave_assembly",
@@ -1590,7 +1590,7 @@
       "calculation": "union_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 17 B.1 (union_leave/assembly) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 17 B.1 (union_leave/assembly) and collect a scenario for this variant."
     },
     {
       "id": "union_leave_full_exemption",
@@ -1605,7 +1605,7 @@
       "calculation": "union_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 17 E.2 (union_leave/full_exemption) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 17 E.2 (union_leave/full_exemption) and collect a scenario for this variant."
     },
     {
       "id": "union_leave_representative",
@@ -1620,7 +1620,7 @@
       "calculation": "union_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 17 A.3 (union_leave/representative) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 17 A.3 (union_leave/representative) and collect a scenario for this variant."
     },
     {
       "id": "union_representation_fund_employer_ten_euro",
@@ -1635,7 +1635,7 @@
       "calculation": "union_representation_fund",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 8 b.1 (union_representation_fund/employer_ten_euro) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 8 b.1 (union_representation_fund/employer_ten_euro) and collect a scenario for this variant."
     },
     {
       "id": "union_representation_fund_regional",
@@ -1650,7 +1650,7 @@
       "calculation": "union_representation_fund",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 8 c.1 (union_representation_fund/regional) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 8 c.1 (union_representation_fund/regional) and collect a scenario for this variant."
     },
     {
       "id": "wedding_leave_fifteen_days",
@@ -1665,7 +1665,7 @@
       "calculation": "wedding_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 52 (wedding_leave/fifteen_days) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 52 (wedding_leave/fifteen_days) and collect a scenario for this variant."
     },
     {
       "id": "welfare_one_off_renewal",
@@ -1680,7 +1680,7 @@
       "calculation": "welfare_one_off",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 25 E.3 (welfare_one_off/renewal) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 25 E.3 (welfare_one_off/renewal) and collect a scenario for this variant."
     },
     {
       "id": "worker_category_admin_manager_v_vi",
@@ -1695,7 +1695,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §2.2 (worker_category/admin_manager_v_vi) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §2.2 (worker_category/admin_manager_v_vi) and collect a scenario for this variant."
     },
     {
       "id": "worker_category_administration_iii_iv",
@@ -1710,7 +1710,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §2.1 (worker_category/administration_iii_iv) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §2.1 (worker_category/administration_iii_iv) and collect a scenario for this variant."
     },
     {
       "id": "worker_category_auxiliary_i_ii",
@@ -1725,7 +1725,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §1.1 (worker_category/auxiliary_i_ii) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §1.1 (worker_category/auxiliary_i_ii) and collect a scenario for this variant."
     },
     {
       "id": "worker_category_case_manager_iv_v",
@@ -1740,7 +1740,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §5.1 (worker_category/case_manager_iv_v) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §5.1 (worker_category/case_manager_iv_v) and collect a scenario for this variant."
     },
     {
       "id": "worker_category_director_vii_viii",
@@ -1755,7 +1755,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §4.1 (worker_category/director_vii_viii) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §4.1 (worker_category/director_vii_viii) and collect a scenario for this variant."
     },
     {
       "id": "worker_category_general_director_ix",
@@ -1770,7 +1770,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §4.2 (worker_category/general_director_ix) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §4.2 (worker_category/general_director_ix) and collect a scenario for this variant."
     },
     {
       "id": "worker_category_process_manager_vi",
@@ -1785,7 +1785,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §3.5 (worker_category/process_manager_vi) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §3.5 (worker_category/process_manager_vi) and collect a scenario for this variant."
     },
     {
       "id": "worker_category_secretariat_ii_iv",
@@ -1800,7 +1800,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §1.3 (worker_category/secretariat_ii_iv) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §1.3 (worker_category/secretariat_ii_iv) and collect a scenario for this variant."
     },
     {
       "id": "worker_category_technician_iv_v",
@@ -1815,7 +1815,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §1.4 (worker_category/technician_iv_v) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §1.4 (worker_category/technician_iv_v) and collect a scenario for this variant."
     },
     {
       "id": "worker_category_trainer_coordinator_v",
@@ -1830,7 +1830,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §3.4 (worker_category/trainer_coordinator_v) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §3.4 (worker_category/trainer_coordinator_v) and collect a scenario for this variant."
     },
     {
       "id": "worker_category_trainer_orientator_v",
@@ -1845,7 +1845,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §3.3 (worker_category/trainer_orientator_v) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §3.3 (worker_category/trainer_orientator_v) and collect a scenario for this variant."
     },
     {
       "id": "worker_category_trainer_tutor_v",
@@ -1860,7 +1860,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §3.2 (worker_category/trainer_tutor_v) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §3.2 (worker_category/trainer_tutor_v) and collect a scenario for this variant."
     },
     {
       "id": "worker_category_trainer_v",
@@ -1875,7 +1875,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §3.1 (worker_category/trainer_v) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 10 §3.1 (worker_category/trainer_v) and collect a scenario for this variant."
     },
     {
       "id": "workplace_injury_sick_pay",
@@ -1890,7 +1890,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/ccnl_engine/knowledge/agreement/formazione-professionale.json; implement Art. 51 c.4 (workplace_injury/sick_pay) and collect a scenario for this variant."
+      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 51 c.4 (workplace_injury/sick_pay) and collect a scenario for this variant."
     }
   ]
 }

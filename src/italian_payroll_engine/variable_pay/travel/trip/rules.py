@@ -12,12 +12,12 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-    from ccnl_engine.variable_pay.travel.terms import TravelTerms
+    from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+    from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
 
 __all__ = ["trip_overtime"]
 

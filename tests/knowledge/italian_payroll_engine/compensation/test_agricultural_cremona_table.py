@@ -22,14 +22,14 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     HolidayWorkEvent,
     OvertimeEvent,
     OvertimeKind,
     SicknessEpisode,
 )
-from ccnl_engine.inputs import SeniorityFact, SenioritySource
-from tests.knowledge.ccnl_engine.employment.agri_builders import (
+from italian_payroll_engine.inputs import SeniorityFact, SenioritySource
+from tests.knowledge.italian_payroll_engine.employment.agri_builders import (
     agri_run,
     otd_run,
     posted,
@@ -37,8 +37,8 @@ from tests.knowledge.ccnl_engine.employment.agri_builders import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.inputs import SecondLevelElement
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.inputs import SecondLevelElement
 
 pytestmark = pytest.mark.census("operai-agricoli-florovivaisti")
 

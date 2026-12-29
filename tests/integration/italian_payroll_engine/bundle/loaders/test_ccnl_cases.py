@@ -1,7 +1,7 @@
 """Data tests: CCNL knowledge values must match the case files exactly.
 
 Level 2 of the three-level test architecture.  Each case file in
-``tests/integration/ccnl_engine/catalog/synthetic_contract/`` is a JSON
+``tests/integration/italian_payroll_engine/catalog/synthetic_contract/`` is a JSON
 document that records the
 expected values for one CCNL's salary table, seniority increments, and
 apprenticeship percentages.  Tests here load the *real* bundled files via
@@ -22,15 +22,15 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine.apprenticeship.models import (
+from italian_payroll_engine.apprenticeship.models import (
     ApprenticeshipPercentage,
     ApprenticeshipUnderClassification,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 _CASES_DIR = Path(__file__).parents[2] / "catalog" / "synthetic_contract"
 _CASE_FILES = sorted(_CASES_DIR.glob("*.json"))

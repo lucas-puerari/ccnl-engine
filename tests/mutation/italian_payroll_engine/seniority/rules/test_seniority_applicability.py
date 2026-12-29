@@ -6,10 +6,10 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.seniority.models import SeniorityIncrements
-from ccnl_engine.seniority.rules import increments_apply
-from tests.unit.ccnl_engine.builders import TEST_PROV, _series
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.seniority.models import SeniorityIncrements
+from italian_payroll_engine.seniority.rules import increments_apply
+from tests.unit.italian_payroll_engine.builders import TEST_PROV, _series
 
 _OPERAIO = WorkerCategory.OPERAIO
 _IMPIEGATO = WorkerCategory.IMPIEGATO

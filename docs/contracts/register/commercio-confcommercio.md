@@ -235,7 +235,7 @@ Semplificazioni documentate: 6. Funzioni mancanti: 0. Vedi le [note di questo co
     - The EBT rate reads the contingenza, which the tables list apart from the paga base: ContractualFund.rate_allowances names the CONTINGENZA_EDR allowance.
     - L2: the INPS rates of the terziario are those the owner accepted on 2026-10-13 (allegato of INPS circ. 117/2022, FIS and CIGS of D.Lgs. 148/2015 arts. 29 and 23); the apprenticeship rules (Artt. 53, 62, 64) and every other payable rule were verified on 2026-10-11 and 2026-10-14; the TFR is statutory (art. 2120 c.c.).
     - Reference case commercio-confcommercio_3_2026_observed.json verified on the observed payslip p06 (sha256 9d1a08fccc56e5d1cf61ec795d7e6f6d0682d2ad997cab7fe69573f0efc45de8): paga base 1453,94 for level 3 in April 2026, a value the engine did not produce.
-    - Totals: gross, employee and employer contributions, tax, net pay, TFR and employer cost are compared with the hand oracles commercio-year and commercio-june (tests/knowledge/ccnl_engine/period/sector), level 4, 50 employees, a provincial element in force; base salary and gross with the reference cases. The oracles recompute the pipeline from the same sources: only the base salary has an independent output.
+    - Totals: gross, employee and employer contributions, tax, net pay, TFR and employer cost are compared with the hand oracles commercio-year and commercio-june (tests/knowledge/italian_payroll_engine/period/sector), level 4, 50 employees, a provincial element in force; base salary and gross with the reference cases. The oracles recompute the pipeline from the same sources: only the base salary has an independent output.
     - Not modelled: the one-off enrolment fees of Fondo Est (30 EUR) and Qu.A.S.; the payment month of the annual Qu.A.S. and Quadrifor amounts, charged a twelfth a month.
 
 ??? note "Controllo 2026-10-19: claude-opus-5-5"
@@ -1108,7 +1108,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 
 ## Dati
 
-Il file da cui nasce questa pagina: [`agreement/commercio-confcommercio.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/commercio-confcommercio.json).
+Il file da cui nasce questa pagina: [`agreement/commercio-confcommercio.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/commercio-confcommercio.json).
 
 ## Esempio in Python
 

@@ -6,9 +6,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.fund.health.stated.inputs import FundRate, FundRateBase
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.fund.health.stated.inputs import FundRate, FundRateBase
 
 _RATE = FundRate(Decimal("0.012"), Decimal("0.001"), FundRateBase.MINIMUM)
 

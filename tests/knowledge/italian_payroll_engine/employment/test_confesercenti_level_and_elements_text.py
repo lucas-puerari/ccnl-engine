@@ -35,17 +35,23 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import CompetenceYearPlan, PayrollEngine, PeriodResult
-from ccnl_engine.events import AbsenceEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import CompetenceYearPlan, PayrollEngine, PeriodResult
+from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.inputs import (
     EmploymentChange,
     IndividualElement,
     SeniorityFact,
     SenioritySource,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, year
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
+    commercio_l4,
+    year,
+)
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 pytestmark = pytest.mark.census("terziario-confesercenti")
 

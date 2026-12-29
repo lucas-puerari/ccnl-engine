@@ -22,21 +22,21 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.balance.competence.models import EmploymentAccrualState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.decision.models import (
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
     DecisionOrigin,
 )
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.fact.inputs import PublicEndOfService
-from ccnl_engine.employment.inputs import FixedTerm
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import TerminationTFREvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.fact.inputs import PublicEndOfService
+from italian_payroll_engine.employment.inputs import FixedTerm
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import TerminationTFREvent
+from italian_payroll_engine.inputs import (
     InpsBaseYtd,
     NoPensionFund,
     OpeningBalances,
@@ -45,21 +45,21 @@ from ccnl_engine.inputs import (
     SenioritySource,
     TfrFundBalance,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.models import PayrollRun, RunKind
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.year.competence.services import calculate_competence_year
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.unit.ccnl_engine.builders import year_plan
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.year.competence.services import calculate_competence_year
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _CENT = Decimal("0.01")
 _HIRED_2020 = EmploymentPeriod(date(2020, 1, 1), date(2026, 1, 31))

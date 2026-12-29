@@ -11,20 +11,20 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.balance.cash.account.models import EarningsYtd, TaxYtd
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.competence.models import EmploymentAccrualState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.calendar.payment.models import PaymentId
-from ccnl_engine.capability.results import CapabilityReport
-from ccnl_engine.contribution.results import ContributionBreakdown
-from ccnl_engine.irpef.results import TaxComputation
-from ccnl_engine.ledger.models import AccountKind, LedgerEntry
-from ccnl_engine.pay_item.facade import BaseSalaryEarning, CompetencePeriod
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.run.models import PayrollRunId, RunKind
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.variable_pay.benefit.results import BenefitBreakdown
+from italian_payroll_engine.balance.cash.account.models import EarningsYtd, TaxYtd
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.capability.results import CapabilityReport
+from italian_payroll_engine.contribution.results import ContributionBreakdown
+from italian_payroll_engine.irpef.results import TaxComputation
+from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry
+from italian_payroll_engine.pay_item.facade import BaseSalaryEarning, CompetencePeriod
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.run.models import PayrollRunId, RunKind
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.variable_pay.benefit.results import BenefitBreakdown
 
 YEAR = 2026
 COMPETENCE = CompetencePeriod(year=YEAR, month=1)

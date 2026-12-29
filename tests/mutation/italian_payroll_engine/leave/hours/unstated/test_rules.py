@@ -10,15 +10,15 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.compensation.change.rules import MonthSegment
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
-from ccnl_engine.leave.hours.unstated.rules import hours_notice
-from ccnl_engine.leave.types import LeaveBucket
+from italian_payroll_engine.compensation.change.rules import MonthSegment
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
+from italian_payroll_engine.leave.hours.unstated.rules import hours_notice
+from italian_payroll_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _FERIE = LeaveBucket.FERIE
 _D = Decimal

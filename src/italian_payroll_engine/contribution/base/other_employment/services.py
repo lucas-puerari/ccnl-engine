@@ -5,7 +5,7 @@ The IVS massimale is per worker (L. 335/1995 art. 2 c. 18; INPS circ.
 year counts toward it, and toward the band of the additional 1% IVS
 (D.L. 384/1992 art. 3-ter; INPS circ. 6/2026 note 10).  Whether the
 base of other employers is stated is a fact
-(:class:`~ccnl_engine.contribution.base.models.InpsBaseYtd`): ``0`` says
+(:class:`~italian_payroll_engine.contribution.base.models.InpsBaseYtd`): ``0`` says
 there is none, ``None`` is unknown.
 
 An unknown base has no upper bound, so for any run with a positive INPS
@@ -20,13 +20,13 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["FACT", "other_employers_issue"]
 

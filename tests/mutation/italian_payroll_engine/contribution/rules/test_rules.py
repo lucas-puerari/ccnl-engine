@@ -2,22 +2,22 @@
 
 from decimal import Decimal
 
-from ccnl_engine.contribution.results import (
+from italian_payroll_engine.contribution.results import (
     ContributionBreakdown,
     ContributionComponent,
 )
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.fixed_term.inputs import NaspiExclusion
-from ccnl_engine.employment.inputs import (
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fixed_term.inputs import NaspiExclusion
+from italian_payroll_engine.employment.inputs import (
     FixedTerm,
     Permanent,
 )
-from ccnl_engine.pay_item.rounding.policies import money
-from tests.mutation.ccnl_engine.contribution.builders import (
+from italian_payroll_engine.pay_item.rounding.policies import money
+from tests.mutation.italian_payroll_engine.contribution.builders import (
     first_run_contributions,
     inps_year_rules,
 )
-from tests.unit.ccnl_engine.builders import make_year_rules
+from tests.unit.italian_payroll_engine.builders import make_year_rules
 
 _D = Decimal
 _ZERO = Decimal(0)

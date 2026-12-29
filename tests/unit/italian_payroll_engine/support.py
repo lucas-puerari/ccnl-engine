@@ -10,7 +10,7 @@ import typing
 from enum import Enum
 from types import UnionType
 
-import ccnl_engine as engine_package
+import italian_payroll_engine as engine_package
 
 
 def domain_types() -> dict[str, object]:

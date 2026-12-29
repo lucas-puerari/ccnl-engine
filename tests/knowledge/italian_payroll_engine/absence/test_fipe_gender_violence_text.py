@@ -22,10 +22,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import GenderViolenceLeaveEvent, InpsSicknessBase
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.fipe_cases import CATERING, MAIN, run
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import GenderViolenceLeaveEvent, InpsSicknessBase
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.fipe_cases import CATERING, MAIN, run
 
 _CCNLS = pytest.mark.parametrize("ccnl", [MAIN, CATERING])
 

@@ -5,8 +5,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.collection.validators import tuple_of
-from ccnl_engine.validators import reject
+from italian_payroll_engine.collection.validators import tuple_of
+from italian_payroll_engine.validators import reject
 
 __all__ = ["checked_hours"]
 

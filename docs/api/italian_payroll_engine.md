@@ -1,10 +1,10 @@
-# `ccnl_engine`
+# `italian_payroll_engine`
 
 Usa la radice del pacchetto per facciata, richieste, piani, risultati, errori e versioni del percorso comune. Gli altri nomi pubblici sono nei quattro namespace del [riferimento API](index.md).
 
 ## Punto di ingresso { #entry-point }
 
-::: ccnl_engine.PayrollEngine
+::: italian_payroll_engine.PayrollEngine
     options:
       inherited_members: true
 
@@ -24,23 +24,23 @@ Per un cedolino chiama `calculate_period(PeriodInput(...))`. Per l'anno di compe
 | `CurrentYearTaxFacts` | Reddito dell'anno fiscale oltre a questo lavoro, esclusa l'abitazione principale, con data e `IncomeEstimateQuality`. Le detrazioni familiari dell'art. 12 lo sommano al reddito di lavoro. `None` significa ignoto e blocca il calcolo se un familiare ha diritto alla detrazione |
 | `PeriodFacts` | Eventi, ore soggette a contribuzione, regione e codice Belfiore, composizione familiare e figli a carico dell'esecuzione |
 
-Gli altri dati sono in [`ccnl_engine.inputs`](inputs.md), gli eventi in [`ccnl_engine.events`](events.md).
+Gli altri dati sono in [`italian_payroll_engine.inputs`](inputs.md), gli eventi in [`italian_payroll_engine.events`](events.md).
 
-::: ccnl_engine.PeriodInput
+::: italian_payroll_engine.PeriodInput
 
-::: ccnl_engine.PeriodFacts
+::: italian_payroll_engine.PeriodFacts
 
-::: ccnl_engine.PayrollRun
+::: italian_payroll_engine.PayrollRun
 
-::: ccnl_engine.Employment
+::: italian_payroll_engine.Employment
 
-::: ccnl_engine.EmployerProfile
+::: italian_payroll_engine.EmployerProfile
 
-::: ccnl_engine.Headcount
+::: italian_payroll_engine.Headcount
 
-::: ccnl_engine.CompetenceYearPlan
+::: italian_payroll_engine.CompetenceYearPlan
 
-::: ccnl_engine.TaxYearPlan
+::: italian_payroll_engine.TaxYearPlan
 
 `TaxYearPlan.current_year` dichiara i dati fiscali dell'anno di cassa. Per un pagamento tardivo, l'imponibile INPS deriva invece dalla dichiarazione del piano dell'anno di competenza, o dal suo stato iniziale. La dichiarazione dell'anno di cassa non sostituisce l'imponibile di un altro anno di competenza. Se gli anni coincidono, la dichiarazione vale per entrambi. Per le rate delle addizionali di gennaio si usa il mese di pagamento.
 
@@ -52,13 +52,13 @@ Le due API annuali richiedono l'ordine dei mesi di competenza tra le date di pag
 
 ## Risultati { #results }
 
-Per garanzie, blocchi, decisioni e report delle funzioni leggi [`ccnl_engine.results`](results.md).
+Per garanzie, blocchi, decisioni e report delle funzioni leggi [`italian_payroll_engine.results`](results.md).
 
-::: ccnl_engine.PeriodResult
+::: italian_payroll_engine.PeriodResult
 
-::: ccnl_engine.CompetenceYearResult
+::: italian_payroll_engine.CompetenceYearResult
 
-::: ccnl_engine.TaxYearResult
+::: italian_payroll_engine.TaxYearResult
 
 Per gli anni di competenza e fiscali, `assurance`, `is_payable`, `blockers` e `rulesets` valutano solo i pagamenti calcolati dalla chiamata, elencati in `coverage.assessed`. Un pagamento già chiuso nello stato iniziale, per un piano ripreso o ritentato o per dicembre dell'anno precedente pagato tardi, è garantito dal risultato della chiamata che lo ha calcolato. Se la chiamata non calcola pagamenti non valuta nulla: non è pagabile, ha prova `missing` e blocco `rule_source_weak`; in modalità `operational` anche `ruleset_not_production`.
 
@@ -74,6 +74,6 @@ Ogni errore è esportato dalla radice: vedi [Errori](errors.md).
 
 ## Versioni { #versions }
 
-::: ccnl_engine.engine_version
+::: italian_payroll_engine.engine_version
 
-::: ccnl_engine.bundle_version
+::: italian_payroll_engine.bundle_version

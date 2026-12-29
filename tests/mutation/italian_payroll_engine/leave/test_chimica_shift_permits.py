@@ -15,11 +15,11 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.leave.types import LeaveBucket
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
-    from ccnl_engine.leave.permit.models import PermitRules
+    from italian_payroll_engine.leave.permit.models import PermitRules
 
 _DAY = date(2026, 3, 31)
 

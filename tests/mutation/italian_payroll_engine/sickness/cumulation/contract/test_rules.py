@@ -9,16 +9,18 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.sickness.cumulation.contract.rules import fixed_term_issues
-from ccnl_engine.sickness.cumulation.results import CumulationReport
-from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.sickness.term.rules import SicknessTerms
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.sickness.cumulation.contract.rules import fixed_term_issues
+from italian_payroll_engine.sickness.cumulation.results import CumulationReport
+from italian_payroll_engine.sickness.integration.band.models import (
+    SicknessSeniorityBand,
+)
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.day.models import SickPayRules
+    from italian_payroll_engine.sickness.day.models import SickPayRules
 
 _EPISODE = SicknessEpisode("a", date(2026, 3, 2), date(2026, 3, 5))
 #: The days of a contract of one month: 6 of whole pay, 8 of comporto.

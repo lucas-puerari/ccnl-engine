@@ -10,30 +10,37 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING, Final
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx, _treatment_deltas
-from ccnl_engine.ledger.models import AccountKind, PostingIntent
-from ccnl_engine.pay_item.models import BonusEarning
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.event.handlers import (
+    EventEffect,
+    _EventHandlerCtx,
+    _treatment_deltas,
+)
+from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
+from italian_payroll_engine.pay_item.models import BonusEarning
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import (
     _require_resolution,
     _treatment_from_resolution,
 )
-from ccnl_engine.variable_pay.piecework.inputs import FEATURE
-from ccnl_engine.variable_pay.piecework.rules import piecework_floor, piecework_rules
-from ccnl_engine.variable_pay.tfr.rules import piecework_in_tfr
+from italian_payroll_engine.variable_pay.piecework.inputs import FEATURE
+from italian_payroll_engine.variable_pay.piecework.rules import (
+    piecework_floor,
+    piecework_rules,
+)
+from italian_payroll_engine.variable_pay.tfr.rules import piecework_in_tfr
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.variable_pay.piecework.inputs import PieceworkEvent
-    from ccnl_engine.variable_pay.piecework.models import PieceworkRules
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.variable_pay.piecework.inputs import PieceworkEvent
+    from italian_payroll_engine.variable_pay.piecework.models import PieceworkRules
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = [
     "ADVANCES_EXCEED_JOB",

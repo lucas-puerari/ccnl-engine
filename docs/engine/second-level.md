@@ -18,8 +18,8 @@ Usa gli input del datore di lavoro per aggiungere importi aziendali o territoria
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import EmployerProfile, Headcount
-from ccnl_engine.inputs import SecondLevelAgreement, SecondLevelElement
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.inputs import SecondLevelAgreement, SecondLevelElement
 
 employer = EmployerProfile(
     headcount=Headcount(60),
@@ -52,4 +52,4 @@ Un accordo aziendale può spostare il pagamento di una mensilità aggiuntiva o c
 !!! note
     Un *premio di risultato* da accordo di secondo livello è un `BonusEvent` con `kind="productivity_bonus"`. Per applicare l'imposta sostitutiva dell'1% serve il reddito da lavoro dell'anno precedente in `PriorYearTaxFacts`; altrimenti il premio segue le aliquote ordinarie.
 
-**Riferimento API:** [`CompetenceYearPlan`, `CalendarOverride`](../api/ccnl_engine.md)
+**Riferimento API:** [`CompetenceYearPlan`, `CalendarOverride`](../api/italian_payroll_engine.md)

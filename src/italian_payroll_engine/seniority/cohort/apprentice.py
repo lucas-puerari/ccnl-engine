@@ -4,7 +4,7 @@ from datetime import date
 
 from pydantic import BaseModel, ConfigDict
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
 
 
 class ApprenticeCohort(BaseModel):

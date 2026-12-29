@@ -1,7 +1,7 @@
 """The months of service a CCNL counts for the increments, from an age.
 
 A worker hired young under a CCNL that counts the increments only from an
-age (:class:`~ccnl_engine.seniority.age.models.SeniorityAge`) accrues them
+age (:class:`~italian_payroll_engine.seniority.age.models.SeniorityAge`) accrues them
 from the birthday of that age: the run counts the months completed since
 then, never more than its recognised seniority.
 """
@@ -11,11 +11,11 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.seniority.age.models import SeniorityAge
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.seniority.age.models import SeniorityAge
 
 __all__ = ["age_rule", "months_from_age"]
 

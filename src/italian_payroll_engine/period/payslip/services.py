@@ -16,21 +16,21 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.calendar.payment.models import PaymentId
-from ccnl_engine.errors import InvalidInputError, OutOfScopeError
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.facade import LeaveSettlementItem
-from ccnl_engine.pay_item.services import _sum_ledger
-from ccnl_engine.reconciliation.types import RunFacts
-from ccnl_engine.run.models import run_identifier
+from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.errors import InvalidInputError, OutOfScopeError
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.facade import LeaveSettlementItem
+from italian_payroll_engine.pay_item.services import _sum_ledger
+from italian_payroll_engine.reconciliation.types import RunFacts
+from italian_payroll_engine.run.models import run_identifier
 
 if TYPE_CHECKING:
-    from ccnl_engine.extra_month.models import ExtraMonthAccrual
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.sector.models import YearRules
 
 __all__ = [
     "check_absences_within_pay",
@@ -60,7 +60,7 @@ def resolve_payment(request: PeriodCalculationRequest) -> PaymentId:
     A run already closed in the opening state, before a closed run of its
     competence year, or whose payment cannot close in the tax year of the
     opening state raises
-    :class:`~ccnl_engine.errors.InvalidInputError`.
+    :class:`~italian_payroll_engine.errors.InvalidInputError`.
 
     Returns:
         The payment of this period: its run and payment date.

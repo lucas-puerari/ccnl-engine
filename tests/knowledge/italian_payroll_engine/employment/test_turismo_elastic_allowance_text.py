@@ -28,7 +28,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -38,10 +38,10 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.compensation.elastic_allowance.rules import ALLOWANCE_CODE
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import OvertimeEvent, OvertimeKind
-from ccnl_engine.inputs import (
+from italian_payroll_engine.compensation.elastic_allowance.rules import ALLOWANCE_CODE
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,

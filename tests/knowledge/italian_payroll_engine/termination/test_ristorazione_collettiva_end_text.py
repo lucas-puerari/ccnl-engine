@@ -29,9 +29,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employment.period.causes import NaspiCase
-from ccnl_engine.events import NoticeIndemnityEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.employment.period.causes import NaspiCase
+from italian_payroll_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     NaspiExclusion,
@@ -39,7 +39,7 @@ from ccnl_engine.inputs import (
     PersonalWithholdingKind,
     TerminationCause,
 )
-from tests.knowledge.ccnl_engine.fipe_cases import CATERING, amount, run
+from tests.knowledge.italian_payroll_engine.fipe_cases import CATERING, amount, run
 
 pytestmark = pytest.mark.census("pubblici-esercizi-fipe-angem-ristorazione-collettiva")
 

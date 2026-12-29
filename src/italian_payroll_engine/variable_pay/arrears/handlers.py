@@ -2,7 +2,7 @@
 
 Art. 17 c. 1 lett. b TUIR (text in force until 31 December 2026; art. 19
 c. 1 lett. b of the testo unico of D.Lgs. 117/2026 from 2027, see
-:mod:`~ccnl_engine.irpef.separate.rules`) taxes
+:mod:`~italian_payroll_engine.irpef.separate.rules`) taxes
 separately the "emolumenti arretrati per prestazioni di lavoro dipendente
 riferibili ad anni precedenti, percepiti per effetto di leggi, di contratti
 collettivi, [...] o per altre cause non dipendenti dalla volontà delle
@@ -15,7 +15,7 @@ year compared is the tax year of the run, so arrears paid by 12 January
 with the December run of the year before belong to that year.
 
 The separate tax waits for the contributions of the run, which reduce its
-taxable (:mod:`~ccnl_engine.variable_pay.arrears.services`): the handler
+taxable (:mod:`~italian_payroll_engine.variable_pay.arrears.services`): the handler
 leaves the arrears with their rate, and their decision to complete.
 """
 
@@ -25,29 +25,29 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.facade import ArrearsEvent
-from ccnl_engine.event.handlers import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.facade import ArrearsEvent
+from italian_payroll_engine.event.handlers import (
     EventEffect,
     _EventHandlerCtx,
 )
-from ccnl_engine.irpef.separate.rules import separate_tax_rule
-from ccnl_engine.ledger.models import AccountKind, PostingIntent
-from ccnl_engine.pay_item.facade import ContractRenewalArrears
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.irpef.separate.rules import separate_tax_rule
+from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
+from italian_payroll_engine.pay_item.facade import ContractRenewalArrears
+from italian_payroll_engine.pay_item.services import (
     _require_resolution,
     _treatment_from_resolution,
 )
-from ccnl_engine.variable_pay.arrears.models import ApartArrears
+from italian_payroll_engine.variable_pay.arrears.models import ApartArrears
 
 if TYPE_CHECKING:
-    from ccnl_engine.run.types import PeriodId
+    from italian_payroll_engine.run.types import PeriodId
 
 _CAPABILITY = "contract_renewal_arrears"
 _ZERO = Decimal(0)

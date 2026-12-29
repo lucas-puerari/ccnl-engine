@@ -22,13 +22,13 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import OvertimeEvent, WorkInjuryEvent
-from ccnl_engine.inputs import Apprentice, SeniorityFact, SenioritySource
-from tests.knowledge.ccnl_engine.federmeccanica_cases import IMPIEGATO, run
+from italian_payroll_engine.events import OvertimeEvent, WorkInjuryEvent
+from italian_payroll_engine.inputs import Apprentice, SeniorityFact, SenioritySource
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import IMPIEGATO, run
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("informatica-pmi-unimatica")
 

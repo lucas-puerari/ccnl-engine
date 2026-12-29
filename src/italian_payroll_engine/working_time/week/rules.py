@@ -28,11 +28,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Protocol
 
-from ccnl_engine.leave.permit.models import PermitHours
-from ccnl_engine.working_time.week.divisor import divisor_for
-from ccnl_engine.working_time.week.long.models import LONG_WEEK_RATE
-from ccnl_engine.working_time.week.long.rules import long_week_bands, with_role_rate
-from ccnl_engine.working_time.week.proportion.rules import (
+from italian_payroll_engine.leave.permit.models import PermitHours
+from italian_payroll_engine.working_time.week.divisor import divisor_for
+from italian_payroll_engine.working_time.week.long.models import LONG_WEEK_RATE
+from italian_payroll_engine.working_time.week.long.rules import (
+    long_week_bands,
+    with_role_rate,
+)
+from italian_payroll_engine.working_time.week.proportion.rules import (
     proportional_changes,
     proportional_permits,
     scaled,
@@ -41,12 +44,12 @@ from ccnl_engine.working_time.week.proportion.rules import (
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.agreement.facade import CCNL, CCNLWorkRules
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.employment.fact.inputs import WeeklyHours
-    from ccnl_engine.leave.models import LeaveRules
-    from ccnl_engine.working_time.models import TimeSupplements
+    from italian_payroll_engine.agreement.facade import CCNL, CCNLWorkRules
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+    from italian_payroll_engine.leave.models import LeaveRules
+    from italian_payroll_engine.working_time.models import TimeSupplements
 
 __all__ = ["with_level_divisor", "with_week_days", "with_week_divisor"]
 

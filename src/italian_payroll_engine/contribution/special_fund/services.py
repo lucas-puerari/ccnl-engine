@@ -1,7 +1,8 @@
 """Contributions of a special pension fund that the sector rates do not hold.
 
 The IVS rates and the credit rate of the fund already sit in the INPS rates
-of the run (:func:`~ccnl_engine.contribution.special_fund.models.with_special_fund`).
+of the run
+(:func:`~italian_payroll_engine.contribution.special_fund.models.with_special_fund`).
 This module adds what depends on the split of the pay between its fixed
 part (the pay chain of the month) and its accessory part (the events):
 
@@ -26,15 +27,17 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.rate.rules import resolve_rates
-from ccnl_engine.contribution.results import ContributionComponent
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.contribution.rate.rules import resolve_rates
+from italian_payroll_engine.contribution.results import ContributionComponent
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.amount.types import _AmountsInput
-    from ccnl_engine.contribution.results import ContributionBreakdown
-    from ccnl_engine.contribution.special_fund.models import SpecialPensionFund
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.amount.types import _AmountsInput
+    from italian_payroll_engine.contribution.results import ContributionBreakdown
+    from italian_payroll_engine.contribution.special_fund.models import (
+        SpecialPensionFund,
+    )
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = [
     "ASSISTANCE_EMPLOYEE",

@@ -6,17 +6,17 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.employment.period.causes import (
+from italian_payroll_engine.employment.period.causes import (
     _CASE_CAUSE,
     _JUST_CAUSE,
     DismissalGround,
     NaspiCase,
     TerminationCause,
 )
-from ccnl_engine.employment.period.collective import CollectiveDismissal
-from ccnl_engine.employment.period.rules import month_bounds
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import (
+from italian_payroll_engine.employment.period.collective import CollectiveDismissal
+from italian_payroll_engine.employment.period.rules import month_bounds
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import (
     parse_enum,
     require_bool,
     require_date,

@@ -5,8 +5,8 @@ from typing import cast
 
 import pytest
 
-from ccnl_engine.compensation.presence.inputs import validate_duty_days
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.compensation.presence.inputs import validate_duty_days
+from italian_payroll_engine.errors import InvalidInputError
 
 
 @pytest.mark.parametrize(

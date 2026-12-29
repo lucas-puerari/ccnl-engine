@@ -20,9 +20,9 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import Employment, PayrollRun, PeriodFacts, PeriodInput
-from ccnl_engine.events import NightShiftEvent, OvertimeEvent, ShiftWorkEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import Employment, PayrollRun, PeriodFacts, PeriodInput
+from italian_payroll_engine.events import NightShiftEvent, OvertimeEvent, ShiftWorkEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     LeaveBalance,
     NoPensionFund,
@@ -32,19 +32,19 @@ from ccnl_engine.inputs import (
     TerminationCause,
     WorkerCategory,
 )
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.working_time.inputs import ShiftKind
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
-from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
-from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE
-from tests.knowledge.ccnl_engine.termination.builders import (
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.working_time.inputs import ShiftKind
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER, ENGINE
+from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     terminate,
     tfr_quota,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census("aziende-termali-federterme")
 

@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
-ROOT = Path(__file__).resolve().parents[4] / "src/ccnl_engine/knowledge"
+ROOT = Path(__file__).resolve().parents[4] / "src/italian_payroll_engine/knowledge"
 SLUG = "gomma-plastica-federazione-gomma-plastica.json"
 
 

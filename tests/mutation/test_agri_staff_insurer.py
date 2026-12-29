@@ -5,17 +5,26 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.injury_models import InjuryRules
-from ccnl_engine.absence.insured.insurer.models import InsurerBand, check_bands
-from ccnl_engine.absence.insured.insurer.services import injury_rates, insured_last
-from ccnl_engine.absence.insured.models import (
+from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+from italian_payroll_engine.absence.insured.insurer.models import (
+    InsurerBand,
+    check_bands,
+)
+from italian_payroll_engine.absence.insured.insurer.services import (
+    injury_rates,
+    insured_last,
+)
+from italian_payroll_engine.absence.insured.models import (
     InjuryBand,
     InjuryRates,
     InsuredAbsenceRules,
 )
-from ccnl_engine.agreement.coverage.models import CCNLWorkRules
-from ccnl_engine.contribution.inail.services import insured_elsewhere
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
+from italian_payroll_engine.contribution.inail.services import insured_elsewhere
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 
 def test_insurer_bands_validation() -> None:

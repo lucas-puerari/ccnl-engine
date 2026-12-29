@@ -4,9 +4,9 @@ A payslip prints the ratei maturati of the tredicesima and quattordicesima:
 the months of the current accrual window the employment has accrued by the
 end of the month of the run, counted by the CCNL month rule as the
 extra-month run would count them
-(:func:`~ccnl_engine.extra_month.services.run_accrual`).
+(:func:`~italian_payroll_engine.extra_month.services.run_accrual`).
 The count is the window the run leaves in the state
-(:func:`~ccnl_engine.extra_month.balance.services.month_window`), read
+(:func:`~italian_payroll_engine.extra_month.balance.services.month_window`), read
 before a payment or the termination takes it out: the absences of the run,
 of the earlier runs the state records and, in a year plan, of its other
 runs suspend accrual as they do for the extra-month run.
@@ -18,12 +18,15 @@ import calendar
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.extra_month.balance.services import calendar_extras, month_window
-from ccnl_engine.extra_month.progress.models import ExtraMonthProgress
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.extra_month.balance.services import (
+    calendar_extras,
+    month_window,
+)
+from italian_payroll_engine.extra_month.progress.models import ExtraMonthProgress
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["run_extra_month_progress"]
 

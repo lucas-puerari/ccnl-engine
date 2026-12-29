@@ -5,23 +5,26 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.assurance.policies import EngineMode
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.year.payment.order import validate_competence_order
-from ccnl_engine.year.payment.sequence.services import Engine, compute_payments
-from ccnl_engine.year.payment.services import (
+from italian_payroll_engine.assurance.policies import EngineMode
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.year.payment.order import validate_competence_order
+from italian_payroll_engine.year.payment.sequence.services import (
+    Engine,
+    compute_payments,
+)
+from italian_payroll_engine.year.payment.services import (
     check_opening,
     prepare_year,
     tax_year_payments,
     tax_year_schedule,
 )
-from ccnl_engine.year.results import TaxYearResult
+from italian_payroll_engine.year.results import TaxYearResult
 
 if TYPE_CHECKING:
-    from ccnl_engine.pay_item.policies import PolicyResolver
-    from ccnl_engine.period.ports import KnowledgeRepository
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.year.tax_year.inputs import TaxYearPlan
+    from italian_payroll_engine.pay_item.policies import PolicyResolver
+    from italian_payroll_engine.period.ports import KnowledgeRepository
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.year.tax_year.inputs import TaxYearPlan
 
 __all__ = ["calculate_tax_year"]
 
@@ -52,9 +55,10 @@ def calculate_tax_year(
     same closing state as one uninterrupted pass.  A run of the tax year
     whose competence date has no base salary of its level is not computed
     and is listed in ``uncovered_runs``, as in
-    :func:`~ccnl_engine.year.competence.services.calculate_competence_year`; when no run
+    :func:`~italian_payroll_engine.year.competence.services.calculate_competence_year`;
+    when no run
     of a competence year has a base
-    salary, :class:`~ccnl_engine.errors.MissingRuleError` of
+    salary, :class:`~italian_payroll_engine.errors.MissingRuleError` of
     its first run is raised.
 
     Args:

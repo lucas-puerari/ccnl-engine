@@ -15,7 +15,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -24,11 +24,11 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import (
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -36,24 +36,24 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-from ccnl_engine.sickness.day.models import SickPayRules
-from ccnl_engine.sickness.day.rules import SickDayKind, classify_days
-from ccnl_engine.sickness.indemnity.models import (
+from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.day.rules import SickDayKind, classify_days
+from italian_payroll_engine.sickness.indemnity.models import (
     InpsSickPayRates,
     SickPayBand,
     SickPayCoverage,
 )
-from ccnl_engine.sickness.integration.models import SicknessRules
-from ccnl_engine.sickness.issue.daily_share import daily_share_issues
-from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
-from ccnl_engine.sickness.pay.handlers import episode_pay
-from ccnl_engine.sickness.term.rules import DailyQuota, SicknessTerms
+from italian_payroll_engine.sickness.integration.models import SicknessRules
+from italian_payroll_engine.sickness.issue.daily_share import daily_share_issues
+from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
+from italian_payroll_engine.sickness.pay.handlers import episode_pay
+from italian_payroll_engine.sickness.term.rules import DailyQuota, SicknessTerms
 
 pytestmark = pytest.mark.census("operai-agricoli-florovivaisti")
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _START = date(2026, 7, 6)
 _WAGE = {2026: Decimal(80)}

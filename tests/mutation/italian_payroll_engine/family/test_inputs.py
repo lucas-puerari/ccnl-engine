@@ -8,8 +8,8 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.family.inputs import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.family.inputs import (
     Dependent,
     DependentRelationship,
     FamilyComposition,

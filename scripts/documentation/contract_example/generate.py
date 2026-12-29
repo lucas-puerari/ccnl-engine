@@ -1,7 +1,8 @@
 """Generate one usage example per bundled CCNL in docs/examples/agreement/.
 
 Each contract page embeds its example (see ``gen_contract_pages.py``), and
-``tests/integration/ccnl_engine/test_docs_examples.py`` runs every one of them.
+``tests/integration/italian_payroll_engine/test_docs_examples.py`` runs every
+one of them.
 The examples are built from the CCNL and INPS data only, never from engine
 output, so the same data always yields the same files.
 
@@ -49,7 +50,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[3]
-KNOWLEDGE = ROOT / "src" / "ccnl_engine" / "knowledge"
+KNOWLEDGE = ROOT / "src" / "italian_payroll_engine" / "knowledge"
 CCNL_DIR = KNOWLEDGE / "agreement"
 INPS_DIR = KNOWLEDGE / "contribution"
 OUT_DIR = ROOT / "docs" / "examples" / "agreement"
@@ -286,8 +287,8 @@ def _imports(spec: ExampleSpec) -> str:
     stdlib = "from datetime import date\n"
     if spec.domestic:
         stdlib += "from decimal import Decimal\n"
-    return f"{stdlib}\n{_import_block('ccnl_engine', root)}" + _import_block(
-        "ccnl_engine.inputs", inputs
+    return f"{stdlib}\n{_import_block('italian_payroll_engine', root)}" + _import_block(
+        "italian_payroll_engine.inputs", inputs
     )
 
 

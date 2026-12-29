@@ -1,6 +1,6 @@
 """The integration of the sick days past a cap of the calendar year.
 
-Piece of :class:`~ccnl_engine.sickness.cumulation.year.rules.YearTreatment`:
+Piece of :class:`~italian_payroll_engine.sickness.cumulation.year.rules.YearTreatment`:
 Pulizia artigianato art. 44 (CCNL 18 September 2014, p. 26) integrates the
 pay "per la durata massima di 180 giorni nell'anno solare (1° gennaio - 31
 dicembre)", the sick days of every episode of the year summed; the comporto
@@ -16,14 +16,14 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.comporto.rules import hospital_days
+from italian_payroll_engine.sickness.comporto.rules import hospital_days
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from ccnl_engine.sickness.cumulation.rules import CcnlDay
-    from ccnl_engine.sickness.integration.models import SicknessRules
-    from ccnl_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.sickness.models import SicknessEpisode
 
 __all__ = ["year_capped"]
 

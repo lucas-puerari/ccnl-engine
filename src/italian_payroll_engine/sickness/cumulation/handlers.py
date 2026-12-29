@@ -1,7 +1,7 @@
 """Issues and decision inputs of a sickness episode counted over several.
 
 A CCNL that counts the sickness of several episodes
-(:mod:`~ccnl_engine.sickness.cumulation.rules`) pays a sick day from
+(:mod:`~italian_payroll_engine.sickness.cumulation.rules`) pays a sick day from
 facts the engine may not know.  The episode raises a provisional issue
 whenever one of them could change the days the run pays:
 
@@ -13,7 +13,7 @@ whenever one of them could change the days the run pays:
   paid in full on top of the chain (Federmeccanica, Sez. IV Tit. VI
   Art. 2), and the engine does not know the stays;
 - a fixed-term contract: the CCNL scales the full-pay and comporto days to
-  its length (:mod:`~ccnl_engine.sickness.cumulation.contract.rules`).
+  its length (:mod:`~italian_payroll_engine.sickness.cumulation.contract.rules`).
 """
 
 from __future__ import annotations
@@ -21,25 +21,28 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.sickness.cumulation.contract.rules import FIXED_TERM, fixed_term_issues
-from ccnl_engine.sickness.cumulation.hospital_issues import (
+from italian_payroll_engine.sickness.cumulation.contract.rules import (
+    FIXED_TERM,
+    fixed_term_issues,
+)
+from italian_payroll_engine.sickness.cumulation.hospital_issues import (
     HOSPITAL_STAY,
     HOSPITAL_STAY_UNKNOWN,
     stays_issue,
 )
-from ccnl_engine.sickness.cumulation.past.rules import still_accrued
-from ccnl_engine.sickness.cumulation.year.count import unsummed
+from italian_payroll_engine.sickness.cumulation.past.rules import still_accrued
+from italian_payroll_engine.sickness.cumulation.year.count import unsummed
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.cumulation.results import CumulationReport
-    from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
-    from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.sickness.term.rules import SicknessTerms
+    from italian_payroll_engine.sickness.cumulation.results import CumulationReport
+    from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
+    from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 __all__ = [
     "BAND_CHANGES",

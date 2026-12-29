@@ -45,7 +45,7 @@ The engine reads them as follows:
 - the base is the net pay of the run before these deductions: the pay less
   the contributions and the taxes withheld.  The TFR the run settles and its
   separate tax are left out
-  (:mod:`~ccnl_engine.personal_withholding.services`);
+  (:mod:`~italian_payroll_engine.personal_withholding.services`);
 - the 2,500 and 5,000 euro of the agente della riscossione are compared
   with the same base, the "importi" of the pay "al netto di ritenute";
 - the deductions are taken in the order of notification: each keeps its
@@ -66,8 +66,8 @@ from dataclasses import dataclass
 from decimal import ROUND_DOWN, Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.personal_withholding.inputs import PersonalWithholdingKind
-from ccnl_engine.personal_withholding.limit.rules import (
+from italian_payroll_engine.personal_withholding.inputs import PersonalWithholdingKind
+from italian_payroll_engine.personal_withholding.limit.rules import (
     ASSIGNMENT_LIMIT,
     ASSIGNMENTS,
     FIFTH_LIMIT,
@@ -79,7 +79,7 @@ from ccnl_engine.personal_withholding.limit.rules import (
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from ccnl_engine.personal_withholding.limit.rules import LegalLimit
+    from italian_payroll_engine.personal_withholding.limit.rules import LegalLimit
 
 __all__ = ["DueWithholding", "Withheld", "allocate", "tax_collection_fraction"]
 

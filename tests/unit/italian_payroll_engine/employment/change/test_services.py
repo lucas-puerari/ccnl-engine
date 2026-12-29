@@ -8,15 +8,18 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employment.change.services import (
+from italian_payroll_engine.employment.change.services import (
     hours_ratio,
     in_force_on,
     stretch_ratio,
 )
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.employment.inputs import Employment, Permanent
-from ccnl_engine.extra_month.models import ExtraMonthAccrual
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind, ExtraMonthSchedule
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.employment.inputs import Employment, Permanent
+from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.schedule.models import (
+    ExtraMonthKind,
+    ExtraMonthSchedule,
+)
 
 
 def _employment(hours: int | None) -> Employment:

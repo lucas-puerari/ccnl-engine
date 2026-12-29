@@ -4,7 +4,7 @@ The ferie days of a year (:class:`LeaveRules`) are read by every CCNL file.
 A CCNL read for the accrual also states how the days accrue by month
 (:class:`.FerieAccrual`), the hours of each permit bucket (:class:`PermitRules`)
 and the basis of the indemnity at the end
-(:class:`~ccnl_engine.leave.settlement.basis.models.LeaveTermination`).
+(:class:`~italian_payroll_engine.leave.settlement.basis.models.LeaveTermination`).
 """
 
 from __future__ import annotations
@@ -15,16 +15,16 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.employment.rota.inputs import Rota  # noqa: TC001
-from ccnl_engine.leave.accrual.ferie.models import FerieAccrual  # noqa: TC001
-from ccnl_engine.leave.bank.models import OvertimeBank  # noqa: TC001
-from ccnl_engine.leave.deadline.models import PermitDeadline  # noqa: TC001
-from ccnl_engine.leave.flexibility.models import FlexibilityPermits  # noqa: TC001
-from ccnl_engine.leave.hours.models import PeriodHours  # noqa: TC001
-from ccnl_engine.leave.permit.models import PermitRules  # noqa: TC001
-from ccnl_engine.leave.settlement.basis.models import LeaveTermination  # noqa: TC001
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
+from italian_payroll_engine.employment.rota.inputs import Rota  # noqa: TC001
+from italian_payroll_engine.leave.accrual.ferie.models import FerieAccrual  # noqa: TC001
+from italian_payroll_engine.leave.bank.models import OvertimeBank  # noqa: TC001
+from italian_payroll_engine.leave.deadline.models import PermitDeadline  # noqa: TC001
+from italian_payroll_engine.leave.flexibility.models import FlexibilityPermits  # noqa: TC001
+from italian_payroll_engine.leave.hours.models import PeriodHours  # noqa: TC001
+from italian_payroll_engine.leave.permit.models import PermitRules  # noqa: TC001
+from italian_payroll_engine.leave.settlement.basis.models import LeaveTermination  # noqa: TC001
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
 
 __all__ = [
     "LeaveEntitlementTier",

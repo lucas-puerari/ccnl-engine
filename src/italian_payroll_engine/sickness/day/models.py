@@ -1,14 +1,14 @@
 """INPS and CCNL rules a sick day is classified with.
 
 The CCNL treatment of a day comes from one of two models of
-:class:`~ccnl_engine.sickness.integration.models.SicknessRules`:
+:class:`~italian_payroll_engine.sickness.integration.models.SicknessRules`:
 
 - per episode: the index of the day in its episode and the relapses it
   continues selects the tier (months of 30 days, or of the calendar for one
   unbroken sickness when the tier says so) and ends the comporto
   past ``max_duration_days``;
 - cumulated: the sick days of several episodes are counted
-  (:mod:`~ccnl_engine.sickness.cumulation.rules`).
+  (:mod:`~italian_payroll_engine.sickness.cumulation.rules`).
 """
 
 from __future__ import annotations
@@ -19,23 +19,27 @@ from decimal import Decimal
 from functools import partial
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.cumulation.rules import (
+from italian_payroll_engine.sickness.cumulation.rules import (
     CcnlDay,
     CumulativeTreatment,
     SicknessWorker,
 )
-from ccnl_engine.sickness.cumulation.vertical.rules import with_vertical_limits
-from ccnl_engine.sickness.cumulation.year.contract_length.rules import for_contract
-from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
-from ccnl_engine.sickness.day.episode_extension import full_from_first_day
+from italian_payroll_engine.sickness.cumulation.vertical.rules import (
+    with_vertical_limits,
+)
+from italian_payroll_engine.sickness.cumulation.year.contract_length.rules import (
+    for_contract,
+)
+from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
+from italian_payroll_engine.sickness.day.episode_extension import full_from_first_day
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from datetime import date
 
-    from ccnl_engine.sickness.indemnity.models import InpsSickPayRates
-    from ccnl_engine.sickness.integration.models import SicknessRules
-    from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
+    from italian_payroll_engine.sickness.indemnity.models import InpsSickPayRates
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
 
 __all__ = ["DayTreatment", "SickPayRules"]
 
@@ -63,7 +67,7 @@ class SickPayRules:
             (``SicknessEpisode.inps_recognized`` is ``False``): it pays no
             indemnity and its days use none of its annual maximum.
         seasonal_direct: Whether INPS pays a seasonal worker directly
-            (:mod:`~ccnl_engine.sickness.seasonal.rules`); ``None`` unknown.
+            (:mod:`~italian_payroll_engine.sickness.seasonal.rules`); ``None`` unknown.
         pay_share: Share of the monthly pay the CCNL treatment is measured on.
     """
 

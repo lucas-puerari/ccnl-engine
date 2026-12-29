@@ -11,13 +11,13 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.compensation.allowance.models import Allowance
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.renewal_minimum.allowance.rules import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.compensation.allowance.models import Allowance
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.renewal_minimum.allowance.rules import (
     allowance_increment,
 )
-from ccnl_engine.compensation.renewal_minimum.models import (
+from italian_payroll_engine.compensation.renewal_minimum.models import (
     RenewalAgreement,
     RenewalAllowance,
 )

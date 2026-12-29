@@ -14,11 +14,11 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.validity.rules import TimeSeries
-    from ccnl_engine.seniority.definitions import RaisedMaximum
+    from italian_payroll_engine.agreement.validity.rules import TimeSeries
+    from italian_payroll_engine.seniority.definitions import RaisedMaximum
 
 __all__ = ["matured_amount"]
 

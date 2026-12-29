@@ -18,14 +18,18 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import PayrollEngine, PayrollRun, PeriodFacts, PeriodInput
-from ccnl_engine.balance.obligation.models import TRATTAMENTO_RECOVERY
-from ccnl_engine.events import AbsenceEvent, BonusEvent, OvertimeEvent
-from ccnl_engine.inputs import CurrentYearTaxFacts, EmploymentPeriod, WeeklyHours
-from tests.unit.ccnl_engine.builders import EMPLOYER_50, year_plan
+from italian_payroll_engine import PayrollEngine, PayrollRun, PeriodFacts, PeriodInput
+from italian_payroll_engine.balance.obligation.models import TRATTAMENTO_RECOVERY
+from italian_payroll_engine.events import AbsenceEvent, BonusEvent, OvertimeEvent
+from italian_payroll_engine.inputs import (
+    CurrentYearTaxFacts,
+    EmploymentPeriod,
+    WeeklyHours,
+)
+from tests.unit.italian_payroll_engine.builders import EMPLOYER_50, year_plan
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census("metalmeccanico-federmeccanica")
 

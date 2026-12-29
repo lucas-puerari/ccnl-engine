@@ -7,27 +7,27 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.seniority.age.models import SeniorityAge
-from ccnl_engine.seniority.cadence.models import CadenceChange
-from ccnl_engine.seniority.cohort.apprentice import ApprenticeCohort
-from ccnl_engine.seniority.cohort.models import FrozenCohort, InServiceCohort
-from ccnl_engine.seniority.definitions import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.seniority.age.models import SeniorityAge
+from italian_payroll_engine.seniority.cadence.models import CadenceChange
+from italian_payroll_engine.seniority.cohort.apprentice import ApprenticeCohort
+from italian_payroll_engine.seniority.cohort.models import FrozenCohort, InServiceCohort
+from italian_payroll_engine.seniority.definitions import (
     PromotionRepricing,
     RaisedMaximum,
     SeniorityTier,
 )
-from ccnl_engine.seniority.freeze.models import SeniorityFreeze
-from ccnl_engine.seniority.validators import (
+from italian_payroll_engine.seniority.freeze.models import SeniorityFreeze
+from italian_payroll_engine.seniority.validators import (
     check_cadence_change,
     check_flat_constraints,
     check_former_training,
     check_tiered_constraints,
 )
-from ccnl_engine.types import FrozenDict
+from italian_payroll_engine.types import FrozenDict
 
 __all__ = ["PromotionRepricing", "SeniorityIncrements", "SeniorityTier"]
 

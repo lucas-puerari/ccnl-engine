@@ -30,7 +30,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     Employment,
     PayrollEngine,
     PayrollRun,
@@ -38,21 +38,23 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.employment.apprentice.inputs import (
+from italian_payroll_engine.employment.apprentice.inputs import (
     ApprenticeshipProgramme,
     DualHours,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     Apprentice,
     ContributableHours,
     NoPensionFund,
     PeriodState,
     WorkerCategory,
 )
-from tests.integration.ccnl_engine.irpef.declaration.builders import RENEWAL_WAIVED
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
-from tests.knowledge.ccnl_engine.support import EMPLOYER
+from tests.integration.italian_payroll_engine.irpef.declaration.builders import (
+    RENEWAL_WAIVED,
+)
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER
 
 _ENGINE = PayrollEngine.bundled()
 _RUN = "2026-01-regular"

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.default.models import (
+from italian_payroll_engine.default.models import (
     DefaultPolicy,
     FactEnforcement,
     FieldDefault,

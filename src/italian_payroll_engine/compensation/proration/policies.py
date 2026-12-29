@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.proration.results import RunProration
-from ccnl_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.compensation.proration.results import RunProration
+from italian_payroll_engine.run.models import PayrollRun, RunKind
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["PAYING_KINDS", "partial_span", "unposted"]
 

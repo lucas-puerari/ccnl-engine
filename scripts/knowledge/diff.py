@@ -25,7 +25,7 @@ from pydantic import ValidationError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from ccnl_engine.agreement.facade import CCNL
+from italian_payroll_engine.agreement.facade import CCNL
 from scripts.provenance.assign import migrate_ccnl
 
 if TYPE_CHECKING:
@@ -33,15 +33,15 @@ if TYPE_CHECKING:
     from datetime import date
     from decimal import Decimal
 
-    from ccnl_engine.agreement.validity.rules import TimeSeries
-    from ccnl_engine.compensation.models import CCNLParameters, Level
-    from ccnl_engine.fund.models import (
+    from italian_payroll_engine.agreement.validity.rules import TimeSeries
+    from italian_payroll_engine.compensation.models import CCNLParameters, Level
+    from italian_payroll_engine.fund.models import (
         ContractualFundContribution,
     )
-    from ccnl_engine.seniority.models import SeniorityIncrements
+    from italian_payroll_engine.seniority.models import SeniorityIncrements
 
 # Paths inside the repo used for git diff filtering.
-_KNOWLEDGE_ROOT = "src/ccnl_engine/knowledge"
+_KNOWLEDGE_ROOT = "src/italian_payroll_engine/knowledge"
 _CCNL_PREFIX = f"{_KNOWLEDGE_ROOT}/agreement/"
 _OTHER_PREFIXES = (
     f"{_KNOWLEDGE_ROOT}/taxation/",

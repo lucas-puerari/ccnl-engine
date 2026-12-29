@@ -10,7 +10,7 @@ and what closes it.
 Limitations come from two places, both in the knowledge bundle:
 
 - the ``simplification`` notes of a CCNL file, which carry an inline
-  limitation (``ccnl_engine.agreement.facade.CoverageNote``);
+  limitation (``italian_payroll_engine.agreement.facade.CoverageNote``);
 - the engine limitations of code paths shared by several CCNLs
   (``knowledge/limitation/engine.json``), recorded when the run
   traverses the path.
@@ -34,13 +34,13 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.limitation.scope.models import (
+from italian_payroll_engine.limitation.scope.models import (
     LimitationFacts,
     LimitationScope,
     LimitationTrigger,
 )
-from ccnl_engine.limitation.search.models import SearchedDocument
-from ccnl_engine.limitation.types import ALL_TOTALS, ResultTotal
+from italian_payroll_engine.limitation.search.models import SearchedDocument
+from italian_payroll_engine.limitation.types import ALL_TOTALS, ResultTotal
 
 __all__ = [
     "HOLDING",

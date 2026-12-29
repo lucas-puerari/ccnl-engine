@@ -13,7 +13,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -23,12 +23,16 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.absence.month.rules import month_pay, outside_tfr, whole_month_pay
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.events import AbsenceEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.absence.month.rules import (
+    month_pay,
+    outside_tfr,
+    whole_month_pay,
+)
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     LodgingHeating,
     NoPensionFund,
@@ -38,7 +42,7 @@ from ccnl_engine.inputs import (
     ServiceLodging,
     WorkerCategory,
 )
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 _D = Decimal
 _HIRED = date(2015, 1, 1)

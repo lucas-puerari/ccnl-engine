@@ -7,10 +7,10 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.facade import CCNL, CoverageNote
-from ccnl_engine.limitation.models import MonetaryImpact
-from ccnl_engine.limitation.types import ResultTotal
-from tests.unit.ccnl_engine.builders import make_ccnl_dict
+from italian_payroll_engine.agreement.facade import CCNL, CoverageNote
+from italian_payroll_engine.limitation.models import MonetaryImpact
+from italian_payroll_engine.limitation.types import ResultTotal
+from tests.unit.italian_payroll_engine.builders import make_ccnl_dict
 
 _SPEC: dict[str, Any] = {
     "variant": "missing_band",

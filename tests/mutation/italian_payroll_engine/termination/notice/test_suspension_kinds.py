@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -22,23 +22,26 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.period.causes import DismissalGround
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.events import NoticeIndemnityEvent, SicknessEpisode
-from ccnl_engine.inputs import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.period.causes import DismissalGround
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.events import NoticeIndemnityEvent, SicknessEpisode
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.termination.notice.absences import notice_absences, open_absences
-from ccnl_engine.termination.notice.types import NoticeAbsence
+from italian_payroll_engine.termination.notice.absences import (
+    notice_absences,
+    open_absences,
+)
+from italian_payroll_engine.termination.notice.types import NoticeAbsence
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 pytestmark = pytest.mark.census("scuole-private-agidae")
 

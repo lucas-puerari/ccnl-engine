@@ -11,7 +11,7 @@
   "source": {
     "kind": "observed_payslip",
     "document": "Observed payslip p06",
-    "path": "tests/knowledge/ccnl_engine/period/observed_payslip/p06.json",
+    "path": "tests/knowledge/italian_payroll_engine/period/observed_payslip/p06.json",
     "sha256": "9d1a08fccc56e5d1cf61ec795d7e6f6d0682d2ad997cab7fe69573f0efc45de8",
     "section": "pay_elements",
     "verified_by": "claude-opus-5-5",

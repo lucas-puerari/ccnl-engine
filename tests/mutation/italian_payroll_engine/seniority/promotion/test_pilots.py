@@ -21,7 +21,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -30,7 +30,7 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentChange,
     EmploymentPeriod,
     NoPensionFund,
@@ -39,8 +39,8 @@ from ccnl_engine.inputs import (
     SeniorityPromotion,
     SenioritySource,
 )
-from ccnl_engine.pay_item.facade import SeniorityEarning
-from ccnl_engine.run.types import RunKind
+from italian_payroll_engine.pay_item.facade import SeniorityEarning
+from italian_payroll_engine.run.types import RunKind
 
 _SINCE = date(2020, 1, 1)
 _ENGINE = PayrollEngine.bundled()

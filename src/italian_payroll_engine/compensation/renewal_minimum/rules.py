@@ -29,23 +29,25 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.regime.eligibility.rules import RegimeEligibility
-from ccnl_engine.regime.requirement.rules import ineligibility, missing_facts
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.regime.eligibility.rules import RegimeEligibility
+from italian_payroll_engine.regime.requirement.rules import ineligibility, missing_facts
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.agreement.validity.rules import TimeSeries
-    from ccnl_engine.compensation.renewal_minimum.models import RenewalAgreement
-    from ccnl_engine.regime.models import PreferentialTaxRegime
-    from ccnl_engine.regime.requirement.rules import RegimeFacts
+    from italian_payroll_engine.agreement.validity.rules import TimeSeries
+    from italian_payroll_engine.compensation.renewal_minimum.models import (
+        RenewalAgreement,
+    )
+    from italian_payroll_engine.regime.models import PreferentialTaxRegime
+    from italian_payroll_engine.regime.requirement.rules import RegimeFacts
 
 __all__ = [
     "INCREMENT_TAXED",

@@ -9,19 +9,19 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.inputs import Apprentice, Employment
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.interchange.request.serializers import (
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.inputs import Apprentice, Employment
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.interchange.request.serializers import (
     request_from_json,
     request_to_json,
 )
-from ccnl_engine.interchange.request.validators import validate_request_json
-from ccnl_engine.period.inputs import PeriodFacts, PeriodInput
-from ccnl_engine.run.models import PayrollRun
-from ccnl_engine.working_time.inputs import OvertimeEvent
-from ccnl_engine.year.competence.inputs import CompetenceYearPlan
-from ccnl_engine.year.tax_year.inputs import TaxYearPlan
+from italian_payroll_engine.interchange.request.validators import validate_request_json
+from italian_payroll_engine.period.inputs import PeriodFacts, PeriodInput
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.working_time.inputs import OvertimeEvent
+from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
+from italian_payroll_engine.year.tax_year.inputs import TaxYearPlan
 
 
 def _request() -> PeriodInput:

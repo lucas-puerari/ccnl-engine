@@ -5,14 +5,14 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.allowance.hourly import pay_hourly_allowances
+from italian_payroll_engine.compensation.allowance.hourly import pay_hourly_allowances
 
 if TYPE_CHECKING:
     from datetime import date
     from decimal import Decimal
 
-    from ccnl_engine.compensation.allowance.models import Allowance
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.allowance.models import Allowance
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 
 __all__ = ["LevelPay"]
 

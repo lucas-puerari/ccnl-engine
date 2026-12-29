@@ -8,11 +8,11 @@ from typing import Literal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.variable_pay.inputs import BonusEvent
-from ccnl_engine.variable_pay.tfr.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.variable_pay.inputs import BonusEvent
+from italian_payroll_engine.variable_pay.tfr.rules import (
     BONUS_TFR_UNSTATED,
     bonus_tfr,
     piecework_in_tfr,

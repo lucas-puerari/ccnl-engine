@@ -4,26 +4,34 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.element.supplement.rules import role_supplements
-from ccnl_engine.compensation.holiday_bonus.services import bonus_needs_roles
-from ccnl_engine.compensation.presence.rules import rates_of
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.employment.category.models import QUADRO_ROLE
-from ccnl_engine.employment.inputs import FixedTerm
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.compensation.element.supplement.rules import (
+    role_supplements,
+)
+from italian_payroll_engine.compensation.holiday_bonus.services import bonus_needs_roles
+from italian_payroll_engine.compensation.presence.rules import rates_of
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.employment.category.models import QUADRO_ROLE
+from italian_payroll_engine.employment.inputs import FixedTerm
+from italian_payroll_engine.event.facade import (
     HolidayWorkEvent,
     NightShiftEvent,
     OvertimeEvent,
     PieceworkEvent,
     ShiftWorkEvent,
 )
-from ccnl_engine.variable_pay.piecework.element.rules import profit_minimum_issue
+from italian_payroll_engine.variable_pay.piecework.element.rules import (
+    profit_minimum_issue,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.allowance.models import Allowance
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.compensation.allowance.models import Allowance
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.context.services import RunContext
 
 ROLES_FACT = "roles"
 #: Notice of an allowance of a role few workers hold, the roles not stated.
@@ -267,6 +275,6 @@ def piecework_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
 
     Returns:
         :func:`pieceworker_issue` and
-        :func:`~ccnl_engine.variable_pay.piecework.element.rules.profit_minimum_issue`.
+        :func:`~italian_payroll_engine.variable_pay.piecework.element.rules.profit_minimum_issue`.
     """
     return pieceworker_issue(ctx), profit_minimum_issue(ctx)

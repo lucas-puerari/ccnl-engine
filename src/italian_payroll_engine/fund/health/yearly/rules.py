@@ -6,14 +6,14 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.period.causes import TerminationCause
-from ccnl_engine.run.types import RunKind
-from ccnl_engine.types import present
+from italian_payroll_engine.employment.period.causes import TerminationCause
+from italian_payroll_engine.run.types import RunKind
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.fund.health.models import ContractualFund
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["PARTIAL_YEAR_VARIANT", "partial_year_paths", "yearly_share"]
 
@@ -149,7 +149,8 @@ def _leaves_before(fund: ContractualFund, period: EmploymentPeriod, day: date) -
     Returns:
         True when the end comes before the month of the year the fund is
         charged in; never without ``leaver_whole``.  Who leaves in the prova is
-        not covered (:func:`~ccnl_engine.fund.health.coverage.rules.excluded`).
+        not covered
+        (:func:`~italian_payroll_engine.fund.health.coverage.rules.excluded`).
     """
     end = period.ended_on
     if not fund.leaver_whole or end is None:

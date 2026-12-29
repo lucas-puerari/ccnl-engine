@@ -1,7 +1,7 @@
 """Independent surtax oracle: Sardegna, Sassari, Alghero, installments, acconto.
 
 Written from the statutory text and the MEF tables, deliberately without
-importing anything from ``ccnl_engine``.  Given the annual taxable income
+importing anything from ``italian_payroll_engine``.  Given the annual taxable income
 of the conguaglio, it answers what the conguaglio determines and how it is
 withheld in the next year.
 

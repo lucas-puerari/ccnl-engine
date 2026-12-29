@@ -5,13 +5,13 @@ and how many extra contractual months (e.g. tredicesima, quattordicesima) are
 paid and in which calendar month.
 
 Its :attr:`~WorkCalendar.entitlement` is an
-:class:`~ccnl_engine.extra_month.entitlement.models.ExtraMonthEntitlement`;
+:class:`~italian_payroll_engine.extra_month.entitlement.models.ExtraMonthEntitlement`;
 each extra month is an
-:class:`~ccnl_engine.extra_month.schedule.models.ExtraMonthSchedule`.
+:class:`~italian_payroll_engine.extra_month.schedule.models.ExtraMonthSchedule`.
 
 The standard calendar is always derived from the CCNL; a caller replaces it
 only through a
-:class:`~ccnl_engine.calendar.inputs.CalendarOverride`.
+:class:`~italian_payroll_engine.calendar.inputs.CalendarOverride`.
 """
 
 from __future__ import annotations
@@ -19,18 +19,18 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from decimal import Decimal
 
-from ccnl_engine.collection.validators import items_of_type, tuple_of
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.entitlement.models import (
+from italian_payroll_engine.collection.validators import items_of_type, tuple_of
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.entitlement.models import (
     MAX_ADDITIONAL_MONTHS,
     MIN_ADDITIONAL_MONTHS,
     ExtraMonthEntitlement,
 )
-from ccnl_engine.extra_month.schedule.models import (
+from italian_payroll_engine.extra_month.schedule.models import (
     ExtraMonthKind,
     ExtraMonthSchedule,
 )
-from ccnl_engine.validators import require_int
+from italian_payroll_engine.validators import require_int
 
 _FEATURE = "calendar"
 

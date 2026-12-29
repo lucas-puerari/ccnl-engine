@@ -11,7 +11,7 @@ from decimal import Decimal
 
 import pytest
 
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 

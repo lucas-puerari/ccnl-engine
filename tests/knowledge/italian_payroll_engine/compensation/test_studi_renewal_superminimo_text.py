@@ -11,9 +11,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.individual.rules import monthly_on
-from ccnl_engine.inputs import IndividualElement
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.individual.rules import monthly_on
+from italian_payroll_engine.inputs import IndividualElement
 
 _CCNL = "studi-professionali-confprofessioni"
 pytestmark = pytest.mark.census("studi-professionali-confprofessioni")

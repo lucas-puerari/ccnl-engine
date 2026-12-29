@@ -6,20 +6,26 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.renewal_minimum.borne.rules import with_taxed
-from ccnl_engine.compensation.renewal_minimum.borne.services import (
+from italian_payroll_engine.compensation.renewal_minimum.borne.rules import with_taxed
+from italian_payroll_engine.compensation.renewal_minimum.borne.services import (
     assessed,
     borne_by_employer,
 )
-from ccnl_engine.compensation.renewal_minimum.services import renewal_settlement
-from ccnl_engine.period.step.services import RunEvents, run_amounts, run_events
-from ccnl_engine.regime.room.rules import SubstituteRoom, shared_room
+from italian_payroll_engine.compensation.renewal_minimum.services import (
+    renewal_settlement,
+)
+from italian_payroll_engine.period.step.services import (
+    RunEvents,
+    run_amounts,
+    run_events,
+)
+from italian_payroll_engine.regime.room.rules import SubstituteRoom, shared_room
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.renewal_minimum.rules import (
+    from italian_payroll_engine.compensation.renewal_minimum.rules import (
         RenewalMinimumAssessment,
     )
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["run_renewal"]
 
@@ -31,7 +37,7 @@ def run_renewal(ctx: RunContext, events: RunEvents) -> RunEvents:
     with all of it inside, which only the contributions of the run give: the
     amounts are computed once for it, and only when some pay is taxed apart.
     When it does not hold them all the events are posted again on the room
-    each regime keeps (:mod:`~ccnl_engine.regime.room.rules`).
+    each regime keeps (:mod:`~italian_payroll_engine.regime.room.rules`).
 
     Returns:
         ``events`` with the decision on the minimo and, for an increment

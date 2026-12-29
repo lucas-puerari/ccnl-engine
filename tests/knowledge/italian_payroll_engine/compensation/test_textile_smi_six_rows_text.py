@@ -14,12 +14,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import OvertimeEvent
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.compensation import (
+from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.compensation import (
     test_textile_smi_category_rows_text as category_cases,
 )
-from tests.knowledge.ccnl_engine.federmeccanica_cases import run
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import run
 
 pytestmark = pytest.mark.census("tessile-smi")
 

@@ -15,10 +15,10 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.severance.settlement.interest.models import LateTfrInterest
-from tests.knowledge.ccnl_engine.termination.test_commercio_end_of_employment_text import (  # noqa: E501
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.severance.settlement.interest.models import LateTfrInterest
+from tests.knowledge.italian_payroll_engine.termination.test_commercio_end_of_employment_text import (  # noqa: E501
     interest,
     settled,
 )

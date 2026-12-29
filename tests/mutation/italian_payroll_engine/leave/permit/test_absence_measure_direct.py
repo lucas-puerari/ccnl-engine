@@ -3,8 +3,8 @@
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.leave.permit.models import PermitRules
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.leave.permit.models import PermitRules
 
 
 def test_two_absence_measures_are_rejected() -> None:

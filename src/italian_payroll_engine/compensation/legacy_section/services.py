@@ -5,16 +5,18 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.month.services import month_without_pay
-from ccnl_engine.compensation.change.rules import month_change
-from ccnl_engine.compensation.cohort.rules import in_service_on
-from ccnl_engine.compensation.legacy_section.rules import with_section_elements
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.absence.month.services import month_without_pay
+from italian_payroll_engine.compensation.change.rules import month_change
+from italian_payroll_engine.compensation.cohort.rules import in_service_on
+from italian_payroll_engine.compensation.legacy_section.rules import (
+    with_section_elements,
+)
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.event.facade import (
     AbsenceEvent,
     DisabilityPermitEvent,
     ExtraordinaryLeaveEvent,
@@ -27,10 +29,10 @@ from ccnl_engine.event.facade import (
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.working_time.hourly.services import hourly_terms
+from italian_payroll_engine.working_time.hourly.services import hourly_terms
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["section_element_issue", "section_issues", "section_quota_issue"]
 

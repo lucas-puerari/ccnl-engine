@@ -6,10 +6,13 @@ from types import SimpleNamespace
 
 import pytest
 
-from ccnl_engine.agreement.metadata.models import OtherSubsector
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
-from ccnl_engine.working_time.subsector.validators import check_subsector
+from italian_payroll_engine.agreement.metadata.models import OtherSubsector
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.working_time.subsector.validators import check_subsector
 
 _SOURCE = RuleProvenance(status=ProvenanceStatus.MISSING)
 _META = SimpleNamespace(

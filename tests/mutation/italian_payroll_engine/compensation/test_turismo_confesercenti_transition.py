@@ -17,14 +17,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Employment, Headcount
-from ccnl_engine.inputs import (
+from italian_payroll_engine import EmployerProfile, Employment, Headcount
+from italian_payroll_engine.inputs import (
     EarnedIncrements,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 _SINCE_2012 = SeniorityFact.since(date(2012, 3, 1), SenioritySource.PAYSLIP)
 

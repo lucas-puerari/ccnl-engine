@@ -3,13 +3,22 @@ requires = ["hatchling==1.33.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "ccnl-engine"
-version = "0.7.0"
-description = "The open, auditable second opinion for Italian payroll. CCNL gross-to-net and employer cost from versioned rules with cited sources."
+name = "italian-payroll-engine"
+version = "0.1.0"
+description = "Open-source Italian payroll engine: CCNL gross-to-net and employer cost from versioned rules with cited sources."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Lucas Puerari", email = "puerari.lucas@gmail.com" }]
-keywords = ["ccnl", "payroll", "italy", "labor", "hrm"]
+keywords = [
+    "ccnl",
+    "payroll",
+    "italy",
+    "busta paga",
+    "gross-to-net",
+    "open source",
+    "labor",
+    "hrm",
+]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -27,11 +36,11 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/lucas-puerari/ccnl-engine"
-Repository = "https://github.com/lucas-puerari/ccnl-engine"
-"Bug Tracker" = "https://github.com/lucas-puerari/ccnl-engine/issues"
-Documentation = "https://lucas-puerari.github.io/ccnl-engine/docs/"
-Releases = "https://github.com/lucas-puerari/ccnl-engine/releases"
+Homepage = "https://github.com/lucas-puerari/italian-payroll-engine"
+Repository = "https://github.com/lucas-puerari/italian-payroll-engine"
+"Bug Tracker" = "https://github.com/lucas-puerari/italian-payroll-engine/issues"
+Documentation = "https://lucas-puerari.github.io/italian-payroll-engine/docs/"
+Releases = "https://github.com/lucas-puerari/italian-payroll-engine/releases"
 
 [dependency-groups]
 docs = [
@@ -103,49 +112,49 @@ max-public-methods = 15
 # them to TYPE_CHECKING blocks, breaking model_validate and field resolution.
 # Applies to Pydantic model files and types.py (Bracket is a dataclass
 # whose field types Pydantic resolves at runtime via get_type_hints).
-"src/ccnl_engine/sector/**" = ["TC"]
-"src/ccnl_engine/agreement/**" = ["TC"]
-"src/ccnl_engine/catalog/**" = ["TC"]
-"src/ccnl_engine/amount/**" = ["TC"]
-"src/ccnl_engine/calendar/**" = ["TC"]
-"src/ccnl_engine/balance/**" = ["TC"]
-"src/ccnl_engine/default/**" = ["TC"]
-"src/ccnl_engine/period/**" = ["TC"]
-"src/ccnl_engine/run/**" = ["TC"]
-"src/ccnl_engine/year/**" = ["TC"]
-"src/ccnl_engine/assurance/**" = ["TC"]
-"src/ccnl_engine/capability/**" = ["TC"]
-"src/ccnl_engine/decision/**" = ["TC"]
-"src/ccnl_engine/limitation/**" = ["TC"]
-"src/ccnl_engine/reconciliation/**" = ["TC"]
-"src/ccnl_engine/event/**" = ["TC"]
-"src/ccnl_engine/extra_month/**" = ["TC"]
-"src/ccnl_engine/ledger/**" = ["TC"]
-"src/ccnl_engine/sickness/**" = ["TC"]
-"src/ccnl_engine/termination/**" = ["TC"]
-"src/ccnl_engine/withholding/**" = ["TC"]
-"src/ccnl_engine/family/**" = ["TC"]
-"src/ccnl_engine/irpef/**" = ["TC"]
-"src/ccnl_engine/regime/**" = ["TC"]
-"src/ccnl_engine/surtax/**" = ["TC"]
-"src/ccnl_engine/tax_credit/**" = ["TC"]
-"src/ccnl_engine/variable_pay/**" = ["TC"]
-"src/ccnl_engine/contribution/**" = ["TC"]
-"src/ccnl_engine/end_of_service/**" = ["TC"]
-"src/ccnl_engine/fund/**" = ["TC"]
-"src/ccnl_engine/pension_fund/**" = ["TC"]
-"src/ccnl_engine/severance/**" = ["TC"]
-"src/ccnl_engine/absence/**" = ["TC"]
-"src/ccnl_engine/apprenticeship/**" = ["TC"]
-"src/ccnl_engine/compensation/**" = ["TC"]
-"src/ccnl_engine/employer/**" = ["TC"]
-"src/ccnl_engine/employment/**" = ["TC"]
-"src/ccnl_engine/pay_item/**" = ["TC"]
-"src/ccnl_engine/personal_withholding/union/models.py" = ["TC"]
-"src/ccnl_engine/seniority/**" = ["TC"]
-"src/ccnl_engine/working_time/**" = ["TC"]
-"src/ccnl_engine/provenance/ruleset/models.py" = ["TC"]
-"src/ccnl_engine/types.py" = ["TC"]
+"src/italian_payroll_engine/sector/**" = ["TC"]
+"src/italian_payroll_engine/agreement/**" = ["TC"]
+"src/italian_payroll_engine/catalog/**" = ["TC"]
+"src/italian_payroll_engine/amount/**" = ["TC"]
+"src/italian_payroll_engine/calendar/**" = ["TC"]
+"src/italian_payroll_engine/balance/**" = ["TC"]
+"src/italian_payroll_engine/default/**" = ["TC"]
+"src/italian_payroll_engine/period/**" = ["TC"]
+"src/italian_payroll_engine/run/**" = ["TC"]
+"src/italian_payroll_engine/year/**" = ["TC"]
+"src/italian_payroll_engine/assurance/**" = ["TC"]
+"src/italian_payroll_engine/capability/**" = ["TC"]
+"src/italian_payroll_engine/decision/**" = ["TC"]
+"src/italian_payroll_engine/limitation/**" = ["TC"]
+"src/italian_payroll_engine/reconciliation/**" = ["TC"]
+"src/italian_payroll_engine/event/**" = ["TC"]
+"src/italian_payroll_engine/extra_month/**" = ["TC"]
+"src/italian_payroll_engine/ledger/**" = ["TC"]
+"src/italian_payroll_engine/sickness/**" = ["TC"]
+"src/italian_payroll_engine/termination/**" = ["TC"]
+"src/italian_payroll_engine/withholding/**" = ["TC"]
+"src/italian_payroll_engine/family/**" = ["TC"]
+"src/italian_payroll_engine/irpef/**" = ["TC"]
+"src/italian_payroll_engine/regime/**" = ["TC"]
+"src/italian_payroll_engine/surtax/**" = ["TC"]
+"src/italian_payroll_engine/tax_credit/**" = ["TC"]
+"src/italian_payroll_engine/variable_pay/**" = ["TC"]
+"src/italian_payroll_engine/contribution/**" = ["TC"]
+"src/italian_payroll_engine/end_of_service/**" = ["TC"]
+"src/italian_payroll_engine/fund/**" = ["TC"]
+"src/italian_payroll_engine/pension_fund/**" = ["TC"]
+"src/italian_payroll_engine/severance/**" = ["TC"]
+"src/italian_payroll_engine/absence/**" = ["TC"]
+"src/italian_payroll_engine/apprenticeship/**" = ["TC"]
+"src/italian_payroll_engine/compensation/**" = ["TC"]
+"src/italian_payroll_engine/employer/**" = ["TC"]
+"src/italian_payroll_engine/employment/**" = ["TC"]
+"src/italian_payroll_engine/pay_item/**" = ["TC"]
+"src/italian_payroll_engine/personal_withholding/union/models.py" = ["TC"]
+"src/italian_payroll_engine/seniority/**" = ["TC"]
+"src/italian_payroll_engine/working_time/**" = ["TC"]
+"src/italian_payroll_engine/provenance/ruleset/models.py" = ["TC"]
+"src/italian_payroll_engine/types.py" = ["TC"]
 
 [tool.ruff.format]
 quote-style = "double"
@@ -161,7 +170,7 @@ exclude = ["*.md"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-addopts = "--import-mode=importlib --cov=src/ccnl_engine --cov-report=term-missing --cov-report=xml --cov-fail-under=100 -q"
+addopts = "--import-mode=importlib --cov=src/italian_payroll_engine --cov-report=term-missing --cov-report=xml --cov-fail-under=100 -q"
 markers = [
     "legal_scenario: end-to-end scenario checked against an independent legal oracle",
     "census(*ccnl_ids): the CCNLs whose census rows the test verifies; '*' for a test across every CCNL",
@@ -174,7 +183,7 @@ filterwarnings = [
 # Coverage
 # ---------------------------------------------------------------------------
 [tool.coverage.run]
-source = ["src/ccnl_engine"]
+source = ["src/italian_payroll_engine"]
 branch = true
 
 [tool.coverage.report]
@@ -217,13 +226,13 @@ warn_required_dynamic_aliases = true
 # Hatchling — wheel packaging
 # ---------------------------------------------------------------------------
 [tool.hatch.build.targets.wheel]
-packages = ["src/ccnl_engine"]
+packages = ["src/italian_payroll_engine"]
 # Plain .json files are excluded from the wheel; the build hook of
 # [tool.hatch.build.hooks.custom] (scripts/distribution/build.py)
 # injects compressed .json.gz variants instead. Editable installs read .json
 # directly via the fallback path in read_bundled().
 exclude = [
-    "src/ccnl_engine/knowledge/**/*.json",
+    "src/italian_payroll_engine/knowledge/**/*.json",
 ]
 
 [tool.hatch.build.targets.sdist]
@@ -245,192 +254,192 @@ path = "scripts/distribution/build.py"
 # ---------------------------------------------------------------------------
 [tool.mutmut]
 source_paths = [
-    "src/ccnl_engine/contribution/rules.py",
-    "src/ccnl_engine/irpef/rules.py",
-    "src/ccnl_engine/irpef/deduction/rules.py",
-    "src/ccnl_engine/ledger/models.py",
-    "src/ccnl_engine/pay_item/rounding/policies.py",
-    "src/ccnl_engine/assurance/rules.py",
-    "src/ccnl_engine/capability/requirement/rules.py",
-    "src/ccnl_engine/tax_credit/trattamento_integrativo/rules.py",
-    "src/ccnl_engine/irpef/net/rules.py",
-    "src/ccnl_engine/contribution/additional_ivs/rules.py",
-    "src/ccnl_engine/contribution/minimum_base/rules.py",
-    "src/ccnl_engine/withholding/rules.py",
+    "src/italian_payroll_engine/contribution/rules.py",
+    "src/italian_payroll_engine/irpef/rules.py",
+    "src/italian_payroll_engine/irpef/deduction/rules.py",
+    "src/italian_payroll_engine/ledger/models.py",
+    "src/italian_payroll_engine/pay_item/rounding/policies.py",
+    "src/italian_payroll_engine/assurance/rules.py",
+    "src/italian_payroll_engine/capability/requirement/rules.py",
+    "src/italian_payroll_engine/tax_credit/trattamento_integrativo/rules.py",
+    "src/italian_payroll_engine/irpef/net/rules.py",
+    "src/italian_payroll_engine/contribution/additional_ivs/rules.py",
+    "src/italian_payroll_engine/contribution/minimum_base/rules.py",
+    "src/italian_payroll_engine/withholding/rules.py",
     # Event handlers that move money: overtime, night and holiday work,
     # sick pay, travel allowances, arrears and termination funds and TFR.
-    "src/ccnl_engine/working_time/handlers.py",
-    "src/ccnl_engine/working_time/category/services.py",
-    "src/ccnl_engine/period/context/agreement/category/services.py",
-    "src/ccnl_engine/sickness/pay/handlers.py",
-    "src/ccnl_engine/variable_pay/travel/handlers.py",
-    "src/ccnl_engine/variable_pay/arrears/handlers.py",
-    "src/ccnl_engine/termination/handlers.py",
+    "src/italian_payroll_engine/working_time/handlers.py",
+    "src/italian_payroll_engine/working_time/category/services.py",
+    "src/italian_payroll_engine/period/context/agreement/category/services.py",
+    "src/italian_payroll_engine/sickness/pay/handlers.py",
+    "src/italian_payroll_engine/variable_pay/travel/handlers.py",
+    "src/italian_payroll_engine/variable_pay/arrears/handlers.py",
+    "src/italian_payroll_engine/termination/handlers.py",
     # The money path of every run: pay chain and proration, contributions,
     # IRPEF, extra months and TFR.
-    "src/ccnl_engine/compensation/element/rules.py",
-    "src/ccnl_engine/compensation/element/supplement/rules.py",
-    "src/ccnl_engine/compensation/proration/rules.py",
-    "src/ccnl_engine/compensation/proration/policies.py",
-    "src/ccnl_engine/compensation/proration/results.py",
-    "src/ccnl_engine/contribution/services.py",
-    "src/ccnl_engine/irpef/taxable/services.py",
-    "src/ccnl_engine/irpef/computation/services.py",
-    "src/ccnl_engine/irpef/separate/rules.py",
-    "src/ccnl_engine/extra_month/settlement/services.py",
-    "src/ccnl_engine/extra_month/liquidation/services.py",
-    "src/ccnl_engine/extra_month/injury/rules.py",
-    "src/ccnl_engine/extra_month/offset/services.py",
-    "src/ccnl_engine/severance/revaluation/services.py",
-    "src/ccnl_engine/severance/provision/services.py",
+    "src/italian_payroll_engine/compensation/element/rules.py",
+    "src/italian_payroll_engine/compensation/element/supplement/rules.py",
+    "src/italian_payroll_engine/compensation/proration/rules.py",
+    "src/italian_payroll_engine/compensation/proration/policies.py",
+    "src/italian_payroll_engine/compensation/proration/results.py",
+    "src/italian_payroll_engine/contribution/services.py",
+    "src/italian_payroll_engine/irpef/taxable/services.py",
+    "src/italian_payroll_engine/irpef/computation/services.py",
+    "src/italian_payroll_engine/irpef/separate/rules.py",
+    "src/italian_payroll_engine/extra_month/settlement/services.py",
+    "src/italian_payroll_engine/extra_month/liquidation/services.py",
+    "src/italian_payroll_engine/extra_month/injury/rules.py",
+    "src/italian_payroll_engine/extra_month/offset/services.py",
+    "src/italian_payroll_engine/severance/revaluation/services.py",
+    "src/italian_payroll_engine/severance/provision/services.py",
     # The year-end conguaglio and the recoveries carried into the next year.
-    "src/ccnl_engine/surtax/conguaglio/rules.py",
-    "src/ccnl_engine/tax_credit/recovery/models.py",
-    "src/ccnl_engine/withholding/deferral/inputs.py",
+    "src/italian_payroll_engine/surtax/conguaglio/rules.py",
+    "src/italian_payroll_engine/tax_credit/recovery/models.py",
+    "src/italian_payroll_engine/withholding/deferral/inputs.py",
     # The end of the employment: the notice indemnity and its separate tax,
     # and the NASpI contribution of the employer.
-    "src/ccnl_engine/termination/notice/rules.py",
-    "src/ccnl_engine/termination/notice/handlers.py",
-    "src/ccnl_engine/termination/notice/deferral/rules.py",
-    "src/ccnl_engine/termination/notice/protection/rules.py",
-    "src/ccnl_engine/termination/notice/settlement/services.py",
-    "src/ccnl_engine/termination/naspi/rules.py",
-    "src/ccnl_engine/termination/naspi/services.py",
+    "src/italian_payroll_engine/termination/notice/rules.py",
+    "src/italian_payroll_engine/termination/notice/handlers.py",
+    "src/italian_payroll_engine/termination/notice/deferral/rules.py",
+    "src/italian_payroll_engine/termination/notice/protection/rules.py",
+    "src/italian_payroll_engine/termination/notice/settlement/services.py",
+    "src/italian_payroll_engine/termination/naspi/rules.py",
+    "src/italian_payroll_engine/termination/naspi/services.py",
     # The deductions from the net pay paid to third parties.
-    "src/ccnl_engine/personal_withholding/rules.py",
-    "src/ccnl_engine/personal_withholding/limit/rules.py",
-    "src/ccnl_engine/personal_withholding/services.py",
+    "src/italian_payroll_engine/personal_withholding/rules.py",
+    "src/italian_payroll_engine/personal_withholding/limit/rules.py",
+    "src/italian_payroll_engine/personal_withholding/services.py",
     # Leave: the accrual of ferie, ROL and ex festività, the leave taken and
     # the indemnity of the residual at the end of the employment.
-    "src/ccnl_engine/leave/accrual/rules.py",
-    "src/ccnl_engine/leave/services.py",
-    "src/ccnl_engine/leave/handlers.py",
-    "src/ccnl_engine/leave/settlement/services.py",
+    "src/italian_payroll_engine/leave/accrual/rules.py",
+    "src/italian_payroll_engine/leave/services.py",
+    "src/italian_payroll_engine/leave/handlers.py",
+    "src/italian_payroll_engine/leave/settlement/services.py",
     # Sickness: the INPS base, the days of an episode, the count of the
     # illnesses over their window and the issues of that count.
-    "src/ccnl_engine/sickness/base/rules.py",
-    "src/ccnl_engine/sickness/day/rules.py",
-    "src/ccnl_engine/sickness/agricultural/rules.py",
-    "src/ccnl_engine/working_time/tourism/rules.py",
-    "src/ccnl_engine/sickness/cumulation/rules.py",
-    "src/ccnl_engine/sickness/cumulation/year/rules.py",
-    "src/ccnl_engine/sickness/window/rules.py",
-    "src/ccnl_engine/sickness/variant/rules.py",
-    "src/ccnl_engine/sickness/counting/rules.py",
-    "src/ccnl_engine/sickness/cumulation/handlers.py",
+    "src/italian_payroll_engine/sickness/base/rules.py",
+    "src/italian_payroll_engine/sickness/day/rules.py",
+    "src/italian_payroll_engine/sickness/agricultural/rules.py",
+    "src/italian_payroll_engine/working_time/tourism/rules.py",
+    "src/italian_payroll_engine/sickness/cumulation/rules.py",
+    "src/italian_payroll_engine/sickness/cumulation/year/rules.py",
+    "src/italian_payroll_engine/sickness/window/rules.py",
+    "src/italian_payroll_engine/sickness/variant/rules.py",
+    "src/italian_payroll_engine/sickness/counting/rules.py",
+    "src/italian_payroll_engine/sickness/cumulation/handlers.py",
     # The INPS-insured absences: the daily base, the days and hours paid,
     # and the indemnity of maternity, paternity and parental leave.
-    "src/ccnl_engine/absence/insured/rules.py",
-    "src/ccnl_engine/absence/insured/base/rules.py",
-    "src/ccnl_engine/absence/insured/days/rules.py",
-    "src/ccnl_engine/absence/insured/hours/rules.py",
-    "src/ccnl_engine/absence/insured/paternity/rules.py",
-    "src/ccnl_engine/absence/insured/parental/rules.py",
-    "src/ccnl_engine/absence/insured/parental/hourly/rules.py",
-    "src/ccnl_engine/absence/insured/services.py",
-    "src/ccnl_engine/absence/insured/handlers.py",
-    "src/ccnl_engine/absence/insured/posting/services.py",
-    "src/ccnl_engine/absence/insured/paternity/handlers.py",
-    "src/ccnl_engine/absence/insured/parental/handlers.py",
-    "src/ccnl_engine/absence/insured/parental/hourly/handlers.py",
-    "src/ccnl_engine/absence/insured/extraordinary/handlers.py",
-    "src/ccnl_engine/absence/insured/permit/handlers.py",
-    "src/ccnl_engine/absence/insured/rest/handlers.py",
+    "src/italian_payroll_engine/absence/insured/rules.py",
+    "src/italian_payroll_engine/absence/insured/base/rules.py",
+    "src/italian_payroll_engine/absence/insured/days/rules.py",
+    "src/italian_payroll_engine/absence/insured/hours/rules.py",
+    "src/italian_payroll_engine/absence/insured/paternity/rules.py",
+    "src/italian_payroll_engine/absence/insured/parental/rules.py",
+    "src/italian_payroll_engine/absence/insured/parental/hourly/rules.py",
+    "src/italian_payroll_engine/absence/insured/services.py",
+    "src/italian_payroll_engine/absence/insured/handlers.py",
+    "src/italian_payroll_engine/absence/insured/posting/services.py",
+    "src/italian_payroll_engine/absence/insured/paternity/handlers.py",
+    "src/italian_payroll_engine/absence/insured/parental/handlers.py",
+    "src/italian_payroll_engine/absence/insured/parental/hourly/handlers.py",
+    "src/italian_payroll_engine/absence/insured/extraordinary/handlers.py",
+    "src/italian_payroll_engine/absence/insured/permit/handlers.py",
+    "src/italian_payroll_engine/absence/insured/rest/handlers.py",
     # Contractual funds and the complementary pension: the health, bilateral
     # and solidarity contributions, and the pension fund and its decisions.
-    "src/ccnl_engine/fund/assistance/policies.py",
-    "src/ccnl_engine/fund/assistance/rules.py",
-    "src/ccnl_engine/fund/contractual/policies.py",
-    "src/ccnl_engine/fund/contractual/rules.py",
-    "src/ccnl_engine/fund/health/rules.py",
-    "src/ccnl_engine/fund/health/services.py",
-    "src/ccnl_engine/fund/solidarity/services.py",
-    "src/ccnl_engine/pension_fund/conversion/services.py",
-    "src/ccnl_engine/pension_fund/decision/services.py",
-    "src/ccnl_engine/pension_fund/enrolment/rules.py",
-    "src/ccnl_engine/pension_fund/rules.py",
-    "src/ccnl_engine/pension_fund/services.py",
+    "src/italian_payroll_engine/fund/assistance/policies.py",
+    "src/italian_payroll_engine/fund/assistance/rules.py",
+    "src/italian_payroll_engine/fund/contractual/policies.py",
+    "src/italian_payroll_engine/fund/contractual/rules.py",
+    "src/italian_payroll_engine/fund/health/rules.py",
+    "src/italian_payroll_engine/fund/health/services.py",
+    "src/italian_payroll_engine/fund/solidarity/services.py",
+    "src/italian_payroll_engine/pension_fund/conversion/services.py",
+    "src/italian_payroll_engine/pension_fund/decision/services.py",
+    "src/italian_payroll_engine/pension_fund/enrolment/rules.py",
+    "src/italian_payroll_engine/pension_fund/rules.py",
+    "src/italian_payroll_engine/pension_fund/services.py",
     # The rest of the money path, entered together with the floors of the
     # modules below the minimum (baseline.json): contributions, TFR, tax
     # credits, surtaxes, withholdings, IRPEF, variable pay, extra months,
     # pay and working time.
-    "src/ccnl_engine/contribution/additional_ivs/services.py",
-    "src/ccnl_engine/contribution/apprenticeship/rules.py",
-    "src/ccnl_engine/contribution/base/other_employment/services.py",
-    "src/ccnl_engine/contribution/ceiling/services.py",
-    "src/ccnl_engine/contribution/decision/services.py",
-    "src/ccnl_engine/contribution/domestic/rules.py",
-    "src/ccnl_engine/contribution/domestic/services.py",
-    "src/ccnl_engine/contribution/enam/services.py",
-    "src/ccnl_engine/contribution/headcount/rules.py",
-    "src/ccnl_engine/contribution/minimum_base/services.py",
-    "src/ccnl_engine/contribution/naspi/rules.py",
-    "src/ccnl_engine/contribution/naspi/services.py",
-    "src/ccnl_engine/contribution/rate/rules.py",
-    "src/ccnl_engine/contribution/sick_pay_supplement/services.py",
-    "src/ccnl_engine/severance/public/services.py",
-    "src/ccnl_engine/severance/relief/services.py",
-    "src/ccnl_engine/severance/revaluation/rules.py",
-    "src/ccnl_engine/severance/services.py",
-    "src/ccnl_engine/severance/settlement/decision/services.py",
-    "src/ccnl_engine/severance/settlement/fund/services.py",
-    "src/ccnl_engine/severance/settlement/posting/services.py",
-    "src/ccnl_engine/severance/settlement/services.py",
-    "src/ccnl_engine/severance/settlement/tax/rules.py",
-    "src/ccnl_engine/tax_credit/decision/rules.py",
-    "src/ccnl_engine/tax_credit/foreign/rules.py",
-    "src/ccnl_engine/tax_credit/recovery/services.py",
-    "src/ccnl_engine/tax_credit/rules.py",
-    "src/ccnl_engine/tax_credit/somma_esente/posting/services.py",
-    "src/ccnl_engine/tax_credit/somma_esente/services.py",
-    "src/ccnl_engine/tax_credit/somma_esente/settlement/services.py",
-    "src/ccnl_engine/tax_credit/ulteriore_detrazione/plan/rules.py",
-    "src/ccnl_engine/tax_credit/ulteriore_detrazione/recovery/rules.py",
-    "src/ccnl_engine/tax_credit/ulteriore_detrazione/rules.py",
-    "src/ccnl_engine/surtax/residence/rules.py",
-    "src/ccnl_engine/surtax/rules.py",
-    "src/ccnl_engine/surtax/stage/rules.py",
-    "src/ccnl_engine/surtax/table/rules.py",
-    "src/ccnl_engine/withholding/agent/rules.py",
-    "src/ccnl_engine/withholding/agent/services.py",
-    "src/ccnl_engine/withholding/cap/services.py",
-    "src/ccnl_engine/withholding/deferral/posting/services.py",
-    "src/ccnl_engine/withholding/deferral/services.py",
-    "src/ccnl_engine/withholding/plan/services.py",
-    "src/ccnl_engine/irpef/minimum/rules.py",
-    "src/ccnl_engine/irpef/services.py",
-    "src/ccnl_engine/variable_pay/benefit/handlers.py",
-    "src/ccnl_engine/extra_month/decision/services.py",
-    "src/ccnl_engine/extra_month/progress/services.py",
-    "src/ccnl_engine/extra_month/qualification/services.py",
-    "src/ccnl_engine/extra_month/services.py",
-    "src/ccnl_engine/apprenticeship/progress/rules.py",
-    "src/ccnl_engine/compensation/element/services.py",
-    "src/ccnl_engine/seniority/age/rules.py",
-    "src/ccnl_engine/compensation/entry/rules.py",
-    "src/ccnl_engine/compensation/hourly/services.py",
-    "src/ccnl_engine/compensation/individual/rules.py",
-    "src/ccnl_engine/compensation/proration/services.py",
-    "src/ccnl_engine/compensation/provincial_element/services.py",
-    "src/ccnl_engine/compensation/raccordo/services.py",
-    "src/ccnl_engine/compensation/sunday_holiday/rules.py",
-    "src/ccnl_engine/compensation/sunday_holiday/services.py",
-    "src/ccnl_engine/compensation/renewal_minimum/rules.py",
-    "src/ccnl_engine/compensation/renewal_minimum/services.py",
-    "src/ccnl_engine/compensation/second_level/rules.py",
-    "src/ccnl_engine/compensation/board/handlers.py",
-    "src/ccnl_engine/compensation/change/rules.py",
-    "src/ccnl_engine/compensation/una_tantum/rules.py",
-    "src/ccnl_engine/working_time/hourly/policies.py",
-    "src/ccnl_engine/working_time/hourly/services.py",
-    "src/ccnl_engine/working_time/overtime/policies.py",
-    "src/ccnl_engine/working_time/overtime/week/rules.py",
-    "src/ccnl_engine/working_time/overlap/rules.py",
-    "src/ccnl_engine/working_time/subsector/rules.py",
-    "src/ccnl_engine/working_time/services.py",
-    "src/ccnl_engine/working_time/standby/handlers.py",
-    "src/ccnl_engine/working_time/supplement/policies.py",
-    "src/ccnl_engine/working_time/week/rules.py",
+    "src/italian_payroll_engine/contribution/additional_ivs/services.py",
+    "src/italian_payroll_engine/contribution/apprenticeship/rules.py",
+    "src/italian_payroll_engine/contribution/base/other_employment/services.py",
+    "src/italian_payroll_engine/contribution/ceiling/services.py",
+    "src/italian_payroll_engine/contribution/decision/services.py",
+    "src/italian_payroll_engine/contribution/domestic/rules.py",
+    "src/italian_payroll_engine/contribution/domestic/services.py",
+    "src/italian_payroll_engine/contribution/enam/services.py",
+    "src/italian_payroll_engine/contribution/headcount/rules.py",
+    "src/italian_payroll_engine/contribution/minimum_base/services.py",
+    "src/italian_payroll_engine/contribution/naspi/rules.py",
+    "src/italian_payroll_engine/contribution/naspi/services.py",
+    "src/italian_payroll_engine/contribution/rate/rules.py",
+    "src/italian_payroll_engine/contribution/sick_pay_supplement/services.py",
+    "src/italian_payroll_engine/severance/public/services.py",
+    "src/italian_payroll_engine/severance/relief/services.py",
+    "src/italian_payroll_engine/severance/revaluation/rules.py",
+    "src/italian_payroll_engine/severance/services.py",
+    "src/italian_payroll_engine/severance/settlement/decision/services.py",
+    "src/italian_payroll_engine/severance/settlement/fund/services.py",
+    "src/italian_payroll_engine/severance/settlement/posting/services.py",
+    "src/italian_payroll_engine/severance/settlement/services.py",
+    "src/italian_payroll_engine/severance/settlement/tax/rules.py",
+    "src/italian_payroll_engine/tax_credit/decision/rules.py",
+    "src/italian_payroll_engine/tax_credit/foreign/rules.py",
+    "src/italian_payroll_engine/tax_credit/recovery/services.py",
+    "src/italian_payroll_engine/tax_credit/rules.py",
+    "src/italian_payroll_engine/tax_credit/somma_esente/posting/services.py",
+    "src/italian_payroll_engine/tax_credit/somma_esente/services.py",
+    "src/italian_payroll_engine/tax_credit/somma_esente/settlement/services.py",
+    "src/italian_payroll_engine/tax_credit/ulteriore_detrazione/plan/rules.py",
+    "src/italian_payroll_engine/tax_credit/ulteriore_detrazione/recovery/rules.py",
+    "src/italian_payroll_engine/tax_credit/ulteriore_detrazione/rules.py",
+    "src/italian_payroll_engine/surtax/residence/rules.py",
+    "src/italian_payroll_engine/surtax/rules.py",
+    "src/italian_payroll_engine/surtax/stage/rules.py",
+    "src/italian_payroll_engine/surtax/table/rules.py",
+    "src/italian_payroll_engine/withholding/agent/rules.py",
+    "src/italian_payroll_engine/withholding/agent/services.py",
+    "src/italian_payroll_engine/withholding/cap/services.py",
+    "src/italian_payroll_engine/withholding/deferral/posting/services.py",
+    "src/italian_payroll_engine/withholding/deferral/services.py",
+    "src/italian_payroll_engine/withholding/plan/services.py",
+    "src/italian_payroll_engine/irpef/minimum/rules.py",
+    "src/italian_payroll_engine/irpef/services.py",
+    "src/italian_payroll_engine/variable_pay/benefit/handlers.py",
+    "src/italian_payroll_engine/extra_month/decision/services.py",
+    "src/italian_payroll_engine/extra_month/progress/services.py",
+    "src/italian_payroll_engine/extra_month/qualification/services.py",
+    "src/italian_payroll_engine/extra_month/services.py",
+    "src/italian_payroll_engine/apprenticeship/progress/rules.py",
+    "src/italian_payroll_engine/compensation/element/services.py",
+    "src/italian_payroll_engine/seniority/age/rules.py",
+    "src/italian_payroll_engine/compensation/entry/rules.py",
+    "src/italian_payroll_engine/compensation/hourly/services.py",
+    "src/italian_payroll_engine/compensation/individual/rules.py",
+    "src/italian_payroll_engine/compensation/proration/services.py",
+    "src/italian_payroll_engine/compensation/provincial_element/services.py",
+    "src/italian_payroll_engine/compensation/raccordo/services.py",
+    "src/italian_payroll_engine/compensation/sunday_holiday/rules.py",
+    "src/italian_payroll_engine/compensation/sunday_holiday/services.py",
+    "src/italian_payroll_engine/compensation/renewal_minimum/rules.py",
+    "src/italian_payroll_engine/compensation/renewal_minimum/services.py",
+    "src/italian_payroll_engine/compensation/second_level/rules.py",
+    "src/italian_payroll_engine/compensation/board/handlers.py",
+    "src/italian_payroll_engine/compensation/change/rules.py",
+    "src/italian_payroll_engine/compensation/una_tantum/rules.py",
+    "src/italian_payroll_engine/working_time/hourly/policies.py",
+    "src/italian_payroll_engine/working_time/hourly/services.py",
+    "src/italian_payroll_engine/working_time/overtime/policies.py",
+    "src/italian_payroll_engine/working_time/overtime/week/rules.py",
+    "src/italian_payroll_engine/working_time/overlap/rules.py",
+    "src/italian_payroll_engine/working_time/subsector/rules.py",
+    "src/italian_payroll_engine/working_time/services.py",
+    "src/italian_payroll_engine/working_time/standby/handlers.py",
+    "src/italian_payroll_engine/working_time/supplement/policies.py",
+    "src/italian_payroll_engine/working_time/week/rules.py",
 ]
 # The tests mutmut runs are those of tests/mutation/, the tier that mirrors
 # the mutated payroll modules; also_copy brings the full src so imports

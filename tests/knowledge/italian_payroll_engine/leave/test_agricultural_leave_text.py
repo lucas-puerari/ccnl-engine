@@ -18,14 +18,14 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     Apprentice,
     ApprenticeshipProgramme,
     DualHours,
     EmploymentPeriod,
     TerminationCause,
 )
-from tests.knowledge.ccnl_engine.employment.agri_builders import (
+from tests.knowledge.italian_payroll_engine.employment.agri_builders import (
     FLOWERS,
     agri_run,
     otd_run,

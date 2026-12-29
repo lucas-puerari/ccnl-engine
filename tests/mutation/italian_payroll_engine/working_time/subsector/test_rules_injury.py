@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.absence.insured.injury_models import InjuryRules
-from ccnl_engine.absence.insured.models import InsuredAbsenceRules
-from ccnl_engine.agreement.coverage.models import CCNLWorkRules
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.working_time.subsector.models import SubsectorRules
-from ccnl_engine.working_time.subsector.rules import with_subsector
+from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+from italian_payroll_engine.absence.insured.models import InsuredAbsenceRules
+from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.working_time.subsector.models import SubsectorRules
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
 
 _CCNL = load_ccnl("industria-turistica-federturismo")
 _WORK = _CCNL.work_rules

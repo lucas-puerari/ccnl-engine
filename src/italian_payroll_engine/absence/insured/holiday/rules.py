@@ -4,18 +4,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.sickness.holiday.category.rules import holiday_category_issue
-from ccnl_engine.sickness.holiday.rules import covered_target_holidays
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.sickness.holiday.category.rules import (
+    holiday_category_issue,
+)
+from italian_payroll_engine.sickness.holiday.rules import covered_target_holidays
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.insured.injury_models import InjuryRules
-    from ccnl_engine.absence.insured.maternity_rules import MaternityRules
-    from ccnl_engine.decision.models import CalculationIssue
-    from ccnl_engine.employer.inputs import EmployerProfile
-    from ccnl_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+    from italian_payroll_engine.absence.insured.maternity_rules import MaternityRules
+    from italian_payroll_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.employer.inputs import EmployerProfile
+    from italian_payroll_engine.employment.category.models import WorkerCategory
 
 __all__ = ["injury_holidays", "leave_holidays"]
 

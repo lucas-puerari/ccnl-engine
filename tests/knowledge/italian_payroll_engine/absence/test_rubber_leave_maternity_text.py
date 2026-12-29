@@ -11,17 +11,17 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import MaternityLeaveEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import MaternityLeaveEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     SeniorityFact,
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.year.competence.services import calculate_competence_year
-from tests.unit.ccnl_engine.builders import year_plan
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.year.competence.services import calculate_competence_year
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 

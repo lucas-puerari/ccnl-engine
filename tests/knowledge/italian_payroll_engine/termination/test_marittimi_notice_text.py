@@ -21,8 +21,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from tests.knowledge.ccnl_engine.termination.builders import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     decision,
     terminate,

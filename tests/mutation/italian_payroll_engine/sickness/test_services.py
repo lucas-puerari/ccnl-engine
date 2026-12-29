@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.sickness.services import _method
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.sickness.services import _method
 
 
 def test_a_ccnl_without_work_rules_has_no_sick_day_method() -> None:

@@ -1,7 +1,7 @@
 """Result of the minimum INPS base of a run: the reason and the base.
 
-The rule is in :mod:`~ccnl_engine.contribution.minimum_base.models`, its
-reading in :mod:`~ccnl_engine.contribution.minimum_base.rules`.
+The rule is in :mod:`~italian_payroll_engine.contribution.minimum_base.models`, its
+reading in :mod:`~italian_payroll_engine.contribution.minimum_base.rules`.
 """
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ from enum import StrEnum
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.provenance.source.models import SourceLocation
+    from italian_payroll_engine.provenance.source.models import SourceLocation
 
 __all__ = ["UNDETERMINED", "MinimumBase", "MinimumBaseReason"]
 

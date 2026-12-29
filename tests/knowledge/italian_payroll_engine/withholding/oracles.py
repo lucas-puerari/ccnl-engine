@@ -1,7 +1,7 @@
 """Independent oracle of two 2026 withholding rules the IRPEF oracle leaves out.
 
 Written from the statutory text, deliberately without importing anything from
-``ccnl_engine``; the brackets and the art. 13 formula come from the sibling
+``italian_payroll_engine``; the brackets and the art. 13 formula come from the sibling
 oracle :mod:`.irpef_2026`, written the same way.
 
 Sources:
@@ -43,7 +43,7 @@ from __future__ import annotations
 
 from decimal import ROUND_HALF_UP, Decimal
 
-from tests.knowledge.ccnl_engine.irpef.oracles import (
+from tests.knowledge.italian_payroll_engine.irpef.oracles import (
     employment_deduction,
     further_deduction,
     gross_irpef,

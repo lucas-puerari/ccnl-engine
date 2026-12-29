@@ -5,9 +5,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.sickness.owed.models import OwedSickPay
-from ccnl_engine.sickness.owed.rules import kept_share
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.owed.models import OwedSickPay
+from italian_payroll_engine.sickness.owed.rules import kept_share
 
 
 @pytest.mark.parametrize(

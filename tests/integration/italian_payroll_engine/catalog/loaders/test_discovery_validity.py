@@ -4,7 +4,7 @@ A scan of the whole bundle: every CCNL, each month of 2026 and each level at
 least once.  A run whose competence date the window of
 :attr:`ContractSummary.validity` covers must compute; a run outside it may
 compute (it reads no rule outside the window) or raise
-:class:`~ccnl_engine.MissingRuleError` on a date outside the window.  No
+:class:`~italian_payroll_engine.MissingRuleError` on a date outside the window.  No
 other outcome is admitted.  The amounts are not checked here.
 
 The worker is employed with 36 months of seniority, so the runs read the
@@ -20,7 +20,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -31,8 +31,8 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import (
     ContributableHours,
     EarnedIncrements,
     EmploymentPeriod,
@@ -41,15 +41,15 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WeeklyHours,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import (
+from tests.knowledge.italian_payroll_engine.seniority.builders import (
     pricing_category,
 )
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.catalog import ContractSummary, ValidityWindow
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.catalog import ContractSummary, ValidityWindow
 
 _ENGINE = PayrollEngine.bundled()
 _YEAR = 2026

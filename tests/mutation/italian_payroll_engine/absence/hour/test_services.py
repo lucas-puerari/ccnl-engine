@@ -13,27 +13,34 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.absence.decision.rules import absence_decision
-from ccnl_engine.absence.hour.services import HOUR_WITHOUT_CLAUSE, hour_notices
-from ccnl_engine.absence.models import AbsentHours, DailyDivisorMethod, HoursMethod
-from ccnl_engine.absence.month.models import MonthDeduction
-from ccnl_engine.absence.part_time.rules import DAY_TAKEN_AS_HORIZONTAL
-from ccnl_engine.absence.policies import (
+from italian_payroll_engine.absence.decision.rules import absence_decision
+from italian_payroll_engine.absence.hour.services import (
+    HOUR_WITHOUT_CLAUSE,
+    hour_notices,
+)
+from italian_payroll_engine.absence.models import (
+    AbsentHours,
+    DailyDivisorMethod,
+    HoursMethod,
+)
+from italian_payroll_engine.absence.month.models import MonthDeduction
+from italian_payroll_engine.absence.part_time.rules import DAY_TAKEN_AS_HORIZONTAL
+from italian_payroll_engine.absence.policies import (
     applied_rules,
     resolve_absence,
     stated_rules,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.event.facade import AbsenceEvent
-from ccnl_engine.inputs import WorkPattern
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.event.facade import AbsenceEvent
+from italian_payroll_engine.inputs import WorkPattern
+from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 _COMMERCIO = load_ccnl("commercio-confcommercio")
 _DAY = date(2026, 4, 8)

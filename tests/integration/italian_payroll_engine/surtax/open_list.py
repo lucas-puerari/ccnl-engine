@@ -12,15 +12,15 @@ from __future__ import annotations
 from functools import cache
 from typing import TYPE_CHECKING
 
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from ccnl_engine.provenance.source.rule.models import (
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
 )
-from ccnl_engine.surtax.loaders import load_surtax_rules
+from italian_payroll_engine.surtax.loaders import load_surtax_rules
 
 if TYPE_CHECKING:
-    from ccnl_engine.surtax.models import SurtaxRules
+    from italian_payroll_engine.surtax.models import SurtaxRules
 
 _CARRIED = RuleProvenance(
     status=ProvenanceStatus.ASSUMED,

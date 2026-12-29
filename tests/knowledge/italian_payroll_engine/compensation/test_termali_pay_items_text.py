@@ -32,16 +32,16 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import Employment, PayrollRun, PeriodFacts, PeriodInput
-from ccnl_engine.employment.fixed_term.inputs import NaspiExclusion
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.events import (
+from italian_payroll_engine import Employment, PayrollRun, PeriodFacts, PeriodInput
+from italian_payroll_engine.employment.fixed_term.inputs import NaspiExclusion
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.events import (
     OvertimeEvent,
     OvertimeKind,
     StudyPermitEvent,
     TravelAllowanceEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     FixedTerm,
@@ -53,15 +53,15 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.models import TravelAllowanceItem
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
-from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
-from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.models import TravelAllowanceItem
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER, ENGINE
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
 
 _CCNL = "aziende-termali-federterme"
 _DAY = date(2026, 3, 10)

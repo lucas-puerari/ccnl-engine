@@ -7,11 +7,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.hourly.models import HourlyPay
-from ccnl_engine.compensation.models import CCNLParameters
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.working_time.week.rules import with_level_divisor
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.hourly.models import HourlyPay
+from italian_payroll_engine.compensation.models import CCNLParameters
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.working_time.week.rules import with_level_divisor
 
 _ANCE = load_ccnl("edilizia-ance")
 _DAY = date(2026, 4, 1)

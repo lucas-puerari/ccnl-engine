@@ -9,20 +9,22 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.proration.hourly import HourlyBasis
-from ccnl_engine.compensation.service_percentage.policies import PercentageBasis
-from ccnl_engine.compensation.service_percentage.validators import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.proration.hourly import HourlyBasis
+from italian_payroll_engine.compensation.service_percentage.policies import (
+    PercentageBasis,
+)
+from italian_payroll_engine.compensation.service_percentage.validators import (
     BELOW_TABLE,
     INDEMNITY_ON_TABLE,
     service_percentage_issues,
 )
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.events import NoticeIndemnityEvent
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _FIPE = load_ccnl("pubblici-esercizi-fipe-angem")
 _WAITER = frozenset({"percentualista"})

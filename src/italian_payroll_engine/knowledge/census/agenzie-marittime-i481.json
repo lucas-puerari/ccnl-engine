@@ -11,7 +11,7 @@
         "section": "Art. 31"
       },
       "discriminant": "twenty_two_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -26,7 +26,7 @@
         "section": "Art. 8"
       },
       "discriminant": "apprentice_levels_3_6",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#apprenticeship",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -41,7 +41,7 @@
         "section": "Art. 4"
       },
       "discriminant": "entry_level",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#levels",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -71,7 +71,7 @@
         "section": "Art. 20"
       },
       "discriminant": "hourly_daily_divisors",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#parameters",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#parameters",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -86,7 +86,7 @@
         "section": "Art. 21"
       },
       "discriminant": "monthly_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -116,7 +116,7 @@
         "section": "Aumento retributivo"
       },
       "discriminant": "tranches_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -266,7 +266,7 @@
         "section": "Art. 5"
       },
       "discriminant": "quadri",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#levels[*].fixed_allowances",
       "calculation": "fixed_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -281,7 +281,7 @@
         "section": "Art. 25"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#parameters",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#parameters",
       "calculation": "fourteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -311,12 +311,12 @@
         "section": "Aumento retributivo"
       },
       "discriminant": "increase_5",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#parameters.health_funds",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_agenzie_marittime_cassa_mutua_text.py::test_the_amount_by_date[before-the-renewal]",
-        "tests/knowledge/ccnl_engine/fund/test_agenzie_marittime_cassa_mutua_text.py::test_the_amount_by_date[fourth-quarter-2024]"
+        "tests/knowledge/italian_payroll_engine/fund/test_agenzie_marittime_cassa_mutua_text.py::test_the_amount_by_date[before-the-renewal]",
+        "tests/knowledge/italian_payroll_engine/fund/test_agenzie_marittime_cassa_mutua_text.py::test_the_amount_by_date[fourth-quarter-2024]"
       ],
       "remediation": "Recheck the Cassa Mutua amount at the next renewal."
     },
@@ -329,11 +329,11 @@
         "section": "Aumento retributivo, Cassa mutua"
       },
       "discriminant": "monthly_26",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#parameters.health_funds",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_agenzie_marittime_cassa_mutua_text.py::test_twenty_six_euro_a_month_in_2026"
+        "tests/knowledge/italian_payroll_engine/fund/test_agenzie_marittime_cassa_mutua_text.py::test_twenty_six_euro_a_month_in_2026"
       ],
       "remediation": "Recheck the Cassa Mutua amount at the next renewal."
     },
@@ -391,7 +391,7 @@
         "section": "Art. 18"
       },
       "discriminant": "guardiani_turni_15",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.supplement_bands[NOTTURNO_GUARDIANO]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.supplement_bands[NOTTURNO_GUARDIANO]",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
@@ -406,7 +406,7 @@
         "section": "Art. 18"
       },
       "discriminant": "non_turni_25",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.supplement_bands[NOTTURNO]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.supplement_bands[NOTTURNO]",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
@@ -421,7 +421,7 @@
         "section": "Art. 18"
       },
       "discriminant": "shift_15",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_1]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_1]",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
@@ -451,11 +451,11 @@
         "section": "Art. 19"
       },
       "discriminant": "holiday_day_65",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.overtime_bands[OT_FESTIVO]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.overtime_bands[OT_FESTIVO]",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_agenzie_marittime_overtime_text.py::test_the_overtime_of_each_kind_of_day[holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_agenzie_marittime_overtime_text.py::test_the_overtime_of_each_kind_of_day[holiday]"
       ],
       "remediation": "Recheck art. 19 when the text changes."
     },
@@ -468,11 +468,11 @@
         "section": "Art. 19"
       },
       "discriminant": "holiday_night_75",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_FESTIVO]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_FESTIVO]",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_agenzie_marittime_overtime_text.py::test_the_overtime_of_each_kind_of_day[holiday-at-night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_agenzie_marittime_overtime_text.py::test_the_overtime_of_each_kind_of_day[holiday-at-night]"
       ],
       "remediation": "Recheck art. 19 when the text changes."
     },
@@ -485,11 +485,11 @@
         "section": "Art. 19"
       },
       "discriminant": "weekday_day_25",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_agenzie_marittime_overtime_text.py::test_the_overtime_of_each_kind_of_day[day]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_agenzie_marittime_overtime_text.py::test_the_overtime_of_each_kind_of_day[day]"
       ],
       "remediation": "Recheck art. 19 when the text changes."
     },
@@ -502,11 +502,11 @@
         "section": "Art. 19"
       },
       "discriminant": "weekday_night_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO]",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_agenzie_marittime_overtime_text.py::test_the_overtime_of_each_kind_of_day[night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_agenzie_marittime_overtime_text.py::test_the_overtime_of_each_kind_of_day[night]"
       ],
       "remediation": "Recheck art. 19 when the text changes."
     },
@@ -819,7 +819,7 @@
         "section": "Art. 23"
       },
       "discriminant": "biennial_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
@@ -849,7 +849,7 @@
         "section": "Art. 32"
       },
       "discriminant": "over_seven_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.sickness_rules.cumulation.bands[1]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.sickness_rules.cumulation.bands[1]",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -864,7 +864,7 @@
         "section": "Art. 32"
       },
       "discriminant": "rolling_eighteen_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.sickness_rules.cumulation.bands[*].window_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.sickness_rules.cumulation.bands[*].window_months",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -894,7 +894,7 @@
         "section": "Art. 32"
       },
       "discriminant": "up_to_seven_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.sickness_rules.cumulation.bands[0]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.sickness_rules.cumulation.bands[0]",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -909,14 +909,14 @@
         "section": "Art. 17"
       },
       "discriminant": "coincident_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_marittime_sunday_holiday_text.py::test_a_holiday_on_sunday_or_saturday_pays_a_22nd[easter-and-saturday]",
-        "tests/knowledge/ccnl_engine/compensation/test_marittime_sunday_holiday_text.py::test_a_holiday_on_sunday_or_saturday_pays_a_22nd[fourth-october]",
-        "tests/knowledge/ccnl_engine/compensation/test_marittime_sunday_holiday_text.py::test_a_holiday_on_sunday_or_saturday_pays_a_22nd[november]",
-        "tests/knowledge/ccnl_engine/compensation/test_marittime_sunday_holiday_text.py::test_a_holiday_on_sunday_or_saturday_pays_a_22nd[santo-stefano]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_marittime_sunday_holiday_text.py::test_a_holiday_on_sunday_or_saturday_pays_a_22nd[easter-and-saturday]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_marittime_sunday_holiday_text.py::test_a_holiday_on_sunday_or_saturday_pays_a_22nd[fourth-october]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_marittime_sunday_holiday_text.py::test_a_holiday_on_sunday_or_saturday_pays_a_22nd[november]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_marittime_sunday_holiday_text.py::test_a_holiday_on_sunday_or_saturday_pays_a_22nd[santo-stefano]"
       ],
       "remediation": "Recheck art. 17 at the next renewal; on_rest_day stays false because the clause pays nothing on the compensatory rest day."
     },
@@ -929,7 +929,7 @@
         "section": "Art. 18"
       },
       "discriminant": "holiday_normal_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_5]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_5]",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -989,7 +989,7 @@
         "section": "Art. 18"
       },
       "discriminant": "sunday_day_20",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_3]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_3]",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -1004,7 +1004,7 @@
         "section": "Art. 18"
       },
       "discriminant": "sunday_night_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY_COMPENSATORY_REST_4]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY_COMPENSATORY_REST_4]",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -1019,7 +1019,7 @@
         "section": "Art. 40"
       },
       "discriminant": "impiegati_five_to_ten",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -1034,7 +1034,7 @@
         "section": "Art. 40"
       },
       "discriminant": "impiegati_over_ten",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -1049,7 +1049,7 @@
         "section": "Art. 40"
       },
       "discriminant": "impiegati_upto_five",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -1064,12 +1064,12 @@
         "section": "Art. 40"
       },
       "discriminant": "non_impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_maritime_agencies.py::test_non_clerical_staff_count_working_days_from_monday[6-last0]",
-        "tests/mutation/ccnl_engine/termination/notice/test_maritime_agencies.py::test_non_clerical_staff_count_working_days_from_monday[5-last1]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_maritime_agencies.py::test_non_clerical_staff_count_working_days_from_monday[6-last0]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_maritime_agencies.py::test_non_clerical_staff_count_working_days_from_monday[5-last1]"
       ],
       "remediation": "Recheck six working days from Monday if Art. 40 changes."
     },
@@ -1082,7 +1082,7 @@
         "section": "Art. 40 nota"
       },
       "discriminant": "pre_2004",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.notice.bands[*].hired_until",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.notice.bands[*].hired_until",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -1112,7 +1112,7 @@
         "section": "Art. 40"
       },
       "discriminant": "resignation_half",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.notice.bands[*].causes",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.notice.bands[*].causes",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -1187,7 +1187,7 @@
         "section": "Art. 24"
       },
       "discriminant": "accrual_more_than_15_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#parameters.accrual_rule",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -1202,7 +1202,7 @@
         "section": "Art. 24"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#parameters",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#parameters",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -1247,7 +1247,7 @@
         "section": "Art. 38"
       },
       "discriminant": "per_diem_22",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.travel_allowance",
       "calculation": "travel_allowance",
       "state": "unverified",
       "scenarios": [],

@@ -25,17 +25,17 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.seasonal.rules import SEASONAL_SUPPLEMENT
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.seasonal.rules import SEASONAL_SUPPLEMENT
+from italian_payroll_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     FixedTerm,
     NaspiExclusion,
     WorkerCategory,
 )
-from ccnl_engine.ledger.models import AccountKind
-from tests.knowledge.ccnl_engine.federturismo_cases import CCNL, run
+from italian_payroll_engine.ledger.models import AccountKind
+from tests.knowledge.italian_payroll_engine.federturismo_cases import CCNL, run
 
 pytestmark = pytest.mark.census("industria-turistica-federturismo")
 

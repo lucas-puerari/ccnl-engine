@@ -12,20 +12,22 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.fund.health.alternative.pay.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.fund.health.alternative.pay.rules import (
     element_code,
     with_fund_elements,
 )
-from tests.knowledge.ccnl_engine.fund import test_commercio_omitted_fund_text as text
+from tests.knowledge.italian_payroll_engine.fund import (
+    test_commercio_omitted_fund_text as text,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.models import Allowance
-    from ccnl_engine.employment.inputs import Contract
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.models import Allowance
+    from italian_payroll_engine.employment.inputs import Contract
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 pytestmark = pytest.mark.census("commercio-confcommercio")
 

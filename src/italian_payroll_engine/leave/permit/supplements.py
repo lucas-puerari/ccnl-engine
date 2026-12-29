@@ -7,7 +7,7 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
 
 __all__ = ["PermitExtraHours", "PermitRaise"]
 
@@ -52,7 +52,7 @@ class PermitExtraHours(BaseModel):
     (Federmeccanica art. 5: the hour of the sottosettori of 1979, for the
     workers in service at 31 December 2012).  ``paid_with_thirteenth``
     hours are not leave: the run paying the thirteenth pays them in money
-    (:mod:`~ccnl_engine.leave.permit.monetised`).
+    (:mod:`~italian_payroll_engine.leave.permit.monetised`).
     Dates bound the competence month, with an exclusive end.
     """
 

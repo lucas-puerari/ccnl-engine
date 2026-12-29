@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from datetime import date
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.pension_fund.enrolment.service.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.pension_fund.enrolment.service.rules import (
     first_due_month,
     month_number,
 )

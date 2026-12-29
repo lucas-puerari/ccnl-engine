@@ -8,10 +8,10 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import WorkerCategory
-from ccnl_engine.sickness.indemnity.loaders import load_sick_pay_rates
-from tests.mutation.ccnl_engine.compensation.hourly.test_absence_accrual import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
+from tests.mutation.italian_payroll_engine.compensation.hourly.test_absence_accrual import (  # noqa: E501
     _CNA,
     _march,
     _sickness,

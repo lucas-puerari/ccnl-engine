@@ -18,32 +18,36 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.inputs import NoPensionFund, TfrFundBalance
-from ccnl_engine.period.context.request.services import build_context
-from ccnl_engine.period.repositories import (
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.inputs import NoPensionFund, TfrFundBalance
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.repositories import (
     BundledKnowledgeRepository,
 )
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import bundled_policies, calculate_period
-from ccnl_engine.run.models import PayrollRun, RunKind
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.severance.revaluation.rules import YEAR_END, TfrRevaluation, revalue
-from ccnl_engine.severance.revaluation.services import (
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, calculate_period
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.severance.revaluation.rules import (
+    YEAR_END,
+    TfrRevaluation,
+    revalue,
+)
+from italian_payroll_engine.severance.revaluation.services import (
     run_tfr_revaluation,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.sector.models import YearRules
-    from ccnl_engine.severance.revaluation.models import TfrRevaluationRules
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.sector.models import YearRules
+    from italian_payroll_engine.severance.revaluation.models import TfrRevaluationRules
 
 _FUND = TfrFundBalance(2025, Decimal("10000.00"))
 _HIRED_2020 = EmploymentPeriod(date(2020, 1, 1))

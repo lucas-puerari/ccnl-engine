@@ -21,12 +21,12 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.personal_withholding.inputs import PersonalWithholdingKind
-from ccnl_engine.personal_withholding.limit.rules import SET_OFF
-from ccnl_engine.personal_withholding.rules import Withheld
+from italian_payroll_engine.personal_withholding.inputs import PersonalWithholdingKind
+from italian_payroll_engine.personal_withholding.limit.rules import SET_OFF
+from italian_payroll_engine.personal_withholding.rules import Withheld
 
 if TYPE_CHECKING:
-    from ccnl_engine.personal_withholding.inputs import PersonalWithholding
+    from italian_payroll_engine.personal_withholding.inputs import PersonalWithholding
 
 __all__ = ["advance_withheld", "is_advance", "settled_whole"]
 

@@ -9,7 +9,7 @@ from functools import lru_cache
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
+    from italian_payroll_engine.extra_month.schedule.models import ExtraMonthSchedule
 
 __all__ = ["PlanAccrualDays", "absence_days", "twenty_sixths", "week_days"]
 

@@ -6,9 +6,13 @@ from dataclasses import dataclass
 from datetime import date
 from itertools import pairwise
 
-from ccnl_engine.collection.validators import items_of_type, tuple_of
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import require_date, require_instance, require_str
+from italian_payroll_engine.collection.validators import items_of_type, tuple_of
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import (
+    require_date,
+    require_instance,
+    require_str,
+)
 
 __all__ = ["FEATURE", "HigherDuties", "check_higher_duties"]
 
@@ -26,7 +30,7 @@ class HigherDuties:
     pari alla differenza fra la retribuzione di fatto percepita e quella
     minima del predetto livello superiore").  A promotion, or the higher
     level acquired by the time spent on its duties, is an
-    :class:`~ccnl_engine.employment.change.inputs.EmploymentChange` instead.
+    :class:`~italian_payroll_engine.employment.change.inputs.EmploymentChange` instead.
 
     Attributes:
         level_code: Level of the duties, above that of the contract.

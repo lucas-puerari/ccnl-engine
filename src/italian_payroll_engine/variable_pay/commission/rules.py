@@ -7,9 +7,9 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.event.facade import (
     GenderViolenceLeaveEvent,
     LeaveTakenEvent,
     MaternityLeaveEvent,
@@ -17,23 +17,23 @@ from ccnl_engine.event.facade import (
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.variable_pay.commission.window.rules import (
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.variable_pay.commission.window.rules import (
     Window,
     commission_worker,
     reads_average_only,
     role_leave_average,
     window_amount,
 )
-from ccnl_engine.variable_pay.day_off.rules import day_off_pay
+from italian_payroll_engine.variable_pay.day_off.rules import day_off_pay
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = [
     "COMMISSION_AVERAGE",

@@ -8,8 +8,8 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.compensation.individual.inputs import IndividualElement
-from ccnl_engine.events import (
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+from italian_payroll_engine.events import (
     HolidayWorkEvent,
     HolidayWorkKind,
     NightShiftEvent,
@@ -18,13 +18,13 @@ from ccnl_engine.events import (
     ShiftKind,
     ShiftWorkEvent,
 )
-from ccnl_engine.inputs import Weekday
-from ccnl_engine.leave.inputs import LeaveTakenEvent
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from italian_payroll_engine.inputs import Weekday
+from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 _ID = "gomma-plastica-federazione-gomma-plastica"

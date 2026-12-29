@@ -12,16 +12,16 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import (
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import (
     CalendarOverride,
     CalendarOverrideReason,
     CurrentYearTaxFacts,
     PaymentId,
     WorkCalendar,
 )
-from tests.knowledge.ccnl_engine.builders_configuration import (
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
     HIRED,
     commercio_l4,
     year,

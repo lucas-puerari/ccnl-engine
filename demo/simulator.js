@@ -699,7 +699,7 @@ function downloadResult() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `ccnl-engine-${_lastResult.ccnl_id}-${_lastResult.year}.json`;
+  a.download = `italian-payroll-engine-${_lastResult.ccnl_id}-${_lastResult.year}.json`;
   document.body.appendChild(a);
   a.click();
   setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);

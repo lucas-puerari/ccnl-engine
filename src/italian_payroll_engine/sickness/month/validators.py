@@ -19,10 +19,10 @@ sick days to deduct from, so it has no such mismatch.
 
 Beside a sickness the days of another suspension, or of an unpaid absence at
 the CCNL quota, are not worked.  A leave without employer pay takes the rest
-of such a month (:mod:`ccnl_engine.absence.month.room.services`); a strike or
+of such a month (:mod:`italian_payroll_engine.absence.month.room.services`); a strike or
 a leave the employer pays does not, and the pay left is the same mismatch.
 
-An unpaid :class:`~ccnl_engine.event.facade.AbsenceEvent` on a sick
+An unpaid :class:`~italian_payroll_engine.event.facade.AbsenceEvent` on a sick
 day counts the day twice and is rejected.  On other days of the month it is
 deducted at the rate of the caller, or at a quota the sickness of the CCNL
 divides otherwise (Lavoro domestico): the two do not add up to the month on
@@ -36,21 +36,21 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.proration.rules import payable_days
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.compensation.proration.rules import payable_days
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.facade import AbsenceEvent
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.facade import AbsenceEvent
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from ccnl_engine.event.facade import WorkEvent
-    from ccnl_engine.sickness.term.rules import (
+    from italian_payroll_engine.event.facade import WorkEvent
+    from italian_payroll_engine.sickness.term.rules import (
         DailyQuota,
         SicknessTerms,
     )

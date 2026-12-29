@@ -15,7 +15,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -24,8 +24,8 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.compensation.allowance.models import Allowance
-from ccnl_engine.inputs import (
+from italian_payroll_engine.compensation.allowance.models import Allowance
+from italian_payroll_engine.inputs import (
     ContributableHours,
     IndividualElement,
     Permanent,

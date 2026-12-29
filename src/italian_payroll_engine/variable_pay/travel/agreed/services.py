@@ -20,11 +20,11 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.variable_pay.day_off.rules import day_off_pay
-from ccnl_engine.variable_pay.travel.agreed.rules import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.variable_pay.day_off.rules import day_off_pay
+from italian_payroll_engine.variable_pay.travel.agreed.rules import (
     clause_of,
     monthly_pay_share,
     with_diaria_pay,
@@ -33,10 +33,10 @@ from ccnl_engine.variable_pay.travel.agreed.rules import (
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = [
     "absence_pay",

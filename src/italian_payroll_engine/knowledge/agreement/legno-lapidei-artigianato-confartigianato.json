@@ -857,7 +857,7 @@
         ],
         "findings": [
           "Temporary higher duties earn the salary of the higher grade for the duration of the assignment; at wood level D, ten higher-grade working days of March 2026 add EUR 36.50 to base salary. The month_segments input already supports this.",
-          "Checked: tests/knowledge/ccnl_engine/compensation/test_wood_stone_higher_duties_text.py::test_wood_higher_duties_for_ten_working_days."
+          "Checked: tests/knowledge/italian_payroll_engine/compensation/test_wood_stone_higher_duties_text.py::test_wood_higher_duties_for_ten_working_days."
         ],
         "outcome": "confirmed"
       },
@@ -2596,10 +2596,10 @@
           "census.entry_pay_legno_art22_trainee",
           "census.entry_pay_legno_reinsertion_2018",
           "census.health_fund_sanarti_unstated",
-          "tests/knowledge/ccnl_engine/leave/test_wood_stone_ferie_text.py",
-          "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py",
-          "tests/knowledge/ccnl_engine/absence/test_wood_stone_suspension_text.py",
-          "tests/knowledge/ccnl_engine/personal_withholding/test_wood_stone_fine_text.py"
+          "tests/knowledge/italian_payroll_engine/leave/test_wood_stone_ferie_text.py",
+          "tests/knowledge/italian_payroll_engine/leave/test_wood_stone_termination_text.py",
+          "tests/knowledge/italian_payroll_engine/absence/test_wood_stone_suspension_text.py",
+          "tests/knowledge/italian_payroll_engine/personal_withholding/test_wood_stone_fine_text.py"
         ]
       },
       {
@@ -2620,10 +2620,10 @@
           "The overtime tier and permit fraction boundaries are paid as written; clock boundaries and scheduled rest are caller facts; the recall return deadline concerns job retention."
         ],
         "checked": [
-          "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json",
-          "src/ccnl_engine/knowledge/census/legno-lapidei-artigianato-confartigianato.json",
-          "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py",
-          "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py"
+          "src/italian_payroll_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json",
+          "src/italian_payroll_engine/knowledge/census/legno-lapidei-artigianato-confartigianato.json",
+          "tests/knowledge/italian_payroll_engine/leave/test_wood_stone_permits_text.py",
+          "tests/knowledge/italian_payroll_engine/working_time/test_wood_stone_premiums_text.py"
         ]
       },
       {
@@ -2648,12 +2648,12 @@
           "The ROL bank election cannot be represented, so both affected census rows disclose the January cash exposure. Job preservation windows are distinct from the sickness payment bands. Caller choices for notice, weekly rest and pension election are distinguished."
         ],
         "checked": [
-          "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json",
-          "src/ccnl_engine/knowledge/census/legno-lapidei-artigianato-confartigianato.json",
-          "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py",
-          "tests/knowledge/ccnl_engine/termination/test_wood_stone_just_cause_text.py",
-          "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py",
-          "tests/knowledge/ccnl_engine/pension_fund/test_wood_stone_fonte_text.py"
+          "src/italian_payroll_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json",
+          "src/italian_payroll_engine/knowledge/census/legno-lapidei-artigianato-confartigianato.json",
+          "tests/knowledge/italian_payroll_engine/leave/test_wood_stone_permits_text.py",
+          "tests/knowledge/italian_payroll_engine/termination/test_wood_stone_just_cause_text.py",
+          "tests/knowledge/italian_payroll_engine/sickness/test_wood_stone_categories_text.py",
+          "tests/knowledge/italian_payroll_engine/pension_fund/test_wood_stone_fonte_text.py"
         ]
       },
       {
@@ -2682,13 +2682,13 @@
           "Notice boundaries, hourly absences and indirect accrual are exercised. Historical TFR and union delegation had completed cases. Firm activities, certification and leave approval are caller facts; the engine does not authenticate evidence."
         ],
         "checked": [
-          "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json",
-          "src/ccnl_engine/knowledge/census/legno-lapidei-artigianato-confartigianato.json",
-          "tests/knowledge/ccnl_engine/absence/test_wood_stone_unpaid_text.py",
-          "tests/knowledge/ccnl_engine/absence/test_wood_stone_violence_text.py",
-          "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py",
-          "tests/knowledge/ccnl_engine/termination/test_wood_stone_notice_text.py",
-          "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py"
+          "src/italian_payroll_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json",
+          "src/italian_payroll_engine/knowledge/census/legno-lapidei-artigianato-confartigianato.json",
+          "tests/knowledge/italian_payroll_engine/absence/test_wood_stone_unpaid_text.py",
+          "tests/knowledge/italian_payroll_engine/absence/test_wood_stone_violence_text.py",
+          "tests/knowledge/italian_payroll_engine/leave/test_wood_stone_unpaid_leave_text.py",
+          "tests/knowledge/italian_payroll_engine/termination/test_wood_stone_notice_text.py",
+          "tests/knowledge/italian_payroll_engine/variable_pay/test_wood_stone_travel_text.py"
         ]
       },
       {
@@ -2709,11 +2709,11 @@
           "Ordinary Saturday has an 8% wood premium for at most four hours; stone has no corresponding premium. An excess ordinary event is rejected for separate classification. Multiperiod scheduling needs a regional or territorial agreement but does not itself alter monthly pay."
         ],
         "checked": [
-          "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json",
-          "src/ccnl_engine/knowledge/census/legno-lapidei-artigianato-confartigianato.json",
-          "src/ccnl_engine/working_time/supplement/models.py",
-          "src/ccnl_engine/working_time/supplement/policies.py",
-          "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py"
+          "src/italian_payroll_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json",
+          "src/italian_payroll_engine/knowledge/census/legno-lapidei-artigianato-confartigianato.json",
+          "src/italian_payroll_engine/working_time/supplement/models.py",
+          "src/italian_payroll_engine/working_time/supplement/policies.py",
+          "tests/knowledge/italian_payroll_engine/working_time/test_wood_stone_premiums_text.py"
         ]
       },
       {
@@ -11093,7 +11093,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "115f46628722d44b0a74900f03611fc50255767df261b07116ed09be88ad4f40",
+    "source_hash": "8c904831a96b4ee6eda3c23705727e7b131f27e7f4418986ef901c6e104da122",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

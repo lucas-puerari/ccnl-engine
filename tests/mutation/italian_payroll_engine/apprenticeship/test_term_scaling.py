@@ -8,9 +8,9 @@ from month 30 (30 x 36 // 30 = 36).
 
 import pytest
 
-from ccnl_engine.apprenticeship.period import period_index
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.inputs import Apprentice
+from italian_payroll_engine.apprenticeship.period import period_index
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.inputs import Apprentice
 
 _CCNL = load_ccnl("multiservizi-anip")
 

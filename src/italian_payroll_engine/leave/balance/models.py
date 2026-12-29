@@ -1,13 +1,13 @@
 """Balances of paid leave carried across runs and years.
 
-Each bucket of leave (:class:`~ccnl_engine.leave.types.LeaveBucket`) has one
+Each bucket of leave (:class:`~italian_payroll_engine.leave.types.LeaveBucket`) has one
 :class:`LeaveBalance` per year of accrual: the days or hours accrued, taken
 and paid.  Both are kept in twelfths (the accrual is the yearly entitlement
 of each month credited, summed) so that ten months of 26 days are exactly
 260 twelfths: the residual is divided by twelve and rounded only when it is
 paid.  The :class:`LeaveAccount` of the employment
 lives in the competence state
-(:class:`~ccnl_engine.balance.competence.models.EmploymentAccrualState`),
+(:class:`~italian_payroll_engine.balance.competence.models.EmploymentAccrualState`),
 carried unchanged across tax years.
 """
 
@@ -17,12 +17,12 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import final
 
-from ccnl_engine.amount.policies import in_engine_context
-from ccnl_engine.collection.validators import items_of_type, tuple_of
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.leave.hours.rules import hours_credited, hours_left
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.validators import (
+from italian_payroll_engine.amount.policies import in_engine_context
+from italian_payroll_engine.collection.validators import items_of_type, tuple_of
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.leave.hours.rules import hours_credited, hours_left
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.validators import (
     parse_enum,
     require_bool,
     require_decimal,

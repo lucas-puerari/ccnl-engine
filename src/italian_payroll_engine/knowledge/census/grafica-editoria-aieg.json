@@ -26,11 +26,11 @@
         "section": "Parte terza art. 6"
       },
       "discriminant": "impiegati_27_days",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.leave_rules.default_annual_days",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.leave_rules.default_annual_days",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.leave_rules.default_annual_days — 27 (six-day week); 22.5 for five-day week. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg annual_leave_impiegati_27_days scenario asserting the signed value."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.leave_rules.default_annual_days — 27 (six-day week); 22.5 for five-day week. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg annual_leave_impiegati_27_days scenario asserting the signed value."
     },
     {
       "id": "annual_leave_operai_27_days",
@@ -41,11 +41,11 @@
         "section": "Parte seconda art. 6"
       },
       "discriminant": "operai_27_days",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.leave_rules.default_annual_days",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.leave_rules.default_annual_days",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.leave_rules.default_annual_days — 27 (six-day week); 22.5 for five-day week. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg annual_leave_operai_27_days scenario asserting the signed value."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.leave_rules.default_annual_days — 27 (six-day week); 22.5 for five-day week. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg annual_leave_operai_27_days scenario asserting the signed value."
     },
     {
       "id": "annual_leave_periodicals_extra_rol",
@@ -161,11 +161,11 @@
         "section": "Art. 26 e tipologia 2"
       },
       "discriminant": "grafici_biennial",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:apprenticeship[1].periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:apprenticeship[1].periods",
       "calculation": "apprenticeship",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:apprenticeship[1].periods — six four-month bands, 70–95%. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg apprenticeship_grafici_biennial scenario asserting the signed value."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:apprenticeship[1].periods — six four-month bands, 70–95%. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg apprenticeship_grafici_biennial scenario asserting the signed value."
     },
     {
       "id": "apprenticeship_grafici_triennial",
@@ -176,11 +176,11 @@
         "section": "Art. 26 e tipologia 2"
       },
       "discriminant": "grafici_triennial",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:apprenticeship[0].periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:apprenticeship[0].periods",
       "calculation": "apprenticeship",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:apprenticeship[0].periods — six six-month bands, 70–95%. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg apprenticeship_grafici_triennial scenario asserting the signed value."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:apprenticeship[0].periods — six six-month bands, 70–95%. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg apprenticeship_grafici_triennial scenario asserting the signed value."
     },
     {
       "id": "apprenticeship_type1_yearly",
@@ -221,12 +221,12 @@
         "section": "Allegato 1"
       },
       "discriminant": "contingency_editori",
-      "rule": "src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json#levels[ED*]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json#levels[ED*]",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_grafica_editori_levels_text.py::test_level_2_in_march_2026_before_the_last_increment",
-        "tests/knowledge/ccnl_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_grafica_editori_levels_text.py::test_level_2_in_march_2026_before_the_last_increment",
+        "tests/knowledge/italian_payroll_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-2]"
       ],
       "remediation": "Recheck the editori tables at the next renewal."
     },
@@ -239,11 +239,11 @@
         "section": "Allegato 1"
       },
       "discriminant": "contingency_grafici",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:levels[*].base_salary.periods[*].provenance.location",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:levels[*].base_salary.periods[*].provenance.location",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:levels[*].base_salary.periods[*].provenance.location — 2026 composite salary provenance includes the per-level contingency amounts. Contingency is embedded in gross base_salary, not a separate payslip element; add a component-specific test. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg base_salary_contingency_grafici scenario asserting the signed value."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:levels[*].base_salary.periods[*].provenance.location — 2026 composite salary provenance includes the per-level contingency amounts. Contingency is embedded in gross base_salary, not a separate payslip element; add a component-specific test. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg base_salary_contingency_grafici scenario asserting the signed value."
     },
     {
       "id": "base_salary_editori_2021_2022",
@@ -269,12 +269,12 @@
         "section": "Parte quinta bis tabella"
       },
       "discriminant": "editori_contingency_edr",
-      "rule": "src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json#levels[ED*]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json#levels[ED*]",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_grafica_editori_levels_text.py::test_level_2_in_march_2026_before_the_last_increment",
-        "tests/knowledge/ccnl_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_grafica_editori_levels_text.py::test_level_2_in_march_2026_before_the_last_increment",
+        "tests/knowledge/italian_payroll_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-2]"
       ],
       "remediation": "Recheck the editori tables at the next renewal."
     },
@@ -287,20 +287,20 @@
         "section": "Misura e decorrenza dell’incremento editori"
       },
       "discriminant": "editori_tem_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json#levels[ED*]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json#levels[ED*]",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_grafica_editori_levels_text.py::test_level_2_in_march_2026_before_the_last_increment",
-        "tests/knowledge/ccnl_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-1]",
-        "tests/knowledge/ccnl_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-2]",
-        "tests/knowledge/ccnl_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-3]",
-        "tests/knowledge/ccnl_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-4]",
-        "tests/knowledge/ccnl_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-5]",
-        "tests/knowledge/ccnl_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-6]",
-        "tests/knowledge/ccnl_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-7]",
-        "tests/knowledge/ccnl_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-8]",
-        "tests/knowledge/ccnl_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[q]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_grafica_editori_levels_text.py::test_level_2_in_march_2026_before_the_last_increment",
+        "tests/knowledge/italian_payroll_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-8]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[q]"
       ],
       "remediation": "Recheck the editori tables at the next renewal."
     },
@@ -313,11 +313,11 @@
         "section": "Parte settima art. 1"
       },
       "discriminant": "edr_10_33",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:levels[*].base_salary.periods[*].provenance.transformation",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:levels[*].base_salary.periods[*].provenance.transformation",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:levels[*].base_salary.periods[*].provenance.transformation — 2026 composite salaries include EDR €10.33. EDR is embedded rather than independently calculated; add a component-specific test. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg base_salary_edr_10_33 scenario asserting the signed value."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:levels[*].base_salary.periods[*].provenance.transformation — 2026 composite salaries include EDR €10.33. EDR is embedded rather than independently calculated; add a component-specific test. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg base_salary_edr_10_33 scenario asserting the signed value."
     },
     {
       "id": "base_salary_grafici_2021_2022",
@@ -343,11 +343,11 @@
         "section": "Misura e decorrenza dell’incremento grafici"
       },
       "discriminant": "grafici_tem_2026",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:levels[B3].base_salary.periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:levels[B3].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:levels[B3].base_salary.periods — 2074.84 (Oct 2025) → 2126.84 (July 2026), +€52; other grafici levels are also dated. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg base_salary_grafici_tem_2026 scenario asserting the signed value."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:levels[B3].base_salary.periods — 2074.84 (Oct 2025) → 2126.84 (July 2026), +€52; other grafici levels are also dated. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg base_salary_grafici_tem_2026 scenario asserting the signed value."
     },
     {
       "id": "base_salary_impiegati_hourly_divisors",
@@ -358,12 +358,12 @@
         "section": "Parte terza art. 3"
       },
       "discriminant": "impiegati_hourly_divisors",
-      "rule": "src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json#work_rules.time_supplements.week_divisors",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json#work_rules.time_supplements.week_divisors",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_grafica_hourly_divisor_text.py::test_the_hourly_quota_of_the_category[impiegato-170]",
-        "tests/knowledge/ccnl_engine/working_time/test_grafica_hourly_divisor_text.py::test_the_night_shift_week_of_the_impiegati[impiegato-156]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_grafica_hourly_divisor_text.py::test_the_hourly_quota_of_the_category[impiegato-170]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_grafica_hourly_divisor_text.py::test_the_night_shift_week_of_the_impiegati[impiegato-156]"
       ],
       "remediation": "Recheck Parte terza art. 3 at the next renewal."
     },
@@ -376,11 +376,11 @@
         "section": "Parte seconda art. 3"
       },
       "discriminant": "operai_hourly_divisor_173",
-      "rule": "src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json#parameters.hourly_divisor",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_grafica_hourly_divisor_text.py::test_the_hourly_quota_of_the_category[operaio-173]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_grafica_hourly_divisor_text.py::test_the_hourly_quota_of_the_category[operaio-173]"
       ],
       "remediation": "Recheck Parte seconda art. 3 (p. 84) at the next renewal."
     },
@@ -588,11 +588,11 @@
         "section": "Parte seconda art. 8"
       },
       "discriminant": "legacy_200_hours",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.raccordo_element.provenance.transformation",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.raccordo_element.provenance.transformation",
       "calculation": "erc",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.raccordo_element.provenance.transformation — ERC amount supplied by employment fact; bundle documents the legacy 27 hours / 4/26 snapshot. Add a CCNL-specific test deriving the snapshot; supplied ERC is not computed from historical pay. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg erc_legacy_200_hours scenario asserting the signed value."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.raccordo_element.provenance.transformation — ERC amount supplied by employment fact; bundle documents the legacy 27 hours / 4/26 snapshot. Add a CCNL-specific test deriving the snapshot; supplied ERC is not computed from historical pay. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg erc_legacy_200_hours scenario asserting the signed value."
     },
     {
       "id": "erc_legacy_30_26",
@@ -603,11 +603,11 @@
         "section": "Parte terza art. 8"
       },
       "discriminant": "legacy_30_26",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.raccordo_element.provenance.transformation",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.raccordo_element.provenance.transformation",
       "calculation": "erc",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.raccordo_element.provenance.transformation — ERC amount supplied by employment fact; bundle documents the legacy 27 hours / 4/26 snapshot. Add a CCNL-specific test deriving the snapshot; supplied ERC is not computed from historical pay. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg erc_legacy_30_26 scenario asserting the signed value."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.raccordo_element.provenance.transformation — ERC amount supplied by employment fact; bundle documents the legacy 27 hours / 4/26 snapshot. Add a CCNL-specific test deriving the snapshot; supplied ERC is not computed from historical pay. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg erc_legacy_30_26 scenario asserting the signed value."
     },
     {
       "id": "flexible_hours_ordinary_day_10_percent",
@@ -1083,11 +1083,11 @@
         "section": "Parte terza art. 2"
       },
       "discriminant": "impiegati_60_percent",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_NIGHT_0].rate",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_NIGHT_0].rate",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_NIGHT_0].rate — ordinary night premium 60%; worker category not asserted. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg night_work_impiegati_60_percent scenario asserting the signed value."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_NIGHT_0].rate — ordinary night premium 60%; worker category not asserted. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg night_work_impiegati_60_percent scenario asserting the signed value."
     },
     {
       "id": "night_work_operai_60_percent",
@@ -1098,11 +1098,11 @@
         "section": "Parte seconda art. 2"
       },
       "discriminant": "operai_60_percent",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_NIGHT_0].rate",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_NIGHT_0].rate",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_NIGHT_0].rate — ordinary night premium 60%; worker category not asserted. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg night_work_operai_60_percent scenario asserting the signed value."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_NIGHT_0].rate — ordinary night premium 60%; worker category not asserted. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg night_work_operai_60_percent scenario asserting the signed value."
     },
     {
       "id": "night_work_periodicals_legacy_80pct",
@@ -1128,13 +1128,13 @@
         "section": "Parte terza art. 2"
       },
       "discriminant": "impiegati_weekday_35_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_grafica_overtime_text.py::test_overtime_by_kind_of_day[impiegato-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_grafica_overtime_text.py::test_overtime_by_kind_of_day[impiegato-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_grafica_overtime_text.py::test_overtime_by_kind_of_day[impiegato-weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_grafica_overtime_text.py::test_overtime_by_kind_of_day[impiegato-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_grafica_overtime_text.py::test_overtime_by_kind_of_day[impiegato-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_grafica_overtime_text.py::test_overtime_by_kind_of_day[impiegato-weekday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1147,13 +1147,13 @@
         "section": "Parte seconda art. 2"
       },
       "discriminant": "operai_weekday_35_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_grafica_overtime_text.py::test_overtime_by_kind_of_day[operaio-night]",
-        "tests/knowledge/ccnl_engine/working_time/test_grafica_overtime_text.py::test_overtime_by_kind_of_day[operaio-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_grafica_overtime_text.py::test_overtime_by_kind_of_day[operaio-weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_grafica_overtime_text.py::test_overtime_by_kind_of_day[operaio-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_grafica_overtime_text.py::test_overtime_by_kind_of_day[operaio-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_grafica_overtime_text.py::test_overtime_by_kind_of_day[operaio-weekday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1395,9 +1395,9 @@
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/pension_fund/services/test_byblos_graphics.py::test_employer_rate_follows_the_erc[without_erc]"
+        "tests/mutation/italian_payroll_engine/pension_fund/services/test_byblos_graphics.py::test_employer_rate_follows_the_erc[without_erc]"
       ],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.employer_funds[BYBLOS].rate=0.0190. Test covers this variant; revisit source and calculation on change."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.employer_funds[BYBLOS].rate=0.0190. Test covers this variant; revisit source and calculation on change."
     },
     {
       "id": "pension_fund_employer_2024",
@@ -1408,11 +1408,11 @@
         "section": "Byblos"
       },
       "discriminant": "employer_2024",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.employer_funds[BYBLOS].rate",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.employer_funds[BYBLOS].rate",
       "calculation": "pension_fund",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.employer_funds[BYBLOS].rate — 2026 employer rates 1.90% without ERC / 1.40% with ERC; 2024 +0.2 points only documented in renewal. 2024 effective rate is not stored; add a dated 2024 contribution test and rate periods. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg pension_fund_employer_2024 scenario asserting the signed value."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.employer_funds[BYBLOS].rate — 2026 employer rates 1.90% without ERC / 1.40% with ERC; 2024 +0.2 points only documented in renewal. 2024 effective rate is not stored; add a dated 2024 contribution test and rate periods. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg pension_fund_employer_2024 scenario asserting the signed value."
     },
     {
       "id": "quadro_guarantee_annual_7_percent",
@@ -1483,11 +1483,11 @@
         "section": "Parte terza art. 9"
       },
       "discriminant": "impiegati_biennial",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.seniority_increments",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.seniority_increments",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.seniority_increments — 24-month cadence, maximum five, level-specific euro amounts. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg seniority_impiegati_biennial scenario asserting the signed value."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.seniority_increments — 24-month cadence, maximum five, level-specific euro amounts. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg seniority_impiegati_biennial scenario asserting the signed value."
     },
     {
       "id": "seniority_operai_biennial",
@@ -1498,11 +1498,11 @@
         "section": "Parte seconda art. 9"
       },
       "discriminant": "operai_biennial",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.seniority_increments",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.seniority_increments",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.seniority_increments — 24-month cadence, maximum five, level-specific euro amounts. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg seniority_operai_biennial scenario asserting the signed value."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.seniority_increments — 24-month cadence, maximum five, level-specific euro amounts. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg seniority_operai_biennial scenario asserting the signed value."
     },
     {
       "id": "shift_work_discontinuous_night_24_percent",
@@ -1528,11 +1528,11 @@
         "section": "Art. 27 §2"
       },
       "discriminant": "third_night_26_percent",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_6].rate",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_6].rate",
       "calculation": "shift_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_6].rate — night shift 26%. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg shift_work_third_night_26_percent scenario asserting the signed value."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_6].rate — night shift 26%. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg shift_work_third_night_26_percent scenario asserting the signed value."
     },
     {
       "id": "shift_work_two_shifts_6_percent",
@@ -1547,9 +1547,9 @@
       "calculation": "shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[grafica-editoria-aieg-D2-event2-shift_work-4.28]"
+        "tests/mutation/italian_payroll_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[grafica-editoria-aieg-D2-event2-shift_work-4.28]"
       ],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.shift_bands, 0.06. Test covers this variant; revisit source and calculation on change."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.shift_bands, 0.06. Test covers this variant; revisit source and calculation on change."
     },
     {
       "id": "sickness_apprentice_180_days",
@@ -1590,11 +1590,11 @@
         "section": "Parte terza art. 11"
       },
       "discriminant": "impiegati_36month_12month",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.sickness_rules.cumulation",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.sickness_rules.cumulation — 180 days at 100%, 365-day comporto, 50% thereafter, three-year rolling window. Add a category-specific test, including the 36-month window and exclusions not encoded in bundle. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg sickness_impiegati_36month_12month scenario asserting the signed value."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.sickness_rules.cumulation — 180 days at 100%, 365-day comporto, 50% thereafter, three-year rolling window. Add a category-specific test, including the 36-month window and exclusions not encoded in bundle. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg sickness_impiegati_36month_12month scenario asserting the signed value."
     },
     {
       "id": "sickness_operai_180_days",
@@ -1605,11 +1605,11 @@
         "section": "Parte seconda art. 10 A"
       },
       "discriminant": "operai_180_days",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.sickness_rules.cumulation",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.sickness_rules.cumulation — 180 days at 100%, 365-day comporto, 50% thereafter, three-year rolling window. Add a category-specific test, including the 36-month window and exclusions not encoded in bundle. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg sickness_operai_180_days scenario asserting the signed value."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.sickness_rules.cumulation — 180 days at 100%, 365-day comporto, 50% thereafter, three-year rolling window. Add a category-specific test, including the 36-month window and exclusions not encoded in bundle. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg sickness_operai_180_days scenario asserting the signed value."
     },
     {
       "id": "sickness_operai_36month_comporto",
@@ -1620,11 +1620,11 @@
         "section": "Parte seconda art. 10 A"
       },
       "discriminant": "operai_36month_comporto",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.sickness_rules.cumulation",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.sickness_rules.cumulation — 180 days at 100%, 365-day comporto, 50% thereafter, three-year rolling window. Add a category-specific test, including the 36-month window and exclusions not encoded in bundle. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg sickness_operai_36month_comporto scenario asserting the signed value."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.sickness_rules.cumulation — 180 days at 100%, 365-day comporto, 50% thereafter, three-year rolling window. Add a category-specific test, including the 36-month window and exclusions not encoded in bundle. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg sickness_operai_36month_comporto scenario asserting the signed value."
     },
     {
       "id": "sunday_holiday_guardian_sunday_15_percent",
@@ -1650,11 +1650,11 @@
         "section": "Parte terza art. 2"
       },
       "discriminant": "impiegati_60_percent",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_HOLIDAY_1].rate",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_HOLIDAY_1].rate",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_HOLIDAY_1].rate — holiday work premium 60%; existing D2 test does not identify category. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg sunday_holiday_impiegati_60_percent scenario asserting the signed value."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_HOLIDAY_1].rate — holiday work premium 60%; existing D2 test does not identify category. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg sunday_holiday_impiegati_60_percent scenario asserting the signed value."
     },
     {
       "id": "sunday_holiday_impiegati_sunday_1_26",
@@ -1665,11 +1665,11 @@
         "section": "Parte terza art. 5"
       },
       "discriminant": "impiegati_sunday_1_26",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.sunday_holidays.divisor",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.sunday_holidays.divisor",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.sunday_holidays.divisor — 26; listed holidays falling on Sunday generate an extra monthly 1/26. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg sunday_holiday_impiegati_sunday_1_26 scenario asserting the signed value."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.sunday_holidays.divisor — 26; listed holidays falling on Sunday generate an extra monthly 1/26. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg sunday_holiday_impiegati_sunday_1_26 scenario asserting the signed value."
     },
     {
       "id": "sunday_holiday_operai_60_percent",
@@ -1680,11 +1680,11 @@
         "section": "Parte seconda art. 2"
       },
       "discriminant": "operai_60_percent",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_HOLIDAY_1].rate",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_HOLIDAY_1].rate",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_HOLIDAY_1].rate — holiday work premium 60%; existing D2 test does not identify category. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg sunday_holiday_operai_60_percent scenario asserting the signed value."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_HOLIDAY_1].rate — holiday work premium 60%; existing D2 test does not identify category. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg sunday_holiday_operai_60_percent scenario asserting the signed value."
     },
     {
       "id": "sunday_holiday_operai_paid_holiday",
@@ -1740,12 +1740,12 @@
         "section": "Allegato 15 art. 8"
       },
       "discriminant": "byblos_contribution_opt_in",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.employer_funds[BYBLOS].employee_min_rate",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.employer_funds[BYBLOS].employee_min_rate",
       "calculation": "supplementary_pension",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/pension_fund/services/test_byblos_graphics.py::test_employer_rate_follows_the_erc[without_erc]",
-        "tests/mutation/ccnl_engine/pension_fund/services/test_byblos_graphics.py::test_employer_rate_follows_the_erc[erc_holder]"
+        "tests/mutation/italian_payroll_engine/pension_fund/services/test_byblos_graphics.py::test_employer_rate_follows_the_erc[without_erc]",
+        "tests/mutation/italian_payroll_engine/pension_fund/services/test_byblos_graphics.py::test_employer_rate_follows_the_erc[erc_holder]"
       ],
       "remediation": "Opted-in worker contributes 1% and employer 1.90% or 1.40% with ERC; these collected CCNL-specific tests assert both employee and employer contributions."
     },
@@ -1818,11 +1818,11 @@
         "section": "Art. 44"
       },
       "discriminant": "annual_13_5",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.accrual_rule.min_days + repo/src/ccnl_engine/knowledge/sector/2026/industria.json:tfr.accrual_divisor",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.accrual_rule.min_days + repo/src/italian_payroll_engine/knowledge/sector/2026/industria.json:tfr.accrual_divisor",
       "calculation": "termination_tfr",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.accrual_rule.min_days=15; the industry 2026/2027 sector TFR rules supply 13.5, read by repo/src/ccnl_engine/contribution/tfr/services.py. No collected grafica-editoria-aieg TFR accrual test; add one for 2026 and 2027, asserting base/13.5 and 15-day rounding."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.accrual_rule.min_days=15; the industry 2026/2027 sector TFR rules supply 13.5, read by repo/src/italian_payroll_engine/contribution/tfr/services.py. No collected grafica-editoria-aieg TFR accrual test; add one for 2026 and 2027, asserting base/13.5 and 15-day rounding."
     },
     {
       "id": "termination_tfr_legacy_military_service",
@@ -1923,11 +1923,11 @@
         "section": "Parte terza art. 8"
       },
       "discriminant": "impiegati_26_26",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.additional_months.periods[0].value",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.additional_months.periods[0].value",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.additional_months.periods[0].value — 13 annual months; bundle does not distinguish category-specific 26/26 and 173 hours. Add a category-specific test of actual 13th-month amount, not merely ERC paid alongside it. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg thirteenth_month_impiegati_26_26 scenario asserting the signed value."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.additional_months.periods[0].value — 13 annual months; bundle does not distinguish category-specific 26/26 and 173 hours. Add a category-specific test of actual 13th-month amount, not merely ERC paid alongside it. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg thirteenth_month_impiegati_26_26 scenario asserting the signed value."
     },
     {
       "id": "thirteenth_month_operai_173_hours",
@@ -1938,11 +1938,11 @@
         "section": "Parte seconda art. 8"
       },
       "discriminant": "operai_173_hours",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.additional_months.periods[0].value",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.additional_months.periods[0].value",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.additional_months.periods[0].value — 13 annual months; bundle does not distinguish category-specific 26/26 and 173 hours. Add a category-specific test of actual 13th-month amount, not merely ERC paid alongside it. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg thirteenth_month_operai_173_hours scenario asserting the signed value."
+      "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.additional_months.periods[0].value — 13 annual months; bundle does not distinguish category-specific 26/26 and 173 hours. Add a category-specific test of actual 13th-month amount, not merely ERC paid alongside it. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg thirteenth_month_operai_173_hours scenario asserting the signed value."
     },
     {
       "id": "thirteenth_month_shift_average",
@@ -2073,11 +2073,11 @@
         "section": "Parte quinta art. 1"
       },
       "discriminant": "editori_level_1",
-      "rule": "src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json#levels[ED*]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json#levels[ED*]",
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-1]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-1]"
       ],
       "remediation": "Recheck the editori tables at the next renewal."
     },
@@ -2090,11 +2090,11 @@
         "section": "Parte quinta art. 1"
       },
       "discriminant": "editori_level_2",
-      "rule": "src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json#levels[ED*]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json#levels[ED*]",
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-2]"
       ],
       "remediation": "Recheck the editori tables at the next renewal."
     },
@@ -2107,11 +2107,11 @@
         "section": "Parte quinta art. 1"
       },
       "discriminant": "editori_level_3",
-      "rule": "src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json#levels[ED*]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json#levels[ED*]",
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-3]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-3]"
       ],
       "remediation": "Recheck the editori tables at the next renewal."
     },
@@ -2124,11 +2124,11 @@
         "section": "art. 1"
       },
       "discriminant": "editori_level_4",
-      "rule": "src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json#levels[ED*]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json#levels[ED*]",
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-4]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-4]"
       ],
       "remediation": "Recheck the editori tables at the next renewal."
     },
@@ -2141,11 +2141,11 @@
         "section": "art. 1"
       },
       "discriminant": "editori_level_5",
-      "rule": "src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json#levels[ED*]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json#levels[ED*]",
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-5]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-5]"
       ],
       "remediation": "Recheck the editori tables at the next renewal."
     },
@@ -2158,11 +2158,11 @@
         "section": "art. 1"
       },
       "discriminant": "editori_level_6",
-      "rule": "src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json#levels[ED*]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json#levels[ED*]",
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-6]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-6]"
       ],
       "remediation": "Recheck the editori tables at the next renewal."
     },
@@ -2175,11 +2175,11 @@
         "section": "art. 1"
       },
       "discriminant": "editori_level_7",
-      "rule": "src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json#levels[ED*]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json#levels[ED*]",
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-7]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-7]"
       ],
       "remediation": "Recheck the editori tables at the next renewal."
     },
@@ -2192,11 +2192,11 @@
         "section": "art. 1"
       },
       "discriminant": "editori_level_8",
-      "rule": "src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json#levels[ED*]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json#levels[ED*]",
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-8]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_grafica_editori_levels_text.py::test_the_editori_minimum_from_july_2026[level-8]"
       ],
       "remediation": "Recheck the editori tables at the next renewal."
     },

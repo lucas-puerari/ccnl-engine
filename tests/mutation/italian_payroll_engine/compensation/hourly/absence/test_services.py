@@ -11,17 +11,23 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.compensation.hourly.absence.handlers import (
+from italian_payroll_engine.compensation.hourly.absence.handlers import (
     ACCRUAL_ITEM,
     ACCRUED_ON_ABSENCE,
 )
-from ccnl_engine.compensation.hourly.absence.services import (
+from italian_payroll_engine.compensation.hourly.absence.services import (
     RunWithholdings,
     attribute_accruals,
 )
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.ledger.models import AccountKind, LedgerEntry
-from ccnl_engine.pay_item.facade import CompetencePeriod, EmployeeWithholdingItem
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry
+from italian_payroll_engine.pay_item.facade import (
+    CompetencePeriod,
+    EmployeeWithholdingItem,
+)
 
 _RUN = RunWithholdings(
     contribution_base=Decimal(1000),

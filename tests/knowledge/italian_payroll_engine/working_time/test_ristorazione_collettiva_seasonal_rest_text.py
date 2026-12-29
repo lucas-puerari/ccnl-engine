@@ -25,15 +25,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.events import OvertimeEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     NaspiExclusion,
     TerminationCause,
 )
-from tests.knowledge.ccnl_engine.fipe_cases import CATERING, amount, run
+from tests.knowledge.italian_payroll_engine.fipe_cases import CATERING, amount, run
 
 pytestmark = pytest.mark.census("pubblici-esercizi-fipe-angem-ristorazione-collettiva")
 

@@ -26,7 +26,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine.inputs import InailCoverage
+from italian_payroll_engine.inputs import InailCoverage
 from scripts.documentation.validation_matrix.generate import matrix
 from scripts.provenance.reference_case.check import CASES_DIR, load_case
 from scripts.provenance.reference_case.generated import is_generated, packet_of
@@ -36,8 +36,10 @@ from scripts.provenance.validation_packet.check import (
     check_all,
     coverage,
 )
-from tests.knowledge.ccnl_engine.period.services.test_observed_replay import _request
-from tests.knowledge.ccnl_engine.period.validation_packet.runner import (
+from tests.knowledge.italian_payroll_engine.period.services.test_observed_replay import (  # noqa: E501
+    _request,
+)
+from tests.knowledge.italian_payroll_engine.period.validation_packet.runner import (
     FOLDER,
     READER_OF,
     compute,

@@ -13,17 +13,17 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.employment.plan.rules import plan_months
-from ccnl_engine.leave.accrual.models import AccrualFacts, MonthService
-from ccnl_engine.leave.accrual.ramp import ramp_factor
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.seniority.credit import credited_increment_months
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.employment.plan.rules import plan_months
+from italian_payroll_engine.leave.accrual.models import AccrualFacts, MonthService
+from italian_payroll_engine.leave.accrual.ramp import ramp_factor
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.seniority.credit import credited_increment_months
 
 if TYPE_CHECKING:
-    from ccnl_engine.leave.permit.models import PermitRules
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.leave.permit.models import PermitRules
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _PLAN, _FUNDED = "piano_assunzioni", "piano_assunzioni_incentivato"
 _MONTHS = {_PLAN: 36, _FUNDED: 24}

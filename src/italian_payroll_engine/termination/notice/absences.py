@@ -15,17 +15,17 @@ from dataclasses import replace
 from datetime import timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.termination.notice.deferral.rules import notice_spans
-from ccnl_engine.termination.notice.rules import NoticePeriod
-from ccnl_engine.termination.notice.types import NoticeAbsence
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.termination.notice.deferral.rules import notice_spans
+from italian_payroll_engine.termination.notice.rules import NoticePeriod
+from italian_payroll_engine.termination.notice.types import NoticeAbsence
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.termination.notice.models import NoticeRules
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.termination.notice.models import NoticeRules
 
 __all__ = ["notice_absences", "open_absences", "suspended"]
 

@@ -18,25 +18,33 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.event.facade import HolidayWorkEvent, HolidayWorkKind, OvertimeEvent
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.period.services import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.event.facade import (
+    HolidayWorkEvent,
+    HolidayWorkKind,
+    OvertimeEvent,
+)
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.working_time.event_kinds import OvertimeKind
-from ccnl_engine.working_time.inputs import NightShiftEvent, ShiftKind, ShiftWorkEvent
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.working_time.event_kinds import OvertimeKind
+from italian_payroll_engine.working_time.inputs import (
+    NightShiftEvent,
+    ShiftKind,
+    ShiftWorkEvent,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.decision.models import CalculationDecision
 
 _MONTHLY = Decimal("1597.65")
 _RATEI = Decimal(14) / Decimal(12)

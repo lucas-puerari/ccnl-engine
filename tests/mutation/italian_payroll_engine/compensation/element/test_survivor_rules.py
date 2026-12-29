@@ -5,19 +5,19 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.services import _resolve_chain
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.seniority.definitions import PromotionRepricing
-from ccnl_engine.seniority.inputs import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.services import _resolve_chain
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.seniority.definitions import PromotionRepricing
+from italian_payroll_engine.seniority.inputs import (
     EarnedIncrements,
     SeniorityFact,
     SeniorityPromotion,
     SenioritySource,
 )
-from ccnl_engine.working_time.subsector.rules import with_subsector
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
 
 
 def test_earned_increment_missing_price_has_seniority_context() -> None:

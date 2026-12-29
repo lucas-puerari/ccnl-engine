@@ -17,13 +17,13 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.allowance.rate import scaled_rate
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.compensation.allowance.rate import scaled_rate
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.apprenticeship.dual.models import DualPeriod, DualTrack
-    from ccnl_engine.compensation.models import Allowance
-    from ccnl_engine.employment.apprentice.inputs import DualHours
+    from italian_payroll_engine.apprenticeship.dual.models import DualPeriod, DualTrack
+    from italian_payroll_engine.compensation.models import Allowance
+    from italian_payroll_engine.employment.apprentice.inputs import DualHours
 
 __all__ = ["element_share", "weighed", "weighed_allowance"]
 

@@ -1,13 +1,14 @@
 """Pairs of requests: a defaulted public field stated, and left to its default.
 
 Every ``requires_fact`` field of
-:mod:`ccnl_engine.default.policies` has a
+:mod:`italian_payroll_engine.default.policies` has a
 :class:`DefaultCase` in :data:`DEFAULT_CASES` or a reason not to, as
 ``test_policies_default_registry_coverage.py`` checks.
 Each case is the explicit Concia D2 of 2026
-(:mod:`tests.knowledge.ccnl_engine.period.builders`)
+(:mod:`tests.knowledge.italian_payroll_engine.period.builders`)
 with one field changed: ``true`` states the fact, ``default`` leaves the field
-to its default; ``tests/integration/ccnl_engine/api/test_default_facts.py`` runs both.
+to its default; ``tests/integration/italian_payroll_engine/api/test_default_facts.py``
+runs both.
 """
 
 from __future__ import annotations
@@ -17,7 +18,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -27,8 +28,8 @@ from ccnl_engine import (
     PeriodInput,
     TaxYearPlan,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import (
     AbsenceEvent,
     AgriculturalDays,
     ArrearsEvent,
@@ -40,7 +41,7 @@ from ccnl_engine.events import (
     SicknessEpisode,
     TerminationTFREvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     Apprentice,
     ContributableHours,
     CurrentYearTaxFacts,
@@ -70,27 +71,27 @@ from ccnl_engine.inputs import (
     WorkerCategory,
     WorkPattern,
 )
-from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.period.facts.holiday import PaidHolidayDays
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from tests.integration.ccnl_engine.default.event.builders import (
+from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.period.facts.holiday import PaidHolidayDays
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from tests.integration.italian_payroll_engine.default.event.builders import (
     absence_cases,
     child_sickness_cases,
 )
-from tests.integration.ccnl_engine.default.fact.builders import (
+from tests.integration.italian_payroll_engine.default.fact.builders import (
     employer_cases,
     fixed_term_cases,
     pension_cases,
     sickness_cases,
 )
-from tests.integration.ccnl_engine.family.builders import (
+from tests.integration.italian_payroll_engine.family.builders import (
     declared_dependent,
 )
-from tests.knowledge.ccnl_engine.balance.builders import (
+from tests.knowledge.italian_payroll_engine.balance.builders import (
     fresh_tax_year,
 )
-from tests.knowledge.ccnl_engine.period.builders import (
+from tests.knowledge.italian_payroll_engine.period.builders import (
     CONCIA_D2,
     EMPLOYER,
     FACTS,
@@ -101,8 +102,8 @@ from tests.knowledge.ccnl_engine.period.builders import (
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.events import WorkEvent
 
 __all__ = [
     "DEFAULT_CASES",

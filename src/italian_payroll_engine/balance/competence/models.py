@@ -3,17 +3,17 @@
 Competence and cash are two clocks.  A run is the competence of a month or
 an extra month and closes once over the whole employment, whatever tax year
 pays it; the tax cash state
-(:class:`~ccnl_engine.balance.cash.models.TaxCashState`) counts
+(:class:`~italian_payroll_engine.balance.cash.models.TaxCashState`) counts
 the payments of one tax year instead.  This state is therefore carried
 unchanged across the change of tax year
-(:func:`~ccnl_engine.year.tax_year.closing.rules.close_tax_year`):
+(:func:`~italian_payroll_engine.year.tax_year.closing.rules.close_tax_year`):
 December 2026 closed in 2026 cannot be paid again in 2027.
 
 The extra-month ratei maturati are counted from the employment dates
-(:class:`~ccnl_engine.extra_month.models.ExtraMonthAccrual`); the
+(:class:`~italian_payroll_engine.extra_month.models.ExtraMonthAccrual`); the
 ratei liquidati are the extra-month runs closed here.  The INPS base
 toward the IVS massimale follows competence too
-(:mod:`~ccnl_engine.contribution.base.models`), so it is counted here per
+(:mod:`~italian_payroll_engine.contribution.base.models`), so it is counted here per
 competence year.  The sickness episodes are counted over the employment
 too: a waiting period, an INPS band or a CCNL tier depends on the sick days
 before the run, whatever tax year paid them; the TFR quotas and the leave
@@ -27,22 +27,25 @@ from datetime import date
 from decimal import Decimal
 from typing import final
 
-from ccnl_engine.balance.competence.hours import checked_hours
-from ccnl_engine.balance.competence.order import check_next
-from ccnl_engine.balance.competence.validators import (
+from italian_payroll_engine.balance.competence.hours import checked_hours
+from italian_payroll_engine.balance.competence.order import check_next
+from italian_payroll_engine.balance.competence.validators import (
     Span,
     checked_episodes,
     checked_spans,
     items,
 )
-from ccnl_engine.contribution.base.models import InpsBaseYtd
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.balance.models import ExtraMonthWindow, checked_windows
-from ccnl_engine.leave.balance.models import LeaveAccount
-from ccnl_engine.run.models import PayrollRunId, RunKind
-from ccnl_engine.severance.provision import models as tfr
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.validators import require_date, require_instance
+from italian_payroll_engine.contribution.base.models import InpsBaseYtd
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.balance.models import (
+    ExtraMonthWindow,
+    checked_windows,
+)
+from italian_payroll_engine.leave.balance.models import LeaveAccount
+from italian_payroll_engine.run.models import PayrollRunId, RunKind
+from italian_payroll_engine.severance.provision import models as tfr
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.validators import require_date, require_instance
 
 __all__ = ["EmploymentAccrualState"]
 
@@ -70,7 +73,7 @@ class EmploymentAccrualState:
     regular runs closed, so an employer may pay the tredicesima before the
     December salary, or the quattordicesima before a July salary paid in
     August.  The order of the payments themselves is a cash matter, kept by
-    :class:`~ccnl_engine.balance.cash.models.TaxCashState`.  Runs
+    :class:`~italian_payroll_engine.balance.cash.models.TaxCashState`.  Runs
     of different competence years are not ordered against each other: a
     late December of one year may be paid after January of the next.
 
@@ -108,7 +111,7 @@ class EmploymentAccrualState:
 
     Raises:
         InvalidInputError: When a run id is not a
-            :class:`~ccnl_engine.run.models.PayrollRunId`, is
+            :class:`~italian_payroll_engine.run.models.PayrollRunId`, is
             repeated, is a regular month closing after a later regular month
             of its competence year, or closes after its termination run; or
             when two INPS bases (or TFR quotas) are of one year or unordered.
@@ -250,7 +253,8 @@ class EmploymentAccrualState:
         """Return the TFR accrued with the employer in competence year ``year``.
 
         Returns:
-            :func:`~ccnl_engine.severance.provision.models.quota_of` the year.
+            :func:`~italian_payroll_engine.severance.provision.models.quota_of` the
+            year.
         """
         return tfr.quota_of(self.tfr_quotas, self.tfr_quotas_known_from, year)
 

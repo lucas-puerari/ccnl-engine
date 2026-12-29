@@ -13,9 +13,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment, PeriodResult
-from ccnl_engine.events import AbsenceEvent, SicknessEpisode, WorkEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import Employment, PeriodResult
+from italian_payroll_engine.events import AbsenceEvent, SicknessEpisode, WorkEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -24,7 +24,7 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkPattern,
 )
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 _TERME = "aziende-termali-federterme"
 _HIRED = date(2026, 1, 1)

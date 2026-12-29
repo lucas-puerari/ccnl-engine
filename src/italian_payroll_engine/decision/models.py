@@ -18,15 +18,15 @@ from dataclasses import dataclass, field
 from enum import StrEnum
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.fact.models import PUBLIC_FACTS
-from ccnl_engine.limitation.types import ALL_TOTALS, ResultTotal
-from ccnl_engine.types import FrozenDict
+from italian_payroll_engine.decision.fact.models import PUBLIC_FACTS
+from italian_payroll_engine.limitation.types import ALL_TOTALS, ResultTotal
+from italian_payroll_engine.types import FrozenDict
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from decimal import Decimal
 
-    from ccnl_engine.provenance.source.models import SourceLocation
+    from italian_payroll_engine.provenance.source.models import SourceLocation
 
 __all__ = [
     "CalculationDecision",
@@ -43,7 +43,7 @@ class CalculationStatus(StrEnum):
     """How far the calculation of a result can be relied upon.
 
     It is the ``calculation`` axis of
-    :class:`~ccnl_engine.assurance.models.ResultAssurance`; whether
+    :class:`~italian_payroll_engine.assurance.models.ResultAssurance`; whether
     the amounts can be paid is the assurance payability, not this status.
 
     Members are listed from least to most severe.  Compare them with

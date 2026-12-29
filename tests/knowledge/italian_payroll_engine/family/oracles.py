@@ -1,7 +1,7 @@
 """Independent Art. 12 TUIR family deduction oracle, tax year 2026.
 
 Written from the statutory text, deliberately without importing anything from
-``ccnl_engine``.  Given the reddito complessivo of the year, it answers what
+``italian_payroll_engine``.  Given the reddito complessivo of the year, it answers what
 the deduction for a full year of dependency is, and prorates it by months.
 
 Text in force, read on Normattiva on 3 October 2026 (vigenza 12-8-2026 al

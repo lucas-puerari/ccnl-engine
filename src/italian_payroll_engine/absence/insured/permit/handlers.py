@@ -10,9 +10,9 @@ are paid and counted in the seniority (L. 104/1992 art. 33 c. 4, D.Lgs.
 2026-11-15 (the resolved engine limitation ``disability_permit_tfr``).
 
 A medical permit and a marriage leave, which INPS pays in part, are of
-:mod:`~ccnl_engine.absence.insured.permit.allowance.handlers`.
+:mod:`~italian_payroll_engine.absence.insured.permit.allowance.handlers`.
 
-An hour of permit is paid as :mod:`~ccnl_engine.absence.insured.hours.rules`
+An hour of permit is paid as :mod:`~italian_payroll_engine.absence.insured.hours.rules`
 says.  Where the engine cannot derive its base the hours post nothing: the
 run records the ``incomplete`` issue
 ``disability_permit_hours_underived`` naming the reason, and the decision
@@ -25,28 +25,34 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.days.rules import deducted_days
-from ccnl_engine.absence.insured.handlers import _INTEGRATION, _decision, _span
-from ccnl_engine.absence.insured.hours.inputs import LeaveHours
-from ccnl_engine.absence.insured.hours.rules import hours_pay
-from ccnl_engine.absence.insured.issue.rules import no_quota
-from ccnl_engine.absence.insured.permit.allowance.handlers import (
+from italian_payroll_engine.absence.insured.days.rules import deducted_days
+from italian_payroll_engine.absence.insured.handlers import (
+    _INTEGRATION,
+    _decision,
+    _span,
+)
+from italian_payroll_engine.absence.insured.hours.inputs import LeaveHours
+from italian_payroll_engine.absence.insured.hours.rules import hours_pay
+from italian_payroll_engine.absence.insured.issue.rules import no_quota
+from italian_payroll_engine.absence.insured.permit.allowance.handlers import (
     handle_marriage_leave,
     handle_medical_permit,
 )
-from ccnl_engine.absence.insured.permit.inputs import InsuredPermitKind
-from ccnl_engine.absence.insured.posting.services import post_lines
-from ccnl_engine.absence.insured.rules import InsuredPay
-from ccnl_engine.absence.payer.rules import day_cover
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.absence.insured.permit.inputs import InsuredPermitKind
+from italian_payroll_engine.absence.insured.posting.services import post_lines
+from italian_payroll_engine.absence.insured.rules import InsuredPay
+from italian_payroll_engine.absence.payer.rules import day_cover
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.absence.insured.permit.inputs import DisabilityPermitEvent
-    from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
+    from italian_payroll_engine.absence.insured.permit.inputs import (
+        DisabilityPermitEvent,
+    )
+    from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
 
 __all__ = [
     "HOURS_UNDERIVED",

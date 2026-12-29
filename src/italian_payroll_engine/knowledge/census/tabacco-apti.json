@@ -12,7 +12,7 @@
       },
       "discriminant": "apprentice",
       "rule": "ccnl/tabacco-apti:annual_leave",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add tabacco-apti leave entitlement/accrual rules (26 days, five-day conversion, seasonal 2.166 days/month and 8.67% or apprentice pro-rata as applicable), wire the leave engine, and collect a CCNL-specific test."
@@ -27,7 +27,7 @@
       },
       "discriminant": "five_day_week",
       "rule": "ccnl/tabacco-apti:annual_leave",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add tabacco-apti leave entitlement/accrual rules (26 days, five-day conversion, seasonal 2.166 days/month and 8.67% or apprentice pro-rata as applicable), wire the leave engine, and collect a CCNL-specific test."
@@ -42,7 +42,7 @@
       },
       "discriminant": "permanent",
       "rule": "ccnl/tabacco-apti:annual_leave",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add tabacco-apti leave entitlement/accrual rules (26 days, five-day conversion, seasonal 2.166 days/month and 8.67% or apprentice pro-rata as applicable), wire the leave engine, and collect a CCNL-specific test."
@@ -57,7 +57,7 @@
       },
       "discriminant": "seasonal",
       "rule": "ccnl/tabacco-apti:annual_leave",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add tabacco-apti leave entitlement/accrual rules (26 days, five-day conversion, seasonal 2.166 days/month and 8.67% or apprentice pro-rata as applicable), wire the leave engine, and collect a CCNL-specific test."
@@ -72,7 +72,7 @@
       },
       "discriminant": "seasonal_percentage",
       "rule": "ccnl/tabacco-apti:annual_leave",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add tabacco-apti leave entitlement/accrual rules (26 days, five-day conversion, seasonal 2.166 days/month and 8.67% or apprentice pro-rata as applicable), wire the leave engine, and collect a CCNL-specific test."
@@ -86,11 +86,11 @@
         "section": "Articolo 6"
       },
       "discriminant": "apprentice_level_5",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#apprenticeship[2].periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#apprenticeship[2].periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/compensation/element/rules.py; existing collected tests do not cover this exact variant."
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/italian_payroll_engine/compensation/element/rules.py; existing collected tests do not cover this exact variant."
     },
     {
       "id": "base_salary_apprentice_levels_1_to_4",
@@ -101,11 +101,11 @@
         "section": "Articolo 6"
       },
       "discriminant": "apprentice_levels_1_to_4",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#apprenticeship[0].periods; apprenticeship[1].periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#apprenticeship[0].periods; apprenticeship[1].periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/compensation/element/rules.py; existing collected tests do not cover this exact variant."
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/italian_payroll_engine/compensation/element/rules.py; existing collected tests do not cover this exact variant."
     },
     {
       "id": "base_salary_canteen_incorporated",
@@ -116,8 +116,8 @@
         "section": "Articolo 15"
       },
       "discriminant": "canteen_incorporated",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#levels[*].base_salary.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#levels[*].base_salary.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Verify the historical €0.40/day -> €10.40/month consolidation against tabacco-apti salary tranches; collect a test proving it is included once, not paid again daily."
@@ -131,11 +131,11 @@
         "section": "Allegato B"
       },
       "discriminant": "contingency_by_level",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#levels[*].fixed_allowances[code=CONTINGENZA].monthly.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#levels[*].fixed_allowances[code=CONTINGENZA].monthly.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/compensation/element/rules.py; existing collected tests do not cover this exact variant."
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/italian_payroll_engine/compensation/element/rules.py; existing collected tests do not cover this exact variant."
     },
     {
       "id": "base_salary_general_levels",
@@ -146,11 +146,11 @@
         "section": "Allegato A"
       },
       "discriminant": "general_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#levels[*].base_salary.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#levels[*].base_salary.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/compensation/element/rules.py; existing collected tests do not cover this exact variant."
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/italian_payroll_engine/compensation/element/rules.py; existing collected tests do not cover this exact variant."
     },
     {
       "id": "base_salary_hourly_daily_divisors",
@@ -161,8 +161,8 @@
         "section": "Articolo 25"
       },
       "discriminant": "hourly_daily_divisors",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#parameters.hourly_divisor.periods; work_rules.absence_rules.daily_divisor_method",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#parameters.hourly_divisor.periods; work_rules.absence_rules.daily_divisor_method",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "The hourly divisor is 173; daily_divisor_method is by_26. Collect a tabacco-apti test asserting both hourly and daily pay conversions."
@@ -177,7 +177,7 @@
       },
       "discriminant": "company",
       "rule": "ccnl/tabacco-apti:bonus_pdr",
-      "calculation": "src/ccnl_engine: bonus_pdr",
+      "calculation": "src/italian_payroll_engine: bonus_pdr",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add company-dependent PDR inputs and Art. 27 integration amounts/rules, then test tabacco-apti with a company agreement."
@@ -192,7 +192,7 @@
       },
       "discriminant": "responsible",
       "rule": "ccnl/tabacco-apti:cash_handling",
-      "calculation": "src/ccnl_engine: cash_handling",
+      "calculation": "src/italian_payroll_engine: cash_handling",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the 6% cash-handling allowance on minimum plus contingency and its eligible duty flag, then test tabacco-apti."
@@ -207,7 +207,7 @@
       },
       "discriminant": "no_second_level",
       "rule": "ccnl/tabacco-apti:equalisation_element",
-      "calculation": "src/ccnl_engine: equalisation_element",
+      "calculation": "src/italian_payroll_engine: equalisation_element",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the €30 monthly no-second-level element (12 months, no indirect/TFR) and OTD daily proration when applicable, then test tabacco-apti."
@@ -222,7 +222,7 @@
       },
       "discriminant": "seasonal_daily",
       "rule": "ccnl/tabacco-apti:equalisation_element",
-      "calculation": "src/ccnl_engine: equalisation_element",
+      "calculation": "src/italian_payroll_engine: equalisation_element",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the €30 monthly no-second-level element (12 months, no indirect/TFR) and OTD daily proration when applicable, then test tabacco-apti."
@@ -236,11 +236,11 @@
         "section": "Articolo 33"
       },
       "discriminant": "permanent",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#parameters.additional_months.periods",
-      "calculation": "src/ccnl_engine: fourteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#parameters.additional_months.periods",
+      "calculation": "src/italian_payroll_engine: fourteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/extra_month/entitlement/models.py; existing collected tests do not cover this exact variant."
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/italian_payroll_engine/extra_month/entitlement/models.py; existing collected tests do not cover this exact variant."
     },
     {
       "id": "fourteenth_month_seasonal_percentage",
@@ -252,7 +252,7 @@
       },
       "discriminant": "seasonal_percentage",
       "rule": "ccnl/tabacco-apti:fourteenth_month",
-      "calculation": "src/ccnl_engine: fourteenth_month",
+      "calculation": "src/italian_payroll_engine: fourteenth_month",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add seasonal fourteenth-month percentage/accrual to tabacco-apti (the 14-month permanent setting is not a seasonal percentage), then test it."
@@ -267,7 +267,7 @@
       },
       "discriminant": "permanent",
       "rule": "ccnl/tabacco-apti:healthcare_fund",
-      "calculation": "src/ccnl_engine: healthcare_fund",
+      "calculation": "src/italian_payroll_engine: healthcare_fund",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add separate permanent €52/year and seasonal €36/year healthcare contributions and eligibility, then test tabacco-apti."
@@ -282,7 +282,7 @@
       },
       "discriminant": "seasonal",
       "rule": "ccnl/tabacco-apti:healthcare_fund",
-      "calculation": "src/ccnl_engine: healthcare_fund",
+      "calculation": "src/italian_payroll_engine: healthcare_fund",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add separate permanent €52/year and seasonal €36/year healthcare contributions and eligibility, then test tabacco-apti."
@@ -297,7 +297,7 @@
       },
       "discriminant": "operai",
       "rule": "ccnl/tabacco-apti:heavy_work",
-      "calculation": "src/ccnl_engine: heavy_work",
+      "calculation": "src/italian_payroll_engine: heavy_work",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the €0.07489 hourly heavy-work allowance and qualifying hours, then test tabacco-apti."
@@ -312,7 +312,7 @@
       },
       "discriminant": "permanent",
       "rule": "ccnl/tabacco-apti:maternity_leave",
-      "calculation": "src/ccnl_engine: maternity_leave",
+      "calculation": "src/italian_payroll_engine: maternity_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the five-month compulsory maternity pay/integration rule and absence inputs, then test tabacco-apti."
@@ -326,11 +326,11 @@
         "section": "Articolo 17"
       },
       "discriminant": "outside_shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.supplement_bands[code=U_NIGHT_0].rate.periods",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.supplement_bands[code=U_NIGHT_0].rate.periods",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/working_time/supplement/policies.py; existing collected tests do not cover this exact variant."
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/italian_payroll_engine/working_time/supplement/policies.py; existing collected tests do not cover this exact variant."
     },
     {
       "id": "night_work_shift",
@@ -341,11 +341,11 @@
         "section": "Articolo 17"
       },
       "discriminant": "shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.supplement_bands[code=U_NIGHT_SHIFT_4].rate.periods",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.supplement_bands[code=U_NIGHT_SHIFT_4].rate.periods",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/working_time/supplement/policies.py; existing collected tests do not cover this exact variant."
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/italian_payroll_engine/working_time/supplement/policies.py; existing collected tests do not cover this exact variant."
     },
     {
       "id": "overtime_holiday_daytime",
@@ -356,11 +356,11 @@
         "section": "Articolo 17"
       },
       "discriminant": "holiday_daytime",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.overtime_bands[code=OT_FESTIVO].rate.periods",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.overtime_bands[code=OT_FESTIVO].rate.periods",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_tabacco_overtime_text.py::test_the_overtime_of_each_kind_of_day[holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_tabacco_overtime_text.py::test_the_overtime_of_each_kind_of_day[holiday]"
       ],
       "remediation": "Recheck art. 17 when the text changes."
     },
@@ -373,11 +373,11 @@
         "section": "Articolo 17"
       },
       "discriminant": "holiday_night",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.overtime_bands[code=OT_NOTTURNO_FESTIVO].rate.periods",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.overtime_bands[code=OT_NOTTURNO_FESTIVO].rate.periods",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_tabacco_overtime_text.py::test_the_overtime_of_each_kind_of_day[holiday-at-night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_tabacco_overtime_text.py::test_the_overtime_of_each_kind_of_day[holiday-at-night]"
       ],
       "remediation": "Recheck art. 17 when the text changes."
     },
@@ -390,11 +390,11 @@
         "section": "Articolo 17"
       },
       "discriminant": "weekday_daytime",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.overtime_bands[code=OT_DIURNO].rate.periods",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.overtime_bands[code=OT_DIURNO].rate.periods",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_tabacco_overtime_text.py::test_the_overtime_of_each_kind_of_day[day]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_tabacco_overtime_text.py::test_the_overtime_of_each_kind_of_day[day]"
       ],
       "remediation": "Recheck art. 17 when the text changes."
     },
@@ -407,11 +407,11 @@
         "section": "Articolo 17"
       },
       "discriminant": "weekday_night",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.overtime_bands[code=OT_NOTTURNO].rate.periods",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.overtime_bands[code=OT_NOTTURNO].rate.periods",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_tabacco_overtime_text.py::test_the_overtime_of_each_kind_of_day[night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_tabacco_overtime_text.py::test_the_overtime_of_each_kind_of_day[night]"
       ],
       "remediation": "Recheck art. 17 when the text changes."
     },
@@ -425,7 +425,7 @@
       },
       "discriminant": "assembly",
       "rule": "ccnl/tabacco-apti:paid_leave",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
@@ -440,7 +440,7 @@
       },
       "discriminant": "bereavement",
       "rule": "ccnl/tabacco-apti:paid_leave",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
@@ -455,7 +455,7 @@
       },
       "discriminant": "caregiver_16_hours",
       "rule": "ccnl/tabacco-apti:paid_leave",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
@@ -470,7 +470,7 @@
       },
       "discriminant": "family_emergency",
       "rule": "ccnl/tabacco-apti:paid_leave",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
@@ -485,7 +485,7 @@
       },
       "discriminant": "marriage",
       "rule": "ccnl/tabacco-apti:paid_leave",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
@@ -500,7 +500,7 @@
       },
       "discriminant": "military_recall",
       "rule": "ccnl/tabacco-apti:paid_leave",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
@@ -515,7 +515,7 @@
       },
       "discriminant": "nursery_16_hours",
       "rule": "ccnl/tabacco-apti:paid_leave",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
@@ -530,7 +530,7 @@
       },
       "discriminant": "rsu",
       "rule": "ccnl/tabacco-apti:paid_leave",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
@@ -545,7 +545,7 @@
       },
       "discriminant": "safety_representative",
       "rule": "ccnl/tabacco-apti:paid_leave",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
@@ -560,7 +560,7 @@
       },
       "discriminant": "sick_child_3_to_14",
       "rule": "ccnl/tabacco-apti:paid_leave",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
@@ -575,7 +575,7 @@
       },
       "discriminant": "sick_child_under_three",
       "rule": "ccnl/tabacco-apti:paid_leave",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
@@ -590,7 +590,7 @@
       },
       "discriminant": "study",
       "rule": "ccnl/tabacco-apti:paid_leave",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
@@ -605,7 +605,7 @@
       },
       "discriminant": "study_italian",
       "rule": "ccnl/tabacco-apti:paid_leave",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
@@ -620,7 +620,7 @@
       },
       "discriminant": "union_officer",
       "rule": "ccnl/tabacco-apti:paid_leave",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
@@ -635,7 +635,7 @@
       },
       "discriminant": "flexible_hours",
       "rule": "ccnl/tabacco-apti:paid_working_time",
-      "calculation": "src/ccnl_engine: paid_working_time",
+      "calculation": "src/italian_payroll_engine: paid_working_time",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the tabacco-apti ROL/paid-time or flexible-hour rate and effective date/shift/seasonal eligibility for this variant, wire the working-time balance or pay calculation, and test it."
@@ -650,7 +650,7 @@
       },
       "discriminant": "seasonal_existing_rol",
       "rule": "ccnl/tabacco-apti:paid_working_time",
-      "calculation": "src/ccnl_engine: paid_working_time",
+      "calculation": "src/italian_payroll_engine: paid_working_time",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the tabacco-apti ROL/paid-time or flexible-hour rate and effective date/shift/seasonal eligibility for this variant, wire the working-time balance or pay calculation, and test it."
@@ -665,7 +665,7 @@
       },
       "discriminant": "seasonal_rol_2026",
       "rule": "ccnl/tabacco-apti:paid_working_time",
-      "calculation": "src/ccnl_engine: paid_working_time",
+      "calculation": "src/italian_payroll_engine: paid_working_time",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the tabacco-apti ROL/paid-time or flexible-hour rate and effective date/shift/seasonal eligibility for this variant, wire the working-time balance or pay calculation, and test it."
@@ -680,7 +680,7 @@
       },
       "discriminant": "single_shift_rol_2026",
       "rule": "ccnl/tabacco-apti:paid_working_time",
-      "calculation": "src/ccnl_engine: paid_working_time",
+      "calculation": "src/italian_payroll_engine: paid_working_time",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the tabacco-apti ROL/paid-time or flexible-hour rate and effective date/shift/seasonal eligibility for this variant, wire the working-time balance or pay calculation, and test it."
@@ -695,7 +695,7 @@
       },
       "discriminant": "six_day_shift_rol",
       "rule": "ccnl/tabacco-apti:paid_working_time",
-      "calculation": "src/ccnl_engine: paid_working_time",
+      "calculation": "src/italian_payroll_engine: paid_working_time",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the tabacco-apti ROL/paid-time or flexible-hour rate and effective date/shift/seasonal eligibility for this variant, wire the working-time balance or pay calculation, and test it."
@@ -710,7 +710,7 @@
       },
       "discriminant": "stoppage",
       "rule": "ccnl/tabacco-apti:paid_working_time",
-      "calculation": "src/ccnl_engine: paid_working_time",
+      "calculation": "src/italian_payroll_engine: paid_working_time",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the tabacco-apti ROL/paid-time or flexible-hour rate and effective date/shift/seasonal eligibility for this variant, wire the working-time balance or pay calculation, and test it."
@@ -725,7 +725,7 @@
       },
       "discriminant": "father",
       "rule": "ccnl/tabacco-apti:paternity_leave",
-      "calculation": "src/ccnl_engine: paternity_leave",
+      "calculation": "src/italian_payroll_engine: paternity_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the two paid days/year for the father and event eligibility, then test tabacco-apti."
@@ -739,8 +739,8 @@
         "section": "Articolo 32"
       },
       "discriminant": "biennial_category_changes",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#parameters.seniority_increments.amount_by_level",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#parameters.seniority_increments.amount_by_level",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
       "remediation": "The amount_by_level entries exist, but no tabacco-apti on_promotion repricing setting is encoded. Add that setting and collect a category-change recalculation test."
@@ -755,7 +755,7 @@
       },
       "discriminant": "confirmed_apprentice_credit",
       "rule": "No tabacco-apti bundle field for parameters.seniority_increments.apprenticeship_credit_share",
-      "calculation": "src/ccnl_engine: seniority",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "absent",
       "scenarios": [],
       "remediation": "The bundle only sets apprentice_amount=0, not Art. 32 one-third post-confirmation seniority credit. Add parameters.seniority_increments.apprenticeship_credit_share=1/3 and test confirmed tabacco-apti apprentice seniority."
@@ -769,11 +769,11 @@
         "section": "Articolo 32"
       },
       "discriminant": "impiegati_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#parameters.seniority_increments.amount_by_level",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#parameters.seniority_increments.amount_by_level",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/seniority/services.py; existing collected tests do not cover this exact variant."
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/italian_payroll_engine/seniority/services.py; existing collected tests do not cover this exact variant."
     },
     {
       "id": "seniority_operai_levels",
@@ -784,11 +784,11 @@
         "section": "Articolo 32"
       },
       "discriminant": "operai_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#parameters.seniority_increments.amount_by_level",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#parameters.seniority_increments.amount_by_level",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/seniority/services.py; existing collected tests do not cover this exact variant."
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/italian_payroll_engine/seniority/services.py; existing collected tests do not cover this exact variant."
     },
     {
       "id": "sickness_apprentice",
@@ -799,11 +799,11 @@
         "section": "Articolo 6"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.apprentice_sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#work_rules.apprentice_sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/sickness/variant/test_rules.py::test_a_tabacco_apprentice_takes_full_pay_six_months_a_year"
+        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules.py::test_a_tabacco_apprentice_takes_full_pay_six_months_a_year"
       ],
       "remediation": "Recheck when signed text or test changes."
     },
@@ -816,11 +816,11 @@
         "section": "Articolo 34"
       },
       "discriminant": "impiegati_5_to_10_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.sickness_rules_by_category.impiegato",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#work_rules.sickness_rules_by_category.impiegato",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/sickness/variant/test_rules.py::test_tabacco_impiegati_and_quadri_take_the_twelve_months"
+        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules.py::test_tabacco_impiegati_and_quadri_take_the_twelve_months"
       ],
       "remediation": "Recheck when signed text or test changes."
     },
@@ -833,11 +833,11 @@
         "section": "Articolo 34"
       },
       "discriminant": "impiegati_over_10_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.sickness_rules_by_category.impiegato",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#work_rules.sickness_rules_by_category.impiegato",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/sickness/variant/test_rules.py::test_tabacco_impiegati_and_quadri_take_the_twelve_months"
+        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules.py::test_tabacco_impiegati_and_quadri_take_the_twelve_months"
       ],
       "remediation": "Recheck when signed text or test changes."
     },
@@ -850,11 +850,11 @@
         "section": "Articolo 34"
       },
       "discriminant": "impiegati_under_5_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.sickness_rules_by_category.impiegato",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#work_rules.sickness_rules_by_category.impiegato",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/sickness/variant/test_rules.py::test_tabacco_impiegati_and_quadri_take_the_twelve_months"
+        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules.py::test_tabacco_impiegati_and_quadri_take_the_twelve_months"
       ],
       "remediation": "Recheck when signed text or test changes."
     },
@@ -867,8 +867,8 @@
         "section": "Articolo 34"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "The 180-day general rule has a collected category test, but its 100% integration from day 1 is not asserted. Collect a tabacco-apti operai pay-rate and duration test."
@@ -882,8 +882,8 @@
         "section": "Articolo 12"
       },
       "discriminant": "quadri_permanent",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.sickness_rules_by_category.quadro",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#work_rules.sickness_rules_by_category.quadro",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Correct levels[code=1S].category (currently impiegato) and collect a tabacco-apti level-1S permanent quadro end-to-end sickness test; category-only tests do not prove this mapping."
@@ -897,11 +897,11 @@
         "section": "Articolo 17"
       },
       "discriminant": "rest_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.supplement_bands[code=U_REST_DAY_2].rate.periods",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.supplement_bands[code=U_REST_DAY_2].rate.periods",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/compensation/sunday_holiday/services.py; existing collected tests do not cover this exact variant."
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/italian_payroll_engine/compensation/sunday_holiday/services.py; existing collected tests do not cover this exact variant."
     },
     {
       "id": "sunday_holiday_rome_patron",
@@ -912,11 +912,11 @@
         "section": "Articolo 16"
       },
       "discriminant": "rome_patron",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_patron_saint_sunday_text.py::test_a_patron_saint_day_on_a_sunday_pays_a_day_more[tabacco-apti]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_patron_saint_sunday_text.py::test_a_patron_saint_day_on_a_sunday_pays_a_day_more[tabacco-apti]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes; the patron saint day is EmployerProfile.patron_saint_day, and a run without it gives a notice."
     },
@@ -930,7 +930,7 @@
       },
       "discriminant": "seasonal_percentage",
       "rule": "ccnl/tabacco-apti:sunday_holiday",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the missing tabacco-apti patron/locality or seasonal holiday percentage rule and calendar/seasonal inputs, then test it."
@@ -944,8 +944,8 @@
         "section": "Articolo 16"
       },
       "discriminant": "sunday_falling_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test tabacco-apti 1/26 for an actual Sunday-falling holiday, including shifted celebrations; correct the bundle’s standalone 11-04 holiday if needed."
@@ -959,11 +959,11 @@
         "section": "Articolo 16"
       },
       "discriminant": "worked_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.supplement_bands[code=U_HOLIDAY_1].rate.periods",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.supplement_bands[code=U_HOLIDAY_1].rate.periods",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/compensation/sunday_holiday/services.py; existing collected tests do not cover this exact variant."
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/italian_payroll_engine/compensation/sunday_holiday/services.py; existing collected tests do not cover this exact variant."
     },
     {
       "id": "supplementary_pension_voluntary",
@@ -974,11 +974,11 @@
         "section": "Articolo 47"
       },
       "discriminant": "voluntary",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#parameters.employer_funds[code=ALIFOND].employee_min_rate.periods",
-      "calculation": "src/ccnl_engine: supplementary_pension",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#parameters.employer_funds[code=ALIFOND].employee_min_rate.periods",
+      "calculation": "src/italian_payroll_engine: supplementary_pension",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/pension_fund/enrolment/rules.py; existing collected tests do not cover this exact variant."
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/italian_payroll_engine/pension_fund/enrolment/rules.py; existing collected tests do not cover this exact variant."
     },
     {
       "id": "termination_notice_impiegati_quadri",
@@ -989,8 +989,8 @@
         "section": "Articolo 39"
       },
       "discriminant": "impiegati_quadri",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect tabacco-apti tests for all 2/3/4-month bands and a quadro level, not only the 3B impiegato two-month case; correct 1S category mapping."
@@ -1005,7 +1005,7 @@
       },
       "discriminant": "just_cause_resignation",
       "rule": "ccnl/tabacco-apti:termination_notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the just-cause resignation notice indemnity override and cause input to tabacco-apti notice rules, then test it."
@@ -1019,11 +1019,11 @@
         "section": "Articolo 39"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.notice.bands[0]",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#work_rules.notice.bands[0]",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_categories.py::test_the_category_selects_the_ladder_of_3b[operaio-514.42]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_categories.py::test_the_category_selects_the_ladder_of_3b[operaio-514.42]"
       ],
       "remediation": "Recheck the one-week operai notice on source or test change."
     },
@@ -1037,7 +1037,7 @@
       },
       "discriminant": "parental_leave_advance",
       "rule": "ccnl/tabacco-apti:termination_tfr",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add tabacco-apti TFR component/seasonal campaign/parental advance parameters for this variant, wire TFR computation, then test it."
@@ -1052,7 +1052,7 @@
       },
       "discriminant": "permanent_components",
       "rule": "ccnl/tabacco-apti:termination_tfr",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add tabacco-apti TFR component/seasonal campaign/parental advance parameters for this variant, wire TFR computation, then test it."
@@ -1067,7 +1067,7 @@
       },
       "discriminant": "seasonal_campaign",
       "rule": "ccnl/tabacco-apti:termination_tfr",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add tabacco-apti TFR component/seasonal campaign/parental advance parameters for this variant, wire TFR computation, then test it."
@@ -1082,7 +1082,7 @@
       },
       "discriminant": "seasonal_components",
       "rule": "ccnl/tabacco-apti:termination_tfr",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add tabacco-apti TFR component/seasonal campaign/parental advance parameters for this variant, wire TFR computation, then test it."
@@ -1096,11 +1096,11 @@
         "section": "Articolo 33"
       },
       "discriminant": "permanent",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#parameters.additional_months.periods",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#parameters.additional_months.periods",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/extra_month/entitlement/models.py; existing collected tests do not cover this exact variant."
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/italian_payroll_engine/extra_month/entitlement/models.py; existing collected tests do not cover this exact variant."
     },
     {
       "id": "thirteenth_month_seasonal_percentage",
@@ -1112,7 +1112,7 @@
       },
       "discriminant": "seasonal_percentage",
       "rule": "ccnl/tabacco-apti:thirteenth_month",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add seasonal thirteenth-month percentage/accrual (the permanent 14-month count is not a seasonal percentage), then test tabacco-apti."
@@ -1127,7 +1127,7 @@
       },
       "discriminant": "family",
       "rule": "ccnl/tabacco-apti:transfer_allowance",
-      "calculation": "src/ccnl_engine: transfer_allowance",
+      "calculation": "src/italian_payroll_engine: transfer_allowance",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add family/single transfer lump sum (100+10 or 70 hours of actual pay) and household/transfer inputs, then test tabacco-apti."
@@ -1142,7 +1142,7 @@
       },
       "discriminant": "single",
       "rule": "ccnl/tabacco-apti:transfer_allowance",
-      "calculation": "src/ccnl_engine: transfer_allowance",
+      "calculation": "src/italian_payroll_engine: transfer_allowance",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add family/single transfer lump sum (100+10 or 70 hours of actual pay) and household/transfer inputs, then test tabacco-apti."
@@ -1156,11 +1156,11 @@
         "section": "Articolo 37"
       },
       "discriminant": "overnight",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.travel_allowance",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#work_rules.travel_allowance",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_tabacco_expense_share.py::test_the_share_of_the_documented_expenses[150]"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_tabacco_expense_share.py::test_the_share_of_the_documented_expenses[150]"
       ],
       "remediation": "Recheck when signed text or test changes."
     },
@@ -1174,7 +1174,7 @@
       },
       "discriminant": "delegated",
       "rule": "ccnl/tabacco-apti:union_dues",
-      "calculation": "src/ccnl_engine: union_dues",
+      "calculation": "src/italian_payroll_engine: union_dues",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add delegated 1% minimum-plus-contingency union deduction, delegation input, and test tabacco-apti."
@@ -1189,7 +1189,7 @@
       },
       "discriminant": "fifth_sixth_experience",
       "rule": "ccnl/tabacco-apti:worker_category",
-      "calculation": "src/ccnl_engine: worker_category",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the service or higher-duties progression rule and qualifying history for this variant, then test tabacco-apti."
@@ -1203,8 +1203,8 @@
         "section": "Articolo 12"
       },
       "discriminant": "grade_3b",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#levels[code=3B].category",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#levels[code=3B].category",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
       "remediation": "The level 3B category is null and its description does not establish the quoted operaio responsible for plant operation. Encode the role-specific category and collect a tabacco-apti classification test; the notice 3B category-input test does not prove the job mapping."
@@ -1219,7 +1219,7 @@
       },
       "discriminant": "higher_duties",
       "rule": "ccnl/tabacco-apti:worker_category",
-      "calculation": "src/ccnl_engine: worker_category",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the service or higher-duties progression rule and qualifying history for this variant, then test tabacco-apti."
@@ -1233,8 +1233,8 @@
         "section": "Articolo 12"
       },
       "discriminant": "quadri",
-      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#levels[code=1S].category",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tabacco-apti.json#levels[code=1S].category",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Art. 12 puts quadri in 1° Super, but levels[code=1S].category is impiegato. Correct it to quadro and collect a tabacco-apti test selecting the quadro category and its sickness/notice treatment."
@@ -1249,7 +1249,7 @@
       },
       "discriminant": "apprentice",
       "rule": "ccnl/tabacco-apti:workplace_injury",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the INAIL integration to 100% normal net pay for this variant (including apprentice eligibility as appropriate), wire injury absence, and test tabacco-apti."
@@ -1264,7 +1264,7 @@
       },
       "discriminant": "operai",
       "rule": "ccnl/tabacco-apti:workplace_injury",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the INAIL integration to 100% normal net pay for this variant (including apprentice eligibility as appropriate), wire injury absence, and test tabacco-apti."

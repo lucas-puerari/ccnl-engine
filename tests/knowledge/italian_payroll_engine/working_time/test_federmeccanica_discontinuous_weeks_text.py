@@ -22,17 +22,17 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     LeaveBucket,
     NoticeIndemnityEvent,
     OvertimeEvent,
     OvertimeKind,
     SicknessEpisode,
 )
-from tests.knowledge.ccnl_engine.federmeccanica_cases import IMPIEGATO, run
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import IMPIEGATO, run
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = pytest.mark.census("metalmeccanico-federmeccanica")
 

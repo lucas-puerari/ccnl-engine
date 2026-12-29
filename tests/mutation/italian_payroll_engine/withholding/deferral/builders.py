@@ -13,27 +13,27 @@ from decimal import Decimal
 from functools import cache
 from typing import TYPE_CHECKING
 
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.balance.obligation.models import EmploymentObligations
-from ccnl_engine.event.facade import FringeEvent
-from ccnl_engine.irpef.declaration.inputs import (
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.balance.obligation.models import EmploymentObligations
+from italian_payroll_engine.event.facade import FringeEvent
+from italian_payroll_engine.irpef.declaration.inputs import (
     PriorYearTaxFacts,
     ShortfallDeferralRequest,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.withholding.deferral.inputs import DeferredShortfall
-from ccnl_engine.year.competence.services import (
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.withholding.deferral.inputs import DeferredShortfall
+from italian_payroll_engine.year.competence.services import (
     calculate_competence_year,
 )
-from tests.unit.ccnl_engine.builders import year_plan
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.event.facade import AbsenceEvent
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.year.results import CompetenceYearResult
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.event.facade import AbsenceEvent
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.year.results import CompetenceYearResult
 
 __all__ = [
     "CCNL",

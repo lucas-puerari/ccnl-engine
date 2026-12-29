@@ -8,7 +8,7 @@
   "provenance": {
     "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 8 ('Impiegati agricoli', CNEL A021), level 4, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
     "obtained_on": "2026-12-27",
-    "independence": "Independent software with its own pay table, INPS row and TFR, not derived from ccnl-engine. No amount of pay and no rate was entered by us. The INPS is its row 1053, group 'Agricoltura', office staff (worker 8.84%, employer 25.63%, dated 2019). The divisors, 26 and 169, and the 14 payments a year are its own. Its table stops at 1 August 2021. How the program obtained it is not known: it may come from the same signed text as ours.",
+    "independence": "Independent software with its own pay table, INPS row and TFR, not derived from italian-payroll-engine. No amount of pay and no rate was entered by us. The INPS is its row 1053, group 'Agricoltura', office staff (worker 8.84%, employer 25.63%, dated 2019). The divisors, 26 and 169, and the 14 payments a year are its own. Its table stops at 1 August 2021. How the program obtained it is not known: it may come from the same signed text as ours.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
     "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },

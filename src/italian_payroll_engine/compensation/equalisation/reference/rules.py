@@ -5,11 +5,13 @@ from __future__ import annotations
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.equalisation.models import EqualisationElement
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.compensation.equalisation.models import (
+        EqualisationElement,
+    )
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 
 def reference_window(

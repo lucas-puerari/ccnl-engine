@@ -10,11 +10,11 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.apprenticeship.models import UnderClassificationPeriod
-from ccnl_engine.apprenticeship.period import period_index
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.apprenticeship.models import UnderClassificationPeriod
+from italian_payroll_engine.apprenticeship.period import period_index
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.errors import MissingRequiredFactError
 
 _CCNL = load_ccnl("ortofrutticoli-agrumari")
 _TRACK = _CCNL.apprenticeship_track_named("professionalizzante_meta")

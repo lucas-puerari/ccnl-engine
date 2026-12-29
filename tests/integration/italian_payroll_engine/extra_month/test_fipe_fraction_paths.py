@@ -26,17 +26,23 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import CompetenceYearPlan, PayrollEngine, TaxYearPlan
-from ccnl_engine.events import AbsenceEvent, ParentalLeaveEvent, ParentalLeaveTaken
-from ccnl_engine.inputs import (
+from italian_payroll_engine import CompetenceYearPlan, PayrollEngine, TaxYearPlan
+from italian_payroll_engine.events import (
+    AbsenceEvent,
+    ParentalLeaveEvent,
+    ParentalLeaveTaken,
+)
+from italian_payroll_engine.inputs import (
     EmploymentChange,
     EmploymentPeriod,
     NaspiCase,
     TerminationCause,
     WeeklyHours,
 )
-from tests.integration.ccnl_engine.extra_month.test_takeover_paths import paths
-from tests.knowledge.ccnl_engine.builders_configuration import (
+from tests.integration.italian_payroll_engine.extra_month.test_takeover_paths import (
+    paths,
+)
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
     RESIDENT_ALGHERO,
     commercio_l4,
     year,

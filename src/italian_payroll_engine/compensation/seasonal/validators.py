@@ -11,14 +11,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.rest_extension.rules import extended
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.employer.option.models import SEASONAL
-from ccnl_engine.employer.option.rules import OPTIONS_FACT
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm, NaspiExclusion
+from italian_payroll_engine.compensation.rest_extension.rules import extended
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.employer.option.models import SEASONAL
+from italian_payroll_engine.employer.option.rules import OPTIONS_FACT
+from italian_payroll_engine.employment.fixed_term.inputs import (
+    FixedTerm,
+    NaspiExclusion,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = [
     "SEASONAL_RATE_EXCLUDED",

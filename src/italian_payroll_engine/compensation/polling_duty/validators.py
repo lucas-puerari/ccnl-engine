@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.polling_duty.inputs import PollingDutyEvent
-from ccnl_engine.working_time.inputs import HolidayWorkEvent
+from italian_payroll_engine.compensation.polling_duty.inputs import PollingDutyEvent
+from italian_payroll_engine.working_time.inputs import HolidayWorkEvent
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 
 __all__ = ["polling_duty_errors"]
 

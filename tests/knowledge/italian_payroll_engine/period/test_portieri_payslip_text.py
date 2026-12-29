@@ -24,15 +24,15 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.pay_item.rounding.policies import money
-from tests.knowledge.ccnl_engine.period.validation_packet.runner import (
+from italian_payroll_engine.pay_item.rounding.policies import money
+from tests.knowledge.italian_payroll_engine.period.validation_packet.runner import (
     FOLDER,
     compute_result,
 )
-from tests.knowledge.ccnl_engine.portieri_cases import item
+from tests.knowledge.italian_payroll_engine.portieri_cases import item
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("portieri-fabbricati-confedilizia")
 

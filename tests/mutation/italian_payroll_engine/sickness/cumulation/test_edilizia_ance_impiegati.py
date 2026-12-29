@@ -13,10 +13,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment, SicknessWorker
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.sickness.cumulation.rules import (
+    CumulativeTreatment,
+    SicknessWorker,
+)
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 pytestmark = pytest.mark.census("edilizia-ance-impiegati")
 

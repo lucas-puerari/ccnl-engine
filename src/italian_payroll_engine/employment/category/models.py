@@ -2,7 +2,7 @@
 
 from enum import StrEnum
 
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 __all__ = [
     "QUADRO_ROLE",

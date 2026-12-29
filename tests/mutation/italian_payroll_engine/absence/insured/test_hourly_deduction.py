@@ -14,15 +14,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.events import (
+from italian_payroll_engine import Employment
+from italian_payroll_engine.events import (
     DisabilityPermitEvent,
     MaternityLeaveEvent,
     PaternityLeaveEvent,
     WorkEvent,
     WorkInjuryEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     ContributableHours,
     FixedTerm,
     NoPensionFund,
@@ -31,10 +31,10 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 pytestmark = pytest.mark.legal_scenario
 

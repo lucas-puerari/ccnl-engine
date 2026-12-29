@@ -10,7 +10,7 @@ override that drops or lowers a CCNL extra month raises ``InvalidInputError``.
 
 from datetime import date
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -18,8 +18,8 @@ from ccnl_engine import (
     InvalidInputError,
     PayrollEngine,
 )
-from ccnl_engine.inputs import CalendarOverride, CalendarOverrideReason, WorkCalendar
-from ccnl_engine.inputs import Permanent
+from italian_payroll_engine.inputs import CalendarOverride, CalendarOverrideReason, WorkCalendar
+from italian_payroll_engine.inputs import Permanent
 
 engine = PayrollEngine.bundled()
 

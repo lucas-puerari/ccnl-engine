@@ -14,20 +14,24 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.pay_item.facade import TravelAllowanceItem
-from ccnl_engine.variable_pay.loaders import load_variable_pay_rules
-from ccnl_engine.variable_pay.travel.relocation.rules import (
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.pay_item.facade import TravelAllowanceItem
+from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
+from italian_payroll_engine.variable_pay.travel.relocation.rules import (
     _months_paid,
     relocation_assessment,
 )
-from ccnl_engine.variable_pay.travel.terms import TravelTerms
-from ccnl_engine.working_time.travel.relocation.models import RelocationMonths
-from tests.mutation.ccnl_engine.variable_pay.travel.test_daily_share import _trip
-from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
+from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+from italian_payroll_engine.working_time.travel.relocation.models import (
+    RelocationMonths,
+)
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_daily_share import (
+    _trip,
+)
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 _COMMERCIO = ("commercio-confcommercio", "4")
 

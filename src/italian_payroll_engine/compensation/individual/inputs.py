@@ -6,7 +6,7 @@ as a fixed allowance of the level: part time, a partial month and the ratei
 of an extra month scale it like the minimo, and it enters the TFR base
 unless the agreement says otherwise.  An absorbable element shrinks by the
 increases of the minimo after the day its amount is stated (see
-:mod:`~ccnl_engine.compensation.individual.rules`).
+:mod:`~italian_payroll_engine.compensation.individual.rules`).
 """
 
 from __future__ import annotations
@@ -15,8 +15,8 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import (
     reject,
     require_bool,
     require_code,

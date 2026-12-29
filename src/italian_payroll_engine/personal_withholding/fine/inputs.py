@@ -5,8 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import (
     require_bool,
     require_date,
     require_decimal,
@@ -29,7 +29,8 @@ class DisciplinaryFineEvent:
 
     The fine is a sanction on pay already earned: it lowers neither the
     taxable income nor the INPS base, and the run withholds it from the net
-    its other lines leave (:mod:`~ccnl_engine.personal_withholding.fine.services`).
+    its other lines leave
+    (:mod:`~italian_payroll_engine.personal_withholding.fine.services`).
     The employer pays it to the INPS pension fund (Commercio art. 242, last
     paragraph).  The law caps it at four hours of base pay (art. 7 c. 4 L.
     300/1970), a CCNL may set a lower cap (Commercio, operatori di vendita

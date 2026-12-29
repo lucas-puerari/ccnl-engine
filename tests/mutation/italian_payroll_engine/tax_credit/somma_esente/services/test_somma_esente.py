@@ -9,45 +9,45 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.balance.obligation.models import (
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.balance.obligation.models import (
     SOMMA_ESENTE_RECOVERY,
     EmploymentObligations,
     RecoveryObligation,
 )
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
-from ccnl_engine.irpef.results import TaxComputation, TaxLineItem
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.facade import CompetencePeriod
-from ccnl_engine.pay_item.loaders import load_policy_resolver
-from ccnl_engine.pay_item.policies import PolicyContext
-from ccnl_engine.period.services import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.irpef.other_income.inputs import CurrentYearTaxFacts
+from italian_payroll_engine.irpef.results import TaxComputation, TaxLineItem
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
+from italian_payroll_engine.pay_item.loaders import load_policy_resolver
+from italian_payroll_engine.pay_item.policies import PolicyContext
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.tax_credit.account.models import SommaEsenteAccount
-from ccnl_engine.tax_credit.models import SommaEsenteBand, SommaEsenteRules
-from ccnl_engine.tax_credit.recovery.models import (
+from italian_payroll_engine.tax_credit.account.models import SommaEsenteAccount
+from italian_payroll_engine.tax_credit.models import SommaEsenteBand, SommaEsenteRules
+from italian_payroll_engine.tax_credit.recovery.models import (
     InstallmentRun,
     RecoveryPlan,
 )
-from ccnl_engine.tax_credit.somma_esente.services import (
+from italian_payroll_engine.tax_credit.somma_esente.services import (
     SommaEsenteOutcome,
     SommaEsentePosting,
     resolve_somma_esente,
 )
-from ccnl_engine.withholding.schedule.models import WithholdingPosition
-from tests.integration.ccnl_engine.period.builders import (
+from italian_payroll_engine.withholding.schedule.models import WithholdingPosition
+from tests.integration.italian_payroll_engine.period.builders import (
     account_total,
     period_request,
 )
-from tests.unit.ccnl_engine.builders import make_year_rules
+from tests.unit.italian_payroll_engine.builders import make_year_rules
 
 if TYPE_CHECKING:
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.sector.models import YearRules
 
 _ZERO = Decimal(0)
 _YEAR = 2026

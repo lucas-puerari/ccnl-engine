@@ -29,14 +29,14 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import TYPE_CHECKING, final
 
-from ccnl_engine.collection.validators import items_of_type, tuple_of
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import require_bool, require_date
+from italian_payroll_engine.collection.validators import items_of_type, tuple_of
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import require_bool, require_date
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 
 __all__ = ["EmploymentSpell", "spell_days", "spells_of", "spells_with"]
 

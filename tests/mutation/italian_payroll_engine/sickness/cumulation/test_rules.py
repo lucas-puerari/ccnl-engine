@@ -18,22 +18,26 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.seniority.inputs import (
+from italian_payroll_engine.seniority.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.sickness.cumulation.rules import (
+from italian_payroll_engine.sickness.cumulation.rules import (
     CcnlDay,
     CumulativeTreatment,
     ShortAbsence,
     SicknessWorker,
 )
-from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
-from ccnl_engine.sickness.integration.condition.models import ShortAbsenceReduction
-from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
-from ccnl_engine.sickness.integration.models import SicknessRules
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.sickness.window.rules import window_start
+from italian_payroll_engine.sickness.integration.band.models import (
+    SicknessSeniorityBand,
+)
+from italian_payroll_engine.sickness.integration.condition.models import (
+    ShortAbsenceReduction,
+)
+from italian_payroll_engine.sickness.integration.cumulation import SicknessCumulation
+from italian_payroll_engine.sickness.integration.models import SicknessRules
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.window.rules import window_start
 
 _ONE = Decimal(1)
 _REDUCED = Decimal("0.80")

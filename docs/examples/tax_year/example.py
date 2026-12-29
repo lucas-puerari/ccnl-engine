@@ -9,7 +9,7 @@ payment, hence the conguaglio, of 2026.
 
 from datetime import date
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -17,7 +17,7 @@ from ccnl_engine import (
     PayrollEngine,
     TaxYearPlan,
 )
-from ccnl_engine.inputs import Permanent
+from italian_payroll_engine.inputs import Permanent
 
 engine = PayrollEngine.bundled()
 employment = Employment(

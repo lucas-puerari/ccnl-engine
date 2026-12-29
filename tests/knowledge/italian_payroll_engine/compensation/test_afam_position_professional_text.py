@@ -9,8 +9,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.inputs import (
+from italian_payroll_engine import Employment
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     IndividualElement,
     NoPensionFund,
@@ -19,12 +19,15 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WeeklyHours,
 )
-from ccnl_engine.leave.inputs import LeaveTakenEvent
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.run.models import PayrollRun
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.run.models import PayrollRun
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 pytestmark = pytest.mark.census("afam-aran")
 

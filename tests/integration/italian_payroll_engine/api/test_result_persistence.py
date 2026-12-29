@@ -6,18 +6,18 @@ import copy
 import json
 import pickle
 
-from ccnl_engine import CompetenceYearPlan, PayrollEngine, PeriodInput
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.inputs import (
+from italian_payroll_engine import CompetenceYearPlan, PayrollEngine, PeriodInput
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.inputs import (
     request_from_json,
     request_to_json,
     stored_closing_state,
     stored_state_from_json,
     stored_state_to_json,
 )
-from ccnl_engine.reconciliation.validators import reconcile
-from ccnl_engine.results import result_to_json
-from tests.knowledge.ccnl_engine.period.builders import (
+from italian_payroll_engine.reconciliation.validators import reconcile
+from italian_payroll_engine.results import result_to_json
+from tests.knowledge.italian_payroll_engine.period.builders import (
     competence_year,
     regular_run,
 )

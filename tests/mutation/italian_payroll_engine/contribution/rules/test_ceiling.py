@@ -2,20 +2,22 @@
 
 from decimal import Decimal
 
-from ccnl_engine.contribution.additional_ivs.rules import AdditionalIvsPosition
-from ccnl_engine.contribution.results import (
+from italian_payroll_engine.contribution.additional_ivs.rules import (
+    AdditionalIvsPosition,
+)
+from italian_payroll_engine.contribution.results import (
     ContributionBreakdown,
 )
-from ccnl_engine.contribution.rules import resolve_contributions
-from ccnl_engine.employment.inputs import (
+from italian_payroll_engine.contribution.rules import resolve_contributions
+from italian_payroll_engine.employment.inputs import (
     Permanent,
 )
-from ccnl_engine.sector.models import YearRules
-from tests.mutation.ccnl_engine.contribution.builders import (
+from italian_payroll_engine.sector.models import YearRules
+from tests.mutation.italian_payroll_engine.contribution.builders import (
     first_run_contributions,
     inps_year_rules,
 )
-from tests.unit.ccnl_engine.builders import make_year_rules
+from tests.unit.italian_payroll_engine.builders import make_year_rules
 
 _D = Decimal
 _ZERO = Decimal(0)

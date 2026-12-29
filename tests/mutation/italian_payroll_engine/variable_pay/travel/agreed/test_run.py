@@ -10,12 +10,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.events import LeaveTakenEvent, NoticeIndemnityEvent
-from ccnl_engine.inputs import EmploymentPeriod
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.variable_pay.test_commercio_agreed_diaria_text import (
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.events import LeaveTakenEvent, NoticeIndemnityEvent
+from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.variable_pay.test_commercio_agreed_diaria_text import (  # noqa: E501
     _MARCH,
     _paid,
     _run,

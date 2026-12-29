@@ -9,22 +9,24 @@ from fractions import Fraction
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.absence.insured.extraordinary.models import ExtraordinaryLeaveRates
-from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
-from ccnl_engine.absence.insured.models import InsuredAbsenceRules
-from ccnl_engine.absence.insured.public.models import PublicLeave
-from ccnl_engine.absence.insured.public.rules import (
+from italian_payroll_engine.absence.insured.extraordinary.models import (
+    ExtraordinaryLeaveRates,
+)
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
+from italian_payroll_engine.absence.insured.models import InsuredAbsenceRules
+from italian_payroll_engine.absence.insured.public.models import PublicLeave
+from italian_payroll_engine.absence.insured.public.rules import (
     PublicPayer,
     extraordinary_share,
     paid_back,
     parental_shares,
     part_shares,
 )
-from ccnl_engine.absence.insured.rules import MonthPay
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.sickness.term.rules import DailyQuota
-from tests.mutation.ccnl_engine.absence.insured.public.builders import clause
+from italian_payroll_engine.absence.insured.rules import MonthPay
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.sickness.term.rules import DailyQuota
+from tests.mutation.italian_payroll_engine.absence.insured.public.builders import clause
 
 _DAYS = tuple(date(2026, 3, day) for day in range(2, 6))
 _ONE = Decimal(1)

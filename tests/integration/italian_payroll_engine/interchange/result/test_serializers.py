@@ -5,13 +5,16 @@ from __future__ import annotations
 import json
 from decimal import Decimal
 
-from ccnl_engine import PayrollEngine, PeriodResult, TaxYearPlan
-from ccnl_engine.interchange.result.serializers import (
+from italian_payroll_engine import PayrollEngine, PeriodResult, TaxYearPlan
+from italian_payroll_engine.interchange.result.serializers import (
     RESULT_SCHEMA_VERSION,
     result_to_json,
 )
-from ccnl_engine.version import __version__ as engine_version
-from tests.knowledge.ccnl_engine.period.builders import competence_year, regular_run
+from italian_payroll_engine.version import __version__ as engine_version
+from tests.knowledge.italian_payroll_engine.period.builders import (
+    competence_year,
+    regular_run,
+)
 
 _ENGINE = PayrollEngine.bundled()
 

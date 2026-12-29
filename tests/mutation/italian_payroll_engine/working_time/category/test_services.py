@@ -16,33 +16,37 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.errors import MissingRequiredFactError, MissingRuleError
-from ccnl_engine.events import (
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.errors import MissingRequiredFactError, MissingRuleError
+from italian_payroll_engine.events import (
     AbsenceEvent,
     HolidayWorkEvent,
     NightShiftEvent,
     OvertimeEvent,
     ShiftWorkEvent,
 )
-from ccnl_engine.working_time.category import services
-from ccnl_engine.working_time.category.models import CategoryPremiums
-from ccnl_engine.working_time.category.services import (
+from italian_payroll_engine.working_time.category import services
+from italian_payroll_engine.working_time.category.models import CategoryPremiums
+from italian_payroll_engine.working_time.category.services import (
     PREMIUM_CATEGORY_UNKNOWN,
     premium_terms,
     resolve_worked_event,
 )
-from ccnl_engine.working_time.hourly.services import hourly_terms
-from ccnl_engine.working_time.inputs import HolidayWorkKind, OvertimeKind, ShiftKind
-from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
-from ccnl_engine.working_time.results import WorkResolution
-from tests.knowledge.ccnl_engine.employment.builders import march_run
-from tests.mutation.ccnl_engine.working_time.category.builders import (
+from italian_payroll_engine.working_time.hourly.services import hourly_terms
+from italian_payroll_engine.working_time.inputs import (
+    HolidayWorkKind,
+    OvertimeKind,
+    ShiftKind,
+)
+from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
+from italian_payroll_engine.working_time.results import WorkResolution
+from tests.knowledge.italian_payroll_engine.employment.builders import march_run
+from tests.mutation.italian_payroll_engine.working_time.category.builders import (
     LATERIZI,
     SUNDAY,
     TERME,
@@ -51,10 +55,10 @@ from tests.mutation.ccnl_engine.working_time.category.builders import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
-    from ccnl_engine.working_time.results import TimeWorkEvent
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.working_time.results import TimeWorkEvent
 
 _D = Decimal
 _SUNDAY = OvertimeEvent(SUNDAY, _D(2), kind=OvertimeKind.REST_DAY)

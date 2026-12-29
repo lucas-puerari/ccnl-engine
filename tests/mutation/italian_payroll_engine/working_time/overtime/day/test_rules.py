@@ -10,15 +10,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employment.rest_day.inputs import Weekday
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.event.facade import (
     HolidayWorkEvent,
     OvertimeEvent,
     OvertimeKind,
     ShiftWorkEvent,
 )
-from ccnl_engine.working_time.event_kinds import ShiftKind
-from ccnl_engine.working_time.overtime.day.rules import (
+from italian_payroll_engine.working_time.event_kinds import ShiftKind
+from italian_payroll_engine.working_time.overtime.day.rules import (
     DayEvents,
     daily_hours_before,
     daily_overtime_before,

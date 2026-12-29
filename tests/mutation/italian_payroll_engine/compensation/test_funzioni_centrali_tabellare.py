@@ -14,7 +14,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 _CCNL = load_ccnl("funzioni-centrali-aran")
 _YEARS = (2025, 2026, 2027)

@@ -1,6 +1,6 @@
 """Handler of the hours worked in hardship: their percentages in cash.
 
-Each share of the block (:func:`~ccnl_engine.compensation.hardship.rules.
+Each share of the block (:func:`~italian_payroll_engine.compensation.hardship.rules.
 hardship_parts`) is an earning of its hours times the hourly base of the
 CCNL elements (Edilizia Art. 24 point 3) times the share, in the INPS and
 IRPEF bases and, for a condition the CCNL names, the TFR base.  The
@@ -14,25 +14,33 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.hardship.rules import hardship_base, hardship_parts
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
-from ccnl_engine.ledger.models import AccountKind, PostingIntent
-from ccnl_engine.pay_item.facade import HourlyPercentageEarning
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.compensation.hardship.rules import (
+    hardship_base,
+    hardship_parts,
+)
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
+from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
+from italian_payroll_engine.pay_item.facade import HourlyPercentageEarning
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import (
     _require_resolution,
     _treatment_from_resolution,
 )
-from ccnl_engine.variable_pay.piecework.element.rules import with_contractual_profit
+from italian_payroll_engine.variable_pay.piecework.element.rules import (
+    with_contractual_profit,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.hardship.inputs import HardshipWorkEvent
-    from ccnl_engine.compensation.hardship.models import HardshipAllowances
-    from ccnl_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.hardship.inputs import HardshipWorkEvent
+    from italian_payroll_engine.compensation.hardship.models import HardshipAllowances
+    from italian_payroll_engine.pay_item.facade import PayItem
 
 __all__ = ["HARDSHIP_PAID", "_handle_hardship_work"]
 

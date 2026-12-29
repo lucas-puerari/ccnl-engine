@@ -7,7 +7,7 @@ e 6", "dal 2 al 4 giorno [...] il 90%", "dal 5° giorno [...] il 100%".
 
 READING, a part time agreed on some days of the week: a waiting day without
 work due, paid less than whole, is neither taken off nor paid, as in the
-sickness (:mod:`~ccnl_engine.sickness.term.pattern.rules`).  D.P.R. 1124/1965
+sickness (:mod:`~italian_payroll_engine.sickness.term.pattern.rules`).  D.P.R. 1124/1965
 art. 73 owes the 60% "altresì, per le giornate Festive": the monthly pay, not
 touched, already holds that day at more than the 60%, as it does the Sunday.
 Other readings, FIPE level 3, Monday to Wednesday, hurt on a Wednesday: the day
@@ -22,17 +22,17 @@ from decimal import Decimal
 from itertools import groupby
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.base.normal.rules import normal_share
-from ccnl_engine.sickness.owed.rules import share_without
+from italian_payroll_engine.sickness.base.normal.rules import normal_share
+from italian_payroll_engine.sickness.owed.rules import share_without
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.insured.injury_models import (
+    from italian_payroll_engine.absence.insured.injury_models import (
         InjuryIntegrationBand,
         InjuryRules,
     )
-    from ccnl_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.absence.insured.rules import MonthPay
 
 __all__ = ["on_injury_base", "waiting_days_off", "waiting_pay"]
 

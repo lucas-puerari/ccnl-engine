@@ -5,12 +5,12 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.plan.rules import plan_months
+from italian_payroll_engine.employment.plan.rules import plan_months
 
 if TYPE_CHECKING:
-    from ccnl_engine.leave.accrual.models import AccrualFacts
-    from ccnl_engine.leave.permit.models import PermitRules
-    from ccnl_engine.leave.permit.ramp import NewHireRamp, RampStep
+    from italian_payroll_engine.leave.accrual.models import AccrualFacts
+    from italian_payroll_engine.leave.permit.models import PermitRules
+    from italian_payroll_engine.leave.permit.ramp import NewHireRamp, RampStep
 
 __all__ = ["ramp_applies", "ramp_factor", "ramp_months", "step_share"]
 

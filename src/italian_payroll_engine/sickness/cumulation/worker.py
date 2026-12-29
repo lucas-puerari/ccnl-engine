@@ -7,15 +7,15 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.full_time.rules import part_time_ratio
+from italian_payroll_engine.employment.full_time.rules import part_time_ratio
 
 if TYPE_CHECKING:
-    from ccnl_engine.calendar.holiday.models import NationalHolidays
-    from ccnl_engine.employment.fact.inputs import WorkPattern
-    from ccnl_engine.employment.inputs import Employment
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.seniority.inputs import SeniorityFact
+    from italian_payroll_engine.calendar.holiday.models import NationalHolidays
+    from italian_payroll_engine.employment.fact.inputs import WorkPattern
+    from italian_payroll_engine.employment.inputs import Employment
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.seniority.inputs import SeniorityFact
 
 
 @dataclass(frozen=True)

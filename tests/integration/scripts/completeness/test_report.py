@@ -8,16 +8,16 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.agreement.census.models import Census
-from ccnl_engine.agreement.validity.models import ValidityWindow
-from ccnl_engine.catalog.loaders import list_contracts, load_ccnl
-from ccnl_engine.limitation.loaders import load_engine_limitations
-from ccnl_engine.limitation.models import (
+from italian_payroll_engine.agreement.census.models import Census
+from italian_payroll_engine.agreement.validity.models import ValidityWindow
+from italian_payroll_engine.catalog.loaders import list_contracts, load_ccnl
+from italian_payroll_engine.limitation.loaders import load_engine_limitations
+from italian_payroll_engine.limitation.models import (
     LimitationStatus,
     ModelLimitation,
     MonetaryImpact,
 )
-from ccnl_engine.limitation.search.models import SearchedDocument
+from italian_payroll_engine.limitation.search.models import SearchedDocument
 from scripts.completeness import report
 from scripts.provenance.evidence.check import snapshot
 from scripts.provenance.rules import PayableRule

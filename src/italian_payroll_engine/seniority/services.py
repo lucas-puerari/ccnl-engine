@@ -1,7 +1,7 @@
 """Seniority of a run: whether it is known, required and what it pays.
 
 The recognised seniority is a fact of the employment
-(:class:`~ccnl_engine.employment.fact.inputs.SeniorityFact`),
+(:class:`~italian_payroll_engine.employment.fact.inputs.SeniorityFact`),
 aged to the first day of the competence month.  It is required only when
 the level pays seniority increments to the worker's category, or holds an
 allowance gated by months of service.  The run always records a
@@ -19,21 +19,21 @@ from dataclasses import dataclass
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.capability.rule.services import contract_rules
-from ccnl_engine.compensation.element.rules import service_gated_allowances
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.capability.rule.services import contract_rules
+from italian_payroll_engine.compensation.element.rules import service_gated_allowances
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.seniority.category.rules import increments_category_issue
-from ccnl_engine.seniority.cohort.rules import (
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.seniority.category.rules import increments_category_issue
+from italian_payroll_engine.seniority.cohort.rules import (
     frozen_increments_issue,
     frozen_unstated,
 )
-from ccnl_engine.seniority.credit import credited_increment_months
-from ccnl_engine.seniority.rules import (
+from italian_payroll_engine.seniority.credit import credited_increment_months
+from italian_payroll_engine.seniority.rules import (
     NOT_APPLICABLE_BY_CONTRACT,
     increments_apply,
     term_excluded,
@@ -42,10 +42,10 @@ from ccnl_engine.seniority.rules import (
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.provenance.source.models import SourceLocation
-    from ccnl_engine.seniority.inputs import (
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.provenance.source.models import SourceLocation
+    from italian_payroll_engine.seniority.inputs import (
         SeniorityFact,
     )
 

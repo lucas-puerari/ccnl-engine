@@ -6,7 +6,7 @@ import calendar
 from dataclasses import dataclass
 from datetime import date
 
-from ccnl_engine.calendar.tax_year.rules import TaxYearBasis, TaxYearPolicy
+from italian_payroll_engine.calendar.tax_year.rules import TaxYearBasis, TaxYearPolicy
 
 __all__ = ["EffectiveDateContext", "TemporalContext"]
 
@@ -61,7 +61,7 @@ class TemporalContext:
         competence: First day of the competence period.  Used for CCNL
             time-series lookups (base salary, seniority, allowances).
         fiscal_year: Tax year of the run, attributed from the payment date
-            by :class:`~ccnl_engine.calendar.tax_year.rules.TaxYearPolicy`.
+            by :class:`~italian_payroll_engine.calendar.tax_year.rules.TaxYearPolicy`.
             Selects the statutory rate tables (IRPEF brackets, INPS
             thresholds, fringe-benefit ceilings) and the year-to-date state.
         payment: Date on which the payslip is paid.  Used for withholding
@@ -93,7 +93,7 @@ class TemporalContext:
         """Build from competence year, month and payment date.
 
         A payment before the first day of the competence period raises
-        :class:`~ccnl_engine.errors.InvalidInputError`.
+        :class:`~italian_payroll_engine.errors.InvalidInputError`.
 
         Args:
             year: Competence year.

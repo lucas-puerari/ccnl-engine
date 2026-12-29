@@ -8,8 +8,8 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.sickness.cumulation.rules import CcnlDay
-    from ccnl_engine.sickness.day.models import SickPayRules
+    from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
+    from italian_payroll_engine.sickness.day.models import SickPayRules
 
 __all__ = ["day_conditions", "in_probation", "starts_after_probation"]
 

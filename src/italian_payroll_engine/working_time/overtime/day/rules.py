@@ -39,11 +39,11 @@ from enum import StrEnum
 from itertools import takewhile
 from typing import TYPE_CHECKING
 
-from ccnl_engine.working_time.event_kinds import OvertimeKind, ShiftKind
+from italian_payroll_engine.working_time.event_kinds import OvertimeKind, ShiftKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.rest_day.inputs import Weekday
-    from ccnl_engine.event.facade import (
+    from italian_payroll_engine.employment.rest_day.inputs import Weekday
+    from italian_payroll_engine.event.facade import (
         HolidayWorkEvent,
         OvertimeEvent,
         ShiftWorkEvent,

@@ -8,14 +8,14 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from ccnl_engine.collection.validators import (
+from italian_payroll_engine.collection.validators import (
     frozenset_of,
     items_of_type,
     mapping_of,
     tuple_of,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import require_str
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import require_str
 
 _FEATURE = "test_feature"
 _INTS = items_of_type(int, feature=_FEATURE)

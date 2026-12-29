@@ -6,8 +6,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import SharedWeeklyHours
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import SharedWeeklyHours
 
 
 def test_the_worker_takes_part_of_the_job() -> None:

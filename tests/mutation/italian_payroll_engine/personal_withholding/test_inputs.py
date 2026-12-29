@@ -8,14 +8,14 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.balance.obligation.models import EmploymentObligations
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.personal_withholding.inputs import (
+from italian_payroll_engine.balance.obligation.models import EmploymentObligations
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.personal_withholding.inputs import (
     PersonalWithholding,
     PersonalWithholdingKind,
     check_personal_withholdings,
 )
-from ccnl_engine.personal_withholding.models import WithheldToDate
+from italian_payroll_engine.personal_withholding.models import WithheldToDate
 
 _FIELDS: dict[str, Any] = {
     "withholding_id": "cessione_1",

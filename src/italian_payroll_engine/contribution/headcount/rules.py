@@ -5,13 +5,13 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING, Protocol
 
-from ccnl_engine.contribution.rate.models import ApprenticeRates, InpsRates
-from ccnl_engine.errors import DataIntegrityError
+from italian_payroll_engine.contribution.rate.models import ApprenticeRates, InpsRates
+from italian_payroll_engine.errors import DataIntegrityError
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from ccnl_engine.contribution.headcount.models import (
+    from italian_payroll_engine.contribution.headcount.models import (
         ApprenticeRawRates,
         InpsRawRates,
     )

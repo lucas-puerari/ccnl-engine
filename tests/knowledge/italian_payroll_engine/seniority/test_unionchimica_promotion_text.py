@@ -23,8 +23,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import SeniorityFact, SeniorityPromotion, SenioritySource
-from tests.knowledge.ccnl_engine.federmeccanica_cases import IMPIEGATO, paid, run
+from italian_payroll_engine.inputs import (
+    SeniorityFact,
+    SeniorityPromotion,
+    SenioritySource,
+)
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import (
+    IMPIEGATO,
+    paid,
+    run,
+)
 
 
 @pytest.mark.census("chimica-affini-pmi-unionchimica")

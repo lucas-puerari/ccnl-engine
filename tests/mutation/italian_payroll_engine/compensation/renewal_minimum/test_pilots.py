@@ -28,22 +28,22 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Employment, Headcount
-from ccnl_engine.inputs import (
+from italian_payroll_engine import EmployerProfile, Employment, Headcount
+from italian_payroll_engine.inputs import (
     EmploymentSector,
     NoPensionFund,
     Permanent,
     PriorYearTaxFacts,
 )
-from tests.integration.ccnl_engine.surtax.residence.builders import (
+from tests.integration.italian_payroll_engine.surtax.residence.builders import (
     COMUNE_BELFIORE,
     REGIONE,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import history, regular_period
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import history, regular_period
 
 if TYPE_CHECKING:
-    from ccnl_engine.results import CalculationDecision
+    from italian_payroll_engine.results import CalculationDecision
 
 pytestmark = pytest.mark.legal_scenario
 

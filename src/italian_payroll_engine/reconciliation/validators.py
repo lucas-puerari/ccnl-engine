@@ -1,7 +1,7 @@
 """Reconciliation invariants for PeriodResult.
 
 Each invariant is a pure function that accepts a result (and, where needed,
-the opening :class:`~ccnl_engine.balance.models.PeriodState` and the
+the opening :class:`~italian_payroll_engine.balance.models.PeriodState` and the
 :class:`RunFacts` of the run) and returns a list of
 :class:`ReconciliationViolation` instances coded with an
 :class:`InvariantCode`.
@@ -41,23 +41,23 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.reconciliation.agent.validators import (
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.reconciliation.agent.validators import (
     check_non_agent_untaxed,
 )
-from ccnl_engine.reconciliation.attribution.validators import (
+from italian_payroll_engine.reconciliation.attribution.validators import (
     check_amount_has_decision,
 )
-from ccnl_engine.reconciliation.ceiling.validators import (
+from italian_payroll_engine.reconciliation.ceiling.validators import (
     check_contribution_ceiling,
     check_irpef_annual_reconciliation,
 )
-from ccnl_engine.reconciliation.decision.validators import (
+from italian_payroll_engine.reconciliation.decision.validators import (
     check_decision_provenance,
     check_substitute_tax_eligibility,
     check_substitute_tax_plafond,
 )
-from ccnl_engine.reconciliation.ledger.validators import (
+from italian_payroll_engine.reconciliation.ledger.validators import (
     check_earning_contribution_exclusive,
     check_employer_cost_identity,
     check_gross_identity,
@@ -66,29 +66,29 @@ from ccnl_engine.reconciliation.ledger.validators import (
     check_net_identity,
     check_pay_item_posted,
 )
-from ccnl_engine.reconciliation.lifecycle.validators import (
+from italian_payroll_engine.reconciliation.lifecycle.validators import (
     check_extra_month_accrual_limit,
     check_run_within_employment,
 )
-from ccnl_engine.reconciliation.remittance.validators import (
+from italian_payroll_engine.reconciliation.remittance.validators import (
     check_remittance_code_consistent,
 )
-from ccnl_engine.reconciliation.sign.validators import check_signs
-from ccnl_engine.reconciliation.transition.validators import (
+from italian_payroll_engine.reconciliation.sign.validators import check_signs
+from italian_payroll_engine.reconciliation.transition.validators import (
     check_carried_recovery_advance,
     check_credit_recovery_bounds,
     check_run_counters,
     check_ytd_continuity,
 )
-from ccnl_engine.reconciliation.types import (
+from italian_payroll_engine.reconciliation.types import (
     InvariantCode,
     ReconciliationViolation,
     RunFacts,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.period.results import PeriodResult
 
 __all__ = [
     "InvariantCode",

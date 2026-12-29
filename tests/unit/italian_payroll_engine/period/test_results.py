@@ -7,28 +7,28 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.balance.cash.account.models import (
+from italian_payroll_engine.balance.cash.account.models import (
     EarningsYtd,
     TaxYtd,
 )
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.calendar.models import WorkCalendar
-from ccnl_engine.capability.results import CapabilityReport
-from ccnl_engine.contribution.results import ContributionBreakdown
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.irpef.results import TaxComputation
-from ccnl_engine.ledger.models import AccountKind, LedgerEntry
-from ccnl_engine.pay_item.facade import (
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.calendar.models import WorkCalendar
+from italian_payroll_engine.capability.results import CapabilityReport
+from italian_payroll_engine.contribution.results import ContributionBreakdown
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.irpef.results import TaxComputation
+from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry
+from italian_payroll_engine.pay_item.facade import (
     BaseSalaryEarning,
     CompetencePeriod,
 )
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.variable_pay.benefit.results import BenefitBreakdown
-from tests.integration.ccnl_engine.withholding.builders import (
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.variable_pay.benefit.results import BenefitBreakdown
+from tests.integration.italian_payroll_engine.withholding.builders import (
     calendar_schedule,
 )
 

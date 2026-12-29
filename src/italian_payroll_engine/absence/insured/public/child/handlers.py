@@ -14,31 +14,31 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.issue.rules import no_quota
-from ccnl_engine.absence.insured.public.models import PublicLeave
-from ccnl_engine.absence.insured.public.rules import PublicPay
-from ccnl_engine.absence.insured.public.services import (
+from italian_payroll_engine.absence.insured.issue.rules import no_quota
+from italian_payroll_engine.absence.insured.public.models import PublicLeave
+from italian_payroll_engine.absence.insured.public.rules import PublicPay
+from italian_payroll_engine.absence.insured.public.services import (
     EMPLOYER_PAYS,
     clause_unread,
     post_public_leave,
 )
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.handlers import EventEffect
-from ccnl_engine.sickness.window.rules import months_after
-from ccnl_engine.working_time.handlers import _handle_absence
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.handlers import EventEffect
+from italian_payroll_engine.sickness.window.rules import months_after
+from italian_payroll_engine.working_time.handlers import _handle_absence
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.inputs import AbsenceEvent
-    from ccnl_engine.absence.insured.public.models import EmployerPaidLeave
-    from ccnl_engine.absence.insured.public.rules import PublicPayer
-    from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.event.handlers import _EventHandlerCtx
+    from italian_payroll_engine.absence.inputs import AbsenceEvent
+    from italian_payroll_engine.absence.insured.public.models import EmployerPaidLeave
+    from italian_payroll_engine.absence.insured.public.rules import PublicPayer
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.event.handlers import _EventHandlerCtx
 
 __all__ = ["CHILD_FACTS_UNKNOWN", "handle_public_absence"]
 

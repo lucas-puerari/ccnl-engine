@@ -8,11 +8,15 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine.irpef.taxable import services
-from ccnl_engine.irpef.taxable.services import _PdrSplit, pdr_split, taxable_income
+from italian_payroll_engine.irpef.taxable import services
+from italian_payroll_engine.irpef.taxable.services import (
+    _PdrSplit,
+    pdr_split,
+    taxable_income,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.pension_fund.rules import PensionContribution
+    from italian_payroll_engine.pension_fund.rules import PensionContribution
 
 _D = Decimal
 _RATE = _D("0.0919")

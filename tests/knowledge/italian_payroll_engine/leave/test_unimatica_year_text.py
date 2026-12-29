@@ -24,12 +24,16 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.federmeccanica_cases import IMPIEGATO, OPERAIO, run
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import (
+    IMPIEGATO,
+    OPERAIO,
+    run,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.inputs import WorkerCategory
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.inputs import WorkerCategory
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("informatica-pmi-unimatica")
 

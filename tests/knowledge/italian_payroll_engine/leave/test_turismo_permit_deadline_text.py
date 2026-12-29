@@ -15,10 +15,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.turismo_cases import MAIN, SMALL, amount, run
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.turismo_cases import (
+    MAIN,
+    SMALL,
+    amount,
+    run,
+)
 
 
 def _ten_hours_left() -> PeriodState:

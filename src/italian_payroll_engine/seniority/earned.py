@@ -3,8 +3,8 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-from ccnl_engine.employment.fact.inputs import FEATURE
-from ccnl_engine.validators import require_decimal, require_int
+from italian_payroll_engine.employment.fact.inputs import FEATURE
+from italian_payroll_engine.validators import require_decimal, require_int
 
 
 @dataclass(frozen=True, slots=True)

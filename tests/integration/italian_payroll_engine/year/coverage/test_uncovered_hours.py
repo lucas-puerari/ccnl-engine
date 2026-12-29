@@ -15,10 +15,13 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.inputs import EmploymentChange, WeeklyHours
-from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, year
-from tests.knowledge.ccnl_engine.paths import four_paths
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.inputs import EmploymentChange, WeeklyHours
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
+    commercio_l4,
+    year,
+)
+from tests.knowledge.italian_payroll_engine.paths import four_paths
 
 _FULL = WeeklyHours(Decimal(40))
 

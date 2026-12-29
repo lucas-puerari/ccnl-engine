@@ -10,7 +10,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -19,16 +19,16 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.events import ShiftKind, ShiftWorkEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.events import ShiftKind, ShiftWorkEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.period.results import PeriodResult
+from italian_payroll_engine.period.results import PeriodResult
 from scripts.completeness.accepted import accepted
 
 _CCNL = "portieri-fabbricati-confedilizia"

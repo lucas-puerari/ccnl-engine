@@ -7,15 +7,15 @@ from datetime import date
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.seniority.freeze.models import SeniorityFreeze
-from ccnl_engine.seniority.freeze.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.seniority.freeze.models import SeniorityFreeze
+from italian_payroll_engine.seniority.freeze.rules import (
     freezes_at,
     freezes_of_hire,
     frozen_training,
     months_without_freeze,
 )
-from ccnl_engine.seniority.models import SeniorityIncrements
+from italian_payroll_engine.seniority.models import SeniorityIncrements
 
 _ABI = SeniorityFreeze(valid_from=date(2013, 1, 1), valid_until=date(2014, 8, 1))
 

@@ -6,11 +6,14 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.sickness.agricultural.inputs import AgriculturalDays
-from ccnl_engine.sickness.base.inputs import InpsSicknessBase, SpettacoloSicknessBase
-from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
-from ccnl_engine.validators import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.sickness.agricultural.inputs import AgriculturalDays
+from italian_payroll_engine.sickness.base.inputs import (
+    InpsSicknessBase,
+    SpettacoloSicknessBase,
+)
+from italian_payroll_engine.sickness.diagnosis import SeriousIllnessKind
+from italian_payroll_engine.validators import (
     require_bool,
     require_date,
     require_decimal,
@@ -20,7 +23,7 @@ from ccnl_engine.validators import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.models import SicknessEpisode
 
 __all__ = ["validate_episode"]
 
@@ -54,7 +57,8 @@ def validate_episode(episode: SicknessEpisode) -> None:
     """Reject an episode whose fields are malformed or inconsistent.
 
     Raises:
-        InvalidInputError: As :class:`~ccnl_engine.sickness.models.SicknessEpisode`
+        InvalidInputError: As
+        :class:`~italian_payroll_engine.sickness.models.SicknessEpisode`
             documents.
     """
     require_str(

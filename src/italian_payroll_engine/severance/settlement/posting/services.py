@@ -5,20 +5,20 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationStatus,
 )
-from ccnl_engine.employment.fact.inputs import PublicEndOfService
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.ledger.remittance.models import SEVERANCE_WITHHOLDING
-from ccnl_engine.pay_item.facade import TfrSettlementItem
-from ccnl_engine.pay_item.services import _make_entry, _require_resolution
+from italian_payroll_engine.employment.fact.inputs import PublicEndOfService
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.ledger.remittance.models import SEVERANCE_WITHHOLDING
+from italian_payroll_engine.pay_item.facade import TfrSettlementItem
+from italian_payroll_engine.pay_item.services import _make_entry, _require_resolution
 
 if TYPE_CHECKING:
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.severance.settlement.services import TfrSettlement
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.severance.settlement.services import TfrSettlement
 
 #: Capability of the TFR settlement, as the events name it.
 CAPABILITY = "termination_tfr"

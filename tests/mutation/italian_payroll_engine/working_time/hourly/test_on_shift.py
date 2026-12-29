@@ -6,12 +6,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
-from ccnl_engine.working_time.hourly.base import HourlyBase
-from ccnl_engine.working_time.hourly.components import on_shift, rateo
-from ccnl_engine.working_time.hourly.models import HourlyVariants
-from ccnl_engine.working_time.models import TimeSupplements
-from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.working_time.hourly.base import HourlyBase
+from italian_payroll_engine.working_time.hourly.components import on_shift, rateo
+from italian_payroll_engine.working_time.hourly.models import HourlyVariants
+from italian_payroll_engine.working_time.models import TimeSupplements
+from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
 _RECORD = RuleProvenance(status=ProvenanceStatus.MISSING)
 _PARTS = (("base_salary", Decimal(3400)),)

@@ -11,11 +11,11 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import WeeklyHours
-from ccnl_engine.working_time.week.long.models import LONG_WEEK_RATE
-from ccnl_engine.working_time.week.long.rules import with_role_rate
-from ccnl_engine.working_time.week.rules import with_week_divisor
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import WeeklyHours
+from italian_payroll_engine.working_time.week.long.models import LONG_WEEK_RATE
+from italian_payroll_engine.working_time.week.long.rules import with_role_rate
+from italian_payroll_engine.working_time.week.rules import with_week_divisor
 
 _SLUG = "laterizi-industria-f021"
 

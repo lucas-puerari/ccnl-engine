@@ -14,26 +14,29 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.extraordinary.handlers import (
+from italian_payroll_engine.absence.insured.extraordinary.handlers import (
     CEILING_UNKNOWN,
     EXTRAORDINARY,
     LAST_PAY_UNKNOWN,
     _issue,
 )
-from ccnl_engine.absence.insured.handlers import _span
-from ccnl_engine.absence.insured.issue.rules import no_quota
-from ccnl_engine.absence.insured.public.rules import PublicPay, extraordinary_share
-from ccnl_engine.absence.insured.public.services import post_public_leave
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.absence.insured.handlers import _span
+from italian_payroll_engine.absence.insured.issue.rules import no_quota
+from italian_payroll_engine.absence.insured.public.rules import (
+    PublicPay,
+    extraordinary_share,
+)
+from italian_payroll_engine.absence.insured.public.services import post_public_leave
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.extraordinary.inputs import (
+    from italian_payroll_engine.absence.insured.extraordinary.inputs import (
         ExtraordinaryLeaveEvent,
     )
-    from ccnl_engine.absence.insured.public.rules import PublicPayer
-    from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.decision.models import CalculationIssue
-    from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
+    from italian_payroll_engine.absence.insured.public.rules import PublicPayer
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
 
 __all__ = ["handle_public_extraordinary"]
 

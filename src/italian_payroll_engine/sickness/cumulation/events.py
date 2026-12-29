@@ -15,15 +15,17 @@ from __future__ import annotations
 from datetime import timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.cumulation import limits as lim
+from italian_payroll_engine.sickness.cumulation import limits as lim
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
-    from ccnl_engine.sickness.cumulation.limits import DayCount
-    from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
-    from ccnl_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.cumulation.limits import DayCount
+    from italian_payroll_engine.sickness.integration.cumulation import (
+        SicknessCumulation,
+    )
+    from italian_payroll_engine.sickness.models import SicknessEpisode
 
 __all__ = ["continuous_events", "hospital_left_out"]
 
@@ -62,7 +64,7 @@ def hospital_left_out(
         For a rule ``per_event``, the days of the stays longer than its
         ``more_than_days`` within ``first`` to ``day``, at most
         ``max_days`` of each continuous event; else
-        :func:`~ccnl_engine.sickness.cumulation.limits.hospital_excluded`.
+        :func:`~italian_payroll_engine.sickness.cumulation.limits.hospital_excluded`.
     """
     rule = cumulation.hospital_comporto
     if rule is None or not rule.per_event:

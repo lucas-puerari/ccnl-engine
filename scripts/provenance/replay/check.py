@@ -1,6 +1,6 @@
 """Rules of the replay of an observed payslip: what it may compare and credit.
 
-Each record of ``tests/knowledge/ccnl_engine/period/observed_payslip/``
+Each record of ``tests/knowledge/italian_payroll_engine/period/observed_payslip/``
 states in ``replay`` whether the engine can replay it:
 
 - ``full``: the request states every fact the payslip rests on
@@ -53,7 +53,9 @@ __all__ = [
 ]
 
 REPO_ROOT: Final = Path(__file__).resolve().parents[3]
-PAYSLIPS_DIR: Final = REPO_ROOT / "tests/knowledge/ccnl_engine/period/observed_payslip"
+PAYSLIPS_DIR: Final = (
+    REPO_ROOT / "tests/knowledge/italian_payroll_engine/period/observed_payslip"
+)
 REPLAYABILITY: Final = ("full", "partial", "not_replayable")
 #: Expected values a replay can compare: each has a reader in the runner.
 REPLAY_KEYS: Final = frozenset(AXIS_OF) - {"hourly_percentages"}

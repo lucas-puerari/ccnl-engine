@@ -6,22 +6,22 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.catalog.models import ccnl_axes
-from ccnl_engine.catalog.services import (
+from italian_payroll_engine.catalog.models import ccnl_axes
+from italian_payroll_engine.catalog.services import (
     inspect_ruleset,
     list_contracts,
     list_levels,
 )
-from ccnl_engine.errors import DataIntegrityError, UnknownCcnlError
-from ccnl_engine.period.repositories import (
+from italian_payroll_engine.errors import DataIntegrityError, UnknownCcnlError
+from italian_payroll_engine.period.repositories import (
     BundledKnowledgeRepository,
 )
-from ccnl_engine.provenance.ruleset.assurance.models import (
+from italian_payroll_engine.provenance.ruleset.assurance.models import (
     AssuranceAxes,
     RulesetKind,
 )
-from ccnl_engine.run.types import PeriodId
-from tests.integration.ccnl_engine.catalog.builders import (
+from italian_payroll_engine.run.types import PeriodId
+from tests.integration.italian_payroll_engine.catalog.builders import (
     AnonymousCcnlRepository,
 )
 

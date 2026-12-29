@@ -33,7 +33,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -43,14 +43,14 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.events import (
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.events import (
     NoticeIndemnityEvent,
     SicknessEpisode,
     TerminationTFREvent,
     WorkInjuryEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     CommissionFacts,
     EmploymentPeriod,
     NoPensionFund,
@@ -58,14 +58,16 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.run.models import RunKind
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import employment_only
-from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.run.models import RunKind
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
+    employment_only,
+)
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER, ENGINE
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.event.types import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.event.types import WorkEvent
 
 pytestmark = pytest.mark.census("commercio-confcommercio")
 

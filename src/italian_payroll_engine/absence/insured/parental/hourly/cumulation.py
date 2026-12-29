@@ -13,16 +13,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.parental.hourly.inputs import (
+from italian_payroll_engine.absence.insured.parental.hourly.inputs import (
     HourlyParentalLeaveEvent,
 )
-from ccnl_engine.absence.insured.rest.inputs import NursingRestEvent
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.absence.insured.rest.inputs import NursingRestEvent
+from italian_payroll_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.absence.insured.parental.hourly.models import (
+    from italian_payroll_engine.absence.insured.parental.hourly.models import (
         ParentalHourlyClause,
     )
 

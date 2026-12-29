@@ -20,18 +20,18 @@ from datetime import date
 from fractions import Fraction
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.seniority.inputs import SeniorityFact
-from ccnl_engine.termination.notice.rules import add_months
-from ccnl_engine.termination.notice.training.rules import extended, extension
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.seniority.inputs import SeniorityFact
+from italian_payroll_engine.termination.notice.rules import add_months
+from italian_payroll_engine.termination.notice.training.rules import extended, extension
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.period.inputs import DismissalGround
-    from ccnl_engine.termination.notice.band.models import NoticeBand
-    from ccnl_engine.termination.notice.models import NoticeRules
-    from ccnl_engine.termination.notice.services import NoticeTerms
+    from italian_payroll_engine.employment.period.inputs import DismissalGround
+    from italian_payroll_engine.termination.notice.band.models import NoticeBand
+    from italian_payroll_engine.termination.notice.models import NoticeRules
+    from italian_payroll_engine.termination.notice.services import NoticeTerms
 
 __all__ = [
     "conventional_months",

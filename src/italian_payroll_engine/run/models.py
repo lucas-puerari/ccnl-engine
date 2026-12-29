@@ -12,12 +12,12 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from ccnl_engine.run.types import (
+from italian_payroll_engine.run.types import (
     RunKind,
     check_year_month,
     run_kind,
 )
-from ccnl_engine.validators import reject, require_int
+from italian_payroll_engine.validators import reject, require_int
 
 __all__ = ["PayrollRun", "PayrollRunId", "RunKind", "run_identifier"]
 
@@ -69,7 +69,7 @@ class PayrollRunId:
         A kind that is not a run kind, a month outside 1-12, a year before
         1970, a sequence below 1 or a sequence above 1 on a kind other than
         an adjustment raises
-        :class:`~ccnl_engine.errors.InvalidInputError`.
+        :class:`~italian_payroll_engine.errors.InvalidInputError`.
         """
         object.__setattr__(self, "kind", run_kind(self.kind, "PayrollRunId.kind"))
         check_year_month("PayrollRunId", self.year, self.month)
@@ -97,7 +97,7 @@ class PayrollRunId:
             The typed identifier.  A ``text`` that is not a well-formed run
             id, or not in its canonical form (a ``"-1"`` or ``"-02"``
             suffix), raises
-            :class:`~ccnl_engine.errors.InvalidInputError`.
+            :class:`~italian_payroll_engine.errors.InvalidInputError`.
         """
         match = _RUN_ID_PATTERN.fullmatch(text) if isinstance(text, str) else None
         if match is None:
@@ -149,7 +149,8 @@ class PayrollRun:
 
         month: Calendar month (1-12) of the run.
         year: Year of the run month.  The tax year follows from the payment
-            date (:class:`~ccnl_engine.calendar.tax_year.rules.TaxYearPolicy`)
+            date
+            (:class:`~italian_payroll_engine.calendar.tax_year.rules.TaxYearPolicy`)
             and can be the next year when the run is paid late.
         sequence: Number of the run among the runs of its kind and month,
             from 1.  Above 1 only for a second or later adjustment run of

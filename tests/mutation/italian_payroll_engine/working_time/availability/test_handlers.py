@@ -17,17 +17,19 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.working_time.availability.handlers import (
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.working_time.availability.handlers import (
     AvailabilityTerms,
     _base,
 )
-from ccnl_engine.working_time.availability.inputs import (
+from italian_payroll_engine.working_time.availability.inputs import (
     IntermittentAvailabilityEvent,
 )
-from ccnl_engine.working_time.availability.models import IntermittentAvailability
-from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
+from italian_payroll_engine.working_time.availability.models import (
+    IntermittentAvailability,
+)
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
 
 _DAY = date(2026, 3, 10)
 _STUDI = ("studi-professionali-confprofessioni", "4")

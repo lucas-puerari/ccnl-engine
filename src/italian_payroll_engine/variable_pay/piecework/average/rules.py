@@ -22,9 +22,9 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.facade import (
     GenderViolenceLeaveEvent,
     MaternityLeaveEvent,
     PaternityLeaveEvent,
@@ -32,15 +32,15 @@ from ccnl_engine.event.facade import (
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.variable_pay.piecework.inputs import FEATURE
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.variable_pay.piecework.inputs import FEATURE
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["check_piecework_average", "days_away", "hours_within"]
 

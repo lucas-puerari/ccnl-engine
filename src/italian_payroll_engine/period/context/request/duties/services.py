@@ -5,28 +5,28 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING, NoReturn
 
-from ccnl_engine.catalog.services import resolve_ccnl
-from ccnl_engine.compensation.allowance.hourly import pay_hourly_allowances
-from ccnl_engine.compensation.proration.duties.models import LevelPay
-from ccnl_engine.compensation.proration.hourly_rules import hourly_ratio
-from ccnl_engine.compensation.proration.month.results import CountedHours
-from ccnl_engine.errors import InvalidInputError, UnknownLevelError
-from ccnl_engine.period.context.request.chain import base_chain
+from italian_payroll_engine.catalog.services import resolve_ccnl
+from italian_payroll_engine.compensation.allowance.hourly import pay_hourly_allowances
+from italian_payroll_engine.compensation.proration.duties.models import LevelPay
+from italian_payroll_engine.compensation.proration.hourly_rules import hourly_ratio
+from italian_payroll_engine.compensation.proration.month.results import CountedHours
+from italian_payroll_engine.errors import InvalidInputError, UnknownLevelError
+from italian_payroll_engine.period.context.request.chain import base_chain
 
 if TYPE_CHECKING:
     from datetime import date
     from decimal import Decimal
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.capability.rule.services import Rule
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.compensation.proration.results import RunProration
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.employment.fact.hours.inputs import LevelHours
-    from ccnl_engine.period.context.agreement.services import RunContract
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.repository import KnowledgeRepository
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.capability.rule.services import Rule
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.compensation.proration.results import RunProration
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.employment.fact.hours.inputs import LevelHours
+    from italian_payroll_engine.period.context.agreement.services import RunContract
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.repository import KnowledgeRepository
 
 __all__ = ["pay_stated_hours", "with_level_hours"]
 
@@ -48,7 +48,7 @@ def with_level_hours(
     """Return ``proration`` with the hours the request states at other levels.
 
     The hours counted from the calendar take the hourly pay the CCNL prints
-    (:meth:`~ccnl_engine.compensation.proration.month.results.CountedHours.priced_on`).
+    (:meth:`~italian_payroll_engine.compensation.proration.month.results.CountedHours.priced_on`).
 
     Returns:
         ``proration`` itself without such hours or when the run posts no

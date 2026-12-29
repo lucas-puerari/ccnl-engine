@@ -9,19 +9,19 @@ from typing import cast
 
 import pytest
 
-from ccnl_engine.assurance.models import BlockerCode, Payability
-from ccnl_engine.assurance.policies import EngineMode
-from ccnl_engine.assurance.rules import assess
-from ccnl_engine.capability.results import CapabilityReport
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.assurance.models import BlockerCode, Payability
+from italian_payroll_engine.assurance.policies import EngineMode
+from italian_payroll_engine.assurance.rules import assess
+from italian_payroll_engine.capability.results import CapabilityReport
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.decision.rules import with_open_facts
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
+from italian_payroll_engine.decision.rules import with_open_facts
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
 
 _PAID = date(2026, 3, 27)
 _NOTICE = CalculationIssue(

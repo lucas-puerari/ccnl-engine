@@ -37,7 +37,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -46,7 +46,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     EmploymentSector,
@@ -62,8 +62,8 @@ from ccnl_engine.inputs import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("aziende-termali-federterme")
 

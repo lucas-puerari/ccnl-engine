@@ -6,35 +6,38 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
-from ccnl_engine.ledger.models import AccountKind, PostingIntent
-from ccnl_engine.pay_item.facade import TravelAllowanceItem
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import _ZERO, _require_resolution
-from ccnl_engine.variable_pay.travel.agreed.rules import paid_share
-from ccnl_engine.variable_pay.travel.host.rules import host_supplement
-from ccnl_engine.variable_pay.travel.hours.rules import (
+from italian_payroll_engine.agreement.validity.rules import rule_scope
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
+from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
+from italian_payroll_engine.pay_item.facade import TravelAllowanceItem
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import _ZERO, _require_resolution
+from italian_payroll_engine.variable_pay.travel.agreed.rules import paid_share
+from italian_payroll_engine.variable_pay.travel.host.rules import host_supplement
+from italian_payroll_engine.variable_pay.travel.hours.rules import (
     travel_hours_pay,
     travel_wage,
     unstated_hours,
 )
-from ccnl_engine.variable_pay.travel.relocation.rules import (
+from italian_payroll_engine.variable_pay.travel.relocation.rules import (
     RelocationAssessment,
     relocated,
     relocation_assessment,
 )
-from ccnl_engine.variable_pay.travel.replaced.rules import replaced_pay
-from ccnl_engine.variable_pay.travel.rules import (
+from italian_payroll_engine.variable_pay.travel.replaced.rules import replaced_pay
+from italian_payroll_engine.variable_pay.travel.rules import (
     capped,
     discounted_daily,
     divided_band,
     tfr_part,
 )
-from ccnl_engine.variable_pay.travel.trip.rules import trip_overtime
-from ccnl_engine.working_time.travel.quotas import (
+from italian_payroll_engine.variable_pay.travel.trip.rules import trip_overtime
+from italian_payroll_engine.working_time.travel.quotas import (
     band_hours,
     band_series,
     fixed_amount,
@@ -43,9 +46,9 @@ from ccnl_engine.working_time.travel.quotas import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.variable_pay.models import TravelAllowanceRules
-    from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-    from ccnl_engine.variable_pay.travel.terms import TravelTerms
+    from italian_payroll_engine.variable_pay.models import TravelAllowanceRules
+    from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+    from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
 
 __all__ = ["TravelAllowanceAssessment", "_handle_travel_allowance"]
 

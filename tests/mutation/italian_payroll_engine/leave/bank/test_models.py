@@ -7,10 +7,13 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.leave.bank.models import OvertimeBank
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
-from ccnl_engine.working_time.event_kinds import OvertimeKind
+from italian_payroll_engine.leave.bank.models import OvertimeBank
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.working_time.event_kinds import OvertimeKind
 
 _CLAUSE = RuleProvenance(status=ProvenanceStatus.ASSUMED)
 

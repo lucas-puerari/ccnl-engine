@@ -13,31 +13,31 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.calendar.services import standard_calendar
-from ccnl_engine.employment.change.services import stretch_ratio
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
-from ccnl_engine.extra_month.leave_share import (
+from italian_payroll_engine.calendar.services import standard_calendar
+from italian_payroll_engine.employment.change.services import stretch_ratio
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.extra_month.balance.models import ExtraMonthWindow
+from italian_payroll_engine.extra_month.leave_share import (
     leave_share,
     maternity_share,
     with_leave_share,
 )
-from ccnl_engine.extra_month.models import ExtraMonthAccrual
-from ccnl_engine.extra_month.parental.services import own_days as _own
-from ccnl_engine.extra_month.qualification.services import (
+from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.parental.services import own_days as _own
+from italian_payroll_engine.extra_month.qualification.services import (
     month_accrual_rule,
     run_non_accruing_days,
     unknown_accrual_days,
 )
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.extra_month.services import run_schedule
-from ccnl_engine.extra_month.weight.rules import window_weight
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.extra_month.services import run_schedule
+from italian_payroll_engine.extra_month.weight.rules import window_weight
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.fact.inputs import WeeklyHours
-    from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+    from italian_payroll_engine.extra_month.schedule.models import ExtraMonthSchedule
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["calendar_extras", "month_window", "run_windows"]
 
@@ -112,7 +112,7 @@ def month_window(
     """Return the window of ``extra`` the month of the run falls in.
 
     The payslip prints its ratei maturati from it
-    (:mod:`~ccnl_engine.extra_month.progress.services`).
+    (:mod:`~italian_payroll_engine.extra_month.progress.services`).
 
     Returns:
         The ratei matured by ``month_end`` with the days of the window that
@@ -277,7 +277,7 @@ def _month_ratio(ctx: RunContext) -> Decimal:
     Returns:
         The ratio of the run's hours; for a month paid by stretches, the
         ratio of each stretch over its employed days
-        (:func:`~ccnl_engine.employment.change.services.stretch_ratio`).
+        (:func:`~italian_payroll_engine.employment.change.services.stretch_ratio`).
     """
     request = ctx.request
     full = request.full_time_weekly_hours

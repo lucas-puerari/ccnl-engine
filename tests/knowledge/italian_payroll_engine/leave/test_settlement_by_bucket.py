@@ -14,13 +14,13 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import LeaveBucket
-from ccnl_engine.inputs import LeaveBalance, TerminationCause, WorkerCategory
-from tests.knowledge.ccnl_engine.federmeccanica_cases import run
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import LeaveBucket
+from italian_payroll_engine.inputs import LeaveBalance, TerminationCause, WorkerCategory
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import run
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _BEYOND = "leave_taken_beyond_accrual"
 

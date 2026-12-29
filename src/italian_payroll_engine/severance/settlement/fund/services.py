@@ -7,21 +7,21 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationStatus,
 )
-from ccnl_engine.employment.fact.inputs import PublicEndOfService
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.severance.revaluation.services import run_tfr_revaluation
-from ccnl_engine.severance.settlement.gap.models import (
+from italian_payroll_engine.employment.fact.inputs import PublicEndOfService
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.severance.revaluation.services import run_tfr_revaluation
+from italian_payroll_engine.severance.settlement.gap.models import (
     _PENSION_FUND,
     _TFR_AT_INPS,
     _Gap,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.severance.settlement.models import TfrSettlementRules
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.severance.settlement.models import TfrSettlementRules
 
 #: Capability of the TFR settlement, as the events name it.
 CAPABILITY = "termination_tfr"

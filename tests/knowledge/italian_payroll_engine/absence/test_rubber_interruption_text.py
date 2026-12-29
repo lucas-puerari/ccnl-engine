@@ -16,8 +16,8 @@ from pathlib import Path
 
 import pytest
 
-from ccnl_engine.events import OvertimeEvent
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine.events import OvertimeEvent
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 
@@ -26,7 +26,7 @@ def test_short_interruption_is_only_paid_for_group_three() -> None:
     """The group qualifier is not repeated in the long-presence rule."""
     path = (
         Path(__file__).resolve().parents[4]
-        / "src/ccnl_engine/knowledge/census"
+        / "src/italian_payroll_engine/knowledge/census"
         / "gomma-plastica-federazione-gomma-plastica.json"
     )
     rows = json.loads(path.read_text())["requirements"]

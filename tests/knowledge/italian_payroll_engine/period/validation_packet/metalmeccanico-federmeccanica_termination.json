@@ -8,7 +8,7 @@
   "provenance": {
     "source": "April 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, after January, February and March with the same facts; termination date set on the worker, IRPEF conguaglio at the termination accepted; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables (sheets: month, thirteenth, TFR).",
     "obtained_on": "2026-12-11",
-    "independence": "Independent software with its own CCNL, INPS and tax tables, not derived from ccnl-engine or its bundle. Same settings as the ordinary month packet: the INPS employer rate of 29.06% is its own row of 2019 for the industry, chosen by us because its row of 2020 (38.55%) adds the worker's share by mistake. It computes no INAIL premium per payslip and has no m\u00e8taSalute and no MetApprendo.",
+    "independence": "Independent software with its own CCNL, INPS and tax tables, not derived from italian-payroll-engine or its bundle. Same settings as the ordinary month packet: the INPS employer rate of 29.06% is its own row of 2019 for the industry, chosen by us because its row of 2020 (38.55%) adds the worker's share by mistake. It computes no INAIL premium per payslip and has no m\u00e8taSalute and no MetApprendo.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
     "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },

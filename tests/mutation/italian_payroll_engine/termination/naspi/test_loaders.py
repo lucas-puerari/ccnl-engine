@@ -6,10 +6,10 @@ from unittest.mock import patch
 
 import pytest
 
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.termination.naspi.loaders import load_naspi_dismissal_rules
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.termination.naspi.loaders import load_naspi_dismissal_rules
 
-_READ = "ccnl_engine.termination.naspi.loaders.read_year_json"
+_READ = "italian_payroll_engine.termination.naspi.loaders.read_year_json"
 
 
 def test_invalid_table_raises() -> None:

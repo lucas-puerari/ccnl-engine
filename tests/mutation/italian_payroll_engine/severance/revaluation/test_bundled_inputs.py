@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.severance.loaders import load_tfr_revaluation_rules
+from italian_payroll_engine.severance.loaders import load_tfr_revaluation_rules
 
 _RULES = load_tfr_revaluation_rules(2026)
 

@@ -11,12 +11,12 @@
         "section": "Art. 21"
       },
       "discriminant": "five_six_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.leave_rules.week_days_annual_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.leave_rules.week_days_annual_days",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_aia_ferie_text.py::test_the_ferie_of_the_week[five-days]",
-        "tests/knowledge/ccnl_engine/leave/test_aia_ferie_text.py::test_the_ferie_of_the_week[six-days]"
+        "tests/knowledge/italian_payroll_engine/leave/test_aia_ferie_text.py::test_the_ferie_of_the_week[five-days]",
+        "tests/knowledge/italian_payroll_engine/leave/test_aia_ferie_text.py::test_the_ferie_of_the_week[six-days]"
       ],
       "remediation": "Recheck the 30 and 26 days of art. 21 against the signed text when it changes."
     },
@@ -164,11 +164,11 @@
         "section": "Art. 15"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.hourly_divisor",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_1_2.py::TestLoadOrganizzazioniAllevatoriAia::test_organizzazioni_allevatori_aia_hourly_divisor"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_1_2.py::TestLoadOrganizzazioniAllevatoriAia::test_organizzazioni_allevatori_aia_hourly_divisor"
       ],
       "remediation": "Recheck the linked test and bundle against Art. 15 at renewal."
     },
@@ -196,11 +196,11 @@
         "section": "Art. 16 / Allegato 2"
       },
       "discriminant": "levels_2025_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#levels[*].base_salary has related data; add a text-specific collected scenario for this variant and verify all quoted values."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#levels[*].base_salary has related data; add a text-specific collected scenario for this variant and verify all quoted values."
     },
     {
       "id": "base_salary_promotion_three_months",
@@ -376,11 +376,11 @@
         "section": "Art. 17"
       },
       "discriminant": "general",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.additional_months",
       "calculation": "fourteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.additional_months has related data; add a text-specific collected scenario for this variant and verify all quoted values."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.additional_months has related data; add a text-specific collected scenario for this variant and verify all quoted values."
     },
     {
       "id": "function_allowance_quadri_13_percent",
@@ -391,15 +391,15 @@
         "section": "Art. 19"
       },
       "discriminant": "quadri_13_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#levels[*].fixed_allowances",
       "calculation": "function_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_1_2.py::TestLoadOrganizzazioniAllevatoriAia::test_organizzazioni_allevatori_aia_quadro_month",
-        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_the_level_gives_the_function_allowance[1/2]",
-        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_the_level_gives_the_function_allowance[1/3]",
-        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_the_level_gives_the_function_allowance[1/4]",
-        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_the_level_gives_the_function_allowance[1/5]"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_1_2.py::TestLoadOrganizzazioniAllevatoriAia::test_organizzazioni_allevatori_aia_quadro_month",
+        "tests/knowledge/italian_payroll_engine/working_time/test_aia_quadri_overtime_text.py::test_the_level_gives_the_function_allowance[1/2]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_aia_quadri_overtime_text.py::test_the_level_gives_the_function_allowance[1/3]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_aia_quadri_overtime_text.py::test_the_level_gives_the_function_allowance[1/4]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_aia_quadri_overtime_text.py::test_the_level_gives_the_function_allowance[1/5]"
       ],
       "remediation": "Art. 6: the levels 1/2 and 1/3 are always quadri, 1/4 and 1/5 never. Recheck at renewal."
     },
@@ -487,13 +487,13 @@
         "section": "Art. 15"
       },
       "discriminant": "day_holiday_night",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_aia_overtime_text.py::test_four_overtime_hours_at_the_rate_of_their_kind[day-30]",
-        "tests/knowledge/ccnl_engine/working_time/test_aia_overtime_text.py::test_four_overtime_hours_at_the_rate_of_their_kind[night-50]",
-        "tests/knowledge/ccnl_engine/working_time/test_aia_overtime_text.py::test_four_overtime_hours_at_the_rate_of_their_kind[holiday-50]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_aia_overtime_text.py::test_four_overtime_hours_at_the_rate_of_their_kind[day-30]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_aia_overtime_text.py::test_four_overtime_hours_at_the_rate_of_their_kind[night-50]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_aia_overtime_text.py::test_four_overtime_hours_at_the_rate_of_their_kind[holiday-50]"
       ],
       "remediation": "Recheck the rates of art. 15 against the signed text when it changes."
     },
@@ -506,11 +506,11 @@
         "section": "Art. 15"
       },
       "discriminant": "holiday_night_70_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_aia_overtime_text.py::test_four_overtime_hours_at_the_rate_of_their_kind[night-holiday-70]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_aia_overtime_text.py::test_four_overtime_hours_at_the_rate_of_their_kind[night-holiday-70]"
       ],
       "remediation": "Recheck the rate of art. 15 against the signed text when it changes."
     },
@@ -523,18 +523,18 @@
         "section": "Art. 15"
       },
       "discriminant": "quadri_exempt",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[quadro-weekday]",
-        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[quadro-night]",
-        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[quadro-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[quadro-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[quadro-night-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[level-three-weekday]",
-        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[level-four-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[level-four-night-sunday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[quadro-weekday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[quadro-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[quadro-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[quadro-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[quadro-night-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[level-three-weekday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[level-four-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[level-four-night-sunday]"
       ],
       "remediation": "Arts. 6 and 15: levels 1/2 and 1/3. The rest day of the last paragraph is not kept by the engine."
     },
@@ -727,11 +727,11 @@
         "section": "Art. 55"
       },
       "discriminant": "agrifondo_employee_1_2_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.employer_funds",
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_aia_agrifondo_text.py::test_one_point_two_percent_of_the_tfr_base[employee]"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_aia_agrifondo_text.py::test_one_point_two_percent_of_the_tfr_base[employee]"
       ],
       "remediation": "Recheck the 1.2% of art. 55 against the signed text when it changes."
     },
@@ -744,11 +744,11 @@
         "section": "Art. 55"
       },
       "discriminant": "agrifondo_employer_1_2_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.employer_funds",
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_aia_agrifondo_text.py::test_one_point_two_percent_of_the_tfr_base[employer]"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_aia_agrifondo_text.py::test_one_point_two_percent_of_the_tfr_base[employer]"
       ],
       "remediation": "Recheck the 1.2% of art. 55 against the signed text when it changes."
     },
@@ -806,11 +806,11 @@
         "section": "Art. 18"
       },
       "discriminant": "ten_biennial",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.seniority_increments has related data; add a text-specific collected scenario for this variant and verify all quoted values."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.seniority_increments has related data; add a text-specific collected scenario for this variant and verify all quoted values."
     },
     {
       "id": "seniority_transition_2025",
@@ -851,11 +851,11 @@
         "section": "Art. 26"
       },
       "discriminant": "oncology_extra_half",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.sickness_rules.cumulation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_aia_sickness_injury_text.py::test_an_oncological_disease_keeps_half_pay_past_the_year"
+        "tests/knowledge/italian_payroll_engine/sickness/test_aia_sickness_injury_text.py::test_an_oncological_disease_keeps_half_pay_past_the_year"
       ],
       "remediation": "Recheck the 50% of the first six months of the extended comporto (art. 26) when the text changes."
     },
@@ -868,12 +868,12 @@
         "section": "Art. 26"
       },
       "discriminant": "six_months_full_six_half",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_aia_sickness_injury_text.py::test_six_months_full_and_six_half_then_the_comporto[day-184]",
-        "tests/knowledge/ccnl_engine/sickness/test_aia_sickness_injury_text.py::test_six_months_full_and_six_half_then_the_comporto[day-366]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_aia_sickness_injury_text.py::test_six_months_full_and_six_half_then_the_comporto[day-184]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_aia_sickness_injury_text.py::test_six_months_full_and_six_half_then_the_comporto[day-366]"
       ],
       "remediation": "Count the injury days in the sickness count of the last twelve months (art. 26: 'le interruzioni per malattia o per infortunio si sommano'); each kind is counted alone today."
     },
@@ -901,11 +901,11 @@
         "section": "Art. 14"
       },
       "discriminant": "sunday_overlap",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.sunday_holidays has related data; add a text-specific collected scenario for this variant and verify all quoted values."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.sunday_holidays has related data; add a text-specific collected scenario for this variant and verify all quoted values."
     },
     {
       "id": "termination_notice_area_seniority",
@@ -916,12 +916,12 @@
         "section": "Art. 36"
       },
       "discriminant": "area_seniority",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_aia_notice_by_area_from_the_middle_of_the_month[1/2-8-2026-11-15]",
-        "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_aia_notice_by_area_from_the_middle_of_the_month[2/3-6-2026-09-15]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_handlers.py::test_aia_notice_by_area_from_the_middle_of_the_month[1/2-8-2026-11-15]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_handlers.py::test_aia_notice_by_area_from_the_middle_of_the_month[2/3-6-2026-09-15]"
       ],
       "remediation": "Recheck the linked test and bundle against Art. 36 at renewal."
     },
@@ -964,11 +964,11 @@
         "section": "Art. 36"
       },
       "discriminant": "hires_2021",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.notice has related data; add a text-specific collected scenario for this variant and verify all quoted values."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.notice has related data; add a text-specific collected scenario for this variant and verify all quoted values."
     },
     {
       "id": "termination_notice_indemnity",
@@ -979,11 +979,11 @@
         "section": "Art. 36"
       },
       "discriminant": "indemnity",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.notice has related data; add a text-specific collected scenario for this variant and verify all quoted values."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.notice has related data; add a text-specific collected scenario for this variant and verify all quoted values."
     },
     {
       "id": "termination_notice_part_time",
@@ -1009,11 +1009,11 @@
         "section": "Art. 36"
       },
       "discriminant": "resignation_half",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.notice has related data; add a text-specific collected scenario for this variant and verify all quoted values."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.notice has related data; add a text-specific collected scenario for this variant and verify all quoted values."
     },
     {
       "id": "termination_tfr_enpaia",
@@ -1054,11 +1054,11 @@
         "section": "Art. 17"
       },
       "discriminant": "general",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.additional_months",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.additional_months has related data; add a text-specific collected scenario for this variant and verify all quoted values."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.additional_months has related data; add a text-specific collected scenario for this variant and verify all quoted values."
     },
     {
       "id": "time_bank_cash_out_18_months",
@@ -1099,12 +1099,12 @@
         "section": "Art. 25"
       },
       "discriminant": "mission_domestic_foreign",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.travel_allowance",
       "calculation": "travel_expenses",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_travel_batch_bands.py::test_aia_pays_the_fraction_of_the_day[10-False-9.00]",
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_travel_batch_bands.py::test_aia_pays_the_fraction_of_the_day[13-True-36.00]"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_travel_batch_bands.py::test_aia_pays_the_fraction_of_the_day[10-False-9.00]",
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_travel_batch_bands.py::test_aia_pays_the_fraction_of_the_day[13-True-36.00]"
       ],
       "remediation": "Recheck the linked test and bundle against Art. 25 at renewal."
     },
@@ -1192,11 +1192,11 @@
         "section": "Art. 11"
       },
       "discriminant": "weekly_38",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.time_supplements.normal_week",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.time_supplements.normal_week",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_allevatori"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_contract_week_text.py::test_allevatori"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1224,12 +1224,12 @@
         "section": "Art. 26"
       },
       "discriminant": "six_months_full_six_half",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.insured_absence.injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_aia_sickness_injury_text.py::test_an_injury_in_the_first_six_months_is_topped_up",
-        "tests/knowledge/ccnl_engine/sickness/test_aia_sickness_injury_text.py::test_an_injury_past_six_months_is_inail_alone"
+        "tests/knowledge/italian_payroll_engine/sickness/test_aia_sickness_injury_text.py::test_an_injury_in_the_first_six_months_is_topped_up",
+        "tests/knowledge/italian_payroll_engine/sickness/test_aia_sickness_injury_text.py::test_an_injury_past_six_months_is_inail_alone"
       ],
       "remediation": "Count the sickness days of the last twelve months in the injury bands (art. 26); each injury episode is counted alone today."
     }

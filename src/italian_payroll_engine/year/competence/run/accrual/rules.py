@@ -4,17 +4,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.named.rules import with_named_leaves
-from ccnl_engine.extra_month.qualification.services import unknown_accrual_days
-from ccnl_engine.extra_month.unpaid.rules import unpaid_days
+from italian_payroll_engine.absence.named.rules import with_named_leaves
+from italian_payroll_engine.extra_month.qualification.services import (
+    unknown_accrual_days,
+)
+from italian_payroll_engine.extra_month.unpaid.rules import unpaid_days
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.run.models import PayrollRun
-    from ccnl_engine.year.competence.inputs import CompetenceYearPlan
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.run.models import PayrollRun
+    from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
 
 __all__ = ["plan_unpaid_days"]
 
@@ -33,8 +35,8 @@ def plan_unpaid_days(
         ccnl: The contract, whose clause takes the days off.
 
     Returns:
-        The :func:`~ccnl_engine.extra_month.unpaid.rules.unpaid_days` and the
-        :func:`~ccnl_engine.extra_month.qualification.services.unknown_accrual_days`
+        The :func:`~italian_payroll_engine.extra_month.unpaid.rules.unpaid_days` and the
+        :func:`~italian_payroll_engine.extra_month.qualification.services.unknown_accrual_days`
         of every run.
     """
     unpaid: frozenset[date] = frozenset()

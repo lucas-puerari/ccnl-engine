@@ -12,7 +12,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -21,17 +21,17 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.individual.rules import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.individual.rules import (
     individual_element_decisions,
     monthly_on,
     with_individual_elements,
 )
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.decision.models import CalculationStatus, DecisionOrigin
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import (
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.decision.models import CalculationStatus, DecisionOrigin
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     IndividualElement,
     NoPensionFund,
@@ -39,10 +39,10 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.period.context.request.services import build_context
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.results import AccountKind
-from ccnl_engine.working_time.tfr.models import SupplementTfr
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.results import AccountKind
+from italian_payroll_engine.working_time.tfr.models import SupplementTfr
 
 _HIRED = date(2025, 1, 1)
 _CCNL = "commercio-confcommercio"

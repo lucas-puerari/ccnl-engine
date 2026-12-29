@@ -10,7 +10,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -19,8 +19,8 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.events import HolidayWorkEvent, HolidayWorkKind
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import HolidayWorkEvent, HolidayWorkKind
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -29,8 +29,8 @@ from ccnl_engine.inputs import (
     TerminationCause,
     WorkerCategory,
 )
-from ccnl_engine.period.results import PeriodResult
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from italian_payroll_engine.period.results import PeriodResult
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 pytestmark = pytest.mark.census("istruzione-ricerca-aran")
 

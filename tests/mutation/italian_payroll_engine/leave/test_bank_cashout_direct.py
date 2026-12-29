@@ -5,13 +5,13 @@ from __future__ import annotations
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.leave.balance.models import LeaveAccount
-from ccnl_engine.leave.services import _role_bank_cashout
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.leave.balance.models import LeaveAccount
+from italian_payroll_engine.leave.services import _role_bank_cashout
 
 if TYPE_CHECKING:
-    from ccnl_engine.leave.handlers import LeaveTerms
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.leave.handlers import LeaveTerms
+    from italian_payroll_engine.period.context.services import RunContext
 
 
 def test_eligible_role_without_hours_has_nothing_due() -> None:

@@ -7,14 +7,17 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
-from ccnl_engine.absence.insured.parental.inputs import (
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
+from italian_payroll_engine.absence.insured.parental.inputs import (
     ParentalLeaveEvent,
     ParentalLeaveTaken,
 )
-from ccnl_engine.absence.insured.parental.models import EnhancedCohort, ParentalRates
-from ccnl_engine.absence.insured.parental.rules import allocate, indemnity
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.absence.insured.parental.models import (
+    EnhancedCohort,
+    ParentalRates,
+)
+from italian_payroll_engine.absence.insured.parental.rules import allocate, indemnity
+from italian_payroll_engine.errors import InvalidInputError
 
 _RATES = load_insured_absence_rates().parental
 _LOW, _HIGH = Decimal("0.30"), Decimal("0.80")

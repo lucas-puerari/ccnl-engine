@@ -10,9 +10,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PeriodFacts
-from ccnl_engine.employment.fact.hours.inputs import ContributableHours
-from tests.knowledge.ccnl_engine.portieri_cases import month
+from italian_payroll_engine import PeriodFacts
+from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
+from tests.knowledge.italian_payroll_engine.portieri_cases import month
 
 
 @pytest.mark.parametrize(

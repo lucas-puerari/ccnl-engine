@@ -6,9 +6,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.leave.accrual.credit.rules import month_credit
-from ccnl_engine.leave.accrual.models import MonthService
-from ccnl_engine.leave.types import MonthCredit
+from italian_payroll_engine.leave.accrual.credit.rules import month_credit
+from italian_payroll_engine.leave.accrual.models import MonthService
+from italian_payroll_engine.leave.types import MonthCredit
 
 _EITHER = MonthCredit.TWENTY_SIXTHS_OR_CUMULATED
 

@@ -13,17 +13,19 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.event.facade import OvertimeEvent, OvertimeKind
-from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
-from ccnl_engine.working_time.overtime.multiweek import with_multiweek_premium
-from tests.mutation.ccnl_engine.working_time.overtime.test_supplementary import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.event.facade import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
+from italian_payroll_engine.working_time.overtime.multiweek import (
+    with_multiweek_premium,
+)
+from tests.mutation.italian_payroll_engine.working_time.overtime.test_supplementary import (  # noqa: E501
     _pay,
     _run,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _SLUG = "metalmeccanico-federmeccanica"
 _DAY = date(2026, 3, 10)

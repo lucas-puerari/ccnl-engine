@@ -11,9 +11,9 @@ from datetime import date
 from decimal import Decimal
 from typing import Any
 
-from ccnl_engine.agreement.facade import CCNL
-from ccnl_engine.comparison.ruleset.services import diff_ccnl
-from tests.unit.ccnl_engine.builders import TEST_PROV, make_ccnl_dict
+from italian_payroll_engine.agreement.facade import CCNL
+from italian_payroll_engine.comparison.ruleset.services import diff_ccnl
+from tests.unit.italian_payroll_engine.builders import TEST_PROV, make_ccnl_dict
 
 # ---------------------------------------------------------------------------
 # Helpers

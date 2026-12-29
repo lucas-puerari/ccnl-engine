@@ -8,7 +8,7 @@
   "provenance": {
     "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 402 (CNEL H05Y, Pubblici esercizi ristorazione collettiva e commerciale e turismo), level 4, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
     "obtained_on": "2026-12-24",
-    "independence": "Independent software with its own pay table, INPS row and tax tables, not derived from ccnl-engine: no amount was typed. Its table of this CCNL stops at December 2021; its divisors, 26 and 172, and its 14 payments a year are its own. At all ten levels its paga base and contingenza add up to the pay before the renewal that the accordo integrativo of 26 June 2024 prints and the bundle holds. INPS on its own row 'Terziario con più di 15 dipendenti' (worker 9.41%, employer 29.41%, dated 2019), chosen by content and not changed.",
+    "independence": "Independent software with its own pay table, INPS row and tax tables, not derived from italian-payroll-engine: no amount was typed. Its table of this CCNL stops at December 2021; its divisors, 26 and 172, and its 14 payments a year are its own. At all ten levels its paga base and contingenza add up to the pay before the renewal that the accordo integrativo of 26 June 2024 prints and the bundle holds. INPS on its own row 'Terziario con più di 15 dipendenti' (worker 9.41%, employer 29.41%, dated 2019), chosen by content and not changed.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
     "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },

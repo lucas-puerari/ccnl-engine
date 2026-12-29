@@ -10,40 +10,43 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.payer.models import DayCover
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import _ZERO
-from ccnl_engine.sickness.base.normal.rules import episode_share, insurer_ratei
-from ccnl_engine.sickness.base.rules import episode_daily_base
-from ccnl_engine.sickness.cumulation.results import (
+from italian_payroll_engine.absence.payer.models import DayCover
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import _ZERO
+from italian_payroll_engine.sickness.base.normal.rules import (
+    episode_share,
+    insurer_ratei,
+)
+from italian_payroll_engine.sickness.base.rules import episode_daily_base
+from italian_payroll_engine.sickness.cumulation.results import (
     CumulationReport,
     cumulation_report,
 )
-from ccnl_engine.sickness.day.episode_extension import short_band_gross
-from ccnl_engine.sickness.day.recognition import recognised_share
-from ccnl_engine.sickness.day.rules import (
+from italian_payroll_engine.sickness.day.episode_extension import short_band_gross
+from italian_payroll_engine.sickness.day.recognition import recognised_share
+from italian_payroll_engine.sickness.day.rules import (
     SickDayKind,
     SickDaySegment,
     _accessory_exempt,
     classify_days,
 )
-from ccnl_engine.sickness.day.unit.rules import segment_units
-from ccnl_engine.sickness.hospital.rules import before_reduction
-from ccnl_engine.sickness.pay.agreed.rules import treatment_pay
-from ccnl_engine.sickness.pay.daily_share import with_daily_share
-from ccnl_engine.sickness.pay.hourly import hourly_segment_pay
-from ccnl_engine.sickness.pay.insurer.rules import inps_share, ratei_of
-from ccnl_engine.sickness.pay.month.rules import month_quota, within_month
-from ccnl_engine.sickness.pay.reduced import reduced_integration
-from ccnl_engine.sickness.pay.share.rules import share_integration
+from italian_payroll_engine.sickness.day.unit.rules import segment_units
+from italian_payroll_engine.sickness.hospital.rules import before_reduction
+from italian_payroll_engine.sickness.pay.agreed.rules import treatment_pay
+from italian_payroll_engine.sickness.pay.daily_share import with_daily_share
+from italian_payroll_engine.sickness.pay.hourly import hourly_segment_pay
+from italian_payroll_engine.sickness.pay.insurer.rules import inps_share, ratei_of
+from italian_payroll_engine.sickness.pay.month.rules import month_quota, within_month
+from italian_payroll_engine.sickness.pay.reduced import reduced_integration
+from italian_payroll_engine.sickness.pay.share.rules import share_integration
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.sickness.day.models import SickPayRules
-    from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.sickness.term.rules import DailyQuota, SicknessTerms
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.sickness.day.models import SickPayRules
+    from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.term.rules import DailyQuota, SicknessTerms
 
 __all__ = ["EpisodePay", "episode_pay"]
 
@@ -164,7 +167,8 @@ def _segment_pay(
     Past the fixed-term limit nothing is paid; past the comporto only INPS
     pays. Direct INPS payments are not advanced. Employer shares add to INPS.
     ``treatment`` is the CCNL pay of the days with an agreed diaria
-    (:func:`~ccnl_engine.sickness.pay.agreed.rules.treatment_pay`): the worker
+    (:func:`~italian_payroll_engine.sickness.pay.agreed.rules.treatment_pay`): the
+    worker
     receives no less.  ``counted`` is the part of the INPS share the CCNL
     sets against the integration.
 

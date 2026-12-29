@@ -6,18 +6,18 @@ work and the minimum of lett. a) for a fixed-term or open-ended employment,
 proportioned to the days as the withholding agent applies it.
 
 The detrazioni per carichi di famiglia (Art. 12 TUIR) are in
-:mod:`~ccnl_engine.family.services`.  The art. 16-ter
+:mod:`~italian_payroll_engine.family.services`.  The art. 16-ter
 c. 5-bis TUIR reduction does not apply to either: see
-:mod:`~ccnl_engine.irpef.net.rules`.
+:mod:`~italian_payroll_engine.irpef.net.rules`.
 """
 
 from __future__ import annotations
 
 from decimal import ROUND_FLOOR, Decimal
 
-from ccnl_engine.irpef.models import WorkDeductionRules
-from ccnl_engine.irpef.rules import DAYS_IN_YEAR
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.irpef.models import WorkDeductionRules
+from italian_payroll_engine.irpef.rules import DAYS_IN_YEAR
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 _ZERO = Decimal(0)
 _TEN_THOUSAND = Decimal(10000)

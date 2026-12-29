@@ -5,15 +5,18 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.policies import RULE_PATH, stated_rules
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.working_time.hourly.policies import BASE_PATH
+from italian_payroll_engine.absence.policies import RULE_PATH, stated_rules
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.working_time.hourly.policies import BASE_PATH
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.inputs import AbsenceEvent
-    from ccnl_engine.absence.policies import AbsenceQuota
-    from ccnl_engine.provenance.source.models import SourceLocation
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.absence.inputs import AbsenceEvent
+    from italian_payroll_engine.absence.policies import AbsenceQuota
+    from italian_payroll_engine.provenance.source.models import SourceLocation
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = [
     "ABSENCE_QUOTA_APPLIED",

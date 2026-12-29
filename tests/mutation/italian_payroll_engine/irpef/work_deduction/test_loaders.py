@@ -8,12 +8,14 @@ from unittest.mock import patch
 
 import pytest
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.errors import DataIntegrityError, UnsupportedTaxYearError
-from ccnl_engine.irpef.work_deduction.loaders import load_work_deduction_rules
-from ccnl_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.errors import DataIntegrityError, UnsupportedTaxYearError
+from italian_payroll_engine.irpef.work_deduction.loaders import (
+    load_work_deduction_rules,
+)
+from italian_payroll_engine.sector.loaders import load_year_rules
 
-_READER = "ccnl_engine.irpef.work_deduction.loaders.read_year_json"
+_READER = "italian_payroll_engine.irpef.work_deduction.loaders.read_year_json"
 
 
 class TestBundled2026:

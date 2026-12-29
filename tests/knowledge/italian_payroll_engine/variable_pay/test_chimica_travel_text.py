@@ -20,11 +20,11 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine.events import TravelAllowanceEvent
-from tests.knowledge.ccnl_engine.chimica_cases import month
+from italian_payroll_engine.events import TravelAllowanceEvent
+from tests.knowledge.italian_payroll_engine.chimica_cases import month
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = pytest.mark.census("chimica-farmaceutica-federchimica")
 

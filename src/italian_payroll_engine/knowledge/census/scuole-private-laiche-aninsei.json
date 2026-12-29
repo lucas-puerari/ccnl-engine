@@ -11,8 +11,8 @@
         "section": "Parte II, Art. 39"
       },
       "discriminant": "accrual_partial",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.accrual_rule",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.accrual_rule",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add a collected CCNL-specific payroll/entitlement test for annual_leave/accrual_partial covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
@@ -26,8 +26,8 @@
         "section": "Parte II, Art. 8.11"
       },
       "discriminant": "fixed_term",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add a collected CCNL-specific payroll/entitlement test for annual_leave/fixed_term covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
@@ -41,8 +41,8 @@
         "section": "Parte II, Art. 16.a"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add a collected CCNL-specific payroll/entitlement test for annual_leave/part_time covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
@@ -56,8 +56,8 @@
         "section": "Parte II, Art. 15"
       },
       "discriminant": "probation",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add a collected CCNL-specific payroll/entitlement test for annual_leave/probation covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
@@ -71,8 +71,8 @@
         "section": "Parte II, Art. 39"
       },
       "discriminant": "thirty_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add a collected CCNL-specific payroll/entitlement test for annual_leave/thirty_days covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
@@ -86,8 +86,8 @@
         "section": "Parte II, Art. 9.7"
       },
       "discriminant": "year_1",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#apprenticeship",
-      "calculation": "src/ccnl_engine: apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add a collected CCNL-specific payroll/entitlement test for apprenticeship/year_1 covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
@@ -101,8 +101,8 @@
         "section": "Parte II, Art. 9.7"
       },
       "discriminant": "year_2",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#apprenticeship",
-      "calculation": "src/ccnl_engine: apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add a collected CCNL-specific payroll/entitlement test for apprenticeship/year_2 covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
@@ -116,8 +116,8 @@
         "section": "Parte II, Art. 9.7"
       },
       "discriminant": "year_3",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#apprenticeship",
-      "calculation": "src/ccnl_engine: apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add a collected CCNL-specific payroll/entitlement test for apprenticeship/year_3 covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
@@ -131,8 +131,8 @@
         "section": "Parte II, Art. 23"
       },
       "discriminant": "conglobated_contingency",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add a collected CCNL-specific payroll/entitlement test for base_salary/conglobated_contingency covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
@@ -146,8 +146,8 @@
         "section": "Parte II, Art. 27"
       },
       "discriminant": "daily_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.absence_rules.daily_divisor_method",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add a collected CCNL-specific payroll/entitlement test for base_salary/daily_divisor covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
@@ -161,8 +161,8 @@
         "section": "Parte II, Art. 63"
       },
       "discriminant": "downgraded_level",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "absent",
       "scenarios": [],
       "remediation": "The referenced bundle field does not encode the base_salary/downgraded_level variant or required value; implement its clause selection and calculation in the bundle and engine, then add a CCNL-specific test."
@@ -176,8 +176,8 @@
         "section": "Parte II, Art. 6"
       },
       "discriminant": "higher_duties",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "absent",
       "scenarios": [],
       "remediation": "The referenced bundle field does not encode the base_salary/higher_duties variant or required value; implement its clause selection and calculation in the bundle and engine, then add a CCNL-specific test."
@@ -191,16 +191,16 @@
         "section": "Parte II, Art. 27"
       },
       "discriminant": "hourly_divisors",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[38-hours]",
-        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[36-hours]",
-        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[34-hours]",
-        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[32-hours]",
-        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[24-hours]",
-        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[18-hours]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[38-hours]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[36-hours]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[34-hours]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[32-hours]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[24-hours]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[18-hours]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes."
     },
@@ -213,11 +213,11 @@
         "section": "Parte II, Art. 22"
       },
       "discriminant": "levels_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_3_2.py::TestLoadScuolePrivatelaicheAninsei::test_scuole_private_laiche_aninsei_level4_salary_2026"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_3_2.py::TestLoadScuolePrivatelaicheAninsei::test_scuole_private_laiche_aninsei_level4_salary_2026"
       ],
       "remediation": "Collected test covers only level IV (€1,491.38); add CCNL-specific 2026 payroll tests covering all other levels and full selection."
     },
@@ -230,8 +230,8 @@
         "section": "Parte II, Art. 22"
       },
       "discriminant": "levels_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add a collected CCNL-specific payroll/entitlement test for base_salary/levels_2027 covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
@@ -245,8 +245,8 @@
         "section": "Parte II, Art. 7"
       },
       "discriminant": "mixed_areas",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "absent",
       "scenarios": [],
       "remediation": "The referenced bundle field does not encode the base_salary/mixed_areas variant or required value; implement its clause selection and calculation in the bundle and engine, then add a CCNL-specific test."
@@ -260,8 +260,8 @@
         "section": "Parte II, Art. 7"
       },
       "discriminant": "mixed_ata",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "absent",
       "scenarios": [],
       "remediation": "The referenced bundle field does not encode the base_salary/mixed_ata variant or required value; implement its clause selection and calculation in the bundle and engine, then add a CCNL-specific test."
@@ -275,8 +275,8 @@
         "section": "Parte II, Art. 19"
       },
       "discriminant": "monthly_components",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Base wages and seniority allowances are loaded; model/verify the other Art. 19 components and add a CCNL-specific full-pay-composition test."
@@ -290,8 +290,8 @@
         "section": "Parte II, Art. 16.a"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add a collected CCNL-specific payroll/entitlement test for base_salary/part_time covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
@@ -305,8 +305,8 @@
         "section": "Art. 3"
       },
       "discriminant": "employer_monthly",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: bilateral_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: bilateral_funds",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Art. 3 bilateral_funds/employer_monthly values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -320,8 +320,8 @@
         "section": "Art. 3"
       },
       "discriminant": "non_member_ear",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: bilateral_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: bilateral_funds",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Art. 3 bilateral_funds/non_member_ear values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -335,8 +335,8 @@
         "section": "Art. 3"
       },
       "discriminant": "part_time_half",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: bilateral_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: bilateral_funds",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Art. 3 bilateral_funds/part_time_half values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -350,8 +350,8 @@
         "section": "Parte II, Art. 19"
       },
       "discriminant": "night_supervision",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: board_lodging",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: board_lodging",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 19 board_lodging/night_supervision values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -365,8 +365,8 @@
         "section": "Parte II, Artt. 31-32"
       },
       "discriminant": "priced_service",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: board_lodging",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: board_lodging",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Artt. 31-32 board_lodging/priced_service values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -380,8 +380,8 @@
         "section": "Parte I, Art. 21"
       },
       "discriminant": "institutional",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: bonus_pdr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: bonus_pdr",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte I, Art. 21 bonus_pdr/institutional values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -395,8 +395,8 @@
         "section": "Parte I, Art. 21"
       },
       "discriminant": "regional",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: bonus_pdr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: bonus_pdr",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte I, Art. 21 bonus_pdr/regional values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -410,8 +410,8 @@
         "section": "Parte II, Art. 34"
       },
       "discriminant": "support_teaching",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: compensatory_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: compensatory_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 34 compensatory_leave/support_teaching values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -425,8 +425,8 @@
         "section": "Parte II, Art. 69"
       },
       "discriminant": "fine_four_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: disciplinary_deduction",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: disciplinary_deduction",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 69 disciplinary_deduction/fine_four_hours values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -440,8 +440,8 @@
         "section": "Parte II, Art. 69"
       },
       "discriminant": "suspension_six_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: disciplinary_deduction",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: disciplinary_deduction",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 69 disciplinary_deduction/suspension_six_days values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -455,8 +455,8 @@
         "section": "Parte II, Art. 16.c"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: elastic_clause",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: elastic_clause",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 16.c elastic_clause/part_time values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -470,8 +470,8 @@
         "section": "Parte II, Art. 25"
       },
       "discriminant": "extra_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: exam_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: exam_allowance",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 25 exam_allowance/extra_hours values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -485,8 +485,8 @@
         "section": "Parte II, Art. 25"
       },
       "discriminant": "first_five_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: exam_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: exam_allowance",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 25 exam_allowance/first_five_hours values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -500,8 +500,8 @@
         "section": "Parte II, Art. 8.7"
       },
       "discriminant": "first_ten_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: fixed_term_extension",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: fixed_term_extension",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 8.7 fixed_term_extension/first_ten_days values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -515,8 +515,8 @@
         "section": "Parte II, Art. 8.7"
       },
       "discriminant": "later_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: fixed_term_extension",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: fixed_term_extension",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 8.7 fixed_term_extension/later_days values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -530,8 +530,8 @@
         "section": "Parte II, Art. 26"
       },
       "discriminant": "temporary",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: function_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: function_allowance",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 26 function_allowance/temporary values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -545,8 +545,8 @@
         "section": "Parte II, Art. 48"
       },
       "discriminant": "compulsory_full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: maternity",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 48 maternity/compulsory_full_pay values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -560,8 +560,8 @@
         "section": "Parte II, Art. 38"
       },
       "discriminant": "regular",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add a collected CCNL-specific payroll/entitlement test for night_work/regular covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
@@ -575,8 +575,8 @@
         "section": "Parte II, Art. 33.b"
       },
       "discriminant": "annual_teacher_1091_25",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands[OT_DIURNO].rate",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands[OT_DIURNO].rate",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "25% ordinary overtime is consumed; the 1091-hour annual trigger is not stored. Add annual-threshold selection and a CCNL-specific 1091-hour pay test."
@@ -590,8 +590,8 @@
         "section": "Parte II, Art. 33.b"
       },
       "discriminant": "annual_teacher_1196_25",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands[OT_DIURNO].rate",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands[OT_DIURNO].rate",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "25% ordinary overtime is consumed; the 1196-hour annual trigger is not stored. Add annual-threshold selection and a CCNL-specific 1196-hour pay test."
@@ -605,8 +605,8 @@
         "section": "Parte II, Art. 33.a"
       },
       "discriminant": "annual_tutor_25",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands[OT_DIURNO].rate",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands[OT_DIURNO].rate",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "25% ordinary overtime is consumed; the tutor annual-hours trigger is not stored. Add annual-threshold selection and a CCNL-specific tutor pay test."
@@ -620,11 +620,11 @@
         "section": "Parte II, Art. 38"
       },
       "discriminant": "holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_overtime_of_art_38[holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_overtime_of_art_38[holiday]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes."
     },
@@ -637,11 +637,11 @@
         "section": "Parte II, Art. 38"
       },
       "discriminant": "night_ferial",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_overtime_of_art_38[night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_overtime_of_art_38[night]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes."
     },
@@ -654,11 +654,11 @@
         "section": "Parte II, Art. 38"
       },
       "discriminant": "night_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_overtime_of_art_38[night-holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_overtime_of_art_38[night-holiday]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes."
     },
@@ -671,11 +671,11 @@
         "section": "Parte II, Art. 38"
       },
       "discriminant": "ordinary_ferial",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_overtime_of_art_38[weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_overtime_of_art_38[weekday]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes."
     },
@@ -688,8 +688,8 @@
         "section": "Allegato 2, C.10"
       },
       "discriminant": "solidarity_excess",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands[OT_DIURNO].rate",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands[OT_DIURNO].rate",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Overtime rate exists but the reduced solidarity annual-hours trigger does not. Model that trigger and add a CCNL-specific excess-hours pay test."
@@ -707,7 +707,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_festive_day_text.py::test_the_overtime_of_a_sunday[scuole-private-laiche-aninsei]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_festive_day_text.py::test_the_overtime_of_a_sunday[scuole-private-laiche-aninsei]"
       ],
       "remediation": "Recheck 50%, at night 65%."
     },
@@ -720,8 +720,8 @@
         "section": "Parte II, Art. 32"
       },
       "discriminant": "meal_supervision",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: paid_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: paid_hours",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 32 paid_hours/meal_supervision values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -735,8 +735,8 @@
         "section": "Parte II, Art. 33.c"
       },
       "discriminant": "night_presence",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: paid_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: paid_hours",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 33.c paid_hours/night_presence values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -750,8 +750,8 @@
         "section": "Parte II, Art. 33.b"
       },
       "discriminant": "offsite_municipality",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: paid_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: paid_hours",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 33.b paid_hours/offsite_municipality values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -765,8 +765,8 @@
         "section": "Parte II, Art. 33.b"
       },
       "discriminant": "offsite_province",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: paid_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: paid_hours",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 33.b paid_hours/offsite_province values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -780,8 +780,8 @@
         "section": "Parte II, Art. 40"
       },
       "discriminant": "abolished_holidays_four",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 40 paid_leave/abolished_holidays_four values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -795,8 +795,8 @@
         "section": "Parte II, Art. 40"
       },
       "discriminant": "abolished_holidays_payout",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 40 paid_leave/abolished_holidays_payout values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -810,8 +810,8 @@
         "section": "Parte II, Art. 46"
       },
       "discriminant": "disabled_care",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 46 paid_leave/disabled_care values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -825,8 +825,8 @@
         "section": "Parte II, Art. 55"
       },
       "discriminant": "election_duties",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 55 paid_leave/election_duties values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -840,8 +840,8 @@
         "section": "Parte II, Art. 53"
       },
       "discriminant": "family_six",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 53 paid_leave/family_six values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -855,8 +855,8 @@
         "section": "Parte II, Art. 47"
       },
       "discriminant": "marriage",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 47 paid_leave/marriage values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -870,8 +870,8 @@
         "section": "Allegato 3, Parte I"
       },
       "discriminant": "rls_16_60",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Allegato 3, Parte I paid_leave/rls_16_60 values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -885,8 +885,8 @@
         "section": "Allegato 4, A.3-4"
       },
       "discriminant": "rls_course",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Allegato 4, A.3-4 paid_leave/rls_course values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -900,8 +900,8 @@
         "section": "Allegato 3, Parte I"
       },
       "discriminant": "rls_over_60",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Allegato 3, Parte I paid_leave/rls_over_60 values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -915,8 +915,8 @@
         "section": "Allegato 3, Parte I.C.4"
       },
       "discriminant": "rls_training",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Allegato 3, Parte I.C.4 paid_leave/rls_training values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -930,8 +930,8 @@
         "section": "Allegato 3, Parte I"
       },
       "discriminant": "rls_up_to_15",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Allegato 3, Parte I paid_leave/rls_up_to_15 values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -945,8 +945,8 @@
         "section": "Parte II, Art. 51"
       },
       "discriminant": "study_150",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 51 paid_leave/study_150 values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -960,8 +960,8 @@
         "section": "Parte II, Art. 52"
       },
       "discriminant": "teacher_training_67",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 52 paid_leave/teacher_training_67 values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -975,8 +975,8 @@
         "section": "Parte I, Art. 17"
       },
       "discriminant": "union_assembly",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte I, Art. 17 paid_leave/union_assembly values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -990,8 +990,8 @@
         "section": "Parte I, Art. 18"
       },
       "discriminant": "union_officer",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte I, Art. 18 paid_leave/union_officer values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -1005,8 +1005,8 @@
         "section": "Art. 14"
       },
       "discriminant": "union_rep",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Art. 14 paid_leave/union_rep values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -1020,8 +1020,8 @@
         "section": "Parte II, Art. 53"
       },
       "discriminant": "urgent_four_recovery",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 53 paid_leave/urgent_four_recovery values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -1035,11 +1035,11 @@
         "section": "Parte II, Art. 24"
       },
       "discriminant": "cohort_1996_2001",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on1-70.00-90.00]"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on1-70.00-90.00]"
       ],
       "remediation": "Reconfirm cohort amounts against Art. 24 on renewal."
     },
@@ -1052,11 +1052,11 @@
         "section": "Parte II, Art. 24"
       },
       "discriminant": "cohort_2002_2005",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on2-55.00-75.00]"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on2-55.00-75.00]"
       ],
       "remediation": "Signed PDF p. 53 actually prints €755,00 for 2025, while bundle pays €75 inferred from €55+€20; obtain signed correction or authoritative interpretation before claiming equality, and collect a scenario for the resolved figure. The collected test test_band_total[hired_on2-55.00-75.00] confirms the bundle amount, not the signed €755.00."
     },
@@ -1069,11 +1069,11 @@
         "section": "Parte II, Art. 24"
       },
       "discriminant": "cohort_2006_2009",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on3-45.00-65.00]"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on3-45.00-65.00]"
       ],
       "remediation": "Reconfirm cohort amounts against Art. 24 on renewal."
     },
@@ -1086,11 +1086,11 @@
         "section": "Parte II, Art. 24"
       },
       "discriminant": "cohort_2010_2011",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on4-35.00-55.00]"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on4-35.00-55.00]"
       ],
       "remediation": "Reconfirm cohort amounts against Art. 24 on renewal."
     },
@@ -1103,11 +1103,11 @@
         "section": "Parte II, Art. 24"
       },
       "discriminant": "cohort_2012_2013",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on5-25.00-45.00]"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on5-25.00-45.00]"
       ],
       "remediation": "Reconfirm cohort amounts against Art. 24 on renewal."
     },
@@ -1120,11 +1120,11 @@
         "section": "Parte II, Art. 24"
       },
       "discriminant": "cohort_2014_2020",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on6-15.00-35.00]"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on6-15.00-35.00]"
       ],
       "remediation": "Reconfirm cohort amounts against Art. 24 on renewal."
     },
@@ -1137,11 +1137,11 @@
         "section": "Parte II, Art. 24"
       },
       "discriminant": "cohort_2020_2023",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on7-0.00-20.00]"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on7-0.00-20.00]"
       ],
       "remediation": "Reconfirm cohort amounts against Art. 24 on renewal."
     },
@@ -1154,8 +1154,8 @@
         "section": "Parte II, Art. 24"
       },
       "discriminant": "post_2025_no_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add a collected CCNL-specific payroll/entitlement test for seniority/post_2025_no_accrual covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
@@ -1169,8 +1169,8 @@
         "section": "Parte II, Art. 24"
       },
       "discriminant": "pre_1996",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add a collected CCNL-specific payroll/entitlement test for seniority/pre_1996 covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
@@ -1184,8 +1184,8 @@
         "section": "Parte II, Art. 42"
       },
       "discriminant": "days_11_180",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "The 100% full_pay_integration_rate is consumed; add a CCNL-specific test for payroll days 11–180 and INPS offsets (the existing comporto test only checks 180-day job protection)."
@@ -1199,8 +1199,8 @@
         "section": "Parte II, Art. 42"
       },
       "discriminant": "days_1_10",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "absent",
       "scenarios": [],
       "remediation": "The consumed carenza_integration_rate is 1.00, not the signed 75% total for days 1–10. Correct the band/INPS offsets and add a CCNL-specific days-1–10 payroll test; the existing comporto test checks only job protection."
@@ -1214,8 +1214,8 @@
         "section": "Allegato 2, A.7"
       },
       "discriminant": "lost_pay_half",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: solidarity_integration",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: solidarity_integration",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Allegato 2, A.7 solidarity_integration/lost_pay_half values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -1229,8 +1229,8 @@
         "section": "Allegato 2, C.5"
       },
       "discriminant": "zero_hour_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: solidarity_integration",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: solidarity_integration",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Allegato 2, C.5 solidarity_integration/zero_hour_months values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -1244,8 +1244,8 @@
         "section": "Allegato 2, A.1"
       },
       "discriminant": "reduced_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: solidarity_reduction",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: solidarity_reduction",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Allegato 2, A.1 solidarity_reduction/reduced_hours values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -1259,8 +1259,8 @@
         "section": "Art. 15"
       },
       "discriminant": "hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: strike_deduction",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: strike_deduction",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Art. 15 strike_deduction/hourly values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -1274,8 +1274,8 @@
         "section": "Parte II, Art. 38"
       },
       "discriminant": "holiday_on_sunday",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add a collected CCNL-specific payroll/entitlement test for sunday_holiday/holiday_on_sunday covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
@@ -1289,8 +1289,8 @@
         "section": "Parte II, Art. 39"
       },
       "discriminant": "patron_worked",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.sunday_holidays.holidays;work_rules.time_supplements.supplement_bands[U_HOLIDAY_1].rate",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.sunday_holidays.holidays;work_rules.time_supplements.supplement_bands[U_HOLIDAY_1].rate",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Patron is listed as a holiday and holiday work has a 40% band, but the Art. 39 choice of compensatory leave or 1/26 is not encoded. Model the choice and add a CCNL-specific patron-worked test."
@@ -1304,8 +1304,8 @@
         "section": "Parte II, Art. 38"
       },
       "discriminant": "regular",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add a collected CCNL-specific payroll/entitlement test for sunday_holiday/regular covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
@@ -1319,8 +1319,8 @@
         "section": "Parte II, Art. 33.a"
       },
       "discriminant": "annual_tutor",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: supplemental_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: supplemental_hours",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 33.a supplemental_hours/annual_tutor values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -1334,8 +1334,8 @@
         "section": "Parte II, Art. 33"
       },
       "discriminant": "excess_accessory",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: supplemental_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: supplemental_hours",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 33 supplemental_hours/excess_accessory values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -1349,8 +1349,8 @@
         "section": "Parte II, Art. 35"
       },
       "discriminant": "extended_teaching",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: supplemental_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: supplemental_hours",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 35 supplemental_hours/extended_teaching values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -1364,8 +1364,8 @@
         "section": "Parte II, Art. 16.b"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: supplemental_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: supplemental_hours",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 16.b supplemental_hours/part_time values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -1379,8 +1379,8 @@
         "section": "Parte II, Art. 29"
       },
       "discriminant": "teacher_cover",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: supplemental_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: supplemental_hours",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 29 supplemental_hours/teacher_cover values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -1394,8 +1394,8 @@
         "section": "Art. 12"
       },
       "discriminant": "permanent_all",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: supplementary_health",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: supplementary_health",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Art. 12 supplementary_health/permanent_all values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -1409,8 +1409,8 @@
         "section": "Art. 10"
       },
       "discriminant": "employee_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: supplementary_pension",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: supplementary_pension",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Art. 10 supplementary_pension/employee_2027 values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -1424,8 +1424,8 @@
         "section": "Art. 10"
       },
       "discriminant": "employer_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: supplementary_pension",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: supplementary_pension",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Art. 10 supplementary_pension/employer_2027 values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -1439,8 +1439,8 @@
         "section": "Parte II, Art. 60"
       },
       "discriminant": "death_beneficiaries",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "absent",
       "scenarios": [],
       "remediation": "Generic notice bands do not encode termination_notice/death_beneficiaries. Add the special clause selector/exception in the bundle and engine and a CCNL-specific termination test."
@@ -1454,8 +1454,8 @@
         "section": "Parte II, Art. 57"
       },
       "discriminant": "fixed_term_apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "absent",
       "scenarios": [],
       "remediation": "Generic notice bands do not encode termination_notice/fixed_term_apprentice. Add the special clause selector/exception in the bundle and engine and a CCNL-specific termination test."
@@ -1469,8 +1469,8 @@
         "section": "Parte II, Art. 57"
       },
       "discriminant": "indemnity_in_lieu",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.bands[*].indemnity_months",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.bands[*].indemnity_months",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "unverified",
       "scenarios": [],
       "remediation": "The notice bands include indemnity months; add a CCNL-specific test for non-served notice, gross wage base and settlement."
@@ -1484,11 +1484,11 @@
         "section": "Parte II, Art. 57"
       },
       "discriminant": "levels_1_2_over_10",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_tables_in_months[scuole-private-laiche-aninsei-I-121-dismissal-2]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[scuole-private-laiche-aninsei-I-121-dismissal-2]"
       ],
       "remediation": "Reconfirm level and service-year threshold on renewal."
     },
@@ -1501,11 +1501,11 @@
         "section": "Parte II, Art. 57"
       },
       "discriminant": "levels_1_2_under_10",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_tables_in_months[scuole-private-laiche-aninsei-II-120-resignation-1]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[scuole-private-laiche-aninsei-II-120-resignation-1]"
       ],
       "remediation": "Reconfirm level and service-year threshold on renewal."
     },
@@ -1518,11 +1518,11 @@
         "section": "Parte II, Art. 57"
       },
       "discriminant": "levels_3_7",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_tables_in_months[scuole-private-laiche-aninsei-VII-1-dismissal-3]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[scuole-private-laiche-aninsei-VII-1-dismissal-3]"
       ],
       "remediation": "Reconfirm level and service-year threshold on renewal."
     },
@@ -1535,11 +1535,11 @@
         "section": "Parte II, Art. 57"
       },
       "discriminant": "levels_8",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_tables_in_months[scuole-private-laiche-aninsei-VIII_B-1-resignation-4]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[scuole-private-laiche-aninsei-VIII_B-1-resignation-4]"
       ],
       "remediation": "Reconfirm level and service-year threshold on renewal."
     },
@@ -1552,8 +1552,8 @@
         "section": "Allegato 2, C.7"
       },
       "discriminant": "solidarity_resignation_waiver",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "absent",
       "scenarios": [],
       "remediation": "Generic notice bands do not encode termination_notice/solidarity_resignation_waiver. Add the special clause selector/exception in the bundle and engine and a CCNL-specific termination test."
@@ -1567,11 +1567,11 @@
         "section": "Parte II, Art. 60"
       },
       "discriminant": "death_beneficiaries",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.tfr_base",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.tfr_base",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "The engine calculates statutory TFR (src/ccnl_engine/severance/settlement/services.py), but notice.tfr_base is null and there is no ANINSEI-specific selection for this variant. Supply the clause-specific base/eligibility if needed and add an exact ANINSEI termination and settlement test for death_beneficiaries."
+      "remediation": "The engine calculates statutory TFR (src/italian_payroll_engine/severance/settlement/services.py), but notice.tfr_base is null and there is no ANINSEI-specific selection for this variant. Supply the clause-specific base/eligibility if needed and add an exact ANINSEI termination and settlement test for death_beneficiaries."
     },
     {
       "id": "termination_tfr_fixed_term",
@@ -1582,11 +1582,11 @@
         "section": "Parte II, Art. 8.11"
       },
       "discriminant": "fixed_term",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.tfr_base",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.tfr_base",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "The engine calculates statutory TFR (src/ccnl_engine/severance/settlement/services.py), but notice.tfr_base is null and there is no ANINSEI-specific selection for this variant. Supply the clause-specific base/eligibility if needed and add an exact ANINSEI termination and settlement test for fixed_term."
+      "remediation": "The engine calculates statutory TFR (src/italian_payroll_engine/severance/settlement/services.py), but notice.tfr_base is null and there is no ANINSEI-specific selection for this variant. Supply the clause-specific base/eligibility if needed and add an exact ANINSEI termination and settlement test for fixed_term."
     },
     {
       "id": "termination_tfr_probation",
@@ -1597,11 +1597,11 @@
         "section": "Parte II, Art. 15"
       },
       "discriminant": "probation",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.tfr_base",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.tfr_base",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "The engine calculates statutory TFR (src/ccnl_engine/severance/settlement/services.py), but notice.tfr_base is null and there is no ANINSEI-specific selection for this variant. Supply the clause-specific base/eligibility if needed and add an exact ANINSEI termination and settlement test for probation."
+      "remediation": "The engine calculates statutory TFR (src/italian_payroll_engine/severance/settlement/services.py), but notice.tfr_base is null and there is no ANINSEI-specific selection for this variant. Supply the clause-specific base/eligibility if needed and add an exact ANINSEI termination and settlement test for probation."
     },
     {
       "id": "termination_tfr_statutory_formula_and_payment",
@@ -1612,11 +1612,11 @@
         "section": "Parte II, Art. 66"
       },
       "discriminant": "statutory_formula_and_payment",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.tfr_base",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.tfr_base",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "The engine calculates statutory TFR (src/ccnl_engine/severance/settlement/services.py), but notice.tfr_base is null and there is no ANINSEI-specific selection for this variant. Supply the clause-specific base/eligibility if needed and add an exact ANINSEI termination and settlement test for statutory_formula_and_payment."
+      "remediation": "The engine calculates statutory TFR (src/italian_payroll_engine/severance/settlement/services.py), but notice.tfr_base is null and there is no ANINSEI-specific selection for this variant. Supply the clause-specific base/eligibility if needed and add an exact ANINSEI termination and settlement test for statutory_formula_and_payment."
     },
     {
       "id": "thirteenth_month_changed_hours",
@@ -1627,8 +1627,8 @@
         "section": "Parte II, Art. 21"
       },
       "discriminant": "changed_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.accrual_rule",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.accrual_rule",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "absent",
       "scenarios": [],
       "remediation": "The bundle has a >15-day accrual threshold, not the Art. 21 weighted-average-hours rule. Implement weighted hours at the December hourly rate and add a CCNL-specific changed-hours thirteenth-month test."
@@ -1642,8 +1642,8 @@
         "section": "Parte II, Art. 21"
       },
       "discriminant": "december",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add a collected CCNL-specific payroll/entitlement test for thirteenth_month/december covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
@@ -1657,8 +1657,8 @@
         "section": "Parte II, Art. 8.11"
       },
       "discriminant": "fixed_term",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add a collected CCNL-specific payroll/entitlement test for thirteenth_month/fixed_term covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
@@ -1672,8 +1672,8 @@
         "section": "Parte II, Art. 21"
       },
       "discriminant": "partial_year",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.accrual_rule",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.accrual_rule",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add a collected CCNL-specific payroll/entitlement test for thirteenth_month/partial_year covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
@@ -1687,8 +1687,8 @@
         "section": "Parte II, Art. 15"
       },
       "discriminant": "probation",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add a collected CCNL-specific payroll/entitlement test for thirteenth_month/probation covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
@@ -1702,8 +1702,8 @@
         "section": "Parte I, Art. 21"
       },
       "discriminant": "regional",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.capability_basis.travel_allowance",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.capability_basis.travel_allowance",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "unverified",
       "scenarios": [],
       "remediation": "The bundle delegates the amount to second-level bargaining and the engine reads a caller-supplied daily amount; add a CCNL-specific regional agreement amount and TravelAllowanceEvent payroll test."
@@ -1717,8 +1717,8 @@
         "section": "Allegato 4, A.4"
       },
       "discriminant": "rls_course",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: travel_reimbursement",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: travel_reimbursement",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Allegato 4, A.4 travel_reimbursement/rls_course values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -1732,8 +1732,8 @@
         "section": "Parte II, Art. 9.2"
       },
       "discriminant": "actual_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: tutoring_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: tutoring_allowance",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 9.2 tutoring_allowance/actual_hours values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -1747,8 +1747,8 @@
         "section": "Art. 16"
       },
       "discriminant": "delegated",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: union_dues",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: union_dues",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Art. 16 union_dues/delegated values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
@@ -1762,8 +1762,8 @@
         "section": "Parte II, Art. 33"
       },
       "discriminant": "accessory_100",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: working_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: working_hours",
       "state": "absent",
       "scenarios": [],
       "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/accessory_100 roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
@@ -1777,8 +1777,8 @@
         "section": "Parte II, Art. 33.b"
       },
       "discriminant": "annual_teacher_1091",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: working_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: working_hours",
       "state": "absent",
       "scenarios": [],
       "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/annual_teacher_1091 roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
@@ -1792,8 +1792,8 @@
         "section": "Parte II, Art. 33.b"
       },
       "discriminant": "annual_teacher_1196",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: working_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: working_hours",
       "state": "absent",
       "scenarios": [],
       "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/annual_teacher_1196 roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
@@ -1807,8 +1807,8 @@
         "section": "Parte II, Art. 33"
       },
       "discriminant": "annual_tutor",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: working_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: working_hours",
       "state": "absent",
       "scenarios": [],
       "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/annual_tutor roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
@@ -1822,11 +1822,11 @@
         "section": "Parte II, Art. 33"
       },
       "discriminant": "ata_directors_38",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.week_divisors",
-      "calculation": "src/ccnl_engine: working_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.week_divisors",
+      "calculation": "src/italian_payroll_engine: working_hours",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[38-hours]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[38-hours]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes. The caller states the week (Employment.full_time_weekly_hours)."
     },
@@ -1839,11 +1839,11 @@
         "section": "Parte II, Art. 33"
       },
       "discriminant": "courses_23",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.week_divisors",
-      "calculation": "src/ccnl_engine: working_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.week_divisors",
+      "calculation": "src/italian_payroll_engine: working_hours",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[23-hours]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[23-hours]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes. The caller states the week (Employment.full_time_weekly_hours)."
     },
@@ -1856,11 +1856,11 @@
         "section": "Parte II, Art. 33"
       },
       "discriminant": "educators_36",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.week_divisors",
-      "calculation": "src/ccnl_engine: working_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.week_divisors",
+      "calculation": "src/italian_payroll_engine: working_hours",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[36-hours]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[36-hours]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes. The caller states the week (Employment.full_time_weekly_hours)."
     },
@@ -1873,11 +1873,11 @@
         "section": "Parte II, Art. 33"
       },
       "discriminant": "kindergarten_34",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.week_divisors",
-      "calculation": "src/ccnl_engine: working_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.week_divisors",
+      "calculation": "src/italian_payroll_engine: working_hours",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[34-hours]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[34-hours]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes. The caller states the week (Employment.full_time_weekly_hours)."
     },
@@ -1890,11 +1890,11 @@
         "section": "Parte II, Art. 33"
       },
       "discriminant": "level_7_21",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.week_divisors",
-      "calculation": "src/ccnl_engine: working_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.week_divisors",
+      "calculation": "src/italian_payroll_engine: working_hours",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[21-hours]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[21-hours]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes."
     },
@@ -1907,11 +1907,11 @@
         "section": "Parte II, Art. 33"
       },
       "discriminant": "models_32",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.week_divisors",
-      "calculation": "src/ccnl_engine: working_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.week_divisors",
+      "calculation": "src/italian_payroll_engine: working_hours",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[32-hours]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[32-hours]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes. The caller states the week (Employment.full_time_weekly_hours)."
     },
@@ -1924,11 +1924,11 @@
         "section": "Parte II, Art. 33"
       },
       "discriminant": "primary_24",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.week_divisors",
-      "calculation": "src/ccnl_engine: working_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.week_divisors",
+      "calculation": "src/italian_payroll_engine: working_hours",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_pay_follows_the_week_of_the_teacher[whole]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_pay_follows_the_week_of_the_teacher[whole]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes. The caller states the week (Employment.full_time_weekly_hours)."
     },
@@ -1941,11 +1941,11 @@
         "section": "Parte II, Art. 33"
       },
       "discriminant": "secondary_18",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.week_divisors",
-      "calculation": "src/ccnl_engine: working_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.week_divisors",
+      "calculation": "src/italian_payroll_engine: working_hours",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[18-hours]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[18-hours]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes."
     },
@@ -1958,8 +1958,8 @@
         "section": "Parte II, Art. 33"
       },
       "discriminant": "tutor_34",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: working_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: working_hours",
       "state": "absent",
       "scenarios": [],
       "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/tutor_34 roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
@@ -1973,8 +1973,8 @@
         "section": "Parte II, Art. 44"
       },
       "discriminant": "first_180",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the Parte II, Art. 44 workplace_injury/first_180 values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."

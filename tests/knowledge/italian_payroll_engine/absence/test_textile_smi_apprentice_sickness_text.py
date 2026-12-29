@@ -13,14 +13,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     SeniorityFact,
     SenioritySource,
 )
-from tests.integration.ccnl_engine.sickness.builders import sickness_episode
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from tests.integration.italian_payroll_engine.sickness.builders import sickness_episode
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("tessile-smi")
 

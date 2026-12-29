@@ -93,7 +93,7 @@ Quando confronti il motore con il tuo sistema paghe, distingui importi calcolati
 
 ### Importi calcolati dal motore { #what-the-engine-owns }
 
-Gli otto totali della definizione di completamento sono descritti nei [pacchetti di validazione](validation-packet.md). `ccnl_engine.results.compare_totals` li legge dal registro dell'esecuzione, nel perimetro dichiarato dal pacchetto.
+Gli otto totali della definizione di completamento sono descritti nei [pacchetti di validazione](validation-packet.md). `italian_payroll_engine.results.compare_totals` li legge dal registro dell'esecuzione, nel perimetro dichiarato dal pacchetto.
 
 | Totale | Origine |
 |---|---|

@@ -5,12 +5,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.leave.balance.models import LeaveAccount
-from ccnl_engine.leave.bank.services import accrue_banked
-from ccnl_engine.working_time.event_kinds import OvertimeKind
-from ccnl_engine.working_time.inputs import OvertimeEvent
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.leave.balance.models import LeaveAccount
+from italian_payroll_engine.leave.bank.services import accrue_banked
+from italian_payroll_engine.working_time.event_kinds import OvertimeKind
+from italian_payroll_engine.working_time.inputs import OvertimeEvent
 
 
 def test_unlisted_tier_identifies_event_kind() -> None:

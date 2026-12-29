@@ -11,9 +11,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.seniority.models import SeniorityIncrements
-from ccnl_engine.seniority.rules import _resolve_seniority_count, _seniority_amount
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.seniority.models import SeniorityIncrements
+from italian_payroll_engine.seniority.rules import (
+    _resolve_seniority_count,
+    _seniority_amount,
+)
 
 _CCNL = load_ccnl("tessile-pmi-uniontessile")
 _DAY = date(2026, 3, 1)

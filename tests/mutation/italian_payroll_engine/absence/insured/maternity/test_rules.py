@@ -8,17 +8,17 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.absence.insured.maternity.rules import (
+from italian_payroll_engine.absence.insured.maternity.rules import (
     MATERNITY_CATEGORY_UNKNOWN,
     top_up_of_category,
 )
-from ccnl_engine.absence.insured.maternity_rules import MaternityRules
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.absence.insured.maternity_rules import MaternityRules
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.category.models import WorkerCategory
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.models import InsuredAbsenceRules
+    from italian_payroll_engine.absence.insured.models import InsuredAbsenceRules
 
 _LEAVE = date(2026, 2, 1)
 

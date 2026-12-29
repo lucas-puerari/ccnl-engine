@@ -6,11 +6,11 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.provenance.ruleset.models import (
+from italian_payroll_engine.provenance.ruleset.models import (
     RulesetIdentity,
 )
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.regime.models import (
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.regime.models import (
     PreferentialTaxRegime,
 )
 

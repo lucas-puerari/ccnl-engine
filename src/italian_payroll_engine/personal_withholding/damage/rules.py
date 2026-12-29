@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.personal_withholding.damage.inputs import DamagedThing
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.personal_withholding.damage.inputs import DamagedThing
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.personal_withholding.damage.inputs import DamageClaim
-    from ccnl_engine.personal_withholding.damage.models import DamageCharge
+    from italian_payroll_engine.personal_withholding.damage.inputs import DamageClaim
+    from italian_payroll_engine.personal_withholding.damage.models import DamageCharge
 
 __all__ = ["charged", "unknown_facts"]
 

@@ -2,21 +2,29 @@
 
 from decimal import Decimal
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.balance.obligation.models import ULTERIORE_RECOVERY
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.irpef.net.rules import NetIrpef
-from ccnl_engine.irpef.results import TaxLineItem
-from ccnl_engine.sector.loaders import load_year_rules
-from ccnl_engine.tax_credit.account.models import CreditAccount
-from ccnl_engine.tax_credit.recovery.models import InstallmentRun, RecoveryPlan
-from ccnl_engine.tax_credit.rules import CreditOutcome
-from ccnl_engine.tax_credit.ulteriore_detrazione.recovery.rules import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.balance.obligation.models import ULTERIORE_RECOVERY
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.irpef.net.rules import NetIrpef
+from italian_payroll_engine.irpef.results import TaxLineItem
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.tax_credit.account.models import CreditAccount
+from italian_payroll_engine.tax_credit.recovery.models import (
+    InstallmentRun,
+    RecoveryPlan,
+)
+from italian_payroll_engine.tax_credit.rules import CreditOutcome
+from italian_payroll_engine.tax_credit.ulteriore_detrazione.recovery.rules import (
     ulteriore_items,
     withhold_with_ulteriore,
 )
-from ccnl_engine.tax_credit.ulteriore_detrazione.rules import UlterioreSettlement
-from ccnl_engine.withholding.rules import PeriodTax
+from italian_payroll_engine.tax_credit.ulteriore_detrazione.rules import (
+    UlterioreSettlement,
+)
+from italian_payroll_engine.withholding.rules import PeriodTax
 
 _D = Decimal
 

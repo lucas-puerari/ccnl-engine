@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -18,7 +18,7 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     AbsenceEvent,
     DisciplinaryFineEvent,
     MaternityLeaveEvent,
@@ -28,7 +28,7 @@ from ccnl_engine.events import (
     SicknessEpisode,
     WorkEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -38,7 +38,7 @@ from ccnl_engine.inputs import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.decision.models import CalculationIssue
 
 _D = Decimal
 _STAFF = "logistica-trasporto-confetra"

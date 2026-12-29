@@ -17507,7 +17507,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "b81fe80f1574053523ef602b989daadef588043f19d1b7feefa0afacc151d6a8",
+    "source_hash": "d7f0fc8aea7ccaee04da8064090b7da0194fd223b14aaca7e97c5f227ff81e76",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -28200,13 +28200,13 @@
         "scope": "Compared signed arts. 94(3), 107(1-5), PDF pp. 227, 253-254 at 2026-12-28T21:49:18+01:00 with the complete changed note, three census rows, test file and three refactored source files.",
         "checked": [
           "coverage.notes",
-          "src/ccnl_engine/leave/services.py",
-          "src/ccnl_engine/leave/bank/services.py",
-          "src/ccnl_engine/period/step/services.py",
+          "src/italian_payroll_engine/leave/services.py",
+          "src/italian_payroll_engine/leave/bank/services.py",
+          "src/italian_payroll_engine/period/step/services.py",
           "census.promotion_minimum_qd3_annual_3000",
           "census.role_allowance_qd3_promotion",
           "census.seniority_increments_on_promotion",
-          "tests/knowledge/ccnl_engine/compensation/test_abi_promotion_guarantee_text.py"
+          "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py"
         ],
         "sources": [
           {
@@ -28227,14 +28227,14 @@
         "independence": "same_process",
         "scope": "Compared signed Art. 3 c. 2, PDF pp. 11-12 and the complete changed paths at 2026-12-28T21:55:37+01:00.",
         "checked": [
-          "src/ccnl_engine/leave/permit/models.py",
-          "src/ccnl_engine/leave/accrual/models.py",
-          "src/ccnl_engine/leave/accrual/rules.py",
-          "src/ccnl_engine/leave/accrual/services.py",
-          "src/ccnl_engine/knowledge/agreement/bancari-abi.json",
-          "src/ccnl_engine/knowledge/census/bancari-abi.json",
-          "tests/knowledge/ccnl_engine/leave/test_abi_complementary_weekly_text.py",
-          "src/ccnl_engine/knowledge/manifest.json"
+          "src/italian_payroll_engine/leave/permit/models.py",
+          "src/italian_payroll_engine/leave/accrual/models.py",
+          "src/italian_payroll_engine/leave/accrual/rules.py",
+          "src/italian_payroll_engine/leave/accrual/services.py",
+          "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json",
+          "src/italian_payroll_engine/knowledge/census/bancari-abi.json",
+          "tests/knowledge/italian_payroll_engine/leave/test_abi_complementary_weekly_text.py",
+          "src/italian_payroll_engine/knowledge/manifest.json"
         ],
         "sources": [
           {
@@ -28280,22 +28280,22 @@
         "independence": "same_process",
         "scope": "Compared complete changed paths with signed Art. 38 c. 13 p. 97 and Art. 60 c. 12 p. 155 at 2026-12-28T22:47:03+01:00.",
         "checked": [
-          "src/ccnl_engine/knowledge/agreement/bancari-abi.json",
-          "src/ccnl_engine/knowledge/census/bancari-abi.json",
-          "src/ccnl_engine/knowledge/manifest.json",
-          "src/ccnl_engine/compensation/presence/models.py",
-          "src/ccnl_engine/compensation/presence/rules.py",
-          "src/ccnl_engine/compensation/presence/inputs.py",
-          "src/ccnl_engine/compensation/presence/issues.py",
-          "src/ccnl_engine/period/facts/inputs.py",
-          "src/ccnl_engine/period/requests.py",
-          "src/ccnl_engine/period/inputs.py",
-          "src/ccnl_engine/period/request/validators.py",
-          "src/ccnl_engine/period/context/request/services.py",
-          "src/ccnl_engine/default/request/period_facts.py",
-          "src/ccnl_engine/decision/fact/models.py",
-          "tests/integration/ccnl_engine/default/builders.py",
-          "tests/knowledge/ccnl_engine/compensation/test_abi_cash_duty_text.py"
+          "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json",
+          "src/italian_payroll_engine/knowledge/census/bancari-abi.json",
+          "src/italian_payroll_engine/knowledge/manifest.json",
+          "src/italian_payroll_engine/compensation/presence/models.py",
+          "src/italian_payroll_engine/compensation/presence/rules.py",
+          "src/italian_payroll_engine/compensation/presence/inputs.py",
+          "src/italian_payroll_engine/compensation/presence/issues.py",
+          "src/italian_payroll_engine/period/facts/inputs.py",
+          "src/italian_payroll_engine/period/requests.py",
+          "src/italian_payroll_engine/period/inputs.py",
+          "src/italian_payroll_engine/period/request/validators.py",
+          "src/italian_payroll_engine/period/context/request/services.py",
+          "src/italian_payroll_engine/default/request/period_facts.py",
+          "src/italian_payroll_engine/decision/fact/models.py",
+          "tests/integration/italian_payroll_engine/default/builders.py",
+          "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py"
         ],
         "sources": [
           {

@@ -21,9 +21,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import InpsSicknessBase, SicknessEpisode
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.turismo_cases import MAIN, SMALL, run
+from italian_payroll_engine.events import InpsSicknessBase, SicknessEpisode
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.turismo_cases import MAIN, SMALL, run
 
 _MONTH = {MAIN: Decimal("1660.69"), SMALL: Decimal("1653.98")}
 

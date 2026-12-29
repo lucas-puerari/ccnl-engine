@@ -4,14 +4,15 @@ A run pays the minimo of a table in force on its competence date.  When a
 table of the level took effect within the signing window of the renewal
 regime, on or before that date, the minimo may include increments of a
 renewal signed within the window: the regime is assessed on it by
-:func:`~ccnl_engine.compensation.renewal_minimum.rules.assess_renewal_minimum`.
+:func:`~italian_payroll_engine.compensation.renewal_minimum.rules.assess_renewal_minimum`.
 
 When the CCNL lists the renewal and the table before it, the increment is
 measured, in the minimo and in the allowances the renewal names
-(:mod:`~ccnl_engine.compensation.renewal_minimum.allowance.rules`):
+(:mod:`~italian_payroll_engine.compensation.renewal_minimum.allowance.rules`):
 :func:`renewal_settlement` takes it out of the ordinary IRPEF base
 of the run and posts its substitute tax, for the part inside the pay the
-employer bears (:mod:`~ccnl_engine.compensation.renewal_minimum.borne.services`).
+employer bears
+(:mod:`~italian_payroll_engine.compensation.renewal_minimum.borne.services`).
 """
 
 from __future__ import annotations
@@ -19,10 +20,10 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.renewal_minimum.allowance.rules import (
+from italian_payroll_engine.compensation.renewal_minimum.allowance.rules import (
     allowance_increment,
 )
-from ccnl_engine.compensation.renewal_minimum.rules import (
+from italian_payroll_engine.compensation.renewal_minimum.rules import (
     RenewalMinimum,
     RenewalMinimumAssessment,
     assess_renewal_minimum,
@@ -30,18 +31,18 @@ from ccnl_engine.compensation.renewal_minimum.rules import (
     qualifying_renewals,
     renewal_table_from,
 )
-from ccnl_engine.extra_month.settlement.services import ExtraMonthSettlement
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.ledger.remittance.models import REGIME_CODES
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import _make_entry
-from ccnl_engine.regime.requirement.rules import worker_facts_of
+from italian_payroll_engine.extra_month.settlement.services import ExtraMonthSettlement
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.ledger.remittance.models import REGIME_CODES
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import _make_entry
+from italian_payroll_engine.regime.requirement.rules import worker_facts_of
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["assess_run", "regular_increment", "renewal_minimum", "renewal_settlement"]
 

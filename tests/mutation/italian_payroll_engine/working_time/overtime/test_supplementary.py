@@ -17,20 +17,22 @@ from typing import TYPE_CHECKING, cast
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.event.facade import OvertimeEvent, OvertimeKind
-from ccnl_engine.inputs import WeeklyHours, WorkPattern
-from ccnl_engine.period.context.agreement.week.services import with_role_hours
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.event.facade import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.inputs import WeeklyHours, WorkPattern
+from italian_payroll_engine.period.context.agreement.week.services import (
+    with_role_hours,
+)
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.working_time.overtime.supplementary import (
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.working_time.overtime.supplementary import (
     DailyShare,
     SupplementaryExcess,
     excess_rate,
@@ -38,7 +40,7 @@ from ccnl_engine.working_time.overtime.supplementary import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _DAY = date(2026, 3, 10)
 _ANNUAL = Decimal(1040)

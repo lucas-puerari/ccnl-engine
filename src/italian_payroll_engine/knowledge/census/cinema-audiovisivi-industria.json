@@ -41,8 +41,8 @@
         "section": "Art. 31"
       },
       "discriminant": "standard",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.leave_rules.default_annual_days",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Correct bundle 26 to signed 24 working days; verify five-day schedule 1.2-day debit; collect an exact cinema-audiovisivi-industria leave accrual test."
@@ -116,8 +116,8 @@
         "section": "Art. 25"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a test showing divisor 173 for this CCNL. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
@@ -146,8 +146,8 @@
         "section": "Tabella A"
       },
       "discriminant": "levels_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Review each 2026-27 level/tranche and collect pay-table tests. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
@@ -161,7 +161,7 @@
         "section": "Art. 19"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#levels[*].base_salary",
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
@@ -176,11 +176,11 @@
         "section": "Art. 70"
       },
       "discriminant": "asfor_cinema",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.health_funds",
-      "calculation": "src/ccnl_engine: bilateral_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.health_funds",
+      "calculation": "src/italian_payroll_engine: bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/health/test_services_cinema.py::test_the_funds_of_a_regular_month"
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_cinema.py::test_the_funds_of_a_regular_month"
       ],
       "remediation": "Recheck 0.2% employer contribution."
     },
@@ -223,7 +223,7 @@
         "section": "Art. 27"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.additional_months; src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.additional_months; src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.accrual_rule",
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
@@ -268,11 +268,11 @@
         "section": "Allegato n. 1"
       },
       "discriminant": "salute_sempre",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.health_funds",
-      "calculation": "src/ccnl_engine: health_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.health_funds",
+      "calculation": "src/italian_payroll_engine: health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/health/test_services_cinema.py::test_the_funds_of_a_regular_month"
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_cinema.py::test_the_funds_of_a_regular_month"
       ],
       "remediation": "Recheck 10 EUR monthly after probation for permanent employment."
     },
@@ -330,8 +330,8 @@
         "section": "Sviluppo e stampa"
       },
       "discriminant": "development",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test 25% from 22 to 06 and no premium for night watchmen. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
@@ -345,8 +345,8 @@
         "section": "Distribuzione film"
       },
       "discriminant": "distribution",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test 25% from 21 to 06 in distribution. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
@@ -360,8 +360,8 @@
         "section": "Doppiaggio film, percentuali"
       },
       "discriminant": "dubbing",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Record night-work 25% from 21 to 06 in dubbing and test. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
@@ -375,8 +375,8 @@
         "section": "Produzione cinematografica, percentuali"
       },
       "discriminant": "production",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Record night-work 25% from 21 to 06 in film production and test. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
@@ -405,8 +405,8 @@
         "section": "Teatri di posa"
       },
       "discriminant": "studios_shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Verify studios night shift 30% with dedicated test. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
@@ -435,11 +435,11 @@
         "section": "Sviluppo e stampa"
       },
       "discriminant": "development",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_cinema_overtime_text.py::test_development_and_printing"
+        "tests/knowledge/italian_payroll_engine/working_time/test_cinema_overtime_text.py::test_development_and_printing"
       ],
       "remediation": "Sector agreements of the text of 23 July 2025, PDF pp. 51-54: the rates by sector, hour of the day and category."
     },
@@ -452,12 +452,12 @@
         "section": "Distribuzione / Produzione"
       },
       "discriminant": "distribution_production",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_cinema_overtime_text.py::test_distribution_and_production[distribuzione]",
-        "tests/knowledge/ccnl_engine/working_time/test_cinema_overtime_text.py::test_distribution_and_production[produzione]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_cinema_overtime_text.py::test_distribution_and_production[distribuzione]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_cinema_overtime_text.py::test_distribution_and_production[produzione]"
       ],
       "remediation": "Sector agreements of the text of 23 July 2025, PDF pp. 51-54: the rates by sector, hour of the day and category."
     },
@@ -470,11 +470,11 @@
         "section": "Doppiaggio film"
       },
       "discriminant": "dubbing",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_cinema_overtime_text.py::test_dubbing"
+        "tests/knowledge/italian_payroll_engine/working_time/test_cinema_overtime_text.py::test_dubbing"
       ],
       "remediation": "Sector agreements of the text of 23 July 2025, PDF pp. 51-54: the rates by sector, hour of the day and category."
     },
@@ -487,11 +487,11 @@
         "section": "Sviluppo e stampa, percentuali"
       },
       "discriminant": "sixth_day_development",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_cinema_overtime_text.py::test_the_sixth_day[development]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_cinema_overtime_text.py::test_the_sixth_day[development]"
       ],
       "remediation": "Sector agreements of the text of 23 July 2025, PDF pp. 51-54: the rates by sector, hour of the day and category."
     },
@@ -504,11 +504,11 @@
         "section": "Distribuzione film, percentuali"
       },
       "discriminant": "sixth_day_distribution",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_cinema_overtime_text.py::test_the_sixth_day[distribution]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_cinema_overtime_text.py::test_the_sixth_day[distribution]"
       ],
       "remediation": "Sector agreements of the text of 23 July 2025, PDF pp. 51-54: the rates by sector, hour of the day and category."
     },
@@ -521,11 +521,11 @@
         "section": "Doppiaggio film, percentuali"
       },
       "discriminant": "sixth_day_dubbing",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_cinema_overtime_text.py::test_the_sixth_day[dubbing]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_cinema_overtime_text.py::test_the_sixth_day[dubbing]"
       ],
       "remediation": "Sector agreements of the text of 23 July 2025, PDF pp. 51-54: the rates by sector, hour of the day and category."
     },
@@ -538,11 +538,11 @@
         "section": "Teatri di posa, nota a verbale"
       },
       "discriminant": "sixth_day_studios_impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_cinema_overtime_text.py::test_the_sixth_day[studios-impiegato]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_cinema_overtime_text.py::test_the_sixth_day[studios-impiegato]"
       ],
       "remediation": "Sector agreements of the text of 23 July 2025, PDF pp. 51-54: the rates by sector, hour of the day and category."
     },
@@ -555,11 +555,11 @@
         "section": "Teatri di posa, nota a verbale"
       },
       "discriminant": "studios_impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_cinema_overtime_text.py::test_studios[impiegato]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_cinema_overtime_text.py::test_studios[impiegato]"
       ],
       "remediation": "Sector agreements of the text of 23 July 2025, PDF pp. 51-54: the rates by sector, hour of the day and category."
     },
@@ -572,12 +572,12 @@
         "section": "Teatri di posa"
       },
       "discriminant": "studios_operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_cinema_overtime_text.py::test_studios[operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_cinema_overtime_text.py::test_the_sixth_day[studios]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_cinema_overtime_text.py::test_studios[operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_cinema_overtime_text.py::test_the_sixth_day[studios]"
       ],
       "remediation": "Sector agreements of the text of 23 July 2025, PDF pp. 51-54: the rates by sector, hour of the day and category."
     },
@@ -710,8 +710,8 @@
         "section": "Art. 30"
       },
       "discriminant": "levels_all",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.seniority_increments.amount_by_level",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.seniority_increments.amount_by_level",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Correct 4S €14.46 to €15.22 and 6S €17.56 to €18.34; collect exact cinema-audiovisivi-industria per-level increment tests."
@@ -725,8 +725,8 @@
         "section": "Art. 35"
       },
       "discriminant": "five_to_ten_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test 5+4 months and 24-month cumulative episodes. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
@@ -755,8 +755,8 @@
         "section": "Art. 35"
       },
       "discriminant": "over_ten_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test 8+4 months and 24-month cumulative episodes. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
@@ -770,8 +770,8 @@
         "section": "Art. 35"
       },
       "discriminant": "up_to_five_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test 3+3 months, 24-month cumulation and net-of-INPS integration. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
@@ -815,13 +815,13 @@
         "section": "Art. 28"
       },
       "discriminant": "saint_francis_rocco",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_patron_saint_sunday_text.py::test_the_fourth_of_october_on_a_sunday_pays_a_day_more[cinema-audiovisivi-industria]",
-        "tests/knowledge/ccnl_engine/compensation/test_patron_saint_sunday_text.py::test_a_patron_saint_day_on_a_sunday_pays_a_day_more[cinema-audiovisivi-industria]",
-        "tests/knowledge/ccnl_engine/compensation/test_patron_saint_sunday_text.py::test_san_rocco_on_a_sunday_pays_a_day_more"
+        "tests/knowledge/italian_payroll_engine/compensation/test_patron_saint_sunday_text.py::test_the_fourth_of_october_on_a_sunday_pays_a_day_more[cinema-audiovisivi-industria]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_patron_saint_sunday_text.py::test_a_patron_saint_day_on_a_sunday_pays_a_day_more[cinema-audiovisivi-industria]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_patron_saint_sunday_text.py::test_san_rocco_on_a_sunday_pays_a_day_more"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes; the patron saint day is EmployerProfile.patron_saint_day, and a run without it gives a notice."
     },
@@ -834,8 +834,8 @@
         "section": "Art. 28"
       },
       "discriminant": "sunday_festival",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test festival on Sunday including patron, Saint Rocco and 4 November. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
@@ -849,8 +849,8 @@
         "section": "Doppiaggio film"
       },
       "discriminant": "work_dubbing",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test holiday and rest-day work 50% in dubbing separately from Sunday. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
@@ -864,8 +864,8 @@
         "section": "Distribuzione film"
       },
       "discriminant": "work_other_sectors",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test 60% festive work and Sunday/rest day separately. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
@@ -924,16 +924,16 @@
         "section": "Testo unificato, art. 2"
       },
       "discriminant": "fonici",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_fonici_take_the_sixth_level[5]",
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_fonici_take_the_sixth_level[5S]",
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_fonici_take_the_sixth_level[6]",
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_indemnity_of_a_dismissal[fonico]",
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_worker_who_resigns[fonico]",
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_day_of_the_fifth_year[fonico]"
+        "tests/knowledge/italian_payroll_engine/termination/test_cinema_notice_text.py::test_the_fonici_take_the_sixth_level[5]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cinema_notice_text.py::test_the_fonici_take_the_sixth_level[5S]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cinema_notice_text.py::test_the_fonici_take_the_sixth_level[6]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cinema_notice_text.py::test_the_indemnity_of_a_dismissal[fonico]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cinema_notice_text.py::test_the_worker_who_resigns[fonico]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cinema_notice_text.py::test_the_day_of_the_fifth_year[fonico]"
       ],
       "remediation": "Testo unificato, art. 2; recheck at the next renewal."
     },
@@ -946,13 +946,13 @@
         "section": "Testo unificato, art. 2"
       },
       "discriminant": "impiegati_levels_1_4s",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_months_of_the_impiegati[first-to-fourth-super]",
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_indemnity_of_a_dismissal[third]",
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_day_of_the_fifth_year[third]"
+        "tests/knowledge/italian_payroll_engine/termination/test_cinema_notice_text.py::test_the_months_of_the_impiegati[first-to-fourth-super]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cinema_notice_text.py::test_the_indemnity_of_a_dismissal[third]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cinema_notice_text.py::test_the_day_of_the_fifth_year[third]"
       ],
       "remediation": "Testo unificato, art. 2; recheck at the next renewal."
     },
@@ -965,13 +965,13 @@
         "section": "Testo unificato, art. 2"
       },
       "discriminant": "impiegati_levels_5_5s",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_months_of_the_impiegati[fifth]",
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_indemnity_of_a_dismissal[fifth]",
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_worker_who_resigns[impiegato]"
+        "tests/knowledge/italian_payroll_engine/termination/test_cinema_notice_text.py::test_the_months_of_the_impiegati[fifth]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cinema_notice_text.py::test_the_indemnity_of_a_dismissal[fifth]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cinema_notice_text.py::test_the_worker_who_resigns[impiegato]"
       ],
       "remediation": "Testo unificato, art. 2; recheck at the next renewal."
     },
@@ -984,14 +984,14 @@
         "section": "Testo unificato, art. 2"
       },
       "discriminant": "impiegati_levels_6_7s",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_months_of_the_impiegati[sixth-to-seventh-super]",
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_indemnity_of_a_dismissal[sixth]",
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_fonici_take_the_sixth_level[6]",
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_day_of_the_fifth_year[sixth]"
+        "tests/knowledge/italian_payroll_engine/termination/test_cinema_notice_text.py::test_the_months_of_the_impiegati[sixth-to-seventh-super]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cinema_notice_text.py::test_the_indemnity_of_a_dismissal[sixth]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cinema_notice_text.py::test_the_fonici_take_the_sixth_level[6]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cinema_notice_text.py::test_the_day_of_the_fifth_year[sixth]"
       ],
       "remediation": "Testo unificato, art. 2; recheck at the next renewal."
     },
@@ -1004,13 +1004,13 @@
         "section": "Testo unificato, art. 2"
       },
       "discriminant": "operai_over_five",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_working_days_of_the_operai[dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_working_days_of_the_operai[resignation]",
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_thirty_working_days_past_five_years"
+        "tests/knowledge/italian_payroll_engine/termination/test_cinema_notice_text.py::test_the_working_days_of_the_operai[dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cinema_notice_text.py::test_the_working_days_of_the_operai[resignation]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cinema_notice_text.py::test_thirty_working_days_past_five_years"
       ],
       "remediation": "Testo unificato, art. 2; recheck at the next renewal."
     },
@@ -1023,13 +1023,13 @@
         "section": "Testo unificato, art. 2"
       },
       "discriminant": "operai_under_five",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_working_days_of_the_operai[dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_working_days_of_the_operai[resignation]",
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_indemnity_of_a_dismissal[operaio]"
+        "tests/knowledge/italian_payroll_engine/termination/test_cinema_notice_text.py::test_the_working_days_of_the_operai[dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cinema_notice_text.py::test_the_working_days_of_the_operai[resignation]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cinema_notice_text.py::test_the_indemnity_of_a_dismissal[operaio]"
       ],
       "remediation": "Testo unificato, art. 2; recheck at the next renewal."
     },
@@ -1042,7 +1042,7 @@
         "section": "Art. 54"
       },
       "discriminant": "post_1982",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.additional_months",
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
@@ -1057,8 +1057,8 @@
         "section": "Art. 26"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.additional_months; src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.accrual_rule",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.additional_months; src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.accrual_rule",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test 13th amount, December payment and strict >15-day accrual."
@@ -1102,8 +1102,8 @@
         "section": "Art. 48"
       },
       "discriminant": "mission_12_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.travel_allowance",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.travel_allowance",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect exact 12-hour and multi-day travel allowance tests. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
@@ -1162,11 +1162,11 @@
         "section": "Art. 34"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.insured_absence.injury",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.insured_absence.injury",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_top_up_text.py::test_cinema"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_top_up_text.py::test_cinema"
       ],
       "remediation": "Recheck art. 34 at the next renewal"
     }

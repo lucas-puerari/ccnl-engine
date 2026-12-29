@@ -5,23 +5,26 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.calendar.services import effective_calendar
-from ccnl_engine.extra_month.monthly.inputs import MonthlyRateiEvent
-from ccnl_engine.extra_month.monthly.rules import month_ratei, monthly_days
-from ccnl_engine.extra_month.qualification.services import (
+from italian_payroll_engine.calendar.services import effective_calendar
+from italian_payroll_engine.extra_month.monthly.inputs import MonthlyRateiEvent
+from italian_payroll_engine.extra_month.monthly.rules import month_ratei, monthly_days
+from italian_payroll_engine.extra_month.qualification.services import (
     run_non_accruing_days,
     worker_accrual_rule,
 )
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.run.models import PayrollRun
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.run.models import PayrollRun
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.calendar.models import WorkCalendar
-    from ccnl_engine.extra_month.models import ExtraMonthAccrual, MonthAccrualRule
-    from ccnl_engine.extra_month.parental.services import KindDays
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.year.competence.inputs import CompetenceYearPlan
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.calendar.models import WorkCalendar
+    from italian_payroll_engine.extra_month.models import (
+        ExtraMonthAccrual,
+        MonthAccrualRule,
+    )
+    from italian_payroll_engine.extra_month.parental.services import KindDays
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
 
 __all__ = ["paid_days", "run_ratei", "year_ratei"]
 

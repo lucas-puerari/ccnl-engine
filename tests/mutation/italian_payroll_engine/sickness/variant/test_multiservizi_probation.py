@@ -1,7 +1,7 @@
 """CNEL 139292 art. 51 p. 23: the treatment is for "l'impiegato non in prova"."""
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
 
 
 def test_impiegati_top_up_starts_after_probation() -> None:

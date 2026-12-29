@@ -5,14 +5,14 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.sickness.day.rules import SickDayKind
-from ccnl_engine.sickness.pay.reference import with_reference_wage
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.sickness.day.rules import SickDayKind
+from italian_payroll_engine.sickness.pay.reference import with_reference_wage
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.day.rules import SickDaySegment
-    from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.sickness.term.rules import SicknessTerms
+    from italian_payroll_engine.sickness.day.rules import SickDaySegment
+    from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 __all__ = ["with_daily_share"]
 

@@ -7,10 +7,10 @@ integrativo, relativi alla qualifica di appartenenza, in vigore al 1°
 febbraio dell'anno in corso"; for the operai a tempo determinato "pari
 all'80% del salario medio convenzionale previsto dai decreti ministeriali".
 The wage of an OTI is derived from its pay
-(:mod:`~ccnl_engine.sickness.wage.rules`); a wage the episode states
+(:mod:`~italian_payroll_engine.sickness.wage.rules`); a wage the episode states
 (``SicknessEpisode.contractual_daily_wage_by_year``) replaces it, and is
 the only one of an OTD.  The days are those
-INPS pays (:func:`~ccnl_engine.sickness.base.rules.indemnified_days`); the
+INPS pays (:func:`~italian_payroll_engine.sickness.base.rules.indemnified_days`); the
 waiting days, which INPS does not pay, at the full target.
 """
 
@@ -20,14 +20,14 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.sickness.base.rules import indemnified_days, weekdays_only
-from ccnl_engine.sickness.day.rules import SickDayKind
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.sickness.base.rules import indemnified_days, weekdays_only
+from italian_payroll_engine.sickness.day.rules import SickDayKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.day.rules import SickDaySegment
-    from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.sickness.term.rules import SicknessTerms
+    from italian_payroll_engine.sickness.day.rules import SickDaySegment
+    from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 __all__ = ["episode_wages", "reference_wage_days", "with_reference_wage"]
 

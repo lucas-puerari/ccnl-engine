@@ -9,52 +9,55 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.assurance.models import BlockerCode
-from ccnl_engine.assurance.rule_source.services import (
+from italian_payroll_engine.assurance.models import BlockerCode
+from italian_payroll_engine.assurance.rule_source.services import (
     MISSING_SOURCE_CODE,
     RuleSource,
     missing_source_issues,
     weakest_by_capability,
 )
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.family.inputs import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.family.inputs import (
     DependentRelationship,
     FamilyComposition,
 )
-from ccnl_engine.inputs import InailCoverage, NoPensionFund, WorkerCategory
-from ccnl_engine.period.repositories import (
+from italian_payroll_engine.inputs import InailCoverage, NoPensionFund, WorkerCategory
+from italian_payroll_engine.period.repositories import (
     BundledKnowledgeRepository,
 )
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
-from ccnl_engine.run.types import PeriodId
-from tests.integration.ccnl_engine.family.builders import (
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.run.types import PeriodId
+from tests.integration.italian_payroll_engine.family.builders import (
     declared_dependent,
 )
-from tests.integration.ccnl_engine.irpef.declaration.builders import (
+from tests.integration.italian_payroll_engine.irpef.declaration.builders import (
     RENEWAL_WAIVED,
 )
-from tests.integration.ccnl_engine.surtax.residence.builders import (
+from tests.integration.italian_payroll_engine.surtax.residence.builders import (
     COMUNE_BELFIORE,
     REGIONE,
 )
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL, TaxSector
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.agreement.facade import CCNL, TaxSector
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.sector.models import YearRules
 
 _METALMECCANICO = "metalmeccanico-federmeccanica"
 _AGENTI = "agenti-immobiliari-fiaip"

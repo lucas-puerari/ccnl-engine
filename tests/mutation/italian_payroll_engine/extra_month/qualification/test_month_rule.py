@@ -4,17 +4,25 @@ from __future__ import annotations
 
 from datetime import date
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
-from ccnl_engine.compensation.models import AccrualComparison
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.extra_month.models import DEFAULT_MONTH_ACCRUAL_RULE, MonthAccrualRule
-from ccnl_engine.extra_month.qualification.services import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.accrual_rule.models import (
+    ExtraMonthAccrualRule,
+)
+from italian_payroll_engine.compensation.models import AccrualComparison
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.extra_month.models import (
+    DEFAULT_MONTH_ACCRUAL_RULE,
+    MonthAccrualRule,
+)
+from italian_payroll_engine.extra_month.qualification.services import (
     MISSING_ACCRUAL_PROVENANCE,
     accrual_rule_id,
     month_accrual_rule,
 )
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 _RECAPITO = load_ccnl("recapito-corrispondenza-fise")
 _ID = "ccnl/recapito-corrispondenza-fise:parameters.accrual_rule"

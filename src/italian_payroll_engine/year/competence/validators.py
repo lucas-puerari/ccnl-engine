@@ -1,6 +1,6 @@
 """The runs a competence year plan keys its facts and dates by.
 
-:attr:`~ccnl_engine.year.competence.inputs.CompetenceYearPlan.periods` and
+:attr:`~italian_payroll_engine.year.competence.inputs.CompetenceYearPlan.periods` and
 ``payment_dates`` take a month 1-12 for its regular run, or a run id of the
 year such as ``"2026-12-thirteenth"``.
 """
@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.collection.validators import mapping_of
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.run.models import PayrollRunId, RunKind
-from ccnl_engine.validators import reject
+from italian_payroll_engine.collection.validators import mapping_of
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.run.models import PayrollRunId, RunKind
+from italian_payroll_engine.validators import reject
 
 if TYPE_CHECKING:
-    from ccnl_engine.collection.validators import Item
+    from italian_payroll_engine.collection.validators import Item
 
 __all__ = ["run_key", "runs_keyed"]
 

@@ -4,7 +4,8 @@ From the leave account of the opening state to the closing one, in this order:
 
 1. a regular run credits its competence month, when the CCNL states an accrual;
 2. each leave-taken event of the run consumes its bucket, and the days that
-   matured at other hours pay their difference (:mod:`~ccnl_engine.leave.hours`);
+   matured at other hours pay their difference
+   (:mod:`~italian_payroll_engine.leave.hours`);
 3. the permits and the banked overtime left at their deadline are paid;
 4. a closing run pays the residual.
 """
@@ -15,62 +16,77 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.element.indemnity import indemnity_allowances, outside_tfr
-from ccnl_engine.compensation.intermittent.rules import intermittent_clause
-from ccnl_engine.compensation.service_percentage.policies import service_percentage
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.compensation.element.indemnity import (
+    indemnity_allowances,
+    outside_tfr,
+)
+from italian_payroll_engine.compensation.intermittent.rules import intermittent_clause
+from italian_payroll_engine.compensation.service_percentage.policies import (
+    service_percentage,
+)
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.employment.full_time.rules import part_time_ratio
-from ccnl_engine.leave.accrual.ferie.rules import leave_year
-from ccnl_engine.leave.accrual.rules import accrue_month
-from ccnl_engine.leave.accrual.services import accrual_facts
-from ccnl_engine.leave.accrual.sickness.months.rules import sick_month_notice
-from ccnl_engine.leave.balance.models import LeaveAccount
-from ccnl_engine.leave.bank.services import accrue_banked, bank_payout, bank_premiums
-from ccnl_engine.leave.deadline.rules import (
+from italian_payroll_engine.employment.full_time.rules import part_time_ratio
+from italian_payroll_engine.leave.accrual.ferie.rules import leave_year
+from italian_payroll_engine.leave.accrual.rules import accrue_month
+from italian_payroll_engine.leave.accrual.services import accrual_facts
+from italian_payroll_engine.leave.accrual.sickness.months.rules import sick_month_notice
+from italian_payroll_engine.leave.balance.models import LeaveAccount
+from italian_payroll_engine.leave.bank.services import (
+    accrue_banked,
+    bank_payout,
+    bank_premiums,
+)
+from italian_payroll_engine.leave.deadline.rules import (
     PERMIT_CARRYOVER_UNKNOWN,
     carries_permits,
     deadline_of,
     lapsing_year,
 )
-from ccnl_engine.leave.flexibility.services import (
+from italian_payroll_engine.leave.flexibility.services import (
     accrue_weeks,
     flexibility_payout,
     flexibility_premiums,
 )
-from ccnl_engine.leave.handlers import LeaveTerms
-from ccnl_engine.leave.hours.change.rules import ferie_share
-from ccnl_engine.leave.hours.services import day_ratio, hours_shares, taken_difference
-from ccnl_engine.leave.hours.unstated.rules import hours_notice
-from ccnl_engine.leave.inputs import LeaveTakenEvent
-from ccnl_engine.leave.qualification.rules import operaio_service_notice
-from ccnl_engine.leave.run.models import RunLeave
-from ccnl_engine.leave.settlement.models import (
+from italian_payroll_engine.leave.handlers import LeaveTerms
+from italian_payroll_engine.leave.hours.change.rules import ferie_share
+from italian_payroll_engine.leave.hours.services import (
+    day_ratio,
+    hours_shares,
+    taken_difference,
+)
+from italian_payroll_engine.leave.hours.unstated.rules import hours_notice
+from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+from italian_payroll_engine.leave.qualification.rules import operaio_service_notice
+from italian_payroll_engine.leave.run.models import RunLeave
+from italian_payroll_engine.leave.settlement.models import (
     PERMIT_DEADLINE,
     LeaveSettlement,
     SettlementTerms,
 )
-from ccnl_engine.leave.settlement.rounding import rounded_ferie
-from ccnl_engine.leave.settlement.services import settle_leave
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.variable_pay.reflection.services import (
+from italian_payroll_engine.leave.settlement.rounding import rounded_ferie
+from italian_payroll_engine.leave.settlement.services import settle_leave
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.variable_pay.reflection.services import (
     ferie_day_extra,
     run_pay_share,
 )
-from ccnl_engine.variable_pay.shift_premium.rules import shift_average_outside_tfr
-from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
+from italian_payroll_engine.variable_pay.shift_premium.rules import (
+    shift_average_outside_tfr,
+)
+from italian_payroll_engine.working_time.overtime.policies import CCNLOvertimeBands
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.leave.models import LeaveRules
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.leave.models import LeaveRules
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["RunLeave", "leave_terms", "run_leave"]
 
@@ -117,7 +133,7 @@ def _settlement_terms(
     """Return the pay in force, and what the days of ``account`` are worth in it.
 
     A month whose terms change pays at the last ones, but for the ferie of
-    :func:`~ccnl_engine.leave.hours.change.rules.ferie_share`.
+    :func:`~italian_payroll_engine.leave.hours.change.rules.ferie_share`.
 
     Returns:
         The terms of an indemnity or of a payment of leave.

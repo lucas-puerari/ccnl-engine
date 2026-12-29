@@ -14,9 +14,9 @@ from datetime import date
 from decimal import Decimal
 from functools import cache
 
-from ccnl_engine import Employment, PayrollRun
-from ccnl_engine.inputs import Permanent
-from tests.integration.ccnl_engine.year.payment.sequence.builders import (
+from italian_payroll_engine import Employment, PayrollRun
+from italian_payroll_engine.inputs import Permanent
+from tests.integration.italian_payroll_engine.year.payment.sequence.builders import (
     Payment,
     PaymentSequence,
 )

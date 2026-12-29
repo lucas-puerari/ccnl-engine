@@ -1,29 +1,33 @@
-"""Defaults of the work events of :mod:`ccnl_engine.events`."""
+"""Defaults of the work events of :mod:`italian_payroll_engine.events`."""
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.default.event.board.policies import BOARD_DEFAULTS
-from ccnl_engine.default.event.fine.policies import FINE_DEFAULTS
-from ccnl_engine.default.event.fund import FUND_DEFAULTS
-from ccnl_engine.default.event.hardship import HARDSHIP_DEFAULTS
-from ccnl_engine.default.event.leave.policies import LEAVE_DEFAULTS
-from ccnl_engine.default.event.overtime import (
+from italian_payroll_engine.default.event.board.policies import BOARD_DEFAULTS
+from italian_payroll_engine.default.event.fine.policies import FINE_DEFAULTS
+from italian_payroll_engine.default.event.fund import FUND_DEFAULTS
+from italian_payroll_engine.default.event.hardship import HARDSHIP_DEFAULTS
+from italian_payroll_engine.default.event.leave.policies import LEAVE_DEFAULTS
+from italian_payroll_engine.default.event.overtime import (
     FROM_CCNL,
     OCCASIONAL,
     OVERTIME_DEFAULTS,
     third_shift_week,
 )
-from ccnl_engine.default.event.parental import PARENTAL_DEFAULTS
-from ccnl_engine.default.event.sickness import SICKNESS_DEFAULTS
-from ccnl_engine.default.event.travel import TRAVEL_DEFAULTS
-from ccnl_engine.default.models import FactEnforcement, absence_is_fact, requires_fact
+from italian_payroll_engine.default.event.parental import PARENTAL_DEFAULTS
+from italian_payroll_engine.default.event.sickness import SICKNESS_DEFAULTS
+from italian_payroll_engine.default.event.travel import TRAVEL_DEFAULTS
+from italian_payroll_engine.default.models import (
+    FactEnforcement,
+    absence_is_fact,
+    requires_fact,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.default.models import FieldDefault
+    from italian_payroll_engine.default.models import FieldDefault
 
 __all__ = ["EVENT_DEFAULTS"]
 

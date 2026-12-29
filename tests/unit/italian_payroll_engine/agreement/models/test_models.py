@@ -11,15 +11,19 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.facade import CCNL
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.seniority.models import SeniorityIncrements
-from ccnl_engine.seniority.rules import (
+from italian_payroll_engine.agreement.facade import CCNL
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.seniority.models import SeniorityIncrements
+from italian_payroll_engine.seniority.rules import (
     seniority_first_cadence,
     seniority_maximum,
 )
-from tests.unit.ccnl_engine.builders import TEST_PROV, _series_with_prov, make_ccnl_dict
+from tests.unit.italian_payroll_engine.builders import (
+    TEST_PROV,
+    _series_with_prov,
+    make_ccnl_dict,
+)
 
 _SERIES = {"periods": [{"valid_from": "2020-01-01", "valid_until": None, "value": "1"}]}
 

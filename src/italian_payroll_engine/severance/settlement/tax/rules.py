@@ -8,26 +8,26 @@ from datetime import date
 from decimal import ROUND_DOWN, Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationStatus,
 )
-from ccnl_engine.employment.fact.inputs import PublicEndOfService
-from ccnl_engine.employment.inputs import FixedTerm
-from ccnl_engine.irpef.rules import _exact_marginal_tax
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.termination.inputs import TerminationTFREvent
-from ccnl_engine.types import present
+from italian_payroll_engine.employment.fact.inputs import PublicEndOfService
+from italian_payroll_engine.employment.inputs import FixedTerm
+from italian_payroll_engine.irpef.rules import _exact_marginal_tax
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.termination.inputs import TerminationTFREvent
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.severance.provision.models import TfrAdvancePaid
-    from ccnl_engine.severance.settlement.fund.services import _Fund
-    from ccnl_engine.severance.settlement.models import TfrSettlementRules
-    from ccnl_engine.types import Bracket
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.severance.provision.models import TfrAdvancePaid
+    from italian_payroll_engine.severance.settlement.fund.services import _Fund
+    from italian_payroll_engine.severance.settlement.models import TfrSettlementRules
+    from italian_payroll_engine.types import Bracket
 
-from ccnl_engine.severance.settlement.gap.models import (
+from italian_payroll_engine.severance.settlement.gap.models import (
     _ADVANCES,
     _ADVANCES_OF_YEAR,
     _ADVANCES_UNKNOWN,
@@ -207,7 +207,7 @@ def cessation_deduction(rules: TfrSettlementRules, reference: Decimal) -> Decima
     """Return the deduction of D.M. 20 March 2008 on the tax of the TFR.
 
     Returns:
-        The deduction of :class:`~ccnl_engine.severance.settlement.models.\
+        The deduction of :class:`~italian_payroll_engine.severance.settlement.models.\
 TfrCessationDeduction` at the reference income, to the cent; zero
         without the rule of the year or a reference income.
     """

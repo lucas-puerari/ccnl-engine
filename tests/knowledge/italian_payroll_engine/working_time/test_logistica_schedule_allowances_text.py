@@ -24,12 +24,15 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.events import ShiftKind, ShiftWorkEvent
-from tests.knowledge.ccnl_engine.period.builders import CONCIA_D2, regular_run
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.events import ShiftKind, ShiftWorkEvent
+from tests.knowledge.italian_payroll_engine.period.builders import (
+    CONCIA_D2,
+    regular_run,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("logistica-trasporto-confetra")
 

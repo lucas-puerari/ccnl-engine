@@ -7,10 +7,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.cohort.models import HireCohort
+    from italian_payroll_engine.agreement.cohort.models import HireCohort
 
 _WORK = load_ccnl("commercio-confcommercio").work_rules
 assert _WORK is not None

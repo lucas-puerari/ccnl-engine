@@ -12,14 +12,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employment.fact.inputs import WorkPattern
-from ccnl_engine.sickness.comporto.models import ComportoWindow
-from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-from ccnl_engine.sickness.cumulation.year.history.rules import history_reach
-from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
-from ccnl_engine.sickness.integration.condition.models import CarenzaByEvent
-from ccnl_engine.sickness.integration.models import SicknessRules
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.employment.fact.inputs import WorkPattern
+from italian_payroll_engine.sickness.comporto.models import ComportoWindow
+from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.cumulation.year.history.rules import history_reach
+from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
+from italian_payroll_engine.sickness.integration.condition.models import CarenzaByEvent
+from italian_payroll_engine.sickness.integration.models import SicknessRules
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 _ONE = Decimal(1)
 _MARCH = SicknessEpisode("march", date(2026, 3, 1), date(2026, 3, 10))

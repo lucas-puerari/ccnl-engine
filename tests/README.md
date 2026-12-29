@@ -11,15 +11,15 @@ role of the module they test, or kept in the directory of that module.
 tests/
 ├── conftest.py  README.md
 ├── knowledge/
-│   └── ccnl_engine/   legal scenarios, normative oracles, reference and observed payslips
+│   └── italian_payroll_engine/   legal scenarios, normative oracles, reference and observed payslips
 ├── unit/
-│   └── ccnl_engine/   one pure function or object: no bundle, no I/O
+│   └── italian_payroll_engine/   one pure function or object: no bundle, no I/O
 ├── integration/
-│   ├── ccnl_engine/   public API, loaders, repositories, pipeline, state
+│   ├── italian_payroll_engine/   public API, loaders, repositories, pipeline, state
 │   ├── demo/
 │   └── scripts/       tooling and the static rules of the repository
 └── mutation/
-    └── ccnl_engine/   the tests mutmut runs against the mutated modules
+    └── italian_payroll_engine/   the tests mutmut runs against the mutated modules
 ```
 
 `mutation/` holds every test of the modules listed in `[tool.mutmut]
@@ -32,7 +32,7 @@ name, the second takes the suffix `_wiring` or `_oracle`.
 A mutant meets first the tests in the folder that mirrors its module, and the
 others only when they all pass (`scripts/quality/mutation/run.py`): a test next
 to the module it checks makes the campaign faster.
-`make mutation MODULE='ccnl_engine.fund.health.rules.*'` runs mutmut on one
+`make mutation MODULE='italian_payroll_engine.fund.health.rules.*'` runs mutmut on one
 module at low priority with `MUTATION_WORKERS` (2) children, then checks the
 scores of the modules the glob matches, without touching
 `scripts/quality/mutation/record.json`; without `MODULE` it runs every module
@@ -40,7 +40,7 @@ and rewrites that record. `scripts/quality/test_tree/check.py` fails when a
 test named after a `source_paths` module sits outside `mutation/`.
 
 Under each category the path mirrors the code: a directory of
-`tests/<category>/ccnl_engine/` is a directory of `src/ccnl_engine/`, or
+`tests/<category>/italian_payroll_engine/` is a directory of `src/italian_payroll_engine/`, or
 the directory of one module (`period/services/` holds the tests of
 `period/services.py`); of
 `integration/scripts/` one of `scripts/`, of `integration/demo/` one of
@@ -50,16 +50,16 @@ directories that group tests by theme are listed, with their reason, in
 `scripts/quality/test_tree/check.py`, which `make architecture` and CI run.
 
 A unit test, and an integration test below a mirror root directory, is
-named after the module it tests: `src/ccnl_engine/x/y/z.py` is tested by
-`tests/<category>/ccnl_engine/x/y/test_z.py` or `test_z_<behaviour>.py`.
+named after the module it tests: `src/italian_payroll_engine/x/y/z.py` is tested by
+`tests/<category>/italian_payroll_engine/x/y/test_z.py` or `test_z_<behaviour>.py`.
 Knowledge tests, the public API tests at the root of
-`integration/ccnl_engine/` and the repository-rule tests of
+`integration/italian_payroll_engine/` and the repository-rule tests of
 `integration/scripts/` keep descriptive names
 (`test_pension_fund_prevedi.py`, `test_public_exports.py`); so do the
 knowledge tests that sit in `mutation/`.
 
-A knowledge test, and a public API test, imports `ccnl_engine` only through
-the public API: the root and `ccnl_engine.inputs`, `.events`, `.results`
+A knowledge test, and a public API test, imports `italian_payroll_engine` only through
+the public API: the root and `italian_payroll_engine.inputs`, `.events`, `.results`
 and `.catalog`.
 
 Besides tests, a directory holds only `conftest.py`, `builders[_x].py`
@@ -78,7 +78,7 @@ what it alone can show.
 |---|---|
 | unit | formula, value object, local boundary |
 | integration, below a mirror root directory | wiring, loaders, pipeline, state transitions |
-| integration, root of `ccnl_engine/` | contract and shape visible to the consumer |
+| integration, root of `italian_payroll_engine/` | contract and shape visible to the consumer |
 | integration, `scripts/` | tooling and the static rules of the repository |
 | knowledge | correctness against an independent source |
 
@@ -93,13 +93,13 @@ document a known wrong result: keep their reason and the error they raise.
 
 ## Knowledge data
 
-| Path under `knowledge/ccnl_engine/` | Holds |
+| Path under `knowledge/italian_payroll_engine/` | Holds |
 |---|---|
 | `period/reference_case/` | reference cases: one regular period pinned to a signed salary table, checked by `scripts/provenance/check.py` |
 | `<concept>/oracles.py` | hand-written calculators of the rules (IRPEF, family deductions, surtaxes, contributions, withholding), written from the sources without importing the engine |
 | `period/oracles.py` | full-payslip oracles built on the rule oracles |
 | `period/observed_payslip/` | anonymous transcriptions of real and teaching payslips (one JSON per payslip, amounts as printed): evidence of how payrolls apply the rules, never a signed source. Part of them is converted from the gold annotations of the BurocrazIA dataset (albertobarnabo/burocrazia on Hugging Face, Apache-2.0) |
 
-`integration/ccnl_engine/catalog/synthetic_contract/` holds the
+`integration/italian_payroll_engine/catalog/synthetic_contract/` holds the
 expected CCNL values the bundled-contract loader tests compare against.
 Name a dataset after its role, never `data`, `expected` or `samples`.

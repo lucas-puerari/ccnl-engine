@@ -11,17 +11,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.event.facade import NightShiftEvent, ShiftWorkEvent
-from ccnl_engine.working_time.event_kinds import HolidayWorkKind
+from italian_payroll_engine.event.facade import NightShiftEvent, ShiftWorkEvent
+from italian_payroll_engine.working_time.event_kinds import HolidayWorkKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.facade import HolidayWorkEvent
-    from ccnl_engine.working_time.supplement.models import SupplementBand
+    from italian_payroll_engine.event.facade import HolidayWorkEvent
+    from italian_payroll_engine.working_time.supplement.models import SupplementBand
 
 __all__ = ["SUNDAY_NIGHT_AS_ORDINARY", "sunday_night_issue"]
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, NoReturn
 
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
 
 if TYPE_CHECKING:
     from datetime import date

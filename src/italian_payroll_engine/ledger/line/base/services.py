@@ -1,30 +1,30 @@
 """Base lines of a run: the posting intents of its salary, contributions and taxes.
 
 Each :class:`_BaseLine` is projected both to a pay item and to a ledger
-entry by :mod:`~ccnl_engine.ledger.services`; the tax and
+entry by :mod:`~italian_payroll_engine.ledger.services`; the tax and
 credit lines come from
-:mod:`~ccnl_engine.ledger.line.tax.services`.
+:mod:`~italian_payroll_engine.ledger.line.tax.services`.
 """
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.ledger.line.services import WITHHOLDING, _BaseLine
-from ccnl_engine.ledger.line.tax.services import tax_lines
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.facade import (
+from italian_payroll_engine.ledger.line.services import WITHHOLDING, _BaseLine
+from italian_payroll_engine.ledger.line.tax.services import tax_lines
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.facade import (
     BaseSalaryEarning,
     EmployeeWithholdingItem,
     EmployerContributionItem,
     SeniorityEarning,
     TfrAccrualItem,
 )
-from ccnl_engine.pay_item.services import _ZERO
+from italian_payroll_engine.pay_item.services import _ZERO
 
 if TYPE_CHECKING:
-    from ccnl_engine.amount.types import _PeriodAmounts
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.amount.types import _PeriodAmounts
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 
 __all__ = ["_BaseLine", "_base_lines"]
 

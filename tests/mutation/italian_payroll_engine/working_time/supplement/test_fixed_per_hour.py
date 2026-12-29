@@ -8,11 +8,11 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.event.facade import NightShiftEvent
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
-from ccnl_engine.working_time.supplement.policies import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.event.facade import NightShiftEvent
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.supplement.policies import (
     SupplementPay,
     resolve_supplement,
     supplement_decision,
@@ -20,9 +20,9 @@ from ccnl_engine.working_time.supplement.policies import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.working_time.models import TimeSupplements
-    from ccnl_engine.working_time.supplement.models import SupplementBand
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.working_time.models import TimeSupplements
+    from italian_payroll_engine.working_time.supplement.models import SupplementBand
 
 _SANITA = load_ccnl("sanita-privata-aiop-aris")
 _COMMERCIO = load_ccnl("commercio-confcommercio")

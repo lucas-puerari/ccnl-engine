@@ -13,15 +13,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.catalog.loaders import contract_summary, load_ccnl
-from ccnl_engine.period.repositories import (
+from italian_payroll_engine.catalog.loaders import contract_summary, load_ccnl
+from italian_payroll_engine.period.repositories import (
     BundledKnowledgeRepository,
 )
-from ccnl_engine.provenance.ruleset.models import RulesetReadiness
+from italian_payroll_engine.provenance.ruleset.models import RulesetReadiness
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.catalog.loaders import ContractSummary
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.catalog.loaders import ContractSummary
 
 __all__ = [
     "SYNTHETIC_BUNDLE_VERSION",

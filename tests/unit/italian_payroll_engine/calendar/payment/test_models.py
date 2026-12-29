@@ -6,9 +6,9 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.calendar.payment.models import PaymentId
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.run.models import PayrollRunId
+from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.run.models import PayrollRunId
 
 _DECEMBER = PayrollRunId.parse("2026-12-regular")
 

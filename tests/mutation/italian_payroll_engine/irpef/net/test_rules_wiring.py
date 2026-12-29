@@ -1,7 +1,7 @@
 """Sanity checks of the independent 2026 IRPEF oracle against hand calculations.
 
 Every expected value below was computed by hand from the formulas cited in
-``tests/knowledge/ccnl_engine/irpef/oracles.py`` (26 September
+``tests/knowledge/italian_payroll_engine/irpef/oracles.py`` (26 September
 2026).  The
 oracle is only trustworthy as an acceptance reference if these pass.
 """
@@ -12,10 +12,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.irpef.net.rules import net_irpef as engine_net_irpef
-from ccnl_engine.sector.loaders import load_year_rules
-from tests.knowledge.ccnl_engine.irpef.oracles import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.irpef.net.rules import net_irpef as engine_net_irpef
+from italian_payroll_engine.sector.loaders import load_year_rules
+from tests.knowledge.italian_payroll_engine.irpef.oracles import (
     employment_deduction,
     further_deduction,
     gross_irpef,

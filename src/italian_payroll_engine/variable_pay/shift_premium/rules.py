@@ -17,13 +17,13 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.variable_pay.commission.rules import with_commission
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.variable_pay.commission.rules import with_commission
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = [
     "SHIFT_PREMIUMS",

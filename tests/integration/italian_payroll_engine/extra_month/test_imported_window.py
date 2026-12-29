@@ -19,21 +19,21 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.events import AbsenceEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.inputs import (
     ExtraMonthKind,
     ImportedRatei,
     InpsBaseYtd,
     OpeningBalances,
     PaymentId,
 )
-from tests.knowledge.ccnl_engine.builders_configuration import (
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
     RESIDENT_ALGHERO,
     commercio_l4,
     year,
 )
-from tests.knowledge.ccnl_engine.paths import four_paths
+from tests.knowledge.italian_payroll_engine.paths import four_paths
 
 _MAY = AbsenceEvent(
     event_date=date(2026, 5, 1),

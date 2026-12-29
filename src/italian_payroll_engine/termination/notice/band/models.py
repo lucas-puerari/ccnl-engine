@@ -8,9 +8,12 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCause
-from ccnl_engine.termination.notice.types import NoticeStart
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.period.inputs import (
+    DismissalGround,
+    TerminationCause,
+)
+from italian_payroll_engine.termination.notice.types import NoticeStart
 
 __all__ = ["NoticeBand"]
 

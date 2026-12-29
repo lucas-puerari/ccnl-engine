@@ -5,11 +5,11 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.window.rules import window_start
+from italian_payroll_engine.sickness.window.rules import window_start
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
-    from ccnl_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
+    from italian_payroll_engine.sickness.models import SicknessEpisode
 
 __all__ = ["count_day", "unsummed"]
 

@@ -15,15 +15,15 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import (
     SeniorityFact,
     SeniorityPromotion,
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.seniority.definitions import PromotionRepricing
-from ccnl_engine.seniority.repricing.rules import promoted_seniority
+from italian_payroll_engine.seniority.definitions import PromotionRepricing
+from italian_payroll_engine.seniority.repricing.rules import promoted_seniority
 
 _RULES = load_ccnl("chimica-affini-pmi-unionchimica").parameters.seniority_increments
 _PROMOTED = date(2024, 9, 1)

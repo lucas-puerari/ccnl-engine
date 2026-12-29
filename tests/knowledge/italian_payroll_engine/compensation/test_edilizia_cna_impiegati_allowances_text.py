@@ -18,10 +18,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.compensation.individual.inputs import IndividualElement
-from ccnl_engine.events import OvertimeEvent
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+from italian_payroll_engine.events import OvertimeEvent
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
 
 pytestmark = pytest.mark.census("edilizia-artigianato-cna")
 

@@ -11,35 +11,37 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.irpef.minimum.rules import minimum_decision
-from ccnl_engine.irpef.net.rules import net_irpef
-from ccnl_engine.irpef.results import TaxComputation
-from ccnl_engine.irpef.rules import DAYS_IN_YEAR
-from ccnl_engine.irpef.trace.results import (
+from italian_payroll_engine.irpef.minimum.rules import minimum_decision
+from italian_payroll_engine.irpef.net.rules import net_irpef
+from italian_payroll_engine.irpef.results import TaxComputation
+from italian_payroll_engine.irpef.rules import DAYS_IN_YEAR
+from italian_payroll_engine.irpef.trace.results import (
     annual_items,
     somma_esente_balance,
     somma_esente_items,
 )
-from ccnl_engine.tax_credit.foreign.rules import foreign_tax_credit
-from ccnl_engine.tax_credit.recovery.models import InstallmentRun
-from ccnl_engine.tax_credit.trattamento_integrativo.rules import resolve_trattamento
-from ccnl_engine.tax_credit.ulteriore_detrazione.recovery.rules import (
+from italian_payroll_engine.tax_credit.foreign.rules import foreign_tax_credit
+from italian_payroll_engine.tax_credit.recovery.models import InstallmentRun
+from italian_payroll_engine.tax_credit.trattamento_integrativo.rules import (
+    resolve_trattamento,
+)
+from italian_payroll_engine.tax_credit.ulteriore_detrazione.recovery.rules import (
     withhold_with_ulteriore,
 )
-from ccnl_engine.withholding.rules import NO_PAY, period_tax
+from italian_payroll_engine.withholding.rules import NO_PAY, period_tax
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.irpef.net.rules import NetIrpef
-    from ccnl_engine.irpef.results import TaxLineItem
-    from ccnl_engine.sector.models import YearRules
-    from ccnl_engine.tax_credit.account.models import CreditAccount
-    from ccnl_engine.tax_credit.foreign.inputs import ForeignTaxPaid
-    from ccnl_engine.tax_credit.recovery.models import RecoveryPlan
-    from ccnl_engine.tax_credit.ulteriore_detrazione.rules import (
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.irpef.net.rules import NetIrpef
+    from italian_payroll_engine.irpef.results import TaxLineItem
+    from italian_payroll_engine.sector.models import YearRules
+    from italian_payroll_engine.tax_credit.account.models import CreditAccount
+    from italian_payroll_engine.tax_credit.foreign.inputs import ForeignTaxPaid
+    from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
+    from italian_payroll_engine.tax_credit.ulteriore_detrazione.rules import (
         UlterioreSettlement,
     )
-    from ccnl_engine.withholding.rules import PayPeriod
+    from italian_payroll_engine.withholding.rules import PayPeriod
 
 _ZERO = Decimal(0)
 #: A run that is neither the last of the employment nor an adjustment.
@@ -107,7 +109,8 @@ def compute_tax(
     7. ``somma_esente``: L. 207/2024 low-income bonus (if configured).
 
     The period withholding (``ordinary_tax``) is
-    :func:`~ccnl_engine.irpef.net.rules.run_withholding`, negative for a refund.
+    :func:`~italian_payroll_engine.irpef.net.rules.run_withholding`, negative for a
+    refund.
 
     Args:
         taxable: Annual IRPEF taxable base (gross - employee INPS).
@@ -142,7 +145,7 @@ def compute_tax(
             recovered, ``None`` when the run does not settle it.
         postponed_irpef: Part of ``opening_irpef_withheld`` put off on request.
         foreign_taxes: Foreign taxes paid, credited on the annual IRPEF
-            (:mod:`~ccnl_engine.tax_credit.foreign.rules`).  The
+            (:mod:`~italian_payroll_engine.tax_credit.foreign.rules`).  The
             caller passes them on the conguaglio only.
         fixed_term: Whether an employment of the year is fixed-term: the
             minimum of the art. 13 deduction is then 1,380 EUR instead of

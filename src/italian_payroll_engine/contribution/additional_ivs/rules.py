@@ -18,11 +18,13 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.results import ContributionComponent
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.contribution.results import ContributionComponent
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.contribution.additional_ivs.models import AdditionalIvsRule
+    from italian_payroll_engine.contribution.additional_ivs.models import (
+        AdditionalIvsRule,
+    )
 
 __all__ = [
     "MONTHLY_COMPONENT",

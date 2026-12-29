@@ -7,11 +7,11 @@ import pydantic
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.facade import CCNL, TaxSector
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import UnsupportedTaxYearError
-from ccnl_engine.sector.loaders import load_year_rules
-from ccnl_engine.sector.models import YearRules
+from italian_payroll_engine.agreement.facade import CCNL, TaxSector
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import UnsupportedTaxYearError
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.sector.models import YearRules
 
 # ---------------------------------------------------------------------------
 # load_ccnl helper

@@ -4,17 +4,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.loyalty.rules import LoyaltySettlement
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.compensation.loyalty.rules import LoyaltySettlement
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.employment.period.causes import NaspiCase
-from ccnl_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.employment.period.causes import NaspiCase
+from italian_payroll_engine.employment.period.inputs import TerminationCause
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 
 
 def _missing(fact: str) -> LoyaltySettlement:

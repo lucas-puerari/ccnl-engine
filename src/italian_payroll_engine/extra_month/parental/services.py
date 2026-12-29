@@ -4,20 +4,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.event.facade import ParentalLeaveEvent
-from ccnl_engine.extra_month.days import absence_days
-from ccnl_engine.extra_month.monthly.rules import monthly_days
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.event.facade import ParentalLeaveEvent
+from italian_payroll_engine.extra_month.days import absence_days
+from italian_payroll_engine.extra_month.monthly.rules import monthly_days
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
     from datetime import date
 
-    from ccnl_engine.event.facade import WorkEvent
-    from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
-    from ccnl_engine.extra_month.parental.models import ParentalLeaveAccrual
-    from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.event.facade import WorkEvent
+    from italian_payroll_engine.extra_month.balance.models import ExtraMonthWindow
+    from italian_payroll_engine.extra_month.parental.models import ParentalLeaveAccrual
+    from italian_payroll_engine.extra_month.schedule.models import ExtraMonthSchedule
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["KindDays", "kind_non_accruing", "own_days", "with_recorded"]
 

@@ -8,8 +8,8 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.working_time.week.normal.models import NormalWeek
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.working_time.week.normal.models import NormalWeek
 
 _DAY = date(2026, 3, 1)
 

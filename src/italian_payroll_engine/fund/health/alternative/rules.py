@@ -14,7 +14,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.fund.health.models import ContractualFund
 
 __all__ = ["a_choice", "element_holder", "one_per_group"]
 

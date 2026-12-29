@@ -5,21 +5,21 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.inputs import WorkerCategory
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.sickness.holiday.rules import covered_holidays
-from tests.integration.ccnl_engine.sickness.builders import sickness_episode
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.sickness.holiday.rules import covered_holidays
+from tests.integration.italian_payroll_engine.sickness.builders import sickness_episode
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 
 def _may(

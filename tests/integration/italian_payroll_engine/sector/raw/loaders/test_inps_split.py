@@ -6,10 +6,10 @@ Each ``<year>-<sector>.json`` pair in ``knowledge/tax/data`` and
 pre-split tax files.
 """
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.sector.loaders import load_year_rules
-from ccnl_engine.sector.models import YearRulesRaw
-from ccnl_engine.sector.raw.loaders import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.sector.models import YearRulesRaw
+from italian_payroll_engine.sector.raw.loaders import (
     read_inps_rules_raw,
     read_tax_rules_raw,
 )

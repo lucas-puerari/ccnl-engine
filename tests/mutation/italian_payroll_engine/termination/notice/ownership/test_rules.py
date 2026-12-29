@@ -11,17 +11,22 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import NoticeIndemnityEvent
-from ccnl_engine.inputs import DismissalGround
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
-from ccnl_engine.termination.notice.band.models import NoticeBand
-from ccnl_engine.termination.notice.ownership.models import OwnershipDoubling
-from ccnl_engine.termination.notice.ownership.rules import after_ownership_change
-from tests.mutation.ccnl_engine.termination.notice.test_worker import _terms
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.inputs import DismissalGround
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.termination.notice.band.models import NoticeBand
+from italian_payroll_engine.termination.notice.ownership.models import OwnershipDoubling
+from italian_payroll_engine.termination.notice.ownership.rules import (
+    after_ownership_change,
+)
+from tests.mutation.italian_payroll_engine.termination.notice.test_worker import _terms
 
 if TYPE_CHECKING:
-    from ccnl_engine.termination.notice.models import NoticeRules
+    from italian_payroll_engine.termination.notice.models import NoticeRules
 
 _CHANGED = date(2025, 6, 15)
 _PLAIN = RuleProvenance(status=ProvenanceStatus.ASSUMED)

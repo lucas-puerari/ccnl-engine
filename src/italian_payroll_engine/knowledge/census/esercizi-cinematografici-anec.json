@@ -11,11 +11,11 @@
         "section": "Art. 19"
       },
       "discriminant": "full_time: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 19 (full_time) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.leave_rules; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 19 (full_time) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.leave_rules; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "annual_leave_termination_fraction",
@@ -26,11 +26,11 @@
         "section": "Art. 19"
       },
       "discriminant": "termination_fraction: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.accrual_rule",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.accrual_rule",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 19 (termination_fraction) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.accrual_rule; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 19 (termination_fraction) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.accrual_rule; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "annual_leave_vertical_part_time",
@@ -56,11 +56,11 @@
         "section": "Art. 16"
       },
       "discriminant": "first_year: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#apprenticeship",
-      "calculation": "src/ccnl_engine: apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 16 (first_year) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#apprenticeship; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 16 (first_year) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#apprenticeship; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "apprenticeship_second_year",
@@ -71,11 +71,11 @@
         "section": "Art. 16"
       },
       "discriminant": "second_year: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#apprenticeship",
-      "calculation": "src/ccnl_engine: apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 16 (second_year) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#apprenticeship; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 16 (second_year) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#apprenticeship; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "apprenticeship_third_year",
@@ -86,11 +86,11 @@
         "section": "Art. 16"
       },
       "discriminant": "third_year: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#apprenticeship",
-      "calculation": "src/ccnl_engine: apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 16 (third_year) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#apprenticeship; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 16 (third_year) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#apprenticeship; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "backpay_february_2026_cohort",
@@ -146,11 +146,11 @@
         "section": "Art. 63 dichiarazione a verbale"
       },
       "discriminant": "hourly_daily_divisors: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.hourly_divisor;work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.hourly_divisor;work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 63 dichiarazione a verbale (hourly_daily_divisors) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.hourly_divisor;work_rules.absence_rules; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 63 dichiarazione a verbale (hourly_daily_divisors) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.hourly_divisor;work_rules.absence_rules; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "base_salary_monosala_2026",
@@ -161,11 +161,11 @@
         "section": "IPCA tabella monosale"
       },
       "discriminant": "monosala_2026: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#levels[].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#levels[].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for IPCA tabella monosale (monosala_2026) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#levels[].base_salary; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for IPCA tabella monosale (monosala_2026) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#levels[].base_salary; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "base_salary_monosala_profiles",
@@ -176,11 +176,11 @@
         "section": "Art. 2"
       },
       "discriminant": "monosala_profiles: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#levels[]",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#levels[]",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 2 (monosala_profiles) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#levels[]; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 2 (monosala_profiles) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#levels[]; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "base_salary_multiplex_2026",
@@ -191,11 +191,11 @@
         "section": "IPCA tabella multiplex"
       },
       "discriminant": "multiplex_2026: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#levels[].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#levels[].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for IPCA tabella multiplex (multiplex_2026) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#levels[].base_salary; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for IPCA tabella multiplex (multiplex_2026) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#levels[].base_salary; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "base_salary_multiplex_profiles",
@@ -206,11 +206,11 @@
         "section": "Art. 3"
       },
       "discriminant": "multiplex_profiles: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#levels[]",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#levels[]",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 3 (multiplex_profiles) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#levels[]; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 3 (multiplex_profiles) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#levels[]; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "base_salary_part_time",
@@ -221,11 +221,11 @@
         "section": "Art. 15"
       },
       "discriminant": "part_time: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 15 (part_time) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.absence_rules; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 15 (part_time) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.absence_rules; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "base_salary_short_hours_208",
@@ -311,11 +311,11 @@
         "section": "Art. 21"
       },
       "discriminant": "annual: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: fourteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: fourteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 21 (annual) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.additional_months; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 21 (annual) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.additional_months; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "healthcare_fund_salute_sempre",
@@ -386,11 +386,11 @@
         "section": "Art. 65"
       },
       "discriminant": "compulsory_top_up: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.insured_absence.maternity",
-      "calculation": "src/ccnl_engine: maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.insured_absence.maternity",
+      "calculation": "src/italian_payroll_engine: maternity",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 65 (compulsory_top_up) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.insured_absence.maternity; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 65 (compulsory_top_up) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.insured_absence.maternity; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "meal_voucher_smart_work",
@@ -416,11 +416,11 @@
         "section": "Art. 60 lett. d"
       },
       "discriminant": "beyond_eight_hours: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_anec_beyond_eight.py::test_night_hours_beyond_the_eighth[beyond_8-U_NIGHT_BEYOND_8-6.50]"
+        "tests/mutation/italian_payroll_engine/working_time/test_anec_beyond_eight.py::test_night_hours_beyond_the_eighth[beyond_8-U_NIGHT_BEYOND_8-6.50]"
       ],
       "remediation": "Recheck linked scenario on agreement renewal."
     },
@@ -433,11 +433,11 @@
         "section": "Art. 60 lett. c"
       },
       "discriminant": "first_eight_hours: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 60 lett. c (first_eight_hours) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 60 lett. c (first_eight_hours) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "overtime_discontinuous_hours",
@@ -463,19 +463,19 @@
         "section": "Art. 60 lett. a"
       },
       "discriminant": "ordinary: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements.overtime_bands",
       "calculation": "not computed",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[holiday-9th]",
-        "tests/knowledge/ccnl_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[night-9th]",
-        "tests/knowledge/ccnl_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[night-holiday-9th]",
-        "tests/knowledge/ccnl_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[night]",
-        "tests/knowledge/ccnl_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[rest-day-9th]",
-        "tests/knowledge/ccnl_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[rest-day]",
-        "tests/knowledge/ccnl_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[holiday-9th]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[night-9th]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[night-holiday-9th]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[rest-day-9th]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[rest-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -503,11 +503,11 @@
         "section": "Art. 43"
       },
       "discriminant": "byblos_member: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/pension_fund/services/test_byblos_cinema.py::test_monthly_payment_on_the_minimum_and_the_scatti"
+        "tests/mutation/italian_payroll_engine/pension_fund/services/test_byblos_cinema.py::test_monthly_payment_on_the_minimum_and_the_scatti"
       ],
       "remediation": "Recheck linked scenario on agreement renewal."
     },
@@ -580,11 +580,11 @@
         "section": "Art. 16"
       },
       "discriminant": "apprentice_start: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 16 (apprentice_start) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.seniority_increments; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 16 (apprentice_start) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.seniority_increments; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "seniority_monosala",
@@ -595,11 +595,11 @@
         "section": "Art. 22 e Tabella A"
       },
       "discriminant": "monosala: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 22 e Tabella A (monosala) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.seniority_increments; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 22 e Tabella A (monosala) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.seniority_increments; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "seniority_multiplex",
@@ -610,11 +610,11 @@
         "section": "Art. 22 e Tabella A"
       },
       "discriminant": "multiplex: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 22 e Tabella A (multiplex) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.seniority_increments; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 22 e Tabella A (multiplex) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.seniority_increments; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "sickness_days_181_to_360",
@@ -625,11 +625,11 @@
         "section": "Art. 64"
       },
       "discriminant": "days_181_to_360: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/sickness/test_anec_half_integration.py::test_half_of_the_gap_to_the_full_pay"
+        "tests/mutation/italian_payroll_engine/sickness/test_anec_half_integration.py::test_half_of_the_gap_to_the_full_pay"
       ],
       "remediation": "Recheck linked scenario on agreement renewal."
     },
@@ -642,11 +642,11 @@
         "section": "Art. 64"
       },
       "discriminant": "days_1_to_180: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 64 (days_1_to_180) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.sickness_rules; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 64 (days_1_to_180) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.sickness_rules; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "sickness_hospital_exclusions",
@@ -657,11 +657,11 @@
         "section": "Art. 64"
       },
       "discriminant": "hospital_exclusions: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/sickness/cumulation/test_anec_hospital_counts.py::test_stated_hospital_days_do_not_exhaust_full_pay"
+        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_anec_hospital_counts.py::test_stated_hospital_days_do_not_exhaust_full_pay"
       ],
       "remediation": "Recheck linked scenario on agreement renewal."
     },
@@ -689,11 +689,11 @@
         "section": "Art. 61"
       },
       "discriminant": "easter_sunday: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_services.py::test_anec_pays_easter_sunday"
+        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_services.py::test_anec_pays_easter_sunday"
       ],
       "remediation": "Recheck linked scenario on agreement renewal."
     },
@@ -706,11 +706,11 @@
         "section": "Art. 60 lett. h"
       },
       "discriminant": "holiday_beyond_eight: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_anec_beyond_eight.py::test_festive_hours_beyond_the_eighth[holiday-U_HOLIDAY_BEYOND_8]"
+        "tests/mutation/italian_payroll_engine/working_time/test_anec_beyond_eight.py::test_festive_hours_beyond_the_eighth[holiday-U_HOLIDAY_BEYOND_8]"
       ],
       "remediation": "Recheck linked scenario on agreement renewal."
     },
@@ -723,11 +723,11 @@
         "section": "Art. 60 lett. g"
       },
       "discriminant": "holiday_first_eight: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 60 lett. g (holiday_first_eight) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 60 lett. g (holiday_first_eight) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "sunday_holiday_insured_absence",
@@ -738,11 +738,11 @@
         "section": "Art. 61"
       },
       "discriminant": "insured_absence: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.sickness_rules.holiday",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.sickness_rules.holiday",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/sickness/holiday/test_patron_day.py::test_each_clause_covers_the_stated_patron_for_both_absences[esercizi-cinematografici-anec]"
+        "tests/mutation/italian_payroll_engine/sickness/holiday/test_patron_day.py::test_each_clause_covers_the_stated_patron_for_both_absences[esercizi-cinematografici-anec]"
       ],
       "remediation": "Recheck linked scenario on agreement renewal."
     },
@@ -755,11 +755,11 @@
         "section": "Art. 60 lett. f"
       },
       "discriminant": "rest_day_beyond_eight: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_anec_beyond_eight.py::test_festive_hours_beyond_the_eighth[rest_day-U_REST_DAY_BEYOND_8]"
+        "tests/mutation/italian_payroll_engine/working_time/test_anec_beyond_eight.py::test_festive_hours_beyond_the_eighth[rest_day-U_REST_DAY_BEYOND_8]"
       ],
       "remediation": "Recheck linked scenario on agreement renewal."
     },
@@ -772,11 +772,11 @@
         "section": "Art. 60 lett. e"
       },
       "discriminant": "rest_day_eight_hours: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 60 lett. e (rest_day_eight_hours) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 60 lett. e (rest_day_eight_hours) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "sunday_holiday_sunday_ordinary",
@@ -787,11 +787,11 @@
         "section": "Art. 18"
       },
       "discriminant": "sunday_ordinary: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 18 (sunday_ordinary) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 18 (sunday_ordinary) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "supplemental_work_over_fifty_percent",
@@ -802,11 +802,11 @@
         "section": "Art. 15"
       },
       "discriminant": "over_fifty_percent: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: supplemental_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: supplemental_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 15 (over_fifty_percent) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 15 (over_fifty_percent) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "supplemental_work_within_fifty_percent",
@@ -817,11 +817,11 @@
         "section": "Art. 15"
       },
       "discriminant": "within_fifty_percent: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: supplemental_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: supplemental_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 15 (within_fifty_percent) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 15 (within_fifty_percent) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "suspension_pay_show_not_started",
@@ -862,11 +862,11 @@
         "section": "Art. 48"
       },
       "discriminant": "impiegati_levels_tenure: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 48 (impiegati_levels_tenure) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.notice; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 48 (impiegati_levels_tenure) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.notice; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "termination_notice_operai",
@@ -877,11 +877,11 @@
         "section": "Art. 48"
       },
       "discriminant": "operai: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_cinema_operai_levels_and_their_notice"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_cinema_operai_levels_and_their_notice"
       ],
       "remediation": "Recheck linked scenario on agreement renewal; add coverage for level 1 alongside tested level A."
     },
@@ -894,11 +894,11 @@
         "section": "Art. 49"
       },
       "discriminant": "ordinary: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.additional_months;levels[].base_salary (engine: src/ccnl_engine/severance/settlement)",
-      "calculation": "src/ccnl_engine/severance/settlement: termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.additional_months;levels[].base_salary (engine: src/italian_payroll_engine/severance/settlement)",
+      "calculation": "src/italian_payroll_engine/severance/settlement: termination_tfr",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 49 (ordinary) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.additional_months;levels[].base_salary; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 49 (ordinary) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.additional_months;levels[].base_salary; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "thirteenth_month_annual",
@@ -909,11 +909,11 @@
         "section": "Art. 20"
       },
       "discriminant": "annual: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 20 (annual) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.additional_months; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 20 (annual) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.additional_months; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "travel_allowance_temporary_mission",
@@ -984,11 +984,11 @@
         "section": "Art. 29 c. 3"
       },
       "discriminant": "unjustified: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: unpaid_absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: unpaid_absence",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 29 c. 3 (unjustified) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.absence_rules; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 29 c. 3 (unjustified) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.absence_rules; reconcile any source/bundle mismatch before marking implemented."
     },
     {
       "id": "unpaid_training_leave_long_term",
@@ -1089,11 +1089,11 @@
         "section": "Art. 66"
       },
       "discriminant": "days_1_to_270: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.insured_absence.injury",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.insured_absence.injury",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 66 (days_1_to_270) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.insured_absence.injury; reconcile any source/bundle mismatch before marking implemented."
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 66 (days_1_to_270) and asserting the quoted value and result from src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.insured_absence.injury; reconcile any source/bundle mismatch before marking implemented."
     }
   ]
 }

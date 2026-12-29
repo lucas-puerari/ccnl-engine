@@ -4,17 +4,26 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.sickness.cumulation.hospital_issues import HOSPITAL_STAY_UNKNOWN
-from ccnl_engine.sickness.day.condition import starts_after_probation
-from ccnl_engine.sickness.day.rules import SickDayKind
-from ccnl_engine.sickness.issue.probation.rules import Probation, probation_at
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.sickness.cumulation.hospital_issues import (
+    HOSPITAL_STAY_UNKNOWN,
+)
+from italian_payroll_engine.sickness.day.condition import starts_after_probation
+from italian_payroll_engine.sickness.day.rules import SickDayKind
+from italian_payroll_engine.sickness.issue.probation.rules import (
+    Probation,
+    probation_at,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-    from ccnl_engine.sickness.day.rules import SickDaySegment
-    from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.sickness.term.rules import SicknessTerms
+    from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+    from italian_payroll_engine.sickness.day.rules import SickDaySegment
+    from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 __all__ = [
     "PROBATION_EXTENSION",

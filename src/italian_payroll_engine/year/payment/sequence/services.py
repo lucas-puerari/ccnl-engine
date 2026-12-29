@@ -5,18 +5,18 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from ccnl_engine.period.services import calculate_period
-from ccnl_engine.year.competence.run.services import run_request
+from italian_payroll_engine.period.services import calculate_period
+from italian_payroll_engine.year.competence.run.services import run_request
 
 if TYPE_CHECKING:
-    from ccnl_engine.assurance.policies import EngineMode
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
-    from ccnl_engine.pay_item.policies import PolicyResolver
-    from ccnl_engine.period.ports import KnowledgeRepository
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.withholding.schedule.models import WithholdingSchedule
-    from ccnl_engine.year.payment.services import PlannedPayment
+    from italian_payroll_engine.assurance.policies import EngineMode
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.irpef.other_income.inputs import CurrentYearTaxFacts
+    from italian_payroll_engine.pay_item.policies import PolicyResolver
+    from italian_payroll_engine.period.ports import KnowledgeRepository
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.withholding.schedule.models import WithholdingSchedule
+    from italian_payroll_engine.year.payment.services import PlannedPayment
 
 __all__ = ["Engine", "compute_payments"]
 

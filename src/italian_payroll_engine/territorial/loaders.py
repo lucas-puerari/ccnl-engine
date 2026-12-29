@@ -8,9 +8,9 @@ from typing import TYPE_CHECKING
 
 from pydantic import ValidationError
 
-from ccnl_engine.bundle.loaders import read_resource, resources
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.territorial.models import TerritorialTable
+from italian_payroll_engine.bundle.loaders import read_resource, resources
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.territorial.models import TerritorialTable
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -68,7 +68,7 @@ def load_territorial_tables(family: str) -> tuple[TerritorialTable, ...]:
         The tables of ``knowledge/territorial/<family>/``, in path order;
         empty when the bundle holds none.  A file that does not match the
         manifest or is not a valid table (:func:`parse_tables`) raises
-        :class:`~ccnl_engine.errors.DataIntegrityError`.
+        :class:`~italian_payroll_engine.errors.DataIntegrityError`.
     """
     prefix = f"{DATASET}/{family}/"
     paths = tuple(r.path for r in resources(DATASET) if r.path.startswith(prefix))

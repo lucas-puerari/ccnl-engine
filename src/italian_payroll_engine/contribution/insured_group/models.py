@@ -24,12 +24,12 @@ from typing import TYPE_CHECKING
 
 from pydantic import BaseModel, ConfigDict
 
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.types import NonNegativeRate
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.types import NonNegativeRate
 
 if TYPE_CHECKING:
-    from ccnl_engine.contribution.rate.models import InpsRates
+    from italian_payroll_engine.contribution.rate.models import InpsRates
 
 __all__ = ["InsuredGroup", "with_insured_group"]
 

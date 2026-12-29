@@ -10,11 +10,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
+from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
 
 if TYPE_CHECKING:
-    from ccnl_engine.surtax.models import SurtaxRules
-    from ccnl_engine.surtax.table.models import ComunaleEntry
+    from italian_payroll_engine.surtax.models import SurtaxRules
+    from italian_payroll_engine.surtax.table.models import ComunaleEntry
 
 __all__ = ["rates_status"]
 

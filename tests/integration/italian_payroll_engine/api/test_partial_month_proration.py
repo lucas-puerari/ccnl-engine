@@ -19,7 +19,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -31,9 +31,9 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.events import AbsenceEvent, HolidayWorkEvent, SickLeaveEvent
-from ccnl_engine.inputs import EmploymentPeriod, Permanent, WeeklyHours
-from tests.integration.ccnl_engine.period.degraded import (
+from italian_payroll_engine.events import AbsenceEvent, HolidayWorkEvent, SickLeaveEvent
+from italian_payroll_engine.inputs import EmploymentPeriod, Permanent, WeeklyHours
+from tests.integration.italian_payroll_engine.period.degraded import (
     DEGRADED,
     DegradedRepository,
     without_daily_quota,

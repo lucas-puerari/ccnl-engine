@@ -10,12 +10,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.fund.assistance.rules import (
+from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.fund.assistance.rules import (
     AssistanceTerms,
     run_assistance,
 )
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 _TERMS = AssistanceTerms(
     employee_per_hour=Decimal("0.02"),

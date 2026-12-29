@@ -7,9 +7,9 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.working_time.separate.inputs import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.working_time.separate.inputs import (
     SeparateWorkKind,
     SeparateWorkTime,
 )

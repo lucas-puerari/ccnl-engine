@@ -1,7 +1,7 @@
 """Build the capability traces and report of a run from what executed.
 
 A trace never looks at the request: a capability is computed only when it
-took a :class:`~ccnl_engine.decision.models.CalculationDecision`
+took a :class:`~italian_payroll_engine.decision.models.CalculationDecision`
 (a zero amount with its reason counts) or, for an event feature, when an
 event handler had an effect.  A caller-supplied decision records the value
 the caller gave in place of a rule; it is reported apart and does not trace
@@ -12,29 +12,29 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.capability.registry.models import CapabilityHandler
-from ccnl_engine.capability.trace.models import DecisionTrace, TraceState
-from ccnl_engine.contribution.inail.types import (
+from italian_payroll_engine.capability.registry.models import CapabilityHandler
+from italian_payroll_engine.capability.trace.models import DecisionTrace, TraceState
+from italian_payroll_engine.contribution.inail.types import (
     INAIL_IN_DOMESTIC_CONTRIBUTION,
     INAIL_NOT_APPLICABLE,
 )
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationStatus,
     DecisionOrigin,
 )
-from ccnl_engine.event.total.policies import EVENT_FEATURES
-from ccnl_engine.pension_fund.rules import NOT_ENROLLED
-from ccnl_engine.period.decision.override.services import (
+from italian_payroll_engine.event.total.policies import EVENT_FEATURES
+from italian_payroll_engine.pension_fund.rules import NOT_ENROLLED
+from italian_payroll_engine.period.decision.override.services import (
     CALLER_DECLARED_AMOUNT,
 )
-from ccnl_engine.seniority.rules import NOT_APPLICABLE_BY_CONTRACT
-from ccnl_engine.severance.revaluation.services import NO_OPENING_FUND
-from ccnl_engine.withholding.agent.rules import NOT_WITHHOLDING_AGENT
+from italian_payroll_engine.seniority.rules import NOT_APPLICABLE_BY_CONTRACT
+from italian_payroll_engine.severance.revaluation.services import NO_OPENING_FUND
+from italian_payroll_engine.withholding.agent.rules import NOT_WITHHOLDING_AGENT
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.decision.models import CalculationDecision
 
 # Pipeline stages every run executes unconditionally.
 _CORE_FEATURES = ("base_salary", "inps_employee", "inps_employer", "tfr", "irpef")
@@ -170,7 +170,7 @@ def build_traces(
         executed_features: Event features whose handler had an effect.
 
     Returns:
-        One :class:`~ccnl_engine.capability.trace.models.DecisionTrace` per
+        One :class:`~italian_payroll_engine.capability.trace.models.DecisionTrace` per
         feature.
     """
     decided = _worst_state_by_capability(decisions)

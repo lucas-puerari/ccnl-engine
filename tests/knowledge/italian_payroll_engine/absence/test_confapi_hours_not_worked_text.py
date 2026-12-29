@@ -24,15 +24,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     AbsenceEvent,
     HourlyParentalLeaveEvent,
     LeaveHours,
     ParentalLeaveTaken,
 )
-from ccnl_engine.inputs import PersonalWithholding, PersonalWithholdingKind
-from tests.knowledge.ccnl_engine.confapi_cases import run
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
+from italian_payroll_engine.inputs import PersonalWithholding, PersonalWithholdingKind
+from tests.knowledge.italian_payroll_engine.confapi_cases import run
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid
 
 pytestmark = pytest.mark.census("metalmeccanico-confapi")
 

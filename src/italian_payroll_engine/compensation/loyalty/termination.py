@@ -7,34 +7,37 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.loyalty.cause.rules import _cause_settlement, _missing
-from ccnl_engine.compensation.loyalty.rules import (
+from italian_payroll_engine.compensation.loyalty.cause.rules import (
+    _cause_settlement,
+    _missing,
+)
+from italian_payroll_engine.compensation.loyalty.rules import (
     LoyaltySettlement,
     _award_amount,
     _hourly_pay,
 )
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
-from ccnl_engine.decision.rules import _ccnl_rule
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.models import BonusEarning, LoyaltyPremiumEarning
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.decision.rules import _ccnl_rule
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.models import BonusEarning, LoyaltyPremiumEarning
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import (
     _make_entry,
     _require_resolution,
     _treatment_from_resolution,
 )
-from ccnl_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.run.models import PayrollRun, RunKind
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.compensation.loyalty.models import LoyaltyPremium
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.compensation.loyalty.models import LoyaltyPremium
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.period.context.services import RunContext
 
 
 def _anniversary(hire: date, year: int) -> date:
@@ -198,7 +201,7 @@ def closing_award(
     if clause.early_hours:
         return early_award(ctx, clause, period)
     if getattr(clause, "early_exit_months", None):
-        from ccnl_engine.compensation.loyalty.early_exit import (  # noqa: PLC0415
+        from italian_payroll_engine.compensation.loyalty.early_exit import (  # noqa: PLC0415
             early_exit_award,
         )
 

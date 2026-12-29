@@ -26,7 +26,7 @@ from typing import TYPE_CHECKING, Literal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -36,8 +36,12 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.events import TrainingHoursEvent, TravelAllowanceEvent, WorkEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import (
+    TrainingHoursEvent,
+    TravelAllowanceEvent,
+    WorkEvent,
+)
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     IndividualElement,
     NoPensionFund,
@@ -46,11 +50,11 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
-from tests.knowledge.ccnl_engine.termination.builders import tfr_quota
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.termination.builders import tfr_quota
 
 if TYPE_CHECKING:
-    from ccnl_engine.pay_item.facade import TravelAllowanceItem
+    from italian_payroll_engine.pay_item.facade import TravelAllowanceItem
 
 pytestmark = pytest.mark.census("edilizia-ance-impiegati")
 

@@ -6,11 +6,11 @@ from typing import cast
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.employment.withheld.inputs import WithheldSums
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import Permanent
-from ccnl_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine import Employment
+from italian_payroll_engine.employment.withheld.inputs import WithheldSums
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import Permanent
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 
 def test_nothing_is_withheld_unless_stated() -> None:

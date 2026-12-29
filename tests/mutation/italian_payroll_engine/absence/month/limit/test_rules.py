@@ -11,12 +11,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.month.limit.rules import (
+from italian_payroll_engine.absence.month.limit.rules import (
     MonthLimit,
     hours_deducted,
     touched,
 )
-from ccnl_engine.events import AbsenceEvent
+from italian_payroll_engine.events import AbsenceEvent
 
 _D = Decimal
 _LIMIT = MonthLimit(

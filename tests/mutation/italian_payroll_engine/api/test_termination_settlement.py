@@ -17,7 +17,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -27,19 +27,19 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.contribution.base.models import InpsBaseYtd
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.liquidation.services import _window_months
-from ccnl_engine.inputs import (
+from italian_payroll_engine.contribution.base.models import InpsBaseYtd
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.liquidation.services import _window_months
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     OpeningBalances,
     PayrollRunId,
     PeriodState,
     Permanent,
 )
-from ccnl_engine.run.models import RunKind
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.run.models import RunKind
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 _ENGINE = PayrollEngine.bundled()
 _EMPLOYER = EmployerProfile(headcount=Headcount(50))

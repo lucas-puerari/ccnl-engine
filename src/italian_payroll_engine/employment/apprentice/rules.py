@@ -13,7 +13,7 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.apprentice.inputs import Apprentice
+    from italian_payroll_engine.employment.apprentice.inputs import Apprentice
 
 __all__ = ["on_month"]
 

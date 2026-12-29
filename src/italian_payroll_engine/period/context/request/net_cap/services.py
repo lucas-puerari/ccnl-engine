@@ -13,19 +13,22 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.apprenticeship.completion import contribution_contract, training_end
-from ccnl_engine.apprenticeship.net_cap.rules import capped_on_contributions
-from ccnl_engine.compensation.element.types import ApprenticeshipScaling
-from ccnl_engine.contribution.rate.rules import resolve_rates
-from ccnl_engine.employment.contract.types import Permanent
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.period.context.request.chain import base_chain
+from italian_payroll_engine.apprenticeship.completion import (
+    contribution_contract,
+    training_end,
+)
+from italian_payroll_engine.apprenticeship.net_cap.rules import capped_on_contributions
+from italian_payroll_engine.compensation.element.types import ApprenticeshipScaling
+from italian_payroll_engine.contribution.rate.rules import resolve_rates
+from italian_payroll_engine.employment.contract.types import Permanent
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.period.context.request.chain import base_chain
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.period.context.agreement.services import RunContract
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.period.context.agreement.services import RunContract
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["net_capped", "stretch_capped"]
 

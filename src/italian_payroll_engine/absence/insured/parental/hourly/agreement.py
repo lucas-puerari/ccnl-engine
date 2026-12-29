@@ -12,7 +12,11 @@ leave the run holds none of its rules.
 
 from __future__ import annotations
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 
 __all__ = ["AGREEMENT_UNKNOWN", "AGREEMENT_UNMODELLED", "agreement_issue"]
 

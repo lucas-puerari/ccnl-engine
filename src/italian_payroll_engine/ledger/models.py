@@ -19,7 +19,7 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.pay_item.facade import CompetencePeriod
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
 
 # ---------------------------------------------------------------------------
 # Domain primitives
@@ -40,7 +40,7 @@ class AccountKind(StrEnum):
     accruing it in the company.  ``PERSONAL_WITHHOLDINGS`` holds what the
     employer withholds from the net pay for a third party: a garnishment, a
     salary assignment or a delegation
-    (:mod:`~ccnl_engine.personal_withholding.services`).
+    (:mod:`~italian_payroll_engine.personal_withholding.services`).
 
     Every entry of the tax and credit accounts is non-negative; the account
     gives the direction:
@@ -100,7 +100,7 @@ class LedgerEntry(BaseModel):
             item, when available.
         remittance_code: F24 codice tributo the amount is remitted or
             offset under, one of
-            :mod:`~ccnl_engine.ledger.remittance.models`; ``None`` when
+            :mod:`~italian_payroll_engine.ledger.remittance.models`; ``None`` when
             the amount is not remitted by F24 or its code is not verified.
     """
 
@@ -129,7 +129,7 @@ class PostingIntent:
     """Handler-produced posting decision before period fields are applied.
 
     Handlers supply identity, account routing, amount, and policy reference.
-    :func:`~ccnl_engine.ledger.posting.services.post` adds
+    :func:`~italian_payroll_engine.ledger.posting.services.post` adds
     ``competence_period`` and ``payment_date`` to produce a :class:`LedgerEntry`.
 
     Attributes:

@@ -1,10 +1,10 @@
-"""JSON form of a :class:`~ccnl_engine.balance.models.PeriodState`.
+"""JSON form of a :class:`~italian_payroll_engine.balance.models.PeriodState`.
 
 A state persisted between runs is plain JSON: the tagged tree of
-:mod:`ccnl_engine.codec.serializers`, where every value is written
+:mod:`italian_payroll_engine.codec.serializers`, where every value is written
 with a tag that names its type, next to the schema version of the state.
 The rest of the envelope (who produced the state, the migrations it went
-through) belongs to :mod:`ccnl_engine.balance.persistence.serializers`:
+through) belongs to :mod:`italian_payroll_engine.balance.persistence.serializers`:
 this codec writes it as given and hands it back unread.  Reading checks
 only the schema: a state of an earlier schema, back to
 :data:`FIRST_SCHEMA_VERSION`, is brought to the current one by the
@@ -20,51 +20,63 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Any, NamedTuple, NoReturn
 
-from ccnl_engine.balance.cash.account.models import (
+from italian_payroll_engine.balance.cash.account.models import (
     EarningsYtd,
     FringeYtd,
     RegimeCapAccount,
     TaxYtd,
     WithholdingShortfall,
 )
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.competence.models import EmploymentAccrualState
-from ccnl_engine.balance.migrations import (
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.migrations import (
     FIRST_SCHEMA_VERSION,
     STATE_MIGRATIONS,
     StateMigration,
 )
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.balance.obligation.models import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.balance.obligation.models import (
     EmploymentObligations,
     RecoveryObligation,
 )
-from ccnl_engine.balance.termination.models import TerminationState
-from ccnl_engine.calendar.payment.models import PaymentId
-from ccnl_engine.codec.serializers import encode, loads, reject
-from ccnl_engine.codec.tree.serializers import read_tree
-from ccnl_engine.contribution.base.models import InpsBaseYtd
-from ccnl_engine.employment.spell.models import EmploymentSpell
-from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.personal_withholding.models import WithheldToDate
-from ccnl_engine.run.models import PayrollRunId
-from ccnl_engine.run.types import RunKind
-from ccnl_engine.severance.provision.models import TfrAdvancePaid, TfrQuotaYtd
-from ccnl_engine.sickness.agricultural.inputs import AgriculturalDays
-from ccnl_engine.sickness.base.inputs import InpsSicknessBase, SpettacoloSicknessBase
-from ccnl_engine.sickness.models import SeriousIllnessKind, SicknessEpisode
-from ccnl_engine.surtax.obligation.models import SurtaxComponent, SurtaxObligation
-from ccnl_engine.tax_credit.account.models import (
+from italian_payroll_engine.balance.termination.models import TerminationState
+from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.codec.serializers import encode, loads, reject
+from italian_payroll_engine.codec.tree.serializers import read_tree
+from italian_payroll_engine.contribution.base.models import InpsBaseYtd
+from italian_payroll_engine.employment.spell.models import EmploymentSpell
+from italian_payroll_engine.extra_month.balance.models import ExtraMonthWindow
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.personal_withholding.models import WithheldToDate
+from italian_payroll_engine.run.models import PayrollRunId
+from italian_payroll_engine.run.types import RunKind
+from italian_payroll_engine.severance.provision.models import (
+    TfrAdvancePaid,
+    TfrQuotaYtd,
+)
+from italian_payroll_engine.sickness.agricultural.inputs import AgriculturalDays
+from italian_payroll_engine.sickness.base.inputs import (
+    InpsSicknessBase,
+    SpettacoloSicknessBase,
+)
+from italian_payroll_engine.sickness.models import SeriousIllnessKind, SicknessEpisode
+from italian_payroll_engine.surtax.obligation.models import (
+    SurtaxComponent,
+    SurtaxObligation,
+)
+from italian_payroll_engine.tax_credit.account.models import (
     SommaEsenteAccount,
     TrattamentoAccount,
     UlterioreDetrazioneAccount,
 )
-from ccnl_engine.tax_credit.recovery.models import RecoveryPlan
-from ccnl_engine.withholding.assistance.inputs import Form730Installment, Form730Kind
-from ccnl_engine.withholding.deferral.inputs import DeferredShortfall
+from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
+from italian_payroll_engine.withholding.assistance.inputs import (
+    Form730Installment,
+    Form730Kind,
+)
+from italian_payroll_engine.withholding.deferral.inputs import DeferredShortfall
 
 __all__ = [
     "FIRST_SCHEMA_VERSION",
@@ -179,7 +191,7 @@ def period_state_from_json(text: str) -> DecodedState:
 
     A text that is not such JSON or whose schema version is not an integer
     from :data:`FIRST_SCHEMA_VERSION` to the current one raises
-    :class:`~ccnl_engine.errors.InvalidInputError` with no field; so does a
+    :class:`~italian_payroll_engine.errors.InvalidInputError` with no field; so does a
     migration that rejects the tree.  The first node of the state that is
     malformed, names a type outside :data:`STATE_TYPES` or is rejected by
     its constructor raises it with its path, e.g.
@@ -248,8 +260,11 @@ def _schema_version(payload: dict[str, Any]) -> int:
 
 
 def reject_state(reason: str) -> NoReturn:
-    """Raise the :class:`~ccnl_engine.errors.InvalidInputError` of a persisted state.
+    (
+        """Raise the :class:`~italian_payroll_engine.errors.InvalidInputError`"""
+        """ of a persisted state.
 
     The error carries ``reason`` and no field.
     """
+    )
     reject(_SUBJECT, reason, feature=_FEATURE)

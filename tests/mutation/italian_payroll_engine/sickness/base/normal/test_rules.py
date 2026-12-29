@@ -13,26 +13,29 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.maternity_base import maternity_offset
-from ccnl_engine.absence.insured.rules import MonthPay
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.sickness.base.inputs import InpsSicknessBase, SpettacoloSicknessBase
-from ccnl_engine.sickness.base.normal.rules import (
+from italian_payroll_engine.absence.insured.maternity_base import maternity_offset
+from italian_payroll_engine.absence.insured.rules import MonthPay
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.sickness.base.inputs import (
+    InpsSicknessBase,
+    SpettacoloSicknessBase,
+)
+from italian_payroll_engine.sickness.base.normal.rules import (
     counted_share,
     episode_share,
     insurer_ratei,
     monthly_share,
     normal_share,
 )
-from ccnl_engine.sickness.base.normal.types import CountedIndemnity
-from ccnl_engine.sickness.day.models import SickPayRules
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.sickness.term.rules import DailyQuota, SicknessTerms
+from italian_payroll_engine.sickness.base.normal.types import CountedIndemnity
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.term.rules import DailyQuota, SicknessTerms
 
 _NINE_TENTHS = Decimal("0.9")
 

@@ -7,13 +7,13 @@ from unittest.mock import patch
 
 import pytest
 
-import ccnl_engine.limitation.loaders as _loader_mod
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.limitation.loaders import (
+import italian_payroll_engine.limitation.loaders as _loader_mod
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.limitation.loaders import (
     load_engine_limitations,
     parse_engine_limitations,
 )
-from ccnl_engine.limitation.scope.models import LimitationTrigger
+from italian_payroll_engine.limitation.scope.models import LimitationTrigger
 
 _ENTRY: dict[str, Any] = {
     "id": "engine_path",

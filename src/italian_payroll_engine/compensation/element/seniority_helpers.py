@@ -4,15 +4,22 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.seniority.rules import _resolve_seniority_count, term_excluded
+from italian_payroll_engine.seniority.rules import (
+    _resolve_seniority_count,
+    term_excluded,
+)
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.agreement.models import CCNL
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.employment.inputs import Apprentice, FixedTerm, Permanent
+    from italian_payroll_engine.agreement.models import CCNL
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.employment.inputs import (
+        Apprentice,
+        FixedTerm,
+        Permanent,
+    )
 
 
 def _seniority_count(

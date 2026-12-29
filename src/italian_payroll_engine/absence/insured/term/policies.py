@@ -5,14 +5,20 @@ from __future__ import annotations
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.term.rules import first_day
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.employment.fixed_term.continuity.rules import short_service_notice
+from italian_payroll_engine.absence.insured.term.rules import first_day
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.employment.fixed_term.continuity.rules import (
+    short_service_notice,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
-    from ccnl_engine.absence.insured.injury_models import InjuryRules
-    from ccnl_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
+    from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
 
 __all__ = ["DAYS_UNKNOWN", "term_issues"]
 

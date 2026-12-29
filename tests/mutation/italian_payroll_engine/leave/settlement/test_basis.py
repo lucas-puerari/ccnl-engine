@@ -6,9 +6,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.leave.models import LeaveRules
-from ccnl_engine.leave.settlement.basis.models import LeaveTermination
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.leave.models import LeaveRules
+from italian_payroll_engine.leave.settlement.basis.models import LeaveTermination
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 _BASIS = LeaveTermination(
     ferie_divisor=Decimal(26),

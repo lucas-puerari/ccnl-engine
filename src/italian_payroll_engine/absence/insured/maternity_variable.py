@@ -5,11 +5,11 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.inputs import MaternityVariablePay
-    from ccnl_engine.absence.insured.maternity_rules import MaternityRules
+    from italian_payroll_engine.absence.insured.inputs import MaternityVariablePay
+    from italian_payroll_engine.absence.insured.maternity_rules import MaternityRules
 
 __all__ = ["top_up", "variable_target"]
 

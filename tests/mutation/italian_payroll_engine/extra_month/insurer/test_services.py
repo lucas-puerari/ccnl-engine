@@ -12,23 +12,23 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.events import SicknessEpisode
-from ccnl_engine.extra_month.insurer.services import (
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.events import SicknessEpisode
+from italian_payroll_engine.extra_month.insurer.services import (
     RATEI_UNKNOWN,
     _clause,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.sickness.base.inputs import InpsSicknessBase
-from ccnl_engine.sickness.base.normal.types import CountedIndemnity
-from tests.knowledge.ccnl_engine.builders_autoscuole import autoscuole_run
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
+from italian_payroll_engine.sickness.base.normal.types import CountedIndemnity
+from tests.knowledge.italian_payroll_engine.builders_autoscuole import autoscuole_run
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.results import PeriodResult
 
 _PART = Decimal("63.61")
 _BASE = InpsSicknessBase(Decimal("1509.81"), Decimal(0))

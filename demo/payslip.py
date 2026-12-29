@@ -1037,7 +1037,7 @@ def compare_payslip(case_json: str) -> str:
         refuses the facts (``error`` names its exception); ``{error}`` alone,
         ``missing_facts`` or ``no_totals``, when there is nothing to compare.
     """
-    from ccnl_engine import (  # noqa: PLC0415
+    from italian_payroll_engine import (  # noqa: PLC0415
         EmployerProfile,
         Employment,
         Headcount,
@@ -1046,7 +1046,7 @@ def compare_payslip(case_json: str) -> str:
         PeriodFacts,
         PeriodInput,
     )
-    from ccnl_engine.inputs import (  # noqa: PLC0415
+    from italian_payroll_engine.inputs import (  # noqa: PLC0415
         Apprentice,
         FixedTerm,
         Permanent,
@@ -1055,7 +1055,7 @@ def compare_payslip(case_json: str) -> str:
         WeeklyHours,
         WorkerCategory,
     )
-    from ccnl_engine.results import compare_totals  # noqa: PLC0415
+    from italian_payroll_engine.results import compare_totals  # noqa: PLC0415
 
     case = json.loads(case_json)
     if not {"ccnl", "level", "competence"} <= case.keys() or "other" in (

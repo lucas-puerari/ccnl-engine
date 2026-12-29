@@ -9,11 +9,11 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.contribution.minimum_base.end.rules import with_end_pay
-from ccnl_engine.event.total.handlers import _EventTotals
+from italian_payroll_engine.contribution.minimum_base.end.rules import with_end_pay
+from italian_payroll_engine.event.total.handlers import _EventTotals
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _D = Decimal
 #: Events of 200.00, 30.00 of them a notice taxed apart.

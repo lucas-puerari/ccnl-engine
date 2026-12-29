@@ -23,7 +23,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -31,8 +31,8 @@ from ccnl_engine import (
     PayrollEngine,
     PeriodFacts,
 )
-from ccnl_engine.events import LeaveBucket, LeaveTakenEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import LeaveBucket, LeaveTakenEvent
+from italian_payroll_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     EmploymentSector,

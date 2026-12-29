@@ -7,12 +7,12 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.fact.subsector import fund_subsector_issue
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.fact.subsector import fund_subsector_issue
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _CRAFT = TaxSector.ARTIGIANATO
 

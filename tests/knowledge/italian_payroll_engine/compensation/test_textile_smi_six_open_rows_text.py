@@ -23,7 +23,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -32,10 +32,10 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.welfare.rules import welfare_issue
-from ccnl_engine.events import OvertimeEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.welfare.rules import welfare_issue
+from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.inputs import (
     EarnedIncrements,
     EmploymentPeriod,
     FixedTerm,
@@ -46,14 +46,14 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.run.types import PeriodId
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.run.types import PeriodId
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
-from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
-from tests.knowledge.ccnl_engine.support import regular_period
+    from italian_payroll_engine.period.context.services import RunContext
+from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 pytestmark = pytest.mark.census("tessile-smi")
 

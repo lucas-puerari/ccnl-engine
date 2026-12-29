@@ -8,13 +8,16 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.working_time.week.role.rules import role_week_of, with_role_week
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.working_time.week.role.rules import (
+    role_week_of,
+    with_role_week,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.working_time.models import TimeSupplements
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.working_time.models import TimeSupplements
 
 _DAY = date(2026, 9, 1)
 _48 = WeeklyHours(Decimal(48))

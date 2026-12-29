@@ -5,21 +5,21 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.fund.health.association.rules import less_association_share
-from ccnl_engine.fund.health.models import FundAmount
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.fund.health.association.rules import less_association_share
+from italian_payroll_engine.fund.health.models import FundAmount
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.employer.inputs import EmployerProfile
-    from ccnl_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.employer.inputs import EmployerProfile
+    from italian_payroll_engine.fund.health.models import ContractualFund
 
 __all__ = ["RATE_UNSTATED", "with_stated_rates"]
 

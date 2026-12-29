@@ -26,13 +26,13 @@ inability after the injury day, credited with figurative contributions
 the INPS base of the run that posts the monthly pay of a fully employed
 month.  A month INPS or INAIL pays a benefit in has no minimum
 (circ. 6/2026 par. 1; UniEmens ``<RispettoMinimale>``).  Any other is counted
-on the days paid (:mod:`~ccnl_engine.contribution.minimum_base.day.rules`).
+on the days paid (:mod:`~italian_payroll_engine.contribution.minimum_base.day.rules`).
 A base below the highest minimum of the month is undetermined, and the run not
 payable, when the possible counts give different bases or none is known.
 
 An extra month is contributed on its pay, on top of the minimum of the month,
 and so are its ratei and the leave of the end of the employment
-(:mod:`~ccnl_engine.contribution.minimum_base.end.rules`): no source says for
+(:mod:`~italian_payroll_engine.contribution.minimum_base.end.rules`): no source says for
 every employee whether they count toward it (limitation
 ``inps_minimum_extra_month``).
 """
@@ -43,17 +43,20 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.minimum_base.models import MonthPosition
-from ccnl_engine.contribution.minimum_base.month.rules import (
+from italian_payroll_engine.contribution.minimum_base.models import MonthPosition
+from italian_payroll_engine.contribution.minimum_base.month.rules import (
     bound_days,
     month_bound,
     month_hours,
 )
-from ccnl_engine.contribution.minimum_base.results import MinimumBase, MinimumBaseReason
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.contribution.minimum_base.results import (
+    MinimumBase,
+    MinimumBaseReason,
+)
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.contribution.minimum_base.models import MinimumBaseRule
+    from italian_payroll_engine.contribution.minimum_base.models import MinimumBaseRule
 
 __all__ = ["resolve_minimum_base"]
 

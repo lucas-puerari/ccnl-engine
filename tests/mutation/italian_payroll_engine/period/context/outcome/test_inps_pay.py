@@ -11,7 +11,7 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -20,18 +20,18 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import OvertimeEvent
-from ccnl_engine.fund.health.rules import fund_rate_base
-from ccnl_engine.fund.health.services import contractual_funds
-from ccnl_engine.inputs import NoPensionFund, Permanent
-from ccnl_engine.period.context.outcome import services
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.fund.health.rules import fund_rate_base
+from italian_payroll_engine.fund.health.services import contractual_funds
+from italian_payroll_engine.inputs import NoPensionFund, Permanent
+from italian_payroll_engine.period.context.outcome import services
 
 if TYPE_CHECKING:
     import pytest
 
-    from ccnl_engine.fund.health.services import FundOutcome
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.fund.health.services import FundOutcome
+    from italian_payroll_engine.period.context.services import RunContext
 
 _ID = "portieri-fabbricati-confedilizia"
 

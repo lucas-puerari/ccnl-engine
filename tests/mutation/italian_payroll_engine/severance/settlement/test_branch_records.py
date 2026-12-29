@@ -9,21 +9,21 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.inputs import EmploymentPeriod
-from ccnl_engine.severance.loaders import load_tfr_settlement_rules
-from ccnl_engine.severance.provision.models import TfrAdvancePaid
-from ccnl_engine.severance.settlement import services
-from ccnl_engine.severance.settlement.fund.services import _Fund
-from ccnl_engine.severance.settlement.services import (
+from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.severance.loaders import load_tfr_settlement_rules
+from italian_payroll_engine.severance.provision.models import TfrAdvancePaid
+from italian_payroll_engine.severance.settlement import services
+from italian_payroll_engine.severance.settlement.fund.services import _Fund
+from italian_payroll_engine.severance.settlement.services import (
     TfrSettlement,
     _applied_rate,
     _with_tax,
     tfr_settlement,
 )
-from ccnl_engine.termination.inputs import TerminationTFREvent
+from italian_payroll_engine.termination.inputs import TerminationTFREvent
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _ZERO = Decimal(0)
 

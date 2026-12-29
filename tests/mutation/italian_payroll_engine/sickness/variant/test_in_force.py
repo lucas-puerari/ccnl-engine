@@ -14,19 +14,19 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.period.services import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.sickness.integration.models import SicknessRules
-from ccnl_engine.sickness.variant.rules import with_sickness_in_force
-from ccnl_engine.working_time.inputs import HolidayWorkEvent
-from tests.integration.ccnl_engine.sickness.builders import sickness_episode
-from tests.mutation.ccnl_engine.sickness.test_handlers import _req, _sick
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.sickness.integration.models import SicknessRules
+from italian_payroll_engine.sickness.variant.rules import with_sickness_in_force
+from italian_payroll_engine.working_time.inputs import HolidayWorkEvent
+from tests.integration.italian_payroll_engine.sickness.builders import sickness_episode
+from tests.mutation.italian_payroll_engine.sickness.test_handlers import _req, _sick
 
 
 def _aiop(month: int, *events: object) -> dict[str, Decimal]:

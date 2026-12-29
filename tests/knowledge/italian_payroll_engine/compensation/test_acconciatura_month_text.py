@@ -28,9 +28,14 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine import CompetenceYearPlan, Employment, PayrollRun, PeriodFacts
-from ccnl_engine.events import MaternityLeaveEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import (
+    CompetenceYearPlan,
+    Employment,
+    PayrollRun,
+    PeriodFacts,
+)
+from italian_payroll_engine.events import MaternityLeaveEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -40,12 +45,14 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import employment_only
-from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
+    employment_only,
+)
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER, ENGINE
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census("acconciatura-estetica-confartigianato")
 

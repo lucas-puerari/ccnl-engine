@@ -6,46 +6,46 @@ from dataclasses import dataclass, field, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.balance.cash.account.models import (
+from italian_payroll_engine.balance.cash.account.models import (
     EarningsYtd,
     FringeYtd,
     RegimeCapAccount,
     TaxYtd,
     WithholdingShortfall,
 )
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.closing.rules import held_tfr, settled
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.balance.obligation.models import (
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.closing.rules import held_tfr, settled
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.balance.obligation.models import (
     ULTERIORE_RECOVERY,
     EmploymentObligations,
     RecoveryObligation,
 )
-from ccnl_engine.errors import DataIntegrityError, InvalidInputError
-from ccnl_engine.irpef.prior.rules import with_recognized
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.services import _sum_ledger
+from italian_payroll_engine.errors import DataIntegrityError, InvalidInputError
+from italian_payroll_engine.irpef.prior.rules import with_recognized
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.services import _sum_ledger
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.amount.types import _PeriodAmounts
-    from ccnl_engine.balance.competence.validators import Span
-    from ccnl_engine.calendar.payment.models import PaymentId
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.employment.spell.models import EmploymentSpell
-    from ccnl_engine.event.total.handlers import _EventTotals
-    from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.personal_withholding.models import WithheldToDate
-    from ccnl_engine.run.models import PayrollRunId
-    from ccnl_engine.severance.provision.models import TfrAdvancePaid
-    from ccnl_engine.tax_credit.recovery.models import RecoveryPlan
-    from ccnl_engine.tax_credit.somma_esente.services import (
+    from italian_payroll_engine.amount.types import _PeriodAmounts
+    from italian_payroll_engine.balance.competence.validators import Span
+    from italian_payroll_engine.calendar.payment.models import PaymentId
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.employment.spell.models import EmploymentSpell
+    from italian_payroll_engine.event.total.handlers import _EventTotals
+    from italian_payroll_engine.extra_month.balance.models import ExtraMonthWindow
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.personal_withholding.models import WithheldToDate
+    from italian_payroll_engine.run.models import PayrollRunId
+    from italian_payroll_engine.severance.provision.models import TfrAdvancePaid
+    from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
+    from italian_payroll_engine.tax_credit.somma_esente.services import (
         SommaEsenteOutcome,
     )
-    from ccnl_engine.withholding.assistance.inputs import Form730Installment
-    from ccnl_engine.withholding.deferral.inputs import (
+    from italian_payroll_engine.withholding.assistance.inputs import Form730Installment
+    from italian_payroll_engine.withholding.deferral.inputs import (
         DeferredShortfall,
     )
 

@@ -14,17 +14,17 @@ from typing import TYPE_CHECKING, Any, cast
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.equalisation.models import EqualisationElement
-from ccnl_engine.compensation.equalisation.rules import equalisation_outcome
-from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours
-from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.variable_pay.inputs import BonusEvent, WelfareEvent
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.equalisation.models import EqualisationElement
+from italian_payroll_engine.compensation.equalisation.rules import equalisation_outcome
+from italian_payroll_engine.inputs import EmploymentPeriod, WeeklyHours
+from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.variable_pay.inputs import BonusEvent, WelfareEvent
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _TURISMO = load_ccnl("turismo-federalberghi")
 _BASE = _TURISMO.parameters.equalisation_element

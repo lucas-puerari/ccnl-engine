@@ -5,17 +5,24 @@ from __future__ import annotations
 from datetime import timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.duties.rules import clause_of, terms_day
-from ccnl_engine.compensation.entry.service import months_later
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.employment.duties.inputs import FEATURE
+from italian_payroll_engine.compensation.duties.rules import clause_of, terms_day
+from italian_payroll_engine.compensation.entry.service import months_later
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.employment.duties.inputs import FEATURE
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.compensation.duties.models import HigherDutiesPay, SplitPassage
-    from ccnl_engine.employment.duties.inputs import HigherDuties
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.compensation.duties.models import (
+        HigherDutiesPay,
+        SplitPassage,
+    )
+    from italian_payroll_engine.employment.duties.inputs import HigherDuties
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["DUTIES_PASSAGE_REACHED", "duties_issues"]
 

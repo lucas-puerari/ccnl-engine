@@ -14,14 +14,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment, PeriodResult
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.context.models import TemporalContext
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
-from ccnl_engine.period.context.agreement.hire_day import from_the_hire_day
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine import Employment, PeriodResult
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.context.models import TemporalContext
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
+from italian_payroll_engine.period.context.agreement.hire_day import from_the_hire_day
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 _CCNL = "universita-tecnologi-aran"
 

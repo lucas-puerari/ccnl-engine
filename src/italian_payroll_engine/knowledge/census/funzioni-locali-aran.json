@@ -11,7 +11,7 @@
         "section": "Art. 28(18)"
       },
       "discriminant": "cashout_basis",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/cashout_basis identified (checked Art. 28(18)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/cashout_basis identified (checked Art. 28(18)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -26,7 +26,7 @@
         "section": "Art. 31(1)"
       },
       "discriminant": "donated",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/donated identified (checked Art. 31(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/donated identified (checked Art. 31(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -41,7 +41,7 @@
         "section": "Art. 28(4)"
       },
       "discriminant": "first_three_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/entitlement_tiers — Bundle service_months_min=0:26, 36:28; five/six-day prorating untested.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/entitlement_tiers — Bundle service_months_min=0:26, 36:28; five/six-day prorating untested.",
       "calculation": "Bundle service_months_min=0:26, 36:28; five/six-day prorating untested.",
       "state": "unverified",
       "scenarios": [],
@@ -56,7 +56,7 @@
         "section": "Art. 28(2)"
       },
       "discriminant": "five_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/default_annual_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/default_annual_days",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -71,11 +71,11 @@
         "section": "Art. 52(1)(a)"
       },
       "discriminant": "fixed_term",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/default_annual_days — 28/26-day annual entitlement prorated by service in src/ccnl_engine/leave/accrual/rules.py; fixed-term eligibility needs a contract-specific test",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/default_annual_days — 28/26-day annual entitlement prorated by service in src/italian_payroll_engine/leave/accrual/rules.py; fixed-term eligibility needs a contract-specific test",
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect an exact funzioni-locali-aran pytest node for annual_leave/fixed_term; 28/26-day annual entitlement prorated by service in src/ccnl_engine/leave/accrual/rules.py; fixed-term eligibility needs a contract-specific test. Verify the complete text conditions, not just the stored rate."
+      "remediation": "Collect an exact funzioni-locali-aran pytest node for annual_leave/fixed_term; 28/26-day annual entitlement prorated by service in src/italian_payroll_engine/leave/accrual/rules.py; fixed-term eligibility needs a contract-specific test. Verify the complete text conditions, not just the stored rate."
     },
     {
       "id": "annual_leave_four_day_week",
@@ -86,7 +86,7 @@
         "section": "Art. 22(3)"
       },
       "discriminant": "four_day_week",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/four_day_week identified (checked Art. 22(3)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/four_day_week identified (checked Art. 22(3)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -101,7 +101,7 @@
         "section": "Art. 39(2)"
       },
       "discriminant": "hourly_regions",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/hourly_regions identified (checked Art. 39(2)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/hourly_regions identified (checked Art. 39(2)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -116,11 +116,11 @@
         "section": "Art. 55(9)"
       },
       "discriminant": "part_time_horizontal",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/entitlement_tiers — Five-day leave days remain 26/28; part-time hours are scaled in src/ccnl_engine/leave/accrual/rules.py; test horizontal part-time day count",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/entitlement_tiers — Five-day leave days remain 26/28; part-time hours are scaled in src/italian_payroll_engine/leave/accrual/rules.py; test horizontal part-time day count",
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect an exact funzioni-locali-aran pytest node for annual_leave/part_time_horizontal; Five-day leave days remain 26/28; part-time hours are scaled in src/ccnl_engine/leave/accrual/rules.py; test horizontal part-time day count. Verify the complete text conditions, not just the stored rate."
+      "remediation": "Collect an exact funzioni-locali-aran pytest node for annual_leave/part_time_horizontal; Five-day leave days remain 26/28; part-time hours are scaled in src/italian_payroll_engine/leave/accrual/rules.py; test horizontal part-time day count. Verify the complete text conditions, not just the stored rate."
     },
     {
       "id": "annual_leave_part_time_vertical",
@@ -131,7 +131,7 @@
         "section": "Art. 55(9-bis)(a)"
       },
       "discriminant": "part_time_vertical",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/part_time_vertical identified (checked Art. 55(9-bis)(a)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/part_time_vertical identified (checked Art. 55(9-bis)(a)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -146,7 +146,7 @@
         "section": "Art. 30(1-bis)"
       },
       "discriminant": "prior_allowance_3_euro",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/prior_allowance_3_euro identified (checked Art. 30(1-bis)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/prior_allowance_3_euro identified (checked Art. 30(1-bis)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -161,7 +161,7 @@
         "section": "Art. 28(3)"
       },
       "discriminant": "six_day",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/six_day identified (checked Art. 28(3)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/six_day identified (checked Art. 28(3)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -176,7 +176,7 @@
         "section": "Art. 28(6)"
       },
       "discriminant": "suppressed_holidays",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/suppressed_holidays identified (checked Art. 28(6)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/suppressed_holidays identified (checked Art. 28(6)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -191,7 +191,7 @@
         "section": "Art. 28(7)"
       },
       "discriminant": "termination_proration",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/default_annual_days — 28/26-day entitlement and leave accrual path exist; test actual termination-year proportion",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/default_annual_days — 28/26-day entitlement and leave accrual path exist; test actual termination-year proportion",
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
@@ -206,7 +206,7 @@
         "section": "Art. 28(11)"
       },
       "discriminant": "unused_exit",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/unused_exit identified (checked Art. 28(11)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/unused_exit identified (checked Art. 28(11)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -221,7 +221,7 @@
         "section": "Art. 56(2)"
       },
       "discriminant": "2024_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/base_salary/periods/1 — 2024 monthly levels 1637.12/1704.38/1915.55/2078.47 (ascending area); level/date payroll test missing",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/base_salary/periods/1 — 2024 monthly levels 1637.12/1704.38/1915.55/2078.47 (ascending area); level/date payroll test missing",
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
@@ -236,7 +236,7 @@
         "section": "Art. 35(2)"
       },
       "discriminant": "2025_2027_tranches",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/base_salary/periods — Bundle: four area monthly salary periods from 2025-01-01, 2026-01-01, 2027-01-01, each Tabella B / 12 rounded cents; no exact collected payroll node.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/base_salary/periods — Bundle: four area monthly salary periods from 2025-01-01, 2026-01-01, 2027-01-01, each Tabella B / 12 rounded cents; no exact collected payroll node.",
       "calculation": "Bundle: four area monthly salary periods from 2025-01-01, 2026-01-01, 2027-01-01, each Tabella B / 12 rounded cents; no exact collected payroll node.",
       "state": "unverified",
       "scenarios": [],
@@ -251,7 +251,7 @@
         "section": "Art. 105(1)"
       },
       "discriminant": "clinical_clothing_time",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for base_salary/clinical_clothing_time identified (checked Art. 105(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for base_salary/clinical_clothing_time identified (checked Art. 105(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -266,7 +266,7 @@
         "section": "Tabella B col. 2"
       },
       "discriminant": "conglobamento",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for base_salary/conglobamento identified (checked Tabella B col. 2).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for base_salary/conglobamento identified (checked Tabella B col. 2).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -281,7 +281,7 @@
         "section": "Art. 74(3-4)"
       },
       "discriminant": "hourly_daily_divisors",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/parameters/hourly_divisor and #/work_rules/absence_rules/daily_divisor_method",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/parameters/hourly_divisor and #/work_rules/absence_rules/daily_divisor_method",
       "calculation": "Hourly divisor 156 and daily divisor 26 match Art. 74(3-4); the hourly rate is used by working_time, the daily divisor by absence calculation.",
       "state": "unverified",
       "scenarios": [],
@@ -296,11 +296,11 @@
         "section": "Art. 55(10)"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/base_salary/periods — Level base salary read and scaled by part-time fraction in src/ccnl_engine/compensation/proration/services.py; contract-specific part-time salary test missing",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/base_salary/periods — Level base salary read and scaled by part-time fraction in src/italian_payroll_engine/compensation/proration/services.py; contract-specific part-time salary test missing",
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect an exact funzioni-locali-aran pytest node for base_salary/part_time; Level base salary read and scaled by part-time fraction in src/ccnl_engine/compensation/proration/services.py; contract-specific part-time salary test missing. Verify the complete text conditions, not just the stored rate."
+      "remediation": "Collect an exact funzioni-locali-aran pytest node for base_salary/part_time; Level base salary read and scaled by part-time fraction in src/italian_payroll_engine/compensation/proration/services.py; contract-specific part-time salary test missing. Verify the complete text conditions, not just the stored rate."
     },
     {
       "id": "base_salary_part_time_minimum_30pct",
@@ -311,7 +311,7 @@
         "section": "Art. 55(1)"
       },
       "discriminant": "part_time_minimum_30pct",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for base_salary/part_time_minimum_30pct identified (checked Art. 55(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for base_salary/part_time_minimum_30pct identified (checked Art. 55(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -326,7 +326,7 @@
         "section": "Art. 13(3)"
       },
       "discriminant": "promoted_area",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/base_salary/periods — New area level salary is available; promotion change of level and effective-date test missing",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/base_salary/periods — New area level salary is available; promotion change of level and effective-date test missing",
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
@@ -341,7 +341,7 @@
         "section": "Art. 26(3)"
       },
       "discriminant": "reconstituted_employment",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for base_salary/reconstituted_employment identified (checked Art. 26(3)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for base_salary/reconstituted_employment identified (checked Art. 26(3)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -356,7 +356,7 @@
         "section": "Art. 29(1)"
       },
       "discriminant": "weekly_36_hours",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for base_salary/weekly_36_hours identified (checked Art. 29(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for base_salary/weekly_36_hours identified (checked Art. 29(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -371,7 +371,7 @@
         "section": "Art. 11(4)"
       },
       "discriminant": "assembly_meal_eligibility",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for board_lodging/assembly_meal_eligibility identified (checked Art. 11(4)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for board_lodging/assembly_meal_eligibility identified (checked Art. 11(4)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -386,7 +386,7 @@
         "section": "Art. 27(5)"
       },
       "discriminant": "free_supervision",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for board_lodging/free_supervision identified (checked Art. 27(5)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for board_lodging/free_supervision identified (checked Art. 27(5)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -401,7 +401,7 @@
         "section": "Art. 41(3 bis)"
       },
       "discriminant": "smart_work",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for board_lodging/smart_work identified (checked Art. 41(3 bis)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for board_lodging/smart_work identified (checked Art. 41(3 bis)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -416,7 +416,7 @@
         "section": "Art. 27(10)"
       },
       "discriminant": "special_shift",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for board_lodging/special_shift identified (checked Art. 27(10)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for board_lodging/special_shift identified (checked Art. 27(10)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -431,7 +431,7 @@
         "section": "Art. 27(2)"
       },
       "discriminant": "split_shift",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for board_lodging/split_shift identified (checked Art. 27(2)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for board_lodging/split_shift identified (checked Art. 27(2)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -446,7 +446,7 @@
         "section": "Art. 37(6)"
       },
       "discriminant": "training",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for board_lodging/training identified (checked Art. 37(6)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for board_lodging/training identified (checked Art. 37(6)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -461,7 +461,7 @@
         "section": "Art. 57(1)(e)"
       },
       "discriminant": "travel_under_eight_hours",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for board_lodging/travel_under_eight_hours identified (checked Art. 57(1)(e)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for board_lodging/travel_under_eight_hours identified (checked Art. 57(1)(e)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -476,7 +476,7 @@
         "section": "Art. 48(2)"
       },
       "discriminant": "high_performer",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for bonus_pdr/high_performer identified (checked Art. 48(2)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for bonus_pdr/high_performer identified (checked Art. 48(2)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -491,7 +491,7 @@
         "section": "Art. 59(2)"
       },
       "discriminant": "organizational_individual",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for bonus_pdr/organizational_individual identified (checked Art. 59(2)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for bonus_pdr/organizational_individual identified (checked Art. 59(2)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -506,7 +506,7 @@
         "section": "Art. 55(11)"
       },
       "discriminant": "part_time",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for bonus_pdr/part_time identified (checked Art. 55(11)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for bonus_pdr/part_time identified (checked Art. 55(11)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -521,7 +521,7 @@
         "section": "Art. 98(1)(c)"
       },
       "discriminant": "police_road_safety",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for bonus_pdr/police_road_safety identified (checked Art. 98(1)(c)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for bonus_pdr/police_road_safety identified (checked Art. 98(1)(c)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -536,7 +536,7 @@
         "section": "Art. 18(3)"
       },
       "discriminant": "convenzione",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for company_supplement/convenzione identified (checked Art. 18(3)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for company_supplement/convenzione identified (checked Art. 18(3)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -551,7 +551,7 @@
         "section": "Art. 49(1)"
       },
       "discriminant": "blind_switchboard",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disability_allowance/blind_switchboard identified (checked Art. 49(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disability_allowance/blind_switchboard identified (checked Art. 49(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -566,7 +566,7 @@
         "section": "Art. 50(8)"
       },
       "discriminant": "acquittal_reconciliation",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disciplinary_suspension/acquittal_reconciliation identified (checked Art. 50(8)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disciplinary_suspension/acquittal_reconciliation identified (checked Art. 50(8)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -581,7 +581,7 @@
         "section": "Art. 72(3)"
       },
       "discriminant": "fines",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disciplinary_suspension/fines identified (checked Art. 72(3)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disciplinary_suspension/fines identified (checked Art. 72(3)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -596,7 +596,7 @@
         "section": "Art. 50(7)"
       },
       "discriminant": "half_pay",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disciplinary_suspension/half_pay identified (checked Art. 50(7)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disciplinary_suspension/half_pay identified (checked Art. 50(7)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -611,7 +611,7 @@
         "section": "Art. 50(1)"
       },
       "discriminant": "no_pay",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disciplinary_suspension/no_pay identified (checked Art. 50(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disciplinary_suspension/no_pay identified (checked Art. 50(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -626,7 +626,7 @@
         "section": "Art. 94(2)"
       },
       "discriminant": "educator_plus_200",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for education_allowance/educator_plus_200 identified (checked Art. 94(2)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for education_allowance/educator_plus_200 identified (checked Art. 94(2)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -641,7 +641,7 @@
         "section": "Art. 94(3)"
       },
       "discriminant": "enhanced_time",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for education_allowance/enhanced_time identified (checked Art. 94(3)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for education_allowance/enhanced_time identified (checked Art. 94(3)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -656,7 +656,7 @@
         "section": "Art. 86(5)"
       },
       "discriminant": "kindergarten_reduced_hours",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for education_allowance/kindergarten_reduced_hours identified (checked Art. 86(5)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for education_allowance/kindergarten_reduced_hours identified (checked Art. 86(5)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -671,7 +671,7 @@
         "section": "Art. 86(7)"
       },
       "discriminant": "kindergarten_extra_weeks",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for educational_incentive/kindergarten_extra_weeks identified (checked Art. 86(7)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for educational_incentive/kindergarten_extra_weeks identified (checked Art. 86(7)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -686,7 +686,7 @@
         "section": "Art. 87(5)"
       },
       "discriminant": "nursery_extra_weeks",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for educational_incentive/nursery_extra_weeks identified (checked Art. 87(5)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for educational_incentive/nursery_extra_weeks identified (checked Art. 87(5)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -701,7 +701,7 @@
         "section": "Art. 88(5)"
       },
       "discriminant": "school_extra_weeks",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for educational_incentive/school_extra_weeks identified (checked Art. 88(5)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for educational_incentive/school_extra_weeks identified (checked Art. 88(5)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -716,7 +716,7 @@
         "section": "Art. 89(3)"
       },
       "discriminant": "support_extra_weeks",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for educational_incentive/support_extra_weeks identified (checked Art. 89(3)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for educational_incentive/support_extra_weeks identified (checked Art. 89(3)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -731,7 +731,7 @@
         "section": "Art. 17(1)"
       },
       "discriminant": "electoral_emergency_vigilance",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_extra/electoral_emergency_vigilance identified (checked Art. 17(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_extra/electoral_emergency_vigilance identified (checked Art. 17(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -746,7 +746,7 @@
         "section": "Art. 17(1)(h)"
       },
       "discriminant": "statutory_incentives",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_extra/statutory_incentives identified (checked Art. 17(1)(h)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_extra/statutory_incentives identified (checked Art. 17(1)(h)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -761,7 +761,7 @@
         "section": "Art. 16(3)"
       },
       "discriminant": "lower_area",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_position/lower_area identified (checked Art. 16(3)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_position/lower_area identified (checked Art. 16(3)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -776,7 +776,7 @@
         "section": "Art. 19(4)"
       },
       "discriminant": "no_management_instructor",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_position/no_management_instructor identified (checked Art. 19(4)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_position/no_management_instructor identified (checked Art. 19(4)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -791,7 +791,7 @@
         "section": "Art. 16(2)"
       },
       "discriminant": "ordinary",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_position/ordinary identified (checked Art. 16(2)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_position/ordinary identified (checked Art. 16(2)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -806,7 +806,7 @@
         "section": "Art. 19(7)"
       },
       "discriminant": "part_time",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_position/part_time identified (checked Art. 19(7)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_position/part_time identified (checked Art. 19(7)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -821,7 +821,7 @@
         "section": "Art. 18(5)"
       },
       "discriminant": "shared_appointment",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_position/shared_appointment identified (checked Art. 18(5)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_position/shared_appointment identified (checked Art. 18(5)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -836,7 +836,7 @@
         "section": "Art. 18(5)"
       },
       "discriminant": "shared_travel_supplement",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_position/shared_travel_supplement identified (checked Art. 18(5)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_position/shared_travel_supplement identified (checked Art. 18(5)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -851,7 +851,7 @@
         "section": "Art. 21(5)"
       },
       "discriminant": "termination_on_revocation",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_position/termination_on_revocation identified (checked Art. 21(5)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_position/termination_on_revocation identified (checked Art. 21(5)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -866,7 +866,7 @@
         "section": "Art. 16(4)"
       },
       "discriminant": "annual",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_result/annual identified (checked Art. 16(4)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_result/annual identified (checked Art. 16(4)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -881,7 +881,7 @@
         "section": "Art. 16(5)"
       },
       "discriminant": "interim",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_result/interim identified (checked Art. 16(5)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_result/interim identified (checked Art. 16(5)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -896,7 +896,7 @@
         "section": "Art. 59(3-bis)"
       },
       "discriminant": "minimum_two_euro",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for external_service/minimum_two_euro identified (checked Art. 59(3-bis)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for external_service/minimum_two_euro identified (checked Art. 59(3-bis)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -911,7 +911,7 @@
         "section": "Art. 47(1)"
       },
       "discriminant": "vigilanza",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for external_service/vigilanza identified (checked Art. 47(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for external_service/vigilanza identified (checked Art. 47(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -926,7 +926,7 @@
         "section": "Tabella C col. 4"
       },
       "discriminant": "compartment",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/fixed_allowances/INDENNITA_COMPARTO/monthly/periods — Bundle: INDENNITA_COMPARTO from 2026-01-01 = 36.33, 32.06, 27.52, 22.68; no exact collected node.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/fixed_allowances/INDENNITA_COMPARTO/monthly/periods — Bundle: INDENNITA_COMPARTO from 2026-01-01 = 36.33, 32.06, 27.52, 22.68; no exact collected node.",
       "calculation": "Bundle: INDENNITA_COMPARTO from 2026-01-01 = 36.33, 32.06, 27.52, 22.68; no exact collected node.",
       "state": "unverified",
       "scenarios": [],
@@ -941,7 +941,7 @@
         "section": "Art. 36-bis(1)"
       },
       "discriminant": "compartment_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/fixed_allowances/INDENNITA_COMPARTO/monthly/periods — Bundle: INDENNITA_COMPARTO from 2027-07-01 = 51.94, 45.83, 39.34, 32.42 by descending area; no exact collected node.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/fixed_allowances/INDENNITA_COMPARTO/monthly/periods — Bundle: INDENNITA_COMPARTO from 2027-07-01 = 51.94, 45.83, 39.34, 32.42 by descending area; no exact collected node.",
       "calculation": "Bundle: INDENNITA_COMPARTO from 2027-07-01 = 51.94, 45.83, 39.34, 32.42 by descending area; no exact collected node.",
       "state": "unverified",
       "scenarios": [],
@@ -956,12 +956,12 @@
         "section": "Art. 35(2)"
       },
       "discriminant": "full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-locali-aran-maternity]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-locali-aran-paternity]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-locali-aran-maternity]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-locali-aran-paternity]"
       ],
       "remediation": "Recheck Art. 29 c. 2 (congedi dei genitori), CCNL Comparto Funzioni Locali 2025-2027, 28 ottobre 2026 (PDF p. 37)."
     },
@@ -974,7 +974,7 @@
         "section": "Art. 55(9-bis)(d)"
       },
       "discriminant": "part_time_vertical",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for maternity/part_time_vertical identified (checked Art. 55(9-bis)(d)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for maternity/part_time_vertical identified (checked Art. 55(9-bis)(d)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -989,7 +989,7 @@
         "section": "Art. 53(2)"
       },
       "discriminant": "salary_difference",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for military_leave/salary_difference identified (checked Art. 53(2)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for military_leave/salary_difference identified (checked Art. 53(2)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1004,7 +1004,7 @@
         "section": "Art. 25(5)(c)"
       },
       "discriminant": "holiday_shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands/U_NIGHT_HOLIDAY_SHIFT_6",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands/U_NIGHT_HOLIDAY_SHIFT_6",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
@@ -1023,7 +1023,7 @@
       "calculation": "20%; March 2026 OPERATORI_ESPERTI 1796.60/156*8*20%=18.43",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-locali-aran-night]"
+        "tests/mutation/italian_payroll_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-locali-aran-night]"
       ],
       "remediation": "Only this exact collected scenario is evidenced; other variants are not established."
     },
@@ -1036,7 +1036,7 @@
         "section": "Art. 25(5)(b)"
       },
       "discriminant": "shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands/U_NIGHT_SHIFT_5",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands/U_NIGHT_SHIFT_5",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
@@ -1051,7 +1051,7 @@
         "section": "Art. 59(2)(d)"
       },
       "discriminant": "all",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for on_call/all identified (checked Art. 59(2)(d)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for on_call/all identified (checked Art. 59(2)(d)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1066,7 +1066,7 @@
         "section": "Art. 32(5)"
       },
       "discriminant": "daytime",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_DIURNO",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_DIURNO",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
@@ -1081,7 +1081,7 @@
         "section": "Art. 32(4)"
       },
       "discriminant": "hourly_basis",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/parameters/hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/parameters/hourly_divisor",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
@@ -1096,7 +1096,7 @@
         "section": "Art. 26(2)"
       },
       "discriminant": "midweek_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_FESTIVO — 30% holiday overtime band; test the midweek holiday entitlement and payment",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_FESTIVO — 30% holiday overtime band; test the midweek holiday entitlement and payment",
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
@@ -1111,7 +1111,7 @@
         "section": "Art. 32(5)"
       },
       "discriminant": "night_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_NOTTURNO_FESTIVO",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_NOTTURNO_FESTIVO",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
@@ -1126,7 +1126,7 @@
         "section": "Art. 32(5)"
       },
       "discriminant": "night_or_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_NOTTURNO / OT_FESTIVO",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_NOTTURNO / OT_FESTIVO",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
@@ -1141,7 +1141,7 @@
         "section": "Art. 26(3)"
       },
       "discriminant": "nonworking_weekday",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_DIURNO — 15% weekday overtime band; test a nonworking weekday and eligibility",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_DIURNO — 15% weekday overtime band; test a nonworking weekday and eligibility",
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
@@ -1156,7 +1156,7 @@
         "section": "Art. 55(7)"
       },
       "discriminant": "part_time_above_full",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for overtime/part_time_above_full identified (checked Art. 55(7)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for overtime/part_time_above_full identified (checked Art. 55(7)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1175,7 +1175,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_public_sector_text.py::test_the_sunday_overtime_of_the_public_sector[funzioni-locali-aran]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_public_sector_text.py::test_the_sunday_overtime_of_the_public_sector[funzioni-locali-aran]"
       ],
       "remediation": "Recheck 30%, at night 50%."
     },
@@ -1188,7 +1188,7 @@
         "section": "Art. 55(6)"
       },
       "discriminant": "supplemental_excess",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for overtime/supplemental_excess identified (checked Art. 55(6)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for overtime/supplemental_excess identified (checked Art. 55(6)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1203,7 +1203,7 @@
         "section": "Art. 55(5)"
       },
       "discriminant": "supplemental_standard",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for overtime/supplemental_standard identified (checked Art. 55(5)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for overtime/supplemental_standard identified (checked Art. 55(5)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1218,7 +1218,7 @@
         "section": "Art. 33(1)"
       },
       "discriminant": "time_bank",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for overtime/time_bank identified (checked Art. 33(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for overtime/time_bank identified (checked Art. 33(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1233,7 +1233,7 @@
         "section": "Art. 11(1)"
       },
       "discriminant": "all",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_assembly/all identified (checked Art. 11(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_assembly/all identified (checked Art. 11(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1248,7 +1248,7 @@
         "section": "Art. 42(3)"
       },
       "discriminant": "brief_recovery",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/brief_recovery identified (checked Art. 42(3)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/brief_recovery identified (checked Art. 42(3)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1263,7 +1263,7 @@
         "section": "Art. 31(1)"
       },
       "discriminant": "exam_bereavement",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/exam_bereavement identified (checked Art. 31(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/exam_bereavement identified (checked Art. 31(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1278,7 +1278,7 @@
         "section": "Art. 52(1)(d)"
       },
       "discriminant": "fixed_term_six_months",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/fixed_term_six_months identified (checked Art. 52(1)(d)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/fixed_term_six_months identified (checked Art. 52(1)(d)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1293,12 +1293,12 @@
         "section": "Art. 31(2)"
       },
       "discriminant": "marriage",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_permits_text.py::test_a_marriage_of_fifteen_days_is_paid_whole[funzioni-locali-aran]",
-        "tests/knowledge/ccnl_engine/absence/test_public_permits_text.py::test_a_sixteenth_day_of_marriage_leave_is_refused[funzioni-locali-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_permits_text.py::test_a_marriage_of_fifteen_days_is_paid_whole[funzioni-locali-aran]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_permits_text.py::test_a_sixteenth_day_of_marriage_leave_is_refused[funzioni-locali-aran]"
       ],
       "remediation": "Recheck Art. 31 cc. 2 and 4 (permessi retribuiti), CCNL Comparto Funzioni Locali 2022-2024, 23 febbraio 2026 (PDF p. 43)."
     },
@@ -1311,7 +1311,7 @@
         "section": "Art. 28(5)"
       },
       "discriminant": "oncology_ten_hours",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/oncology_ten_hours identified (checked Art. 28(5)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/oncology_ten_hours identified (checked Art. 28(5)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1326,7 +1326,7 @@
         "section": "Art. 32(1)"
       },
       "discriminant": "personal_18h",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/personal_18h identified (checked Art. 32(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/personal_18h identified (checked Art. 32(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1341,7 +1341,7 @@
         "section": "Art. 32(5)"
       },
       "discriminant": "personal_part_time",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/personal_part_time identified (checked Art. 32(5)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/personal_part_time identified (checked Art. 32(5)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1356,7 +1356,7 @@
         "section": "Art. 34(1)"
       },
       "discriminant": "study",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/study identified (checked Art. 34(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/study identified (checked Art. 34(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1371,7 +1371,7 @@
         "section": "Art. 34(2)"
       },
       "discriminant": "study_fixed_term",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/study_fixed_term identified (checked Art. 34(2)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/study_fixed_term identified (checked Art. 34(2)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1386,7 +1386,7 @@
         "section": "Art. 34(10)"
       },
       "discriminant": "study_part_time_student",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/study_part_time_student identified (checked Art. 34(10)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/study_part_time_student identified (checked Art. 34(10)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1401,12 +1401,12 @@
         "section": "Art. 35(4)"
       },
       "discriminant": "child_sick",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-locali-aran-child-sickness]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[funzioni-locali-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-locali-aran-child-sickness]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[funzioni-locali-aran]"
       ],
       "remediation": "Recheck Art. 29 c. 4 (congedi dei genitori), CCNL Comparto Funzioni Locali 2025-2027, 28 ottobre 2026 (PDF p. 38)."
     },
@@ -1419,12 +1419,12 @@
         "section": "Art. 35(3)"
       },
       "discriminant": "first_thirty_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-locali-aran-parental]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[funzioni-locali-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-locali-aran-parental]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[funzioni-locali-aran]"
       ],
       "remediation": "Recheck Art. 29 c. 3 (congedi dei genitori), CCNL Comparto Funzioni Locali 2025-2027, 28 ottobre 2026 (PDF p. 38)."
     },
@@ -1437,7 +1437,7 @@
         "section": "Art. 29(2 bis)"
       },
       "discriminant": "full_thirteenth_accrual",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for parental_leave/full_thirteenth_accrual identified (checked Art. 29(2 bis)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for parental_leave/full_thirteenth_accrual identified (checked Art. 29(2 bis)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1452,7 +1452,7 @@
         "section": "Art. 35(8)"
       },
       "discriminant": "hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/parental_hourly",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/parental_hourly",
       "calculation": "parental_leave",
       "state": "unverified",
       "scenarios": [],
@@ -1467,7 +1467,7 @@
         "section": "Art. 98(1)(a)"
       },
       "discriminant": "police_road_fines",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for pension_contribution/police_road_fines identified (checked Art. 98(1)(a)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for pension_contribution/police_road_fines identified (checked Art. 98(1)(a)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1482,7 +1482,7 @@
         "section": "Art. 97(2)"
       },
       "discriminant": "functionary",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for police_function/functionary identified (checked Art. 97(2)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for police_function/functionary identified (checked Art. 97(2)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1497,7 +1497,7 @@
         "section": "Art. 97(2)"
       },
       "discriminant": "instructor",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for police_function/instructor identified (checked Art. 97(2)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for police_function/instructor identified (checked Art. 97(2)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1512,12 +1512,12 @@
         "section": "Art. 43(3)"
       },
       "discriminant": "violence",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-locali-aran-violence]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[funzioni-locali-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-locali-aran-violence]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[funzioni-locali-aran]"
       ],
       "remediation": "Recheck Art. 43 c. 3 (congedi per le donne vittime di violenza), CCNL Comparto Funzioni Locali 2019-2021, 16 novembre 2022 (PDF p. 52)."
     },
@@ -1530,7 +1530,7 @@
         "section": "Art. 59(2)(e)"
       },
       "discriminant": "all",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for responsibility_allowance/all identified (checked Art. 59(2)(e)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for responsibility_allowance/all identified (checked Art. 59(2)(e)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1545,7 +1545,7 @@
         "section": "Art. 84(1)"
       },
       "discriminant": "functionaries_4000",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for responsibility_allowance/functionaries_4000 identified (checked Art. 84(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for responsibility_allowance/functionaries_4000 identified (checked Art. 84(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1560,7 +1560,7 @@
         "section": "Art. 84(1)"
       },
       "discriminant": "ordinary",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for responsibility_allowance/ordinary identified (checked Art. 84(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for responsibility_allowance/ordinary identified (checked Art. 84(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1575,7 +1575,7 @@
         "section": "Art. 92(1)"
       },
       "discriminant": "educator_instructor_350",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/educator_instructor_350 identified (checked Art. 92(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/educator_instructor_350 identified (checked Art. 92(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1590,7 +1590,7 @@
         "section": "Art. 52(7)"
       },
       "discriminant": "fixed_term_prior_service",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/fixed_term_prior_service identified (checked Art. 52(7)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/fixed_term_prior_service identified (checked Art. 52(7)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1605,7 +1605,7 @@
         "section": "Art. 78(3)(b)"
       },
       "discriminant": "legacy_differentials",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/legacy_differentials identified (checked Art. 78(3)(b)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/legacy_differentials identified (checked Art. 78(3)(b)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1620,7 +1620,7 @@
         "section": "Art. 102(1)"
       },
       "discriminant": "licensed_functionary_200",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/licensed_functionary_200 identified (checked Art. 102(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/licensed_functionary_200 identified (checked Art. 102(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1635,7 +1635,7 @@
         "section": "Art. 102(1)"
       },
       "discriminant": "licensed_instructor_150",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/licensed_instructor_150 identified (checked Art. 102(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/licensed_instructor_150 identified (checked Art. 102(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1650,7 +1650,7 @@
         "section": "Art. 96(1)"
       },
       "discriminant": "police_coordinator_350",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/police_coordinator_350 identified (checked Art. 96(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/police_coordinator_350 identified (checked Art. 96(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1665,7 +1665,7 @@
         "section": "Art. 14(1)"
       },
       "discriminant": "progression_differentials",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/progression_differentials identified (checked Art. 14(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/progression_differentials identified (checked Art. 14(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1680,7 +1680,7 @@
         "section": "Tabella A"
       },
       "discriminant": "progression_table_a",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/progression_table_a identified (checked Tabella A).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/progression_table_a identified (checked Tabella A).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1695,7 +1695,7 @@
         "section": "Art. 73(1)(b)"
       },
       "discriminant": "ria",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/ria identified (checked Art. 73(1)(b)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/ria identified (checked Art. 73(1)(b)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1714,7 +1714,7 @@
       "calculation": "10%; March 2026 OPERATORI_ESPERTI 1796.60/156*8*10%=9.21",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-locali-aran-shift]"
+        "tests/mutation/italian_payroll_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-locali-aran-shift]"
       ],
       "remediation": "Only this exact collected scenario is evidenced; other variants are not established."
     },
@@ -1727,7 +1727,7 @@
         "section": "Art. 25(1-2)"
       },
       "discriminant": "rotating",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands — 10/30/50% shift bands read by working_time/supplement/bands.py; test the monthly rotation eligibility of Art. 25(2)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands — 10/30/50% shift bands read by working_time/supplement/bands.py; test the monthly rotation eligibility of Art. 25(2)",
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
@@ -1746,7 +1746,7 @@
       "calculation": "day 361 within three-year window: 50%",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_band_windows.py::test_rate_of_the_day[funzioni-locali-aran-12-day5-0.5]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_band_windows.py::test_rate_of_the_day[funzioni-locali-aran-12-day5-0.5]"
       ],
       "remediation": "Only this exact collected scenario is evidenced; other variants are not established."
     },
@@ -1759,7 +1759,7 @@
         "section": "Art. 36(11)(a)"
       },
       "discriminant": "first_nine_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/sickness_rules/cumulation/bands/0/full_pay_days — 270 days at full pay; test the first nine months including accessory-pay exclusion",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/sickness_rules/cumulation/bands/0/full_pay_days — 270 days at full pay; test the first nine months including accessory-pay exclusion",
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
@@ -1774,7 +1774,7 @@
         "section": "Art. 52(1)(b)"
       },
       "discriminant": "fixed_term",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/fixed_term identified (checked Art. 52(1)(b)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/fixed_term identified (checked Art. 52(1)(b)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1789,7 +1789,7 @@
         "section": "Art. 30(1)"
       },
       "discriminant": "lifesaving",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/lifesaving identified (checked Art. 30(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/lifesaving identified (checked Art. 30(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1804,7 +1804,7 @@
         "section": "Art. 33(6)"
       },
       "discriminant": "medical_visit_daily",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/medical_visit_daily identified (checked Art. 33(6)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/medical_visit_daily identified (checked Art. 33(6)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1819,7 +1819,7 @@
         "section": "Art. 33(3)(b)"
       },
       "discriminant": "medical_visit_hourly",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/medical_visit_hourly identified (checked Art. 33(3)(b)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/medical_visit_hourly identified (checked Art. 33(3)(b)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1838,7 +1838,7 @@
       "calculation": "day 271 within three-year window: 90%",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_band_windows.py::test_rate_of_the_day[funzioni-locali-aran-12-day4-0.9]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_band_windows.py::test_rate_of_the_day[funzioni-locali-aran-12-day4-0.9]"
       ],
       "remediation": "Only this exact collected scenario is evidenced; other variants are not established."
     },
@@ -1851,7 +1851,7 @@
         "section": "Art. 36(1)"
       },
       "discriminant": "ordinary_comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/sickness_rules/cumulation/bands/0/comporto_days — Bundle window_years=3 and comporto_days=540; no collected node for total 18-month window.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/sickness_rules/cumulation/bands/0/comporto_days — Bundle window_years=3 and comporto_days=540; no collected node for total 18-month window.",
       "calculation": "Bundle window_years=3 and comporto_days=540; no collected node for total 18-month window.",
       "state": "unverified",
       "scenarios": [],
@@ -1866,7 +1866,7 @@
         "section": "Art. 55(9-bis)(c)"
       },
       "discriminant": "part_time_vertical",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/part_time_vertical identified (checked Art. 55(9-bis)(c)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/part_time_vertical identified (checked Art. 55(9-bis)(c)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1881,7 +1881,7 @@
         "section": "Art. 21(4-5)"
       },
       "discriminant": "probation",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/probation identified (checked Art. 21(4-5)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/probation identified (checked Art. 21(4-5)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1896,7 +1896,7 @@
         "section": "Art. 36(17)"
       },
       "discriminant": "third_party_recovery",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/third_party_recovery identified (checked Art. 36(17)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/third_party_recovery identified (checked Art. 36(17)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1911,7 +1911,7 @@
         "section": "Art. 36(11)(d)"
       },
       "discriminant": "unpaid_extension",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/unpaid_extension identified (checked Art. 36(11)(d)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/unpaid_extension identified (checked Art. 36(11)(d)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1926,12 +1926,12 @@
         "section": "Art. 83(1)"
       },
       "discriminant": "hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#work_rules.absence_rules",
       "calculation": "",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_funzioni_locali_absence_text.py::test_a_strike_leaves_the_comparto_allowance[a-day]",
-        "tests/knowledge/ccnl_engine/absence/test_funzioni_locali_absence_text.py::test_a_strike_leaves_the_comparto_allowance[two-hours]"
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_a_strike_leaves_the_comparto_allowance[a-day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_a_strike_leaves_the_comparto_allowance[two-hours]"
       ],
       "remediation": "Recheck CCNL 16.11.2022 art. 83 c. 1 (PDF p. 103)."
     },
@@ -1944,7 +1944,7 @@
         "section": "Art. 25(5)(d)"
       },
       "discriminant": "midweek_shift",
-      "rule": "No matching clause-specific value or computing path in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json: Art. 25(5)(d) calls for 100%; the bundle holiday/shift bands are 20/50%, not a 100% midweek-shift band.",
+      "rule": "No matching clause-specific value or computing path in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json: Art. 25(5)(d) calls for 100%; the bundle holiday/shift bands are 20/50%, not a 100% midweek-shift band.",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -1959,7 +1959,7 @@
         "section": "Art. 26(5)"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands/U_HOLIDAY_1",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands/U_HOLIDAY_1",
       "calculation": "Ordinary holiday work: bundle rate 20%; engine working_time/supplement/bands.py reads supplement bands.",
       "state": "unverified",
       "scenarios": [],
@@ -1974,7 +1974,7 @@
         "section": "Art. 26(1)"
       },
       "discriminant": "rest_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands/U_REST_DAY_3",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands/U_REST_DAY_3",
       "calculation": "Rest-day work: bundle additional rate 50%; engine working_time/supplement/bands.py reads supplement bands.",
       "state": "unverified",
       "scenarios": [],
@@ -1989,7 +1989,7 @@
         "section": "Art. 39(8)"
       },
       "discriminant": "death",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/death identified (checked Art. 39(8)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/death identified (checked Art. 39(8)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2004,7 +2004,7 @@
         "section": "Art. 72(9)(1)"
       },
       "discriminant": "disciplinary_with_notice",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/disciplinary_with_notice identified (checked Art. 72(9)(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/disciplinary_with_notice identified (checked Art. 72(9)(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2019,7 +2019,7 @@
         "section": "Art. 72(9)(2)"
       },
       "discriminant": "disciplinary_without_notice",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/disciplinary_without_notice identified (checked Art. 72(9)(2)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/disciplinary_without_notice identified (checked Art. 72(9)(2)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2034,7 +2034,7 @@
         "section": "Art. 39(1)"
       },
       "discriminant": "employer_service_bands",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/notice/bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/notice/bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -2049,7 +2049,7 @@
         "section": "Art. 52(4)"
       },
       "discriminant": "fixed_term_early",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/fixed_term_early identified (checked Art. 52(4)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/fixed_term_early identified (checked Art. 52(4)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2064,7 +2064,7 @@
         "section": "Art. 51(10)"
       },
       "discriminant": "fixed_term_expiry",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/fixed_term_expiry identified (checked Art. 51(10)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/fixed_term_expiry identified (checked Art. 51(10)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2079,7 +2079,7 @@
         "section": "Art. 39(9)"
       },
       "discriminant": "indemnity_basis",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/indemnity_basis identified (checked Art. 39(9)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/indemnity_basis identified (checked Art. 39(9)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2094,7 +2094,7 @@
         "section": "Art. 55(9-ter)"
       },
       "discriminant": "part_time_vertical",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/part_time_vertical identified (checked Art. 55(9-ter)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/part_time_vertical identified (checked Art. 55(9-ter)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2109,7 +2109,7 @@
         "section": "Art. 21(6)"
       },
       "discriminant": "probation",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/probation identified (checked Art. 21(6)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/probation identified (checked Art. 21(6)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2124,7 +2124,7 @@
         "section": "Art. 39(2)"
       },
       "discriminant": "resignation_half",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/resignation_half identified (checked Art. 39(2)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/resignation_half identified (checked Art. 39(2)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2139,7 +2139,7 @@
         "section": "Art. 57(2)"
       },
       "discriminant": "salary_tranches",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_tfr/salary_tranches identified (checked Art. 57(2)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_tfr/salary_tranches identified (checked Art. 57(2)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2154,11 +2154,11 @@
         "section": "Art. 75(3)"
       },
       "discriminant": "daily_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/parameters/accrual_rule",
-      "calculation": "service_days_365 is used by src/ccnl_engine/extra_month/qualification/services.py and extra_month/models.py: 45 service days produce 45*12/365 accrued monthly portions in December 2026.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/parameters/accrual_rule",
+      "calculation": "service_days_365 is used by src/italian_payroll_engine/extra_month/qualification/services.py and extra_month/models.py: 45 service days produce 45*12/365 accrued monthly portions in December 2026.",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/extra_month/test_day_based_clauses.py::test_hire_in_november_accrues_by_days[funzioni-locali-aran-accrued2]"
+        "tests/mutation/italian_payroll_engine/extra_month/test_day_based_clauses.py::test_hire_in_november_accrues_by_days[funzioni-locali-aran-accrued2]"
       ],
       "remediation": "Recheck the linked 365ths test when the text changes; paid and reduced-pay absence qualification still needs separate evidence."
     },
@@ -2171,7 +2171,7 @@
         "section": "Art. 75(6)"
       },
       "discriminant": "eq_position",
-      "rule": "No matching clause-specific value or computing path in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json: 365ths general service accrual does not encode the EQ appointment-specific daily accrual.",
+      "rule": "No matching clause-specific value or computing path in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json: 365ths general service accrual does not encode the EQ appointment-specific daily accrual.",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2186,7 +2186,7 @@
         "section": "Art. 75(5)"
       },
       "discriminant": "part_year",
-      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/parameters/accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/parameters/accrual_rule",
       "calculation": "Bundle service_days_365; extra_month/models.py prorates by qualifying service days over 365; no exact contract-specific collected test.",
       "state": "unverified",
       "scenarios": [],
@@ -2201,7 +2201,7 @@
         "section": "Art. 75(9)"
       },
       "discriminant": "reduced_absence",
-      "rule": "No matching clause-specific value or computing path in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json: 365ths general service accrual does not encode proportional reduction by reduced pay.",
+      "rule": "No matching clause-specific value or computing path in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json: 365ths general service accrual does not encode proportional reduction by reduced pay.",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2216,7 +2216,7 @@
         "section": "Art. 29(10)"
       },
       "discriminant": "between_offices_work_time",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/between_offices_work_time identified (checked Art. 29(10)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/between_offices_work_time identified (checked Art. 29(10)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2231,7 +2231,7 @@
         "section": "Art. 57(8)"
       },
       "discriminant": "cap_240_days",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/cap_240_days identified (checked Art. 57(8)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/cap_240_days identified (checked Art. 57(8)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2246,7 +2246,7 @@
         "section": "Art. 18(4)"
       },
       "discriminant": "convenzione",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/convenzione identified (checked Art. 18(4)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/convenzione identified (checked Art. 18(4)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2261,7 +2261,7 @@
         "section": "Art. 57(2)"
       },
       "discriminant": "driver_time",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/driver_time identified (checked Art. 57(2)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/driver_time identified (checked Art. 57(2)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2276,7 +2276,7 @@
         "section": "Art. 28(13)"
       },
       "discriminant": "interrupted_leave",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/interrupted_leave identified (checked Art. 28(13)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/interrupted_leave identified (checked Art. 28(13)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2291,7 +2291,7 @@
         "section": "Art. 57(1)(d)"
       },
       "discriminant": "meals_eight_twelve_hours",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/meals_eight_twelve_hours identified (checked Art. 57(1)(d)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/meals_eight_twelve_hours identified (checked Art. 57(1)(d)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2306,7 +2306,7 @@
         "section": "Art. 44(1)"
       },
       "discriminant": "meals_eight_twelve_hours_2026",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/meals_eight_twelve_hours_2026 identified (checked Art. 44(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/meals_eight_twelve_hours_2026 identified (checked Art. 44(1)).",
       "calculation": "Bundle travel_allowance=none_in_ccnl; Art. 44 updates reimbursement ceiling to 24.48, distinct from flat allowance.",
       "state": "absent",
       "scenarios": [],
@@ -2321,7 +2321,7 @@
         "section": "Art. 57(1)(c)"
       },
       "discriminant": "meals_over_twelve_hours",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/meals_over_twelve_hours identified (checked Art. 57(1)(c)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/meals_over_twelve_hours identified (checked Art. 57(1)(c)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2336,7 +2336,7 @@
         "section": "Art. 44(1)"
       },
       "discriminant": "meals_over_twelve_hours_2026",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/meals_over_twelve_hours_2026 identified (checked Art. 44(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/meals_over_twelve_hours_2026 identified (checked Art. 44(1)).",
       "calculation": "Bundle travel_allowance=none_in_ccnl; Art. 44 updates reimbursement ceiling to 48.68, distinct from flat allowance.",
       "state": "absent",
       "scenarios": [],
@@ -2351,7 +2351,7 @@
         "section": "Art. 57(5)"
       },
       "discriminant": "remote_flat_rate",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/remote_flat_rate identified (checked Art. 57(5)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/remote_flat_rate identified (checked Art. 57(5)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2366,7 +2366,7 @@
         "section": "Art. 37(7)"
       },
       "discriminant": "training",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/training identified (checked Art. 37(7)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/training identified (checked Art. 37(7)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2381,7 +2381,7 @@
         "section": "Art. 12(8)"
       },
       "discriminant": "effective_2027",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for union_detachment/effective_2027 identified (checked Art. 12(8)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for union_detachment/effective_2027 identified (checked Art. 12(8)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2396,7 +2396,7 @@
         "section": "Art. 46(1)(b)"
       },
       "discriminant": "guarantee",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for union_detachment/guarantee identified (checked Art. 46(1)(b)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for union_detachment/guarantee identified (checked Art. 46(1)(b)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2411,7 +2411,7 @@
         "section": "Art. 46(6)"
       },
       "discriminant": "part_time",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for union_detachment/part_time identified (checked Art. 46(6)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for union_detachment/part_time identified (checked Art. 46(6)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2426,7 +2426,7 @@
         "section": "Art. 12(5)"
       },
       "discriminant": "pre_2025_cohort",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for union_detachment/pre_2025_cohort identified (checked Art. 12(5)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for union_detachment/pre_2025_cohort identified (checked Art. 12(5)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2441,7 +2441,7 @@
         "section": "Art. 27(5)"
       },
       "discriminant": "disability_24_months",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for unpaid_leave/disability_24_months identified (checked Art. 27(5)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for unpaid_leave/disability_24_months identified (checked Art. 27(5)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2456,7 +2456,7 @@
         "section": "Art. 51(2)"
       },
       "discriminant": "doctorate",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for unpaid_leave/doctorate identified (checked Art. 51(2)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for unpaid_leave/doctorate identified (checked Art. 51(2)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2471,7 +2471,7 @@
         "section": "Art. 51(3)"
       },
       "discriminant": "family_two_years",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for unpaid_leave/family_two_years identified (checked Art. 51(3)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for unpaid_leave/family_two_years identified (checked Art. 51(3)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2486,7 +2486,7 @@
         "section": "Art. 47(7)"
       },
       "discriminant": "training",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for unpaid_leave/training identified (checked Art. 47(7)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for unpaid_leave/training identified (checked Art. 47(7)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2501,7 +2501,7 @@
         "section": "Art. 99(1)"
       },
       "discriminant": "plus_200",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for vigilance_allowance/plus_200 identified (checked Art. 99(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for vigilance_allowance/plus_200 identified (checked Art. 99(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2516,7 +2516,7 @@
         "section": "Art. 45(1)"
       },
       "discriminant": "employer_program",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for welfare/employer_program identified (checked Art. 45(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for welfare/employer_program identified (checked Art. 45(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2531,7 +2531,7 @@
         "section": "Art. 59(2)(c)"
       },
       "discriminant": "all",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for working_conditions/all identified (checked Art. 59(2)(c)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for working_conditions/all identified (checked Art. 59(2)(c)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2546,7 +2546,7 @@
         "section": "Art. 84-bis(1)"
       },
       "discriminant": "daily_maximum",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for working_conditions/daily_maximum identified (checked Art. 84-bis(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for working_conditions/daily_maximum identified (checked Art. 84-bis(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
@@ -2561,7 +2561,7 @@
         "section": "Art. 29(1)"
       },
       "discriminant": "all",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for workplace_injury/all identified (checked Art. 29(1)).",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for workplace_injury/all identified (checked Art. 29(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],

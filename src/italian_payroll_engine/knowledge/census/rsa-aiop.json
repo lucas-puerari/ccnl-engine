@@ -11,8 +11,8 @@
         "section": "Art. 17"
       },
       "discriminant": "abolished_holidays",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Compute four extra days or 25.32 hours. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -26,8 +26,8 @@
         "section": "arts 17-18"
       },
       "discriminant": "ex_holidays_25_33",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for annual_leave/ex_holidays_25_33; add the arts 17-18 clause values and calculation, then collect a CCNL-specific test."
@@ -41,8 +41,8 @@
         "section": "arts 15-16"
       },
       "discriminant": "integrated_165_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the specific quoted rule/amount to the rsa-aiop bundle and connect it to the engine, then collect a CCNL-specific test; existing level codes, general overtime bands and monthly divisor do not supply this distinct clause."
@@ -56,8 +56,8 @@
         "section": "arts 16-18"
       },
       "discriminant": "legacy_173_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the specific quoted rule/amount to the rsa-aiop bundle and connect it to the engine, then collect a CCNL-specific test; existing level codes, general overtime bands and monthly divisor do not supply this distinct clause."
@@ -71,8 +71,8 @@
         "section": "Art. 19"
       },
       "discriminant": "part_time_vertical",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect 2026 vertical part-time leave accrual test."
@@ -86,8 +86,8 @@
         "section": "Art. 18"
       },
       "discriminant": "solidarity",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add transfer of accrued leave between employees, capped at 26 days and subject to prior leave exhaustion. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -101,8 +101,8 @@
         "section": "Art. 17"
       },
       "discriminant": "standard",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.leave_rules.default_annual_days",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes 30 days undifferentiated, while art. 17 separates 26 ordinary and four abolished holidays and converts ordinary leave to 165 hours; implement separate balances and test."
@@ -116,8 +116,8 @@
         "section": "arts 10-11"
       },
       "discriminant": "38_hour_week",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the specific quoted rule/amount to the rsa-aiop bundle and connect it to the engine, then collect a CCNL-specific test; existing level codes, general overtime bands and monthly divisor do not supply this distinct clause."
@@ -131,11 +131,11 @@
         "section": "Art. 54"
       },
       "discriminant": "level A, January 2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#levels[A].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#levels[A].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_rsa_aiop_2026.py::test_the_minimum_of_each_table[A-day1-1321.46]"
+        "tests/mutation/italian_payroll_engine/compensation/test_rsa_aiop_2026.py::test_the_minimum_of_each_table[A-day1-1321.46]"
       ],
       "remediation": "Recheck the 2027 table."
     },
@@ -148,8 +148,8 @@
         "section": "Art. 23"
       },
       "discriminant": "apprentice_legacy",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#apprenticeship",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect rsa-aiop apprentice 80/90% stage pay test."
@@ -163,8 +163,8 @@
         "section": "Allegato A"
       },
       "discriminant": "bridge_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect all bridge-table level-specific pay tests for 2026."
@@ -178,11 +178,11 @@
         "section": "Art. 54"
       },
       "discriminant": "c_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#levels[C].base_salary",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#levels[C].base_salary",
+      "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_rsa_aiop_2026.py::test_the_minimum_of_each_table[C-day2-1533.38]"
+        "tests/mutation/italian_payroll_engine/compensation/test_rsa_aiop_2026.py::test_the_minimum_of_each_table[C-day2-1533.38]"
       ],
       "remediation": "Recheck clause and specific collected test."
     },
@@ -195,8 +195,8 @@
         "section": "Art. 46 and Art. 54"
       },
       "discriminant": "d4_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#levels[D4].base_salary",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#levels[D4].base_salary",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Agree a D4 minimum (none in art. 54), add level and pay rule, collect test. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -210,8 +210,8 @@
         "section": "Art. 56"
       },
       "discriminant": "daily_divisor_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.absence_rules.daily_divisor_method",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle specifies by_26, matching art. 56; collect a specific RSA daily-pay and absence test."
@@ -225,8 +225,8 @@
         "section": "Art. 20 E"
       },
       "discriminant": "fixed_term_overrun",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Compute 20% and 40% overrun supplements. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -240,11 +240,11 @@
         "section": "Art. 54"
       },
       "discriminant": "h_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#levels[H].base_salary",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#levels[H].base_salary",
+      "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_rsa_aiop_2026.py::test_the_minimum_of_each_table[H-day3-3558.25]"
+        "tests/mutation/italian_payroll_engine/compensation/test_rsa_aiop_2026.py::test_the_minimum_of_each_table[H-day3-3558.25]"
       ],
       "remediation": "Recheck clause and specific collected test."
     },
@@ -257,11 +257,11 @@
         "section": "Art. 56"
       },
       "discriminant": "hourly_divisor_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_rsa_aiop_2026.py::test_the_hourly_divisor_from_the_effect[day1-165]"
+        "tests/mutation/italian_payroll_engine/compensation/test_rsa_aiop_2026.py::test_the_hourly_divisor_from_the_effect[day1-165]"
       ],
       "remediation": "Recheck clause and specific collected test."
     },
@@ -274,8 +274,8 @@
         "section": "Art. 51 integrated 2013"
       },
       "discriminant": "integrated_divisor_conflict",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Resolve apparent conflict between integrated 2013 165 divisor and original 2012 art. 51 173; verify applicability pre-2026."
@@ -289,11 +289,11 @@
         "section": "arts 47-51"
       },
       "discriminant": "legacy_2012",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#levels[].base_salary",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#levels[].base_salary",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle value/level feeds src/ccnl_engine/compensation/element/services.py, but the exact base_salary/legacy_2012 boundary or category has no collected rsa-aiop clause-specific test; add one and reconcile the quoted text."
+      "remediation": "Bundle value/level feeds src/italian_payroll_engine/compensation/element/services.py, but the exact base_salary/legacy_2012 boundary or category has no collected rsa-aiop clause-specific test; add one and reconcile the quoted text."
     },
     {
       "id": "base_salary_other_levels_2027",
@@ -304,8 +304,8 @@
         "section": "Art. 54"
       },
       "discriminant": "other_levels_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect level-specific 2027 salary tests for B, D1-D3, E1-E3, F, G."
@@ -319,11 +319,11 @@
         "section": "Art. 19"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#levels[].base_salary",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#levels[].base_salary",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle level minima are scaled by Employment.weekly_hours / full_time_weekly_hours in src/ccnl_engine/compensation/element/services.py; add an rsa-aiop part-time salary and accessory-pay test."
+      "remediation": "Bundle level minima are scaled by Employment.weekly_hours / full_time_weekly_hours in src/italian_payroll_engine/compensation/element/services.py; add an rsa-aiop part-time salary and accessory-pay test."
     },
     {
       "id": "base_salary_superminimo_2012_cohort",
@@ -334,8 +334,8 @@
         "section": "Art. 54"
       },
       "discriminant": "superminimo_2012_cohort",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add employee-specific legacy 2012 collective superminimum with 40 EUR increase floor and TFR/notice base. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -349,8 +349,8 @@
         "section": "arts 7-9"
       },
       "discriminant": "trial_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for base_salary/trial_accrual; add the arts 7-9 clause values and calculation, then collect a CCNL-specific test."
@@ -364,8 +364,8 @@
         "section": "arts 9-11"
       },
       "discriminant": "weekly_38",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the specific quoted rule/amount to the rsa-aiop bundle and connect it to the engine, then collect a CCNL-specific test; existing level codes, general overtime bands and monthly divisor do not supply this distinct clause."
@@ -379,11 +379,11 @@
         "section": "arts 9-11"
       },
       "discriminant": "weekly_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.time_supplements.normal_week",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.time_supplements.normal_week",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_rsa_aiop"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_contract_week_text.py::test_rsa_aiop"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -396,8 +396,8 @@
         "section": "Art. 62"
       },
       "discriminant": "lodging",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add lodging 46.48 EUR monthly employee contribution and test. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -411,8 +411,8 @@
         "section": "Art. 62"
       },
       "discriminant": "meal",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add meal 1.55 EUR contribution per meal and test. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -426,8 +426,8 @@
         "section": "Art. 62"
       },
       "discriminant": "split_shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add 2 EUR split-shift daily allowance and test. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -441,8 +441,8 @@
         "section": "Art. 72 a"
       },
       "discriminant": "company",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Accept negotiated company PDR and implement configured amount/eligibility; test. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -457,7 +457,7 @@
       },
       "discriminant": "legacy_2013_500",
       "rule": "No current rsa-aiop rule (historical text: appendix 3).",
-      "calculation": "src/ccnl_engine",
+      "calculation": "src/italian_payroll_engine",
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "The 2013 EUR 500 legacy bonus was replaced by the October 2023 bridge before 2026."
@@ -472,7 +472,7 @@
       },
       "discriminant": "legacy_part_time",
       "rule": "No current rsa-aiop rule (historical text: appendix 3).",
-      "calculation": "src/ccnl_engine",
+      "calculation": "src/italian_payroll_engine",
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "The old 2013 bonus and its part-time variant were replaced by the October 2023 bridge before 2026."
@@ -486,8 +486,8 @@
         "section": "art 39"
       },
       "discriminant": "sickness_savings_fund",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for bonus_pdr/sickness_savings_fund; add the art 39 clause values and calculation, then collect a CCNL-specific test."
@@ -501,8 +501,8 @@
         "section": "Art. 68"
       },
       "discriminant": "month_balance",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Pay eligible survivors remainder of death month, plus notice and TFR. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -516,8 +516,8 @@
         "section": "Art. 42"
       },
       "discriminant": "four_hours_max",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Deduct an authorized disciplinary fine capped at four hourly pay units; test cap. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -531,8 +531,8 @@
         "section": "Art. 42"
       },
       "discriminant": "ten_days_max",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Accept authorized disciplinary suspensions without wages up to ten days and exclude these from pay; test the cap. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -546,8 +546,8 @@
         "section": "TEMPI VESTIZIONE"
       },
       "discriminant": "mandatory_uniform_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Credit or offset 15 minutes for required in-house uniform/PPE dressing, walking and handover; exclude optional dressing or coat-only cases; test. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -561,8 +561,8 @@
         "section": "arts 1-5 exclusion scope and procedure;"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#parameters.hourly_divisor.periods; work_rules.time_supplements.overtime_bands[].rate.periods",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#parameters.hourly_divisor.periods; work_rules.time_supplements.overtime_bands[].rate.periods",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "The bundle switches the hourly divisor and overtime band on 2026-12-11, the day after signature, via dated series consumed by hourly pay and overtime; collect a specific rsa-aiop boundary-day test of the overall effective date."
@@ -576,8 +576,8 @@
         "section": "Art. 9"
       },
       "discriminant": "mixed",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Calculate differential for hours worked in nonpredominant higher duties. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -591,8 +591,8 @@
         "section": "Art. 8"
       },
       "discriminant": "temporary",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Determine temporary higher role and differential for each higher-duty period. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -606,8 +606,8 @@
         "section": "Annex 1 art. 5"
       },
       "discriminant": "hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add 2 EUR per homecare-service hour allowance and test. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -621,8 +621,8 @@
         "section": "Art. 61"
       },
       "discriminant": "legal_rate",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Compute accrued statutory interest when monthly salary is paid late, using payment and due dates and legal rate; test. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -636,8 +636,8 @@
         "section": "Art. 27"
       },
       "discriminant": "compulsory",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Compute employer top-up to 100% for five months. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -652,7 +652,7 @@
       },
       "discriminant": "2013_2_50",
       "rule": "No current rsa-aiop rule (historical text: appendix 3).",
-      "calculation": "src/ccnl_engine",
+      "calculation": "src/italian_payroll_engine",
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "The October 2023 bridge replaced the 2013 fixed night amount with 15% before 2026."
@@ -667,7 +667,7 @@
       },
       "discriminant": "2013_rotation_2_50",
       "rule": "No current rsa-aiop rule (historical text: arts 55-56).",
-      "calculation": "src/ccnl_engine",
+      "calculation": "src/italian_payroll_engine",
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "The October 2023 bridge replaced the 2013 fixed night amount with 15% before 2026."
@@ -682,7 +682,7 @@
       },
       "discriminant": "legacy_night_fixed",
       "rule": "No current rsa-aiop rule (historical text: arts 54-57).",
-      "calculation": "src/ccnl_engine",
+      "calculation": "src/italian_payroll_engine",
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "The October 2023 bridge replaced the fixed night amount with 15% before 2026."
@@ -696,8 +696,8 @@
         "section": "Art. 60"
       },
       "discriminant": "ordinary_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a bundle-specific 2026 15% ordinary-night pay test."
@@ -711,8 +711,8 @@
         "section": "Art. 19"
       },
       "discriminant": "elastic_schedule",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Compute 15% flexible schedule premium. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -726,11 +726,11 @@
         "section": "Art. 57"
       },
       "discriminant": "night_holiday_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_rsa_aiop_overtime_text.py::test_overtime_by_kind_of_day[night-holiday-2026]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_rsa_aiop_overtime_text.py::test_overtime_by_kind_of_day[night-holiday-2026]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -743,13 +743,13 @@
         "section": "Art. 57"
       },
       "discriminant": "night_or_holiday_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_rsa_aiop_overtime_text.py::test_overtime_by_kind_of_day[holiday-2026]",
-        "tests/knowledge/ccnl_engine/working_time/test_rsa_aiop_overtime_text.py::test_overtime_by_kind_of_day[night-2026]",
-        "tests/knowledge/ccnl_engine/working_time/test_rsa_aiop_overtime_text.py::test_overtime_by_kind_of_day[rest-day-2026]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_rsa_aiop_overtime_text.py::test_overtime_by_kind_of_day[holiday-2026]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_rsa_aiop_overtime_text.py::test_overtime_by_kind_of_day[night-2026]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_rsa_aiop_overtime_text.py::test_overtime_by_kind_of_day[rest-day-2026]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -762,8 +762,8 @@
         "section": "Art. 19"
       },
       "discriminant": "part_time_supplementary",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Compute 15% supplementary-hours premium for part-time workers. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -777,8 +777,8 @@
         "section": "arts 54-57"
       },
       "discriminant": "threshold",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the specific quoted rule/amount to the rsa-aiop bundle and connect it to the engine, then collect a CCNL-specific test; existing level codes, general overtime bands and monthly divisor do not supply this distinct clause."
@@ -792,11 +792,11 @@
         "section": "Art. 57"
       },
       "discriminant": "weekday_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_rsa_aiop_overtime_text.py::test_overtime_by_kind_of_day[weekday-2026]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_rsa_aiop_overtime_text.py::test_overtime_by_kind_of_day[weekday-2026]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -809,8 +809,8 @@
         "section": "Art. 25 c"
       },
       "discriminant": "bereavement",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect 5-day bereavement test."
@@ -824,8 +824,8 @@
         "section": "Art. 27"
       },
       "discriminant": "child_emergency",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Pay emergency hospitalization of a child under four up to 15 days at 100%. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -839,8 +839,8 @@
         "section": "arts 27-28"
       },
       "discriminant": "disability",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for paid_leave/disability; add the arts 27-28 clause values and calculation, then collect a CCNL-specific test."
@@ -854,8 +854,8 @@
         "section": "Art. 25 a"
       },
       "discriminant": "marriage",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect 15-calendar-day marriage leave test."
@@ -869,8 +869,8 @@
         "section": "Art. 25 p"
       },
       "discriminant": "medical_disability",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement ten-hour statutory severe-pathology medical leave and indemnity. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -884,8 +884,8 @@
         "section": "Art. 6"
       },
       "discriminant": "medical_exam",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect RSA-specific paid medical examination leave test."
@@ -899,8 +899,8 @@
         "section": "Art. 27"
       },
       "discriminant": "parent_disabled",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Calculate disabled-child extended parental leave and related hourly alternatives. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -914,8 +914,8 @@
         "section": "Art. 25 m"
       },
       "discriminant": "personal_extra",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Allow employer-approved exceptional paid leave up to three days; collect test. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -929,8 +929,8 @@
         "section": "arts 32-35"
       },
       "discriminant": "primary_school_legacy",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for paid_leave/primary_school_legacy; add the arts 32-35 clause values and calculation, then collect a CCNL-specific test."
@@ -944,8 +944,8 @@
         "section": "arts 30-32"
       },
       "discriminant": "qualification_legacy",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for paid_leave/qualification_legacy; add the arts 30-32 clause values and calculation, then collect a CCNL-specific test."
@@ -959,8 +959,8 @@
         "section": "Annex 2"
       },
       "discriminant": "rls_200",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model paid RLS leave by facility size and test. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -974,8 +974,8 @@
         "section": "Annex 2"
       },
       "discriminant": "rls_large",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model RLS aggregate paid hours by facility size: 120/240, minimum 20 per RLS. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -989,8 +989,8 @@
         "section": "annex 2"
       },
       "discriminant": "rls_training",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for paid_leave/rls_training; add the annex 2 clause values and calculation, then collect a CCNL-specific test."
@@ -1004,8 +1004,8 @@
         "section": "Art. 25 h"
       },
       "discriminant": "severe_illness",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect test for 3 paid working days per year for grave family illness."
@@ -1019,8 +1019,8 @@
         "section": "appendix 3"
       },
       "discriminant": "special_2013",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for paid_leave/special_2013; add the appendix 3 clause values and calculation, then collect a CCNL-specific test."
@@ -1034,8 +1034,8 @@
         "section": "Art. 39"
       },
       "discriminant": "training_fund",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Track employer pool 12 hours per permanent employee, pro-rate for part-time and allocate authorized paid training. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -1049,8 +1049,8 @@
         "section": "art 32"
       },
       "discriminant": "training_legacy",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for paid_leave/training_legacy; add the art 32 clause values and calculation, then collect a CCNL-specific test."
@@ -1064,8 +1064,8 @@
         "section": "Art. 75"
       },
       "discriminant": "union_meetings",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Pay up to twelve union assembly hours annually. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -1079,8 +1079,8 @@
         "section": "Art. 76"
       },
       "discriminant": "union_officers",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Pay authorized union-officer leave up to twelve hours monthly. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -1094,8 +1094,8 @@
         "section": "Art. 30"
       },
       "discriminant": "violence",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Pay qualifying gender-violence leave up to 90 workdays as maternity leave. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -1109,8 +1109,8 @@
         "section": "arts 5-7"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for paid_medical_leave/all; add the arts 5-7 clause values and calculation, then collect a CCNL-specific test."
@@ -1124,8 +1124,8 @@
         "section": "art 23"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for paid_training/apprentice; add the art 23 clause values and calculation, then collect a CCNL-specific test."
@@ -1139,8 +1139,8 @@
         "section": "Art. 39"
       },
       "discriminant": "mandatory_outside_fund",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "For employer-mandated training beyond the leave fund, pay corresponding hourly wage or credit chosen compensatory rest/debit reduction; test. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -1154,8 +1154,8 @@
         "section": "Art. 27"
       },
       "discriminant": "father_mandatory",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Pay 10 workdays father mandatory leave (20 for multiple birth) at 100%. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -1169,8 +1169,8 @@
         "section": "Art. 27"
       },
       "discriminant": "parent",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Compute parent leave according to eligibility and applicable legal benefit. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -1184,11 +1184,11 @@
         "section": "Premio di anzianità"
       },
       "discriminant": "october_2023_cohort",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#levels[*].additional_elements",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#levels[*].additional_elements",
+      "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_rsa_seniority_premium.py::test_signing_date_boundary_qualifies"
+        "tests/mutation/italian_payroll_engine/compensation/test_rsa_seniority_premium.py::test_signing_date_boundary_qualifies"
       ],
       "remediation": "Recheck clause and specific collected test."
     },
@@ -1201,11 +1201,11 @@
         "section": "Art. 53"
       },
       "discriminant": "position_5_10_20",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/element/test_rsa_position_allowance.py::test_the_steps_at_5_10_and_20_years_in_the_level[level_since3-80.00]"
+        "tests/mutation/italian_payroll_engine/compensation/element/test_rsa_position_allowance.py::test_the_steps_at_5_10_and_20_years_in_the_level[level_since3-80.00]"
       ],
       "remediation": "Recheck clause and specific collected test."
     },
@@ -1219,7 +1219,7 @@
       },
       "discriminant": "legacy_10",
       "rule": "No current rsa-aiop rule (historical text: arts 53-55).",
-      "calculation": "src/ccnl_engine",
+      "calculation": "src/italian_payroll_engine",
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "The October 2023 bridge replaced the old 10% shift allowance before 2026."
@@ -1234,7 +1234,7 @@
       },
       "discriminant": "legacy_10_percent",
       "rule": "No current rsa-aiop rule (historical text: arts 54-57).",
-      "calculation": "src/ccnl_engine",
+      "calculation": "src/italian_payroll_engine",
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "The October 2023 bridge replaced the old 10% shift allowance before 2026."
@@ -1248,8 +1248,8 @@
         "section": "Art. 23"
       },
       "discriminant": "apprentice_legacy",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect apprentice sick-pay 70% net test."
@@ -1263,8 +1263,8 @@
         "section": "art 39"
       },
       "discriminant": "comporto_special",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the specific quoted rule/amount to the rsa-aiop bundle and connect it to the engine, then collect a CCNL-specific test; existing level codes, general overtime bands and monthly divisor do not supply this distinct clause."
@@ -1278,8 +1278,8 @@
         "section": "Art. 43"
       },
       "discriminant": "days_18_180_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.sickness_rules.changes",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.sickness_rules.changes",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle has the text-matching 100% net band in work_rules; collect a pay-output test for days 18–180 / an INAIL injury through day 180."
@@ -1293,11 +1293,11 @@
         "section": "Art. 43"
       },
       "discriminant": "days_1_17_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.sickness_rules.changes",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.sickness_rules.changes",
+      "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/sickness/variant/test_in_force.py::test_the_sickness_rules_of_the_month[12-first1-last1-147.44-294.89]"
+        "tests/mutation/italian_payroll_engine/sickness/variant/test_in_force.py::test_the_sickness_rules_of_the_month[12-first1-last1-147.44-294.89]"
       ],
       "remediation": "Recheck clause and specific collected test."
     },
@@ -1310,8 +1310,8 @@
         "section": "Art. 43"
       },
       "discriminant": "disabled_comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.sickness_rules.comporto_windows",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.sickness_rules.comporto_windows",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model disabled comporto +45 or +60 days depending on service, test both. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -1325,8 +1325,8 @@
         "section": "Art. 43"
       },
       "discriminant": "relapse_comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.sickness_rules.comporto_windows",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.sickness_rules.comporto_windows",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Model two additional months for qualifying hospital relapse; collect test. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -1340,8 +1340,8 @@
         "section": "Art. 39 (integr. 2013)"
       },
       "discriminant": "waiting_days_2013",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Compare pre-renewal 2013 event-based 100/66/50/0% first three days against bundle and collect test."
@@ -1356,7 +1356,7 @@
       },
       "discriminant": "legacy_12",
       "rule": "No current rsa-aiop rule (historical text: arts 51-53).",
-      "calculation": "src/ccnl_engine",
+      "calculation": "src/italian_payroll_engine",
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "The 2013 agreement raised the 2012 EUR 12 standby rate to EUR 15 before 2026."
@@ -1370,11 +1370,11 @@
         "section": "Art. 58"
       },
       "discriminant": "pronta_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.standby_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.standby_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/standby/test_rsa_turns.py::test_the_turn_rates[day3-12-17.00]"
+        "tests/mutation/italian_payroll_engine/working_time/standby/test_rsa_turns.py::test_the_turn_rates[day3-12-17.00]"
       ],
       "remediation": "Recheck clause and specific collected test."
     },
@@ -1387,11 +1387,11 @@
         "section": "Art. 60"
       },
       "discriminant": "residential_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.standby_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.standby_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/standby/test_rsa_residential.py::test_the_residential_rates[residential_day-10-day2-61.60]"
+        "tests/mutation/italian_payroll_engine/working_time/standby/test_rsa_residential.py::test_the_residential_rates[residential_day-10-day2-61.60]"
       ],
       "remediation": "Recheck clause and specific collected test."
     },
@@ -1404,11 +1404,11 @@
         "section": "Art. 60"
       },
       "discriminant": "residential_month",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.standby_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.standby_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/standby/test_rsa_residential.py::test_the_residential_rates[residential_month-1-day0-79.47]"
+        "tests/mutation/italian_payroll_engine/working_time/standby/test_rsa_residential.py::test_the_residential_rates[residential_month-1-day0-79.47]"
       ],
       "remediation": "Recheck clause and specific collected test."
     },
@@ -1421,11 +1421,11 @@
         "section": "Art. 58"
       },
       "discriminant": "short_turn_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.standby_rules.short_turn_premium",
-      "calculation": "src/ccnl_engine: standby",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.standby_rules.short_turn_premium",
+      "calculation": "src/italian_payroll_engine: standby",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/standby/test_rsa_turns.py::test_the_turn_rates[day2-6-9.35]"
+        "tests/mutation/italian_payroll_engine/working_time/standby/test_rsa_turns.py::test_the_turn_rates[day2-6-9.35]"
       ],
       "remediation": "Recheck the 10% supplement for short turns from 11 December 2026."
     },
@@ -1438,8 +1438,8 @@
         "section": "Art. 16"
       },
       "discriminant": "holiday and patron feast in 2026–2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.sunday_holidays.holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.sunday_holidays.holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle explicitly lists only 25 April, 1 May and 2 June; reconcile the complete art. 16 calendar (including 4 October and local patron), holiday paid rest and fixed turn allowance, then collect test."
@@ -1453,8 +1453,8 @@
         "section": "arts 15-16"
       },
       "discriminant": "paid_rest",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for sunday_holiday/paid_rest; add the arts 15-16 clause values and calculation, then collect a CCNL-specific test."
@@ -1468,11 +1468,11 @@
         "section": "Art. 60"
       },
       "discriminant": "shift_long_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/sickness/variant/test_in_force.py::test_the_holiday_allowance[12-event1-17.82]"
+        "tests/mutation/italian_payroll_engine/sickness/variant/test_in_force.py::test_the_holiday_allowance[12-event1-17.82]"
       ],
       "remediation": "Recheck clause and specific collected test."
     },
@@ -1485,11 +1485,11 @@
         "section": "Art. 60"
       },
       "discriminant": "shift_short_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/sickness/variant/test_in_force.py::test_the_holiday_allowance[12-event2-8.91]"
+        "tests/mutation/italian_payroll_engine/sickness/variant/test_in_force.py::test_the_holiday_allowance[12-event2-8.91]"
       ],
       "remediation": "Recheck clause and specific collected test."
     },
@@ -1502,8 +1502,8 @@
         "section": "Art. 13"
       },
       "discriminant": "sunday_normal",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test that ordinary Sunday with shifted rest has no automatic Sunday premium."
@@ -1517,8 +1517,8 @@
         "section": "Art. 66"
       },
       "discriminant": "abc_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.notice",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect rsa-aiop test for 15 effective workdays and start-date rule."
@@ -1532,8 +1532,8 @@
         "section": "appendix 1 clauses 5-7"
       },
       "discriminant": "apprentice_15_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for termination_notice/apprentice_15_days; add the appendix 1 clauses 5-7 clause values and calculation, then collect a CCNL-specific test."
@@ -1547,8 +1547,8 @@
         "section": "Art. 66"
       },
       "discriminant": "other_levels_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.notice",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect rsa-aiop test for 30 calendar days and notice indemnity."
@@ -1562,8 +1562,8 @@
         "section": "Art. 67"
       },
       "discriminant": "included_items",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.notice",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect rsa-aiop test for TFR base and monthly fraction."
@@ -1577,8 +1577,8 @@
         "section": "Art. 59"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect rsa-aiop test for 13th month, 15-day rounding and absence exclusions."
@@ -1592,8 +1592,8 @@
         "section": "arts 13-15"
       },
       "discriminant": "25_33_ex_holidays",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for time_bank/25_33_ex_holidays; add the arts 13-15 clause values and calculation, then collect a CCNL-specific test."
@@ -1608,7 +1608,7 @@
       },
       "discriminant": "old_32_hours",
       "rule": "No current rsa-aiop rule (historical text: arts 12-15).",
-      "calculation": "src/ccnl_engine",
+      "calculation": "src/italian_payroll_engine",
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "The 2013 integrated text replaced the 2012 32-hour suppressed-holiday bank with 25.33 hours, before 2026."
@@ -1622,8 +1622,8 @@
         "section": "Art. 15"
       },
       "discriminant": "unused_credit",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add 30-June/termination settlement of unused hour bank and debit offsets. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -1637,8 +1637,8 @@
         "section": "Art. 49"
       },
       "discriminant": "reimbursement",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Accept authorized business-trip expense and ACI mileage or agreed flat/mixed alternatives. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -1652,8 +1652,8 @@
         "section": "arts 7-8"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for trial_accrual/all; add the arts 7-8 clause values and calculation, then collect a CCNL-specific test."
@@ -1667,8 +1667,8 @@
         "section": "Art. 77"
       },
       "discriminant": "delegated",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add optional union authorization and 1% monthly deduction on 13 months; test. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -1682,8 +1682,8 @@
         "section": "arts 25-26"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for unpaid_leave/all; add the arts 25-26 clause values and calculation, then collect a CCNL-specific test."
@@ -1697,8 +1697,8 @@
         "section": "arts 25-26"
       },
       "discriminant": "eligibility",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for unpaid_leave/eligibility; add the arts 25-26 clause values and calculation, then collect a CCNL-specific test."
@@ -1712,8 +1712,8 @@
         "section": "arts 25-26"
       },
       "discriminant": "general",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for unpaid_leave/general; add the arts 25-26 clause values and calculation, then collect a CCNL-specific test."
@@ -1727,8 +1727,8 @@
         "section": "arts 32-34"
       },
       "discriminant": "rehab",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for unpaid_leave/rehab; add the arts 32-34 clause values and calculation, then collect a CCNL-specific test."
@@ -1742,8 +1742,8 @@
         "section": "arts 34-37"
       },
       "discriminant": "unrecovered_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for unpaid_leave/unrecovered_hours; add the arts 34-37 clause values and calculation, then collect a CCNL-specific test."
@@ -1757,8 +1757,8 @@
         "section": "Art. 41"
       },
       "discriminant": "late_or_unjustified_absence",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Subtract pay proportional to unjustified lateness or absence duration at the art. 56 hourly/daily divisor; test. No rsa-aiop bundle parameter and consuming engine rule implement this clause; add both and a clause-specific test."
@@ -1772,8 +1772,8 @@
         "section": "art 32"
       },
       "discriminant": "resignation_training",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for wage_deduction/resignation_training; add the art 32 clause values and calculation, then collect a CCNL-specific test."
@@ -1787,8 +1787,8 @@
         "section": "art 35"
       },
       "discriminant": "unrecovered_leave",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for wage_deduction/unrecovered_leave; add the art 35 clause values and calculation, then collect a CCNL-specific test."
@@ -1802,8 +1802,8 @@
         "section": "art 42"
       },
       "discriminant": "abc_d",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the specific quoted rule/amount to the rsa-aiop bundle and connect it to the engine, then collect a CCNL-specific test; existing level codes, general overtime bands and monthly divisor do not supply this distinct clause."
@@ -1817,8 +1817,8 @@
         "section": "appendix 3"
       },
       "discriminant": "crosswalk",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for worker_category/crosswalk; add the appendix 3 clause values and calculation, then collect a CCNL-specific test."
@@ -1832,8 +1832,8 @@
         "section": "art 46"
       },
       "discriminant": "d4",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the specific quoted rule/amount to the rsa-aiop bundle and connect it to the engine, then collect a CCNL-specific test; existing level codes, general overtime bands and monthly divisor do not supply this distinct clause."
@@ -1847,8 +1847,8 @@
         "section": "annex 1 arts 1-4"
       },
       "discriminant": "domiciliary",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for worker_category/domiciliary; add the annex 1 arts 1-4 clause values and calculation, then collect a CCNL-specific test."
@@ -1862,8 +1862,8 @@
         "section": "arts 42-43"
       },
       "discriminant": "efg_h",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the specific quoted rule/amount to the rsa-aiop bundle and connect it to the engine, then collect a CCNL-specific test; existing level codes, general overtime bands and monthly divisor do not supply this distinct clause."
@@ -1877,11 +1877,11 @@
         "section": "arts 40-42"
       },
       "discriminant": "levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#levels[].code",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#levels[].code",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle value/level feeds src/ccnl_engine/compensation/element/services.py, but the exact worker_category/levels boundary or category has no collected rsa-aiop clause-specific test; add one and reconcile the quoted text."
+      "remediation": "Bundle value/level feeds src/italian_payroll_engine/compensation/element/services.py, but the exact worker_category/levels boundary or category has no collected rsa-aiop clause-specific test; add one and reconcile the quoted text."
     },
     {
       "id": "worker_category_levels_a_b",
@@ -1892,8 +1892,8 @@
         "section": "art 42"
       },
       "discriminant": "levels_a_b",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the specific quoted rule/amount to the rsa-aiop bundle and connect it to the engine, then collect a CCNL-specific test; existing level codes, general overtime bands and monthly divisor do not supply this distinct clause."
@@ -1907,8 +1907,8 @@
         "section": "art 42"
       },
       "discriminant": "levels_c_d",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the specific quoted rule/amount to the rsa-aiop bundle and connect it to the engine, then collect a CCNL-specific test; existing level codes, general overtime bands and monthly divisor do not supply this distinct clause."
@@ -1922,8 +1922,8 @@
         "section": "art 42"
       },
       "discriminant": "levels_e_f",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the specific quoted rule/amount to the rsa-aiop bundle and connect it to the engine, then collect a CCNL-specific test; existing level codes, general overtime bands and monthly divisor do not supply this distinct clause."
@@ -1937,8 +1937,8 @@
         "section": "art 42"
       },
       "discriminant": "levels_g_h",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the specific quoted rule/amount to the rsa-aiop bundle and connect it to the engine, then collect a CCNL-specific test; existing level codes, general overtime bands and monthly divisor do not supply this distinct clause."
@@ -1952,8 +1952,8 @@
         "section": "appendix 1"
       },
       "discriminant": "mapped_profiles",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for worker_category/mapped_profiles; add the appendix 1 clause values and calculation, then collect a CCNL-specific test."
@@ -1967,8 +1967,8 @@
         "section": "arts 44-46"
       },
       "discriminant": "operai_impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for worker_category/operai_impiegati; add the arts 44-46 clause values and calculation, then collect a CCNL-specific test."
@@ -1982,8 +1982,8 @@
         "section": "arts 46-48"
       },
       "discriminant": "senior_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for worker_category/senior_levels; add the arts 46-48 clause values and calculation, then collect a CCNL-specific test."
@@ -1997,8 +1997,8 @@
         "section": "appendix 2"
       },
       "discriminant": "unchanged_cleaner",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
+      "calculation": "src/italian_payroll_engine",
       "state": "absent",
       "scenarios": [],
       "remediation": "No rsa-aiop bundle value and consuming engine rule for worker_category/unchanged_cleaner; add the appendix 2 clause values and calculation, then collect a CCNL-specific test."
@@ -2012,8 +2012,8 @@
         "section": "Art. 43"
       },
       "discriminant": "net_180",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle has the text-matching 100% net band in work_rules; collect a pay-output test for days 18–180 / an INAIL injury through day 180."

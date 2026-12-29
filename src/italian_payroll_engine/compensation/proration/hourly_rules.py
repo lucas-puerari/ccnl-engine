@@ -6,17 +6,17 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.facade import AbsenceEvent
-from ccnl_engine.types import present
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.facade import AbsenceEvent
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.capability.rule.services import Rule
-    from ccnl_engine.compensation.hourly.models import HourlyPay
-    from ccnl_engine.compensation.hourly.rate.models import HourlyRate
-    from ccnl_engine.employment.fact.inputs import WeeklyHours
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.capability.rule.services import Rule
+    from italian_payroll_engine.compensation.hourly.models import HourlyPay
+    from italian_payroll_engine.compensation.hourly.rate.models import HourlyRate
+    from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 
 def hourly_rule(ccnl: CCNL, name: str, day: date) -> tuple[Decimal | None, Rule]:

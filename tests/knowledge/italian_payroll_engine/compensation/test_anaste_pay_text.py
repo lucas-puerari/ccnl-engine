@@ -25,19 +25,19 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import OvertimeEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.working_time.event_kinds import OvertimeKind
-from tests.knowledge.ccnl_engine.anaste_cases import CCNL, anaste_run
-from tests.knowledge.ccnl_engine.employment.builders import amounts
-from tests.knowledge.ccnl_engine.termination.builders import tfr_quota
+from italian_payroll_engine.working_time.event_kinds import OvertimeKind
+from tests.knowledge.italian_payroll_engine.anaste_cases import CCNL, anaste_run
+from tests.knowledge.italian_payroll_engine.employment.builders import amounts
+from tests.knowledge.italian_payroll_engine.termination.builders import tfr_quota
 
 pytestmark = pytest.mark.census("istituzioni-servizi-socio-assistenziali-anaste")
 

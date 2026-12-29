@@ -10,18 +10,18 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     Employment,
     PayrollEngine,
     PeriodResult,
     TaxYearPlan,
 )
-from ccnl_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
-from ccnl_engine.year.results import PaymentsResult
-from tests.knowledge.ccnl_engine.period.builders import EMPLOYER
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
+from italian_payroll_engine.year.results import PaymentsResult
+from tests.knowledge.italian_payroll_engine.period.builders import EMPLOYER
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 _CCNL = "universita-tecnologi-aran"
 _ENGINE = PayrollEngine.bundled()

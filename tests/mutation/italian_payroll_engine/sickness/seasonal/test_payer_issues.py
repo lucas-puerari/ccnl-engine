@@ -8,13 +8,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.sickness.day.models import SickPayRules
-from ccnl_engine.sickness.day.rules import classify_days
-from ccnl_engine.sickness.indemnity.loaders import load_sick_pay_rates
-from ccnl_engine.sickness.integration.models import SicknessRules
-from ccnl_engine.sickness.issue.rules import payer_issues
-from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
-from ccnl_engine.sickness.pay.handlers import EpisodePay
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.day.rules import classify_days
+from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
+from italian_payroll_engine.sickness.integration.models import SicknessRules
+from italian_payroll_engine.sickness.issue.rules import payer_issues
+from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
+from italian_payroll_engine.sickness.pay.handlers import EpisodePay
 
 _SPAN = (date(2026, 3, 2), date(2026, 3, 12))
 _EPISODE = SicknessEpisode("a", *_SPAN, hospital_stays=(_SPAN,))

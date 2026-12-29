@@ -1,8 +1,8 @@
 """The public error contract: bad input fails early, nothing leaks untyped.
 
-An integration catches :class:`~ccnl_engine.CcnlEngineError`.  Input the
+An integration catches :class:`~italian_payroll_engine.PayrollEngineError`.  Input the
 engine cannot use must be rejected when it is built, with
-:class:`~ccnl_engine.InvalidInputError`; a calculation either returns a
+:class:`~italian_payroll_engine.InvalidInputError`; a calculation either returns a
 result or raises a typed engine error, never a bare ``ValueError`` or
 ``AttributeError``; a feature the catalog declares computed must not be
 refused as out of scope.
@@ -16,8 +16,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
-    CcnlEngineError,
+from italian_payroll_engine import (
     DataIntegrityError,
     EmployerProfile,
     Employment,
@@ -26,13 +25,14 @@ from ccnl_engine import (
     MissingRuleError,
     OutOfScopeError,
     PayrollEngine,
+    PayrollEngineError,
     PayrollRun,
     PeriodFacts,
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.events import FringeEvent, InpsSicknessBase
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import FringeEvent, InpsSicknessBase
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     Permanent,
     SeniorityFact,
@@ -40,13 +40,13 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.results import BlockerCode, CalculationDecision
-from tests.integration.ccnl_engine.sickness.builders import (
+from italian_payroll_engine.results import BlockerCode, CalculationDecision
+from tests.integration.italian_payroll_engine.sickness.builders import (
     C3_MONTHLY,
     metalmeccanico_c3,
     sickness_episode,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import (
+from tests.knowledge.italian_payroll_engine.seniority.builders import (
     SeniorityGapRepository,
     new_hire,
 )
@@ -148,7 +148,7 @@ def test_increments_due_where_the_series_is_missing_raise_a_typed_error() -> Non
         )
 
     error = raised.value
-    assert isinstance(error, CcnlEngineError)
+    assert isinstance(error, PayrollEngineError)
     assert error.code == "missing_rule"
     assert error.ruleset == "grafica-editoria-aieg"
     assert error.feature == "seniority"

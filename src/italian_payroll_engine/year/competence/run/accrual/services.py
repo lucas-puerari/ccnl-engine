@@ -4,7 +4,7 @@ A year plan knows the days of the whole year and the hours of every stretch
 (its timeline); it counts the ratei of an extra-month run, and those the
 last run of an employment liquidates, on them and scales each rateo to
 the hours and the leave share it matured at
-(:func:`~ccnl_engine.extra_month.weight.rules.window_weight`).  A plan
+(:func:`~italian_payroll_engine.extra_month.weight.rules.window_weight`).  A plan
 opened on a state reads the weight of the ratei so far from the state the
 run opens with.
 """
@@ -15,21 +15,21 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.change.services import hours_ratio
-from ccnl_engine.extra_month.balance.models import prior_weight
-from ccnl_engine.extra_month.leave_share import with_leave_share
-from ccnl_engine.extra_month.models import ExtraMonthAccrual
-from ccnl_engine.extra_month.weight.rules import window_weight
+from italian_payroll_engine.employment.change.services import hours_ratio
+from italian_payroll_engine.extra_month.balance.models import prior_weight
+from italian_payroll_engine.extra_month.leave_share import with_leave_share
+from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.weight.rules import window_weight
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from datetime import date
 
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.employment.inputs import Employment
-    from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
-    from ccnl_engine.year.competence.inputs import CompetenceYearPlan
-    from ccnl_engine.year.competence.run.services import YearPlan
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.employment.inputs import Employment
+    from italian_payroll_engine.extra_month.schedule.models import ExtraMonthSchedule
+    from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
+    from italian_payroll_engine.year.competence.run.services import YearPlan
 
 __all__ = ["PlanRatei"]
 
@@ -127,7 +127,8 @@ class PlanRatei:
 
         Each month weighs its rateo by the hours of its days and by the
         share the CCNL pays for a month the compulsory leave alone makes
-        accrue, together (:func:`~ccnl_engine.extra_month.weight.rules.window_weight`):
+        accrue, together
+        (:func:`~italian_payroll_engine.extra_month.weight.rules.window_weight`):
         averaging the two over the window would weigh a leave at half time
         as one at full time.  The months up to the prior weight's day keep
         it.

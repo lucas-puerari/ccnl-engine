@@ -7,8 +7,10 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
-from ccnl_engine.compensation.models import (
+from italian_payroll_engine.compensation.accrual_rule.models import (
+    ExtraMonthAccrualRule,
+)
+from italian_payroll_engine.compensation.models import (
     AccrualComparison,
 )
 

@@ -6,24 +6,24 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.period.context.agreement.services import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.period.context.agreement.services import (
     with_competence_contributions,
 )
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import bundled_policies, calculate_period
-from ccnl_engine.run.models import PayrollRun
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.working_time.flat_pay.rules import flat_pay_divisor
-from tests.integration.ccnl_engine.year.builders import (
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, calculate_period
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.working_time.flat_pay.rules import flat_pay_divisor
+from tests.integration.italian_payroll_engine.year.builders import (
     NextYearRepository,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.sector.models import YearRules
 
 _CEILING_2027 = Decimal("130000.00")
 

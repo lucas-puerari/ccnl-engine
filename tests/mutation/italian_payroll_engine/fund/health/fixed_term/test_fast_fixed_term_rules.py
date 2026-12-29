@@ -14,21 +14,21 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.fund.health.fixed_term.rules import (
+from italian_payroll_engine.fund.health.fixed_term.rules import (
     idle_months,
     idle_year_notice,
     opted_in_fixed_term,
 )
-from ccnl_engine.inputs import EmploymentPeriod, FixedTerm, Permanent
+from italian_payroll_engine.inputs import EmploymentPeriod, FixedTerm, Permanent
 
 if TYPE_CHECKING:
-    from ccnl_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.fund.health.models import ContractualFund
 
 _START = date(2026, 6, 1)
 

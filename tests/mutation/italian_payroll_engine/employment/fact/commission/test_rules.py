@@ -9,21 +9,21 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.fact.commission.rules import commission_issues
-from ccnl_engine.events import NightShiftEvent, OvertimeEvent
-from ccnl_engine.inputs import CommissionFacts
-from ccnl_engine.run.types import PeriodId
-from tests.knowledge.ccnl_engine.variable_pay import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.fact.commission.rules import commission_issues
+from italian_payroll_engine.events import NightShiftEvent, OvertimeEvent
+from italian_payroll_engine.inputs import CommissionFacts
+from italian_payroll_engine.run.types import PeriodId
+from tests.knowledge.italian_payroll_engine.variable_pay import (
     test_commercio_commission_averages_text as text,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine import PayrollRun, PeriodResult
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine import PayrollRun, PeriodResult
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.context.services import RunContext
 
 pytestmark = pytest.mark.census("commercio-confcommercio")
 

@@ -26,18 +26,18 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.event.facade import HolidayWorkKind
-from ccnl_engine.events import (
+from italian_payroll_engine.event.facade import HolidayWorkKind
+from italian_payroll_engine.events import (
     AbsenceEvent,
     HolidayWorkEvent,
     OvertimeEvent,
     OvertimeKind,
 )
-from ccnl_engine.inputs import IndividualElement, Weekday
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from italian_payroll_engine.inputs import IndividualElement, Weekday
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine.events import WorkEvent
 
 _REST = date(2026, 8, 10)
 _SUNDAY = date(2026, 8, 9)

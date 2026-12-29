@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.event.handlers import EventEffect
+from italian_payroll_engine.event.handlers import EventEffect
 
 __all__ = ["NOT_MODELLED", "no_quota", "not_modelled"]
 

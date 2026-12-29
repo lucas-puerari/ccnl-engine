@@ -14,22 +14,25 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.inputs import TfrAdvancePaid, TfrFundBalance, TfrQuotaYtd
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.ledger.remittance.models import SEVERANCE_WITHHOLDING
-from ccnl_engine.period.context.request.services import build_context
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.severance.advance.posting.services import ADVANCE_TAXED, tax_issues
-from ccnl_engine.severance.advance.services import pay_tfr
-from ccnl_engine.severance.advance.tax.rules import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.inputs import TfrAdvancePaid, TfrFundBalance, TfrQuotaYtd
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.ledger.remittance.models import SEVERANCE_WITHHOLDING
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.severance.advance.posting.services import (
+    ADVANCE_TAXED,
+    tax_issues,
+)
+from italian_payroll_engine.severance.advance.services import pay_tfr
+from italian_payroll_engine.severance.advance.tax.rules import (
     AccruedTfr,
     AdvanceTax,
     advance_tax,
 )
-from ccnl_engine.severance.settlement.fund.services import _Fund
-from tests.mutation.ccnl_engine.severance.advance.test_services import (
+from italian_payroll_engine.severance.settlement.fund.services import _Fund
+from tests.mutation.italian_payroll_engine.severance.advance.test_services import (
     _closed,
     _event,
     _request,
@@ -37,9 +40,9 @@ from tests.mutation.ccnl_engine.severance.advance.test_services import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.results import PeriodResult
 
 _FUND = TfrFundBalance(2025, Decimal(10000), Decimal(1000), Decimal(0))
 _HIRED = EmploymentPeriod(date(2022, 1, 1))

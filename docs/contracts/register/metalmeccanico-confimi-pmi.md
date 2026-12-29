@@ -216,7 +216,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 
 ## Dati
 
-Il file da cui nasce questa pagina: [`agreement/metalmeccanico-confimi-pmi.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json).
+Il file da cui nasce questa pagina: [`agreement/metalmeccanico-confimi-pmi.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json).
 
 ## Esempio in Python
 

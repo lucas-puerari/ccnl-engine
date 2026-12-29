@@ -13,7 +13,7 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -21,8 +21,8 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.inputs import Permanent
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.inputs import Permanent
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 engine = PayrollEngine.bundled()
 

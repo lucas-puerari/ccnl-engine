@@ -15,24 +15,24 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.fund.health.alternative.rules import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.fund.health.alternative.rules import (
     a_choice,
     element_holder,
     one_per_group,
 )
-from ccnl_engine.fund.health.coverage.rules import covers_worker
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.types import present
+from italian_payroll_engine.fund.health.coverage.rules import covers_worker
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.fund.health.models import ContractualFund
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["element_code", "element_pay", "with_fund_elements"]
 

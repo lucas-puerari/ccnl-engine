@@ -23,26 +23,28 @@ from typing import TYPE_CHECKING, Any, Final
 
 import pytest
 
-from ccnl_engine import CompetenceYearPlan, PayrollEngine
-from ccnl_engine.events import LeaveTakenEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import CompetenceYearPlan, PayrollEngine
+from italian_payroll_engine.events import LeaveTakenEvent
+from italian_payroll_engine.inputs import (
     InailCoverage,
     InpsBaseYtd,
     NaspiCase,
     OpeningBalances,
     TerminationCause,
 )
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.rounding.policies import money
-from tests.knowledge.ccnl_engine.period.services.test_observed_replay import _request
-from tests.knowledge.ccnl_engine.period.validation_packet.runner import (
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.rounding.policies import money
+from tests.knowledge.italian_payroll_engine.period.services.test_observed_replay import (  # noqa: E501
+    _request,
+)
+from tests.knowledge.italian_payroll_engine.period.validation_packet.runner import (
     FOLDER,
     compute_result,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("chimica-affini-pmi-unionchimica")
 

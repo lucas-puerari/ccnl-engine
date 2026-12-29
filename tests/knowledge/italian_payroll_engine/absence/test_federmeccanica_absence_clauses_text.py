@@ -30,14 +30,18 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     AbsenceEvent,
     GenderViolenceLeaveEvent,
     OvertimeEvent,
     SicknessEpisode,
 )
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.federmeccanica_cases import IMPIEGATO, paid, run
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import (
+    IMPIEGATO,
+    paid,
+    run,
+)
 
 pytestmark = pytest.mark.census("metalmeccanico-federmeccanica")
 

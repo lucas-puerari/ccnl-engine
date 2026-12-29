@@ -8,7 +8,7 @@ from decimal import Decimal
 from enum import StrEnum
 from typing import Literal
 
-from ccnl_engine.validators import (
+from italian_payroll_engine.validators import (
     parse_enum,
     require_bool,
     require_date,
@@ -153,7 +153,7 @@ class Apprentice:
             ``None`` when not stated: the whole first period, with a notice.
         months_as_of: Day whose month ``months_elapsed`` is counted at; each
             later competence month adds one
-            (:func:`~ccnl_engine.employment.apprentice.rules.on_month`).
+            (:func:`~italian_payroll_engine.employment.apprentice.rules.on_month`).
             ``None``: a single run counts ``months_elapsed`` as stated, a
             year plan at its first month.
         hired_on_unemployment_benefit: Whether the apprentice was hired

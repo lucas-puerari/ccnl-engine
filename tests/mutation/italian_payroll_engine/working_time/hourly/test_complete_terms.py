@@ -4,12 +4,12 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.employment.fact.inputs import WeeklyHours, WorkPattern
-from ccnl_engine.events import OvertimeEvent
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
-from ccnl_engine.working_time.hourly.services import hourly_terms
-from ccnl_engine.working_time.inputs import OvertimeKind
-from tests.mutation.ccnl_engine.working_time.category.builders import (
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours, WorkPattern
+from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.hourly.services import hourly_terms
+from italian_payroll_engine.working_time.inputs import OvertimeKind
+from tests.mutation.italian_payroll_engine.working_time.category.builders import (
     SUNDAY,
     TERME,
     context,

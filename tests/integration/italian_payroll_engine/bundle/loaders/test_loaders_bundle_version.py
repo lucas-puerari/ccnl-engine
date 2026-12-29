@@ -6,11 +6,11 @@ import hashlib
 import json
 from pathlib import Path
 
-import ccnl_engine
-from ccnl_engine.bundle.facade import SERIES
-from ccnl_engine.bundle.loaders import MANIFEST, bundle_version
+import italian_payroll_engine
+from italian_payroll_engine.bundle.facade import SERIES
+from italian_payroll_engine.bundle.loaders import MANIFEST, bundle_version
 
-_KNOWLEDGE = Path(ccnl_engine.__file__).parent / "knowledge"
+_KNOWLEDGE = Path(italian_payroll_engine.__file__).parent / "knowledge"
 
 
 def _digest(resources: list[object]) -> str:
@@ -24,7 +24,7 @@ def test_the_version_is_the_series_and_the_manifest_digest() -> None:
         "resources"
     ]
     assert bundle_version() == f"{SERIES}+{_digest(resources)}"
-    assert ccnl_engine.bundle_version == bundle_version()
+    assert italian_payroll_engine.bundle_version == bundle_version()
 
     changed = [{**resources[0], "source_hash": "0" * 64}, *resources[1:]]
     assert _digest(changed) != _digest(resources)

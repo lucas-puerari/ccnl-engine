@@ -7,11 +7,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.allowance.models import Allowance
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.pension_fund.decision.rules import minimum_extra
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.allowance.models import Allowance
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.pension_fund.decision.rules import minimum_extra
 
 
 def _allowance(code: str, *, individual: bool = False) -> Allowance:

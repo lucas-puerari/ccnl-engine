@@ -25,7 +25,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -34,15 +34,17 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.services import _resolve_chain
-from ccnl_engine.compensation.option_element.rules import with_option_elements
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.fact.services import level_start_issue
-from ccnl_engine.employment.inputs import Apprentice
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.services import _resolve_chain
+from italian_payroll_engine.compensation.option_element.rules import (
+    with_option_elements,
+)
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fact.services import level_start_issue
+from italian_payroll_engine.employment.inputs import Apprentice
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 
 @pytest.mark.parametrize(

@@ -20,7 +20,9 @@ def _rows() -> dict[str, dict[str, Any]]:
     Returns:
         The requirement records indexed by identifier.
     """
-    census = json.loads((ROOT / "src/ccnl_engine/knowledge/census" / SLUG).read_text())
+    census = json.loads(
+        (ROOT / "src/italian_payroll_engine/knowledge/census" / SLUG).read_text()
+    )
     return {row["id"]: row for row in census["requirements"]}
 
 

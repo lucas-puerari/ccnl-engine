@@ -126,7 +126,7 @@ Delle <!-- trust:rules-missing -->0<!-- /trust:rules-missing --> regole `missing
 ### Leggere la provenienza { #reading-provenance }
 
 ```python
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 ccnl = load_ccnl("commercio-confcommercio")
 

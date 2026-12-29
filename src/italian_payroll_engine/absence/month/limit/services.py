@@ -6,22 +6,30 @@ from dataclasses import replace
 from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.hour.rules import share_on
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.absence.month.limit.rules import MonthLimit, hours_deducted, touched
-from ccnl_engine.absence.month.policies import day_quota, days_out, hours_left
-from ccnl_engine.absence.month.rules import payable
-from ccnl_engine.absence.part_time.hours.rules import days_worked, own_week
-from ccnl_engine.absence.policies import day_base, pay_divided
-from ccnl_engine.types import present
+from italian_payroll_engine.absence.hour.rules import share_on
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.month.limit.rules import (
+    MonthLimit,
+    hours_deducted,
+    touched,
+)
+from italian_payroll_engine.absence.month.policies import (
+    day_quota,
+    days_out,
+    hours_left,
+)
+from italian_payroll_engine.absence.month.rules import payable
+from italian_payroll_engine.absence.part_time.hours.rules import days_worked, own_week
+from italian_payroll_engine.absence.policies import day_base, pay_divided
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Collection, Iterable
     from datetime import date
 
-    from ccnl_engine.absence.inputs import AbsenceEvent
-    from ccnl_engine.absence.models import AbsenceRules
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.absence.inputs import AbsenceEvent
+    from italian_payroll_engine.absence.models import AbsenceRules
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = ["OnItsDays", "month_limit"]
 

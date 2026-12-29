@@ -61,8 +61,11 @@ def _tree(root: Path, files: dict[str, str]) -> Path:
     Returns:
         The package directory.
     """
-    source = root / "src" / "ccnl_engine"
-    for relative, text in {"__init__.py": "import ccnl_engine.api\n", **files}.items():
+    source = root / "src" / "italian_payroll_engine"
+    for relative, text in {
+        "__init__.py": "import italian_payroll_engine.api\n",
+        **files,
+    }.items():
         path = source / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
@@ -91,8 +94,12 @@ def test_an_upward_import_fails(tmp_path: Path) -> None:
     source = _tree(
         tmp_path,
         {
-            "sickness/rules.py": "from ccnl_engine.period.services import x\n",
-            "period/services.py": "from ccnl_engine.sickness.rules import y\n",
+            "sickness/rules.py": (
+                "from italian_payroll_engine.period.services import x\n"
+            ),
+            "period/services.py": (
+                "from italian_payroll_engine.sickness.rules import y\n"
+            ),
         },
     )
     errors = check_imports(source, _contract())
@@ -105,13 +112,15 @@ def test_an_upward_import_fails(tmp_path: Path) -> None:
     [
         (
             "from typing import TYPE_CHECKING\n"
-            "if TYPE_CHECKING:\n    from ccnl_engine.period.services import x\n"
+            "if TYPE_CHECKING:\n    from italian_payroll_engine.period."
+            "services import x\n"
         ),
         (
             "import typing\n"
-            "if typing.TYPE_CHECKING:\n    import ccnl_engine.period.services\n"
+            "if typing.TYPE_CHECKING:\n    import italian_payroll_engine.period."
+            "services\n"
         ),
-        "from ccnl_engine.run.models import x\nimport os\n",
+        "from italian_payroll_engine.run.models import x\nimport os\n",
         "from . import models\n",
     ],
 )
@@ -124,11 +133,11 @@ def test_a_type_checking_or_lower_import_passes(tmp_path: Path, text: str) -> No
 @pytest.mark.parametrize(
     "text",
     [
-        "def f():\n    from ccnl_engine.period.services import x\n",
+        "def f():\n    from italian_payroll_engine.period.services import x\n",
         (
             "from typing import TYPE_CHECKING\n"
             "if TYPE_CHECKING:\n    pass\n"
-            "else:\n    from ccnl_engine.period.services import x\n"
+            "else:\n    from italian_payroll_engine.period.services import x\n"
         ),
         "from ..period.services import x\n",
     ],
@@ -146,7 +155,8 @@ def test_a_listed_upward_import_passes_and_fails_once_gone(tmp_path: Path) -> No
     """A listed pair passes while imported and fails once stale."""
     row = "| `sickness/rules.py` | `period/services.py` | The reason |"
     source = _tree(
-        tmp_path, {"sickness/rules.py": "import ccnl_engine.period.services\n"}
+        tmp_path,
+        {"sickness/rules.py": "import italian_payroll_engine.period.services\n"},
     )
     assert check_imports(source, _contract(row)) == []
     (source / "sickness" / "rules.py").write_text("", encoding="utf-8")
@@ -163,11 +173,11 @@ def test_a_listed_upward_import_passes_and_fails_once_gone(tmp_path: Path) -> No
     [
         ({"ledger/models.py": ""}, "ledger/models.py: concept ledger has no tier"),
         (
-            {"sickness/rules.py": "from ccnl_engine import api\n"},
-            "sickness/rules.py: imports the package root ccnl_engine",
+            {"sickness/rules.py": "from italian_payroll_engine import api\n"},
+            "sickness/rules.py: imports the package root italian_payroll_engine",
         ),
         (
-            {"sickness/rules.py": "import ccnl_engine.ledger.models\n"},
+            {"sickness/rules.py": "import italian_payroll_engine.ledger.models\n"},
             "sickness/rules.py: imports ledger, a concept with no tier",
         ),
     ],
@@ -198,7 +208,7 @@ def test_a_new_oversize_module_fails(tmp_path: Path) -> None:
     source = _tree(tmp_path, {"run/models.py": _lines(MAX_LINES + 1)})
     assert check_sizes(source, {}) == [
         (
-            f"src/ccnl_engine/run/models.py: {MAX_LINES + 1} lines, "
+            f"src/italian_payroll_engine/run/models.py: {MAX_LINES + 1} lines, "
             f"over the limit of {MAX_LINES}"
         )
     ]
@@ -206,7 +216,7 @@ def test_a_new_oversize_module_fails(tmp_path: Path) -> None:
 
 def test_a_listed_module_may_shrink_but_not_grow(tmp_path: Path) -> None:
     """A listed module passes below its baseline and fails above it."""
-    module = "src/ccnl_engine/run/models.py"
+    module = "src/italian_payroll_engine/run/models.py"
     source = _tree(tmp_path, {"run/models.py": _lines(MAX_LINES + 5)})
     assert check_sizes(source, {module: MAX_LINES + 9}) == []
     assert check_sizes(source, {module: MAX_LINES + 4}) == [
@@ -216,7 +226,7 @@ def test_a_listed_module_may_shrink_but_not_grow(tmp_path: Path) -> None:
 
 def test_a_listed_module_that_fits_fails_until_removed(tmp_path: Path) -> None:
     """A listed module back within the limit must leave the baseline."""
-    module = "src/ccnl_engine/run/models.py"
+    module = "src/italian_payroll_engine/run/models.py"
     source = _tree(tmp_path, {"run/models.py": _lines(MAX_LINES)})
     assert check_sizes(source, {module: MAX_LINES + 1}) == [
         f"{module}: listed in the baseline but gone or within {MAX_LINES} lines"
@@ -225,7 +235,7 @@ def test_a_listed_module_that_fits_fails_until_removed(tmp_path: Path) -> None:
 
 def test_update_baseline_records_a_shrink_and_refuses_growth(tmp_path: Path) -> None:
     """The update refuses growth and records a module that now fits."""
-    module = "src/ccnl_engine/run/models.py"
+    module = "src/italian_payroll_engine/run/models.py"
     source = _tree(tmp_path, {"run/models.py": _lines(MAX_LINES + 2)})
     baseline = tmp_path / "baseline.json"
     baseline.write_text(json.dumps({module: MAX_LINES + 1}), encoding="utf-8")
@@ -273,8 +283,8 @@ def test_a_module_is_named_by_its_role(tmp_path: Path) -> None:
         },
     )
     assert misnamed(source) == [
-        "src/ccnl_engine/run/api.py",
-        "src/ccnl_engine/run/helpers.py",
+        "src/italian_payroll_engine/run/api.py",
+        "src/italian_payroll_engine/run/helpers.py",
     ]
 
 
@@ -282,7 +292,7 @@ def test_a_new_misnamed_module_fails_and_a_listed_one_must_stay(
     tmp_path: Path,
 ) -> None:
     """A new name fails; a listed module renamed to a role must leave the list."""
-    module = "src/ccnl_engine/run/helpers.py"
+    module = "src/italian_payroll_engine/run/helpers.py"
     source = _tree(tmp_path, {"run/helpers.py": ""})
     assert check_names(source, [module]) == []
     (message,) = check_names(source, [])
@@ -297,9 +307,11 @@ def test_update_names_records_a_rename_and_refuses_a_new_name(tmp_path: Path) ->
     """The update refuses a new name and drops a renamed module."""
     source = _tree(tmp_path, {"run/helpers.py": "", "run/extra.py": ""})
     names = tmp_path / "names.json"
-    names.write_text(json.dumps(["src/ccnl_engine/run/helpers.py"]), encoding="utf-8")
+    names.write_text(
+        json.dumps(["src/italian_payroll_engine/run/helpers.py"]), encoding="utf-8"
+    )
     assert update_names(source, names) == [
-        "src/ccnl_engine/run/extra.py: not named by a technical role"
+        "src/italian_payroll_engine/run/extra.py: not named by a technical role"
     ]
     (source / "run" / "extra.py").unlink()
     (source / "run" / "helpers.py").rename(source / "run" / "rules.py")

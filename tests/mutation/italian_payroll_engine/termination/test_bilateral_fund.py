@@ -16,15 +16,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employment.context.models import EffectiveDateContext
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.allocation.services import _process_events
-from ccnl_engine.event.facade import BilateralFundEvent
-from ccnl_engine.pay_item.facade import CompetencePeriod
-from ccnl_engine.pay_item.loaders import load_policy_resolver
-from ccnl_engine.pay_item.policies import PolicyContext
-from ccnl_engine.variable_pay.benefit.handlers import fringe_threshold_of
-from ccnl_engine.variable_pay.loaders import load_variable_pay_rules
+from italian_payroll_engine.employment.context.models import EffectiveDateContext
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.allocation.services import _process_events
+from italian_payroll_engine.event.facade import BilateralFundEvent
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
+from italian_payroll_engine.pay_item.loaders import load_policy_resolver
+from italian_payroll_engine.pay_item.policies import PolicyContext
+from italian_payroll_engine.variable_pay.benefit.handlers import fringe_threshold_of
+from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 
 _PAYMENT = date(2026, 3, 28)
 _EVENT = BilateralFundEvent(

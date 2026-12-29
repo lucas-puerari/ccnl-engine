@@ -2,7 +2,7 @@
 
 The levels of the porters with a service lodging (Portieri A2, A4, A7, A9)
 carry every element of the lodging (``Allowance.lodging``); the stated
-:class:`~ccnl_engine.employment.lodging.inputs.ServiceLodging` keeps those
+:class:`~italian_payroll_engine.employment.lodging.inputs.ServiceLodging` keeps those
 of the month:
 
 - the values in kind for the TFR (art. 134 c. 3) while the worker lives in
@@ -30,13 +30,13 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.allowance.models import Allowance
-from ccnl_engine.employment.lodging.inputs import LodgingHeating
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.compensation.allowance.models import Allowance
+from italian_payroll_engine.employment.lodging.inputs import LodgingHeating
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.employment.lodging.inputs import ServiceLodging
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.employment.lodging.inputs import ServiceLodging
 
 __all__ = ["ENERGY_SUBSTITUTE", "HEATING_REFUND", "lodged_share", "with_lodging"]
 

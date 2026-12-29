@@ -11,12 +11,12 @@ from dataclasses import replace
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.run.types import RunKind
+from italian_payroll_engine.run.types import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.employment.context.models import TemporalContext
-    from ccnl_engine.run.models import PayrollRun
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.employment.context.models import TemporalContext
+    from italian_payroll_engine.run.models import PayrollRun
 
 __all__ = ["with_pay_day"]
 

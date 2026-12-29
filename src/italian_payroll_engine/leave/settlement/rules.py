@@ -5,12 +5,12 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.leave.settlement.basis.models import LeaveTermination
-from ccnl_engine.leave.types import LeaveBucket
+from italian_payroll_engine.leave.settlement.basis.models import LeaveTermination
+from italian_payroll_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
-    from ccnl_engine.leave.models import LeaveRules
-    from ccnl_engine.leave.settlement.models import SettlementTerms
+    from italian_payroll_engine.leave.models import LeaveRules
+    from italian_payroll_engine.leave.settlement.models import SettlementTerms
 
 __all__ = [
     "EXCESS_NOT_STATED",

@@ -29,12 +29,12 @@ from typing import TYPE_CHECKING
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from ccnl_engine.agreement.facade import NoteKind
-from ccnl_engine.bundle.loaders import resources
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.limitation.loaders import load_engine_limitations
-from ccnl_engine.limitation.scope.models import LimitationTrigger
-from ccnl_engine.provenance.ruleset.models import RulesetReadiness
+from italian_payroll_engine.agreement.facade import NoteKind
+from italian_payroll_engine.bundle.loaders import resources
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.limitation.loaders import load_engine_limitations
+from italian_payroll_engine.limitation.scope.models import LimitationTrigger
+from italian_payroll_engine.provenance.ruleset.models import RulesetReadiness
 from scripts.provenance import rules as payable_rules
 from scripts.provenance.reference_case import check as reference_cases
 from scripts.provenance.reference_case.generated import is_generated
@@ -42,7 +42,7 @@ from scripts.provenance.reference_case.generated import is_generated
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 ROOT = Path(__file__).resolve().parents[3]
 TRUST_DIR = ROOT / "docs" / "trust"

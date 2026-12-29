@@ -5,10 +5,12 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.events import LeaveTakenEvent
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.run.models import PayrollRun
-from tests.knowledge.ccnl_engine.variable_pay.test_rubber_shift_average_text import run
+from italian_payroll_engine.events import LeaveTakenEvent
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.run.models import PayrollRun
+from tests.knowledge.italian_payroll_engine.variable_pay.test_rubber_shift_average_text import (  # noqa: E501
+    run,
+)
 
 
 def test_ferie_bucket_and_quantity_control_the_average() -> None:

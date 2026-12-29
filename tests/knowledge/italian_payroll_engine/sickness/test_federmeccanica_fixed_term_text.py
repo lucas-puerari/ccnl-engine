@@ -32,9 +32,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import SicknessEpisode
-from ccnl_engine.inputs import FixedTerm, NaspiExclusion
-from tests.knowledge.ccnl_engine.federmeccanica_cases import IMPIEGATO, paid, run
+from italian_payroll_engine.events import SicknessEpisode
+from italian_payroll_engine.inputs import FixedTerm, NaspiExclusion
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import (
+    IMPIEGATO,
+    paid,
+    run,
+)
 
 pytestmark = pytest.mark.census("metalmeccanico-federmeccanica")
 

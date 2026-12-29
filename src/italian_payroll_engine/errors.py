@@ -1,4 +1,4 @@
-"""Structured error hierarchy for ccnl-engine.
+"""Structured error hierarchy for italian-payroll-engine.
 
 Public error codes are in ``PUBLIC_ERROR_CODES``: a permanent commitment,
 whose names and semantics change only with a major version bump.
@@ -16,8 +16,8 @@ if TYPE_CHECKING:
     from datetime import date
 
 
-class CcnlEngineError(Exception):
-    """Base class for all ccnl-engine public errors.
+class PayrollEngineError(Exception):
+    """Base class for all italian-payroll-engine public errors.
 
     Attributes:
         code: Stable machine-readable error code.
@@ -46,7 +46,7 @@ class CcnlEngineError(Exception):
         super().__init__(message)
 
 
-class UnknownCcnlError(CcnlEngineError):
+class UnknownCcnlError(PayrollEngineError):
     """Raised when a CCNL identifier cannot be resolved.
 
     Attributes:
@@ -75,7 +75,7 @@ class UnknownCcnlError(CcnlEngineError):
         )
 
 
-class UnknownLevelError(CcnlEngineError):
+class UnknownLevelError(PayrollEngineError):
     """Raised when a level code cannot be resolved within a CCNL.
 
     Attributes:
@@ -98,7 +98,7 @@ class UnknownLevelError(CcnlEngineError):
         )
 
 
-class OutOfScopeError(CcnlEngineError):
+class OutOfScopeError(PayrollEngineError):
     """Raised when a requested computation cannot be performed for this CCNL.
 
     Raised when a caller requests a computation (e.g. apprenticeship pay) that
@@ -133,7 +133,7 @@ class OutOfScopeError(CcnlEngineError):
         )
 
 
-class DataIntegrityError(CcnlEngineError):
+class DataIntegrityError(PayrollEngineError):
     """Raised when a knowledge-base file fails an integrity check.
 
     Covers hash mismatches, year/sector mismatches, and any other case where
@@ -155,11 +155,11 @@ class DataIntegrityError(CcnlEngineError):
         )
 
 
-class InvalidInputError(CcnlEngineError):
+class InvalidInputError(PayrollEngineError):
     """Raised when caller-supplied inputs are invalid or incompatible.
 
     Not a ``ValueError``: like every public error it is caught as
-    :class:`CcnlEngineError`, so a caller never mistakes a bug of its own
+    :class:`PayrollEngineError`, so a caller never mistakes a bug of its own
     (or of the engine) for rejected input.
 
     Attributes:
@@ -194,7 +194,7 @@ class InvalidInputError(CcnlEngineError):
         )
 
 
-class MissingRequiredFactError(CcnlEngineError):
+class MissingRequiredFactError(PayrollEngineError):
     """Raised when a computation path requires caller-supplied facts that are absent.
 
     Some computation paths (e.g. domestic contribution brackets) require facts
@@ -221,11 +221,12 @@ class MissingRequiredFactError(CcnlEngineError):
         )
 
 
-class MissingRuleError(CcnlEngineError):
+class MissingRuleError(PayrollEngineError):
     """Raised when the knowledge bundle has no rule value on a date a run needs.
 
     The date precedes the first value of the rule, or falls in a gap the
-    bundle declares (see :class:`~ccnl_engine.agreement.validity.rules.SalaryGapKind`).
+    bundle declares (see
+    :class:`~italian_payroll_engine.agreement.validity.rules.SalaryGapKind`).
 
     Attributes:
         as_of: Date the rule was read on.
@@ -257,7 +258,7 @@ class MissingRuleError(CcnlEngineError):
         )
 
 
-class UnsupportedTaxYearError(CcnlEngineError):
+class UnsupportedTaxYearError(PayrollEngineError):
     """Raised when the knowledge bundle has no tax tables for a tax year.
 
     The tax year of a run follows its payment date: a run paid in the next

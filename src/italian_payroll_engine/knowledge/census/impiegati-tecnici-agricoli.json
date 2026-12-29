@@ -11,11 +11,11 @@
         "section": "Art. 23"
       },
       "discriminant": "termination",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.leave_rules.termination",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.leave_rules.termination",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agri_staff_end_text.py::test_an_end_in_the_probation"
+        "tests/knowledge/italian_payroll_engine/termination/test_agri_staff_end_text.py::test_an_end_in_the_probation"
       ],
       "remediation": "Recheck art. 23 (PDF p. 29). DECLARED READING: a fraction above fifteen days is a month."
     },
@@ -28,11 +28,11 @@
         "section": "Art. 23"
       },
       "discriminant": "thirty_workdays",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_overtime_banking_and_annual_leave"
+        "tests/knowledge/italian_payroll_engine/working_time/test_agri_staff_hours_text.py::test_overtime_banking_and_annual_leave"
       ],
       "remediation": "Recheck Art. 23 when the text changes."
     },
@@ -45,11 +45,11 @@
         "section": "Art. 31"
       },
       "discriminant": "daily_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.absence_rules",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_divisors_and_extra_month_deadlines"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agri_staff_pay_text.py::test_divisors_and_extra_month_deadlines"
       ],
       "remediation": "Recheck Art. 31 when the text changes."
     },
@@ -66,9 +66,9 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agri_staff_entry_text.py::test_first_employment_fifteen_months[2-852.06]",
-        "tests/knowledge/ccnl_engine/termination/test_agri_staff_entry_text.py::test_first_employment_fifteen_months[6-973.78]",
-        "tests/knowledge/ccnl_engine/termination/test_agri_staff_entry_text.py::test_first_employment_fifteen_months[11-1095.51]"
+        "tests/knowledge/italian_payroll_engine/termination/test_agri_staff_entry_text.py::test_first_employment_fifteen_months[2-852.06]",
+        "tests/knowledge/italian_payroll_engine/termination/test_agri_staff_entry_text.py::test_first_employment_fifteen_months[6-973.78]",
+        "tests/knowledge/italian_payroll_engine/termination/test_agri_staff_entry_text.py::test_first_employment_fifteen_months[11-1095.51]"
       ],
       "remediation": "Recheck Art. 12 when the text changes."
     },
@@ -85,7 +85,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_open_text.py::test_higher_duties"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agri_staff_open_text.py::test_higher_duties"
       ],
       "remediation": "Art. 17: state higher duties as MonthSegment days; after two continuous months the caller states the new level, except quadro qualification after three months (Art. 18 c)."
     },
@@ -98,11 +98,11 @@
         "section": "Art. 31"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.hourly_divisor",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_divisors_and_extra_month_deadlines"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agri_staff_pay_text.py::test_divisors_and_extra_month_deadlines"
       ],
       "remediation": "Recheck Art. 31 when the text changes."
     },
@@ -115,11 +115,11 @@
         "section": "Art. 31, Tab. 1"
       },
       "discriminant": "national_2024",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_national_minimum_and_biennial_increment[6-1217.23-22.21]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agri_staff_pay_text.py::test_national_minimum_and_biennial_increment[6-1217.23-22.21]"
       ],
       "remediation": "Recheck Art. 31, Tab. 1 when the text changes."
     },
@@ -162,11 +162,11 @@
         "section": "Art. 67"
       },
       "discriminant": "cac",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.health_funds",
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_contractual_bilateral_contribution_from_recorded_source"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agri_staff_pay_text.py::test_contractual_bilateral_contribution_from_recorded_source"
       ],
       "remediation": "Recheck Art. 67 when the text changes."
     },
@@ -194,11 +194,11 @@
         "section": "Art. 43 nota a verbale"
       },
       "discriminant": "agrifondo_all",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.contractual_fund_contribution",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.contractual_fund_contribution",
       "calculation": "contractual_fund_contribution",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/pension_fund/services/test_agrifondo_impiegati_agricoli.py::test_ten_euros_without_enrolment"
+        "tests/mutation/italian_payroll_engine/pension_fund/services/test_agrifondo_impiegati_agricoli.py::test_ten_euros_without_enrolment"
       ],
       "remediation": "Recheck exact values against the signed text and linked test."
     },
@@ -211,11 +211,11 @@
         "section": "Art. 50"
       },
       "discriminant": "four_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.fine_caps",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.fine_caps",
       "calculation": "disciplinary_fine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agri_staff_end_text.py::test_a_fine_stops_at_four_hours"
+        "tests/knowledge/italian_payroll_engine/termination/test_agri_staff_end_text.py::test_a_fine_stops_at_four_hours"
       ],
       "remediation": "Recheck art. 50 (PDF p. 46): a net deduction."
     },
@@ -228,11 +228,11 @@
         "section": "Art. 50"
       },
       "discriminant": "ten_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.absence_rules",
       "calculation": "disciplinary_suspension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agri_staff_end_text.py::test_an_absence_loses_a_26th"
+        "tests/knowledge/italian_payroll_engine/termination/test_agri_staff_end_text.py::test_an_absence_loses_a_26th"
       ],
       "remediation": "Recheck art. 50 (PDF p. 46): the days are an AbsenceEvent with no pay due; the limit is the firm's to check."
     },
@@ -245,11 +245,11 @@
         "section": "Art. 43"
       },
       "discriminant": "agrifondo",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.employer_funds",
       "calculation": "employer_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/pension_fund/services/test_agrifondo_impiegati_agricoli.py::test_enrolled_pays_the_rates_and_the_ten_euros"
+        "tests/mutation/italian_payroll_engine/pension_fund/services/test_agrifondo_impiegati_agricoli.py::test_enrolled_pays_the_rates_and_the_ten_euros"
       ],
       "remediation": "Recheck exact values against the signed text and linked test."
     },
@@ -262,11 +262,11 @@
         "section": "11. Aliquote, printed p. 8"
       },
       "discriminant": "enpaia_injury_all_ages",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
       "calculation": "occupational_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_month"
+        "tests/knowledge/italian_payroll_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_month"
       ],
       "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
     },
@@ -279,11 +279,11 @@
         "section": "11. Aliquote, printed p. 8"
       },
       "discriminant": "enpaia_pension_before_65",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
       "calculation": "occupational_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_month"
+        "tests/knowledge/italian_payroll_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_month"
       ],
       "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
     },
@@ -296,11 +296,11 @@
         "section": "11. Aliquote, printed p. 8"
       },
       "discriminant": "enpaia_pension_from_65",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
       "calculation": "occupational_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_age_limit"
+        "tests/knowledge/italian_payroll_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_age_limit"
       ],
       "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
     },
@@ -313,11 +313,11 @@
         "section": "11. Aliquote, printed p. 8"
       },
       "discriminant": "enpaia_surcharge_on_contributions",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
       "calculation": "occupational_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_month"
+        "tests/knowledge/italian_payroll_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_month"
       ],
       "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
     },
@@ -330,12 +330,12 @@
         "section": "11. Aliquote, printed p. 8"
       },
       "discriminant": "enpaia_tfr_fund_replaces_cost",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
       "calculation": "occupational_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_month",
-        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_tfr_cannot_go_to_a_pension_fund"
+        "tests/knowledge/italian_payroll_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_month",
+        "tests/knowledge/italian_payroll_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_tfr_cannot_go_to_a_pension_fund"
       ],
       "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
     },
@@ -352,7 +352,7 @@
       "calculation": "fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_cashier_text.py::test_cashier_receives_forty_five_only_in_regular_month"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agri_staff_cashier_text.py::test_cashier_receives_forty_five_only_in_regular_month"
       ],
       "remediation": "Art. 36: omit the cashier role for a month of absence longer than one month; the whole EUR 45.00 then stops. No proration of a monthly role allowance."
     },
@@ -380,11 +380,11 @@
         "section": "Art. 18 lett. b"
       },
       "discriminant": "quadri_function",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#levels[code=1Q].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#levels[code=1Q].fixed_allowances",
       "calculation": "fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_quadri_function_allowance_on_regular_and_extra_month"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agri_staff_pay_text.py::test_quadri_function_allowance_on_regular_and_extra_month"
       ],
       "remediation": "Recheck Art. 18 lett. b when the text changes."
     },
@@ -397,12 +397,12 @@
         "section": "Art. 35"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.additional_months",
       "calculation": "fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_divisors_and_extra_month_deadlines",
-        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_leaver_at_end_of_fourteenth_year_receives_all_twelve_twelfths"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agri_staff_pay_text.py::test_divisors_and_extra_month_deadlines",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agri_staff_pay_text.py::test_leaver_at_end_of_fourteenth_year_receives_all_twelve_twelfths"
       ],
       "remediation": "Recheck Art. 35 when the text changes."
     },
@@ -415,11 +415,11 @@
         "section": "Art. 42"
       },
       "discriminant": "fia",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.health_funds",
       "calculation": "health_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/pension_fund/services/test_agrifondo_impiegati_agricoli.py::test_the_fia_is_charged_in_january_and_june[6-260.86-50.86]"
+        "tests/mutation/italian_payroll_engine/pension_fund/services/test_agrifondo_impiegati_agricoli.py::test_the_fia_is_charged_in_january_and_june[6-260.86-50.86]"
       ],
       "remediation": "Recheck exact values against the signed text and linked test."
     },
@@ -436,7 +436,7 @@
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agri_staff_maternity_text.py::test_mandatory_maternity_top_up_reaches_full_pay"
+        "tests/knowledge/italian_payroll_engine/absence/test_agri_staff_maternity_text.py::test_mandatory_maternity_top_up_reaches_full_pay"
       ],
       "remediation": "Recheck Art. 40 lett. c when the text changes."
     },
@@ -449,11 +449,11 @@
         "section": "Art. 20"
       },
       "discriminant": "holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.time_supplements.overtime_bands",
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_holiday_night_premium"
+        "tests/knowledge/italian_payroll_engine/working_time/test_agri_staff_hours_text.py::test_holiday_night_premium"
       ],
       "remediation": "Recheck Art. 20 when the text changes."
     },
@@ -466,11 +466,11 @@
         "section": "Art. 20"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.time_supplements.overtime_bands",
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[impiegati-tecnici-agricoli-5-event4-night_work-30.26]"
+        "tests/mutation/italian_payroll_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[impiegati-tecnici-agricoli-5-event4-night_work-30.26]"
       ],
       "remediation": "Recheck exact values against the signed text and linked test."
     },
@@ -483,11 +483,11 @@
         "section": "Art. 20, PDF p. 27"
       },
       "discriminant": "premium_on_bank",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.time_supplements.overtime_bank_share",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.time_supplements.overtime_bank_share",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_bank_pays_only_the_premium"
+        "tests/knowledge/italian_payroll_engine/working_time/test_agri_staff_hours_text.py::test_bank_pays_only_the_premium"
       ],
       "remediation": "Recheck Art. 20, PDF p. 27 when the text changes."
     },
@@ -500,14 +500,14 @@
         "section": "Art. 20"
       },
       "discriminant": "holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_impiegati_agricoli_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_impiegati_agricoli_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_impiegati_agricoli_overtime_text.py::test_overtime_by_kind_of_day[night-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_impiegati_agricoli_overtime_text.py::test_overtime_by_kind_of_day[sunday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_impiegati_agricoli_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_impiegati_agricoli_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_impiegati_agricoli_overtime_text.py::test_overtime_by_kind_of_day[night-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_impiegati_agricoli_overtime_text.py::test_overtime_by_kind_of_day[sunday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -520,11 +520,11 @@
         "section": "Art. 20"
       },
       "discriminant": "weekday",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_impiegati_agricoli_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_impiegati_agricoli_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -597,11 +597,11 @@
         "section": "Art. 46"
       },
       "discriminant": "military_recall",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.insured_absence.military_recall",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.insured_absence.military_recall",
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agri_staff_recall_text.py::test_a_month_of_recall"
+        "tests/knowledge/italian_payroll_engine/absence/test_agri_staff_recall_text.py::test_a_month_of_recall"
       ],
       "remediation": "Recheck art. 46 (PDF p. 45). DECLARED READING: the indemnity of L. 653/1940, two months at the whole pay, advanced by the employer; the three months of the clause are not added to it."
     },
@@ -678,8 +678,8 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_part_time_supplementary_and_elastic_hours[elastica_aumento-None-1-8.28]",
-        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_part_time_supplementary_and_elastic_hours[elastica_collocazione-None-1-1.08]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_agri_staff_hours_text.py::test_part_time_supplementary_and_elastic_hours[elastica_aumento-None-1-8.28]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agri_staff_hours_text.py::test_part_time_supplementary_and_elastic_hours[elastica_collocazione-None-1-1.08]"
       ],
       "remediation": "Recheck Art. 11 when the text changes."
     },
@@ -692,11 +692,11 @@
         "section": "Art. 11"
       },
       "discriminant": "proportional",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules",
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_half_time_monthly_pay_is_proportional"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agri_staff_pay_text.py::test_half_time_monthly_pay_is_proportional"
       ],
       "remediation": "Recheck Art. 11 when the text changes."
     },
@@ -713,8 +713,8 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_part_time_supplementary_and_elastic_hours[supplementare-249-2-18.01]",
-        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_part_time_supplementary_and_elastic_hours[supplementare-250-4-38.89]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_agri_staff_hours_text.py::test_part_time_supplementary_and_elastic_hours[supplementare-249-2-18.01]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agri_staff_hours_text.py::test_part_time_supplementary_and_elastic_hours[supplementare-250-4-38.89]"
       ],
       "remediation": "Recheck Art. 11 when the text changes."
     },
@@ -727,11 +727,11 @@
         "section": "Art. 9"
       },
       "discriminant": "whole_month",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.probation_exit",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.probation_exit",
       "calculation": "probation",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agri_staff_end_text.py::test_an_end_in_the_probation"
+        "tests/knowledge/italian_payroll_engine/termination/test_agri_staff_end_text.py::test_an_end_in_the_probation"
       ],
       "remediation": "Recheck art. 9 (PDF p. 15): the month whole, the twelfths of ferie, 13th and 14th and the TFR, no notice."
     },
@@ -759,12 +759,12 @@
         "section": "Art. 34"
       },
       "discriminant": "biennial",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_an_apprentice_has_the_increment_of_the_level",
-        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_national_minimum_and_biennial_increment[6-1217.23-22.21]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_an_apprentice_has_the_increment_of_the_level",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agri_staff_pay_text.py::test_national_minimum_and_biennial_increment[6-1217.23-22.21]"
       ],
       "remediation": "Recheck Art. 34 when the text changes."
     },
@@ -781,7 +781,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_open_text.py::test_conventional_seniority"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agri_staff_open_text.py::test_conventional_seniority"
       ],
       "remediation": "Art. 56: state proved cumulative conventional months in NoticeIndemnityEvent (technical ceiling 1200, not a contractual limit) and an earlier recognised service date in SeniorityFact for increments; once-only credit must be checked by the caller."
     },
@@ -794,11 +794,11 @@
         "section": "Art. 39 lett. A"
       },
       "discriminant": "under_five_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agri_staff_entry_text.py::test_notice_and_sickness_thresholds"
+        "tests/knowledge/italian_payroll_engine/termination/test_agri_staff_entry_text.py::test_notice_and_sickness_thresholds"
       ],
       "remediation": "Recheck Art. 39 lett. A when the text changes."
     },
@@ -815,7 +815,7 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_sunday_national_holidays_are_a_closed_list"
+        "tests/knowledge/italian_payroll_engine/working_time/test_agri_staff_hours_text.py::test_sunday_national_holidays_are_a_closed_list"
       ],
       "remediation": "Recheck Art. 21 when the text changes."
     },
@@ -832,7 +832,7 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_open_text.py::test_former_festivities"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agri_staff_open_text.py::test_former_festivities"
       ],
       "remediation": "Art. 22: default rest (no extra pay); caller states a HolidayWorkEvent dated on a former festivity with zero supplement to elect 1/26. Movable days follow the calendar."
     },
@@ -845,11 +845,11 @@
         "section": "Art. 22"
       },
       "discriminant": "weekday",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_work_on_weekday_holiday_is_paid_in_addition_to_monthly_pay"
+        "tests/knowledge/italian_payroll_engine/working_time/test_agri_staff_hours_text.py::test_work_on_weekday_holiday_is_paid_in_addition_to_monthly_pay"
       ],
       "remediation": "Recheck Art. 22 when the text changes."
     },
@@ -862,11 +862,11 @@
         "section": "Art. 55"
       },
       "discriminant": "indemnity",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.notice",
       "calculation": "termination_death",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agri_staff_end_text.py::test_the_indemnity_without_notice[death]"
+        "tests/knowledge/italian_payroll_engine/termination/test_agri_staff_end_text.py::test_the_indemnity_without_notice[death]"
       ],
       "remediation": "Recheck art. 55 (PDF p. 50): the indemnity of the notice is due to the heirs."
     },
@@ -879,11 +879,11 @@
         "section": "Art. 51"
       },
       "discriminant": "from_2012",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_cohorts.py::test_the_hire_date_selects_the_ladder[2012_cohort]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_cohorts.py::test_the_hire_date_selects_the_ladder[2012_cohort]"
       ],
       "remediation": "Recheck exact values against the signed text and linked test."
     },
@@ -896,11 +896,11 @@
         "section": "Art. 51"
       },
       "discriminant": "from_2021",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_cohorts.py::test_the_hire_date_selects_the_ladder[2021_cohort]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_cohorts.py::test_the_hire_date_selects_the_ladder[2021_cohort]"
       ],
       "remediation": "Recheck exact values against the signed text and linked test."
     },
@@ -913,11 +913,11 @@
         "section": "Art. 53"
       },
       "discriminant": "just_cause_resignation",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agri_staff_end_text.py::test_the_indemnity_without_notice[just-cause]"
+        "tests/knowledge/italian_payroll_engine/termination/test_agri_staff_end_text.py::test_the_indemnity_without_notice[just-cause]"
       ],
       "remediation": "Recheck art. 53: the indemnity of the employer."
     },
@@ -930,11 +930,11 @@
         "section": "Art. 51"
       },
       "discriminant": "pre_2012",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_cohorts.py::test_the_hire_date_selects_the_ladder[earlier_cohort]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_cohorts.py::test_the_hire_date_selects_the_ladder[earlier_cohort]"
       ],
       "remediation": "Recheck exact values against the signed text and linked test."
     },
@@ -947,11 +947,11 @@
         "section": "Art. 51"
       },
       "discriminant": "resignation",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agri_staff_entry_text.py::test_notice_and_sickness_thresholds"
+        "tests/knowledge/italian_payroll_engine/termination/test_agri_staff_entry_text.py::test_notice_and_sickness_thresholds"
       ],
       "remediation": "Recheck Art. 51 when the text changes."
     },
@@ -964,11 +964,11 @@
         "section": "Art. 54"
       },
       "discriminant": "post_1982",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules",
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agri_staff_entry_text.py::test_tfr_accrues_after_june_1982"
+        "tests/knowledge/italian_payroll_engine/termination/test_agri_staff_entry_text.py::test_tfr_accrues_after_june_1982"
       ],
       "remediation": "Recheck Art. 54 when the text changes."
     },
@@ -981,7 +981,7 @@
         "section": "Art. 54"
       },
       "discriminant": "pre_1982",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -996,11 +996,11 @@
         "section": "Art. 35"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.additional_months",
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_divisors_and_extra_month_deadlines"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agri_staff_pay_text.py::test_divisors_and_extra_month_deadlines"
       ],
       "remediation": "Recheck Art. 35 when the text changes."
     },
@@ -1013,11 +1013,11 @@
         "section": "Art. 38"
       },
       "discriminant": "domestic",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.travel_allowance",
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_impiegati_agricoli.py::test_the_daily_allowance_outside_the_comune[italy]"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_impiegati_agricoli.py::test_the_daily_allowance_outside_the_comune[italy]"
       ],
       "remediation": "Recheck exact values against the signed text and linked test."
     },
@@ -1030,11 +1030,11 @@
         "section": "Art. 38"
       },
       "discriminant": "foreign",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.travel_allowance",
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_impiegati_agricoli.py::test_the_daily_allowance_outside_the_comune[abroad]"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_impiegati_agricoli.py::test_the_daily_allowance_outside_the_comune[abroad]"
       ],
       "remediation": "Recheck exact values against the signed text and linked test."
     },
@@ -1062,11 +1062,11 @@
         "section": "Art. 49"
       },
       "discriminant": "personal",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.absence_rules",
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agri_staff_end_text.py::test_a_month_of_leave_accrues_nothing"
+        "tests/knowledge/italian_payroll_engine/termination/test_agri_staff_end_text.py::test_a_month_of_leave_accrues_nothing"
       ],
       "remediation": "Recheck art. 49 (PDF p. 46): six months at most, an AbsenceEvent with no_pay_due and suspends_accrual; the caller states the service of the increments without it."
     },
@@ -1079,11 +1079,11 @@
         "section": "Allegato F, punto 4"
       },
       "discriminant": "dual_first_level",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#dual_apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#dual_apprenticeship",
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/apprenticeship/dual/test_rules_ccnl_tracks.py::test_agricoli_first_level_by_school_year[qualifica-2-0-0.45]"
+        "tests/mutation/italian_payroll_engine/apprenticeship/dual/test_rules_ccnl_tracks.py::test_agricoli_first_level_by_school_year[qualifica-2-0-0.45]"
       ],
       "remediation": "Recheck exact values against the signed text and linked test."
     },
@@ -1096,11 +1096,11 @@
         "section": "Allegato F, punto 5"
       },
       "discriminant": "dual_third_level",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#dual_apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#dual_apprenticeship",
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/apprenticeship/dual/test_rules_ccnl_tracks.py::test_third_level[impiegati-tecnici-agricoli-3-3-13-0-0.70]"
+        "tests/mutation/italian_payroll_engine/apprenticeship/dual/test_rules_ccnl_tracks.py::test_third_level[impiegati-tecnici-agricoli-3-3-13-0-0.70]"
       ],
       "remediation": "Recheck exact values against the signed text and linked test."
     },
@@ -1113,11 +1113,11 @@
         "section": "Allegato F, punto 4"
       },
       "discriminant": "first_level_55",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#dual_apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#dual_apprenticeship",
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_first_level_apprentice_work_and_training[qualifica-3-0.55]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_first_level_apprentice_work_and_training[qualifica-3-0.55]"
       ],
       "remediation": "Recheck Allegato F, punto 4 when the text changes."
     },
@@ -1130,11 +1130,11 @@
         "section": "Allegato F, punto 4"
       },
       "discriminant": "first_level_70",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#dual_apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#dual_apprenticeship",
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_first_level_apprentice_work_and_training[diploma-5-0.70]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_first_level_apprentice_work_and_training[diploma-5-0.70]"
       ],
       "remediation": "Recheck Allegato F, punto 4 when the text changes."
     },
@@ -1147,7 +1147,7 @@
         "section": "Art. 17"
       },
       "discriminant": "level_one",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#levels",
       "calculation": "worker_category",
       "state": "not_applicable",
       "scenarios": [],
@@ -1162,7 +1162,7 @@
         "section": "Art. 17"
       },
       "discriminant": "levels_two_to_six",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#levels",
       "calculation": "worker_category",
       "state": "not_applicable",
       "scenarios": [],
@@ -1177,11 +1177,11 @@
         "section": "Allegato E"
       },
       "discriminant": "professional_apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#apprenticeship",
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_professional_apprentice_three_periods[6-1217.23]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_professional_apprentice_three_periods[6-1217.23]"
       ],
       "remediation": "Recheck Allegato E when the text changes."
     },
@@ -1194,11 +1194,11 @@
         "section": "Allegato E"
       },
       "discriminant": "seasonal_apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#apprenticeship",
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_seasonal_apprentice_fourth_category_floor"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_seasonal_apprentice_fourth_category_floor"
       ],
       "remediation": "Recheck Allegato E when the text changes."
     },
@@ -1230,7 +1230,7 @@
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agri_staff_injury_text.py::test_enpaia_bands"
+        "tests/knowledge/italian_payroll_engine/absence/test_agri_staff_injury_text.py::test_enpaia_bands"
       ],
       "remediation": "Art. 39 B: ENPAIA 80% days 4-90 and 100% thereafter; employer bears days 1-3 and remaining 20%, advances insurer share. See declared reading in coverage.notes for tax, recovery and ratei."
     }

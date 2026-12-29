@@ -33,9 +33,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.inputs import TerminationCause, WorkerCategory
-from tests.knowledge.ccnl_engine.termination.builders import (
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.inputs import TerminationCause, WorkerCategory
+from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     decision,
     length,
@@ -231,7 +231,7 @@ def test_a_term_not_stated_is_asked() -> None:
 
 def test_the_half_table_of_the_fixed_terms() -> None:
     """1 and a half months 22 days, 3 months 1 and a half, 4 months 2."""
-    from ccnl_engine.catalog.loaders import load_ccnl  # noqa: PLC0415
+    from italian_payroll_engine.catalog.loaders import load_ccnl  # noqa: PLC0415
 
     work = load_ccnl(_ID).work_rules
     assert work is not None

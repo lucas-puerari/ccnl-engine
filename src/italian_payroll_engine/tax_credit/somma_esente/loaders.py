@@ -6,9 +6,9 @@ from functools import cache
 
 from pydantic import ValidationError
 
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.sector.raw.loaders import _as_ruleset, read_year_json
-from ccnl_engine.tax_credit.models import SommaEsenteRules
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.sector.raw.loaders import _as_ruleset, read_year_json
+from italian_payroll_engine.tax_credit.models import SommaEsenteRules
 
 
 @cache

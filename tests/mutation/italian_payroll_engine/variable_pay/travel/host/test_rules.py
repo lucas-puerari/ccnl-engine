@@ -8,13 +8,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.variable_pay.travel.host.rules import host_supplement
-from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from ccnl_engine.variable_pay.travel.terms import TravelTerms
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.variable_pay.travel.host.rules import host_supplement
+from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 _REMEDY = "Pay the indennità territoriale temporanea as an event of its own."
 _AWAY = TravelAllowanceEvent(

@@ -7,7 +7,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.leave.permit.seniority.rules import SeniorityHours, seniority_hours
+from italian_payroll_engine.leave.permit.seniority.rules import (
+    SeniorityHours,
+    seniority_hours,
+)
 
 _FROM, _UNTIL = date(2027, 1, 1), date(2029, 1, 1)
 _TIERS = (

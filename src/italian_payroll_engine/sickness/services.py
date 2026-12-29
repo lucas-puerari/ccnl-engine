@@ -2,7 +2,7 @@
 
 Only the run that posts the monthly pay of its month pays sick days: a
 regular run, or a termination run when the regular run of its month is not
-closed (:mod:`~ccnl_engine.compensation.proration.services`).  An
+closed (:mod:`~italian_payroll_engine.compensation.proration.services`).  An
 adjustment or extra-month run posts no monthly pay, so an episode passed
 to it is rejected and no day is counted twice.
 
@@ -20,48 +20,52 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.compensation.hourly.absence.rules import contract_week
-from ccnl_engine.compensation.proration.rules import month_working_days
-from ccnl_engine.compensation.sunday_holiday.absence.rules import worked_sundays
-from ccnl_engine.contribution.rate.rules import resolve_rates
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.fund.solidarity.coverage import covered_fund
-from ccnl_engine.fund.solidarity.services import owed_rates
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.sickness.cumulation.worker import worker_of
-from ccnl_engine.sickness.day.models import SickPayRules
-from ccnl_engine.sickness.event.rules import on_event_base
-from ccnl_engine.sickness.fund.rules import fund_rules
-from ccnl_engine.sickness.holiday.category.rules import category_holidays
-from ccnl_engine.sickness.holiday.rules import covered_holidays
-from ccnl_engine.sickness.indemnity.services import (
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.compensation.hourly.absence.rules import contract_week
+from italian_payroll_engine.compensation.proration.rules import month_working_days
+from italian_payroll_engine.compensation.sunday_holiday.absence.rules import (
+    worked_sundays,
+)
+from italian_payroll_engine.contribution.rate.rules import resolve_rates
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.fund.solidarity.coverage import covered_fund
+from italian_payroll_engine.fund.solidarity.services import owed_rates
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.sickness.cumulation.worker import worker_of
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.event.rules import on_event_base
+from italian_payroll_engine.sickness.fund.rules import fund_rules
+from italian_payroll_engine.sickness.holiday.category.rules import category_holidays
+from italian_payroll_engine.sickness.holiday.rules import covered_holidays
+from italian_payroll_engine.sickness.indemnity.services import (
     daily_base,
     fixed_term_rule,
     inps_cover,
     inps_rates,
     inps_rule,
 )
-from ccnl_engine.sickness.models import SicknessHistory
-from ccnl_engine.sickness.notice.rules import notice_due
-from ccnl_engine.sickness.owed.rules import pay_share
-from ccnl_engine.sickness.seasonal.rules import paid_by_inps
-from ccnl_engine.sickness.short.rules import applied_rules
-from ccnl_engine.sickness.term.pattern.rules import with_days_off
-from ccnl_engine.sickness.term.rules import DailyQuota, SicknessTerms
-from ccnl_engine.sickness.variant.rules import section_unstated
-from ccnl_engine.sickness.wage.rules import derived_wages
-from ccnl_engine.variable_pay.piecework.average.services import piecework_by_day
-from ccnl_engine.variable_pay.reflection.services import (
+from italian_payroll_engine.sickness.models import SicknessHistory
+from italian_payroll_engine.sickness.notice.rules import notice_due
+from italian_payroll_engine.sickness.owed.rules import pay_share
+from italian_payroll_engine.sickness.seasonal.rules import paid_by_inps
+from italian_payroll_engine.sickness.short.rules import applied_rules
+from italian_payroll_engine.sickness.term.pattern.rules import with_days_off
+from italian_payroll_engine.sickness.term.rules import DailyQuota, SicknessTerms
+from italian_payroll_engine.sickness.variant.rules import section_unstated
+from italian_payroll_engine.sickness.wage.rules import derived_wages
+from italian_payroll_engine.variable_pay.piecework.average.services import (
+    piecework_by_day,
+)
+from italian_payroll_engine.variable_pay.reflection.services import (
     run_pay_share,
     run_shift_average,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.capability.rule.services import Rule
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.capability.rule.services import Rule
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 __all__ = ["sickness_rules", "sickness_terms"]
 

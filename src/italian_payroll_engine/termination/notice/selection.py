@@ -4,36 +4,40 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.event.handlers import EventEffect
-from ccnl_engine.termination.death.rules import death_service_shortfall
-from ccnl_engine.termination.notice.apprentice.rules import apprentice_end_period
-from ccnl_engine.termination.notice.deferral.rules import deferred
-from ccnl_engine.termination.notice.fixed_term.rules import held_to_term
-from ccnl_engine.termination.notice.ownership.rules import after_ownership_change
-from ccnl_engine.termination.notice.protection.rules import (
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.event.handlers import EventEffect
+from italian_payroll_engine.termination.death.rules import death_service_shortfall
+from italian_payroll_engine.termination.notice.apprentice.rules import (
+    apprentice_end_period,
+)
+from italian_payroll_engine.termination.notice.deferral.rules import deferred
+from italian_payroll_engine.termination.notice.fixed_term.rules import held_to_term
+from italian_payroll_engine.termination.notice.ownership.rules import (
+    after_ownership_change,
+)
+from italian_payroll_engine.termination.notice.protection.rules import (
     after_maternity,
     probation_period,
     probation_role_unknown,
 )
-from ccnl_engine.termination.notice.service.rules import service_band
-from ccnl_engine.termination.notice.training.rules import by_role
-from ccnl_engine.termination.notice.workdays import period_of
-from ccnl_engine.types import present
+from italian_payroll_engine.termination.notice.service.rules import service_band
+from italian_payroll_engine.termination.notice.training.rules import by_role
+from italian_payroll_engine.termination.notice.workdays import period_of
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.termination.notice.band.models import NoticeBand
-    from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
-    from ccnl_engine.termination.notice.models import NoticeRules
-    from ccnl_engine.termination.notice.rules import NoticePeriod
-    from ccnl_engine.termination.notice.services import NoticeTerms
+    from italian_payroll_engine.termination.notice.band.models import NoticeBand
+    from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
+    from italian_payroll_engine.termination.notice.models import NoticeRules
+    from italian_payroll_engine.termination.notice.rules import NoticePeriod
+    from italian_payroll_engine.termination.notice.services import NoticeTerms
 
 __all__ = [
     "NOTICE",

@@ -9,42 +9,42 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.balance.cash.account.models import EarningsYtd
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.competence.models import EmploymentAccrualState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.calendar.models import WorkCalendar
-from ccnl_engine.calendar.payment.models import PaymentId
-from ccnl_engine.calendar.schedule.models import PayrollRunCount
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.period.repositories import (
+from italian_payroll_engine.balance.cash.account.models import EarningsYtd
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.calendar.models import WorkCalendar
+from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.calendar.schedule.models import PayrollRunCount
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.period.repositories import (
     BundledKnowledgeRepository,
 )
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.models import PayrollRun
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.withholding.plan.services import (
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.withholding.plan.services import (
     resolve_withholding_schedule,
     slot_share,
     upcoming_recurring_gross,
 )
-from tests.integration.ccnl_engine.withholding.builders import (
+from tests.integration.italian_payroll_engine.withholding.builders import (
     calendar_schedule,
     paid_before,
     paid_on_day,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.withholding.schedule.models import (
+    from italian_payroll_engine.withholding.schedule.models import (
         WithholdingSchedule,
     )
 

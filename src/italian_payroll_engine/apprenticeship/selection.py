@@ -4,15 +4,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.apprenticeship.area import of_area
-from ccnl_engine.errors import MissingRequiredFactError, OutOfScopeError
+from italian_payroll_engine.apprenticeship.area import of_area
+from italian_payroll_engine.errors import MissingRequiredFactError, OutOfScopeError
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.apprenticeship.models import ApprenticeshipTrack
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.employment.inputs import Apprentice
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.apprenticeship.models import ApprenticeshipTrack
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.employment.inputs import Apprentice
 
 __all__ = ["of_contract", "select_track"]
 

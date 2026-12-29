@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 
 def test_the_groups_of_the_owners_of_buildings() -> None:

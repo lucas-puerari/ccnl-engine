@@ -6,8 +6,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.contribution.base.models import InpsBaseYtd
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.contribution.base.models import InpsBaseYtd
+from italian_payroll_engine.errors import InvalidInputError
 
 
 def test_total_counts_every_employment_and_runs_add_to_own() -> None:

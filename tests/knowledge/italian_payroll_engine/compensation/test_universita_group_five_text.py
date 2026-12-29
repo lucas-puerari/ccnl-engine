@@ -5,20 +5,20 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.events import BonusEvent
-from ccnl_engine.inputs import IndividualElement, WorkerCategory
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.period.services import (
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.events import BonusEvent
+from italian_payroll_engine.inputs import IndividualElement, WorkerCategory
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
-from tests.knowledge.ccnl_engine.employment.builders import march_run
+from italian_payroll_engine.run.types import PeriodId
+from tests.knowledge.italian_payroll_engine.employment.builders import march_run
 
 pytestmark = pytest.mark.census("universita-aran")
 _ID = "universita-aran"

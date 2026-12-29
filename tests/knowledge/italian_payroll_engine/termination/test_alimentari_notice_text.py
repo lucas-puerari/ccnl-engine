@@ -14,8 +14,8 @@ Every cell of the tables, read through the bundle bands:
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import TerminationCause, WorkerCategory
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import TerminationCause, WorkerCategory
 
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
 _IMPIEGATI = (

@@ -9,15 +9,15 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.period.services import bundled_repository
-from ccnl_engine.sickness.day.annual import JobState
-from ccnl_engine.sickness.issue.restart.rules import restart_issues
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.period.services import bundled_repository
+from italian_payroll_engine.sickness.day.annual import JobState
+from italian_payroll_engine.sickness.issue.restart.rules import restart_issues
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.day.models import SickPayRules
-    from ccnl_engine.sickness.pay.handlers import EpisodePay
+    from italian_payroll_engine.sickness.day.models import SickPayRules
+    from italian_payroll_engine.sickness.pay.handlers import EpisodePay
 
 _EPISODE = SicknessEpisode("a", date(2025, 5, 1), date(2026, 3, 31))
 _CONDITION = (

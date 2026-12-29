@@ -10,7 +10,7 @@ nothing: 17 x 2.73 = 46.41.
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -19,14 +19,17 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.presence.rules import add_daily_presence, ferie_day_rate
-from ccnl_engine.inputs import EmploymentPeriod, Permanent, WorkerCategory
-from ccnl_engine.leave.inputs import LeaveTakenEvent
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.period.results import PeriodResult
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.presence.rules import (
+    add_daily_presence,
+    ferie_day_rate,
+)
+from italian_payroll_engine.inputs import EmploymentPeriod, Permanent, WorkerCategory
+from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.period.results import PeriodResult
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 _ENGINE = PayrollEngine.bundled()
 _ROLES = frozenset({"rotating_shift_h16_h24", "airport_over_20km"})

@@ -26,24 +26,28 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.handlers import _decision, _span
-from ccnl_engine.absence.insured.issue.rules import no_quota
-from ccnl_engine.absence.insured.posting.services import post_lines
-from ccnl_engine.absence.insured.recall.inputs import FEATURE
-from ccnl_engine.absence.insured.recall.rules import paid_directly
-from ccnl_engine.absence.insured.rules import InsuredPay
-from ccnl_engine.absence.payer.rules import day_cover
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.event.handlers import EventEffect
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.sickness.window.rules import months_after
+from italian_payroll_engine.absence.insured.handlers import _decision, _span
+from italian_payroll_engine.absence.insured.issue.rules import no_quota
+from italian_payroll_engine.absence.insured.posting.services import post_lines
+from italian_payroll_engine.absence.insured.recall.inputs import FEATURE
+from italian_payroll_engine.absence.insured.recall.rules import paid_directly
+from italian_payroll_engine.absence.insured.rules import InsuredPay
+from italian_payroll_engine.absence.payer.rules import day_cover
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.event.handlers import EventEffect
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.sickness.window.rules import months_after
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.insured.recall.inputs import MilitaryRecallEvent
-    from ccnl_engine.absence.insured.rules import MonthPay
-    from ccnl_engine.event.handlers import _EventHandlerCtx
+    from italian_payroll_engine.absence.insured.recall.inputs import MilitaryRecallEvent
+    from italian_payroll_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.event.handlers import _EventHandlerCtx
 
 __all__ = [
     "MILITARY_PAY_UNKNOWN",

@@ -13,11 +13,11 @@ from types import SimpleNamespace
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.extra_month.settlement.services import ExtraMonthSettlement
-from ccnl_engine.fund.health.models import ContractualFund
-from ccnl_engine.fund.health.services import _element
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.extra_month.settlement.services import ExtraMonthSettlement
+from italian_payroll_engine.fund.health.models import ContractualFund
+from italian_payroll_engine.fund.health.services import _element
+from italian_payroll_engine.run.models import RunKind
 
 _FUND = next(
     f

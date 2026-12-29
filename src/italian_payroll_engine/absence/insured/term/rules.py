@@ -7,17 +7,17 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.probation.rules import law_alone
+from italian_payroll_engine.absence.insured.probation.rules import law_alone
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.injury_models import (
+    from italian_payroll_engine.absence.insured.injury_models import (
         InjuryIntegrationBand,
         InjuryRules,
     )
-    from ccnl_engine.absence.insured.rules import MonthPay
-    from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.absence.insured.term.models import FixedTermInjury
-    from ccnl_engine.agreement.models import CCNL
+    from italian_payroll_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.absence.insured.term.models import FixedTermInjury
+    from italian_payroll_engine.agreement.models import CCNL
 
 __all__ = ["first_day", "fixed_term_rules", "hourly_percentages", "with_percentages"]
 

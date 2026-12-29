@@ -9,22 +9,24 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.balance.competence.models import EmploymentAccrualState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.events import AbsenceEvent, WorkInjuryEvent
-from ccnl_engine.extra_month.liquidation.services import (
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.events import AbsenceEvent, WorkInjuryEvent
+from italian_payroll_engine.extra_month.liquidation.services import (
     run_settlements,
     settlement_issues,
 )
-from ccnl_engine.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.run.models import PayrollRun
-from tests.mutation.ccnl_engine.extra_month.liquidation.test_services import _request
+from italian_payroll_engine.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.run.models import PayrollRun
+from tests.mutation.italian_payroll_engine.extra_month.liquidation.test_services import (  # noqa: E501
+    _request,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.extra_month.models import ExtraMonthAccrual
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _DOMESTIC = "lavoro-domestico-convivente"
 _COMMERCIO = "commercio-confcommercio"

@@ -1,8 +1,8 @@
 """Reading back a tagged JSON tree through the constructors of a registry.
 
-:func:`read_tree` reads a tree :func:`~ccnl_engine.codec.serializers.encode`
+:func:`read_tree` reads a tree :func:`~italian_payroll_engine.codec.serializers.encode`
 wrote, building each node with its constructor so every invariant is checked
-again, and collects one :class:`~ccnl_engine.errors.InvalidInputError` per
+again, and collects one :class:`~italian_payroll_engine.errors.InvalidInputError` per
 rejected node with the path of the node.
 """
 
@@ -16,7 +16,7 @@ from enum import Enum
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Any
 
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping

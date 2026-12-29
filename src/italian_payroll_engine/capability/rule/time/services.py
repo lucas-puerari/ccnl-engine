@@ -4,33 +4,33 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.policies import RULE_PATH as ABSENCE_RULE_PATH
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.absence.policies import RULE_PATH as ABSENCE_RULE_PATH
+from italian_payroll_engine.event.facade import (
     AbsenceEvent,
     HolidayWorkEvent,
     NightShiftEvent,
     OvertimeEvent,
     ShiftWorkEvent,
 )
-from ccnl_engine.working_time.category.services import (
+from italian_payroll_engine.working_time.category.services import (
     premium_terms,
     resolve_worked_event,
 )
-from ccnl_engine.working_time.hourly.policies import BASE_PATH
-from ccnl_engine.working_time.hourly.services import hourly_terms
-from ccnl_engine.working_time.overtime.policies import (
+from italian_payroll_engine.working_time.hourly.policies import BASE_PATH
+from italian_payroll_engine.working_time.hourly.services import hourly_terms
+from italian_payroll_engine.working_time.overtime.policies import (
     CCNLOvertimeBands,
     resolve_overtime_rate,
 )
-from ccnl_engine.working_time.services import HOURLY_RATE_DERIVED
-from ccnl_engine.working_time.supplement.policies import (
+from italian_payroll_engine.working_time.services import HOURLY_RATE_DERIVED
+from italian_payroll_engine.working_time.supplement.policies import (
     resolve_supplement,
     supplement_rule,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.capability.rule.services import Rule
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.capability.rule.services import Rule
+    from italian_payroll_engine.period.context.services import RunContext
 
 
 def _overtime_rules(ctx: RunContext) -> tuple[Rule, ...]:

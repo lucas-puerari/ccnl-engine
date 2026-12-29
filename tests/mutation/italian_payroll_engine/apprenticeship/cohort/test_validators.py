@@ -6,10 +6,10 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.apprenticeship.cohort.validators import require_cohort
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.inputs import Apprentice
+from italian_payroll_engine.apprenticeship.cohort.validators import require_cohort
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.inputs import Apprentice
 
 pytestmark = pytest.mark.census("edilizia-pmi-confapi-aniem")
 

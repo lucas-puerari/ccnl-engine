@@ -23,8 +23,17 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import HolidayWorkEvent, NightShiftEvent, OvertimeEvent
-from tests.knowledge.ccnl_engine.turismo_cases import MAIN, SMALL, amount, run
+from italian_payroll_engine.events import (
+    HolidayWorkEvent,
+    NightShiftEvent,
+    OvertimeEvent,
+)
+from tests.knowledge.italian_payroll_engine.turismo_cases import (
+    MAIN,
+    SMALL,
+    amount,
+    run,
+)
 
 _OPEN_AIR = {"subsector": "aria_aperta"}
 _NIGHT_ROLE = {"roles": frozenset({"qualifica_notturna"})}

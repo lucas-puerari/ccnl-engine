@@ -14,20 +14,23 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.employment.inputs import FixedTerm, Permanent
-from ccnl_engine.severance.settlement.models import (
+from italian_payroll_engine.employment.inputs import FixedTerm, Permanent
+from italian_payroll_engine.severance.settlement.models import (
     TfrFixedTermDeduction,
     TfrReferenceIncome,
     TfrSeparateTaxation,
     TfrServicePeriod,
     TfrSettlementRules,
 )
-from ccnl_engine.severance.settlement.services import average_rate, months_of_service
-from ccnl_engine.severance.settlement.tax.rules import fixed_term_deduction
-from ccnl_engine.types import Bracket
+from italian_payroll_engine.severance.settlement.services import (
+    average_rate,
+    months_of_service,
+)
+from italian_payroll_engine.severance.settlement.tax.rules import fixed_term_deduction
+from italian_payroll_engine.types import Bracket
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _RULES = TfrSettlementRules(
     year=2026,

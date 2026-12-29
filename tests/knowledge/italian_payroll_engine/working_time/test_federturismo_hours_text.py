@@ -37,17 +37,22 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.compensation.individual.inputs import IndividualElement
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.events import (
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.events import (
     AbsenceEvent,
     HolidayWorkEvent,
     OvertimeEvent,
     OvertimeKind,
 )
-from ccnl_engine.inputs import FixedTerm, NaspiExclusion, Weekday, WeeklyHours
-from ccnl_engine.ledger.models import AccountKind
-from tests.knowledge.ccnl_engine.federturismo_cases import amount, items, run
+from italian_payroll_engine.inputs import (
+    FixedTerm,
+    NaspiExclusion,
+    Weekday,
+    WeeklyHours,
+)
+from italian_payroll_engine.ledger.models import AccountKind
+from tests.knowledge.italian_payroll_engine.federturismo_cases import amount, items, run
 
 pytestmark = pytest.mark.census("industria-turistica-federturismo")
 

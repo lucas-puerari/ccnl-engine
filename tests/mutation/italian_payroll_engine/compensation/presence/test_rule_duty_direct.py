@@ -5,14 +5,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import (
+from italian_payroll_engine.agreement.validity.rules import (
     SalaryGapKind,
     TimeSeries,
     ValidityPeriod,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.presence.models import DailyPresenceAllowance
-from ccnl_engine.compensation.presence.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.presence.models import DailyPresenceAllowance
+from italian_payroll_engine.compensation.presence.rules import (
     _duty_share,
     _eligible,
     _paid_fraction,

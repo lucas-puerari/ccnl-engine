@@ -17,19 +17,19 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.events import (
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.events import (
     AbsentTeammateEvent,
     NightShiftEvent,
     OvertimeEvent,
     PieceworkEvent,
 )
-from ccnl_engine.inputs import Apprentice
-from ccnl_engine.ledger.models import AccountKind
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid, run
+from italian_payroll_engine.inputs import Apprentice
+from italian_payroll_engine.ledger.models import AccountKind
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid, run
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = pytest.mark.census("metalmeccanico-federmeccanica")
 

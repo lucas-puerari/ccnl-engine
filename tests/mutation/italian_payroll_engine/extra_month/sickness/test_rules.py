@@ -13,13 +13,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import SicknessEpisode, WorkInjuryEvent
-from ccnl_engine.extra_month.qualification.services import non_accruing_days
-from ccnl_engine.extra_month.sickness.rules import late_sickness_days
-from ccnl_engine.inputs import SeniorityFact, SenioritySource, WorkPattern
-from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-from ccnl_engine.types import present
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import SicknessEpisode, WorkInjuryEvent
+from italian_payroll_engine.extra_month.qualification.services import non_accruing_days
+from italian_payroll_engine.extra_month.sickness.rules import late_sickness_days
+from italian_payroll_engine.inputs import SeniorityFact, SenioritySource, WorkPattern
+from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.types import present
 
 _DOMESTIC = load_ccnl("lavoro-domestico-convivente")
 _WORK = present(_DOMESTIC.work_rules)

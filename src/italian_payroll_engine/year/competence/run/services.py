@@ -5,38 +5,41 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.named.rules import with_named_leaves
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.calendar.schedule.models import PayrollSchedule
-from ccnl_engine.employment.category.models import parse_worker_category
-from ccnl_engine.employment.change.services import hours_ratio, month_segments
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.balance.models import window_days
-from ccnl_engine.extra_month.balance.rules import with_weighted_balance
-from ccnl_engine.extra_month.days import PlanAccrualDays
-from ccnl_engine.extra_month.leave_share import (
+from italian_payroll_engine.absence.named.rules import with_named_leaves
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.calendar.schedule.models import PayrollSchedule
+from italian_payroll_engine.employment.category.models import parse_worker_category
+from italian_payroll_engine.employment.change.services import (
+    hours_ratio,
+    month_segments,
+)
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.balance.models import window_days
+from italian_payroll_engine.extra_month.balance.rules import with_weighted_balance
+from italian_payroll_engine.extra_month.days import PlanAccrualDays
+from italian_payroll_engine.extra_month.leave_share import (
     LeaveShare,
     leave_share,
 )
-from ccnl_engine.extra_month.models import (
+from italian_payroll_engine.extra_month.models import (
     DEFAULT_MONTH_ACCRUAL_RULE,
     ExtraMonthAccrual,
     MonthAccrualRule,
 )
-from ccnl_engine.extra_month.monthly.services import year_ratei
-from ccnl_engine.extra_month.parental.services import kind_non_accruing
-from ccnl_engine.extra_month.qualification.services import (
+from italian_payroll_engine.extra_month.monthly.services import year_ratei
+from italian_payroll_engine.extra_month.parental.services import kind_non_accruing
+from italian_payroll_engine.extra_month.qualification.services import (
     non_accruing_days,
     termination_settlements,
 )
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.period.inputs import PeriodInput
-from ccnl_engine.period.request.opening_state import with_other_employers
-from ccnl_engine.sickness.cumulation.worker import worker_facts
-from ccnl_engine.sickness.variant.rules import with_sickness_variant
-from ccnl_engine.year.competence.run.accrual.rules import plan_unpaid_days
-from ccnl_engine.year.competence.run.accrual.services import PlanRatei
-from ccnl_engine.year.competence.run.validators import (
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.period.inputs import PeriodInput
+from italian_payroll_engine.period.request.opening_state import with_other_employers
+from italian_payroll_engine.sickness.cumulation.worker import worker_facts
+from italian_payroll_engine.sickness.variant.rules import with_sickness_variant
+from italian_payroll_engine.year.competence.run.accrual.rules import plan_unpaid_days
+from italian_payroll_engine.year.competence.run.accrual.services import PlanRatei
+from italian_payroll_engine.year.competence.run.validators import (
     reject_facts_of_unpaid_runs,
     reject_unknown_runs,
 )
@@ -45,19 +48,19 @@ if TYPE_CHECKING:
     from datetime import date
     from decimal import Decimal
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.calendar.models import WorkCalendar
-    from ccnl_engine.calendar.payment.models import PaymentId
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.extra_month.parental.models import ParentalLeaveAccrual
-    from ccnl_engine.extra_month.parental.services import KindDays
-    from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
-    from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.run.models import PayrollRun, PayrollRunId
-    from ccnl_engine.withholding.schedule.models import WithholdingSchedule
-    from ccnl_engine.year.competence.inputs import CompetenceYearPlan
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.calendar.models import WorkCalendar
+    from italian_payroll_engine.calendar.payment.models import PaymentId
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.extra_month.parental.models import ParentalLeaveAccrual
+    from italian_payroll_engine.extra_month.parental.services import KindDays
+    from italian_payroll_engine.extra_month.schedule.models import ExtraMonthSchedule
+    from italian_payroll_engine.irpef.other_income.inputs import CurrentYearTaxFacts
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.run.models import PayrollRun, PayrollRunId
+    from italian_payroll_engine.withholding.schedule.models import WithholdingSchedule
+    from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
 
 
 def select_runs(

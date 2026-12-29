@@ -10,14 +10,14 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.policies import resolve_absence
-from ccnl_engine.absence.unit.rules import DAILY_DIVISORS
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.working_time.hourly.components import in_kind
+from italian_payroll_engine.absence.policies import resolve_absence
+from italian_payroll_engine.absence.unit.rules import DAILY_DIVISORS
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.working_time.hourly.components import in_kind
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.inputs import AbsenceEvent
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.absence.inputs import AbsenceEvent
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = ["tfr_beside_deduction"]
 

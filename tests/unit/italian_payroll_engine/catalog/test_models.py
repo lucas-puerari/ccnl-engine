@@ -4,12 +4,14 @@ from __future__ import annotations
 
 from datetime import date
 
-from ccnl_engine.agreement.facade import CCNLVerification
-from ccnl_engine.catalog.models import ccnl_axes, ccnl_ruleset_assurance
-from ccnl_engine.provenance.ruleset.assurance.models import RulesetKind
-from ccnl_engine.provenance.ruleset.models import RulesetReadiness
-from tests.unit.ccnl_engine.builders import make_minimal_ccnl
-from tests.unit.ccnl_engine.provenance.ruleset.builders import ruleset_identity
+from italian_payroll_engine.agreement.facade import CCNLVerification
+from italian_payroll_engine.catalog.models import ccnl_axes, ccnl_ruleset_assurance
+from italian_payroll_engine.provenance.ruleset.assurance.models import RulesetKind
+from italian_payroll_engine.provenance.ruleset.models import RulesetReadiness
+from tests.unit.italian_payroll_engine.builders import make_minimal_ccnl
+from tests.unit.italian_payroll_engine.provenance.ruleset.builders import (
+    ruleset_identity,
+)
 
 
 def test_readiness_and_review_date_come_from_the_verification() -> None:

@@ -17,7 +17,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -26,9 +26,9 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodResult,
 )
-from ccnl_engine.employment.spell.models import EmploymentSpell
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import (
+from italian_payroll_engine.employment.spell.models import EmploymentSpell
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import (
     CurrentYearTaxFacts,
     EmploymentPeriod,
     EmploymentSector,
@@ -41,7 +41,7 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.irpef.prior.inputs import PriorEmployerIncome
+from italian_payroll_engine.irpef.prior.inputs import PriorEmployerIncome
 
 _HIRED = date(2026, 4, 1)
 _ENGINE = PayrollEngine.bundled()

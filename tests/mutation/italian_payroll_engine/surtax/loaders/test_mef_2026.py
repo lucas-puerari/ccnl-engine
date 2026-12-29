@@ -17,14 +17,14 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
-from ccnl_engine.surtax.jurisdiction.types import REGION_CODES
-from ccnl_engine.surtax.loaders import load_surtax_rules
-from ccnl_engine.surtax.stage.rules import compute_surtax
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
+from italian_payroll_engine.surtax.jurisdiction.types import REGION_CODES
+from italian_payroll_engine.surtax.loaders import load_surtax_rules
+from italian_payroll_engine.surtax.stage.rules import compute_surtax
 
 if TYPE_CHECKING:
-    from ccnl_engine.surtax.models import SurtaxRules
+    from italian_payroll_engine.surtax.models import SurtaxRules
 
 _D = Decimal
 _MEF_REGIONAL = (

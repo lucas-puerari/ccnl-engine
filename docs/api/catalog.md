@@ -1,4 +1,4 @@
-# `ccnl_engine.catalog`
+# `italian_payroll_engine.catalog`
 
 Consulta il catalogo prima di eseguire un calcolo. Trovi i contratti nel bundle, i loro livelli e stato di verifica, l'identità degli insiemi di regole e il catalogo delle funzioni. Vedi [Trova un CCNL e i suoi livelli](../examples.md#find-a-ccnl-and-its-levels).
 
@@ -7,7 +7,7 @@ Consulta il catalogo prima di eseguire un calcolo. Trovi i contratti nel bundle,
 Chiama `engine.list_contracts()` per avere un `ContractSummary` per ogni CCNL del repository: `ccnl_id`, `name`, `cnel_code`, `family`, `readiness`, `validity`. Con `engine.inspect_ruleset(ccnl_id)` ottieni il `RulesetAssurance` di un CCNL, cercato per slug o codice CNEL. È lo stesso valore che trovi in `result.rulesets`.
 
 ```python
-from ccnl_engine import PayrollEngine
+from italian_payroll_engine import PayrollEngine
 
 engine = PayrollEngine.bundled(mode="operational")
 ruleset = engine.inspect_ruleset("commercio-confcommercio")
@@ -27,10 +27,10 @@ if not ruleset.is_verified:
 
 `ContractSummary.validity` è la `ValidityWindow` in cui ogni regola del CCNL nel bundle ha un valore: tabelle retributive, parametri e regole di lavoro. Include `first_day` e `last_day`, entrambi inclusi; `last_day` vale `None` se non c'è una scadenza. Un mese compreso non genera `MissingRuleError`. Fuori dalla finestra, l'errore compare quando il calcolo legge una regola non valida alla data richiesta.
 
-Quattro CCNL hanno tabelle retributive del 2026 che partono dopo gennaio: `anas` dal 1 marzo, `igiene-ambientale-utilitalia` dal 1 febbraio, `lavanderie-industriali-assosistema` dal 1 maggio e `metalmeccanico-confimi-pmi` dal 1 giugno. Per loro, un anno di competenza o fiscale che parte da gennaio è parziale. Vedi [Risultati](ccnl_engine.md#results).
+Quattro CCNL hanno tabelle retributive del 2026 che partono dopo gennaio: `anas` dal 1 marzo, `igiene-ambientale-utilitalia` dal 1 febbraio, `lavanderie-industriali-assosistema` dal 1 maggio e `metalmeccanico-confimi-pmi` dal 1 giugno. Per loro, un anno di competenza o fiscale che parte da gennaio è parziale. Vedi [Risultati](italian_payroll_engine.md#results).
 
 ```python
-from ccnl_engine import PayrollEngine
+from italian_payroll_engine import PayrollEngine
 
 engine = PayrollEngine.bundled()
 (anas,) = (c for c in engine.list_contracts() if c.ccnl_id == "anas")
@@ -44,8 +44,8 @@ Ogni CCNL indica in `meta.family` l'identificativo di una famiglia nel catalogo 
 Filtra con `engine.list_contracts(family=...)` o `search_ccnls(query, family=...)`, sia nel bundle sia in un repository personalizzato. Un identificativo assente dal catalogo genera `InvalidInputError`.
 
 ```python
-from ccnl_engine import PayrollEngine
-from ccnl_engine.catalog import list_families
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.catalog import list_families
 
 engine = PayrollEngine.bundled()
 for family in list_families():
@@ -53,41 +53,41 @@ for family in list_families():
 engine.list_contracts(family="edilizia")  # the five construction CCNLs
 ```
 
-::: ccnl_engine.catalog.ContractFamily
+::: italian_payroll_engine.catalog.ContractFamily
 
-::: ccnl_engine.catalog.FamilyAssignment
+::: italian_payroll_engine.catalog.FamilyAssignment
 
-::: ccnl_engine.catalog.list_families
+::: italian_payroll_engine.catalog.list_families
 
-::: ccnl_engine.catalog.CapabilityCatalog
+::: italian_payroll_engine.catalog.CapabilityCatalog
 
-::: ccnl_engine.catalog.CapabilityEntry
+::: italian_payroll_engine.catalog.CapabilityEntry
 
-::: ccnl_engine.catalog.CapabilityImplementation
+::: italian_payroll_engine.catalog.CapabilityImplementation
 
-::: ccnl_engine.catalog.CcnlId
+::: italian_payroll_engine.catalog.CcnlId
 
-::: ccnl_engine.catalog.ContractSummary
+::: italian_payroll_engine.catalog.ContractSummary
 
-::: ccnl_engine.catalog.LevelSummary
+::: italian_payroll_engine.catalog.LevelSummary
 
-::: ccnl_engine.catalog.RulesetAssurance
+::: italian_payroll_engine.catalog.RulesetAssurance
 
-::: ccnl_engine.catalog.AssuranceAxes
+::: italian_payroll_engine.catalog.AssuranceAxes
 
-::: ccnl_engine.catalog.RulesetIdentity
+::: italian_payroll_engine.catalog.RulesetIdentity
 
-::: ccnl_engine.catalog.RulesetKind
+::: italian_payroll_engine.catalog.RulesetKind
 
-::: ccnl_engine.catalog.RulesetReadiness
+::: italian_payroll_engine.catalog.RulesetReadiness
 
-::: ccnl_engine.catalog.ValidityWindow
+::: italian_payroll_engine.catalog.ValidityWindow
 
-::: ccnl_engine.catalog.get_ccnl
+::: italian_payroll_engine.catalog.get_ccnl
 
-::: ccnl_engine.catalog.search_ccnls
+::: italian_payroll_engine.catalog.search_ccnls
 
-::: ccnl_engine.catalog.supported_tax_years
+::: italian_payroll_engine.catalog.supported_tax_years
 
 ## Luoghi e fonti { #places-and-sources }
 
@@ -101,10 +101,10 @@ engine.list_contracts(family="edilizia")  # the five construction CCNLs
 | `LevelSummary.valid_until` | Primo giorno in cui il livello non è più accettato | Per verificare la scadenza |
 | `list_levels(ccnl_id, period=...)` | Livelli ammessi nel periodo di competenza | Per scegliere il livello |
 
-::: ccnl_engine.catalog.regions
+::: italian_payroll_engine.catalog.regions
 
-::: ccnl_engine.catalog.municipalities
+::: italian_payroll_engine.catalog.municipalities
 
-::: ccnl_engine.catalog.Jurisdiction
+::: italian_payroll_engine.catalog.Jurisdiction
 
-::: ccnl_engine.catalog.SourceDocument
+::: italian_payroll_engine.catalog.SourceDocument

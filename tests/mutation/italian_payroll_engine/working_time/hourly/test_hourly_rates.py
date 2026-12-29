@@ -8,16 +8,16 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.compensation.allowance.models import Allowance
-from ccnl_engine.compensation.element.indemnity import hourly_month
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.variable_pay.travel.terms import TravelTerms
-from ccnl_engine.working_time.hourly.base import HourlyBase
-from ccnl_engine.working_time.hourly.components import with_hourly_rates
-from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
-from ccnl_engine.working_time.travel.share.models import TravelDailyShare
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.compensation.allowance.models import Allowance
+from italian_payroll_engine.compensation.element.indemnity import hourly_month
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+from italian_payroll_engine.working_time.hourly.base import HourlyBase
+from italian_payroll_engine.working_time.hourly.components import with_hourly_rates
+from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
+from italian_payroll_engine.working_time.travel.share.models import TravelDailyShare
 
 _DAY = date(2026, 3, 1)
 

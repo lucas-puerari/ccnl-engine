@@ -12,7 +12,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -22,8 +22,11 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.inputs import (
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -32,7 +35,7 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.results import AccountKind, DecisionOrigin
+from italian_payroll_engine.results import AccountKind, DecisionOrigin
 
 _HIRED = date(2025, 1, 1)
 _COMPANY = SecondLevelElement(

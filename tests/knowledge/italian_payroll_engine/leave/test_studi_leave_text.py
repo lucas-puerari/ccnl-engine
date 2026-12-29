@@ -25,8 +25,15 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.inputs import EmploymentPeriod, TerminationCause, WeeklyHours
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    TerminationCause,
+    WeeklyHours,
+)
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 pytestmark = pytest.mark.census("studi-professionali-confprofessioni")
 

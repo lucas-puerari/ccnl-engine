@@ -7,27 +7,27 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.entry.rules import _entry_pay_problem
-from ccnl_engine.employment.period.causes import TerminationCause
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.fund.health.yearly.rules import _enrolment_share
-from ccnl_engine.leave.accrual.models import AccrualFacts, MonthService
-from ccnl_engine.leave.accrual.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.entry.rules import _entry_pay_problem
+from italian_payroll_engine.employment.period.causes import TerminationCause
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.fund.health.yearly.rules import _enrolment_share
+from italian_payroll_engine.leave.accrual.models import AccrualFacts, MonthService
+from italian_payroll_engine.leave.accrual.rules import (
     _abolished_credit,
     _disabled_first_year,
     _unknown_extra_hours,
 )
-from ccnl_engine.leave.handlers import (
+from italian_payroll_engine.leave.handlers import (
     LeaveTerms,
     _bucket_modelled,
     _check_minimum_taken,
 )
-from ccnl_engine.leave.inputs import LeaveTakenEvent
-from ccnl_engine.leave.models import LeaveRules
-from ccnl_engine.leave.permit.models import PermitHours, PermitRules
-from ccnl_engine.leave.types import LeaveBucket
+from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+from italian_payroll_engine.leave.models import LeaveRules
+from italian_payroll_engine.leave.permit.models import PermitHours, PermitRules
+from italian_payroll_engine.leave.types import LeaveBucket
 
 
 def test_entry_pay_problem_names_missing_clause_and_hire() -> None:

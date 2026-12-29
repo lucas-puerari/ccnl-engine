@@ -6,14 +6,14 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.entry.step.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.entry.step.rules import (
     chain_entry,
     hired_within_wait,
     step_started_on,
 )
-from ccnl_engine.compensation.entry.transition import transitioned_level
-from ccnl_engine.inputs import Permanent
+from italian_payroll_engine.compensation.entry.transition import transitioned_level
+from italian_payroll_engine.inputs import Permanent
 
 _RIDERS = "logistica-trasporto-confetra-viaggiante"
 

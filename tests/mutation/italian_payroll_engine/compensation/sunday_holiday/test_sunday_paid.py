@@ -6,8 +6,11 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from italian_payroll_engine.compensation.sunday_holiday.models import SundayHolidayPay
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 _SOURCE = RuleProvenance(status=ProvenanceStatus.MISSING)
 _ALL = ("04-25", "12-08", "patron")

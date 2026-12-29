@@ -7,8 +7,8 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = ["PresenceWork"]
 

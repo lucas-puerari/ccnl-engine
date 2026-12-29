@@ -14,30 +14,30 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.loyalty.base import award_pay, counted_months
-from ccnl_engine.compensation.loyalty.models import LoyaltyPremium
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.compensation.loyalty.base import award_pay, counted_months
+from italian_payroll_engine.compensation.loyalty.models import LoyaltyPremium
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.decision.rules import _ccnl_rule
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.models import BonusEarning, LoyaltyPremiumEarning
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.decision.rules import _ccnl_rule
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.models import BonusEarning, LoyaltyPremiumEarning
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import (
     _make_entry,
     _require_resolution,
     _treatment_from_resolution,
 )
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.event.total.handlers import _EventTotals
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.event.total.handlers import _EventTotals
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.period.context.services import RunContext
 
 _ZERO = Decimal(0)
 _KIND = "loyalty_premium_earning"
@@ -247,7 +247,9 @@ def loyalty_premium(ctx: RunContext) -> LoyaltySettlement:  # noqa: PLR0911
     regular = ctx.run_kind is RunKind.REGULAR
     anniversary = _award_anniversary(ctx, clause, period) if regular else None
     if anniversary is None:
-        from ccnl_engine.compensation.loyalty.termination import closing_award  # noqa: PLC0415
+        from italian_payroll_engine.compensation.loyalty.termination import (  # noqa: PLC0415
+            closing_award,
+        )
 
         return closing_award(ctx, clause, period)
     year = ctx.request.period_id.year

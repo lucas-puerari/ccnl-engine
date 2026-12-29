@@ -17,13 +17,17 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import HolidayWorkEvent, HolidayWorkKind, NightShiftEvent
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.comunicazione_cases import artisan
-from tests.knowledge.ccnl_engine.employment.builders import amounts
+from italian_payroll_engine.events import (
+    HolidayWorkEvent,
+    HolidayWorkKind,
+    NightShiftEvent,
+)
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.comunicazione_cases import artisan
+from tests.knowledge.italian_payroll_engine.employment.builders import amounts
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census("comunicazione-artigianato-confartigianato")
 

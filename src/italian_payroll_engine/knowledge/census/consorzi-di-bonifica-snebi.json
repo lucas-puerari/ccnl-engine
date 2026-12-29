@@ -11,11 +11,11 @@
         "section": "Art. 91"
       },
       "discriminant": "five_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.leave_rules.default_annual_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.leave_rules.default_annual_days",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.leave_rules.default_annual_days: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.leave_rules.default_annual_days: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
     },
     {
       "id": "annual_leave_part_time_vertical",
@@ -41,11 +41,11 @@
         "section": "Art. 91"
       },
       "discriminant": "proration",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.leave_rules.entitlement_tiers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.leave_rules.entitlement_tiers",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.leave_rules.entitlement_tiers: Test proportional leave accrual on a partial-service year for this CCNL (leave/accrual engine)."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.leave_rules.entitlement_tiers: Test proportional leave accrual on a partial-service year for this CCNL (leave/accrual engine)."
     },
     {
       "id": "annual_leave_seasonal_third_element",
@@ -56,8 +56,8 @@
         "section": "Art. 133"
       },
       "discriminant": "seasonal_third_element",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement 8.33% and collect a contract-specific test."
@@ -101,11 +101,11 @@
         "section": "Art. 67"
       },
       "discriminant": "appendix_a",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels[].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels[].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels[].base_salary: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels[].base_salary: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
     },
     {
       "id": "base_salary_apprentice",
@@ -131,8 +131,8 @@
         "section": "Allegato A"
       },
       "discriminant": "d100_extra_15",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement and verify add 15 EUR separately at parameter 100; collect a contract-specific test."
@@ -146,8 +146,8 @@
         "section": "Art. 157"
       },
       "discriminant": "grandfather_protected_minimum",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement preserve pre-2010 salary; collect a contract-specific test."
@@ -176,8 +176,8 @@
         "section": "Art. 162"
       },
       "discriminant": "merger_personal_protection",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement preserve merger personal terms; collect a contract-specific test."
@@ -191,11 +191,11 @@
         "section": "Art. 65"
       },
       "discriminant": "monthly_composition",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels[].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels[].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels[].base_salary: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels[].base_salary: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
     },
     {
       "id": "base_salary_night_inability_protection",
@@ -221,11 +221,11 @@
         "section": "Art. 122"
       },
       "discriminant": "part_time_prorata",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels[].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels[].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels[].base_salary: Collect a contract-specific part-time payroll test of prorated base salary and all other contractual components."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels[].base_salary: Collect a contract-specific part-time payroll test of prorated base salary and all other contractual components."
     },
     {
       "id": "base_salary_post2000_cohort_2026",
@@ -236,11 +236,11 @@
         "section": "Allegato A"
       },
       "discriminant": "post2000_cohort_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels[D100].base_salary.periods[2026-01-01]",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels[D100].base_salary.periods[2026-01-01]",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/cohort/test_rules.py::test_the_hire_date_picks_the_table[hired_on2-1534.16]"
+        "tests/mutation/italian_payroll_engine/compensation/cohort/test_rules.py::test_the_hire_date_picks_the_table[hired_on2-1534.16]"
       ],
       "remediation": "Covered by the collected D100 post-2000 hire-cohort node; other levels remain untested."
     },
@@ -253,8 +253,8 @@
         "section": "Allegato Q"
       },
       "discriminant": "post2000_fixed_term",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "absent",
       "scenarios": [],
       "remediation": "Verify fixed-term post-2000 cohort minimum against Annex A 2026 and implement missing rate; collect a contract-specific test."
@@ -268,11 +268,11 @@
         "section": "Allegato A"
       },
       "discriminant": "pre2000_cohort_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels[D100].base_salary_by_cohort[hired_until=2000-07-14].base_salary.periods[2026-01-01]",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels[D100].base_salary_by_cohort[hired_until=2000-07-14].base_salary.periods[2026-01-01]",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/cohort/test_rules.py::test_the_hire_date_picks_the_table[hired_on0-1513.09]"
+        "tests/mutation/italian_payroll_engine/compensation/cohort/test_rules.py::test_the_hire_date_picks_the_table[hired_on0-1513.09]"
       ],
       "remediation": "Covered by the collected D100 pre-2000 hire-cohort node; other levels remain untested."
     },
@@ -315,11 +315,11 @@
         "section": "Art. 135"
       },
       "discriminant": "seasonal_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.hourly_divisor.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.hourly_divisor.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.hourly_divisor.periods: Collect a seasonal worker payroll test dividing the applicable seasonal monthly minimum by 164.67; seasonal pay itself is not configured."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.hourly_divisor.periods: Collect a seasonal worker payroll test dividing the applicable seasonal monthly minimum by 164.67; seasonal pay itself is not configured."
     },
     {
       "id": "base_salary_seasonal_hourly_2026",
@@ -330,8 +330,8 @@
         "section": "Allegato A"
       },
       "discriminant": "seasonal_hourly_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement 2026 hourly totals 12.16/12.64/13.00/14.10/14.33; collect a contract-specific test."
@@ -345,8 +345,8 @@
         "section": "Art. 136"
       },
       "discriminant": "seasonal_prevalent_duties",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement prevailing qualification rate and collect a contract-specific test."
@@ -360,8 +360,8 @@
         "section": "Art. 130"
       },
       "discriminant": "seasonal_reassignment",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement preserve remuneration and collect a contract-specific test."
@@ -375,8 +375,8 @@
         "section": "Art. 132"
       },
       "discriminant": "seasonal_three_elements",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement hourly minimum and third element and collect a contract-specific test."
@@ -390,8 +390,8 @@
         "section": "Art. 142"
       },
       "discriminant": "seasonal_weather_guarantee",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement 2h/50%/75%/100% and collect a contract-specific test."
@@ -495,8 +495,8 @@
         "section": "Art. 139"
       },
       "discriminant": "seasonal",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: bonus_continuity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: bonus_continuity",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement EUR 110 after 450 days and collect a contract-specific test."
@@ -510,8 +510,8 @@
         "section": "Art. 139"
       },
       "discriminant": "seasonal_following_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: bonus_continuity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: bonus_continuity",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement EUR 110 in following years and collect a contract-specific test."
@@ -525,8 +525,8 @@
         "section": "Art. 151"
       },
       "discriminant": "company",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: bonus_pdr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: bonus_pdr",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement company-specific premium; collect a contract-specific test."
@@ -555,8 +555,8 @@
         "section": "164"
       },
       "discriminant": "post_expiry_inflation",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: contract_vacancy",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: contract_vacancy",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement and verify 30% then 50% inflation on minimum from fourth/seventh month if no renewal; collect a contract-specific test."
@@ -585,8 +585,8 @@
         "section": "Art. 153"
       },
       "discriminant": "grandfather_pre1994",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: disability_pension",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: disability_pension",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement preserved 1990 retirement; collect a contract-specific test."
@@ -645,8 +645,8 @@
         "section": "Allegato G"
       },
       "discriminant": "advance_repayment",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: family_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: family_allowance",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement recover INPS advance after payment; collect a contract-specific test."
@@ -660,8 +660,8 @@
         "section": "Allegato G"
       },
       "discriminant": "advance_tfr_offset",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: family_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: family_allowance",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement deduct outstanding advances at termination; collect a contract-specific test."
@@ -675,8 +675,8 @@
         "section": "Art. 150"
       },
       "discriminant": "consorzio_advance",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: family_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: family_allowance",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement INPS advance; collect a contract-specific test."
@@ -720,11 +720,11 @@
         "section": "Art. 76"
       },
       "discriminant": "june",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.additional_months",
       "calculation": "fourteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.additional_months: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.additional_months: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
     },
     {
       "id": "fourteenth_month_seasonal_third_element",
@@ -735,8 +735,8 @@
         "section": "Art. 133"
       },
       "discriminant": "seasonal_third_element",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: fourteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: fourteenth_month",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement 8.33% and collect a contract-specific test."
@@ -765,11 +765,11 @@
         "section": "Art. 78"
       },
       "discriminant": "quadri",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels[AQ162,AQ164,AQ185,AQ187].fixed_allowances[IND_FUNZIONE_QUADRI]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels[AQ162,AQ164,AQ185,AQ187].fixed_allowances[IND_FUNZIONE_QUADRI]",
       "calculation": "function_allowance",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels[AQ162,AQ164,AQ185,AQ187].fixed_allowances[IND_FUNZIONE_QUADRI]: Collected test checks stored bundle values, not a payroll calculation of this benefit; collect a calculation scenario."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels[AQ162,AQ164,AQ185,AQ187].fixed_allowances[IND_FUNZIONE_QUADRI]: Collected test checks stored bundle values, not a payroll calculation of this benefit; collect a calculation scenario."
     },
     {
       "id": "function_allowance_temporary_chief",
@@ -795,8 +795,8 @@
         "section": "Allegato M C"
       },
       "discriminant": "annual_108_50_each",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: health_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: health_fund",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement employer and employee 108.50 annually; collect a contract-specific test."
@@ -810,8 +810,8 @@
         "section": "Art. 130"
       },
       "discriminant": "seasonal",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: higher_duties",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: higher_duties",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement higher duty pay and collect a contract-specific test."
@@ -960,11 +960,11 @@
         "section": "Art. 82"
       },
       "discriminant": "occasional",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.supplement_bands[U_NIGHT_10]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.supplement_bands[U_NIGHT_10]",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.supplement_bands[U_NIGHT_10]: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.supplement_bands[U_NIGHT_10]: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
     },
     {
       "id": "night_work_regular",
@@ -975,11 +975,11 @@
         "section": "Art. 82"
       },
       "discriminant": "regular",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.supplement_bands[U_NIGHT_15]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.supplement_bands[U_NIGHT_15]",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.supplement_bands[U_NIGHT_15]: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.supplement_bands[U_NIGHT_15]: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
     },
     {
       "id": "night_work_seasonal_rates",
@@ -990,8 +990,8 @@
         "section": "Art. 137"
       },
       "discriminant": "seasonal_rates",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement 27/10/46/15 rates and collect a contract-specific test."
@@ -1035,11 +1035,11 @@
         "section": "Art. 80"
       },
       "discriminant": "day",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
     },
     {
       "id": "overtime_holiday_night",
@@ -1050,11 +1050,11 @@
         "section": "Art. 80"
       },
       "discriminant": "holiday_night",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_FESTIVO]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_FESTIVO]",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_FESTIVO]: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_FESTIVO]: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
     },
     {
       "id": "overtime_hourly_divisor",
@@ -1065,11 +1065,11 @@
         "section": "Art. 80"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.hourly_divisor",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.hourly_divisor: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.hourly_divisor: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
     },
     {
       "id": "overtime_interconsortile",
@@ -1080,7 +1080,7 @@
         "section": "Art. 71"
       },
       "discriminant": "interconsortile",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -1095,11 +1095,11 @@
         "section": "Art. 80"
       },
       "discriminant": "night_or_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO,OT_FESTIVO]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO,OT_FESTIVO]",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO,OT_FESTIVO]: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO,OT_FESTIVO]: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
     },
     {
       "id": "overtime_on_call_callout",
@@ -1140,8 +1140,8 @@
         "section": "Art. 137"
       },
       "discriminant": "seasonal_rates",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement 25/39/50/38/66 rates and collect a contract-specific test."
@@ -1155,8 +1155,8 @@
         "section": "Allegato T point 12"
       },
       "discriminant": "teleworker_not_eligible",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "absent",
       "scenarios": [],
       "remediation": "Apply no supplemental, overtime, night or holiday premiums to self-scheduled teleworkers; collect test."
@@ -1185,8 +1185,8 @@
         "section": "Allegato N part 3"
       },
       "discriminant": "video_terminal_10_per_60",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: paid_breaks",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: paid_breaks",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement 10-minute paid break hourly after 4 consecutive hours; collect a contract-specific test."
@@ -1290,8 +1290,8 @@
         "section": "Allegato N part 4"
       },
       "discriminant": "safety_rep_training",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: paid_training_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: paid_training_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement pay safety training time; collect a contract-specific test."
@@ -1395,8 +1395,8 @@
         "section": "Allegato P part 5"
       },
       "discriminant": "rsu_assembly_reserved",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: paid_union_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: paid_union_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement 30% of paid assembly hours reserved for CCNL signatory unions; collect a contract-specific test."
@@ -1410,8 +1410,8 @@
         "section": "Allegato N part 2"
       },
       "discriminant": "safety_representative_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: paid_union_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: paid_union_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement 20/25/30 paid hours by workforce size; collect a contract-specific test."
@@ -1425,11 +1425,11 @@
         "section": "Art. 103"
       },
       "discriminant": "hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.parental_hourly.part_time_scaled",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.parental_hourly.part_time_scaled",
       "calculation": "parental_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.parental_hourly.part_time_scaled: Collect a contract-specific hourly parental leave test of the half-day and part-time limit; resolve the engine parental_hourly_ccnl_rule limitation."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.parental_hourly.part_time_scaled: Collect a contract-specific hourly parental leave test of the half-day and part-time limit; resolve the engine parental_hourly_ccnl_rule limitation."
     },
     {
       "id": "part_time_flexible_damages",
@@ -1545,8 +1545,8 @@
         "section": "Art. 149"
       },
       "discriminant": "non_enpaia_2_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement 2% plus interest; collect a contract-specific test."
@@ -1560,8 +1560,8 @@
         "section": "Allegato V clause 6"
       },
       "discriminant": "other_fund_no_employer",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement zero employer AGRIFONDO contribution for non-AGRIFONDO membership; collect contract test."
@@ -1590,11 +1590,11 @@
         "section": "Art. 72"
       },
       "discriminant": "area_a",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers: Compare every level and tier, including pre-2000 cohort, and collect a contract-specific test."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers: Compare every level and tier, including pre-2000 cohort, and collect a contract-specific test."
     },
     {
       "id": "seniority_area_a_lower",
@@ -1605,11 +1605,11 @@
         "section": "Art. 72"
       },
       "discriminant": "area_a_lower",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers: Compare every level and tier, including pre-2000 cohort, and collect a contract-specific test."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers: Compare every level and tier, including pre-2000 cohort, and collect a contract-specific test."
     },
     {
       "id": "seniority_area_b_impiegati",
@@ -1620,11 +1620,11 @@
         "section": "Art. 72"
       },
       "discriminant": "area_b_impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers: Compare every level and tier, including pre-2000 cohort, and collect a contract-specific test."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers: Compare every level and tier, including pre-2000 cohort, and collect a contract-specific test."
     },
     {
       "id": "seniority_area_b_multiskill",
@@ -1635,11 +1635,11 @@
         "section": "Art. 72"
       },
       "discriminant": "area_b_multiskill",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers: Compare every level and tier, including pre-2000 cohort, and collect a contract-specific test."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers: Compare every level and tier, including pre-2000 cohort, and collect a contract-specific test."
     },
     {
       "id": "seniority_area_c",
@@ -1650,11 +1650,11 @@
         "section": "Art. 72"
       },
       "discriminant": "area_c",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers: Compare every level and tier, including pre-2000 cohort, and collect a contract-specific test."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers: Compare every level and tier, including pre-2000 cohort, and collect a contract-specific test."
     },
     {
       "id": "seniority_area_d",
@@ -1665,11 +1665,11 @@
         "section": "Art. 72"
       },
       "discriminant": "area_d",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers: Compare every level and tier, including pre-2000 cohort, and collect a contract-specific test."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers: Compare every level and tier, including pre-2000 cohort, and collect a contract-specific test."
     },
     {
       "id": "seniority_area_d_lower",
@@ -1680,11 +1680,11 @@
         "section": "Art. 72"
       },
       "discriminant": "area_d_lower",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers: Compare every level and tier, including pre-2000 cohort, and collect a contract-specific test."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers: Compare every level and tier, including pre-2000 cohort, and collect a contract-specific test."
     },
     {
       "id": "seniority_part_time_conversion",
@@ -1710,8 +1710,8 @@
         "section": "Allegato A3 B"
       },
       "discriminant": "post2000_six_plus_arrears",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement extra steps for hires from July 2000, monetary from May 2023; collect a contract-specific test."
@@ -1740,8 +1740,8 @@
         "section": "Art. 155"
       },
       "discriminant": "pre2009_parameter_credit",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement credit pre-2009 tenure for progression; collect a contract-specific test."
@@ -1755,11 +1755,11 @@
         "section": "Art. 69"
       },
       "discriminant": "promotion",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers: Compare every level and tier, including pre-2000 cohort, and collect a contract-specific test."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers: Compare every level and tier, including pre-2000 cohort, and collect a contract-specific test."
     },
     {
       "id": "seniority_promotion_guarantee",
@@ -1785,11 +1785,11 @@
         "section": "Art. 72"
       },
       "discriminant": "quadri",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers: Compare every level and tier, including pre-2000 cohort, and collect a contract-specific test."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers: Compare every level and tier, including pre-2000 cohort, and collect a contract-specific test."
     },
     {
       "id": "seniority_schedule",
@@ -1800,11 +1800,11 @@
         "section": "Art. 72"
       },
       "discriminant": "schedule",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers: Compare every level and tier, including pre-2000 cohort, and collect a contract-specific test."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.seniority_increments.tiers: Compare every level and tier, including pre-2000 cohort, and collect a contract-specific test."
     },
     {
       "id": "seniority_wartime_credit",
@@ -1815,8 +1815,8 @@
         "section": "Art. 158"
       },
       "discriminant": "wartime_credit",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement war service credit; collect a contract-specific test."
@@ -1830,11 +1830,11 @@
         "section": "Art. 83"
       },
       "discriminant": "sunday_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_SHIFT,U_HOLIDAY_SHIFT]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_SHIFT,U_HOLIDAY_SHIFT]",
       "calculation": "shift_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_SHIFT,U_HOLIDAY_SHIFT]: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_SHIFT,U_HOLIDAY_SHIFT]: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
     },
     {
       "id": "shift_work_sunday_night",
@@ -1845,11 +1845,11 @@
         "section": "Art. 83"
       },
       "discriminant": "sunday_night",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY_SHIFT]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY_SHIFT]",
       "calculation": "shift_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY_SHIFT]: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY_SHIFT]: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
     },
     {
       "id": "shift_work_weekday_night",
@@ -1860,11 +1860,11 @@
         "section": "Art. 83"
       },
       "discriminant": "weekday_night",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT]",
       "calculation": "shift_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT]: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT]: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
     },
     {
       "id": "sickness_advance",
@@ -1890,8 +1890,8 @@
         "section": "Allegato L art. 8"
       },
       "discriminant": "apprentice_seventy_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement apprentices 70 calendar days full salary after probation; collect a contract-specific test."
@@ -1905,11 +1905,11 @@
         "section": "Art. 98"
       },
       "discriminant": "first_ten_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.sickness_rules.cumulation.bands[0].full_pay_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.sickness_rules.cumulation.bands[0].full_pay_days",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.sickness_rules.cumulation.bands[0].full_pay_days: Collected test checks stored bundle values, not a payroll calculation of this benefit; collect a calculation scenario."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.sickness_rules.cumulation.bands[0].full_pay_days: Collected test checks stored bundle values, not a payroll calculation of this benefit; collect a calculation scenario."
     },
     {
       "id": "sickness_following_five_months",
@@ -1920,11 +1920,11 @@
         "section": "Art. 98"
       },
       "discriminant": "following_five_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.sickness_rules.cumulation.reduced_integration_rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.sickness_rules.cumulation.reduced_integration_rate",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.sickness_rules.cumulation.reduced_integration_rate: Collected test checks stored bundle values, not a payroll calculation of this benefit; collect a calculation scenario."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.sickness_rules.cumulation.reduced_integration_rate: Collected test checks stored bundle values, not a payroll calculation of this benefit; collect a calculation scenario."
     },
     {
       "id": "sickness_seasonal_70",
@@ -1935,8 +1935,8 @@
         "section": "Art. 143"
       },
       "discriminant": "seasonal_70",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement 70% sickness and collect a contract-specific test."
@@ -1950,11 +1950,11 @@
         "section": "Art. 98"
       },
       "discriminant": "three_month_recurrence",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.sickness_rules.cumulation.reset_after_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.sickness_rules.cumulation.reset_after_days",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.sickness_rules.cumulation.reset_after_days: Collected test checks stored bundle values, not a payroll calculation of this benefit; collect a calculation scenario."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.sickness_rules.cumulation.reset_after_days: Collected test checks stored bundle values, not a payroll calculation of this benefit; collect a calculation scenario."
     },
     {
       "id": "sickness_unpaid_extension",
@@ -1980,8 +1980,8 @@
         "section": "Allegato D art. 2"
       },
       "discriminant": "abolished_holidays_rest_or_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement one daily ordinary wage if no compensatory rest; collect a contract-specific test."
@@ -2010,11 +2010,11 @@
         "section": "Art. 50"
       },
       "discriminant": "national_sunday",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.sunday_holidays.holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.sunday_holidays.holidays",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.sunday_holidays.holidays: Collect a contract-specific Sunday-holiday payroll test for a covered national holiday and worker category."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.sunday_holidays.holidays: Collect a contract-specific Sunday-holiday payroll test for a covered national holiday and worker category."
     },
     {
       "id": "sunday_holiday_patron_day",
@@ -2040,8 +2040,8 @@
         "section": "Allegato D art. 4"
       },
       "discriminant": "seasonal_abolished_no_premium",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement seasonal normal hourly pay without holiday premium; collect a contract-specific test."
@@ -2055,8 +2055,8 @@
         "section": "Art. 137"
       },
       "discriminant": "seasonal_compensatory",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement 8% and collect a contract-specific test."
@@ -2070,8 +2070,8 @@
         "section": "Art. 133"
       },
       "discriminant": "seasonal_third_element",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement 5.44% and collect a contract-specific test."
@@ -2130,8 +2130,8 @@
         "section": "Art. 152"
       },
       "discriminant": "public_concession",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: technical_incentive",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: technical_incentive",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement technical incentives; collect a contract-specific test."
@@ -2160,8 +2160,8 @@
         "section": "Allegato L art. 10"
       },
       "discriminant": "apprentice_end",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement notice at end of apprenticeship; collect a contract-specific test."
@@ -2175,11 +2175,11 @@
         "section": "Art. 115"
       },
       "discriminant": "area_a_concetto",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_snebi_notice.py::test_the_band_of_the_level_service_and_hire[A134-dismissal-500-hired3-notice3]"
+        "tests/knowledge/italian_payroll_engine/termination/test_snebi_notice.py::test_the_band_of_the_level_service_and_hire[A134-dismissal-500-hired3-notice3]"
       ],
       "remediation": "Recheck rate and collected node against the signed clause on change."
     },
@@ -2207,11 +2207,11 @@
         "section": "Art. 122"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.notice.bands: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.notice.bands: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
     },
     {
       "id": "termination_notice_payment_in_lieu",
@@ -2222,11 +2222,11 @@
         "section": "Art. 116"
       },
       "discriminant": "payment_in_lieu",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.notice.bands: Collect a contract-specific test of notice indemnity using the applicable band and actual pay."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.notice.bands: Collect a contract-specific test of notice indemnity using the applicable band and actual pay."
     },
     {
       "id": "termination_notice_pre1994_extension",
@@ -2237,11 +2237,11 @@
         "section": "Art. 115"
       },
       "discriminant": "pre1994_extension",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_snebi_notice.py::test_the_band_of_the_level_service_and_hire[A160-dismissal-500-hired1-notice1]"
+        "tests/knowledge/italian_payroll_engine/termination/test_snebi_notice.py::test_the_band_of_the_level_service_and_hire[A160-dismissal-500-hired1-notice1]"
       ],
       "remediation": "Recheck rate and collected node against the signed clause on change."
     },
@@ -2254,11 +2254,11 @@
         "section": "Art. 115"
       },
       "discriminant": "quadri_directives",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_snebi_notice.py::test_the_band_of_the_level_service_and_hire[A160-dismissal-300-hired0-notice0]"
+        "tests/knowledge/italian_payroll_engine/termination/test_snebi_notice.py::test_the_band_of_the_level_service_and_hire[A160-dismissal-300-hired0-notice0]"
       ],
       "remediation": "Recheck rate and collected node against the signed clause on change."
     },
@@ -2271,11 +2271,11 @@
         "section": "Art. 115"
       },
       "discriminant": "remaining",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_snebi_notice.py::test_the_band_of_the_level_service_and_hire[D100-dismissal-30-hired5-notice5]"
+        "tests/knowledge/italian_payroll_engine/termination/test_snebi_notice.py::test_the_band_of_the_level_service_and_hire[D100-dismissal-30-hired5-notice5]"
       ],
       "remediation": "Recheck rate and collected node against the signed clause on change."
     },
@@ -2288,11 +2288,11 @@
         "section": "Art. 109"
       },
       "discriminant": "resignation_half",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_snebi_notice.py::test_the_band_of_the_level_service_and_hire[A170-resignation-200-hired6-notice6]"
+        "tests/knowledge/italian_payroll_engine/termination/test_snebi_notice.py::test_the_band_of_the_level_service_and_hire[A170-resignation-200-hired6-notice6]"
       ],
       "remediation": "Recheck rate and collected node against the signed clause on change."
     },
@@ -2305,8 +2305,8 @@
         "section": "Art. 146"
       },
       "discriminant": "seasonal_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement 1/3/5 days and collect a contract-specific test."
@@ -2335,8 +2335,8 @@
         "section": "Allegato H cl. 9"
       },
       "discriminant": "advance_parental",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement advance for optional parental absence up to 70% accrued TFR; collect a contract-specific test."
@@ -2350,8 +2350,8 @@
         "section": "Allegato H cl. 2-3"
       },
       "discriminant": "advance_quota",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement one advance after 8 years up to 70% subject to annual quotas; collect a contract-specific test."
@@ -2365,8 +2365,8 @@
         "section": "Allegato H cl. 12"
       },
       "discriminant": "advance_restitution_interest",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement restitution with discount rate +4 points on invalid evidence; collect a contract-specific test."
@@ -2380,8 +2380,8 @@
         "section": "Allegato H cl. 4"
       },
       "discriminant": "advance_training",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement advance also for training leave; collect a contract-specific test."
@@ -2425,8 +2425,8 @@
         "section": "Allegato I cl. 2"
       },
       "discriminant": "parental_leave_actual_only",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement parental elective leave TFR only actual consortium payments; collect a contract-specific test."
@@ -2455,8 +2455,8 @@
         "section": "Allegato C"
       },
       "discriminant": "pre1982_seniority_table",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement pre-1982 accrued monthly seniority ladder; collect a contract-specific test."
@@ -2485,8 +2485,8 @@
         "section": "Allegato I cl. 1"
       },
       "discriminant": "regular_overtime_housing_base",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement include recurring overtime and housing benefits in TFR base; collect a contract-specific test."
@@ -2500,8 +2500,8 @@
         "section": "Art. 134"
       },
       "discriminant": "seasonal",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement seasonal TFR and collect a contract-specific test."
@@ -2515,11 +2515,11 @@
         "section": "Art. 118"
       },
       "discriminant": "standard",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels[].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels[].base_salary",
       "calculation": "termination_tfr",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels[].base_salary: Collect a contract-specific termination test of statutory TFR accrual on bundled salary; no CCNL-specific TFR base overrides exist."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#levels[].base_salary: Collect a contract-specific termination test of statutory TFR accrual on bundled salary; no CCNL-specific TFR base overrides exist."
     },
     {
       "id": "termination_tfr_suspended_absence_accrual",
@@ -2530,8 +2530,8 @@
         "section": "Allegato I cl. 2"
       },
       "discriminant": "suspended_absence_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement accrue full notional wage in sickness injury maternity military and wage integration; collect a contract-specific test."
@@ -2545,8 +2545,8 @@
         "section": "Art. 159"
       },
       "discriminant": "wartime_bonifica",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement pre-1982 wartime TFR service; collect a contract-specific test."
@@ -2560,8 +2560,8 @@
         "section": "Art. 160"
       },
       "discriminant": "wartime_miglioramento",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement pre-1982 wartime TFR service; collect a contract-specific test."
@@ -2575,11 +2575,11 @@
         "section": "Art. 76"
       },
       "discriminant": "december",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.additional_months",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.additional_months: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.additional_months: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
     },
     {
       "id": "thirteenth_month_seasonal_third_element",
@@ -2590,8 +2590,8 @@
         "section": "Art. 133"
       },
       "discriminant": "seasonal_third_element",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement 8.33% and collect a contract-specific test."
@@ -2635,8 +2635,8 @@
         "section": "Art. 140"
       },
       "discriminant": "seasonal",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: transfer_reimbursement",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: transfer_reimbursement",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement costs plus 10% and rent difference and collect a contract-specific test."
@@ -2650,8 +2650,8 @@
         "section": "Allegato T cl. 8"
       },
       "discriminant": "telework_utilities",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: transfer_reimbursement",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: transfer_reimbursement",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement reimbursement for phone and energy where individual telework project stipulates an amount; test."
@@ -2665,11 +2665,11 @@
         "section": "Allegato B art. 5"
       },
       "discriminant": "full_day_2_00",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.travel_allowance.meal_day.whole_day.periods",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.travel_allowance.meal_day.whole_day.periods",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_bonifica_meal_day.py::test_the_day_by_the_meal_taken_away[whole-day]"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_bonifica_meal_day.py::test_the_day_by_the_meal_taken_away[whole-day]"
       ],
       "remediation": "Covered by collected whole-day test (EUR 2.00)."
     },
@@ -2682,11 +2682,11 @@
         "section": "Allegato B art. 5"
       },
       "discriminant": "half_day_1_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.travel_allowance.meal_day.half_day.periods",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.travel_allowance.meal_day.half_day.periods",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_bonifica_meal_day.py::test_the_day_by_the_meal_taken_away[half-day]"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_bonifica_meal_day.py::test_the_day_by_the_meal_taken_away[half-day]"
       ],
       "remediation": "Covered by collected half-day test (EUR 1.50)."
     },
@@ -2699,8 +2699,8 @@
         "section": "Allegato B art. 5"
       },
       "discriminant": "meal_5_16",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement documented meal reimbursement or optional EUR 5.16 forfait after 7 hours or 14:00; test."
@@ -2714,8 +2714,8 @@
         "section": "Allegato B art. 6"
       },
       "discriminant": "mission_domestic_41_32",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement domestic mission reimbursement or optional EUR 41.32 daily forfait and hourly fraction; test."
@@ -2729,8 +2729,8 @@
         "section": "Allegato B art. 6"
       },
       "discriminant": "mission_foreign_61_97",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement overseas mission expense reimbursement or EUR 61.97 daily forfait and hourly fraction; test."
@@ -2744,8 +2744,8 @@
         "section": "Allegato B art. 9"
       },
       "discriminant": "private_vehicle_fuel_indexed",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement approved own-vehicle distance times applicable gasoline price and 19/21/22/8/5.74% by engine class; test."
@@ -2759,8 +2759,8 @@
         "section": "Allegato B art. 7"
       },
       "discriminant": "rail_200km_classes",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement reimbursable second-class fare through 200 km, first-class above; test."
@@ -2774,8 +2774,8 @@
         "section": "Art. 140"
       },
       "discriminant": "seasonal_transfer_notice",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement transfer notice shortfall and collect a contract-specific test."
@@ -2789,11 +2789,11 @@
         "section": "Allegato B art. 2"
       },
       "discriminant": "territorial_eligibility",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.travel_allowance.outside_municipality_only",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.travel_allowance.outside_municipality_only",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.travel_allowance.outside_municipality_only: Collect a contract-specific test of the 8 km exception and eligible territorial trips; current rule only checks outside the municipality."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.travel_allowance.outside_municipality_only: Collect a contract-specific test of the 8 km exception and eligible territorial trips; current rule only checks outside the municipality."
     },
     {
       "id": "union_dues_assistance",
@@ -2819,8 +2819,8 @@
         "section": "Allegato F art. 3"
       },
       "discriminant": "assistance_legacy_lire",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: union_dues",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: union_dues",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement verify applicability of opt-out 400 lire fixed or 15 lire seasonal daily and euro conversion; collect a contract-specific test."
@@ -2834,8 +2834,8 @@
         "section": "Allegato E art. 3"
       },
       "discriminant": "one_percent_base_contingency",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: union_dues",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: union_dues",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement deduct 1% base plus prior-December contingency if delegated; collect a contract-specific test."
@@ -2924,8 +2924,8 @@
         "section": "Art. 150"
       },
       "discriminant": "cisoa_full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: wage_guarantee",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: wage_guarantee",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement CISOA 100%; collect a contract-specific test."
@@ -3044,8 +3044,8 @@
         "section": "Art. 154"
       },
       "discriminant": "grandfather_equivalence",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement pre-2009 level equivalences; collect a contract-specific test."
@@ -3074,8 +3074,8 @@
         "section": "Allegato A3 A"
       },
       "discriminant": "promotion_a159_to_a184",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement A159 promoted directors move A184 after four years; collect a contract-specific test."
@@ -3134,8 +3134,8 @@
         "section": "Allegato A1"
       },
       "discriminant": "seasonal_qualifying_activities",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement classify seasonal irrigation maintenance; collect a contract-specific test."
@@ -3179,11 +3179,11 @@
         "section": "Art. 47"
       },
       "discriminant": "regular_38",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.hourly_divisor",
       "calculation": "working_time",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.hourly_divisor: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.hourly_divisor: Bundle value matches cited clause but no collected contract-specific payroll test establishes this variant."
     },
     {
       "id": "working_time_seasonal_38",
@@ -3194,11 +3194,11 @@
         "section": "Art. 129"
       },
       "discriminant": "seasonal_38",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.hourly_divisor.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.hourly_divisor.periods",
       "calculation": "working_time",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.hourly_divisor.periods: Collect a contract-specific seasonal worker schedule/payroll test for the 38-hour weekly average; the divisor alone does not enforce the seasonal average."
+      "remediation": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#parameters.hourly_divisor.periods: Collect a contract-specific seasonal worker schedule/payroll test for the 38-hour weekly average; the divisor alone does not enforce the seasonal average."
     },
     {
       "id": "working_time_seasonal_discontinuous",
@@ -3209,8 +3209,8 @@
         "section": "Art. 129"
       },
       "discriminant": "seasonal_discontinuous",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: working_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: working_time",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement 50/44 weekly and collect a contract-specific test."
@@ -3224,8 +3224,8 @@
         "section": "Art. 129"
       },
       "discriminant": "seasonal_hazardous",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: working_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: working_time",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement local hazardous hours and collect a contract-specific test."
@@ -3269,8 +3269,8 @@
         "section": "Art. 143"
       },
       "discriminant": "seasonal_100",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement 100% injury and collect a contract-specific test."

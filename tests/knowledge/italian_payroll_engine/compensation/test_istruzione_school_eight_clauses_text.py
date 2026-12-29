@@ -5,15 +5,18 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.events import OvertimeEvent, OvertimeKind
-from ccnl_engine.inputs import IndividualElement, WorkerCategory
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.variable_pay.inputs import BonusEvent
-from tests.knowledge.ccnl_engine.compensation.test_istruzione_school_progression_ratei_group_text import (  # noqa: E501
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.events import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.inputs import IndividualElement, WorkerCategory
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.variable_pay.inputs import BonusEvent
+from tests.knowledge.italian_payroll_engine.compensation.test_istruzione_school_progression_ratei_group_text import (  # noqa: E501
     _pay,
 )
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run, march_run
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    commercio_run,
+    march_run,
+)
 
 pytestmark = pytest.mark.census("istruzione-ricerca-aran")
 _ID = "istruzione-ricerca-aran"

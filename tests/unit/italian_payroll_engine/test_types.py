@@ -5,8 +5,8 @@ import pickle
 
 import pytest
 
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.types import FrozenDict, present
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.types import FrozenDict, present
 
 
 class TestFrozenDictMutation:

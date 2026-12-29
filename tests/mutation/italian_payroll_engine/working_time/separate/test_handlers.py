@@ -15,12 +15,16 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.events import SeparateWorkEvent, SeparateWorkKind, SeparateWorkTime
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.working_time.separate.models import SeparateWork
-from tests.mutation.ccnl_engine.working_time.standby.test_handlers import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.events import (
+    SeparateWorkEvent,
+    SeparateWorkKind,
+    SeparateWorkTime,
+)
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.working_time.separate.models import SeparateWork
+from tests.mutation.italian_payroll_engine.working_time.standby.test_handlers import (
     _account,
     _run,
 )

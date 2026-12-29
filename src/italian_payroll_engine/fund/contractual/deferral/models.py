@@ -5,14 +5,14 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 
 class ContributionDeferral(BaseModel):
     """Contribution of a new hire owed only past the first months.
 
     Prevedi, accord of 4 July 2025 and addendum of 15 July 2025
-    (:mod:`~ccnl_engine.fund.contractual.deferral.rules`).
+    (:mod:`~italian_payroll_engine.fund.contractual.deferral.rules`).
 
     Attributes:
         hired_from: First day of hire of the workers it covers.

@@ -11,12 +11,12 @@
         "section": "Art. 93"
       },
       "discriminant": "impiegati_15_to_18",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules_by_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules_by_category",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_93[impiegato]",
-        "tests/knowledge/ccnl_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_93[quadro]"
+        "tests/knowledge/italian_payroll_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_93[impiegato]",
+        "tests/knowledge/italian_payroll_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_93[quadro]"
       ],
       "remediation": "Recheck art. 93 at the next renewal."
     },
@@ -29,12 +29,12 @@
         "section": "Art. 93"
       },
       "discriminant": "impiegati_5_to_15",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules_by_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules_by_category",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_93[impiegato]",
-        "tests/knowledge/ccnl_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_93[quadro]"
+        "tests/knowledge/italian_payroll_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_93[impiegato]",
+        "tests/knowledge/italian_payroll_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_93[quadro]"
       ],
       "remediation": "Recheck art. 93 at the next renewal."
     },
@@ -47,12 +47,12 @@
         "section": "Art. 93"
       },
       "discriminant": "impiegati_over_18",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules_by_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules_by_category",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_93[impiegato]",
-        "tests/knowledge/ccnl_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_93[quadro]"
+        "tests/knowledge/italian_payroll_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_93[impiegato]",
+        "tests/knowledge/italian_payroll_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_93[quadro]"
       ],
       "remediation": "Recheck art. 93 at the next renewal."
     },
@@ -65,12 +65,12 @@
         "section": "Art. 93"
       },
       "discriminant": "impiegati_up_to_5",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules_by_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules_by_category",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_93[impiegato]",
-        "tests/knowledge/ccnl_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_93[quadro]"
+        "tests/knowledge/italian_payroll_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_93[impiegato]",
+        "tests/knowledge/italian_payroll_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_93[quadro]"
       ],
       "remediation": "Recheck art. 93 at the next renewal."
     },
@@ -83,7 +83,7 @@
         "section": "Art. 83"
       },
       "discriminant": "intermedi_15_to_19",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules.entitlement_tiers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules.entitlement_tiers",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -98,7 +98,7 @@
         "section": "Art. 83"
       },
       "discriminant": "intermedi_over_19",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules.entitlement_tiers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules.entitlement_tiers",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -113,7 +113,7 @@
         "section": "Art. 83"
       },
       "discriminant": "intermedi_up_to_15",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules.default_annual_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules.default_annual_days",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -128,11 +128,11 @@
         "section": "Art. 76"
       },
       "discriminant": "operai_four_weeks",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_operai_keep_four_weeks"
+        "tests/knowledge/italian_payroll_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_operai_keep_four_weeks"
       ],
       "remediation": "Recheck art. 76 at the next renewal."
     },
@@ -145,11 +145,11 @@
         "section": "Apprendistato"
       },
       "discriminant": "apprentice_c_as_final_six_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#apprenticeship[1].periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#apprenticeship[1].periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/apprenticeship/test_lapidei_under_classification.py::test_the_entry_level_by_month[C-30-1582.64-C]"
+        "tests/mutation/italian_payroll_engine/apprenticeship/test_lapidei_under_classification.py::test_the_entry_level_by_month[C-30-1582.64-C]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text at renewal."
     },
@@ -162,11 +162,11 @@
         "section": "Apprendistato"
       },
       "discriminant": "apprentice_c_as_second_half",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#apprenticeship[1].periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#apprenticeship[1].periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/apprenticeship/test_lapidei_under_classification.py::test_the_entry_level_by_month[C-18-1492.31-D]"
+        "tests/mutation/italian_payroll_engine/apprenticeship/test_lapidei_under_classification.py::test_the_entry_level_by_month[C-18-1492.31-D]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text at renewal."
     },
@@ -179,11 +179,11 @@
         "section": "Apprendistato"
       },
       "discriminant": "apprentice_d_whole_period",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#apprenticeship[0].periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#apprenticeship[0].periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/apprenticeship/test_lapidei_under_classification.py::test_the_entry_level_by_month[D-17-1375.70-E]"
+        "tests/mutation/italian_payroll_engine/apprenticeship/test_lapidei_under_classification.py::test_the_entry_level_by_month[D-17-1375.70-E]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text at renewal."
     },
@@ -196,11 +196,11 @@
         "section": "Apprendistato"
       },
       "discriminant": "apprentice_entry_c_as",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#apprenticeship[1].periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#apprenticeship[1].periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/apprenticeship/test_lapidei_under_classification.py::test_the_entry_level_by_month[C-17-1375.70-E]"
+        "tests/mutation/italian_payroll_engine/apprenticeship/test_lapidei_under_classification.py::test_the_entry_level_by_month[C-17-1375.70-E]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text at renewal."
     },
@@ -213,11 +213,11 @@
         "section": "Apprendistato"
       },
       "discriminant": "apprentice_entry_d",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#apprenticeship[0].periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#apprenticeship[0].periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/apprenticeship/test_lapidei_under_classification.py::test_the_entry_level_by_month[D-0-1375.70-E]"
+        "tests/mutation/italian_payroll_engine/apprenticeship/test_lapidei_under_classification.py::test_the_entry_level_by_month[D-0-1375.70-E]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text at renewal."
     },
@@ -230,11 +230,11 @@
         "section": "Art. 5"
       },
       "discriminant": "hourly_divisor_174",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/absence/test_lapidei_hourly_quota.py::test_a_day_of_absence_is_eight_hours_at_174"
+        "tests/mutation/italian_payroll_engine/absence/test_lapidei_hourly_quota.py::test_a_day_of_absence_is_eight_hours_at_174"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text at renewal."
     },
@@ -247,7 +247,7 @@
         "section": "Art. 10"
       },
       "discriminant": "hourly_divisor_local",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#parameters.hourly_divisor",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -277,8 +277,8 @@
         "section": "Art. 8"
       },
       "discriminant": "level_f_superminimum",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#levels[F].base_salary.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#levels[F].base_salary.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
@@ -292,8 +292,8 @@
         "section": "Art. 8"
       },
       "discriminant": "levels_2025_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#levels[*].base_salary.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#levels[*].base_salary.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
@@ -307,8 +307,8 @@
         "section": "Art. 60"
       },
       "discriminant": "operai_unpaid_absence_hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
@@ -352,8 +352,8 @@
         "section": "Minimi tabellari"
       },
       "discriminant": "tranche_2023_2025",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#levels[*].base_salary.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#levels[*].base_salary.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
@@ -367,8 +367,8 @@
         "section": "Art. 8"
       },
       "discriminant": "tranche_2025_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#levels[*].base_salary.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#levels[*].base_salary.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
@@ -397,7 +397,7 @@
         "section": "Apprendistato"
       },
       "discriminant": "apprentice_90_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#coverage.notes[APPRENTICESHIP]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#coverage.notes[APPRENTICESHIP]",
       "calculation": "bonus_pdr",
       "state": "absent",
       "scenarios": [],
@@ -562,8 +562,8 @@
         "section": "Art. 8"
       },
       "discriminant": "contingenza_edr",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine: fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: fixed_allowances",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
@@ -577,11 +577,11 @@
         "section": "Art. 9"
       },
       "discriminant": "edr_10_33",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine: fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_3_3.py::TestLoadLapideiIndustria::test_lapidei_edr_uniform"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_3_3.py::TestLoadLapideiIndustria::test_lapidei_edr_uniform"
       ],
       "remediation": "Recheck the collected CCNL-specific €10.33 EDR test against signed text at renewal."
     },
@@ -729,7 +729,7 @@
         "section": "Art. 17"
       },
       "discriminant": "night_window",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.supplement_bands[U_NIGHT_0]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.supplement_bands[U_NIGHT_0]",
       "calculation": "night_work",
       "state": "absent",
       "scenarios": [],
@@ -744,8 +744,8 @@
         "section": "Art. 17"
       },
       "discriminant": "nonrotating_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.supplement_bands[U_NIGHT_0]",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.supplement_bands[U_NIGHT_0]",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
@@ -759,8 +759,8 @@
         "section": "Art. 17"
       },
       "discriminant": "rotating_18",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_1]",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_1]",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
@@ -774,12 +774,12 @@
         "section": "Art. 17"
       },
       "discriminant": "ordinary_30",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_lapidei_overtime_text.py::test_four_hours_of_overtime[weekday-130]",
-        "tests/knowledge/ccnl_engine/working_time/test_lapidei_overtime_text.py::test_the_bands_of_art_17[OT_DIURNO-0.30]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_lapidei_overtime_text.py::test_four_hours_of_overtime[weekday-130]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_lapidei_overtime_text.py::test_the_bands_of_art_17[OT_DIURNO-0.30]"
       ],
       "remediation": "Recheck art. 17 at the next renewal."
     },
@@ -792,12 +792,12 @@
         "section": "Art. 17"
       },
       "discriminant": "sixth_day_40",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.overtime_bands[OT_SESTO_GIORNO]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.overtime_bands[OT_SESTO_GIORNO]",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_lapidei_overtime_text.py::test_four_hours_of_overtime[sixth-day-140]",
-        "tests/knowledge/ccnl_engine/working_time/test_lapidei_overtime_text.py::test_the_bands_of_art_17[OT_SESTO_GIORNO-0.40]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_lapidei_overtime_text.py::test_four_hours_of_overtime[sixth-day-140]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_lapidei_overtime_text.py::test_the_bands_of_art_17[OT_SESTO_GIORNO-0.40]"
       ],
       "remediation": "A sixth day other than Saturday is stated by the caller as kind saturday."
     },
@@ -814,7 +814,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[lapidei-industria]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[lapidei-industria]"
       ],
       "remediation": "A reading, by the general criterion: 50% of the festive overtime. The other reading pays the 30% of a weekday."
     },
@@ -827,7 +827,7 @@
         "section": "Art. 17"
       },
       "discriminant": "threshold",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.absence_rules.daily_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.absence_rules.daily_hours",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -1112,8 +1112,8 @@
         "section": "Art. 13"
       },
       "discriminant": "horizontal_vertical_mixed",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: part_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: part_time",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
@@ -1127,8 +1127,8 @@
         "section": "Art. 13"
       },
       "discriminant": "proportional_salary",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: part_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: part_time",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
@@ -1292,11 +1292,11 @@
         "section": "Art. 22"
       },
       "discriminant": "five_biennial_steps",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_3_3.py::TestLoadLapideiIndustria::test_lapidei_seniority_cadence"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_3_3.py::TestLoadLapideiIndustria::test_lapidei_seniority_cadence"
       ],
       "remediation": "Recheck the collected CCNL-specific 24-month / five-step test at renewal."
     },
@@ -1309,7 +1309,7 @@
         "section": "Art. 22"
       },
       "discriminant": "promotion_preserves_steps",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
@@ -1324,7 +1324,7 @@
         "section": "Apprendistato"
       },
       "discriminant": "apprentice_category",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -1354,8 +1354,8 @@
         "section": "Art. 95"
       },
       "discriminant": "impiegati_quadri_standard",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.sickness_rules.cumulation",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.sickness_rules.cumulation",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
@@ -1384,8 +1384,8 @@
         "section": "Art. 84"
       },
       "discriminant": "intermedi_standard",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.sickness_rules.cumulation",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.sickness_rules.cumulation",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
@@ -1414,8 +1414,8 @@
         "section": "Art. 72"
       },
       "discriminant": "operai_standard",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.sickness_rules.cumulation",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.sickness_rules.cumulation",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
@@ -1444,8 +1444,8 @@
         "section": "Art. 17"
       },
       "discriminant": "compensated_12",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_COMPENSATORY_REST_5]",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_COMPENSATORY_REST_5]",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
@@ -1459,8 +1459,8 @@
         "section": "Art. 17"
       },
       "discriminant": "festive_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_2]",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_2]",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
@@ -1474,11 +1474,11 @@
         "section": "Art. 18"
       },
       "discriminant": "sunday_festivity_one_25th",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_lapidei.py::test_ognissanti_on_the_sunday_rest_pays_a_twenty_fifth"
+        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_lapidei.py::test_ognissanti_on_the_sunday_rest_pays_a_twenty_fifth"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text at renewal."
     },
@@ -1495,7 +1495,7 @@
       "calculation": "holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_ordinary_hours_of_a_sunday[lapidei-industria]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_ordinary_hours_of_a_sunday[lapidei-industria]"
       ],
       "remediation": "Recheck the 12%, the premium alone."
     },
@@ -1763,8 +1763,8 @@
         "section": "Art. 94"
       },
       "discriminant": "impiegati_with_partial_month",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#parameters.accrual_rule_by_category.impiegato",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#parameters.accrual_rule_by_category.impiegato",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
@@ -1778,8 +1778,8 @@
         "section": "Art. 88"
       },
       "discriminant": "intermedi_with_partial_month",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#parameters.accrual_rule",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#parameters.accrual_rule",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
@@ -1793,8 +1793,8 @@
         "section": "Art. 77"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "unverified",
       "scenarios": [],
       "remediation": "13 monthly payments are encoded; add an operai-specific 13th-month calculation test (loader-only test does not exercise the operai variant)."
@@ -1868,8 +1868,8 @@
         "section": "Art. 39"
       },
       "discriminant": "overnight_20_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.travel_allowance.daily_share",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.travel_allowance.daily_share",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
@@ -2078,7 +2078,7 @@
         "section": "Apprendistato"
       },
       "discriminant": "apprentice_duration_d_18",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#apprenticeship[0].periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#apprenticeship[0].periods",
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
@@ -2093,7 +2093,7 @@
         "section": "Apprendistato"
       },
       "discriminant": "apprentice_duration_higher_36",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#apprenticeship[1].periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#apprenticeship[1].periods",
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
@@ -2108,7 +2108,7 @@
         "section": "Apprendistato"
       },
       "discriminant": "apprentice_levels_d_to_as",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#apprenticeship[0..1]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#apprenticeship[0..1]",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],

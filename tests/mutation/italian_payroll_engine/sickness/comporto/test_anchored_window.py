@@ -10,7 +10,7 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.sickness.comporto.models import ComportoWindow
+from italian_payroll_engine.sickness.comporto.models import ComportoWindow
 
 _ANCHORED = ComportoWindow(
     seniority_months_from=0, window_months=48, comporto_days=720, anchored=True

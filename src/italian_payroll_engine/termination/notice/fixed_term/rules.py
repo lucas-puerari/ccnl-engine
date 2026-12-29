@@ -12,7 +12,7 @@ owe nothing.
 
 The pay left is the months and days from the day after the end to the term,
 a day a thirtieth of a month, as the indemnity of a notice not given counts
-a band of months and days (:func:`~ccnl_engine.termination.notice.workdays.
+a band of months and days (:func:`~italian_payroll_engine.termination.notice.workdays.
 band_months`).  Art. 96 reads "la metà della retribuzione che essi avrebbero
 dovuto percepire per effetto del contratto a termine": the pay the closure
 takes away, the one left to the term, as art. 97 counts it.  Half of the
@@ -26,15 +26,18 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.period.causes import DismissalGround, TerminationCause
-from ccnl_engine.termination.notice.rules import add_months
+from italian_payroll_engine.employment.period.causes import (
+    DismissalGround,
+    TerminationCause,
+)
+from italian_payroll_engine.termination.notice.rules import add_months
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-    from ccnl_engine.termination.notice.fixed_term.models import FixedTermEnd
-    from ccnl_engine.termination.notice.models import NoticeRules
+    from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+    from italian_payroll_engine.termination.notice.fixed_term.models import FixedTermEnd
+    from italian_payroll_engine.termination.notice.models import NoticeRules
 
 __all__ = [
     "CLOSURE_GROUNDS",

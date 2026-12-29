@@ -16,22 +16,22 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import PayrollEngine, PayrollRun, PeriodInput, TaxYearPlan
-from ccnl_engine.inputs import (
+from italian_payroll_engine import PayrollEngine, PayrollRun, PeriodInput, TaxYearPlan
+from italian_payroll_engine.inputs import (
     PeriodState,
     stored_imported_state,
     stored_state_from_json,
     stored_state_to_json,
 )
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from ccnl_engine.period.services import (
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.results import BlockerCode
-from ccnl_engine.run.models import PayrollRunId, RunKind
-from tests.knowledge.ccnl_engine.period.builders import (
+from italian_payroll_engine.results import BlockerCode
+from italian_payroll_engine.run.models import PayrollRunId, RunKind
+from tests.knowledge.italian_payroll_engine.period.builders import (
     CONCIA_D2,
     EMPLOYER,
     FACTS,
@@ -42,8 +42,8 @@ from tests.knowledge.ccnl_engine.period.builders import (
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from ccnl_engine import CompetenceYearPlan, PeriodResult
-    from ccnl_engine.agreement.models import CCNL
+    from italian_payroll_engine import CompetenceYearPlan, PeriodResult
+    from italian_payroll_engine.agreement.models import CCNL
 
 _ENGINE = PayrollEngine.bundled()
 _TECNOLOGO = replace(

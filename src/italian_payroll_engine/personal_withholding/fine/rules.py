@@ -4,7 +4,7 @@ Commercio caps the fines of the operatori di vendita (protocol arts. 7 and
 22) at a share of one day of pay: 10% for an unjustified absence, half a day
 for the other fines.  The day is the one an unjustified absence is deducted
 at: the monthly pay of the hourly base over the days of the CCNL absence
-rule (:mod:`~ccnl_engine.absence.policies`).  Where the worker is paid by
+rule (:mod:`~italian_payroll_engine.absence.policies`).  Where the worker is paid by
 commission too, "per retribuzione si intende la media mensile dei guadagni
 globali percepiti nei dodici mesi precedenti" (protocol art. 15): the day holds
 the average commissions.  The 10% is read on one day of
@@ -26,18 +26,25 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.policies import verified_rules
-from ccnl_engine.absence.unit.rules import DAILY_DIVISORS
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.personal_withholding.fine.absence.rules import absence_cap
+from italian_payroll_engine.absence.policies import verified_rules
+from italian_payroll_engine.absence.unit.rules import DAILY_DIVISORS
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.personal_withholding.fine.absence.rules import absence_cap
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.personal_withholding.fine.absence.models import AbsenceFineCap
-    from ccnl_engine.personal_withholding.fine.inputs import DisciplinaryFineEvent
-    from ccnl_engine.personal_withholding.fine.models import FineCap
-    from ccnl_engine.working_time.hourly.policies import HourlyBase, HourlyTerms
+    from italian_payroll_engine.personal_withholding.fine.absence.models import (
+        AbsenceFineCap,
+    )
+    from italian_payroll_engine.personal_withholding.fine.inputs import (
+        DisciplinaryFineEvent,
+    )
+    from italian_payroll_engine.personal_withholding.fine.models import FineCap
+    from italian_payroll_engine.working_time.hourly.policies import (
+        HourlyBase,
+        HourlyTerms,
+    )
 
 __all__ = [
     "CcnlFineCap",

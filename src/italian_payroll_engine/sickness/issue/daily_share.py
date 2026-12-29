@@ -4,16 +4,22 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.employment.fixed_term.continuity.rules import short_service_notice
-from ccnl_engine.sickness.day.rules import SickDayKind
-from ccnl_engine.sickness.fund.rules import fund_issues
-from ccnl_engine.sickness.pay.reference import episode_wages
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.employment.fixed_term.continuity.rules import (
+    short_service_notice,
+)
+from italian_payroll_engine.sickness.day.rules import SickDayKind
+from italian_payroll_engine.sickness.fund.rules import fund_issues
+from italian_payroll_engine.sickness.pay.reference import episode_wages
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.sickness.pay.handlers import EpisodePay
-    from ccnl_engine.sickness.term.rules import SicknessTerms
+    from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.pay.handlers import EpisodePay
+    from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 _PAID = frozenset({SickDayKind.CARENZA, SickDayKind.INDEMNIFIED})
 
@@ -68,7 +74,7 @@ def _continuity(pay: EpisodePay, terms: SicknessTerms) -> tuple[CalculationIssue
     """Return the notice of a fixed-term worker paid the share early.
 
     Returns:
-        :func:`~ccnl_engine.employment.fixed_term.continuity.rules.
+        :func:`~italian_payroll_engine.employment.fixed_term.continuity.rules.
         short_service_notice` of the first day with the share; nothing without one.
     """
     rules = terms.rules

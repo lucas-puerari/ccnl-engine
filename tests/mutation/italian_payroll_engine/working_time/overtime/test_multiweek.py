@@ -14,8 +14,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.event.facade import OvertimeEvent, OvertimeKind
-from tests.mutation.ccnl_engine.working_time.overtime.test_supplementary import (
+from italian_payroll_engine.event.facade import OvertimeEvent, OvertimeKind
+from tests.mutation.italian_payroll_engine.working_time.overtime.test_supplementary import (  # noqa: E501
     _pay,
     _run,
 )

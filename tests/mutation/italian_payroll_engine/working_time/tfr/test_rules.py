@@ -12,10 +12,10 @@ from functools import cache
 
 import pytest
 
-from ccnl_engine.agreement.models import CCNL  # noqa: TC001
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.events import (
+from italian_payroll_engine.agreement.models import CCNL  # noqa: TC001
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.events import (
     HolidayWorkEvent,
     NightShiftEvent,
     OvertimeEvent,
@@ -23,13 +23,16 @@ from ccnl_engine.events import (
     ShiftKind,
     ShiftWorkEvent,
 )
-from ccnl_engine.types import present
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
-from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
-from ccnl_engine.working_time.services import resolve_work_event
-from ccnl_engine.working_time.tfr.models import SupplementTfr, SupplementTfrRule
-from ccnl_engine.working_time.tfr.policies import stated_band
-from ccnl_engine.working_time.tfr.rules import (
+from italian_payroll_engine.types import present
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.overtime.policies import CCNLOvertimeBands
+from italian_payroll_engine.working_time.services import resolve_work_event
+from italian_payroll_engine.working_time.tfr.models import (
+    SupplementTfr,
+    SupplementTfrRule,
+)
+from italian_payroll_engine.working_time.tfr.policies import stated_band
+from italian_payroll_engine.working_time.tfr.rules import (
     SUPPLEMENT_REGULARITY_UNSTATED,
     SUPPLEMENT_TFR_NOT_READ,
     TfrShare,

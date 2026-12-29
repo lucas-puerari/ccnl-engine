@@ -9,23 +9,30 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.absence.insured.rules import MonthPay
-from ccnl_engine.absence.insured.services import InsuredTerms
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.absence.month.models import MonthDeduction
-from ccnl_engine.absence.month.room.models import MonthRoom, StretchQuota
-from ccnl_engine.absence.month.room.services import month_room, rest_deductions
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import ParentalLeaveEvent, ParentalLeaveTaken, SicknessEpisode
-from ccnl_engine.sickness.term.rules import DailyQuota
-from tests.mutation.ccnl_engine.absence.month.quota_builders import (
+from italian_payroll_engine.absence.insured.rules import MonthPay
+from italian_payroll_engine.absence.insured.services import InsuredTerms
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.month.models import MonthDeduction
+from italian_payroll_engine.absence.month.room.models import MonthRoom, StretchQuota
+from italian_payroll_engine.absence.month.room.services import (
+    month_room,
+    rest_deductions,
+)
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import (
+    ParentalLeaveEvent,
+    ParentalLeaveTaken,
+    SicknessEpisode,
+)
+from italian_payroll_engine.sickness.term.rules import DailyQuota
+from tests.mutation.italian_payroll_engine.absence.month.quota_builders import (
     CHAIN,
     days_off,
     month_terms,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.models import InsuredAbsenceRates
+    from italian_payroll_engine.absence.insured.models import InsuredAbsenceRates
 
 _D = Decimal
 _BY_22, _BY_26 = DailyDivisorMethod.BY_22, DailyDivisorMethod.BY_26

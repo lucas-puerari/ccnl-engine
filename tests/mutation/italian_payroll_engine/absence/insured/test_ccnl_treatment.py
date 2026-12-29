@@ -20,7 +20,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -29,8 +29,8 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import (
     ExtraordinaryLeaveEvent,
     InpsSicknessBase,
     MaternityLeaveEvent,
@@ -38,7 +38,7 @@ from ccnl_engine.events import (
     ParentalLeaveTaken,
     WorkInjuryEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -47,7 +47,7 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.pay_item.facade import (
+from italian_payroll_engine.pay_item.facade import (
     AbsenceDeduction,
     AbsenceIntegrationItem,
     MaternityItem,
@@ -55,8 +55,8 @@ from ccnl_engine.pay_item.facade import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 _HIRED = date(2025, 1, 1)
 _INJURY = WorkInjuryEvent(date(2026, 3, 2), date(2026, 3, 13))

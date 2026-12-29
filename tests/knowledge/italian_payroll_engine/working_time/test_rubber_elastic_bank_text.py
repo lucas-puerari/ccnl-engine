@@ -10,11 +10,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import OvertimeEvent, OvertimeKind
-from ccnl_engine.inputs import WorkerCategory
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.turismo_cases import amount, run
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.turismo_cases import amount, run
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 

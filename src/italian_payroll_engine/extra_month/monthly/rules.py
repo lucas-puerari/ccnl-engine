@@ -11,18 +11,18 @@ import calendar
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.extra_month.days import absence_days
-from ccnl_engine.extra_month.models import ExtraMonthAccrual
-from ccnl_engine.extra_month.monthly.inputs import MonthlyRateiEvent
+from italian_payroll_engine.extra_month.days import absence_days
+from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.monthly.inputs import MonthlyRateiEvent
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.employment.fact.inputs import WorkPattern
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.event.facade import WorkEvent
-    from ccnl_engine.extra_month.models import MonthAccrualRule
-    from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
+    from italian_payroll_engine.employment.fact.inputs import WorkPattern
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.event.facade import WorkEvent
+    from italian_payroll_engine.extra_month.models import MonthAccrualRule
+    from italian_payroll_engine.extra_month.schedule.models import ExtraMonthSchedule
 
 __all__ = ["month_ratei", "monthly_days"]
 

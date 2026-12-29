@@ -18,9 +18,9 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.catalog import RulesetReadiness
-from ccnl_engine.provenance.source.models import SourceKind
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.catalog import RulesetReadiness
+from italian_payroll_engine.provenance.source.models import SourceKind
 from scripts.provenance.reference_case.check import AXES
 from scripts.provenance.validation_packet.check import SCENARIOS
 
@@ -222,7 +222,7 @@ def test_the_independent_comparisons_reach_the_page() -> None:
     assert 'id="checks-section"' not in _HTML
     assert 'id="scope-section"' not in _HTML
     assert 'id="sources-section"' in _HTML
-    assert "https://lucas-puerari.github.io/ccnl-engine/docs/trust/" in _HTML
+    assert "https://lucas-puerari.github.io/italian-payroll-engine/docs/trust/" in _HTML
     assert set(view["totals"]) == set(AXES)
     assert {
         s["scenario"] for c in view["ccnl"].values() for s in c["scenarios"]

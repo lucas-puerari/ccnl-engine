@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from enum import StrEnum
 from typing import TYPE_CHECKING, final
 
-from ccnl_engine.validators import (
+from italian_payroll_engine.validators import (
     parse_enum,
     require_bool,
     require_decimal,

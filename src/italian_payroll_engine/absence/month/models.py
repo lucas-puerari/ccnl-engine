@@ -7,7 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.decision.models import CalculationIssue
 
 __all__ = ["MonthDeduction"]
 

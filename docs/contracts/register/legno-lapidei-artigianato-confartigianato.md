@@ -324,7 +324,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
     **Ambito:** 2014 Art. 26 PDF p. 30, temporary higher-grade pay (read 2026-12-27 11:54:00 CET)
 
     - Temporary higher duties earn the salary of the higher grade for the duration of the assignment; at wood level D, ten higher-grade working days of March 2026 add EUR 36.50 to base salary. The month_segments input already supports this.
-    - Checked: tests/knowledge/ccnl_engine/compensation/test_wood_stone_higher_duties_text.py::test_wood_higher_duties_for_ten_working_days.
+    - Checked: tests/knowledge/italian_payroll_engine/compensation/test_wood_stone_higher_duties_text.py::test_wood_higher_duties_for_ten_working_days.
 
 ??? note "Controllo 2026-12-27: gpt-6-sol"
     **Ambito:** Art. 53(a), 2014 CCNL PDF p. 51, hourly proration (checked 2026-12-27 12:00:53 CET)
@@ -1020,7 +1020,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 
 ## Dati
 
-Il file da cui nasce questa pagina: [`agreement/legno-lapidei-artigianato-confartigianato.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json).
+Il file da cui nasce questa pagina: [`agreement/legno-lapidei-artigianato-confartigianato.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json).
 
 ## Esempio in Python
 

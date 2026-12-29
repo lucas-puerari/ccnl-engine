@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from ccnl_engine.validators import require_int
+from italian_payroll_engine.validators import require_int
 
 __all__ = ["AgriculturalDays"]
 

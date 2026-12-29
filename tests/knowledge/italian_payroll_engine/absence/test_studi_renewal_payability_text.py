@@ -9,7 +9,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -18,7 +18,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     CurrentYearTaxFacts,
     EmploymentPeriod,
     FamilyComposition,
@@ -27,7 +27,9 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from tests.integration.ccnl_engine.irpef.declaration.builders import RENEWAL_WAIVED
+from tests.integration.italian_payroll_engine.irpef.declaration.builders import (
+    RENEWAL_WAIVED,
+)
 
 pytestmark = pytest.mark.census("studi-professionali-confprofessioni")
 

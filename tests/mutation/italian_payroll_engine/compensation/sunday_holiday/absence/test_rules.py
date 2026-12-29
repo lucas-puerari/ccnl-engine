@@ -13,16 +13,18 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.sunday_holiday.absence.rules import worked_sundays
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.rest_day.inputs import Weekday
-from ccnl_engine.run.types import PeriodId
-from tests.mutation.ccnl_engine.sickness.test_handlers import _req
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.sunday_holiday.absence.rules import (
+    worked_sundays,
+)
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.run.types import PeriodId
+from tests.mutation.italian_payroll_engine.sickness.test_handlers import _req
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _TURISMO = "turismo-federalberghi"
 _ALL_SAINTS = date(2026, 11, 1)

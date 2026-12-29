@@ -11,23 +11,23 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.ledger.models import AccountKind, PostingIntent
-from ccnl_engine.ledger.remittance.models import SPECIAL_SUPPLEMENT_CREDIT
-from ccnl_engine.pay_item.facade import TaxCreditItem
-from ccnl_engine.pay_item.services import _require_resolution
-from ccnl_engine.working_time.tourism.rules import special_supplement
+from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
+from italian_payroll_engine.ledger.remittance.models import SPECIAL_SUPPLEMENT_CREDIT
+from italian_payroll_engine.pay_item.facade import TaxCreditItem
+from italian_payroll_engine.pay_item.services import _require_resolution
+from italian_payroll_engine.working_time.tourism.rules import special_supplement
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.event.handlers import _EventHandlerCtx
-    from ccnl_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.event.handlers import _EventHandlerCtx
+    from italian_payroll_engine.pay_item.facade import PayItem
 
 __all__ = ["CAPABILITY", "SupplementLines", "special_supplement_lines"]
 

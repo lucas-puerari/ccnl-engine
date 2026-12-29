@@ -17,12 +17,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.territorial.loaders import load_territorial_tables
-from ccnl_engine.territorial.percentage.rules import with_counted_allowances
-from ccnl_engine.territorial.rules import table_for
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.territorial.loaders import load_territorial_tables
+from italian_payroll_engine.territorial.percentage.rules import with_counted_allowances
+from italian_payroll_engine.territorial.rules import table_for
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
 
 pytestmark = pytest.mark.census("edilizia-ance")
 

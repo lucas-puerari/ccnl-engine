@@ -17,31 +17,31 @@ from dataclasses import dataclass, replace
 from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.hourly.absence.handlers import ACCRUAL_ITEM
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.compensation.hourly.absence.handlers import ACCRUAL_ITEM
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.decision.rules import _ccnl_rule
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.fund.contractual.deferral.rules import new_hire
-from ccnl_engine.fund.contractual.models import EARLIER_HOURS_UNKNOWN
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.facade import (
+from italian_payroll_engine.decision.rules import _ccnl_rule
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.fund.contractual.deferral.rules import new_hire
+from italian_payroll_engine.fund.contractual.models import EARLIER_HOURS_UNKNOWN
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.facade import (
     EmployeeWithholdingItem,
     FixedAllowanceEarning,
 )
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import _make_entry, _require_resolution
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import _make_entry, _require_resolution
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.total.handlers import _EventTotals
-    from ccnl_engine.fund.contractual.deferral.rules import NewHire
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.event.total.handlers import _EventTotals
+    from italian_payroll_engine.fund.contractual.deferral.rules import NewHire
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["CODE", "EndSum", "end_sum"]
 
@@ -154,7 +154,7 @@ def _posted(
 
     The accrual is posted at the gross: the run sets it to the gross less its
     share of the contributions and of the IRPEF once they are known
-    (:mod:`~ccnl_engine.compensation.hourly.absence.services`).
+    (:mod:`~italian_payroll_engine.compensation.hourly.absence.services`).
 
     Returns:
         The sum of ``quantity`` months or hours; nothing when it is zero.

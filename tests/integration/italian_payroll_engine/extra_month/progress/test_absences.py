@@ -15,11 +15,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollEngine, PeriodResult
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.run.models import RunKind
-from tests.knowledge.ccnl_engine.builders_configuration import (
+from italian_payroll_engine import PayrollEngine, PeriodResult
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.run.models import RunKind
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
     RESIDENT_ALGHERO,
     commercio_l4,
     year,

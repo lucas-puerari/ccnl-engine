@@ -5,12 +5,18 @@ from __future__ import annotations
 from dataclasses import replace
 from decimal import Decimal
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.sector.loaders import load_year_rules
-from ccnl_engine.tax_credit.account.models import UlterioreDetrazioneAccount
-from ccnl_engine.tax_credit.recovery.models import InstallmentRun, RecoveryPlan
-from ccnl_engine.tax_credit.ulteriore_detrazione.rules import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.tax_credit.account.models import UlterioreDetrazioneAccount
+from italian_payroll_engine.tax_credit.recovery.models import (
+    InstallmentRun,
+    RecoveryPlan,
+)
+from italian_payroll_engine.tax_credit.ulteriore_detrazione.rules import (
     UlterioreSettlement,
     settle_ulteriore,
 )

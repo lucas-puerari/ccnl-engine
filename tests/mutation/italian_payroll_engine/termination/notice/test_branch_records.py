@@ -9,18 +9,24 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.event.handlers import EventEffect
-from ccnl_engine.termination.notice import handlers
-from ccnl_engine.termination.notice.handlers import _not_owed, _protected_resignation
-from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
-from ccnl_engine.termination.notice.services import NoticeTerms
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.event.handlers import EventEffect
+from italian_payroll_engine.termination.notice import handlers
+from italian_payroll_engine.termination.notice.handlers import (
+    _not_owed,
+    _protected_resignation,
+)
+from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
+from italian_payroll_engine.termination.notice.services import NoticeTerms
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.handlers import _EventHandlerCtx
-    from ccnl_engine.termination.notice.posting.services import Inputs
+    from italian_payroll_engine.event.handlers import _EventHandlerCtx
+    from italian_payroll_engine.termination.notice.posting.services import Inputs
 
 
 def _terms() -> NoticeTerms:

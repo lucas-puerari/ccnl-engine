@@ -5,28 +5,31 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.month.room.rules import deduction_order
-from ccnl_engine.absence.payer.models import DayCover
-from ccnl_engine.balance.cash.account.models import RegimeCapAccount
-from ccnl_engine.event.total.policies import EVENT_FEATURES
-from ccnl_engine.pay_item.services import _ZERO
-from ccnl_engine.sickness.models import SicknessHistory
-from ccnl_engine.working_time.tfr.rules import TfrShare, tfr_notices
+from italian_payroll_engine.absence.month.room.rules import deduction_order
+from italian_payroll_engine.absence.payer.models import DayCover
+from italian_payroll_engine.balance.cash.account.models import RegimeCapAccount
+from italian_payroll_engine.event.total.policies import EVENT_FEATURES
+from italian_payroll_engine.pay_item.services import _ZERO
+from italian_payroll_engine.sickness.models import SicknessHistory
+from italian_payroll_engine.working_time.tfr.rules import TfrShare, tfr_notices
 
 if TYPE_CHECKING:
     from datetime import date
     from decimal import Decimal
 
-    from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
-    from ccnl_engine.event.facade import WorkEvent
-    from ccnl_engine.event.handlers import EventEffect
-    from ccnl_engine.leave.balance.models import LeaveAccount
-    from ccnl_engine.ledger.models import PostingIntent
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.regime.room.rules import SubstituteRoom
-    from ccnl_engine.severance.provision.models import TfrAdvancePaid
-    from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.variable_pay.arrears.models import ApartArrears
+    from italian_payroll_engine.decision.models import (
+        CalculationDecision,
+        CalculationIssue,
+    )
+    from italian_payroll_engine.event.facade import WorkEvent
+    from italian_payroll_engine.event.handlers import EventEffect
+    from italian_payroll_engine.leave.balance.models import LeaveAccount
+    from italian_payroll_engine.ledger.models import PostingIntent
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.regime.room.rules import SubstituteRoom
+    from italian_payroll_engine.severance.provision.models import TfrAdvancePaid
+    from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.variable_pay.arrears.models import ApartArrears
 
 
 def _has_effect(effect: EventEffect) -> bool:

@@ -12,7 +12,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -21,9 +21,14 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.events import OvertimeEvent
-from ccnl_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent, WeeklyHours
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    NoPensionFund,
+    Permanent,
+    WeeklyHours,
+)
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 pytestmark = pytest.mark.census("noleggio-autobus-conducente-anav")
 

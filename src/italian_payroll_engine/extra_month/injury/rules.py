@@ -14,20 +14,20 @@ from __future__ import annotations
 from datetime import timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
-from ccnl_engine.extra_month.days import absence_days
+from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
+from italian_payroll_engine.extra_month.days import absence_days
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
-    from ccnl_engine.absence.insured.injury_models import (
+    from italian_payroll_engine.absence.insured.injury_models import (
         InjuryExtraMonthBand,
         InjuryRules,
     )
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.event.facade import WorkEvent
-    from ccnl_engine.seniority.inputs import SeniorityFact
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.event.facade import WorkEvent
+    from italian_payroll_engine.seniority.inputs import SeniorityFact
 
 __all__ = ["late_injury_days"]
 

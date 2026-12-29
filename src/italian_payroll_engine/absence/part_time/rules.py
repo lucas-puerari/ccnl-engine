@@ -9,9 +9,11 @@ the hourly quota or the proportion of the clauses, and there it is the reading
 of the engine, declared with the amount of the other one in the files read for it.
 
 A vertical part-timer works fewer days, each worth more: his day is refused
-when the pattern is stated (:mod:`~ccnl_engine.absence.unit.rules`).  A pattern
+when the pattern is stated (:mod:`~italian_payroll_engine.absence.unit.rules`).  A
+pattern
 with hours on every day of the full-time week is that of a horizontal part time
-(:func:`~ccnl_engine.employment.full_time.rules.is_vertical`), also when they are
+(:func:`~italian_payroll_engine.employment.full_time.rules.is_vertical`), also when they
+are
 uneven: a long day and a short one deduct the same quota, as for a full-timer.
 When none is stated, the day is taken as horizontal and :func:`absence_notices`
 says so.
@@ -21,13 +23,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.absence.policies import verified_rules
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.policies import verified_rules
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.inputs import AbsenceEvent
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.absence.inputs import AbsenceEvent
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = ["DAY_TAKEN_AS_HORIZONTAL", "absence_notices"]
 

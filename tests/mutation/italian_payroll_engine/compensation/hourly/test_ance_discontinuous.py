@@ -18,7 +18,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -26,9 +26,9 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.events import SicknessEpisode
-from ccnl_engine.inputs import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.events import SicknessEpisode
+from italian_payroll_engine.inputs import (
     ContributableHours,
     NoPensionFund,
     PaidHolidayDays,
@@ -37,12 +37,14 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.sickness.base.inputs import InpsSicknessBase
-from tests.integration.ccnl_engine.irpef.declaration.builders import RENEWAL_WAIVED
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
+from tests.integration.italian_payroll_engine.irpef.declaration.builders import (
+    RENEWAL_WAIVED,
+)
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.knowledge.ccnl_engine.support import ENGINE
+from tests.knowledge.italian_payroll_engine.support import ENGINE
 
 pytestmark = pytest.mark.legal_scenario
 

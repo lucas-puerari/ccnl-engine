@@ -19,17 +19,17 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     DisabilityPermitEvent,
     InsuredPermitKind,
     MilitaryRecallEvent,
     StudyPermitEvent,
     StudyPermitKind,
 )
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.comunicazione_cases import artisan
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.comunicazione_cases import artisan
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid
 
 pytestmark = pytest.mark.census("comunicazione-artigianato-confartigianato")
 

@@ -15,20 +15,20 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.renewal_minimum.rules import substitute_tax
-from ccnl_engine.pay_item.facade import (
+from italian_payroll_engine.compensation.renewal_minimum.rules import substitute_tax
+from italian_payroll_engine.pay_item.facade import (
     AbsenceDeduction,
     AbsenceIntegrationItem,
     SicknessItem,
 )
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.renewal_minimum.rules import (
+    from italian_payroll_engine.compensation.renewal_minimum.rules import (
         RenewalMinimumAssessment,
     )
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.regime.models import PreferentialTaxRegime
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.regime.models import PreferentialTaxRegime
 
 __all__ = ["borne_increment", "top_up", "topped_up_increment", "with_taxed"]
 

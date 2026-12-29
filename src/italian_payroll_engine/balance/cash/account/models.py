@@ -8,7 +8,7 @@ tax year, so every one of them is non-negative, even when a single run
 posts a negative adjustment.
 
 The accounts of the tax credits paid on the payslip live in
-:mod:`~ccnl_engine.tax_credit.account.models`.
+:mod:`~italian_payroll_engine.tax_credit.account.models`.
 """
 
 from __future__ import annotations
@@ -64,7 +64,7 @@ class EarningsYtd:
     ``taxable`` can exceed ``gross`` (a fringe benefit above the threshold
     enters the taxable income but not the cash earnings).  The INPS base
     toward the massimale follows competence, not cash: it is in
-    :class:`~ccnl_engine.balance.competence.models.EmploymentAccrualState`.
+    :class:`~italian_payroll_engine.balance.competence.models.EmploymentAccrualState`.
 
     Attributes:
         gross: Sum of contractual gross earnings (CASH_EARNINGS ledger
@@ -186,7 +186,7 @@ class WithholdingShortfall:
     the worker, who pays it (art. 23 c. 3 DPR 600/1973 for 2026, art. 33
     c. 4 D.Lgs. 33/2025 from 2027), unless the worker asked in writing to
     defer the IRPEF to the next year
-    (:class:`~ccnl_engine.withholding.deferral.inputs.DeferredShortfall`).
+    (:class:`~italian_payroll_engine.withholding.deferral.inputs.DeferredShortfall`).
 
     A credit recovery (trattamento integrativo, somma esente, installments
     of an earlier year) the pay cannot cover is tracked the same way, apart

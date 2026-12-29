@@ -9,7 +9,7 @@
   ],
   "source": {
     "document": "Observed payslip p04",
-    "path": "tests/knowledge/ccnl_engine/period/observed_payslip/p04.json",
+    "path": "tests/knowledge/italian_payroll_engine/period/observed_payslip/p04.json",
     "section": "pay_elements"
   },
   "inputs": {

@@ -9,15 +9,15 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.leave.models import LeaveEntitlementTier, LeaveRules
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.working_time.week.rules import with_week_days
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.leave.models import LeaveEntitlementTier, LeaveRules
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.working_time.week.rules import with_week_days
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 
 def _absence(ccnl: CCNL) -> DailyDivisorMethod:

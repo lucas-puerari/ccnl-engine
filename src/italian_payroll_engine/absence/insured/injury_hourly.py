@@ -20,17 +20,17 @@ from typing import TYPE_CHECKING, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.compensation.hourly.base import hourly_elements
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.compensation.hourly.base import hourly_elements
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
-    from ccnl_engine.absence.insured.models import InjuryRules
-    from ccnl_engine.absence.insured.rules import InsuredPay
-    from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
+    from italian_payroll_engine.absence.insured.models import InjuryRules
+    from italian_payroll_engine.absence.insured.rules import InsuredPay
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 
 __all__ = ["HourlyInjuryBand", "HourlyInjuryIntegration", "with_hourly_injury"]
 

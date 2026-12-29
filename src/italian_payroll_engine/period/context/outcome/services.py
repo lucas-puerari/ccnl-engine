@@ -10,7 +10,7 @@ worked: the employer owes the fixed shares, no share in percent and no
 elemento distinto is due, and the worker's share is not withheld from a
 payslip at zero.  A fund whose regulation suspends the contribution in an
 unpaid leave (Fondo Est) posts nothing in a month wholly in one, paid in part
-or not (:func:`~ccnl_engine.period.context.outcome.rules.in_unpaid_leave`).
+or not (:func:`~italian_payroll_engine.period.context.outcome.rules.in_unpaid_leave`).
 """
 
 from __future__ import annotations
@@ -19,17 +19,20 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.renewal_minimum.services import assess_run
-from ccnl_engine.compensation.sunday_holiday.services import sunday_holiday
-from ccnl_engine.fund.health.services import FundOutcome, contractual_funds
-from ccnl_engine.period.context.outcome.rules import UNPAID_KINDS, in_unpaid_leave
-from ccnl_engine.period.step.input.services import variable_events
-from ccnl_engine.period.step.services import run_events
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.withholding.cap.services import run_net
+from italian_payroll_engine.compensation.renewal_minimum.services import assess_run
+from italian_payroll_engine.compensation.sunday_holiday.services import sunday_holiday
+from italian_payroll_engine.fund.health.services import FundOutcome, contractual_funds
+from italian_payroll_engine.period.context.outcome.rules import (
+    UNPAID_KINDS,
+    in_unpaid_leave,
+)
+from italian_payroll_engine.period.step.input.services import variable_events
+from italian_payroll_engine.period.step.services import run_events
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.withholding.cap.services import run_net
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["with_outcomes"]
 

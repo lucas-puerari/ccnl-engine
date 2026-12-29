@@ -6,9 +6,9 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.provenance.ruleset.assurance.models import RulesetKind
-from ccnl_engine.provenance.ruleset.models import RulesetReadiness
-from tests.unit.ccnl_engine.provenance.ruleset.builders import (
+from italian_payroll_engine.provenance.ruleset.assurance.models import RulesetKind
+from italian_payroll_engine.provenance.ruleset.models import RulesetReadiness
+from tests.unit.italian_payroll_engine.provenance.ruleset.builders import (
     ccnl_ruleset,
     ruleset_identity,
     tax_ruleset,

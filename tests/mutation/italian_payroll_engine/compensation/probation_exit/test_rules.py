@@ -10,15 +10,18 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.probation_exit.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.probation_exit.rules import (
     owed_clause,
     paid_until,
     probation_unknown,
 )
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.period.inputs import EmploymentPeriod, TerminationCause
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.period.inputs import (
+    EmploymentPeriod,
+    TerminationCause,
+)
 
 _WORK = load_ccnl("autoscuole-unasca").work_rules
 assert _WORK is not None

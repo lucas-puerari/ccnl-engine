@@ -11,7 +11,7 @@
         "section": "Art. 61"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.sunday_holidays",
       "calculation": "abolished_holidays",
       "state": "unverified",
       "scenarios": [],
@@ -56,7 +56,7 @@
         "section": "Art. 62"
       },
       "discriminant": "permanent",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -71,7 +71,7 @@
         "section": "Art. 62 chiarimento a verbale"
       },
       "discriminant": "termination_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -101,7 +101,7 @@
         "section": "Allegato 8 b)"
       },
       "discriminant": "professional_track",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#apprenticeship",
       "calculation": "apprentice_pay",
       "state": "unverified",
       "scenarios": [],
@@ -131,7 +131,7 @@
         "section": "Art. 42"
       },
       "discriminant": "underclassification",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#apprenticeship",
       "calculation": "apprentice_pay",
       "state": "unverified",
       "scenarios": [],
@@ -146,7 +146,7 @@
         "section": "Allegato 1, 1"
       },
       "discriminant": "aug_2027_l1",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -161,7 +161,7 @@
         "section": "Allegato 1, 2"
       },
       "discriminant": "aug_2027_l2",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -176,7 +176,7 @@
         "section": "Allegato 1, 3"
       },
       "discriminant": "aug_2027_l3",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -191,7 +191,7 @@
         "section": "Allegato 1, 4"
       },
       "discriminant": "aug_2027_l4",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -206,7 +206,7 @@
         "section": "Allegato 1, 5"
       },
       "discriminant": "aug_2027_l5",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -221,7 +221,7 @@
         "section": "Allegato 1, 6"
       },
       "discriminant": "aug_2027_l6",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -236,7 +236,7 @@
         "section": "Allegato 1, 6 SUPER"
       },
       "discriminant": "aug_2027_l6s",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -251,7 +251,7 @@
         "section": "Allegato 1, 7"
       },
       "discriminant": "aug_2027_l7",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -266,7 +266,7 @@
         "section": "Allegato 1, Q"
       },
       "discriminant": "aug_2027_quadri",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -281,7 +281,7 @@
         "section": "Art. 70"
       },
       "discriminant": "daily_hourly_divisors",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.hourly_divisor;work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.hourly_divisor;work_rules.absence_rules",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -296,7 +296,7 @@
         "section": "Allegato 1, 1"
       },
       "discriminant": "jun_2026_l1",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -311,7 +311,7 @@
         "section": "Allegato 1, 2"
       },
       "discriminant": "jun_2026_l2",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -326,7 +326,7 @@
         "section": "Allegato 1, 3"
       },
       "discriminant": "jun_2026_l3",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -341,7 +341,7 @@
         "section": "Allegato 1, 4"
       },
       "discriminant": "jun_2026_l4",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -356,7 +356,7 @@
         "section": "Allegato 1, 5"
       },
       "discriminant": "jun_2026_l5",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -371,7 +371,7 @@
         "section": "Allegato 1, 6"
       },
       "discriminant": "jun_2026_l6",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -386,7 +386,7 @@
         "section": "Allegato 1, 6 SUPER"
       },
       "discriminant": "jun_2026_l6s",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -401,7 +401,7 @@
         "section": "Allegato 1, 7"
       },
       "discriminant": "jun_2026_l7",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -416,7 +416,7 @@
         "section": "Allegato 1, Q"
       },
       "discriminant": "jun_2026_quadri",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -671,7 +671,7 @@
         "section": "Art. 70-bis"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.accrual_rule",
       "calculation": "fixed_term_accrual",
       "state": "unverified",
       "scenarios": [],
@@ -701,7 +701,7 @@
         "section": "Art. 78"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.additional_months",
       "calculation": "fourteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -776,11 +776,11 @@
         "section": "Art. 23"
       },
       "discriminant": "est",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.health_funds",
       "calculation": "healthcare_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/health/test_services_g01_funds.py::test_the_fund_or_its_element[ortofrutticoli-agrumari-4-funds4-paid4]"
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_g01_funds.py::test_the_fund_or_its_element[ortofrutticoli-agrumari-4-funds4-paid4]"
       ],
       "remediation": "Recheck exact values and scope in the cited bundle path and test."
     },
@@ -793,7 +793,7 @@
         "section": "Art. 23 nota a verbale"
       },
       "discriminant": "est_may_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.health_funds",
       "calculation": "healthcare_fund",
       "state": "unverified",
       "scenarios": [],
@@ -943,11 +943,11 @@
         "section": "Art. 48"
       },
       "discriminant": "shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.time_supplements",
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_g01_overtime_rates.py::test_ortofrutticoli_rates_of_articles_48_to_55"
+        "tests/mutation/italian_payroll_engine/working_time/test_g01_overtime_rates.py::test_ortofrutticoli_rates_of_articles_48_to_55"
       ],
       "remediation": "Recheck exact values and scope in the cited bundle path and test."
     },
@@ -975,11 +975,11 @@
         "section": "Art. 50"
       },
       "discriminant": "holiday_night",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_g01_overtime_rates.py::test_ortofrutticoli_rates_of_articles_48_to_55"
+        "tests/mutation/italian_payroll_engine/working_time/test_g01_overtime_rates.py::test_ortofrutticoli_rates_of_articles_48_to_55"
       ],
       "remediation": "Recheck exact values and scope in the cited bundle path and test."
     },
@@ -1007,11 +1007,11 @@
         "section": "Art. 50"
       },
       "discriminant": "weekday",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_g01_overtime_rates.py::test_ortofrutticoli_rates_of_articles_48_to_55"
+        "tests/mutation/italian_payroll_engine/working_time/test_g01_overtime_rates.py::test_ortofrutticoli_rates_of_articles_48_to_55"
       ],
       "remediation": "Recheck exact values and scope in the cited bundle path and test."
     },
@@ -1024,11 +1024,11 @@
         "section": "Art. 56"
       },
       "discriminant": "annual_66_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.leave_rules",
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/leave/test_permit_deadline.py::test_ortofrutticoli_pays_the_66_hours_at_the_deadline[False-period0-paid0]"
+        "tests/mutation/italian_payroll_engine/leave/test_permit_deadline.py::test_ortofrutticoli_pays_the_66_hours_at_the_deadline[False-period0-paid0]"
       ],
       "remediation": "Recheck exact values and scope in the cited bundle path and test."
     },
@@ -1041,7 +1041,7 @@
         "section": "Art. 56"
       },
       "discriminant": "seasonal",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.fixed_term_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.fixed_term_pay",
       "calculation": "paid_leave",
       "state": "unverified",
       "scenarios": [],
@@ -1056,11 +1056,11 @@
         "section": "Art. 56"
       },
       "discriminant": "unpaid_absence",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.leave_rules.permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.leave_rules.permits",
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_twelfths_unpaid_permits_text.py::test_a_month_without_pay_matures_no_permit[ortofrutticoli-agrumari]"
+        "tests/knowledge/italian_payroll_engine/leave/test_twelfths_unpaid_permits_text.py::test_a_month_without_pay_matures_no_permit[ortofrutticoli-agrumari]"
       ],
       "remediation": "The days without any pay are not served. Recheck the linked tests against the clause (PDF p. 49) when the text changes."
     },
@@ -1073,7 +1073,7 @@
         "section": "Art. 26"
       },
       "discriminant": "parents",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.parental_hourly",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.parental_hourly",
       "calculation": "parental_leave",
       "state": "unverified",
       "scenarios": [],
@@ -1088,7 +1088,7 @@
         "section": "Art. 50-quater"
       },
       "discriminant": "supplemental",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.time_supplements",
       "calculation": "part_time",
       "state": "unverified",
       "scenarios": [],
@@ -1208,11 +1208,11 @@
         "section": "Art. 72"
       },
       "discriminant": "composite_3445",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.fixed_term_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.fixed_term_pay",
       "calculation": "seasonal_compensation",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/fixed_term/test_ortofrutticoli.py::test_a_seasonal_worker_is_paid_the_hours_and_the_indemnity"
+        "tests/mutation/italian_payroll_engine/compensation/fixed_term/test_ortofrutticoli.py::test_a_seasonal_worker_is_paid_the_hours_and_the_indemnity"
       ],
       "remediation": "Recheck exact values and scope in the cited bundle path and test."
     },
@@ -1225,7 +1225,7 @@
         "section": "Art. 42"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
@@ -1240,7 +1240,7 @@
         "section": "Art. 81"
       },
       "discriminant": "level_rates",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
@@ -1255,7 +1255,7 @@
         "section": "Art. 79"
       },
       "discriminant": "month_rounding",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.accrual_rule",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
@@ -1270,7 +1270,7 @@
         "section": "Art. 81"
       },
       "discriminant": "permanent",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
@@ -1345,11 +1345,11 @@
         "section": "Art. 25"
       },
       "discriminant": "comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_comporto_texts.py::test_ortofrutticoli_counts_the_year_from_the_first_episode"
+        "tests/knowledge/italian_payroll_engine/sickness/test_comporto_texts.py::test_ortofrutticoli_counts_the_year_from_the_first_episode"
       ],
       "remediation": "Recheck exact values and scope in the cited bundle path and test."
     },
@@ -1377,11 +1377,11 @@
         "section": "Art. 22"
       },
       "discriminant": "permanent",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_p1_sickness_texts.py::test_sick_pay_bands_from_the_texts[ortofrutticoli-agrumari-1-rates0-180]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_p1_sickness_texts.py::test_sick_pay_bands_from_the_texts[ortofrutticoli-agrumari-1-rates0-180]"
       ],
       "remediation": "Recheck exact values and scope in the cited bundle path and test."
     },
@@ -1454,11 +1454,11 @@
         "section": "Art. 55"
       },
       "discriminant": "seasonal",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.fixed_term_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.fixed_term_pay",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/fixed_term/test_ortofrutticoli.py::test_the_seasonal_worker_takes_no_sunday_holiday_quota"
+        "tests/mutation/italian_payroll_engine/compensation/fixed_term/test_ortofrutticoli.py::test_the_seasonal_worker_takes_no_sunday_holiday_quota"
       ],
       "remediation": "Recheck exact values and scope in the cited bundle path and test."
     },
@@ -1471,11 +1471,11 @@
         "section": "Art. 55"
       },
       "discriminant": "sunday_coincidence",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_g01_clauses.py::test_ognissanti_and_4_november_on_the_first_sunday[ortofrutticoli-agrumari-4]"
+        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_g01_clauses.py::test_ognissanti_and_4_november_on_the_first_sunday[ortofrutticoli-agrumari-4]"
       ],
       "remediation": "Recheck exact values and scope in the cited bundle path and test."
     },
@@ -1488,11 +1488,11 @@
         "section": "Art. 54"
       },
       "discriminant": "sunday_rest",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_g01_overtime_rates.py::test_ortofrutticoli_rates_of_articles_48_to_55"
+        "tests/mutation/italian_payroll_engine/working_time/test_g01_overtime_rates.py::test_ortofrutticoli_rates_of_articles_48_to_55"
       ],
       "remediation": "Recheck exact values and scope in the cited bundle path and test."
     },
@@ -1505,11 +1505,11 @@
         "section": "Art. 16"
       },
       "discriminant": "fon_te",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_fonte_enrolment_fees_text.py::test_ortofrutticoli_art_16"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_fonte_enrolment_fees_text.py::test_ortofrutticoli_art_16"
       ],
       "remediation": "Recheck art. 16 at the next renewal: 1% each of the TFR base for a member under any kind of contract. The enrolment fee, 11.88 EUR of the employer and 3.62 of the worker (Fon.Te. instructions of 28 November 2025, p. 11), falls in the month of PensionFundEnrolment.enrolled_on."
     },
@@ -1567,11 +1567,11 @@
         "section": "Art. 94"
       },
       "discriminant": "level_seniority",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-ortofrutticoli-agrumari-Q-120-90]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-ortofrutticoli-agrumari-Q-120-90]"
       ],
       "remediation": "Recheck exact values and scope in the cited bundle path and test."
     },
@@ -1584,7 +1584,7 @@
         "section": "Art. 94"
       },
       "discriminant": "seasonal",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.fixed_term_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.fixed_term_pay",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -1749,7 +1749,7 @@
         "section": "Art. 77"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.additional_months",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -1764,11 +1764,11 @@
         "section": "Artt. 77-78"
       },
       "discriminant": "unpaid_periods",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.accrual_rule",
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/extra_month/test_twelfths_unpaid_periods_text.py::test_a_month_without_pay_is_a_twelfth_less[ortofrutticoli-agrumari]"
+        "tests/knowledge/italian_payroll_engine/extra_month/test_twelfths_unpaid_periods_text.py::test_a_month_without_pay_is_a_twelfth_less[ortofrutticoli-agrumari]"
       ],
       "remediation": "The quattordicesima follows the same clause. Every day absent whole without pay counts, a strike too: our reading, in the note of the rule. Recheck the linked tests against the clause (PDF p. 61) when the text changes."
     },
@@ -1826,7 +1826,7 @@
         "section": "Art. 88"
       },
       "discriminant": "mission",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.travel_allowance",
       "calculation": "travel_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -1976,7 +1976,7 @@
         "section": "Art. 28"
       },
       "discriminant": "levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],

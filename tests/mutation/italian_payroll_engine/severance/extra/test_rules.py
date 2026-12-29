@@ -7,12 +7,12 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
-from ccnl_engine.severance.extra import rules
+from italian_payroll_engine.severance.extra import rules
 
 if TYPE_CHECKING:
     import pytest
 
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 
 def test_the_quotas_add_up(monkeypatch: pytest.MonkeyPatch) -> None:

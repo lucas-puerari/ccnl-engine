@@ -4,18 +4,18 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.agreement.facade import CCNL, CoverageNote, NoteKind
-from ccnl_engine.capability.loaders import (
+from italian_payroll_engine.agreement.facade import CCNL, CoverageNote, NoteKind
+from italian_payroll_engine.capability.loaders import (
     load_capability_catalog,
 )
-from ccnl_engine.capability.registry.models import (
+from italian_payroll_engine.capability.registry.models import (
     CapabilityImplementation,
 )
-from ccnl_engine.capability.support.services import (
+from italian_payroll_engine.capability.support.services import (
     ccnl_capabilities,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import DataIntegrityError
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import DataIntegrityError
 
 _CATALOG = load_capability_catalog(2026)
 _IMPL = CapabilityImplementation

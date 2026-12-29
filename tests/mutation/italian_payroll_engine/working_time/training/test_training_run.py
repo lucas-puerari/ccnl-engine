@@ -13,7 +13,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -23,9 +23,9 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import TrainingHoursEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import TrainingHoursEvent
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     NoPensionFund,
@@ -33,8 +33,8 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.working_time.training.handlers import TRAINING_PAID
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.working_time.training.handlers import TRAINING_PAID
 
 _HIRED = date(2026, 2, 1)
 

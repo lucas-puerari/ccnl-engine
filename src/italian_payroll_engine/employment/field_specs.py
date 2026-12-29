@@ -6,24 +6,24 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.ceiling.inputs import ContributionHistory
-from ccnl_engine.contribution.exemption.inputs import (
+from italian_payroll_engine.contribution.ceiling.inputs import ContributionHistory
+from italian_payroll_engine.contribution.exemption.inputs import (
     ContributionExemption as Exemption,
 )
-from ccnl_engine.contribution.exemption.inputs import (
+from italian_payroll_engine.contribution.exemption.inputs import (
     MothersExemption,
 )
-from ccnl_engine.employment.fact.inputs import WeeklyHours, WorkPattern
-from ccnl_engine.employment.lodging.inputs import ServiceLodging
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.pension_fund.inputs import PENSION_FUND_TYPES
-from ccnl_engine.regime.impatriati.inputs import ImpatriatiRegime
-from ccnl_engine.seniority.inputs import SeniorityFact
-from ccnl_engine.severance.provision.models import TfrFundBalance
-from ccnl_engine.validators import FieldSpec
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours, WorkPattern
+from italian_payroll_engine.employment.lodging.inputs import ServiceLodging
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.pension_fund.inputs import PENSION_FUND_TYPES
+from italian_payroll_engine.regime.impatriati.inputs import ImpatriatiRegime
+from italian_payroll_engine.seniority.inputs import SeniorityFact
+from italian_payroll_engine.severance.provision.models import TfrFundBalance
+from italian_payroll_engine.validators import FieldSpec
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.inputs import Employment
+    from italian_payroll_engine.employment.inputs import Employment
 
 
 def employment_fields(

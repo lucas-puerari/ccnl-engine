@@ -18,20 +18,24 @@ from dataclasses import dataclass
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.calendar.services import standard_calendar
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.calendar.services import standard_calendar
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.extra_month.models import ExtraMonthAccrual
-from ccnl_engine.extra_month.qualification.services import worker_accrual_rule
-from ccnl_engine.types import present
+from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.qualification.services import (
+    worker_accrual_rule,
+)
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.fund.contractual.deferral.models import ContributionDeferral
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.fund.contractual.deferral.models import (
+        ContributionDeferral,
+    )
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = [
     "NewHire",

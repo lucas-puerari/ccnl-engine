@@ -34,7 +34,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -43,8 +43,8 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.events import AbsenceEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     NoPensionFund,
@@ -53,12 +53,12 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.results import AccountKind
+from italian_payroll_engine.results import AccountKind
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 _TERME = "aziende-termali-federterme"
 _AUTOSCUOLE = "autoscuole-unasca"

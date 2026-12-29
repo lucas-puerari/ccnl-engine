@@ -8,20 +8,23 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.fact.hours.inputs import ContributableHours, LevelHours
-from ccnl_engine.employment.fact.inputs import (
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.fact.hours.inputs import (
+    ContributableHours,
+    LevelHours,
+)
+from italian_payroll_engine.employment.fact.inputs import (
     WeeklyHours,
     WorkPattern,
     check_pattern_hours,
     check_within_full_time,
 )
-from ccnl_engine.employment.inputs import Employment, Permanent
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.seniority.inputs import (
+from italian_payroll_engine.employment.inputs import Employment, Permanent
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.seniority.inputs import (
     SeniorityFact,
     SenioritySource,
 )

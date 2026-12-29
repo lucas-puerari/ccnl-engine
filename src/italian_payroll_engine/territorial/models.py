@@ -15,12 +15,12 @@ from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
-from ccnl_engine.agreement.validity.rules import TimeSeries  # noqa: TC001
-from ccnl_engine.employment.category.models import WorkerCategory  # noqa: TC001
-from ccnl_engine.fund.health.floor.models import FundFloor  # noqa: TC001
-from ccnl_engine.provenance.source.models import SourceDocument  # noqa: TC001
-from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
-from ccnl_engine.territorial.percentage.models import CountedAllowance  # noqa: TC001
+from italian_payroll_engine.agreement.validity.rules import TimeSeries  # noqa: TC001
+from italian_payroll_engine.employment.category.models import WorkerCategory  # noqa: TC001
+from italian_payroll_engine.fund.health.floor.models import FundFloor  # noqa: TC001
+from italian_payroll_engine.provenance.source.models import SourceDocument  # noqa: TC001
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
+from italian_payroll_engine.territorial.percentage.models import CountedAllowance  # noqa: TC001
 
 __all__ = ["CallerStated", "ElementKind", "TerritorialElement", "TerritorialTable"]
 
@@ -79,7 +79,7 @@ class TerritorialElement(BaseModel):
         absence_day_divisor: Days of the month a monthly allowance paid on
             the days worked is divided into: it loses one of them for each
             day of absence the clause does not count as worked
-            (:mod:`~ccnl_engine.territorial.absence`; 26 for the ERT of the
+            (:mod:`~italian_payroll_engine.territorial.absence`; 26 for the ERT of the
             CCRL Veneto panificazione, maintainer decision of 2026-12-06);
             ``None`` pays it whole.  An allowance with a divisor is left out
             of the daily quota of an absence, which would deduct it again.

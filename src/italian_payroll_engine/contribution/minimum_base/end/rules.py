@@ -14,11 +14,11 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING, Protocol
 
-from ccnl_engine.pay_item.services import _ZERO
+from italian_payroll_engine.pay_item.services import _ZERO
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.total.handlers import _EventTotals
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.event.total.handlers import _EventTotals
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["with_end_pay"]
 

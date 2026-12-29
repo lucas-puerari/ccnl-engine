@@ -13,8 +13,8 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.apprenticeship.net_cap.rules import capped_on_contributions
-from ccnl_engine.compensation.element.types import (
+from italian_payroll_engine.apprenticeship.net_cap.rules import capped_on_contributions
+from italian_payroll_engine.compensation.element.types import (
     ApprenticeshipScaling,
     MonthlyPayChain,
 )

@@ -10,9 +10,9 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.contribution.tfr.services import TfrAccrual
-from ccnl_engine.employment.fact.inputs import PublicEndOfService
-from ccnl_engine.ledger.models import AccountKind
+from italian_payroll_engine.contribution.tfr.services import TfrAccrual
+from italian_payroll_engine.employment.fact.inputs import PublicEndOfService
+from italian_payroll_engine.ledger.models import AccountKind
 
 _HALF = Decimal("0.5")
 

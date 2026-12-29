@@ -46,9 +46,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     BonusEvent,
     LeaveBucket,
     LeaveTakenEvent,
@@ -59,8 +59,8 @@ from ccnl_engine.events import (
     WorkEvent,
     WorkInjuryEvent,
 )
-from ccnl_engine.inputs import CommissionFacts
-from tests.knowledge.ccnl_engine.federturismo_cases import amount, items, run
+from italian_payroll_engine.inputs import CommissionFacts
+from tests.knowledge.italian_payroll_engine.federturismo_cases import amount, items, run
 
 pytestmark = pytest.mark.census("industria-turistica-federturismo")
 

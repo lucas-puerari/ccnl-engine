@@ -16,10 +16,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import SicknessEpisode, WorkInjuryEvent
-from ccnl_engine.inputs import Apprentice
-from tests.knowledge.ccnl_engine.confapi_cases import run
-from tests.knowledge.ccnl_engine.federmeccanica_cases import (
+from italian_payroll_engine.events import SicknessEpisode, WorkInjuryEvent
+from italian_payroll_engine.inputs import Apprentice
+from tests.knowledge.italian_payroll_engine.confapi_cases import run
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import (
     IMPIEGATO,
     paid,
 )

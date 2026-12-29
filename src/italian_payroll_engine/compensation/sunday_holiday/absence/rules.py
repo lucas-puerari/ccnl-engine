@@ -13,19 +13,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.sunday_holiday.rules import (
+from italian_payroll_engine.compensation.sunday_holiday.rules import (
     STATUTORY,
     clause_of,
     sundays,
 )
-from ccnl_engine.employment.rest_day.models import RestDays
-from ccnl_engine.sickness.holiday.rules import sunday_target_holidays
+from italian_payroll_engine.employment.rest_day.models import RestDays
+from italian_payroll_engine.sickness.holiday.rules import sunday_target_holidays
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.sickness.holiday.models import SicknessHoliday
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.sickness.holiday.models import SicknessHoliday
 
 __all__ = ["worked_sundays"]
 

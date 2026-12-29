@@ -14,8 +14,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.apprenticeship.models import ApprenticeshipPeriod
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.apprenticeship.models import ApprenticeshipPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 
 def _track(slug: str, name: str) -> list[tuple[int, Decimal]]:

@@ -7,11 +7,11 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.termination.notice.types import NoticeStart
+from italian_payroll_engine.termination.notice.types import NoticeStart
 
 if TYPE_CHECKING:
-    from ccnl_engine.calendar.holiday.models import NationalHolidays
-    from ccnl_engine.termination.notice.band.models import NoticeBand
+    from italian_payroll_engine.calendar.holiday.models import NationalHolidays
+    from italian_payroll_engine.termination.notice.band.models import NoticeBand
 
 __all__ = [
     "NoticePeriod",

@@ -24,11 +24,11 @@ from typing import TYPE_CHECKING
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.facade import OvertimeEvent
+    from italian_payroll_engine.event.facade import OvertimeEvent
 
 __all__ = [
     "EXEMPT_QUOTA_UNKNOWN",

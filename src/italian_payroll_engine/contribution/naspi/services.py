@@ -1,6 +1,6 @@
 """NASpI surcharge of the run of a context, and its issue.
 
-The rule is in :mod:`~ccnl_engine.contribution.naspi.rules`.  A run
+The rule is in :mod:`~italian_payroll_engine.contribution.naspi.rules`.  A run
 whose surcharge depends on a fact the request leaves unknown computes the
 employer contributions without exclusion and renewals, and its
 ``inps_employer`` decision and an incomplete issue naming the fact say that
@@ -13,19 +13,19 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.naspi.rules import (
+from italian_payroll_engine.contribution.naspi.rules import (
     SurchargeReason,
     naspi_surcharge,
 )
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.contribution.naspi.rules import NaspiSurcharge
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.contribution.naspi.rules import NaspiSurcharge
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["ISSUE_CODE", "naspi_issue", "run_naspi_surcharge", "with_naspi"]
 

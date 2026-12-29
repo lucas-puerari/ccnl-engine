@@ -7,14 +7,17 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.cohort.rules import _annual_leave_days, with_cohorts
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.leave.models import LeaveEntitlementTier
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.agreement.cohort.rules import (
+    _annual_leave_days,
+    with_cohorts,
+)
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.leave.models import LeaveEntitlementTier
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 
 
 @pytest.mark.parametrize(

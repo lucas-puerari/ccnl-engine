@@ -12,9 +12,9 @@ from dataclasses import fields
 from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING, cast
 
-from ccnl_engine.collection.validators import items_of_type, tuple_of
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import (
+from italian_payroll_engine.collection.validators import items_of_type, tuple_of
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import (
     reject,
     require_code,
     require_date,
@@ -25,11 +25,11 @@ from ccnl_engine.validators import (
 if TYPE_CHECKING:
     from _typeshed import DataclassInstance
 
-    from ccnl_engine.calendar.payment.models import PaymentId
-    from ccnl_engine.contribution.base.models import InpsBaseYtd
-    from ccnl_engine.run.models import PayrollRunId
-    from ccnl_engine.surtax.obligation.models import SurtaxObligation
-    from ccnl_engine.withholding.deferral.inputs import (
+    from italian_payroll_engine.calendar.payment.models import PaymentId
+    from italian_payroll_engine.contribution.base.models import InpsBaseYtd
+    from italian_payroll_engine.run.models import PayrollRunId
+    from italian_payroll_engine.surtax.obligation.models import SurtaxObligation
+    from italian_payroll_engine.withholding.deferral.inputs import (
         DeferredShortfall,
     )
 

@@ -1,6 +1,6 @@
 # Per iniziare { #get-started }
 
-Usa ccnl-engine per controllare una busta paga o simulare un anno. Puoi provare entrambe le operazioni nella [demo](../../demo/) senza scrivere codice, oppure usare il pacchetto Python. Scegli il controllo se hai già un cedolino con i suoi totali. Scegli la simulazione se vuoi conoscere gli importi dei cedolini di un intero anno.
+Usa italian-payroll-engine per controllare una busta paga o simulare un anno. Puoi provare entrambe le operazioni nella [demo](../../demo/) senza scrivere codice, oppure usare il pacchetto Python. Scegli il controllo se hai già un cedolino con i suoi totali. Scegli la simulazione se vuoi conoscere gli importi dei cedolini di un intero anno.
 
 | Operazione | Cosa ti serve | Cosa ottieni |
 |---|---|---|
@@ -12,7 +12,7 @@ Usa ccnl-engine per controllare una busta paga o simulare un anno. Puoi provare 
 Serve Python 3.12 o successivo:
 
 ```bash
-pip install ccnl-engine
+pip install italian-payroll-engine
 ```
 
 Fissa la versione per ottenere risultati riproducibili: un aggiornamento delle regole cambia gli importi.

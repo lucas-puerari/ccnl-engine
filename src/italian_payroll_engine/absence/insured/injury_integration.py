@@ -6,24 +6,28 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.probation.rules import (
+from italian_payroll_engine.absence.insured.probation.rules import (
     fixed_term_left_out,
     law_alone,
     probation_rules,
 )
-from ccnl_engine.absence.insured.reference.rules import paid_by_fund
-from ccnl_engine.absence.insured.term.rules import fixed_term_rules
-from ccnl_engine.absence.insured.waiting.rules import on_injury_base
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.sickness.holiday.rules import legacy_section_issue
+from italian_payroll_engine.absence.insured.reference.rules import paid_by_fund
+from italian_payroll_engine.absence.insured.term.rules import fixed_term_rules
+from italian_payroll_engine.absence.insured.waiting.rules import on_injury_base
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.sickness.holiday.rules import legacy_section_issue
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.models import InjuryRates, InjuryRules
-    from ccnl_engine.absence.insured.rules import MonthPay
-    from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.sickness.holiday.models import SicknessHoliday
+    from italian_payroll_engine.absence.insured.models import InjuryRates, InjuryRules
+    from italian_payroll_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.sickness.holiday.models import SicknessHoliday
 
 _ZERO = Decimal(0)
 #: Capability of a work injury.

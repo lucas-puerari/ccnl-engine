@@ -11,7 +11,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -20,10 +20,15 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.compensation.individual.inputs import IndividualElement
-from ccnl_engine.inputs import EmploymentPeriod, Permanent, WeeklyHours, WorkerCategory
-from ccnl_engine.run.models import RunKind
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    Permanent,
+    WeeklyHours,
+    WorkerCategory,
+)
+from italian_payroll_engine.run.models import RunKind
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 _CCNLS = ("turismo-federalberghi", "turismo-federalberghi-alberghi-minori")
 

@@ -3,7 +3,7 @@
 A worker hired or terminated during a month is paid the daily quotas of the
 days of that month the employment covers, never the full monthly pay.  The
 daily quota is the one the CCNL sets for its unpaid absences
-(:class:`~ccnl_engine.absence.models.DailyDivisorMethod`), so a
+(:class:`~italian_payroll_engine.absence.models.DailyDivisorMethod`), so a
 hire, a termination and an absence count the same payable days:
 
 - ``by_22``: one twenty-second per employed Monday to Friday;
@@ -34,7 +34,7 @@ hours of the days it does not cover (Chimica art. 16 point 1 b: "verrà
 detratta la retribuzione afferente le ore non lavorate"), what an unpaid
 absence of the same days leaves: up to half of the month off every hour is
 deducted, past it the hours worked keep one hourly quota each
-(:func:`ccnl_engine.absence.month.rules.deduction_limit`).  A worker hired on
+(:func:`italian_payroll_engine.absence.month.rules.deduction_limit`).  A worker hired on
 Monday 2 February has missed no hour and is paid the whole month; a span
 without a Monday to Friday is paid nothing.
 
@@ -55,7 +55,7 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal
 
-from ccnl_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.models import DailyDivisorMethod
 
 __all__ = ["SUNDAY", "MonthProration", "month_working_days", "payable_days"]
 

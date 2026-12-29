@@ -30,8 +30,8 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import CompetenceYearPlan, Employment, PayrollRun
-from ccnl_engine.inputs import (
+from italian_payroll_engine import CompetenceYearPlan, Employment, PayrollRun
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     PensionFundEnrolment,
@@ -39,15 +39,19 @@ from ccnl_engine.inputs import (
     TerminationCause,
     WeeklyHours,
 )
-from ccnl_engine.results import AccountKind
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from italian_payroll_engine.results import AccountKind
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE, regular_period
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import (
+    EMPLOYER,
+    ENGINE,
+    regular_period,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = pytest.mark.legal_scenario
 

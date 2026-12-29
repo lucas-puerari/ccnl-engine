@@ -18,9 +18,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.inputs import EmploymentPeriod
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.inputs import EmploymentPeriod
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 _RUN = PayrollRun.fourteenth(2026, 6)
 _CODE = "prior_extra_month_unknown"

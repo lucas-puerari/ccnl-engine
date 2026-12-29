@@ -15,15 +15,15 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.loyalty.base import award_pay, counted_months
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
-from tests.unit.ccnl_engine.builders import _series
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.loyalty.base import award_pay, counted_months
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
+from tests.unit.italian_payroll_engine.builders import _series
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.loyalty.models import LoyaltyPremium
+    from italian_payroll_engine.compensation.loyalty.models import LoyaltyPremium
 
 
 def _allowance(code: str, amount: str, *, in_kind: bool = False) -> Allowance:

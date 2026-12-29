@@ -2,10 +2,11 @@
 
 The handler prices the meals and lodging of the event and records the
 amount in a ``board_price`` decision; the run withholds it from the net pay
-after every other line (:mod:`~ccnl_engine.compensation.board.price.services`),
+after every other line
+(:mod:`~italian_payroll_engine.compensation.board.price.services`),
 so it lowers no taxable base, no withholding cap and no garnishable net.
 A live-in worker's board of the month is valued by
-:mod:`~ccnl_engine.compensation.board.live_in.rules`: withheld the same way
+:mod:`~italian_payroll_engine.compensation.board.live_in.rules`: withheld the same way
 when the worker pays it, else added to the TFR base.
 """
 
@@ -14,20 +15,23 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.board.live_in.rules import live_in_value
-from ccnl_engine.compensation.board.price.inputs import FEATURE
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.compensation.board.live_in.rules import live_in_value
+from italian_payroll_engine.compensation.board.price.inputs import FEATURE
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.agreement.validity.rules import TimeSeries
-    from ccnl_engine.compensation.board.price.inputs import BoardTakenEvent
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.validity.rules import TimeSeries
+    from italian_payroll_engine.compensation.board.price.inputs import BoardTakenEvent
 
 __all__ = ["BOARD_PRICE", "LIVE_IN_TFR", "_handle_board_taken"]
 

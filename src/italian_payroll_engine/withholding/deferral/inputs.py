@@ -39,10 +39,10 @@ from datetime import date, timedelta
 from decimal import ROUND_DOWN, Decimal
 from typing import final
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.provenance.statute.rules import WITHHOLDING_CODE_FROM
-from ccnl_engine.validators import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.provenance.statute.rules import WITHHOLDING_CODE_FROM
+from italian_payroll_engine.validators import (
     reject,
     require_date,
     require_decimal,
@@ -165,7 +165,7 @@ class DeferredShortfall:
         A ``tax_year`` before 2020, a ``deferred_from`` outside ``tax_year``
         and January and February of the next year, or an ``irpef`` that is
         not a positive finite amount raises
-        :class:`~ccnl_engine.errors.InvalidInputError`.
+        :class:`~italian_payroll_engine.errors.InvalidInputError`.
         """
         owner = "DeferredShortfall"
         require_int(

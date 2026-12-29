@@ -2,7 +2,7 @@
 
 A worker who signed a delegation (``Employment.union_dues_from``) pays, on
 each payment the CCNL names
-(:class:`~ccnl_engine.personal_withholding.union.models.UnionDues`), its
+(:class:`~italian_payroll_engine.personal_withholding.union.models.UnionDues`), its
 share of the base salary the run pays, valued at the reference date of the
 CCNL, or the amount the delegation sets (``Employment.union_dues_amount``),
 which comes first: the monthly payslip, and the tredicesima and quattordicesima runs
@@ -10,7 +10,7 @@ when the CCNL counts 13 or 14 payments.  A run before the first month of
 the delegation, an adjustment run, the extra months a termination settles
 and a CCNL that sets no dues withhold nothing.  The run takes the dues
 last, after the price of the board, from the net pay the other lines
-leave (:mod:`~ccnl_engine.personal_withholding.net.services`).
+leave (:mod:`~italian_payroll_engine.personal_withholding.net.services`).
 """
 
 from __future__ import annotations
@@ -18,28 +18,31 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.pay_item.models import BaseSalaryEarning, FixedAllowanceEarning
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.personal_withholding.net.services import (
+from italian_payroll_engine.pay_item.models import (
+    BaseSalaryEarning,
+    FixedAllowanceEarning,
+)
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.personal_withholding.net.services import (
     NetDeduction,
     withhold_from_net,
 )
-from ccnl_engine.run.types import RunKind
+from italian_payroll_engine.run.types import RunKind
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.personal_withholding.union.models import UnionDues
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.personal_withholding.union.models import UnionDues
 
 __all__ = [
     "AMOUNT_UNKNOWN",

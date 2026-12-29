@@ -43,16 +43,16 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount, PayrollRun
-from ccnl_engine.compensation.individual.inputs import IndividualElement
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.events import OvertimeEvent, SicknessEpisode
-from ccnl_engine.inputs import EmploymentPeriod
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine import EmployerProfile, Headcount, PayrollRun
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.events import OvertimeEvent, SicknessEpisode
+from italian_payroll_engine.inputs import EmploymentPeriod
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 _PULIZIA = "pulizia-artigianato-confartigianato"
 _MECCANICA = "metalmeccanico-artigianato"

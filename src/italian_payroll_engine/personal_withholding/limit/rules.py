@@ -4,20 +4,20 @@ Each limit names the rule it applies and quotes it from the Normattiva page
 of the article in force on 31 October 2026, or on 1 January 2027 for art.
 171 D.Lgs. 33/2025, which replaces art. 72-ter DPR 602/1973 from that day
 with the same words; the sha256 is of the page fetched.  See
-:mod:`~ccnl_engine.personal_withholding.rules` for how they combine.
+:mod:`~italian_payroll_engine.personal_withholding.rules` for how they combine.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 
-from ccnl_engine.personal_withholding.inputs import PersonalWithholdingKind
-from ccnl_engine.provenance.source.models import (
+from italian_payroll_engine.personal_withholding.inputs import PersonalWithholdingKind
+from italian_payroll_engine.provenance.source.models import (
     SourceDocument,
     SourceKind,
     SourceLocation,
 )
-from ccnl_engine.provenance.statute.rules import WITHHOLDING_CODE_FROM
+from italian_payroll_engine.provenance.statute.rules import WITHHOLDING_CODE_FROM
 
 __all__ = [
     "ASSIGNMENTS",

@@ -6,16 +6,18 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.accrual_comparison.models import AccrualComparison
-from ccnl_engine.compensation.rest_extension.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.accrual_comparison.models import (
+    AccrualComparison,
+)
+from italian_payroll_engine.compensation.rest_extension.rules import (
     extended,
     with_rest_extension,
 )
-from ccnl_engine.employment.fixed_term.inputs import NaspiExclusion
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.inputs import FixedTerm, Permanent
-from ccnl_engine.leave.types import MonthCredit
+from italian_payroll_engine.employment.fixed_term.inputs import NaspiExclusion
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.inputs import FixedTerm, Permanent
+from italian_payroll_engine.leave.types import MonthCredit
 
 _FIPE = load_ccnl("pubblici-esercizi-fipe-angem")
 _TERM = date(2026, 9, 30)

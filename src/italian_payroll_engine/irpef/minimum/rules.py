@@ -16,21 +16,21 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
-from ccnl_engine.irpef.deduction.rules import (
+from italian_payroll_engine.irpef.deduction.rules import (
     minimum_left_to_tax_return,
 )
-from ccnl_engine.provenance.source.models import (
+from italian_payroll_engine.provenance.source.models import (
     SourceDocument,
     SourceKind,
     SourceLocation,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.sector.models import YearRules
 
 __all__ = ["MINIMUM_PROPORTIONED", "minimum_decision"]
 

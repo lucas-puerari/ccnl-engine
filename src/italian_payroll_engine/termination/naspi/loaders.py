@@ -6,9 +6,9 @@ from functools import cache
 
 from pydantic import ValidationError
 
-from ccnl_engine.errors import DataIntegrityError, UnsupportedTaxYearError
-from ccnl_engine.sector.raw.loaders import _try_ruleset, read_year_json
-from ccnl_engine.termination.naspi.models import NaspiDismissalRules
+from italian_payroll_engine.errors import DataIntegrityError, UnsupportedTaxYearError
+from italian_payroll_engine.sector.raw.loaders import _try_ruleset, read_year_json
+from italian_payroll_engine.termination.naspi.models import NaspiDismissalRules
 
 __all__ = ["load_naspi_dismissal_rules"]
 

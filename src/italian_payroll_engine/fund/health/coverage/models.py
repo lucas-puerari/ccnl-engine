@@ -7,13 +7,13 @@ from typing import TYPE_CHECKING, Literal, Self
 
 from pydantic import Field, model_validator
 
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.employment.apprentice.inputs import Apprentice
-from ccnl_engine.fund.health.floor.models import FundFloor
-from ccnl_engine.fund.health.subsector.models import EmployerSubsectors
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.employment.apprentice.inputs import Apprentice
+from italian_payroll_engine.fund.health.floor.models import FundFloor
+from italian_payroll_engine.fund.health.subsector.models import EmployerSubsectors
 
 if TYPE_CHECKING:
-    from ccnl_engine.employer.inputs import EmployerProfile
+    from italian_payroll_engine.employer.inputs import EmployerProfile
 
 __all__ = ["FundScope", "RateBase"]
 
@@ -47,7 +47,7 @@ class FundScope(EmployerSubsectors):
             the firm share and the run leaves out, with a notice (FASC).
         association_share: Part of the rate of the firm the members of an
             association do not owe
-            (:mod:`~ccnl_engine.fund.health.association.rules`; FASC, FAI).
+            (:mod:`~italian_payroll_engine.fund.health.association.rules`; FASC, FAI).
         first_term_alone: Whether the months of a fixed term are those first
             agreed, without the extensions (FISM: "anche se seguita da proroga").
         in_place_of: Code of the pension fund of the CCNL whose firm share is

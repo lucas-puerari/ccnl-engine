@@ -12,18 +12,21 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.events import StandbyEvent, StandbyKind
-from ccnl_engine.working_time.standby.models import StandbyManagers, StandbyRules
-from ccnl_engine.working_time.standby.rules import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.events import StandbyEvent, StandbyKind
+from italian_payroll_engine.working_time.standby.models import (
+    StandbyManagers,
+    StandbyRules,
+)
+from italian_payroll_engine.working_time.standby.rules import (
     reject_manager,
     standby_issues,
     travel_pay,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 _DAY = date(2026, 6, 9)
 _MANAGERS = StandbyManagers(role="manager", levels=("A", "B"))

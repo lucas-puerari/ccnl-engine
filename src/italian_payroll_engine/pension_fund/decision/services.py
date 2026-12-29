@@ -1,8 +1,10 @@
 """Decision of the pension fund contributions of one run.
 
 Enrolment is voluntary (D.Lgs. 252/2005 art. 1 c. 2), so it is a fact of
-the employment: :class:`~ccnl_engine.pension_fund.inputs.PensionFundEnrolment` or
-:class:`~ccnl_engine.pension_fund.inputs.NoPensionFund`.  An enrolment left unknown
+the employment:
+:class:`~italian_payroll_engine.pension_fund.inputs.PensionFundEnrolment` or
+:class:`~italian_payroll_engine.pension_fund.inputs.NoPensionFund`.  An enrolment left
+unknown
 leaves the contributions undetermined on every CCNL of the private sectors and
 the public administration, whether or not the bundle holds its fund: the
 decision is incomplete and an issue names the fact.  Domestic work has no fund
@@ -17,39 +19,42 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.compensation.raccordo.services import erc_of
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.compensation.raccordo.services import erc_of
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.decision.rules import _ccnl_rule
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.fund.contractual.rules import contractual_run
-from ccnl_engine.fund.universal.rules import contractual_clause
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pension_fund.compulsory.rules import beside_compulsory
-from ccnl_engine.pension_fund.conversion.services import (
+from italian_payroll_engine.decision.rules import _ccnl_rule
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.fund.contractual.rules import contractual_run
+from italian_payroll_engine.fund.universal.rules import contractual_clause
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pension_fund.compulsory.rules import beside_compulsory
+from italian_payroll_engine.pension_fund.conversion.services import (
     converted_seniority,
 )
-from ccnl_engine.pension_fund.decision.rules import minimum_extra
-from ccnl_engine.pension_fund.enrolment.fee.services import fee_inputs, with_fee
-from ccnl_engine.pension_fund.enrolment.rules import check_tfr_only
-from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
-from ccnl_engine.pension_fund.rules import (
+from italian_payroll_engine.pension_fund.decision.rules import minimum_extra
+from italian_payroll_engine.pension_fund.enrolment.fee.services import (
+    fee_inputs,
+    with_fee,
+)
+from italian_payroll_engine.pension_fund.enrolment.rules import check_tfr_only
+from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
+from italian_payroll_engine.pension_fund.rules import (
     CAPABILITY,
     NOT_ENROLLED,
     resolve_terms,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.pension_fund.rules import (
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.pension_fund.rules import (
         PensionContribution,
         PensionFundTerms,
     )
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _ZERO = Decimal(0)
 _NOT_IN_BUNDLE = "not_in_bundle"

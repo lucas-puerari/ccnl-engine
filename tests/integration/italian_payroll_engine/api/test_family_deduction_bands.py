@@ -10,9 +10,9 @@ year lands on the income of the case:
 with the tredicesima taxable from
 ``oracles_payslip_metalmeccanico_c3_2026``.  The worker
 declares no income beyond this employment
-(:meth:`~ccnl_engine.inputs.CurrentYearTaxFacts.employment_only`), so the
+(:meth:`~italian_payroll_engine.inputs.CurrentYearTaxFacts.employment_only`), so the
 employment income of the year is the reddito complessivo.  Expected
-deductions come from :mod:`tests.knowledge.ccnl_engine.family.oracles`.
+deductions come from :mod:`tests.knowledge.italian_payroll_engine.family.oracles`.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -32,7 +32,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     CurrentYearTaxFacts,
     DependentRelationship,
     FamilyComposition,
@@ -40,24 +40,24 @@ from ccnl_engine.inputs import (
     OpeningBalances,
     Permanent,
 )
-from ccnl_engine.results import CalculationStatus
-from tests.integration.ccnl_engine.family.builders import (
+from italian_payroll_engine.results import CalculationStatus
+from tests.integration.italian_payroll_engine.family.builders import (
     declared_dependent,
 )
-from tests.integration.ccnl_engine.withholding.builders import (
+from tests.integration.italian_payroll_engine.withholding.builders import (
     paid_before,
 )
-from tests.knowledge.ccnl_engine.family.oracles import (
+from tests.knowledge.italian_payroll_engine.family.oracles import (
     SPOUSE_BAND_EXAMPLES,
     spouse_deduction,
 )
-from tests.knowledge.ccnl_engine.period.oracles import (
+from tests.knowledge.italian_payroll_engine.period.oracles import (
     C3_MINIMUM_FROM_JUNE_2026,
     employee_taxable,
 )
 
 if TYPE_CHECKING:
-    from tests.knowledge.ccnl_engine.family.oracles import IncomeBand
+    from tests.knowledge.italian_payroll_engine.family.oracles import IncomeBand
 
 _ENGINE = PayrollEngine.bundled()
 _SPOUSE = FamilyComposition(

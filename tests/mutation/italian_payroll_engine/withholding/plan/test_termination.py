@@ -4,23 +4,25 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.calendar.models import WorkCalendar
-from ccnl_engine.calendar.payment.models import PaymentId
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.fact.inputs import WorkPattern
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.extra_month.models import DEFAULT_MONTH_ACCRUAL_RULE
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.run.models import PayrollRun
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.withholding.plan.services import (
+from italian_payroll_engine.calendar.models import WorkCalendar
+from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.fact.inputs import WorkPattern
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.extra_month.models import DEFAULT_MONTH_ACCRUAL_RULE
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.withholding.plan.services import (
     _slot_fraction,
     resolve_withholding_schedule,
     upcoming_recurring_gross,
 )
-from tests.integration.ccnl_engine.withholding.builders import calendar_schedule
+from tests.integration.italian_payroll_engine.withholding.builders import (
+    calendar_schedule,
+)
 
 
 def test_june_termination_excludes_july_payable_fourteenth() -> None:

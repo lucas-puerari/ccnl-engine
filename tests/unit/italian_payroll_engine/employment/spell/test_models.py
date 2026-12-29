@@ -11,15 +11,15 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.employment.spell.models import (
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.employment.spell.models import (
     EmploymentSpell,
     spell_days,
     spells_of,
     spells_with,
     unpaid_days_between,
 )
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 _PATH = "TaxCashState.employment_spells"
 

@@ -13,23 +13,26 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.absence.insured.injury_models import InjuryIntegrationBand, InjuryRules
-from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
-from ccnl_engine.absence.insured.ratei.handlers import (
+from italian_payroll_engine.absence.insured.injury_models import (
+    InjuryIntegrationBand,
+    InjuryRules,
+)
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
+from italian_payroll_engine.absence.insured.ratei.handlers import (
     _above_treatment,
     with_injury_ratei,
 )
-from ccnl_engine.absence.insured.rules import InsuredPay
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
-from ccnl_engine.events import WorkInjuryEvent
-from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.absence.insured.rules import InsuredPay
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
+from italian_payroll_engine.events import WorkInjuryEvent
+from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.period.results import PeriodResult
 
 _INJURED = date(2026, 1, 9)
 _FACTS = {"inail_extra_months_pay", "inail_ferie_pay"}

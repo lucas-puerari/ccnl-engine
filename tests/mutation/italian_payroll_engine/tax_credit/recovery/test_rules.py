@@ -11,12 +11,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.balance.obligation.models import (
+from italian_payroll_engine.balance.obligation.models import (
     SOMMA_ESENTE_RECOVERY,
     ULTERIORE_RECOVERY,
 )
-from ccnl_engine.tax_credit.recovery.models import InstallmentRun
-from ccnl_engine.tax_credit.recovery.rules import open_plan
+from italian_payroll_engine.tax_credit.recovery.models import InstallmentRun
+from italian_payroll_engine.tax_credit.recovery.rules import open_plan
 
 
 @pytest.mark.parametrize(

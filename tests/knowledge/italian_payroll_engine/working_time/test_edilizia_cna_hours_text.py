@@ -33,7 +33,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     HolidayWorkEvent,
     HolidayWorkKind,
     NightShiftEvent,
@@ -42,10 +42,12 @@ from ccnl_engine.events import (
     ShiftKind,
     ShiftWorkEvent,
 )
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census("edilizia-artigianato-cna")
 

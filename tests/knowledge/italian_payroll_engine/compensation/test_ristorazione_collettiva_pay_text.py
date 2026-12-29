@@ -35,34 +35,34 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount, PayrollRun
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.compensation.change.rules import MonthSegment
-from ccnl_engine.events import (
+from italian_payroll_engine import EmployerProfile, Headcount, PayrollRun
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.compensation.change.rules import MonthSegment
+from italian_payroll_engine.events import (
     AbsenceEvent,
     HolidayWorkEvent,
     NightShiftEvent,
     OvertimeEvent,
     OvertimeKind,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
-from tests.knowledge.ccnl_engine.fipe_cases import CATERING, run
+from italian_payroll_engine.run.types import PeriodId
+from tests.knowledge.italian_payroll_engine.fipe_cases import CATERING, run
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("pubblici-esercizi-fipe-angem-ristorazione-collettiva")
 

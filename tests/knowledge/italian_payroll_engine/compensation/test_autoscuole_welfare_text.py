@@ -12,7 +12,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -20,7 +20,12 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent, WeeklyHours
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    NoPensionFund,
+    Permanent,
+    WeeklyHours,
+)
 
 
 def _notices(month: int, hours: int = 39) -> list[tuple[str, bool]]:

@@ -8,16 +8,16 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.irpef.net.rules import NetIrpef
-from ccnl_engine.irpef.rules import period_irpef_gross
-from ccnl_engine.tax_credit.rules import CreditOutcome
-from ccnl_engine.withholding.rules import (
+from italian_payroll_engine.irpef.net.rules import NetIrpef
+from italian_payroll_engine.irpef.rules import period_irpef_gross
+from italian_payroll_engine.tax_credit.rules import CreditOutcome
+from italian_payroll_engine.withholding.rules import (
     NO_PAY,
     PayPeriod,
     PeriodTax,
     period_tax,
 )
-from tests.unit.ccnl_engine.builders import make_year_rules
+from tests.unit.italian_payroll_engine.builders import make_year_rules
 
 _ZERO = Decimal(0)
 _RULES = make_year_rules()

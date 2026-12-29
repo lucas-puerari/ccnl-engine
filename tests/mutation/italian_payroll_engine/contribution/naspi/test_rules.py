@@ -1,7 +1,7 @@
 """NASpI surcharge of a fixed-term contract (L. 92/2012 art. 2 c. 3, 28, 29).
 
 The rules are the minimal ones of
-:func:`tests.unit.ccnl_engine.builders.make_year_rules`:
+:func:`tests.unit.italian_payroll_engine.builders.make_year_rules`:
 1.4% and 0.5 points per renewal, the figures of c. 28.
 """
 
@@ -12,17 +12,20 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.contribution.naspi.rules import (
+from italian_payroll_engine.contribution.naspi.rules import (
     SurchargeReason,
     naspi_surcharge,
 )
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm, NaspiExclusion
-from ccnl_engine.employment.inputs import Apprentice, Permanent
-from tests.unit.ccnl_engine.builders import make_year_rules
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fixed_term.inputs import (
+    FixedTerm,
+    NaspiExclusion,
+)
+from italian_payroll_engine.employment.inputs import Apprentice, Permanent
+from tests.unit.italian_payroll_engine.builders import make_year_rules
 
 if TYPE_CHECKING:
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.sector.models import YearRules
 
 _RULES = make_year_rules()
 _AGRICULTURE = _RULES.model_copy(

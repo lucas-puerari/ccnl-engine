@@ -24,26 +24,28 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.event.handlers import EventEffect
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.termination.notice.protection.rules import halved_housed_notice
-from ccnl_engine.termination.notice.selection import NOTICE, _issue
-from ccnl_engine.termination.notice.workdays import period_months
-from ccnl_engine.termination.notice.worker import resignation_period
-from ccnl_engine.types import present
+from italian_payroll_engine.event.handlers import EventEffect
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.termination.notice.protection.rules import (
+    halved_housed_notice,
+)
+from italian_payroll_engine.termination.notice.selection import NOTICE, _issue
+from italian_payroll_engine.termination.notice.workdays import period_months
+from italian_payroll_engine.termination.notice.worker import resignation_period
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
-    from ccnl_engine.termination.notice.rules import NoticePeriod
-    from ccnl_engine.termination.notice.services import NoticeTerms
+    from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
+    from italian_payroll_engine.termination.notice.rules import NoticePeriod
+    from italian_payroll_engine.termination.notice.services import NoticeTerms
 
 __all__ = ["WITHHELD", "worker_debt_effect"]
 

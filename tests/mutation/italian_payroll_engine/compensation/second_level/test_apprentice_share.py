@@ -13,9 +13,11 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.second_level.rules import with_second_level_elements
-from ccnl_engine.inputs import SecondLevelAgreement, SecondLevelElement
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.second_level.rules import (
+    with_second_level_elements,
+)
+from italian_payroll_engine.inputs import SecondLevelAgreement, SecondLevelElement
 
 _DAY = date(2026, 3, 1)
 

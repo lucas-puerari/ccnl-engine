@@ -19,7 +19,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -28,22 +28,24 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.compensation.legacy_holiday.services import (
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.compensation.legacy_holiday.services import (
     _annual,
     _holiday,
     _holiday_count,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
-from ccnl_engine.pay_item.facade import FixedAllowanceEarning
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.run.types import RunKind
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
+from italian_payroll_engine.pay_item.facade import FixedAllowanceEarning
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.run.types import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.legacy_holiday.models import LegacyHolidayPayment
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.compensation.legacy_holiday.models import (
+        LegacyHolidayPayment,
+    )
+    from italian_payroll_engine.period.context.services import RunContext
 
 
 def _result(

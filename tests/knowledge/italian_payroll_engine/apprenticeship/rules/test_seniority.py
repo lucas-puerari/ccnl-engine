@@ -21,12 +21,12 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.inputs import Apprentice, SeniorityFact, SenioritySource
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine import Employment
+from italian_payroll_engine.inputs import Apprentice, SeniorityFact, SenioritySource
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = pytest.mark.legal_scenario
 

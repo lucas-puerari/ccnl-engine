@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.hospital.rules import dependants_issue
-from ccnl_engine.sickness.seasonal.rules import payer_notice
+from italian_payroll_engine.sickness.hospital.rules import dependants_issue
+from italian_payroll_engine.sickness.seasonal.rules import payer_notice
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationIssue
-    from ccnl_engine.sickness.day.models import SickPayRules
-    from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.sickness.pay.handlers import EpisodePay
+    from italian_payroll_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.sickness.day.models import SickPayRules
+    from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.pay.handlers import EpisodePay
 
 __all__ = [
     "AGRICULTURAL_DAYS_UNKNOWN",

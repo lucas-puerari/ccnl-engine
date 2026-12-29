@@ -6,8 +6,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import CompetenceYearPlan, Employment, InvalidInputError
-from ccnl_engine.inputs import (
+from italian_payroll_engine import CompetenceYearPlan, Employment, InvalidInputError
+from italian_payroll_engine.inputs import (
     FixedTerm,
     NaspiExclusion,
     NoPensionFund,
@@ -15,12 +15,18 @@ from ccnl_engine.inputs import (
     Permanent,
     PublicEndOfService,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.selection.policies import CompetencePeriod
-from ccnl_engine.variable_pay.inputs import BonusEvent
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import employment_only
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE, regular_period
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.selection.policies import CompetencePeriod
+from italian_payroll_engine.variable_pay.inputs import BonusEvent
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
+    employment_only,
+)
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import (
+    EMPLOYER,
+    ENGINE,
+    regular_period,
+)
 
 
 def _public_employment(regime: PublicEndOfService) -> Employment:

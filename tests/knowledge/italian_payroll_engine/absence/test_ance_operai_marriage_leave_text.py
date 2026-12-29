@@ -21,8 +21,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import DisabilityPermitEvent, InsuredPermitKind
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
+from italian_payroll_engine.events import DisabilityPermitEvent, InsuredPermitKind
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
 
 pytestmark = pytest.mark.census("edilizia-ance")
 

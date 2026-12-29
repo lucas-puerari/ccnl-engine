@@ -11,8 +11,8 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.events import (
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.events import (
     AbsenceEvent,
     GenderViolenceLeaveEvent,
     LeaveTakenEvent,
@@ -23,19 +23,19 @@ from ccnl_engine.events import (
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.variable_pay.commission.inputs import CommissionFacts
-from ccnl_engine.variable_pay.commission.rules import (
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.variable_pay.commission.inputs import CommissionFacts
+from italian_payroll_engine.variable_pay.commission.rules import (
     COMMISSION_AVERAGE,
     extra_month_commission,
     leave_commission,
     paid_absence_commission,
     with_commission,
 )
-from tests.knowledge.ccnl_engine.variable_pay import (
+from tests.knowledge.italian_payroll_engine.variable_pay import (
     test_commercio_commission_averages_text as text,
 )
-from tests.mutation.ccnl_engine.variable_pay.commission.window.test_rules import (
+from tests.mutation.italian_payroll_engine.variable_pay.commission.window.test_rules import (  # noqa: E501
     _ALL,
     _COMMERCIO,
     _COOPERATIVE,
@@ -43,8 +43,8 @@ from tests.mutation.ccnl_engine.variable_pay.commission.window.test_rules import
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.run.models import PayrollRun
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.run.models import PayrollRun
 
 pytestmark = pytest.mark.census("commercio-confcommercio")
 

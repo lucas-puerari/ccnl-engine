@@ -5,22 +5,22 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.sickness.day.models import SickPayRules
-from ccnl_engine.sickness.day.rules import SickDayKind, classify_days
-from ccnl_engine.sickness.indemnity.models import (
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.day.rules import SickDayKind, classify_days
+from italian_payroll_engine.sickness.indemnity.models import (
     InpsSickPayRates,
     SickPayBand,
     SickPayCoverage,
 )
-from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
-from ccnl_engine.sickness.pay.handlers import episode_pay
-from ccnl_engine.sickness.term.rules import DailyQuota, SicknessTerms
-from ccnl_engine.sickness.variant.rules import with_sickness_variant
+from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
+from italian_payroll_engine.sickness.pay.handlers import episode_pay
+from italian_payroll_engine.sickness.term.rules import DailyQuota, SicknessTerms
+from italian_payroll_engine.sickness.variant.rules import with_sickness_variant
 
 _INPS = InpsSickPayRates(
     carenza_days=3,

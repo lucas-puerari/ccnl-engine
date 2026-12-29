@@ -9,26 +9,26 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.balance.cash.account.models import FringeYtd
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.event.facade import FringeEvent, WelfareEvent
-from ccnl_engine.inputs import DependentRelationship, FamilyComposition
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.period.services import (
+from italian_payroll_engine.balance.cash.account.models import FringeYtd
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.event.facade import FringeEvent, WelfareEvent
+from italian_payroll_engine.inputs import DependentRelationship, FamilyComposition
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.reconciliation.validators import reconcile
-from ccnl_engine.run.types import PeriodId
-from tests.integration.ccnl_engine.family.builders import (
+from italian_payroll_engine.reconciliation.validators import reconcile
+from italian_payroll_engine.run.types import PeriodId
+from tests.integration.italian_payroll_engine.family.builders import (
     declared_dependent,
 )
-from tests.integration.ccnl_engine.period.builders import (
+from tests.integration.italian_payroll_engine.period.builders import (
     account_total,
     period_request,
 )

@@ -13,8 +13,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import InvalidInputError, PayrollEngine
-from ccnl_engine.inputs import (
+from italian_payroll_engine import InvalidInputError, PayrollEngine
+from italian_payroll_engine.inputs import (
     ExtraMonthKind,
     ImportedRatei,
     InpsBaseYtd,
@@ -24,7 +24,10 @@ from ccnl_engine.inputs import (
     stored_state_from_json,
     stored_state_to_json,
 )
-from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, year
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
+    commercio_l4,
+    year,
+)
 
 _ENGINE = PayrollEngine.bundled()
 

@@ -17,7 +17,7 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 | Livello | Dal 1° marzo 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
-| **TECNOLOGO** | 2.878,15 € | 3.076,87 € | +198,72 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2025-2027+%28trattamento+economico%29+-+ARAN%2C+Universit%C3%A0%2C+tecnologi+a+tempo+indeterminato&level=TECNOLOGO&shown=2878.15+from+2026-03-01%3B+3076.87+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **TECNOLOGO** | 2.878,15 € | 3.076,87 € | +198,72 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2025-2027+%28trattamento+economico%29+-+ARAN%2C+Universit%C3%A0%2C+tecnologi+a+tempo+indeterminato&level=TECNOLOGO&shown=2878.15+from+2026-03-01%3B+3076.87+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
 **Fonte dei minimi:** [CCNL sui principali aspetti del trattamento economico, Comparto Istruzione e Ricerca 2025-2027, 1 luglio 2026](https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf), p. 22.
 

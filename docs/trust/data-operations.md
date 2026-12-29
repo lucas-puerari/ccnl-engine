@@ -77,7 +77,7 @@ Scaglioni IRPEF, trattamento integrativo, ulteriore detrazione, sterilizzazione 
 
 ## Calendario dei dati annuali { #calendar-of-yearly-data }
 
-Il bundle contiene gli anni restituiti da `ccnl_engine.catalog.supported_tax_years()`. Per altri anni fiscali il pagamento solleva `UnsupportedTaxYearError` e li elenca. Non applica come definitive le regole di un altro anno. Se le fonti non sono ancora pubblicate, include una copia provvisoria dell'anno prima: `provisional: true`, `source_type: estimated` e schede `assumed`. Ogni esecuzione che le legge attraversa il limite aperto `provisional_ruleset` per le imposte o `provisional_inps_ruleset` per l'INPS; non è pagabile. Le tabelle 2027 sono provvisorie (ottobre 2026); la rivalutazione TFR 2027 manca perché cambia la norma sull'imposta sostitutiva.
+Il bundle contiene gli anni restituiti da `italian_payroll_engine.catalog.supported_tax_years()`. Per altri anni fiscali il pagamento solleva `UnsupportedTaxYearError` e li elenca. Non applica come definitive le regole di un altro anno. Se le fonti non sono ancora pubblicate, include una copia provvisoria dell'anno prima: `provisional: true`, `source_type: estimated` e schede `assumed`. Ogni esecuzione che le legge attraversa il limite aperto `provisional_ruleset` per le imposte o `provisional_inps_ruleset` per l'INPS; non è pagabile. Le tabelle 2027 sono provvisorie (ottobre 2026); la rivalutazione TFR 2027 manca perché cambia la norma sull'imposta sostitutiva.
 
 | Quando | Cosa fai |
 |---|---|
@@ -117,8 +117,8 @@ Apri una issue GitHub con nome CCNL, codice CNEL, valore errato e corretto e lin
 
 ## Versioni e supporto { #versioning-and-support }
 
-Il pacchetto è **alpha**: una versione minore (0.6 a 0.7) può rompere l'API pubblica; una patch (0.6.0 a 0.6.1) no. Le [note di rilascio](https://github.com/lucas-puerari/ccnl-engine/releases) elencano le pull request per titolo convenzionale. Non ci sono guida alla migrazione né periodo di deprecazione: fissa la versione esatta e leggi le note prima di aggiornarla.
+Il pacchetto è **alpha**: una versione minore (0.6 a 0.7) può rompere l'API pubblica; una patch (0.6.0 a 0.6.1) no. Le [note di rilascio](https://github.com/lucas-puerari/italian-payroll-engine/releases) elencano le pull request per titolo convenzionale. Non ci sono guida alla migrazione né periodo di deprecazione: fissa la versione esatta e leggi le note prima di aggiornarla.
 
-`ccnl_engine.bundle_version` combina serie di rilascio (`2026.3`) e digest del manifest. Ogni `PeriodResult` e `CompetenceYearResult` lo conserva in `bundle_version`; ogni decisione indica `rule` e `rule_version`. Per riprodurre un importo reinstalla la stessa versione e ripeti la richiesta salvata. Per confrontare rilasci e capire il digest se cambiano codice e dati, vedi [aggiornamenti](../engine/integration.md#upgrades).
+`italian_payroll_engine.bundle_version` combina serie di rilascio (`2026.3`) e digest del manifest. Ogni `PeriodResult` e `CompetenceYearResult` lo conserva in `bundle_version`; ogni decisione indica `rule` e `rule_version`. Per riprodurre un importo reinstalla la stessa versione e ripeti la richiesta salvata. Per confrontare rilasci e capire il digest se cambiano codice e dati, vedi [aggiornamenti](../engine/integration.md#upgrades).
 
-ccnl-engine è un progetto aperto con un solo manutentore. Non offre supporto, livelli di servizio o garanzia (licenza MIT); le issue sono lette e corrette secondo disponibilità. Chi adotta il pacchetto fissa la versione, gestisce gli aggiornamenti e verifica gli importi prima di pagarli.
+italian-payroll-engine è un progetto aperto con un solo manutentore. Non offre supporto, livelli di servizio o garanzia (licenza MIT); le issue sono lette e corrette secondo disponibilità. Chi adotta il pacchetto fissa la versione, gestisce gli aggiornamenti e verifica gli importi prima di pagarli.

@@ -3,7 +3,7 @@
 A takeover states, for each extra month still to pay, the ratei the
 previous provider matured up to a day and the part it already paid; the
 engine records them as a window whose days it does not know
-(:class:`~ccnl_engine.extra_month.balance.models.ExtraMonthWindow`).
+(:class:`~italian_payroll_engine.extra_month.balance.models.ExtraMonthWindow`).
 """
 
 from __future__ import annotations
@@ -12,10 +12,10 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.validators import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.balance.models import ExtraMonthWindow
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.validators import (
     reject,
     require_date,
     require_decimal,

@@ -8,8 +8,8 @@ from typing import cast
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.period.facts.inputs import PeriodFacts
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.period.facts.inputs import PeriodFacts
 
 
 @pytest.mark.parametrize(

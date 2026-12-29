@@ -1,7 +1,7 @@
 """The pay of hours of an insured permit or rest, at the CCNL hourly base.
 
 An hour is the hourly base of the CCNL on its day
-(:class:`~ccnl_engine.working_time.hourly.policies.HourlyTerms`), deducted
+(:class:`~italian_payroll_engine.working_time.hourly.policies.HourlyTerms`), deducted
 and paid back alike, without the benefits in kind of the global pay: the run
 pays them no cash to take off.  Where the engine cannot derive that base the hours
 post nothing and the caller records an ``incomplete`` rule issue.
@@ -12,17 +12,21 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.working_time.hourly.components import in_kind
-from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.working_time.hourly.components import in_kind
+from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.insured.hours.inputs import LeaveHours
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.absence.insured.hours.inputs import LeaveHours
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = ["hours_pay"]
 

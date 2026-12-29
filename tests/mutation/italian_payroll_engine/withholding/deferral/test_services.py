@@ -20,15 +20,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     CompetenceYearResult,
     Employment,
     PayrollEngine,
     PeriodFacts,
 )
-from ccnl_engine.events import FringeEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import FringeEvent
+from italian_payroll_engine.inputs import (
     DeferredShortfall,
     ForeignTaxPaid,
     OpeningBalances,
@@ -36,7 +36,7 @@ from ccnl_engine.inputs import (
     PriorYearTaxFacts,
     ShortfallDeferralRequest,
 )
-from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER, ENGINE
 
 pytestmark = pytest.mark.legal_scenario
 

@@ -12,8 +12,8 @@ from __future__ import annotations
 
 from decimal import ROUND_HALF_UP, Decimal
 
-from ccnl_engine.pay_item.models import BaseSalaryEarning, TfrAccrualItem
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine.pay_item.models import BaseSalaryEarning, TfrAccrualItem
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 _FOUR = Decimal("0.0001")
 

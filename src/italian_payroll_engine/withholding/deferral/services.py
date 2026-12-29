@@ -1,10 +1,11 @@
 """Year-end IRPEF shortfall deferred to the next year on written request.
 
 The conguaglio of tax year N withholds what the pay covers
-(:mod:`~ccnl_engine.withholding.cap.services`).  When the
+(:mod:`~italian_payroll_engine.withholding.cap.services`).  When the
 worker asked in writing to defer the rest (art. 23 c. 3 DPR 600/1973, see
-:mod:`~ccnl_engine.withholding.deferral.inputs`), the IRPEF left
-becomes a :class:`~ccnl_engine.withholding.deferral.inputs.DeferredShortfall` instead of
+:mod:`~italian_payroll_engine.withholding.deferral.inputs`), the IRPEF left
+becomes a :class:`~italian_payroll_engine.withholding.deferral.inputs.DeferredShortfall`
+instead of
 the provisional issue, and the payslips of
 N+1 from March withhold it with its interest.  Only the IRPEF is deferred:
 the norm defers the "imposte dovute in sede di conguaglio", and the surtax
@@ -26,15 +27,15 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import OutOfScopeError
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.withholding.cap.services import unrecovered_issue
-from ccnl_engine.withholding.deferral.inputs import (
+from italian_payroll_engine.errors import OutOfScopeError
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.withholding.cap.services import unrecovered_issue
+from italian_payroll_engine.withholding.deferral.inputs import (
     DEFERRAL_MONTHLY_RATE,
     FIRST_DEFERRAL_MONTH,
     DeferredShortfall,
 )
-from ccnl_engine.withholding.deferral.posting.services import (
+from italian_payroll_engine.withholding.deferral.posting.services import (
     CAPABILITY,
     deferral_decision,
     deferred_lines,
@@ -43,15 +44,15 @@ from ccnl_engine.withholding.deferral.posting.services import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import (
+    from italian_payroll_engine.decision.models import (
         CalculationDecision,
         CalculationIssue,
     )
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.withholding.cap.services import CappedWithholding
-    from ccnl_engine.withholding.deferral.inputs import (
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.withholding.cap.services import CappedWithholding
+    from italian_payroll_engine.withholding.deferral.inputs import (
         DeferredInstallment,
     )
 
@@ -122,7 +123,7 @@ def defer_shortfall(
         only for what is left, a ``shortfall_deferred`` decision, and the
         deferred shortfall.  A request signed outside the tax year and the
         following January and February is rejected by
-        :meth:`~ccnl_engine.withholding.deferral.inputs.ShortfallDeferralRequest.check_for`.
+        :meth:`~italian_payroll_engine.withholding.deferral.inputs.ShortfallDeferralRequest.check_for`.
     """
     _reject_refund_while_deferred(ctx, capped)
     request = ctx.request.prior_year.shortfall_deferral

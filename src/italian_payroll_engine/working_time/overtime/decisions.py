@@ -5,12 +5,15 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.facade import OvertimeEvent
-    from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
-    from ccnl_engine.working_time.overtime.policies import OvertimeRate
+    from italian_payroll_engine.event.facade import OvertimeEvent
+    from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
+    from italian_payroll_engine.working_time.overtime.policies import OvertimeRate
 
 CCNL_BAND_APPLIED = "ccnl_overtime_band_applied"
 

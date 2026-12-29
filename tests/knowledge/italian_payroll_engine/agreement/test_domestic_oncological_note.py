@@ -37,7 +37,9 @@ def _serious_days(node: object) -> set[int]:
 def test_the_note_names_the_applied_serious_comporto(slug: str) -> None:
     """15, 68 and 270 days in the bands and in the note text."""
     data = json.loads(
-        files("ccnl_engine").joinpath(f"knowledge/agreement/{slug}.json").read_text()
+        files("italian_payroll_engine")
+        .joinpath(f"knowledge/agreement/{slug}.json")
+        .read_text()
     )
     (note,) = [
         n

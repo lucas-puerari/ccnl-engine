@@ -1,7 +1,8 @@
 """What the withholding slots still to come pay beside their pay chain.
 
 The annual projection the deductions are set on values each upcoming slot
-with the pay chain of the run (:func:`~ccnl_engine.withholding.plan.services.\
+with the pay chain of the run
+(:func:`~italian_payroll_engine.withholding.plan.services.\
 upcoming_recurring_gross`).  Two parts of a regular month are not in it:
 the elementi distinti a fund owes in place of its contribution, and the
 renewal increment inside the minimo taxed at 5% (L. 199/2025 art. 1 c. 7),
@@ -14,13 +15,13 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.renewal_minimum.services import renewal_minimum
-from ccnl_engine.fund.health.run import run_funds
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.compensation.renewal_minimum.services import renewal_minimum
+from italian_payroll_engine.fund.health.run import run_funds
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["upcoming_adjustments"]
 

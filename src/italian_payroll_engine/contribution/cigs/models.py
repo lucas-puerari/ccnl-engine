@@ -7,7 +7,7 @@ dell'impresa che esercita l'influsso gestionale prevalente", with more than
 fifteen employees on average; art. 23 c. 1 charges them 0.90%, 0.60% to the
 employer and 0.30% to the worker.  Whether a craft firm works in such an
 indotto is known to it only:
-:attr:`~ccnl_engine.employer.inputs.EmployerProfile.cigs_indotto` states it.
+:attr:`~italian_payroll_engine.employer.inputs.EmployerProfile.cigs_indotto` states it.
 """
 
 from __future__ import annotations
@@ -16,11 +16,11 @@ from typing import TYPE_CHECKING
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.types import NonNegativeRate
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.types import NonNegativeRate
 
 if TYPE_CHECKING:
-    from ccnl_engine.contribution.rate.models import InpsRates
+    from italian_payroll_engine.contribution.rate.models import InpsRates
 
 __all__ = ["CigsIndotto", "with_cigs_indotto"]
 

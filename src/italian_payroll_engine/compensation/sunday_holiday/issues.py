@@ -2,7 +2,7 @@
 
 An employer that replaces the patron saint holiday with permits (Logistica
 Confetra art. 60 c. 7) is owed hours the leave accrual credits on the
-patron day (:mod:`ccnl_engine.leave.accrual.patron`).
+patron day (:mod:`italian_payroll_engine.leave.accrual.patron`).
 
 A CCNL can pay the coincidences of the holidays by the section of the
 employer: Logistica art. 60 c. 2 a 22nd of the pay for a Saturday, a Sunday
@@ -23,40 +23,46 @@ import datetime as dt
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.sunday_holiday.banked.rules import banked_day_issue
-from ccnl_engine.compensation.sunday_holiday.coincidence import (
+from italian_payroll_engine.compensation.sunday_holiday.banked.rules import (
+    banked_day_issue,
+)
+from italian_payroll_engine.compensation.sunday_holiday.coincidence import (
     PATRON,
     patron_day,
     unworked_weekdays,
 )
-from ccnl_engine.compensation.sunday_holiday.further.rules import former_day_issue
-from ccnl_engine.compensation.sunday_holiday.models import STATUTORY
-from ccnl_engine.compensation.sunday_holiday.rules import (
+from italian_payroll_engine.compensation.sunday_holiday.further.rules import (
+    former_day_issue,
+)
+from italian_payroll_engine.compensation.sunday_holiday.models import STATUTORY
+from italian_payroll_engine.compensation.sunday_holiday.rules import (
     clause_of,
     employed,
     rest_day,
     sundays,
 )
-from ccnl_engine.compensation.sunday_holiday.services import (
+from italian_payroll_engine.compensation.sunday_holiday.services import (
     CAPABILITY,
     no_quota,
     sunday_holiday,
 )
-from ccnl_engine.compensation.sunday_holiday.suspension.rules import suspension_issue
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.compensation.sunday_holiday.suspension.rules import (
+    suspension_issue,
+)
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.employer.option.models import PATRON_HOLIDAY, PATRON_PERMITS
-from ccnl_engine.employer.option.rules import (
+from italian_payroll_engine.employer.option.models import PATRON_HOLIDAY, PATRON_PERMITS
+from italian_payroll_engine.employer.option.rules import (
     option_choice,
     option_issue,
     option_unknown,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["patron_option_issue", "sunday_holiday_issues"]
 

@@ -9,14 +9,14 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
     Headcount,
     InvalidInputError,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     Permanent,
@@ -25,7 +25,7 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.support import (
+from tests.knowledge.italian_payroll_engine.support import (
     COMMERCIO,
     DOMESTIC,
     EMPLOYER,
@@ -38,7 +38,7 @@ from tests.knowledge.ccnl_engine.support import (
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from ccnl_engine import CompetenceYearResult
+    from italian_payroll_engine import CompetenceYearResult
 
 pytestmark = pytest.mark.legal_scenario
 

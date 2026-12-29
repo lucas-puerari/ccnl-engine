@@ -1,7 +1,7 @@
 """YearRules validators and the bundled 2026 tax rules loaded by load_year_rules.
 
 The rate and band models YearRules is built from are tested in
-``tests/unit/ccnl_engine/tax/domain/``.
+``tests/unit/italian_payroll_engine/tax/domain/``.
 """
 
 from decimal import Decimal
@@ -10,23 +10,23 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.contribution.headcount.models import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.contribution.headcount.models import (
     InpsEmployeeTier,
 )
-from ccnl_engine.contribution.headcount.rules import (
+from italian_payroll_engine.contribution.headcount.rules import (
     _assert_tier_integrity,
     _resolve_tier,
 )
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.sector.loaders import load_year_rules
-from ccnl_engine.sector.models import YearRules, YearRulesRaw
-from ccnl_engine.sector.raw.loaders import (
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.sector.models import YearRules, YearRulesRaw
+from italian_payroll_engine.sector.raw.loaders import (
     read_inps_rules_raw,
     read_tax_rules_raw,
 )
-from ccnl_engine.severance.models import TfrRules
-from tests.unit.ccnl_engine.builders import (
+from italian_payroll_engine.severance.models import TfrRules
+from tests.unit.italian_payroll_engine.builders import (
     DOMESTIC_CONTRIBUTIONS,
     IRPEF_BRACKETS_2026,
     WORK_DEDUCTION_2026,

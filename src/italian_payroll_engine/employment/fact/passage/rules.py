@@ -11,18 +11,22 @@ from __future__ import annotations
 import calendar
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.cohort.rules import hire_date
-from ccnl_engine.compensation.entry.service import months_later
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.types import present
+from italian_payroll_engine.compensation.cohort.rules import hire_date
+from italian_payroll_engine.compensation.entry.service import months_later
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
     from datetime import date
     from decimal import Decimal
 
-    from ccnl_engine.compensation.entry.models import LevelPassage
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.compensation.entry.models import LevelPassage
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["LEVEL_CLOSED", "LEVEL_PASSAGE_REACHED", "passage_issues"]
 

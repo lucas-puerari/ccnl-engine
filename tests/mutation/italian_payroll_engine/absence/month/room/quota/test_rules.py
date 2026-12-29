@@ -10,12 +10,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.rules import MonthPay
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.absence.month.room.models import StretchQuota
-from ccnl_engine.absence.month.room.quota.rules import changed_limit, day_quota
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.sickness.term.rules import DailyQuota
+from italian_payroll_engine.absence.insured.rules import MonthPay
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.month.room.models import StretchQuota
+from italian_payroll_engine.absence.month.room.quota.rules import (
+    changed_limit,
+    day_quota,
+)
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.sickness.term.rules import DailyQuota
 
 _HOURLY = DailyQuota(DailyDivisorMethod.BY_HOURLY, Decimal(130), Decimal(8))
 _DAYS = tuple(d for d in (date(2026, 11, n) for n in range(1, 31)) if d.weekday() < 5)

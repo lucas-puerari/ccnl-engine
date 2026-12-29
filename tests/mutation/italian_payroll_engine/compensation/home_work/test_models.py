@@ -8,10 +8,10 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
-from ccnl_engine.compensation.home_work.models import HomeWorkRules
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.home_work.inputs import HomeWorkFacts
+from italian_payroll_engine.compensation.home_work.models import HomeWorkRules
+from italian_payroll_engine.errors import InvalidInputError
 
 _RULES = load_ccnl("comunicazione-artigianato-confartigianato").parameters.home_work
 

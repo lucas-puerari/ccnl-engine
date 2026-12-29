@@ -8,34 +8,40 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import Any, cast
 
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.family.inputs import DependentRelationship, FamilyComposition
-from ccnl_engine.family.loaders import load_family_deduction_rules
-from ccnl_engine.irpef.computation.services import compute_tax
-from ccnl_engine.irpef.other_income.inputs import (
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.family.inputs import (
+    DependentRelationship,
+    FamilyComposition,
+)
+from italian_payroll_engine.family.loaders import load_family_deduction_rules
+from italian_payroll_engine.irpef.computation.services import compute_tax
+from italian_payroll_engine.irpef.other_income.inputs import (
     CurrentYearTaxFacts,
     IncomeEstimateQuality,
 )
-from ccnl_engine.irpef.position.models import FiscalPosition
-from ccnl_engine.irpef.prior.rules import PriorTotals
-from ccnl_engine.irpef.services import (
+from italian_payroll_engine.irpef.position.models import FiscalPosition
+from italian_payroll_engine.irpef.prior.rules import PriorTotals
+from italian_payroll_engine.irpef.services import (
     ULTERIORE_INCOME_UNKNOWN,
     ulteriore_issues,
     withhold_irpef,
 )
-from ccnl_engine.tax_credit.account.models import UlterioreDetrazioneAccount
-from ccnl_engine.tax_credit.art15.inputs import Art15Expense, Art15Kind
-from ccnl_engine.tax_credit.foreign.inputs import ForeignTaxPaid
-from ccnl_engine.tax_credit.models import (
+from italian_payroll_engine.tax_credit.account.models import UlterioreDetrazioneAccount
+from italian_payroll_engine.tax_credit.art15.inputs import Art15Expense, Art15Kind
+from italian_payroll_engine.tax_credit.foreign.inputs import ForeignTaxPaid
+from italian_payroll_engine.tax_credit.models import (
     SommaEsenteBand,
     SommaEsenteRules,
     TrattamentoIntegrativoRules,
     UlterioreDetrazioneRules,
 )
-from ccnl_engine.tax_credit.recovery.models import InstallmentRun, RecoveryPlan
-from ccnl_engine.withholding.rules import PayPeriod
-from tests.integration.ccnl_engine.family.builders import declared_dependent
-from tests.unit.ccnl_engine.builders import make_year_rules
+from italian_payroll_engine.tax_credit.recovery.models import (
+    InstallmentRun,
+    RecoveryPlan,
+)
+from italian_payroll_engine.withholding.rules import PayPeriod
+from tests.integration.italian_payroll_engine.family.builders import declared_dependent
+from tests.unit.italian_payroll_engine.builders import make_year_rules
 
 _D = Decimal
 _RULES = make_year_rules().model_copy(

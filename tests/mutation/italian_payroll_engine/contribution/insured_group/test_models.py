@@ -7,18 +7,18 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.contribution.insured_group.models import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.contribution.insured_group.models import (
     InsuredGroup,
     with_insured_group,
 )
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.sector.loaders import load_year_rules
-from ccnl_engine.types import present
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
-    from ccnl_engine.contribution.rate.models import InpsRates
+    from italian_payroll_engine.contribution.rate.models import InpsRates
 
 _LOADED = present(load_year_rules(2026, TaxSector.TERZIARIO, 5).inps)
 _SOURCE = _LOADED.insured_groups["fabbricati_portieri"].provenance

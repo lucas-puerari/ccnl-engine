@@ -10,10 +10,10 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.sickness.variant.rules import with_sickness_variant
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.sickness.variant.rules import with_sickness_variant
 
 pytestmark = pytest.mark.census("laterizi-industria-f021")
 

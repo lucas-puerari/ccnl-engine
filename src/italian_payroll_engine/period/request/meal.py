@@ -2,7 +2,7 @@
 
 from calendar import monthrange
 
-from ccnl_engine.validators import require_int
+from italian_payroll_engine.validators import require_int
 
 
 def validate_meal_days(days: int | None, year: int, month: int) -> None:

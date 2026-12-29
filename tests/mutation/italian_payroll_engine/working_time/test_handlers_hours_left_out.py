@@ -5,9 +5,9 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.events import AbsenceEvent
-from tests.knowledge.ccnl_engine.portieri_cases import item, month
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.events import AbsenceEvent
+from tests.knowledge.italian_payroll_engine.portieri_cases import item, month
 
 
 def test_the_absence_deducts_nothing() -> None:

@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -22,14 +22,14 @@ from ccnl_engine import (
     PayrollEngine,
     PeriodFacts,
 )
-from ccnl_engine.inputs import Permanent, WeeklyHours
-from tests.knowledge.ccnl_engine.irpef.oracles import (
+from italian_payroll_engine.inputs import Permanent, WeeklyHours
+from tests.knowledge.italian_payroll_engine.irpef.oracles import (
     gross_irpef,
     net_irpef,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = pytest.mark.legal_scenario
 

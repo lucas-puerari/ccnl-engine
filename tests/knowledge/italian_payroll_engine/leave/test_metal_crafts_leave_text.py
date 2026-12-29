@@ -21,7 +21,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -29,8 +29,8 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.events import LeaveBucket, LeaveTakenEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import LeaveBucket, LeaveTakenEvent
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     LeaveBalance,
@@ -41,16 +41,16 @@ from ccnl_engine.inputs import (
     TerminationCause,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
-from tests.knowledge.ccnl_engine.employment.builders import amounts
-from tests.knowledge.ccnl_engine.employment.metal_builders import (
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.employment.builders import amounts
+from tests.knowledge.italian_payroll_engine.employment.metal_builders import (
     HALF_TIME,
     METAL_CRAFTS,
     crafts_run,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("metalmeccanico-artigianato")
 

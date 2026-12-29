@@ -1,7 +1,7 @@
 """Independent oracle of the credits paid on top of IRPEF, tax year 2026.
 
 Written from the statutory text, deliberately without importing anything from
-``ccnl_engine``.  It covers an employee whose only income is the employment:
+``italian_payroll_engine``.  It covers an employee whose only income is the employment:
 
 - trattamento integrativo, D.L. 3/2020 art. 1 cc. 1-2 (Normattiva, text in
   force on 14 October 2026): due when the reddito complessivo is not above
@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from decimal import ROUND_HALF_UP, Decimal
 
-from tests.knowledge.ccnl_engine.irpef.oracles import (
+from tests.knowledge.italian_payroll_engine.irpef.oracles import (
     employment_deduction,
     gross_irpef,
 )

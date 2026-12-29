@@ -7,7 +7,7 @@ from decimal import Decimal
 from functools import cache
 from typing import TYPE_CHECKING
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -16,7 +16,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     ContributableHours,
     CurrentYearTaxFacts,
     InailCoverage,
@@ -25,18 +25,18 @@ from ccnl_engine.inputs import (
     Permanent,
     PriorYearTaxFacts,
 )
-from tests.integration.ccnl_engine.irpef.declaration.builders import (
+from tests.integration.italian_payroll_engine.irpef.declaration.builders import (
     RENEWAL_WAIVED,
 )
-from tests.knowledge.ccnl_engine.balance.builders import (
+from tests.knowledge.italian_payroll_engine.balance.builders import (
     fresh_tax_year,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
 
 ENGINE = PayrollEngine.bundled()
 
@@ -88,12 +88,12 @@ def regular_period(
 
     ``employment``, when given, replaces ``ccnl_id`` and ``level_code``;
     otherwise the worker is a
-    :func:`~tests.knowledge.ccnl_engine.seniority.builders.new_hire`
+    :func:`~tests.knowledge.italian_payroll_engine.seniority.builders.new_hire`
     with no TFR fund
-    (:func:`~tests.knowledge.ccnl_engine.severance.builders.no_tfr_fund`)
+    (:func:`~tests.knowledge.italian_payroll_engine.severance.builders.no_tfr_fund`)
     whose TFR
     accrues in the company, not enrolled in a pension fund.  ``prior_year`` defaults to
-    :data:`~tests.integration.ccnl_engine.irpef.declaration.builders.RENEWAL_WAIVED`.
+    :data:`~tests.integration.italian_payroll_engine.irpef.declaration.builders.RENEWAL_WAIVED`.
     ``engine`` replaces the bundled one (:data:`ENGINE`); ``work_province``
     is the province of work, unstated by default.
 
@@ -147,7 +147,7 @@ def history(
     worker: the regular runs of the months before it, without events, paid
     on the 27th, from a tax year that carries nothing from the year before
     and no other employment
-    (:func:`~tests.knowledge.ccnl_engine.balance.builders.fresh_tax_year`).
+    (:func:`~tests.knowledge.italian_payroll_engine.balance.builders.fresh_tax_year`).
 
     Returns:
         The closing state of the run of the month before ``month``, or the

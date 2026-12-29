@@ -11,30 +11,34 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
-from ccnl_engine.agreement.facade import CCNL
-from ccnl_engine.calendar.tax_year.rules import DEFAULT_PAYMENT_DAY
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount, InailCoverage
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import Employment, Permanent
-from ccnl_engine.irpef.models import WorkDeductionMinimum, WorkDeductionRules
-from ccnl_engine.pension_fund.inputs import NoPensionFund
-from ccnl_engine.period.inputs import PeriodFacts
-from ccnl_engine.sector.models import YearRules
-from ccnl_engine.year.competence.inputs import CompetenceYearPlan
-from tests.integration.ccnl_engine.irpef.declaration.builders import (
+from italian_payroll_engine.agreement.facade import CCNL
+from italian_payroll_engine.calendar.tax_year.rules import DEFAULT_PAYMENT_DAY
+from italian_payroll_engine.employer.inputs import (
+    EmployerProfile,
+    Headcount,
+    InailCoverage,
+)
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import Employment, Permanent
+from italian_payroll_engine.irpef.models import WorkDeductionMinimum, WorkDeductionRules
+from italian_payroll_engine.pension_fund.inputs import NoPensionFund
+from italian_payroll_engine.period.inputs import PeriodFacts
+from italian_payroll_engine.sector.models import YearRules
+from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
+from tests.integration.italian_payroll_engine.irpef.declaration.builders import (
     RENEWAL_WAIVED,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.calendar.inputs import CalendarOverride
-    from ccnl_engine.event.facade import WorkEvent
-    from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
-    from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.calendar.inputs import CalendarOverride
+    from italian_payroll_engine.event.facade import WorkEvent
+    from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
+    from italian_payroll_engine.irpef.other_income.inputs import CurrentYearTaxFacts
 
 # ---------------------------------------------------------------------------
 # Shared raw data — canonical source for inline fixtures across the test suite
@@ -391,17 +395,17 @@ def year_plan(
     Every run takes ``facts``; a run keyed in ``events`` takes ``facts`` with
     those events.  ``employment`` holds the :class:`Employment` fields other
     than the CCNL and the level; the contract defaults to
-    :class:`~ccnl_engine.inputs.Permanent`, the seniority to
-    :func:`~tests.knowledge.ccnl_engine.seniority.builders.new_hire`
+    :class:`~italian_payroll_engine.inputs.Permanent`, the seniority to
+    :func:`~tests.knowledge.italian_payroll_engine.seniority.builders.new_hire`
     of ``year``, the category of a
     Metalmeccanico Federmeccanica level, which fixes none, to impiegato (the
     industria INPS employer rate depends on it) and its roles to none, the
     TFR fund to
-    :func:`~tests.knowledge.ccnl_engine.severance.builders.no_tfr_fund` of
+    :func:`~tests.knowledge.italian_payroll_engine.severance.builders.no_tfr_fund` of
     ``year`` and the TFR stays in
     the company (``tfr_treasury_fund=False``), not enrolled in a pension
     fund.  ``prior_year`` defaults to
-    :data:`~tests.integration.ccnl_engine.irpef.declaration.builders.RENEWAL_WAIVED`.
+    :data:`~tests.integration.italian_payroll_engine.irpef.declaration.builders.RENEWAL_WAIVED`.
 
     Returns:
         The year input.

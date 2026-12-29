@@ -14,44 +14,52 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.absence.insured.handlers import MATERNITY_BASE_LIMITATION
-from ccnl_engine.absence.insured.parental.handlers import (
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.absence.insured.handlers import MATERNITY_BASE_LIMITATION
+from italian_payroll_engine.absence.insured.parental.handlers import (
     PARENTAL_BASE_LIMITATION,
     PARENTAL_INCOME_LIMITATION,
 )
-from ccnl_engine.absence.insured.parental.hourly.handlers import (
+from italian_payroll_engine.absence.insured.parental.hourly.handlers import (
     HOURLY_CCNL_LIMITATION,
 )
-from ccnl_engine.absence.insured.paternity.handlers import PATERNITY_BASE_LIMITATION
-from ccnl_engine.absence.insured.violence.handlers import VIOLENCE_BASE_LIMITATION
-from ccnl_engine.agreement.facade import NoteKind
-from ccnl_engine.apprenticeship.models import (
+from italian_payroll_engine.absence.insured.paternity.handlers import (
+    PATERNITY_BASE_LIMITATION,
+)
+from italian_payroll_engine.absence.insured.violence.handlers import (
+    VIOLENCE_BASE_LIMITATION,
+)
+from italian_payroll_engine.agreement.facade import NoteKind
+from italian_payroll_engine.apprenticeship.models import (
     ApprenticeshipPercentage,
     ApprenticeshipUnderClassification,
 )
-from ccnl_engine.apprenticeship.rules import MIDPOINT_VARIANT
-from ccnl_engine.assurance.ruleset.services import (
+from italian_payroll_engine.apprenticeship.rules import MIDPOINT_VARIANT
+from italian_payroll_engine.assurance.ruleset.services import (
     PROVISIONAL_INPS_RULESET,
     PROVISIONAL_RULESET,
 )
-from ccnl_engine.capability.loaders import (
+from italian_payroll_engine.capability.loaders import (
     load_capability_catalog,
 )
-from ccnl_engine.compensation.sunday_holiday.services import (
+from italian_payroll_engine.compensation.sunday_holiday.services import (
     CLAUSE_LIMITATION as SUNDAY_CLAUSE,
 )
-from ccnl_engine.limitation.loaders import load_engine_limitations
-from ccnl_engine.limitation.models import HOLDING, LimitationStatus, MonetaryImpact
-from ccnl_engine.period.repositories import (
+from italian_payroll_engine.limitation.loaders import load_engine_limitations
+from italian_payroll_engine.limitation.models import (
+    HOLDING,
+    LimitationStatus,
+    MonetaryImpact,
+)
+from italian_payroll_engine.period.repositories import (
     BundledKnowledgeRepository,
 )
-from ccnl_engine.seniority.rules import APPRENTICE_SENIORITY_VARIANT
-from ccnl_engine.sickness.handlers import CUMULATION_LIMITATION
-from ccnl_engine.sickness.issue.handlers import CUMULATION_EQUITY
+from italian_payroll_engine.seniority.rules import APPRENTICE_SENIORITY_VARIANT
+from italian_payroll_engine.sickness.handlers import CUMULATION_LIMITATION
+from italian_payroll_engine.sickness.issue.handlers import CUMULATION_EQUITY
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 
 @pytest.fixture(scope="module")

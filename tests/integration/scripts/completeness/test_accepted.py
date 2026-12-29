@@ -6,16 +6,16 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.capability.loaders import load_capability_catalog
-from ccnl_engine.capability.registry.models import CapabilityImplementation
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.working_time.hourly.components import derives_hourly_base
-from ccnl_engine.working_time.models import TimeSupplementKind
+from italian_payroll_engine.capability.loaders import load_capability_catalog
+from italian_payroll_engine.capability.registry.models import CapabilityImplementation
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.working_time.hourly.components import derives_hourly_base
+from italian_payroll_engine.working_time.models import TimeSupplementKind
 from scripts.completeness import report
 from scripts.completeness.accepted import BY_DESIGN, RULE_BACKED, accepted
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 
 def test_every_accepted_capability_is_caller_supplied_with_a_reason() -> None:

@@ -11,11 +11,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.events import TravelAllowanceEvent
-from ccnl_engine.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.pay_item.facade import TravelAllowanceItem
-from tests.knowledge.ccnl_engine.compensation.test_termali_pay_items_text import (
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.events import TravelAllowanceEvent
+from italian_payroll_engine.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.pay_item.facade import TravelAllowanceItem
+from tests.knowledge.italian_payroll_engine.compensation.test_termali_pay_items_text import (  # noqa: E501
     _run,
     _worker,
 )

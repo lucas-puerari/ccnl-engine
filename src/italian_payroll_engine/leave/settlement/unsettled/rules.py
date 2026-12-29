@@ -5,21 +5,24 @@ from __future__ import annotations
 from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.leave.settlement.models import (
+from italian_payroll_engine.leave.settlement.models import (
     PERMIT_DEADLINE,
     TERMINATION_RESIDUAL_LEAVE,
 )
-from ccnl_engine.leave.settlement.rules import EXCESS_NOT_STATED, TAKEN_BEYOND_ACCRUAL
+from italian_payroll_engine.leave.settlement.rules import (
+    EXCESS_NOT_STATED,
+    TAKEN_BEYOND_ACCRUAL,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.leave.types import LeaveBucket
+    from italian_payroll_engine.leave.types import LeaveBucket
 
 __all__ = [
     "HOURLY_ELEMENTS_UNKNOWN",

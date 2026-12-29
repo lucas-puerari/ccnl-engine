@@ -1,6 +1,6 @@
 """PayItem variants and policy types — split from the original pay_items.py."""
 
-from ccnl_engine.pay_item.models import (
+from italian_payroll_engine.pay_item.models import (
     AbsenceDeduction,
     AbsenceIntegrationItem,
     BaseSalaryEarning,
@@ -36,8 +36,8 @@ from ccnl_engine.pay_item.models import (
     WelfareItem,
     WorkInjuryItem,
 )
-from ccnl_engine.pay_item.presence.models import PresenceWorkEarning
-from ccnl_engine.pay_item.selection.policies import (
+from italian_payroll_engine.pay_item.presence.models import PresenceWorkEarning
+from italian_payroll_engine.pay_item.selection.policies import (
     CompetencePeriod,
     ContributionTreatment,
     CostTreatment,

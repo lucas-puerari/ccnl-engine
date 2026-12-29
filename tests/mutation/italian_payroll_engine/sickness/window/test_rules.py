@@ -6,7 +6,7 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.sickness.window.rules import day_after_months
+from italian_payroll_engine.sickness.window.rules import day_after_months
 
 
 @pytest.mark.parametrize(

@@ -15,14 +15,14 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.employment.apprentice.inputs import Apprentice
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import FixedTerm, Permanent
-from ccnl_engine.fund.health.coverage.models import FundScope, RateBase
-from ccnl_engine.fund.health.enrolment.models import EnrolmentFee
-from ccnl_engine.fund.health.fixed_term.models import FixedTermOptIn
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.employment.apprentice.inputs import Apprentice
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import FixedTerm, Permanent
+from italian_payroll_engine.fund.health.coverage.models import FundScope, RateBase
+from italian_payroll_engine.fund.health.enrolment.models import EnrolmentFee
+from italian_payroll_engine.fund.health.fixed_term.models import FixedTermOptIn
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
     "ContractualFund",

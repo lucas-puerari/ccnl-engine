@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.event.facade import (
     GenderViolenceLeaveEvent,
     LeaveTakenEvent,
     MaternityLeaveEvent,
@@ -15,12 +15,12 @@ from ccnl_engine.event.facade import (
     StudyPermitEvent,
     WorkInjuryEvent,
 )
-from ccnl_engine.leave.deadline.rules import deadline_of, lapsing_year
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.variable_pay.travel.agreed.rules import clause_of
+from italian_payroll_engine.leave.deadline.rules import deadline_of, lapsing_year
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.variable_pay.travel.agreed.rules import clause_of
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = [
     "DIARIA_DAYS_FACT",

@@ -8,15 +8,15 @@ from typing import get_args
 
 import pytest
 
-import ccnl_engine.pay_item.loaders as policy_loaders
-from ccnl_engine.bundle.loaders import read_resource
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.pay_item.loaders import (
+import italian_payroll_engine.pay_item.loaders as policy_loaders
+from italian_payroll_engine.bundle.loaders import read_resource
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.pay_item.loaders import (
     _parse_policy_rules,
     load_policy_resolver,
 )
-from ccnl_engine.pay_item.models import PayItem
-from ccnl_engine.pay_item.policies import PolicyContext, PolicyResolver
+from italian_payroll_engine.pay_item.models import PayItem
+from italian_payroll_engine.pay_item.policies import PolicyContext, PolicyResolver
 
 
 def _ctx() -> PolicyContext:

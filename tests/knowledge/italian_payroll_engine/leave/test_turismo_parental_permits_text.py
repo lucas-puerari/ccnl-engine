@@ -13,9 +13,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import ParentalLeaveEvent, ParentalLeaveTaken
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from italian_payroll_engine.events import ParentalLeaveEvent, ParentalLeaveTaken
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 
 @pytest.mark.census("turismo-federalberghi")

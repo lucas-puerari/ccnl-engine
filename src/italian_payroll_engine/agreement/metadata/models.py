@@ -7,17 +7,17 @@ from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.agreement.family.loaders import load_family_catalog
-from ccnl_engine.agreement.family.models import FamilyAssignment
-from ccnl_engine.agreement.metadata.review.models import CCNLReview
-from ccnl_engine.agreement.types import PublicPensionFund, TaxSector
-from ccnl_engine.provenance.ruleset.models import (
+from italian_payroll_engine.agreement.family.loaders import load_family_catalog
+from italian_payroll_engine.agreement.family.models import FamilyAssignment
+from italian_payroll_engine.agreement.metadata.review.models import CCNLReview
+from italian_payroll_engine.agreement.types import PublicPensionFund, TaxSector
+from italian_payroll_engine.provenance.ruleset.models import (
     RulesetReadiness,
 )
-from ccnl_engine.provenance.source.extraction.models import ExtractionTrace
-from ccnl_engine.provenance.source.models import SourceDocument
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.regime.models import EmployerActivity
+from italian_payroll_engine.provenance.source.extraction.models import ExtractionTrace
+from italian_payroll_engine.provenance.source.models import SourceDocument
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.regime.models import EmployerActivity
 
 
 class CCNLVerification(BaseModel):
@@ -29,7 +29,7 @@ class CCNLVerification(BaseModel):
     Attributes:
         readiness: Who checked the values, ``draft`` when the file states
             nothing (see
-            :class:`~ccnl_engine.provenance.ruleset.models.RulesetReadiness`).
+            :class:`~italian_payroll_engine.provenance.ruleset.models.RulesetReadiness`).
         verified_cases: Number of ``verified`` reference cases of the CCNL
             checked against a payslip or an official worked example; the
             schema gate keeps it equal to the cases.

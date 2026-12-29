@@ -6,8 +6,8 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.validators import parse_enum, require_date, require_decimal
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.validators import parse_enum, require_date, require_decimal
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -25,8 +25,8 @@ class LeaveTakenEvent:
     The time off is paid at the normal rate: the monthly pay of the period
     already holds it, so the event adds no pay and deducts none; it
     consumes the balance of its bucket
-    (:class:`~ccnl_engine.leave.balance.models.LeaveAccount`).  An unpaid
-    absence is an :class:`~ccnl_engine.absence.inputs.AbsenceEvent`.
+    (:class:`~italian_payroll_engine.leave.balance.models.LeaveAccount`).  An unpaid
+    absence is an :class:`~italian_payroll_engine.absence.inputs.AbsenceEvent`.
 
     Attributes:
         event_date: First day of the leave, within the period.
@@ -34,7 +34,8 @@ class LeaveTakenEvent:
         quantity: Working days of ferie, on the week of the CCNL (six days
             for a CCNL that counts the week on six whatever the schedule),
             or the days or hours of a permit bucket, in its unit
-            (:attr:`~ccnl_engine.leave.types.LeaveBucket.unit`).  Must be > 0.
+            (:attr:`~italian_payroll_engine.leave.types.LeaveBucket.unit`).  Must be >
+            0.
     """
 
     event_date: date

@@ -7,8 +7,12 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.balance.cash.account.models import EarningsYtd, FringeYtd, TaxYtd
-from ccnl_engine.tax_credit.account.models import (
+from italian_payroll_engine.balance.cash.account.models import (
+    EarningsYtd,
+    FringeYtd,
+    TaxYtd,
+)
+from italian_payroll_engine.tax_credit.account.models import (
     CreditAccount,
     SommaEsenteAccount,
     TrattamentoAccount,

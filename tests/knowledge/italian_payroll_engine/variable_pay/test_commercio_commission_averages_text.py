@@ -50,7 +50,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -59,9 +59,9 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.event.facade import BonusEvent
-from ccnl_engine.events import (
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.event.facade import BonusEvent
+from italian_payroll_engine.events import (
     InpsSicknessBase,
     LeaveTakenEvent,
     NightShiftEvent,
@@ -72,7 +72,7 @@ from ccnl_engine.events import (
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     CommissionFacts,
     EmploymentPeriod,
     Permanent,
@@ -81,13 +81,13 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.leave.types import LeaveBucket
+from italian_payroll_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.event.types import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.event.types import WorkEvent
 
 pytestmark = pytest.mark.census("commercio-confcommercio")
 

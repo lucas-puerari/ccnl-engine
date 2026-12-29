@@ -6,7 +6,7 @@ the gap between the two minimums on top of his whole pay
 (:class:`HigherDutiesPay`).  A period that
 starts or ends inside the month splits it as a change of level does, by the
 payable days of the CCNL daily quota
-(:func:`~ccnl_engine.compensation.change.rules.segment_shares`).
+(:func:`~italian_payroll_engine.compensation.change.rules.segment_shares`).
 
 The line is ordinary pay of the days it is owed for, so what the CCNL
 measures on that pay holds it: the hours of overtime, the sick days and the
@@ -22,25 +22,25 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING, NoReturn
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.compensation.allowance.models import Allowance
-from ccnl_engine.compensation.change.rules import MonthSegment, month_change
-from ccnl_engine.compensation.proration.hourly_rules import hourly_ratio
-from ccnl_engine.employment.duties.inputs import FEATURE
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.errors import InvalidInputError, UnknownLevelError
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.compensation.allowance.models import Allowance
+from italian_payroll_engine.compensation.change.rules import MonthSegment, month_change
+from italian_payroll_engine.compensation.proration.hourly_rules import hourly_ratio
+from italian_payroll_engine.employment.duties.inputs import FEATURE
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.errors import InvalidInputError, UnknownLevelError
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.capability.rule.services import Rule
-    from ccnl_engine.compensation.change.rules import MonthChange
-    from ccnl_engine.compensation.duties.models import HigherDutiesPay
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.employment.duties.inputs import HigherDuties
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.capability.rule.services import Rule
+    from italian_payroll_engine.compensation.change.rules import MonthChange
+    from italian_payroll_engine.compensation.duties.models import HigherDutiesPay
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.employment.duties.inputs import HigherDuties
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = [
     "HIGHER_DUTIES",

@@ -19,21 +19,21 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.decision.models import DecisionOrigin
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.events import TerminationTFREvent
-from ccnl_engine.inputs import NoPensionFund, TfrFundBalance
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.decision.models import DecisionOrigin
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.events import TerminationTFREvent
+from italian_payroll_engine.inputs import NoPensionFund, TfrFundBalance
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.models import PayrollRun, RunKind
-from ccnl_engine.run.types import PeriodId
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.run.types import PeriodId
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 #: TFR due, 6,000.00, less 1,500.00 an employer policy pays on dismissal.
 _NET_OF_THE_POLICY = Decimal("4500.00")

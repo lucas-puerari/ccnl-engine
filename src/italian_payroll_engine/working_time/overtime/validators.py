@@ -12,13 +12,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.working_time.event_kinds import PREMIUM_ONLY
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.working_time.event_kinds import PREMIUM_ONLY
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.working_time.inputs import OvertimeEvent
+    from italian_payroll_engine.working_time.inputs import OvertimeEvent
 
 __all__ = ["check_banked"]
 

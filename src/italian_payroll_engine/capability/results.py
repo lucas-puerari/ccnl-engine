@@ -1,7 +1,8 @@
 """Capability report of one run: scope and gaps against the registry.
 
 For every capability of the
-:class:`~ccnl_engine.capability.registry.models.CapabilityCatalog` the run decides its
+:class:`~italian_payroll_engine.capability.registry.models.CapabilityCatalog` the run
+decides its
 scope from the
 applicability predicate, the facts of the case and the trace of the
 capability.  Only an applicable capability can leave a gap:
@@ -12,7 +13,7 @@ capability.  Only an applicable capability can leave a gap:
   partial capability that executed, leave the run partially covered;
 - a required capability whose applicability fact was left to its default,
   and that no decision of the run ruled out, is unresolved
-  (:mod:`~ccnl_engine.capability.requirement.rules`).
+  (:mod:`~italian_payroll_engine.capability.requirement.rules`).
 
 The report status is the ``coverage`` axis of the result assurance.
 """
@@ -23,23 +24,25 @@ from dataclasses import dataclass, field
 from enum import StrEnum
 from typing import TYPE_CHECKING
 
-from ccnl_engine.assurance.models import CoverageStatus, EvidenceStatus
-from ccnl_engine.capability.registry.models import (
+from italian_payroll_engine.assurance.models import CoverageStatus, EvidenceStatus
+from italian_payroll_engine.capability.registry.models import (
     CapabilityApplicability,
     CapabilityImplementation,
 )
-from ccnl_engine.capability.trace.models import TraceState
-from ccnl_engine.types import FrozenDict
+from italian_payroll_engine.capability.trace.models import TraceState
+from italian_payroll_engine.types import FrozenDict
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.capability.registry.models import (
+    from italian_payroll_engine.capability.registry.models import (
         CapabilityCatalog,
         CapabilityEntry,
     )
-    from ccnl_engine.capability.requirement.rules import UnresolvedRequirement
-    from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
+    from italian_payroll_engine.capability.requirement.rules import (
+        UnresolvedRequirement,
+    )
+    from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
 
 __all__ = [
     "CapabilityGap",

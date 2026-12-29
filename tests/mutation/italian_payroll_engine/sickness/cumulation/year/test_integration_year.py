@@ -20,18 +20,18 @@ from typing import TYPE_CHECKING, cast
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.sickness.cumulation.rules import CcnlDay, SicknessWorker
-from ccnl_engine.sickness.cumulation.year.cap import year_capped
-from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
-from ccnl_engine.sickness.day.models import SickPayRules
-from ccnl_engine.sickness.history import SicknessHistory
-from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
-from ccnl_engine.sickness.integration.models import SicknessRules
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.sickness.cumulation.rules import CcnlDay, SicknessWorker
+from italian_payroll_engine.sickness.cumulation.year.cap import year_capped
+from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.history import SicknessHistory
+from italian_payroll_engine.sickness.integration.cumulation import SicknessCumulation
+from italian_payroll_engine.sickness.integration.models import SicknessRules
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.indemnity.models import InpsSickPayRates
+    from italian_payroll_engine.sickness.indemnity.models import InpsSickPayRates
 
 _ONE = Decimal(1)
 _ZERO = Decimal(0)

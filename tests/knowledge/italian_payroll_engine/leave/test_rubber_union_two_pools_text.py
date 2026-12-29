@@ -15,7 +15,7 @@ def test_union_paid_leave_has_separate_collective_pools() -> None:
     """The signed association pool is in addition to the RSU pool."""
     path = (
         Path(__file__).resolve().parents[4]
-        / "src/ccnl_engine/knowledge/census"
+        / "src/italian_payroll_engine/knowledge/census"
         / "gomma-plastica-federazione-gomma-plastica.json"
     )
     rows = json.loads(path.read_text())["requirements"]

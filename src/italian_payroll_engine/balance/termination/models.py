@@ -2,7 +2,8 @@
 
 An employment ends once: its TFR is settled once (art. 2120 c.c.) and the
 indemnity of a notice not given is owed once (art. 2118 c.c.).  A plan
-states each in one run (:mod:`~ccnl_engine.period.request.events.validators`);
+states each in one run
+(:mod:`~italian_payroll_engine.period.request.events.validators`);
 across separate calls the state keeps the run that paid each, so a later
 run that states it again is refused instead of paying it twice.
 """
@@ -12,8 +13,8 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from typing import final
 
-from ccnl_engine.run.models import PayrollRunId
-from ccnl_engine.validators import require_instance
+from italian_payroll_engine.run.models import PayrollRunId
+from italian_payroll_engine.validators import require_instance
 
 __all__ = ["TerminationState"]
 

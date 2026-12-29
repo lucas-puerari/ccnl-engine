@@ -17,13 +17,13 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.irpef.rules import _exact_marginal_tax
-from ccnl_engine.provenance.statute.rules import INCOME_TAX_CODE_FROM
+from italian_payroll_engine.irpef.rules import _exact_marginal_tax
+from italian_payroll_engine.provenance.statute.rules import INCOME_TAX_CODE_FROM
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from ccnl_engine.types import Bracket
+    from italian_payroll_engine.types import Bracket
 
 __all__ = ["SeparateTaxRule", "separate_rate", "separate_tax_rule"]
 

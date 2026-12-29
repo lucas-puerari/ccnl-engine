@@ -7,15 +7,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
-from ccnl_engine.working_time.hourly.components import holds_hour_only
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
-from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
+from italian_payroll_engine.working_time.hourly.components import holds_hour_only
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
 _COMMERCIO = load_ccnl("commercio-confcommercio")
 _DAY = date(2026, 3, 10)

@@ -21,7 +21,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -31,13 +31,13 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.agreement.validity.models import model_window
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.events import HolidayWorkEvent
-from ccnl_engine.inputs import Apprentice, EmploymentPeriod, Permanent
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.agreement.validity.models import model_window
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.events import HolidayWorkEvent
+from italian_payroll_engine.inputs import Apprentice, EmploymentPeriod, Permanent
+from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 pytestmark = pytest.mark.census("operai-agricoli-florovivaisti")
 

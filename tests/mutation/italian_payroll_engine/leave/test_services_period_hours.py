@@ -17,29 +17,29 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.change.rules import MonthSegment
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.events import LeaveTakenEvent
-from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours
-from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
-from ccnl_engine.leave.handlers import LeaveTerms
-from ccnl_engine.leave.services import leave_terms
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.period.services import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.change.rules import MonthSegment
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.events import LeaveTakenEvent
+from italian_payroll_engine.inputs import EmploymentPeriod, WeeklyHours
+from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
+from italian_payroll_engine.leave.handlers import LeaveTerms
+from italian_payroll_engine.leave.services import leave_terms
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.models import PayrollRun, RunKind
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.context.services import RunContext
 
 _FERIE = LeaveBucket.FERIE
 _BANK = LeaveBucket.BANCA_ORE

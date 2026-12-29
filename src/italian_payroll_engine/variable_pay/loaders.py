@@ -5,14 +5,14 @@ from __future__ import annotations
 from decimal import Decimal
 from functools import cache
 
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.regime.models import PreferentialTaxRegime
-from ccnl_engine.sector.raw.loaders import (
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.regime.models import PreferentialTaxRegime
+from italian_payroll_engine.sector.raw.loaders import (
     _as_ruleset,
     _provenance_of,
     read_year_json,
 )
-from ccnl_engine.variable_pay.models import (
+from italian_payroll_engine.variable_pay.models import (
     FringeBenefitRules,
     PdRRules,
     SiteMealRules,
@@ -35,14 +35,14 @@ def load_variable_pay_rules(year: int) -> VariablePayRules:
             file is validated to match.
 
     Returns:
-        A :class:`~ccnl_engine.variable_pay.models.VariablePayRules`
+        A :class:`~italian_payroll_engine.variable_pay.models.VariablePayRules`
         with thresholds and PdR parameters already validated.
 
     Raises:
         DataIntegrityError: If the file's ``year`` field does not match *year*.
 
     A year without a file raises
-    :class:`~ccnl_engine.errors.UnsupportedTaxYearError`.
+    :class:`~italian_payroll_engine.errors.UnsupportedTaxYearError`.
     """
     filename = f"variable_pay/{year}.json"
     raw = read_year_json(filename, year)

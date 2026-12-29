@@ -6,14 +6,14 @@ from datetime import UTC, date, datetime
 
 import pytest
 
-from ccnl_engine.employer.inputs import (
+from italian_payroll_engine.employer.inputs import (
     AgriculturalZone,
     EmployerActivity,
     EmployerProfile,
     Headcount,
     TaxSector,
 )
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 
 class TestHeadcount:

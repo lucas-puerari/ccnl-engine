@@ -20,7 +20,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Headcount,
@@ -30,7 +30,7 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     InpsBaseYtd,
     OpeningBalances,
     PeriodState,
@@ -38,16 +38,16 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from tests.integration.ccnl_engine.sickness.builders import (
+from tests.integration.italian_payroll_engine.sickness.builders import (
     metalmeccanico_c3,
     sickness_episode,
 )
-from tests.integration.ccnl_engine.withholding.builders import (
+from tests.integration.italian_payroll_engine.withholding.builders import (
     paid_before,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import SicknessEpisode
+    from italian_payroll_engine.events import SicknessEpisode
 
 _ENGINE = PayrollEngine.bundled()
 _EMPLOYER = EmployerProfile(headcount=Headcount(50))

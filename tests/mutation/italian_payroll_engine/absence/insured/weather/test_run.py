@@ -10,9 +10,11 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.events import WeatherStopDay, WeatherStopEvent
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.events import WeatherStopDay, WeatherStopEvent
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
 
 _THIRD = "edilizia-ance 3 operaio"
 

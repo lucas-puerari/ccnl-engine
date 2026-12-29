@@ -24,33 +24,33 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import InvalidInputError, PayrollEngine, PeriodInput
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.change.rules import (
+from italian_payroll_engine import InvalidInputError, PayrollEngine, PeriodInput
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.change.rules import (
     MonthSegment,
     month_change,
     segment_shares,
 )
-from ccnl_engine.employment.rest_day.inputs import Weekday
-from ccnl_engine.inputs import (
+from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.inputs import (
     EmploymentChange,
     EmploymentPeriod,
     SeniorityFact,
     SeniorityPromotion,
     SenioritySource,
 )
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.run.types import PeriodId
-from tests.integration.ccnl_engine.period.degraded import (
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.run.types import PeriodId
+from tests.integration.italian_payroll_engine.period.degraded import (
     DEGRADED,
     without_daily_quota,
 )
-from tests.unit.ccnl_engine.builders import year_plan
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.results import PeriodResult
 
 _ENGINE = PayrollEngine.bundled()
 _CENT = Decimal("0.01")

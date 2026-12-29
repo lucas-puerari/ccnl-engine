@@ -12,14 +12,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.compensation.proration.month.rules import (
+from italian_payroll_engine.compensation.proration.month.rules import (
     MonthTime,
     WorkerWeek,
     month_time,
     worker_week,
 )
-from ccnl_engine.employment.fact.inputs import WorkPattern
-from ccnl_engine.events import (
+from italian_payroll_engine.employment.fact.inputs import WorkPattern
+from italian_payroll_engine.events import (
     AbsenceEvent,
     DisabilityPermitEvent,
     GenderViolenceLeaveEvent,

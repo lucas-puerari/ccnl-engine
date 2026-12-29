@@ -5,8 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from decimal import Decimal
 
-from ccnl_engine.extra_month.progress.models import ExtraMonthProgress
-from ccnl_engine.pay_item.voce.rules import VoceUnit
+from italian_payroll_engine.extra_month.progress.models import ExtraMonthProgress
+from italian_payroll_engine.pay_item.voce.rules import VoceUnit
 
 __all__ = ["PayslipLine", "Progressives"]
 

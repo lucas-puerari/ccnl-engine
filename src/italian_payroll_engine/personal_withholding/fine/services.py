@@ -14,9 +14,9 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.personal_withholding.fine.handlers import FINE_WITHHELD
-from ccnl_engine.personal_withholding.fine.inputs import FEATURE
-from ccnl_engine.personal_withholding.net.services import (
+from italian_payroll_engine.personal_withholding.fine.handlers import FINE_WITHHELD
+from italian_payroll_engine.personal_withholding.fine.inputs import FEATURE
+from italian_payroll_engine.personal_withholding.net.services import (
     NetDeduction,
     NetPostings,
     withhold_from_net,
@@ -25,9 +25,9 @@ from ccnl_engine.personal_withholding.net.services import (
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["fine_due", "withhold_fine"]
 

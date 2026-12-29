@@ -9,14 +9,14 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.events import TravelAllowanceEvent
-from ccnl_engine.variable_pay.travel.replaced.rules import replaced_pay
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.events import TravelAllowanceEvent
+from italian_payroll_engine.variable_pay.travel.replaced.rules import replaced_pay
 
 if TYPE_CHECKING:
-    from ccnl_engine.variable_pay.travel.terms import TravelTerms
-    from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
+    from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+    from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
 
 _EVENT = TravelAllowanceEvent(
     date(2026, 9, 8), days=1, outside_municipality=True, meals_lodging="none"

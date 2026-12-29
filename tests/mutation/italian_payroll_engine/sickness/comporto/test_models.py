@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-from ccnl_engine.sickness.comporto.models import ComportoWindow, window_of_illness
+from italian_payroll_engine.sickness.comporto.models import (
+    ComportoWindow,
+    window_of_illness,
+)
 
 _LEGNO = ComportoWindow(
     seniority_months_from=0,

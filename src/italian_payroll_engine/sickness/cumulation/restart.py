@@ -20,16 +20,16 @@ from __future__ import annotations
 from datetime import timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.cumulation.limits import counter
-from ccnl_engine.sickness.window.rules import months_after
+from italian_payroll_engine.sickness.cumulation.limits import counter
+from italian_payroll_engine.sickness.window.rules import months_after
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
-    from ccnl_engine.sickness.cumulation.limits import DayCount
-    from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment
-    from ccnl_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.cumulation.limits import DayCount
+    from italian_payroll_engine.sickness.cumulation.rules import CumulativeTreatment
+    from italian_payroll_engine.sickness.models import SicknessEpisode
 
 __all__ = ["chain_after_restart", "restart_day"]
 

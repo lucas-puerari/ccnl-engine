@@ -7,64 +7,67 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.contribution.ceiling.inputs import ContributionHistory
-from ccnl_engine.employer.inputs import EmployerProfile
-from ccnl_engine.employment.category.models import roles_with_category
-from ccnl_engine.employment.entrusted.inputs import EntrustedWork
-from ccnl_engine.employment.fact.hours.inputs import ContributableHours
-from ccnl_engine.employment.fact.inputs import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.contribution.ceiling.inputs import ContributionHistory
+from italian_payroll_engine.employer.inputs import EmployerProfile
+from italian_payroll_engine.employment.category.models import roles_with_category
+from italian_payroll_engine.employment.entrusted.inputs import EntrustedWork
+from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
+from italian_payroll_engine.employment.fact.inputs import (
     PublicEndOfService,
     WeeklyHours,
     WorkPattern,
     check_pattern_hours,
     check_within_full_time,
 )
-from ccnl_engine.employment.inputs import Apprentice, FixedTerm, Permanent
-from ccnl_engine.employment.level_start import check_level_start
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.employment.rest_day.inputs import Weekday
-from ccnl_engine.employment.rota.inputs import Rota
-from ccnl_engine.employment.week_days.inputs import check_week_days
-from ccnl_engine.employment.withheld.inputs import WithheldSums
-from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
-from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
-from ccnl_engine.period.facts.holiday import PaidHolidayDays
-from ccnl_engine.period.opening.requests import validate_tax_year
-from ccnl_engine.period.request.fields import period_field_specs
-from ccnl_engine.period.request.opening_state import stated_opening
-from ccnl_engine.period.request.validators import (
+from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm, Permanent
+from italian_payroll_engine.employment.level_start import check_level_start
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.employment.rota.inputs import Rota
+from italian_payroll_engine.employment.week_days.inputs import check_week_days
+from italian_payroll_engine.employment.withheld.inputs import WithheldSums
+from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
+from italian_payroll_engine.irpef.other_income.inputs import CurrentYearTaxFacts
+from italian_payroll_engine.period.facts.holiday import PaidHolidayDays
+from italian_payroll_engine.period.opening.requests import validate_tax_year
+from italian_payroll_engine.period.request.fields import period_field_specs
+from italian_payroll_engine.period.request.opening_state import stated_opening
+from italian_payroll_engine.period.request.validators import (
     check_day_counts,
     check_employment_fit,
     check_prior_extra_amount,
 )
-from ccnl_engine.regime.impatriati.inputs import ImpatriatiRegime
-from ccnl_engine.regime.models import EmploymentSector
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.seniority.inputs import SeniorityFact
-from ccnl_engine.severance.provision.models import TfrFundBalance
-from ccnl_engine.surtax.jurisdiction.types import check_surtax_codes
-from ccnl_engine.territorial.province import check_province_code
-from ccnl_engine.validators import require_decimal, require_instances
-from ccnl_engine.variable_pay.commission.inputs import CommissionFacts
+from italian_payroll_engine.regime.impatriati.inputs import ImpatriatiRegime
+from italian_payroll_engine.regime.models import EmploymentSector
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.seniority.inputs import SeniorityFact
+from italian_payroll_engine.severance.provision.models import TfrFundBalance
+from italian_payroll_engine.surtax.jurisdiction.types import check_surtax_codes
+from italian_payroll_engine.territorial.province import check_province_code
+from italian_payroll_engine.validators import require_decimal, require_instances
+from italian_payroll_engine.variable_pay.commission.inputs import CommissionFacts
 
 if TYPE_CHECKING:
-    from ccnl_engine.calendar.payment.models import PaymentId
-    from ccnl_engine.compensation.change.rules import MonthSegment
-    from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
-    from ccnl_engine.compensation.individual.inputs import IndividualElement
-    from ccnl_engine.contribution.exemption.inputs import (
+    from italian_payroll_engine.calendar.payment.models import PaymentId
+    from italian_payroll_engine.compensation.change.rules import MonthSegment
+    from italian_payroll_engine.compensation.home_work.inputs import HomeWorkFacts
+    from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+    from italian_payroll_engine.contribution.exemption.inputs import (
         ContributionExemption,
         MothersExemption,
     )
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.event.facade import WorkEvent
-    from ccnl_engine.extra_month.days import PlanAccrualDays
-    from ccnl_engine.extra_month.models import ExtraMonthAccrual
-    from ccnl_engine.family.inputs import FamilyComposition
-    from ccnl_engine.pension_fund.inputs import NoPensionFund, PensionFundEnrolment
-    from ccnl_engine.run.models import PayrollRun, PayrollRunId
-    from ccnl_engine.withholding.schedule.models import WithholdingSchedule
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.event.facade import WorkEvent
+    from italian_payroll_engine.extra_month.days import PlanAccrualDays
+    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.family.inputs import FamilyComposition
+    from italian_payroll_engine.pension_fund.inputs import (
+        NoPensionFund,
+        PensionFundEnrolment,
+    )
+    from italian_payroll_engine.run.models import PayrollRun, PayrollRunId
+    from italian_payroll_engine.withholding.schedule.models import WithholdingSchedule
 
 
 @dataclass(frozen=True)
@@ -77,7 +80,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
         payment_date: Date on which the payment is made, not before the
             first day of ``period_id``.  Selects the tax year, hence the tax
             rules and INPS rates
-            (:class:`~ccnl_engine.calendar.tax_year.rules.TaxYearPolicy`),
+            (:class:`~italian_payroll_engine.calendar.tax_year.rules.TaxYearPolicy`),
             and is propagated to every ledger entry and pay item.
         ccnl_id: Slug (``metalmeccanico-federmeccanica``) or CNEL code (``E042``).
         level_code: Contractual level code, e.g. ``C3``.
@@ -142,7 +145,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
             change inside it (year plan); ``()`` for one set of terms.
         extra_month_settlements: Ratei the run liquidates at the end of the employment,
             as extra-month earnings; ``None`` derives them
-            (:mod:`~ccnl_engine.extra_month.liquidation.services`).
+            (:mod:`~italian_payroll_engine.extra_month.liquidation.services`).
         sector: Private or public sector, ``None`` unknown; read by one-sector regimes.
         prior_year: Prior-year income and written waivers, for the tax regimes.
         current_year: Income of the tax year beyond this employment (family
@@ -163,7 +166,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
         erc_amount: Annual ERC of the CCNL grafici editoriali, if known;
             ``public_end_of_service`` the regime of a public employee.
         contribution_exemption: As the other employment facts, on
-            :class:`~ccnl_engine.employment.inputs.Employment`.
+            :class:`~italian_payroll_engine.employment.inputs.Employment`.
     """
 
     period_id: PeriodId

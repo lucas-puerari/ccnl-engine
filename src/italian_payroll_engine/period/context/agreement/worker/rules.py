@@ -5,15 +5,15 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.fixed_term.rules import with_fixed_term_pay
-from ccnl_engine.compensation.home_work.rules import with_home_work
-from ccnl_engine.compensation.intermittent.rules import with_intermittent_pay
-from ccnl_engine.compensation.service_percentage.rules import with_role_pay
+from italian_payroll_engine.compensation.fixed_term.rules import with_fixed_term_pay
+from italian_payroll_engine.compensation.home_work.rules import with_home_work
+from italian_payroll_engine.compensation.intermittent.rules import with_intermittent_pay
+from italian_payroll_engine.compensation.service_percentage.rules import with_role_pay
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 
 def with_worker_pay(

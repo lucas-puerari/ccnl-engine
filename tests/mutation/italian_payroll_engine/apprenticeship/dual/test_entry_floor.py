@@ -15,12 +15,12 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import Apprentice
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import Apprentice
 
 if TYPE_CHECKING:
-    from ccnl_engine.apprenticeship.dual.models import DualTrack
+    from italian_payroll_engine.apprenticeship.dual.models import DualTrack
 
 
 def _track(name: str) -> DualTrack:

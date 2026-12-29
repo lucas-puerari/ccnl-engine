@@ -5,17 +5,17 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.contribution.headcount.models import (
+from italian_payroll_engine.contribution.headcount.models import (
     ApprenticeRawRates,
     InpsRawRates,
 )
-from ccnl_engine.contribution.headcount.rules import (
+from italian_payroll_engine.contribution.headcount.rules import (
     _resolve_apprentice,
     _resolve_inps,
 )
-from ccnl_engine.contribution.rate.models import ApprenticeRates, InpsRates
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.contribution.rate.models import ApprenticeRates, InpsRates
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 _RAW: dict[str, Any] = {
     "employee_rate": "0.0584",

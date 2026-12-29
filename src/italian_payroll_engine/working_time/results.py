@@ -6,11 +6,14 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.working_time.tfr.rules import TfrShare
+from italian_payroll_engine.working_time.tfr.rules import TfrShare
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
-    from ccnl_engine.event.facade import (
+    from italian_payroll_engine.decision.models import (
+        CalculationDecision,
+        CalculationIssue,
+    )
+    from italian_payroll_engine.event.facade import (
         AbsenceEvent,
         HolidayWorkEvent,
         NightShiftEvent,

@@ -10,9 +10,12 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.entry.models import TransitionHireBand
-from ccnl_engine.compensation.entry.step.rules import hired_within_wait, steps_on_months
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.entry.models import TransitionHireBand
+from italian_payroll_engine.compensation.entry.step.rules import (
+    hired_within_wait,
+    steps_on_months,
+)
 
 _MARCH = date(2026, 3, 1)
 

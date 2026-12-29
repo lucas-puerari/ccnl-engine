@@ -6,18 +6,18 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.contribution.apprenticeship.rules import (
+from italian_payroll_engine.contribution.apprenticeship.rules import (
     apprentice_employer_rate,
 )
-from ccnl_engine.contribution.headcount.models import (
+from italian_payroll_engine.contribution.headcount.models import (
     ApprenticeRawRates,
     InpsEmployeeTier,
     InpsEmployerTier,
     InpsRawRates,
 )
-from ccnl_engine.contribution.rate.models import ApprenticeRates, InpsRates
-from ccnl_engine.contribution.rate.rules import inps_employer_rate
-from ccnl_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.contribution.rate.models import ApprenticeRates, InpsRates
+from italian_payroll_engine.contribution.rate.rules import inps_employer_rate
+from italian_payroll_engine.employment.category.models import WorkerCategory
 
 _VALID_APPRENTICE: dict[str, Any] = {
     "employee_rate": "0.0584",

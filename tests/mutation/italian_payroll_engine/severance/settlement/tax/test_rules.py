@@ -6,8 +6,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.severance.loaders import load_tfr_settlement_rules
-from ccnl_engine.severance.settlement.tax.rules import cessation_deduction
+from italian_payroll_engine.severance.loaders import load_tfr_settlement_rules
+from italian_payroll_engine.severance.settlement.tax.rules import cessation_deduction
 
 _LOADED = load_tfr_settlement_rules(2026)
 assert _LOADED is not None

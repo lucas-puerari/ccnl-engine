@@ -15,12 +15,12 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import PayrollEngine, PayrollRun
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.contribution.base.models import InpsBaseYtd
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.inputs import (
+from italian_payroll_engine import PayrollEngine, PayrollRun
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.contribution.base.models import InpsBaseYtd
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     ImportedRatei,
     OpeningBalances,
@@ -28,11 +28,17 @@ from ccnl_engine.inputs import (
     stored_state_from_json,
     stored_state_to_json,
 )
-from ccnl_engine.run.models import PayrollRunId, RunKind
-from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, period
+from italian_payroll_engine.run.models import PayrollRunId, RunKind
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
+    commercio_l4,
+    period,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
+    from italian_payroll_engine.decision.models import (
+        CalculationDecision,
+        CalculationIssue,
+    )
 
 _ENGINE = PayrollEngine.bundled()
 _13, _14 = ExtraMonthKind.THIRTEENTH, ExtraMonthKind.FOURTEENTH

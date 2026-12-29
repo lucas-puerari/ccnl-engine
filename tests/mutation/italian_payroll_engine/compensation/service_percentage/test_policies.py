@@ -10,25 +10,25 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.compensation.proration.hourly import HourlyBasis
-from ccnl_engine.compensation.service_percentage.policies import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.compensation.proration.hourly import HourlyBasis
+from italian_payroll_engine.compensation.service_percentage.policies import (
     PAID_BY_PERCENTAGE,
     PERCENTAGE_UNKNOWN,
     PercentageBasis,
     percentage_basis,
     service_percentage,
 )
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import AbsenceEvent, LeaveBucket, LeaveTakenEvent
-from ccnl_engine.inputs import PaidHolidayDays, WeeklyHours
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import AbsenceEvent, LeaveBucket, LeaveTakenEvent
+from italian_payroll_engine.inputs import PaidHolidayDays, WeeklyHours
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _FIPE = load_ccnl("pubblici-esercizi-fipe-angem")
 _JUNE = date(2026, 6, 1)

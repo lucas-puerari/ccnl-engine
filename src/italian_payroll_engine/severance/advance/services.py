@@ -1,6 +1,6 @@
 """The advances on the TFR a run pays and what they take off the fund.
 
-A :class:`~ccnl_engine.events.TfrAdvanceEvent` states an advance the
+A :class:`~italian_payroll_engine.events.TfrAdvanceEvent` states an advance the
 employer paid.  The run pays it whole and keeps it in the state; the
 settlement of the year takes it off the TFR (art. 2120 c. 9 c.c.,
 "detratta, a tutti gli effetti"); the revaluation of the year counts it in
@@ -15,9 +15,10 @@ The revaluation of the year is left out: it accrues at 31 December or at
 the end of the employment (art. 2120 cc. 4-5 c.c.).
 
 An employer that withholds tax taxes the advance apart (artt. 17 and 19 c. 4
-TUIR, :mod:`~ccnl_engine.severance.advance.tax.rules`); the settlement takes the
+TUIR, :mod:`~italian_payroll_engine.severance.advance.tax.rules`); the settlement takes
+the
 tax back in its conguaglio.  An event without an amount pays the quota of the run
-(:mod:`~ccnl_engine.severance.advance.monthly.rules`).
+(:mod:`~italian_payroll_engine.severance.advance.monthly.rules`).
 """
 
 from __future__ import annotations
@@ -26,46 +27,52 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.run.types import RunKind
-from ccnl_engine.severance.advance.inputs import FEATURE, TfrAdvanceEvent
-from ccnl_engine.severance.advance.monthly.rules import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.run.types import RunKind
+from italian_payroll_engine.severance.advance.inputs import FEATURE, TfrAdvanceEvent
+from italian_payroll_engine.severance.advance.monthly.rules import (
     check_month_quota,
     month_quota_clause,
 )
-from ccnl_engine.severance.advance.notice.rules import beyond_clause, unchecked
-from ccnl_engine.severance.advance.posting.services import (
+from italian_payroll_engine.severance.advance.notice.rules import (
+    beyond_clause,
+    unchecked,
+)
+from italian_payroll_engine.severance.advance.posting.services import (
     advance_postings,
     tax_decision,
     tax_issues,
     tax_postings,
 )
-from ccnl_engine.severance.advance.rules import advances_before, total
-from ccnl_engine.severance.advance.tax.rules import (
+from italian_payroll_engine.severance.advance.rules import advances_before, total
+from italian_payroll_engine.severance.advance.tax.rules import (
     AccruedTfr,
     AdvanceTax,
     advance_tax,
 )
-from ccnl_engine.severance.provision.models import TfrAdvancePaid
-from ccnl_engine.severance.settlement.fund.services import _fund, _quotas_before
-from ccnl_engine.severance.settlement.gap.models import (
+from italian_payroll_engine.severance.provision.models import TfrAdvancePaid
+from italian_payroll_engine.severance.settlement.fund.services import (
+    _fund,
+    _quotas_before,
+)
+from italian_payroll_engine.severance.settlement.gap.models import (
     _FUND_UNKNOWN,
     _PERIOD_UNKNOWN,
     _QUOTAS_UNKNOWN,
     _Gap,
 )
-from ccnl_engine.severance.settlement.services import (
+from italian_payroll_engine.severance.settlement.services import (
     TfrSettlementEffect,
     settle_terminations,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["ADVANCE_PAID", "pay_tfr"]
 

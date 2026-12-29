@@ -13,10 +13,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.apprenticeship.models import UnderClassificationPeriod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.entry.models import EntryPay
-from ccnl_engine.compensation.entry.rules import entry_level
+from italian_payroll_engine.apprenticeship.models import UnderClassificationPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.entry.models import EntryPay
+from italian_payroll_engine.compensation.entry.rules import entry_level
 
 _D = Decimal
 _JUNE = date(2026, 6, 1)

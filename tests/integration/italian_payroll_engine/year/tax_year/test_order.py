@@ -8,22 +8,22 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.inputs import Employment, Permanent
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.period.inputs import PeriodInput
-from ccnl_engine.period.services import bundled_policies, calculate_period
-from ccnl_engine.run.models import PayrollRun
-from ccnl_engine.year.competence.inputs import CompetenceYearPlan
-from ccnl_engine.year.competence.services import calculate_competence_year
-from ccnl_engine.year.tax_year.inputs import TaxYearPlan
-from ccnl_engine.year.tax_year.services import calculate_tax_year
-from tests.integration.ccnl_engine.year.builders import NextYearRepository
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.inputs import Employment, Permanent
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.period.inputs import PeriodInput
+from italian_payroll_engine.period.services import bundled_policies, calculate_period
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
+from italian_payroll_engine.year.competence.services import calculate_competence_year
+from italian_payroll_engine.year.tax_year.inputs import TaxYearPlan
+from italian_payroll_engine.year.tax_year.services import calculate_tax_year
+from tests.integration.italian_payroll_engine.year.builders import NextYearRepository
 
 if TYPE_CHECKING:
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.year.results import CompetenceYearResult, TaxYearResult
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.year.results import CompetenceYearResult, TaxYearResult
 
 _REPO = NextYearRepository()
 _RESOLVER = bundled_policies()

@@ -1,19 +1,20 @@
 """The hospital days of an episode and the statutory pay past the comporto.
 
-Pieces of :class:`~ccnl_engine.sickness.cumulation.year.rules.YearTreatment`:
+Pieces of :class:`~italian_payroll_engine.sickness.cumulation.year.rules.YearTreatment`:
 the days of the stated hospital stays a window may leave out, and the
 treatment of R.D.L. 1825/1924 the last illness keeps past a summed comporto
-(ABI Art. 66 c. 3, :class:`~ccnl_engine.sickness.comporto.minimum.LastPeriodMinimum`).
+(ABI Art. 66 c. 3,
+:class:`~italian_payroll_engine.sickness.comporto.minimum.LastPeriodMinimum`).
 """
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.cumulation.rules import CcnlDay
+from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 __all__ = ["last_period"]
 

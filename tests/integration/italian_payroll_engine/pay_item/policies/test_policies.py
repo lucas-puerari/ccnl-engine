@@ -7,7 +7,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.pay_item.policies import (
+from italian_payroll_engine.pay_item.policies import (
     ContributionAxis,
     CostAxis,
     PolicyContext,

@@ -12,11 +12,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment, Headcount
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import NoPensionFund, Permanent, SeniorityFact, SenioritySource
-from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
-from tests.knowledge.ccnl_engine.support import EMPLOYER, regular_period
+from italian_payroll_engine import Employment, Headcount
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import (
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+)
+from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER, regular_period
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 

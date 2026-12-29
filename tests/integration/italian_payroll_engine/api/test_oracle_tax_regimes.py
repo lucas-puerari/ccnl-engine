@@ -13,7 +13,7 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -22,8 +22,8 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.events import BonusEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import BonusEvent
+from italian_payroll_engine.inputs import (
     DependentRelationship,
     FamilyComposition,
     InailCoverage,
@@ -32,20 +32,20 @@ from ccnl_engine.inputs import (
     PriorYearTaxFacts,
     WorkerCategory,
 )
-from ccnl_engine.results import CalculationStatus
-from tests.integration.ccnl_engine.family.builders import (
+from italian_payroll_engine.results import CalculationStatus
+from tests.integration.italian_payroll_engine.family.builders import (
     declared_dependent,
 )
-from tests.integration.ccnl_engine.irpef.declaration.builders import (
+from tests.integration.italian_payroll_engine.irpef.declaration.builders import (
     RENEWAL_WAIVED,
 )
-from tests.integration.ccnl_engine.surtax.builders import (
+from tests.integration.italian_payroll_engine.surtax.builders import (
     opening_with_2025_surtax,
 )
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 engine = PayrollEngine.bundled()
 _C3 = Employment(

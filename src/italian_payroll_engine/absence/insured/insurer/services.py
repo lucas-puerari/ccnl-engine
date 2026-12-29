@@ -6,11 +6,11 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.models import InjuryBand, InjuryRates
-from ccnl_engine.sickness.window.rules import day_after_months
+from italian_payroll_engine.absence.insured.models import InjuryBand, InjuryRates
+from italian_payroll_engine.sickness.window.rules import day_after_months
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.injury_models import InjuryRules
+    from italian_payroll_engine.absence.insured.injury_models import InjuryRules
 
 
 def insured_last(injury_on: date, last: date, rules: InjuryRules | None) -> date:

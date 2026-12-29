@@ -5,25 +5,25 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.renewal_minimum.borne.rules import (
+from italian_payroll_engine.compensation.renewal_minimum.borne.rules import (
     borne_increment,
     top_up,
     topped_up_increment,
 )
-from ccnl_engine.compensation.renewal_minimum.services import (
+from italian_payroll_engine.compensation.renewal_minimum.services import (
     assess_run,
     regular_increment,
     renewal_minimum,
 )
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.renewal_minimum.rules import (
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.renewal_minimum.rules import (
         RenewalMinimumAssessment,
     )
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["assessed", "borne_by_employer"]
 

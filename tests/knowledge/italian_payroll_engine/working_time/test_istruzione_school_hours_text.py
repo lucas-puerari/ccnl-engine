@@ -10,20 +10,20 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PeriodResult
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.events import (
+from italian_payroll_engine import PeriodResult
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.events import (
     HolidayWorkEvent,
     HolidayWorkKind,
     NightShiftEvent,
     OvertimeEvent,
     OvertimeKind,
 )
-from ccnl_engine.variable_pay.inputs import BonusEvent
-from tests.knowledge.ccnl_engine.sickness.test_istruzione_school_sickness_text import (
+from italian_payroll_engine.variable_pay.inputs import BonusEvent
+from tests.knowledge.italian_payroll_engine.sickness.test_istruzione_school_sickness_text import (  # noqa: E501
     _pay as school_sickness_pay,
 )
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 pytestmark = pytest.mark.census("istruzione-ricerca-aran")
 _ID = "istruzione-ricerca-aran"

@@ -12,16 +12,23 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.absence.insured.weather.farm.handlers import PAY_BEFORE_UNKNOWN
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import WeatherStopDay, WeatherStopEvent
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
-from tests.knowledge.ccnl_engine.employment.agri_builders import agri_run, posted
+from italian_payroll_engine.absence.insured.weather.farm.handlers import (
+    PAY_BEFORE_UNKNOWN,
+)
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import WeatherStopDay, WeatherStopEvent
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
+from tests.knowledge.italian_payroll_engine.employment.agri_builders import (
+    agri_run,
+    posted,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.decision.models import CalculationIssue
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.decision.models import CalculationIssue
 
 D = Decimal
 

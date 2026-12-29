@@ -21,13 +21,17 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.inputs import EmploymentPeriod, PensionFundEnrolment, Permanent
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine import Employment
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    PensionFundEnrolment,
+    Permanent,
+)
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 _CCNLS = [
     pytest.param(ccnl_id, marks=pytest.mark.census(ccnl_id), id=ccnl_id)

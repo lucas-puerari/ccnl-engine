@@ -21,18 +21,18 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.results import ContributionComponent
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import _ZERO
+from italian_payroll_engine.contribution.results import ContributionComponent
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import _ZERO
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.amount.types import _AmountsInput
-    from ccnl_engine.contribution.results import ContributionBreakdown
-    from ccnl_engine.contribution.tfr.services import TfrAccrual
-    from ccnl_engine.severance.models import TfrCompensation
+    from italian_payroll_engine.amount.types import _AmountsInput
+    from italian_payroll_engine.contribution.results import ContributionBreakdown
+    from italian_payroll_engine.contribution.tfr.services import TfrAccrual
+    from italian_payroll_engine.severance.models import TfrCompensation
 
 __all__ = [
     "GUARANTEE_FUND_COMPONENT",

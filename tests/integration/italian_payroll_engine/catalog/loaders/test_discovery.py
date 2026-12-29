@@ -6,7 +6,7 @@ from dataclasses import replace
 
 import pytest
 
-from ccnl_engine.catalog.loaders import (
+from italian_payroll_engine.catalog.loaders import (
     CcnlId,
     ContractSummary,
     _load_all,
@@ -16,7 +16,7 @@ from ccnl_engine.catalog.loaders import (
     resolve_contract,
     search_ccnls,
 )
-from ccnl_engine.errors import UnknownCcnlError
+from italian_payroll_engine.errors import UnknownCcnlError
 
 
 class TestListContracts:
@@ -73,7 +73,7 @@ class TestGetCcnl:
         def _refuse() -> tuple[ContractSummary, ...]:
             raise AssertionError
 
-        monkeypatch.setattr("ccnl_engine.catalog.loaders._load_all", _refuse)
+        monkeypatch.setattr("italian_payroll_engine.catalog.loaders._load_all", _refuse)
         assert [get_ccnl(info.ccnl_id) for info in summaries] == list(summaries)
         with pytest.raises(AssertionError):
             get_ccnl("E042")

@@ -25,39 +25,39 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.balance.obligation.models import (
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.balance.obligation.models import (
     SOMMA_ESENTE_RECOVERY,
     TRATTAMENTO_RECOVERY,
     ULTERIORE_RECOVERY,
     EmploymentObligations,
     RecoveryObligation,
 )
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.period.inputs import PeriodInput
-from ccnl_engine.period.services import (
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.inputs import PeriodInput
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.models import PayrollRun
-from ccnl_engine.tax_credit.recovery.models import RecoveryPlan
-from ccnl_engine.withholding.schedule.models import (
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
+from italian_payroll_engine.withholding.schedule.models import (
     WithholdingSchedule,
     WithholdingSlot,
 )
-from ccnl_engine.year.competence.services import (
+from italian_payroll_engine.year.competence.services import (
     calculate_competence_year,
 )
-from tests.integration.ccnl_engine.withholding.builders import (
+from tests.integration.italian_payroll_engine.withholding.builders import (
     paid_on_day,
 )
-from tests.unit.ccnl_engine.builders import EMPLOYER_50, year_plan
+from tests.unit.italian_payroll_engine.builders import EMPLOYER_50, year_plan
 
 if TYPE_CHECKING:
-    from ccnl_engine.year.results import CompetenceYearResult
+    from italian_payroll_engine.year.results import CompetenceYearResult
 
 _CCNL = "metalmeccanico-federmeccanica"
 _ZERO = Decimal(0)

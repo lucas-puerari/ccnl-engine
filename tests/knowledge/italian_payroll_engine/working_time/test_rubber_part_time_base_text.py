@@ -12,7 +12,7 @@ pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 
 DATA = (
     Path(__file__).resolve().parents[4]
-    / "src/ccnl_engine/knowledge/agreement"
+    / "src/italian_payroll_engine/knowledge/agreement"
     / "gomma-plastica-federazione-gomma-plastica.json"
 )
 

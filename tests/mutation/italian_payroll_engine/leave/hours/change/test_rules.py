@@ -9,9 +9,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
-from ccnl_engine.leave.hours.change.rules import ferie_share
-from ccnl_engine.leave.types import LeaveBucket
+from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
+from italian_payroll_engine.leave.hours.change.rules import ferie_share
+from italian_payroll_engine.leave.types import LeaveBucket
 
 _LOW, _MEAN, _HIGH = Decimal(1000), Decimal(1500), Decimal(2000)
 _FERIE = LeaveBucket.FERIE

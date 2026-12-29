@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 
 __all__ = ["month_quota", "within_month"]
 

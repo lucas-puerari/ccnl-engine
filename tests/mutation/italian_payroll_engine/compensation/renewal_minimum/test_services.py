@@ -12,29 +12,29 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.assurance.models import BlockerCode
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.fact.hours.inputs import ContributableHours
-from ccnl_engine.employment.fact.inputs import (
+from italian_payroll_engine.assurance.models import BlockerCode
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
+from italian_payroll_engine.employment.fact.inputs import (
     WeeklyHours,
 )
-from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import bundled_policies, calculate_period
-from ccnl_engine.regime.models import EmploymentSector
-from ccnl_engine.run.types import PeriodId
-from tests.integration.ccnl_engine.year.builders import (
+from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, calculate_period
+from italian_payroll_engine.regime.models import EmploymentSector
+from italian_payroll_engine.run.types import PeriodId
+from tests.integration.italian_payroll_engine.year.builders import (
     NextYearRepository,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.models import CCNL
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.agreement.models import CCNL
+    from italian_payroll_engine.period.results import PeriodResult
 
 _RENEWAL = "rinnovo_substitute_tax"
 

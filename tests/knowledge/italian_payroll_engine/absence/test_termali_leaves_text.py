@@ -32,9 +32,9 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import PayrollRun, PeriodResult
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine import PayrollRun, PeriodResult
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     AbsenceEvent,
     GenderViolenceLeaveEvent,
     HourlyParentalLeaveEvent,
@@ -43,12 +43,12 @@ from ccnl_engine.events import (
     ParentalLeaveTaken,
     WorkInjuryEvent,
 )
-from tests.knowledge.ccnl_engine.compensation.test_termali_monthly_pay_text import (
+from tests.knowledge.italian_payroll_engine.compensation.test_termali_monthly_pay_text import (  # noqa: E501
     monthly_run,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census("aziende-termali-federterme")
 

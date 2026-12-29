@@ -7,7 +7,7 @@ from decimal import Decimal
 from types import MappingProxyType
 from typing import TYPE_CHECKING, NamedTuple
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -16,10 +16,13 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCause
-from ccnl_engine.events import NoticeIndemnityEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.period.inputs import (
+    DismissalGround,
+    TerminationCause,
+)
+from italian_payroll_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.inputs import (
     Apprentice,
     ContributableHours,
     EmploymentPeriod,
@@ -32,12 +35,12 @@ from ccnl_engine.inputs import (
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.employment.inputs import Contract
-    from ccnl_engine.employment.period.causes import NaspiCase
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.employment.inputs import Contract
+    from italian_payroll_engine.employment.period.causes import NaspiCase
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.sickness.models import SicknessEpisode
 
 __all__ = ["Leaver", "apprentice_until", "decision", "length", "terminate", "tfr_quota"]
 

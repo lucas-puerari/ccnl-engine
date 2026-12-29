@@ -17,10 +17,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme, DualHours
-from ccnl_engine.inputs import Apprentice
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.apprentice.inputs import (
+    ApprenticeshipProgramme,
+    DualHours,
+)
+from italian_payroll_engine.inputs import Apprentice
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
 
 pytestmark = pytest.mark.census(
     "edilizia-cooperative-ancpl", "edilizia-pmi-confapi-aniem"

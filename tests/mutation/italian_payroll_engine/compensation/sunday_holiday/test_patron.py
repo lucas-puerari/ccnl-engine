@@ -8,18 +8,18 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.sunday_holiday.coincidence import patron_day
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.rest_day.models import RestDays
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from ccnl_engine.period.services import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.sunday_holiday.coincidence import patron_day
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.rest_day.models import RestDays
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from tests.mutation.ccnl_engine.sickness.test_handlers import _req
+from tests.mutation.italian_payroll_engine.sickness.test_handlers import _req
 
 
 def _sunday_holiday(patron: str | None) -> Decimal:

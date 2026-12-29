@@ -47,10 +47,12 @@ from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 from functools import cache
 
-from ccnl_engine import CompetenceYearResult, PayrollEngine, PeriodResult
-from ccnl_engine.inputs import EmploymentPeriod, NaspiCase, TerminationCause
-from tests.integration.ccnl_engine.surtax.builders import opening_with_2025_surtax
-from tests.knowledge.ccnl_engine.builders_configuration import (
+from italian_payroll_engine import CompetenceYearResult, PayrollEngine, PeriodResult
+from italian_payroll_engine.inputs import EmploymentPeriod, NaspiCase, TerminationCause
+from tests.integration.italian_payroll_engine.surtax.builders import (
+    opening_with_2025_surtax,
+)
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
     HIRED,
     RESIDENT_ALGHERO,
     commercio_l4,

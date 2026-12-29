@@ -19,16 +19,16 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.inputs import TerminationCause
-from ccnl_engine.termination.notice.band.models import NoticeBand
-from ccnl_engine.termination.notice.rules import next_monday, notice_period
-from ccnl_engine.termination.notice.types import NoticeStart
-from ccnl_engine.termination.notice.workdays import period_of
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.inputs import TerminationCause
+from italian_payroll_engine.termination.notice.band.models import NoticeBand
+from italian_payroll_engine.termination.notice.rules import next_monday, notice_period
+from italian_payroll_engine.termination.notice.types import NoticeStart
+from italian_payroll_engine.termination.notice.workdays import period_of
 
 if TYPE_CHECKING:
-    from ccnl_engine.termination.notice.models import NoticeRules
+    from italian_payroll_engine.termination.notice.models import NoticeRules
 
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
 _IMP, _OP = WorkerCategory.IMPIEGATO, WorkerCategory.OPERAIO

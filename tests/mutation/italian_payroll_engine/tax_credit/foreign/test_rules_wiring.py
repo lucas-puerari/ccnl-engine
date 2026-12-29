@@ -16,23 +16,23 @@ from decimal import ROUND_HALF_UP, Decimal
 from functools import cache
 from typing import TYPE_CHECKING
 
-from ccnl_engine.irpef.declaration.inputs import (
+from italian_payroll_engine.irpef.declaration.inputs import (
     ForeignTaxPaid,
     PriorYearTaxFacts,
 )
-from ccnl_engine.period.inputs import PeriodFacts
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.year.competence.services import (
+from italian_payroll_engine.period.inputs import PeriodFacts
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.year.competence.services import (
     calculate_competence_year,
 )
-from tests.knowledge.ccnl_engine.irpef.oracles import (
+from tests.knowledge.italian_payroll_engine.irpef.oracles import (
     gross_irpef,
     net_irpef,
 )
-from tests.unit.ccnl_engine.builders import year_plan
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 if TYPE_CHECKING:
-    from ccnl_engine.year.results import CompetenceYearResult
+    from italian_payroll_engine.year.results import CompetenceYearResult
 
 _CCNL = "metalmeccanico-federmeccanica"
 _FACTS = PeriodFacts(regione="IT-25")

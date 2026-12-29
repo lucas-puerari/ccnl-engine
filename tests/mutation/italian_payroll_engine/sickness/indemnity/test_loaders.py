@@ -9,9 +9,9 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
-from ccnl_engine.sickness.indemnity.loaders import (
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
+from italian_payroll_engine.sickness.indemnity.loaders import (
     load_sick_pay_rates,
     sick_pay_rates_from,
 )
@@ -20,7 +20,7 @@ _FILE = "rates.json"
 
 
 def _bundled() -> dict[str, Any]:
-    pkg = importlib.resources.files("ccnl_engine.knowledge").joinpath(
+    pkg = importlib.resources.files("italian_payroll_engine.knowledge").joinpath(
         "sickness", "indemnity"
     )
     raw: dict[str, Any] = json.loads(pkg.joinpath(_FILE).read_text("utf-8"))

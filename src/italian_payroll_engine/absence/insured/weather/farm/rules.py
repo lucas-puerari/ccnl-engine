@@ -13,17 +13,17 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.rules import MonthPay
-    from ccnl_engine.absence.insured.weather.farm.models import (
+    from italian_payroll_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.absence.insured.weather.farm.models import (
         FarmGuarantee,
         FarmStopRules,
     )
-    from ccnl_engine.absence.insured.weather.inputs import WeatherStopEvent
-    from ccnl_engine.absence.insured.weather.models import WageGuaranteeRates
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.absence.insured.weather.inputs import WeatherStopEvent
+    from italian_payroll_engine.absence.insured.weather.models import WageGuaranteeRates
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 
 __all__ = [
     "FarmPay",

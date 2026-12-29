@@ -12,7 +12,7 @@ of the payslip it was read from and a tolerance.  A difference fails unless
 ``known_differences`` lists it with its reason, its owner and the date
 until which it is accepted: a new divergence never passes silently, and an
 accepted one expires.  The runner computes nothing itself; it reads the
-result of :meth:`~ccnl_engine.PayrollEngine.calculate_period`.
+result of :meth:`~italian_payroll_engine.PayrollEngine.calculate_period`.
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -33,9 +33,9 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.event import facade as event_facade
-from ccnl_engine.event.facade import OvertimeKind, StandbyKind
-from ccnl_engine.inputs import (
+from italian_payroll_engine.event import facade as event_facade
+from italian_payroll_engine.event.facade import OvertimeKind, StandbyKind
+from italian_payroll_engine.inputs import (
     AgriculturalZone,
     ContributableHours,
     CurrentYearTaxFacts,
@@ -57,8 +57,8 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.run.types import PeriodId
 from scripts.provenance.replay.check import (
     EVENT_TYPES,
     INPUT_KEYS,
@@ -67,12 +67,12 @@ from scripts.provenance.replay.check import (
     record_errors,
     replay_errors,
 )
-from tests.knowledge.ccnl_engine.period.sector.test_services import _year
+from tests.knowledge.italian_payroll_engine.period.sector.test_services import _year
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 _RECORDS = load_records()
 _ENGINE = PayrollEngine.bundled()

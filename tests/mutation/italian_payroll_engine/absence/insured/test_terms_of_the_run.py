@@ -13,21 +13,21 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.absence.insured.services import insured_terms
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.rest_day.inputs import Weekday
-from ccnl_engine.inputs import EmploymentPeriod, NoPensionFund, WeeklyHours
-from ccnl_engine.period.context.request.services import build_context
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.run.models import PayrollRun, RunKind
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.types import present
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.absence.insured.services import insured_terms
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.inputs import EmploymentPeriod, NoPensionFund, WeeklyHours
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.types import present
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.context.services import RunContext
 
 _EMPLOYED = EmploymentPeriod(date(2026, 1, 1), None)
 

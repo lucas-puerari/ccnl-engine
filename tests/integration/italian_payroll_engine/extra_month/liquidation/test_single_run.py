@@ -15,15 +15,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     Employment,
     PayrollEngine,
     PeriodFacts,
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.events import AbsenceEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.inputs import (
     EmploymentChange,
     EmploymentPeriod,
     NaspiCase,
@@ -31,7 +31,7 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.builders_configuration import (
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
     HIRED,
     RESIDENT_ALGHERO,
     commercio_l4,

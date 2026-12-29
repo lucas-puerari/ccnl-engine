@@ -8,22 +8,22 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.balance.obligation.models import (
+from italian_payroll_engine.balance.obligation.models import (
     EmploymentObligations,
     RecoveryObligation,
 )
-from ccnl_engine.balance.opening.provider.services import OpeningBalances
-from ccnl_engine.balance.opening.services import opening_state
-from ccnl_engine.calendar.payment.models import PaymentId
-from ccnl_engine.contribution.base.models import InpsBaseYtd
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.run.models import PayrollRunId, RunKind
-from ccnl_engine.surtax.obligation.models import (
+from italian_payroll_engine.balance.opening.provider.services import OpeningBalances
+from italian_payroll_engine.balance.opening.services import opening_state
+from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.contribution.base.models import InpsBaseYtd
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.run.models import PayrollRunId, RunKind
+from italian_payroll_engine.surtax.obligation.models import (
     SurtaxComponent,
     SurtaxObligation,
 )
-from ccnl_engine.tax_credit.recovery.models import RecoveryPlan
-from ccnl_engine.withholding.deferral.inputs import DeferredShortfall
+from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
+from italian_payroll_engine.withholding.deferral.inputs import DeferredShortfall
 
 _JUNE = (PaymentId.parse("2026-06-regular@2026-06-27"),)
 #: INPS base of 2026 up to June, with no other employment in the year.

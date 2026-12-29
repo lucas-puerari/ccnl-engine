@@ -8,17 +8,17 @@ from functools import partial
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     BonusEvent,
     LeaveTakenEvent,
     PieceworkEvent,
     TravelAllowanceEvent,
 )
-from ccnl_engine.inputs import IndividualElement
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
-from tests.knowledge.ccnl_engine.federmeccanica_cases import run as _run
-from tests.knowledge.ccnl_engine.termination.builders import tfr_quota
+from italian_payroll_engine.inputs import IndividualElement
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import run as _run
+from tests.knowledge.italian_payroll_engine.termination.builders import tfr_quota
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 run = partial(

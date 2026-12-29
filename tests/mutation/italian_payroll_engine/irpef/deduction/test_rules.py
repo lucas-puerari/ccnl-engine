@@ -25,14 +25,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.irpef.deduction.rules import (
+from italian_payroll_engine.irpef.deduction.rules import (
     minimum_left_to_tax_return,
     work_income_deduction,
 )
-from ccnl_engine.irpef.models import (
+from italian_payroll_engine.irpef.models import (
     WorkDeductionMinimum,
 )
-from tests.unit.ccnl_engine.builders import WORK_DEDUCTION_2026
+from tests.unit.italian_payroll_engine.builders import WORK_DEDUCTION_2026
 
 _FLAT_BAND = Decimal(10_000)
 

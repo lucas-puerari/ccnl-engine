@@ -10,13 +10,13 @@ from __future__ import annotations
 from collections import Counter
 from typing import TYPE_CHECKING, Final
 
-from ccnl_engine.agreement.census.loaders import load_census
-from ccnl_engine.agreement.census.models import CensusOrigin, RuleState
+from italian_payroll_engine.agreement.census.loaders import load_census
+from italian_payroll_engine.agreement.census.models import CensusOrigin, RuleState
 from scripts.documentation.contract_page.italian import article
 from scripts.documentation.contract_page.labels import institute_labels, require_labels
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.census.models import Requirement
+    from italian_payroll_engine.agreement.census.models import Requirement
 
 #: Topics in the order of the page.
 TOPICS: Final = (

@@ -16,7 +16,7 @@ from typing import cast
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -27,11 +27,16 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.catalog import RulesetKind, RulesetReadiness
-from ccnl_engine.inputs import EngineMode, Permanent, TaxSector, WorkerCategory
-from ccnl_engine.results import BlockerCode
-from tests.integration.ccnl_engine.catalog.builders import PromotedRepository
-from tests.knowledge.ccnl_engine.period.builders import (
+from italian_payroll_engine.catalog import RulesetKind, RulesetReadiness
+from italian_payroll_engine.inputs import (
+    EngineMode,
+    Permanent,
+    TaxSector,
+    WorkerCategory,
+)
+from italian_payroll_engine.results import BlockerCode
+from tests.integration.italian_payroll_engine.catalog.builders import PromotedRepository
+from tests.knowledge.italian_payroll_engine.period.builders import (
     CONCIA_D2,
     competence_year,
     regular_run,

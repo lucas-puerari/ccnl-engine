@@ -12,9 +12,9 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.events import TravelAllowanceEvent
-from ccnl_engine.working_time.travel.share.models import TravelDailyShare
-from tests.knowledge.ccnl_engine.compensation.builders import domestic_month
+from italian_payroll_engine.events import TravelAllowanceEvent
+from italian_payroll_engine.working_time.travel.share.models import TravelDailyShare
+from tests.knowledge.italian_payroll_engine.compensation.builders import domestic_month
 
 
 @pytest.mark.parametrize(

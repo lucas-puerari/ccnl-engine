@@ -5,15 +5,18 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.cohort.rules import hire_date
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind, ExtraMonthSchedule
-from ccnl_engine.types import present
-from ccnl_engine.working_time.hourly.components import cash_pay, individual
+from italian_payroll_engine.compensation.cohort.rules import hire_date
+from italian_payroll_engine.extra_month.schedule.models import (
+    ExtraMonthKind,
+    ExtraMonthSchedule,
+)
+from italian_payroll_engine.types import present
+from italian_payroll_engine.working_time.hourly.components import cash_pay, individual
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.holiday_bonus.models import HolidayBonus
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["bonus_base", "covers", "full_year", "last_month", "measure", "schedule"]
 

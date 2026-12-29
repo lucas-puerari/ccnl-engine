@@ -7,9 +7,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import OutOfScopeError
-from ccnl_engine.pay_item.facade import CompetencePeriod, LeaveSettlementItem
-from ccnl_engine.period.payslip.services import check_excess_leave_within_pay
+from italian_payroll_engine.errors import OutOfScopeError
+from italian_payroll_engine.pay_item.facade import CompetencePeriod, LeaveSettlementItem
+from italian_payroll_engine.period.payslip.services import check_excess_leave_within_pay
 
 
 def _item(amount: str) -> LeaveSettlementItem:

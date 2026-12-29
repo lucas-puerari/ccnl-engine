@@ -8,14 +8,17 @@ from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.absence.insured.injury_hourly import HourlyInjuryIntegration
-from ccnl_engine.absence.insured.insurer.models import InsurerBand, check_bands
-from ccnl_engine.absence.insured.payer.models import InjuryAdvanceShare
-from ccnl_engine.absence.insured.term.models import FixedTermInjury
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.sickness.holiday.models import SicknessHoliday
-from ccnl_engine.sickness.window.rules import day_after_months
+from italian_payroll_engine.absence.insured.injury_hourly import HourlyInjuryIntegration
+from italian_payroll_engine.absence.insured.insurer.models import (
+    InsurerBand,
+    check_bands,
+)
+from italian_payroll_engine.absence.insured.payer.models import InjuryAdvanceShare
+from italian_payroll_engine.absence.insured.term.models import FixedTermInjury
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.sickness.holiday.models import SicknessHoliday
+from italian_payroll_engine.sickness.window.rules import day_after_months
 
 #: Categories whose seniority bands a CCNL states: executives have their own.
 _BANDED = (WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO, WorkerCategory.QUADRO)

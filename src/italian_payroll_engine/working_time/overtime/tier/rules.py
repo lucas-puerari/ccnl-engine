@@ -6,14 +6,14 @@ Three scales place an hour among the tiers:
   (``OvertimeEvent.weekly_hours_before``); for the part-time supplementary
   hours, and for a band that counts the overtime of the week alone
   (``OvertimeBand.weekly_count``), those of the week from the events of the run
-  (:mod:`~ccnl_engine.working_time.overtime.week.rules`);
+  (:mod:`~italian_payroll_engine.working_time.overtime.week.rules`);
 - the year: the overtime hours already worked in it
   (``OvertimeEvent.yearly_overtime_hours_before``, Igiene ambientale art. 19
   c. 3).  It takes the place of the week when the event states the yearly
   hours and a band of its kind has a yearly threshold;
 - the day: the overtime hours of the earlier events of its date, or every
   hour worked in it, as the band counts them
-  (:mod:`~ccnl_engine.working_time.overtime.day.rules`).
+  (:mod:`~italian_payroll_engine.working_time.overtime.day.rules`).
 
 On the weekly or yearly scale an hour takes the last tier it reached, or the
 band without a threshold.  A daily tier it also reached replaces that one
@@ -28,19 +28,19 @@ from decimal import Decimal
 from operator import itemgetter
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.working_time.event_kinds import OvertimeKind
-from ccnl_engine.working_time.overtime.day.rules import (
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.working_time.event_kinds import OvertimeKind
+from italian_payroll_engine.working_time.overtime.day.rules import (
     DailyCount,
     DayEvents,
     daily_hours_before,
     daily_overtime_before,
 )
-from ccnl_engine.working_time.overtime.week.rules import extra_hours_before
+from italian_payroll_engine.working_time.overtime.week.rules import extra_hours_before
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.facade import OvertimeEvent
-    from ccnl_engine.working_time.models import OvertimeBand
+    from italian_payroll_engine.event.facade import OvertimeEvent
+    from italian_payroll_engine.working_time.models import OvertimeBand
 
 __all__ = ["Slice", "TierPosition", "tier_position", "tier_rate"]
 

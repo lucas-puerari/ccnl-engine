@@ -17,18 +17,18 @@ from typing import TYPE_CHECKING
 
 from pydantic import BaseModel
 
-from ccnl_engine.agreement.validity.rules import (
+from italian_payroll_engine.agreement.validity.rules import (
     SalaryGapKind,
     SeriesGapError,
     TimeSeries,
     ValidityPeriod,
 )
-from ccnl_engine.catalog.loaders import list_contracts, load_ccnl
+from italian_payroll_engine.catalog.loaders import list_contracts, load_ccnl
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 _ALL_CCNL: list[CCNL] = [load_ccnl(c.ccnl_id) for c in list_contracts()]
 _DAY = timedelta(days=1)

@@ -8,13 +8,16 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.presence.rules import rates_of
-from ccnl_engine.employment.fact.roles import roles_issue, uncommon_role_issue
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.presence.rules import rates_of
+from italian_payroll_engine.employment.fact.roles import (
+    roles_issue,
+    uncommon_role_issue,
+)
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _UNEBA = load_ccnl("uneba-uneba")
 _CODE = "FLESSIBILITA_DOMICILIARE"

@@ -12,19 +12,19 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.events import SicknessEpisode
-from ccnl_engine.inputs import (
+from italian_payroll_engine import Employment
+from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.events import SicknessEpisode
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     NaspiExclusion,
     NoPensionFund,
     Permanent,
 )
-from ccnl_engine.sickness.cumulation.handlers import FIXED_TERM
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine.sickness.cumulation.handlers import FIXED_TERM
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 _HIRED = date(2026, 1, 1)
 _EPISODE = SicknessEpisode("S1", date(2026, 3, 2), date(2026, 3, 20))

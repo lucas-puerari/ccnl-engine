@@ -3,9 +3,13 @@
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.events import HolidayWorkEvent
-from tests.knowledge.ccnl_engine.compensation.test_agri_staff_open_text import _month
-from tests.knowledge.ccnl_engine.portieri_cases import month as portieri_month
+from italian_payroll_engine.events import HolidayWorkEvent
+from tests.knowledge.italian_payroll_engine.compensation.test_agri_staff_open_text import (  # noqa: E501
+    _month,
+)
+from tests.knowledge.italian_payroll_engine.portieri_cases import (
+    month as portieri_month,
+)
 
 
 def _further(day: date | None) -> Decimal:

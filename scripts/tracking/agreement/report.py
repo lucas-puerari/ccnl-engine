@@ -46,7 +46,7 @@ ARCHIVE: Final = (
     "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca"
     "/pubblica/open-data?type=ARCHIVIO_CORRENTE"
 )
-USER_AGENT: Final = "ccnl-engine-agreement-check/1.0"
+USER_AGENT: Final = "italian-payroll-engine-agreement-check/1.0"
 TIMEOUT: Final = 120
 #: Longest title printed.
 _TITLE: Final = 140

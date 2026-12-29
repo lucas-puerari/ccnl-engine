@@ -5,13 +5,13 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from ccnl_engine.assurance.models import BlockerCode, ResultBlocker
-from ccnl_engine.errors import MissingRuleError
+from italian_payroll_engine.assurance.models import BlockerCode, ResultBlocker
+from italian_payroll_engine.errors import MissingRuleError
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.calendar.payment.models import PaymentId
+    from italian_payroll_engine.calendar.payment.models import PaymentId
 
 __all__ = ["UncoveredRun"]
 
@@ -24,7 +24,7 @@ class UncoveredRun:
     date of the run: the pay tables start later, or the date falls in a
     gap the bundle declares.  The year computes its other runs and is not
     payable (see :attr:`blocker`).  The fields are those of the
-    :class:`~ccnl_engine.errors.MissingRuleError` a run of
+    :class:`~italian_payroll_engine.errors.MissingRuleError` a run of
     that date raises, rebuilt by :attr:`error`.
 
     Attributes:

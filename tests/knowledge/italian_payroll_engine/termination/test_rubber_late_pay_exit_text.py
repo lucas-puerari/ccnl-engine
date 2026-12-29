@@ -10,9 +10,9 @@ import pytest
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 
-_CENSUS = (
-    Path(__file__).resolve().parents[4]
-    / "src/ccnl_engine/knowledge/census/gomma-plastica-federazione-gomma-plastica.json"
+_CENSUS = Path(__file__).resolve().parents[4] / (
+    "src/italian_payroll_engine/knowledge/census/"
+    "gomma-plastica-federazione-gomma-plastica.json"
 )
 
 

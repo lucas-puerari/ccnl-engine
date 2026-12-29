@@ -5,7 +5,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.working_time.travel.share.models import TravelDailyShare
+from italian_payroll_engine.working_time.travel.share.models import TravelDailyShare
 
 
 def test_second_day_hour_rate_needs_divisor() -> None:

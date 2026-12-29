@@ -7,8 +7,8 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.calendar.holiday import loaders
-from ccnl_engine.errors import DataIntegrityError
+from italian_payroll_engine.calendar.holiday import loaders
+from italian_payroll_engine.errors import DataIntegrityError
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

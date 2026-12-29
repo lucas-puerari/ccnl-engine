@@ -20,43 +20,43 @@ from __future__ import annotations
 from functools import cache
 from typing import TYPE_CHECKING
 
-from ccnl_engine.capability.applicability.services import (
+from italian_payroll_engine.capability.applicability.services import (
     FACT_READERS,
     absent_facts,
 )
-from ccnl_engine.capability.registry.models import CapabilityImplementation
-from ccnl_engine.capability.requirement.rules import unresolved_requirements
-from ccnl_engine.capability.results import (
+from italian_payroll_engine.capability.registry.models import CapabilityImplementation
+from italian_payroll_engine.capability.requirement.rules import unresolved_requirements
+from italian_payroll_engine.capability.results import (
     CapabilityReport,
     CaseFacts,
     compare_with_catalog,
 )
-from ccnl_engine.capability.trace.models import TraceState
-from ccnl_engine.capability.trace.services import (
+from italian_payroll_engine.capability.trace.models import TraceState
+from italian_payroll_engine.capability.trace.services import (
     HANDLERS,
     build_traces,
     caller_supplied_fields,
     traces_to_observed,
 )
-from ccnl_engine.decision.models import DecisionOrigin
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.event.facade import BonusEvent, MonthlyRateiEvent
-from ccnl_engine.event.registry.handlers import _HANDLER_REGISTRY
-from ccnl_engine.event.total.policies import EVENT_FEATURES
-from ccnl_engine.period.decision.override.services import (
+from italian_payroll_engine.decision.models import DecisionOrigin
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.event.facade import BonusEvent, MonthlyRateiEvent
+from italian_payroll_engine.event.registry.handlers import _HANDLER_REGISTRY
+from italian_payroll_engine.event.total.policies import EVENT_FEATURES
+from italian_payroll_engine.period.decision.override.services import (
     CALLER_SUPPLIED_CAPABILITIES,
 )
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
 
-    from ccnl_engine.capability.registry.models import (
+    from italian_payroll_engine.capability.registry.models import (
         CapabilityCatalog,
         CapabilityEntry,
     )
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
 
 __all__ = ["capability_report", "case_facts", "registry_errors", "validate_registry"]
 

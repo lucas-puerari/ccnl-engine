@@ -11,39 +11,43 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.absence.insured.inputs import PaternityLeaveEvent
-from ccnl_engine.absence.insured.recall.inputs import MilitaryRecallEvent
-from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
-from ccnl_engine.compensation.board.live_in.validators import live_in_errors
-from ccnl_engine.compensation.hardship.inputs import HardshipWorkEvent
-from ccnl_engine.compensation.polling_duty.validators import polling_duty_errors
-from ccnl_engine.extra_month.days import absence_days
-from ccnl_engine.leave.inputs import LeaveTakenEvent
-from ccnl_engine.leave.study.inputs import StudyPermitEvent
-from ccnl_engine.leave.study.validators import study_permit_errors
-from ccnl_engine.severance.advance.inputs import TfrAdvanceEvent
-from ccnl_engine.severance.advance.validators import tfr_advance_errors
-from ccnl_engine.termination.inputs import TerminationTFREvent
-from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
-from ccnl_engine.variable_pay.crew.inputs import AbsentTeammateEvent
-from ccnl_engine.variable_pay.piecework.inputs import PieceworkEvent
-from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from ccnl_engine.working_time.inputs import (
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.absence.insured.inputs import PaternityLeaveEvent
+from italian_payroll_engine.absence.insured.recall.inputs import MilitaryRecallEvent
+from italian_payroll_engine.absence.insured.violence.inputs import (
+    GenderViolenceLeaveEvent,
+)
+from italian_payroll_engine.compensation.board.live_in.validators import live_in_errors
+from italian_payroll_engine.compensation.hardship.inputs import HardshipWorkEvent
+from italian_payroll_engine.compensation.polling_duty.validators import (
+    polling_duty_errors,
+)
+from italian_payroll_engine.extra_month.days import absence_days
+from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+from italian_payroll_engine.leave.study.inputs import StudyPermitEvent
+from italian_payroll_engine.leave.study.validators import study_permit_errors
+from italian_payroll_engine.severance.advance.inputs import TfrAdvanceEvent
+from italian_payroll_engine.severance.advance.validators import tfr_advance_errors
+from italian_payroll_engine.termination.inputs import TerminationTFREvent
+from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
+from italian_payroll_engine.variable_pay.crew.inputs import AbsentTeammateEvent
+from italian_payroll_engine.variable_pay.piecework.inputs import PieceworkEvent
+from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+from italian_payroll_engine.working_time.inputs import (
     HolidayWorkEvent,
     NightShiftEvent,
     OvertimeEvent,
     ShiftWorkEvent,
 )
-from ccnl_engine.working_time.presence.inputs import PresenceWorkEvent
-from ccnl_engine.working_time.standby.inputs import StandbyEvent
+from italian_payroll_engine.working_time.presence.inputs import PresenceWorkEvent
+from italian_payroll_engine.working_time.standby.inputs import StandbyEvent
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
     from datetime import date
 
-    from ccnl_engine.balance.termination.models import TerminationState
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.balance.termination.models import TerminationState
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 
 __all__ = [
     "WORK_DAY_EVENTS",

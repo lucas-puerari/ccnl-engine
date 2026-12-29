@@ -1,10 +1,10 @@
 """The ratei a run computed on its own liquidates, at the hours they matured.
 
 A year plan pays each rateo of a window at the hours of the stretch it
-matured in (:func:`~ccnl_engine.extra_month.weight.rules.window_weight`).
+matured in (:func:`~italian_payroll_engine.extra_month.weight.rules.window_weight`).
 A run computed on its own finds those hours in the state it opens with:
 the hours-weighted ratei of each window up to its last day
-(:attr:`~ccnl_engine.extra_month.balance.models.ExtraMonthWindow.weighted`),
+(:attr:`~italian_payroll_engine.extra_month.balance.models.ExtraMonthWindow.weighted`),
 and its own hours for the months after it, the final month included.  The
 same state therefore liquidates the same amount in both.
 """
@@ -15,19 +15,19 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.extra_month.balance.models import prior_weight
-from ccnl_engine.extra_month.leave_share import with_leave_share
-from ccnl_engine.extra_month.weight.rules import window_weight
+from italian_payroll_engine.extra_month.balance.models import prior_weight
+from italian_payroll_engine.extra_month.leave_share import with_leave_share
+from italian_payroll_engine.extra_month.weight.rules import window_weight
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from datetime import date
 
-    from ccnl_engine.employment.fact.inputs import WorkPattern
-    from ccnl_engine.extra_month.leave_share import LeaveShare
-    from ccnl_engine.extra_month.models import ExtraMonthAccrual
-    from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.employment.fact.inputs import WorkPattern
+    from italian_payroll_engine.extra_month.leave_share import LeaveShare
+    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["hours_scale", "weighted_settlements"]
 

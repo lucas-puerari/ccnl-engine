@@ -10,21 +10,24 @@ from unittest.mock import patch
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.period.causes import NaspiCase
-from ccnl_engine.employment.period.inputs import EmploymentPeriod, TerminationCause
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.period.services import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.period.causes import NaspiCase
+from italian_payroll_engine.employment.period.inputs import (
+    EmploymentPeriod,
+    TerminationCause,
+)
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.models import PayrollRun, RunKind
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.run.types import PeriodId
 
 pytestmark = pytest.mark.census("edilizia-artigianato-cna")
 
@@ -142,7 +145,8 @@ def test_no_last_day_does_not_invent_a_dismissal_award() -> None:
 def test_unknown_monthly_wage_does_not_invent_twelfths() -> None:
     """An unpriced annual award cannot imply a pro-rated monetary amount."""
     with patch(
-        "ccnl_engine.compensation.loyalty.termination._award_amount", return_value=None
+        "italian_payroll_engine.compensation.loyalty.termination._award_amount",
+        return_value=None,
     ):
         assert _awards(_run()) == []
 

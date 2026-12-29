@@ -14,8 +14,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.employment.builders import dismissed, notice_paid
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    dismissed,
+    notice_paid,
+)
 
 _CNA, _ANCE = "edilizia-artigianato-cna", "edilizia-ance"
 _CONFAPI, _ANCPL = "edilizia-pmi-confapi-aniem", "edilizia-cooperative-ancpl"

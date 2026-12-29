@@ -43,7 +43,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -52,8 +52,8 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.events import NightShiftEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import NightShiftEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     IndividualElement,
     NoPensionFund,
@@ -63,7 +63,7 @@ from ccnl_engine.inputs import (
     Weekday,
     WorkerCategory,
 )
-from ccnl_engine.working_time.inputs import (
+from italian_payroll_engine.working_time.inputs import (
     HolidayWorkEvent,
     HolidayWorkKind,
     OvertimeEvent,
@@ -73,8 +73,8 @@ from ccnl_engine.working_time.inputs import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("aziende-termali-federterme")
 

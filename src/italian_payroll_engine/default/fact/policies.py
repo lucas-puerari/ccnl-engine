@@ -1,18 +1,24 @@
-"""Defaults of the fact types of :mod:`ccnl_engine.inputs`."""
+"""Defaults of the fact types of :mod:`italian_payroll_engine.inputs`."""
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.default.fact.fixed_term import FIXED_TERM_DEFAULTS
-from ccnl_engine.default.fact.pension_fund.policies import PENSION_FUND_DEFAULTS
-from ccnl_engine.default.fact.state import STATE_DEFAULTS
-from ccnl_engine.default.models import FactEnforcement, absence_is_fact, requires_fact
+from italian_payroll_engine.default.fact.fixed_term import FIXED_TERM_DEFAULTS
+from italian_payroll_engine.default.fact.pension_fund.policies import (
+    PENSION_FUND_DEFAULTS,
+)
+from italian_payroll_engine.default.fact.state import STATE_DEFAULTS
+from italian_payroll_engine.default.models import (
+    FactEnforcement,
+    absence_is_fact,
+    requires_fact,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.default.models import FieldDefault
+    from italian_payroll_engine.default.models import FieldDefault
 
 __all__ = ["FACT_DEFAULTS"]
 

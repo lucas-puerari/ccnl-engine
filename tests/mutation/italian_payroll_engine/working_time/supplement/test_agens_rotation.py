@@ -14,10 +14,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from ccnl_engine.working_time.inputs import ShiftKind, ShiftWorkEvent
-from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+from italian_payroll_engine.working_time.inputs import ShiftKind, ShiftWorkEvent
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
 
 pytestmark = pytest.mark.census("trasporto-ferroviario-agens")
 

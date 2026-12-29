@@ -12,19 +12,19 @@ from __future__ import annotations
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
-from ccnl_engine.leave.inputs import LeaveTakenEvent
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
+from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from ccnl_engine.balance.competence.validators import Span
-    from ccnl_engine.calendar.holiday.models import NationalHolidays
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.termination.notice.models import NoticeRules
-    from ccnl_engine.termination.notice.rules import NoticePeriod
+    from italian_payroll_engine.balance.competence.validators import Span
+    from italian_payroll_engine.calendar.holiday.models import NationalHolidays
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.termination.notice.models import NoticeRules
+    from italian_payroll_engine.termination.notice.rules import NoticePeriod
 
 __all__ = ["deferral_absences", "deferred", "ferie_span", "notice_spans"]
 

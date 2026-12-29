@@ -13,11 +13,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.events import AbsenceEvent
-from ccnl_engine.inputs import WeeklyHours, WorkPattern
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.inputs import WeeklyHours, WorkPattern
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 _FIRST_HALF = WorkPattern(months=frozenset(range(1, 7)))
 

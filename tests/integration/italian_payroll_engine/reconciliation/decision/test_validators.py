@@ -7,37 +7,37 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.balance.cash.account.models import FringeYtd
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.balance.cash.account.models import FringeYtd
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
-from ccnl_engine.employer.inputs import (
+from italian_payroll_engine.employer.inputs import (
     EmployerActivity,
     EmployerProfile,
     Headcount,
 )
-from ccnl_engine.event.facade import BonusEvent, NightShiftEvent
-from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.event.facade import BonusEvent, NightShiftEvent
+from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.reconciliation.decision.validators import (
+from italian_payroll_engine.reconciliation.decision.validators import (
     check_decision_provenance,
     check_substitute_tax_eligibility,
     check_substitute_tax_plafond,
 )
-from ccnl_engine.reconciliation.types import RunFacts
-from ccnl_engine.reconciliation.validators import reconcile
-from ccnl_engine.regime.models import EmploymentSector
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.reconciliation.types import RunFacts
+from italian_payroll_engine.reconciliation.validators import reconcile
+from italian_payroll_engine.regime.models import EmploymentSector
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _YEAR = 2026
 _OPENING = PeriodState.zero()

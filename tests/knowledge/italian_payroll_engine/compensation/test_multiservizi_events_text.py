@@ -26,8 +26,8 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     AbsenceEvent,
     GenderViolenceLeaveEvent,
     HolidayWorkEvent,
@@ -36,14 +36,14 @@ from ccnl_engine.events import (
     TravelAllowanceEvent,
     WorkEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     TerminationCause,
     WorkerCategory,
 )
-from ccnl_engine.pay_item.facade import TravelAllowanceItem
-from tests.knowledge.ccnl_engine.multiservizi_cases import (
+from italian_payroll_engine.pay_item.facade import TravelAllowanceItem
+from tests.knowledge.italian_payroll_engine.multiservizi_cases import (
     ANIP,
     COOP,
     IMPIEGATO,
@@ -51,10 +51,10 @@ from tests.knowledge.ccnl_engine.multiservizi_cases import (
     event_pay,
     month,
 )
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = [
     pytest.mark.census("multiservizi-anip"),

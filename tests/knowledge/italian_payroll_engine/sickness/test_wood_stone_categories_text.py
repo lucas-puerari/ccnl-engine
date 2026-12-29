@@ -13,13 +13,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import WorkerCategory
-from ccnl_engine.sickness.base.normal.types import CountedIndemnity
-from ccnl_engine.sickness.day.models import SickPayRules
-from ccnl_engine.sickness.history import SicknessHistory
-from ccnl_engine.sickness.indemnity.loaders import load_sick_pay_rates
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.sickness.base.normal.types import CountedIndemnity
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.history import SicknessHistory
+from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 _ID = "legno-lapidei-artigianato-confartigianato"

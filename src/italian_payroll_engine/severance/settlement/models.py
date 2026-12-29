@@ -6,8 +6,8 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.provenance.ruleset.models import RulesetIdentity
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.provenance.ruleset.models import RulesetIdentity
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
     "TfrCessationDeduction",

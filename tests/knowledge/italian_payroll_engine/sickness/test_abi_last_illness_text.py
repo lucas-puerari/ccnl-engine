@@ -7,13 +7,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import AbsenceEvent
-from ccnl_engine.sickness.counting.rules import with_window_counting
-from ccnl_engine.sickness.cumulation.rules import CcnlDay
-from ccnl_engine.sickness.cumulation.year.minimum import last_period
-from tests.knowledge.ccnl_engine.compensation.test_abi_tables_and_hours_text import _run
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.sickness.counting.rules import with_window_counting
+from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
+from italian_payroll_engine.sickness.cumulation.year.minimum import last_period
+from tests.knowledge.italian_payroll_engine.compensation.test_abi_tables_and_hours_text import (  # noqa: E501
+    _run,
+)
 
 pytestmark = pytest.mark.census("bancari-abi")
 

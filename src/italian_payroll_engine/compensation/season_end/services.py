@@ -1,7 +1,7 @@
 """Pay the bonus of the end of the season with the run that closes it.
 
 Terme Federterme art. 38.  The worker is one hired for the season
-(:func:`~ccnl_engine.compensation.seasonal.rules.seasonal_engagement`).  The
+(:func:`~italian_payroll_engine.compensation.seasonal.rules.seasonal_engagement`).  The
 bonus is taxed pay with contributions, out of the TFR base.  Of the absences
 in a fraction of a month, those stated on the closing run for whose days no
 pay is due are taken off; the engine keeps no list of those of the month of
@@ -12,20 +12,25 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.compensation.holiday_bonus.services import HolidayBonusSettlement
-from ccnl_engine.compensation.season_end.rules import season_months
-from ccnl_engine.compensation.seasonal.rules import seasonal_engagement
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.decision.rules import _ccnl_rule
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.facade import FixedAllowanceEarning
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import _make_entry, _require_resolution
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.agreement.validity.rules import rule_scope
+from italian_payroll_engine.compensation.holiday_bonus.services import (
+    HolidayBonusSettlement,
+)
+from italian_payroll_engine.compensation.season_end.rules import season_months
+from italian_payroll_engine.compensation.seasonal.rules import seasonal_engagement
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.decision.rules import _ccnl_rule
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.facade import FixedAllowanceEarning
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import _make_entry, _require_resolution
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["CODE", "season_end_bonus"]
 

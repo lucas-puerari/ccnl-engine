@@ -158,7 +158,7 @@ Semplificazioni documentate: 4. Funzioni mancanti: 0. Vedi le [note di questo co
     - Scatti of Art. 134 (p. 68): eight triennial increments, Quadri 30, I 26, II 23, III Super and III 22, IV Super, IV and V 20. Match.
     - ENAC of Art. 141 (p. 73): 42,35 at the I, 102,53 at the II and 110,40 at the III Super level. Match.
     - Tredicesima at Christmas (Art. 142) and quattordicesima by 30 June of the pay in force on that date (Art. 143), both in twelfths for a hire within the year. Match with the fourteen payments of the file.
-    - Hand oracle (tests/knowledge/ccnl_engine/period/sector, scenarios studi-year and studi-june): a 4th level impiegato hired on 1 January 2026 by an employer with 10 employees; every payment and the year (gross, contributions, tax, net, TFR, employer cost) match the engine to the cent.
+    - Hand oracle (tests/knowledge/italian_payroll_engine/period/sector, scenarios studi-year and studi-june): a 4th level impiegato hired on 1 January 2026 by an employer with 10 employees; every payment and the year (gross, contributions, tax, net, TFR, employer cost) match the engine to the cent.
     - fsbap_rates_above_15 stays open: up to 15 employees the terziario rates equal the 0.80% of the solidarity fund (D.I. 21 May 2024 art. 6 c. 1 lett. b), above 15 they need a contribution sector of their own, an engine change outside this review.
     - bilateral_contribution_or_element stays open: the per-worker amount of Art. 13 needs an employer fact for the alternative element; it remains an owed amount on every run.
 
@@ -719,7 +719,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 
 ## Dati
 
-Il file da cui nasce questa pagina: [`agreement/studi-professionali-confprofessioni.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json).
+Il file da cui nasce questa pagina: [`agreement/studi-professionali-confprofessioni.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/studi-professionali-confprofessioni.json).
 
 ## Esempio in Python
 

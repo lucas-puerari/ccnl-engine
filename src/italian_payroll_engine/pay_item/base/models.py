@@ -7,8 +7,11 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.pay_item.selection.policies import CompetencePeriod, PolicyDecision
-from ccnl_engine.pay_item.voce.models import VoceView
+from italian_payroll_engine.pay_item.selection.policies import (
+    CompetencePeriod,
+    PolicyDecision,
+)
+from italian_payroll_engine.pay_item.voce.models import VoceView
 
 __all__ = ["PayItemBase"]
 

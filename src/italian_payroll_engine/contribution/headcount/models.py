@@ -1,7 +1,7 @@
 """Raw INPS contribution blocks of the data files, keyed by headcount tier.
 
 The loader resolves them for one employer headcount into the flat rates of
-:mod:`~ccnl_engine.contribution.rate.models`.
+:mod:`~italian_payroll_engine.contribution.rate.models`.
 """
 
 from __future__ import annotations
@@ -11,28 +11,30 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.agreement.facade import PublicPensionFund
-from ccnl_engine.contribution.additional_ivs.models import AdditionalIvsRule
-from ccnl_engine.contribution.building.models import BuildingReduction
-from ccnl_engine.contribution.cigs.models import CigsIndotto
-from ccnl_engine.contribution.cuaf.models import CuafExemption
-from ccnl_engine.contribution.exemption.models import ReliefExclusion
-from ccnl_engine.contribution.fis.models import FisReduction
-from ccnl_engine.contribution.fpls.models import FplsRules
-from ccnl_engine.contribution.insured_group.models import InsuredGroup
-from ccnl_engine.contribution.minimum_base.models import MinimumBaseRule
-from ccnl_engine.contribution.rate.models import (
+from italian_payroll_engine.agreement.facade import PublicPensionFund
+from italian_payroll_engine.contribution.additional_ivs.models import AdditionalIvsRule
+from italian_payroll_engine.contribution.building.models import BuildingReduction
+from italian_payroll_engine.contribution.cigs.models import CigsIndotto
+from italian_payroll_engine.contribution.cuaf.models import CuafExemption
+from italian_payroll_engine.contribution.exemption.models import ReliefExclusion
+from italian_payroll_engine.contribution.fis.models import FisReduction
+from italian_payroll_engine.contribution.fpls.models import FplsRules
+from italian_payroll_engine.contribution.insured_group.models import InsuredGroup
+from italian_payroll_engine.contribution.minimum_base.models import MinimumBaseRule
+from italian_payroll_engine.contribution.rate.models import (
     EndOfServiceRates,
     PublicCreditRate,
     PublicEnamRate,
     PublicFundRates,
     PublicLifeInsuranceRates,
 )
-from ccnl_engine.contribution.sick_pay_supplement.models import SickPaySupplement
-from ccnl_engine.contribution.zone.models import ZoneReduction
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.types import (
+from italian_payroll_engine.contribution.sick_pay_supplement.models import (
+    SickPaySupplement,
+)
+from italian_payroll_engine.contribution.zone.models import ZoneReduction
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.types import (
     NonNegativeRate,
     PositiveCeiling,
     assert_ivs_le_total,

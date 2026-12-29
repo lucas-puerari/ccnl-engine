@@ -9,13 +9,13 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.sickness.cumulation.rules import CcnlDay
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.sickness.owed.models import OwedSickPay
-from ccnl_engine.sickness.owed.rules import (
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.owed.models import OwedSickPay
+from italian_payroll_engine.sickness.owed.rules import (
     hourly_share,
     kept_share,
     owed_treatment,
@@ -24,7 +24,7 @@ from ccnl_engine.sickness.owed.rules import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.day.models import SickPayRules
+    from italian_payroll_engine.sickness.day.models import SickPayRules
 
 _D = Decimal
 _FIRST = date(2026, 9, 1)

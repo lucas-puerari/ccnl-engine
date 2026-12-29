@@ -9,15 +9,15 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.sunday_holiday.posting import SundayHoliday
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.fact.shift import rules
-from ccnl_engine.employment.fact.shift.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.sunday_holiday.posting import SundayHoliday
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.fact.shift import rules
+from italian_payroll_engine.employment.fact.shift.rules import (
     SHIFT_AVERAGE_FACT,
     shift_average_issue,
 )
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     GenderViolenceLeaveEvent,
     LeaveTakenEvent,
     MaternityLeaveEvent,
@@ -29,13 +29,13 @@ from ccnl_engine.events import (
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.pay_item.facade import FixedAllowanceEarning
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.pay_item.facade import FixedAllowanceEarning
+    from italian_payroll_engine.period.context.services import RunContext
 
 _DAY = date(2026, 6, 15)
 _THIRTEENTH, _FOURTEENTH = ExtraMonthKind.THIRTEENTH, ExtraMonthKind.FOURTEENTH

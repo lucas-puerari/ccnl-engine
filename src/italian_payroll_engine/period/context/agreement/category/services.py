@@ -3,7 +3,8 @@
 The premiums of a level that holds operai and impiegati can go by the
 category.  A run that does not state it loads the CCNL as that of each, so
 that every rule on the premiums (sub-sector, options, roles, cohorts) applies
-to both alike (:mod:`~ccnl_engine.working_time.category.services` prices them).
+to both alike (:mod:`~italian_payroll_engine.working_time.category.services` prices
+them).
 """
 
 from __future__ import annotations
@@ -11,22 +12,22 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.catalog.services import resolve_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.catalog.services import resolve_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.event.facade import (
     HolidayWorkEvent,
     NightShiftEvent,
     OvertimeEvent,
     ShiftWorkEvent,
 )
-from ccnl_engine.period.context.agreement.services import load_contract
+from italian_payroll_engine.period.context.agreement.services import load_contract
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.context.agreement.services import RunContract
-    from ccnl_engine.period.ports import KnowledgeRepository
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.working_time.models import TimeSupplements
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.context.agreement.services import RunContract
+    from italian_payroll_engine.period.ports import KnowledgeRepository
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.working_time.models import TimeSupplements
 
 __all__ = ["with_premiums"]
 

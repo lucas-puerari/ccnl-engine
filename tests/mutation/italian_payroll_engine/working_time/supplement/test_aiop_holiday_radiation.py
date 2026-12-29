@@ -19,7 +19,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -28,13 +28,17 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.facade import HolidayWorkEvent, StandbyEvent, StandbyKind
-from ccnl_engine.inputs import EmploymentPeriod, Permanent, WorkerCategory
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.working_time.event_kinds import HolidayWorkKind
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.facade import (
+    HolidayWorkEvent,
+    StandbyEvent,
+    StandbyKind,
+)
+from italian_payroll_engine.inputs import EmploymentPeriod, Permanent, WorkerCategory
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.working_time.event_kinds import HolidayWorkKind
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 _REST = HolidayWorkKind.HOLIDAY_COMPENSATORY_REST
 _RADIATION = frozenset({"radiation_risk"})

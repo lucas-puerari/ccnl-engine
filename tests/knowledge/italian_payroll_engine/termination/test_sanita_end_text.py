@@ -37,19 +37,22 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine import PayrollRun, PeriodResult
-from ccnl_engine.events import NoticeIndemnityEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import PayrollRun, PeriodResult
+from italian_payroll_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     PublicEndOfService,
     TerminationCause,
     WorkerCategory,
 )
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
-from tests.knowledge.ccnl_engine.sanita_cases import run
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid
+from tests.knowledge.italian_payroll_engine.sanita_cases import run
 
 pytestmark = pytest.mark.census("sanita-aran")
 

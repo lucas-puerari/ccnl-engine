@@ -11,12 +11,12 @@
         "section": "Art. 81, comma 2"
       },
       "discriminant": "b_intermittent_30_calendar",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.leave_rules_by_level",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.leave_rules_by_level",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_the_ferie_of_a_shorter_week[B1-2.5000]",
-        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_what_is_left_at_the_end[b-five-days]"
+        "tests/knowledge/italian_payroll_engine/leave/test_portieri_leave_text.py::test_the_ferie_of_a_shorter_week[B1-2.5000]",
+        "tests/knowledge/italian_payroll_engine/leave/test_portieri_leave_text.py::test_what_is_left_at_the_end[b-five-days]"
       ],
       "remediation": "Recheck art. 81 c. 2 (PDF p. 57) when the text changes. The caller states a week of five days or fewer (Employment.full_time_week_days)."
     },
@@ -29,14 +29,14 @@
         "section": "Art. 81, comma 1"
       },
       "discriminant": "standard_26_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_a_month_of_ferie_and_permits[A3-5.0000]",
-        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_a_month_of_ferie_and_permits[B1-1.6667]",
-        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_a_month_of_ferie_and_permits[C4-2.3333]",
-        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_a_month_of_ferie_and_permits[D1-2.3333]"
+        "tests/knowledge/italian_payroll_engine/leave/test_portieri_leave_text.py::test_a_month_of_ferie_and_permits[A3-5.0000]",
+        "tests/knowledge/italian_payroll_engine/leave/test_portieri_leave_text.py::test_a_month_of_ferie_and_permits[B1-1.6667]",
+        "tests/knowledge/italian_payroll_engine/leave/test_portieri_leave_text.py::test_a_month_of_ferie_and_permits[C4-2.3333]",
+        "tests/knowledge/italian_payroll_engine/leave/test_portieri_leave_text.py::test_a_month_of_ferie_and_permits[D1-2.3333]"
       ],
       "remediation": "Recheck art. 81 c. 1 (PDF p. 57) when the text changes."
     },
@@ -49,13 +49,13 @@
         "section": "Art. 81, comma 6"
       },
       "discriminant": "termination_unused",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.leave_rules.termination",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.leave_rules.termination",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_what_is_left_at_the_end[half-april]",
-        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_what_is_left_at_the_end[divisor-208]",
-        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_what_is_left_at_the_end[b-six-days]"
+        "tests/knowledge/italian_payroll_engine/leave/test_portieri_leave_text.py::test_what_is_left_at_the_end[half-april]",
+        "tests/knowledge/italian_payroll_engine/leave/test_portieri_leave_text.py::test_what_is_left_at_the_end[divisor-208]",
+        "tests/knowledge/italian_payroll_engine/leave/test_portieri_leave_text.py::test_what_is_left_at_the_end[b-six-days]"
       ],
       "remediation": "Recheck art. 81 c. 6 and art. 117 c. 4 (PDF pp. 57 and 72) when the text changes."
     },
@@ -68,11 +68,11 @@
         "section": "Tabella A-bis"
       },
       "discriminant": "a1_a2_a5",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_portieri_a_profiles.py::test_a_profile_printed_monthly_minimums[A1-values0]"
+        "tests/mutation/italian_payroll_engine/compensation/test_portieri_a_profiles.py::test_a_profile_printed_monthly_minimums[A1-values0]"
       ],
       "remediation": "Recheck the linked test against Tabella A-bis when the text changes"
     },
@@ -85,11 +85,11 @@
         "section": "Tabella A"
       },
       "discriminant": "a3_a4",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_portieri_a_profiles.py::test_a_profile_printed_monthly_minimums[A3-values2]"
+        "tests/mutation/italian_payroll_engine/compensation/test_portieri_a_profiles.py::test_a_profile_printed_monthly_minimums[A3-values2]"
       ],
       "remediation": "Recheck the linked test against Tabella A when the text changes"
     },
@@ -102,11 +102,11 @@
         "section": "Tabella A-ter"
       },
       "discriminant": "a6_a7",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_portieri_a_profiles.py::test_a_profile_printed_monthly_minimums[A6-values5]"
+        "tests/mutation/italian_payroll_engine/compensation/test_portieri_a_profiles.py::test_a_profile_printed_monthly_minimums[A6-values5]"
       ],
       "remediation": "Recheck the linked test against Tabella A-ter when the text changes"
     },
@@ -119,11 +119,11 @@
         "section": "Tabella A-quater"
       },
       "discriminant": "a8_a9",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_portieri_a_profiles.py::test_a_profile_printed_monthly_minimums[A8-values7]"
+        "tests/mutation/italian_payroll_engine/compensation/test_portieri_a_profiles.py::test_a_profile_printed_monthly_minimums[A8-values7]"
       ],
       "remediation": "Recheck the linked test against Tabella A-quater when the text changes"
     },
@@ -136,21 +136,21 @@
         "section": "Art. 36, comma 6"
       },
       "discriminant": "apprentice_80_85_90",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#apprenticeship",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B1-0-1273.69]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B1-12-1353.29]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B1-24-1432.90]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[C3-0-1436.75]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B2-8-1286.56]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B4-0-1125.54]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[C4-0-1210.09]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[C4-8-1285.72]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[C4-16-1361.35]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[D1-7-1151.92]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[D3-16-1294.72]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B1-0-1273.69]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B1-12-1353.29]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B1-24-1432.90]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[C3-0-1436.75]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B2-8-1286.56]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B4-0-1125.54]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[C4-0-1210.09]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[C4-8-1285.72]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[C4-16-1361.35]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[D1-7-1151.92]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[D3-16-1294.72]"
       ],
       "remediation": "Recheck art. 36 c. 6 (PDF p. 36) when the text changes."
     },
@@ -163,22 +163,22 @@
         "section": "Tabella B"
       },
       "discriminant": "b1_b5",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_printed_hours_are_cut_to_the_third_decimal[B1]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_printed_hours_are_cut_to_the_third_decimal[B2]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_printed_hours_are_cut_to_the_third_decimal[B3]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_printed_hours_are_cut_to_the_third_decimal[B4]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_printed_hours_are_cut_to_the_third_decimal[B5]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[B1-1592.11-36.27]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[B2-1513.77-32.64]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[B3-1511.05-32.64]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[B4-1406.97-29.01]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[B5-1325.37-21.76]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_month_follows_its_days[february]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_month_follows_its_days[march]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_hourly_text.py::test_the_printed_hours_are_cut_to_the_third_decimal[B1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_hourly_text.py::test_the_printed_hours_are_cut_to_the_third_decimal[B2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_hourly_text.py::test_the_printed_hours_are_cut_to_the_third_decimal[B3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_hourly_text.py::test_the_printed_hours_are_cut_to_the_third_decimal[B4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_hourly_text.py::test_the_printed_hours_are_cut_to_the_third_decimal[B5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[B1-1592.11-36.27]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[B2-1513.77-32.64]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[B3-1511.05-32.64]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[B4-1406.97-29.01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[B5-1325.37-21.76]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_hourly_text.py::test_the_month_follows_its_days[february]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_hourly_text.py::test_the_month_follows_its_days[march]"
       ],
       "remediation": "Recheck Table B and its hourly values (PDF p. 10) and art. 122 (p. 74) when the text changes."
     },
@@ -191,11 +191,11 @@
         "section": "Art. 122, comma 2"
       },
       "discriminant": "b5_under_eight_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_portieri_short_schedule.py::test_six_weekly_hours_raise_the_b5_conglobato_by_15_percent"
+        "tests/mutation/italian_payroll_engine/compensation/test_portieri_short_schedule.py::test_six_weekly_hours_raise_the_b5_conglobato_by_15_percent"
       ],
       "remediation": "Recheck the linked test against Art. 122, comma 2 when the text changes"
     },
@@ -208,11 +208,11 @@
         "section": "Tabella C"
       },
       "discriminant": "c1_c2",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_portieri_c_managers.py::test_printed_monthly_stipendio[C1-values0]"
+        "tests/mutation/italian_payroll_engine/compensation/test_portieri_c_managers.py::test_printed_monthly_stipendio[C1-values0]"
       ],
       "remediation": "Recheck the linked test against Tabella C when the text changes"
     },
@@ -225,13 +225,13 @@
         "section": "Tabella C"
       },
       "discriminant": "c3_c4",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_tables_of_2026[C3-1795.94-33.34]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_tables_of_2026[C4-1512.61-26.66]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_first_job_of_an_office_clerk"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_tables_of_2026[C3-1795.94-33.34]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_tables_of_2026[C4-1512.61-26.66]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_first_job_of_an_office_clerk"
       ],
       "remediation": "Recheck Table C (PDF p. 11) when the text changes."
     },
@@ -244,11 +244,11 @@
         "section": "Tabella C, nota"
       },
       "discriminant": "c4_first_employment",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_portieri_c4_first_employment.py::test_first_employment_and_regular_c4_monthly_minimum[C4_PRIMO_IMPIEGO-expected0]"
+        "tests/mutation/italian_payroll_engine/compensation/test_portieri_c4_first_employment.py::test_first_employment_and_regular_c4_monthly_minimum[C4_PRIMO_IMPIEGO-expected0]"
       ],
       "remediation": "Recheck the linked test against Tabella C, nota when the text changes"
     },
@@ -261,15 +261,15 @@
         "section": "Tabella D"
       },
       "discriminant": "d1_d4",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_printed_hours_are_cut_to_the_third_decimal[D2]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[D2-1507.79-20.96]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[D4-1507.79-20.96]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_tables_of_2026[D1-1439.90-20.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_tables_of_2026[D3-1438.58-20.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_hourly_text.py::test_the_printed_hours_are_cut_to_the_third_decimal[D2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[D2-1507.79-20.96]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[D4-1507.79-20.96]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_tables_of_2026[D1-1439.90-20.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_tables_of_2026[D3-1438.58-20.00]"
       ],
       "remediation": "Recheck Table D and its hourly values (PDF p. 12) and art. 124 (p. 75) when the text changes. D1 and D3 are paid by the month."
     },
@@ -282,13 +282,13 @@
         "section": "Art. 117"
       },
       "discriminant": "hourly_divisors_by_profile",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].hourly_divisor; #parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].hourly_divisor; #parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/hourly/test_level_divisor.py::test_a_profile_hourly_base_uses_printed_coefficient[A2-208]",
-        "tests/mutation/ccnl_engine/working_time/hourly/test_level_divisor.py::test_a_profile_hourly_base_uses_printed_coefficient[A1-195]",
-        "tests/mutation/ccnl_engine/working_time/hourly/test_level_divisor.py::test_b_profile_keeps_contract_divisor_with_its_sourced_base"
+        "tests/mutation/italian_payroll_engine/working_time/hourly/test_level_divisor.py::test_a_profile_hourly_base_uses_printed_coefficient[A2-208]",
+        "tests/mutation/italian_payroll_engine/working_time/hourly/test_level_divisor.py::test_a_profile_hourly_base_uses_printed_coefficient[A1-195]",
+        "tests/mutation/italian_payroll_engine/working_time/hourly/test_level_divisor.py::test_b_profile_keeps_contract_divisor_with_its_sourced_base"
       ],
       "remediation": "Recheck the collected A and B divisor tests against Art. 117 if the agreement changes."
     },
@@ -305,7 +305,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_third_element_of_the_old_agreements"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_third_element_of_the_old_agreements"
       ],
       "remediation": "Recheck art. 116 (PDF p. 72) when the text changes. The amount is of the worker: Employment.individual_elements, already less EUR 5.16."
     },
@@ -318,12 +318,12 @@
         "section": "Art. 119, comma 3"
       },
       "discriminant": "autonomous_heat_reimbursement",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#coverage.notes; #work_rules.time_supplements.hourly_base_excluded",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#coverage.notes; #work_rules.time_supplements.hourly_base_excluded",
       "calculation": "board_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_heating_of_the_lodging[refund-at-work]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_heating_of_the_lodging[refund-unpaid-month]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_heating_of_the_lodging[refund-at-work]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_heating_of_the_lodging[refund-unpaid-month]"
       ],
       "remediation": "Recheck art. 119 c. 3 (PDF p. 74) when the text changes. The caller states the refund of the month, which the clause measures on the documented expense, the volume and the local heating season."
     },
@@ -336,12 +336,12 @@
         "section": "Art. 119"
       },
       "discriminant": "free_housing_electricity",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].fixed_allowances",
       "calculation": "board_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_a_lodging_with_central_heating",
-        "tests/knowledge/ccnl_engine/termination/test_portieri_end_text.py::test_the_notice_in_lieu[lodging]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_a_lodging_with_central_heating",
+        "tests/knowledge/italian_payroll_engine/termination/test_portieri_end_text.py::test_the_notice_in_lieu[lodging]"
       ],
       "remediation": "Recheck art. 119 c. 1 (PDF p. 73) when the text changes. What is given in kind pays no cash: its conventional values are in the TFR base and in the notice, its fringe in the tax and INPS base."
     },
@@ -354,12 +354,12 @@
         "section": "Tabella A, indennità sostitutive"
       },
       "discriminant": "heat_in_unpaid_leave",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine: board_lodging",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: board_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_heating_of_the_lodging[substitute-unpaid-month]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_heating_of_the_lodging[refund-unpaid-month]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_heating_of_the_lodging[substitute-unpaid-month]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_heating_of_the_lodging[refund-unpaid-month]"
       ],
       "remediation": "Table A (PDF p. 3) gives the substitutes \"in caso di mancato godimento\" of the heating and no clause stops them in an unpaid leave. DECLARED READING: they stay due, the porter living in the lodging still. Recheck when the text changes."
     },
@@ -372,13 +372,13 @@
         "section": "Tabella A, indennità sostitutive"
       },
       "discriminant": "substitute_housing_heat",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine: board_lodging",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: board_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/employment/lodging/test_lodging_rules.py::test_lodging_taken_mid_month_pays_the_housing_substitute_before",
-        "tests/mutation/ccnl_engine/employment/lodging/test_lodging_rules.py::test_non_resident_substitute_is_paid_by_room_energy_and_heating",
-        "tests/mutation/ccnl_engine/employment/lodging/test_lodging_rules.py::test_heating_substitute_is_paid_in_the_heating_months"
+        "tests/mutation/italian_payroll_engine/employment/lodging/test_lodging_rules.py::test_lodging_taken_mid_month_pays_the_housing_substitute_before",
+        "tests/mutation/italian_payroll_engine/employment/lodging/test_lodging_rules.py::test_non_resident_substitute_is_paid_by_room_energy_and_heating",
+        "tests/mutation/italian_payroll_engine/employment/lodging/test_lodging_rules.py::test_heating_substitute_is_paid_in_the_heating_months"
       ],
       "remediation": "Recheck the collected lodging and heating tests against Table A when its values change."
     },
@@ -391,16 +391,16 @@
         "section": "Art. 6"
       },
       "discriminant": "a_c_d_vs_b",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.health_funds",
       "calculation": "contractual_assistance_contribution",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_assistance_contribution_by_profile[A3-operaio-shares0]",
-        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_assistance_contribution_by_profile[B4-operaio-shares1]",
-        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_contribution_follows_the_pay_in_the_inps_base[overtime]",
-        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_contribution_follows_the_pay_in_the_inps_base[sickness]",
-        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_thirteenth_owes_the_contribution_and_not_the_health_fund",
-        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_last_month_counts_the_ratei_and_the_one_off_not_the_tfr"
+        "tests/knowledge/italian_payroll_engine/fund/test_portieri_funds_text.py::test_the_assistance_contribution_by_profile[A3-operaio-shares0]",
+        "tests/knowledge/italian_payroll_engine/fund/test_portieri_funds_text.py::test_the_assistance_contribution_by_profile[B4-operaio-shares1]",
+        "tests/knowledge/italian_payroll_engine/fund/test_portieri_funds_text.py::test_the_contribution_follows_the_pay_in_the_inps_base[overtime]",
+        "tests/knowledge/italian_payroll_engine/fund/test_portieri_funds_text.py::test_the_contribution_follows_the_pay_in_the_inps_base[sickness]",
+        "tests/knowledge/italian_payroll_engine/fund/test_portieri_funds_text.py::test_the_thirteenth_owes_the_contribution_and_not_the_health_fund",
+        "tests/knowledge/italian_payroll_engine/fund/test_portieri_funds_text.py::test_the_last_month_counts_the_ratei_and_the_one_off_not_the_tfr"
       ],
       "remediation": "Recheck the linked tests against art. 6 cc. 2 and 6 (PDF pp. 16-17) when the rates change."
     },
@@ -428,12 +428,12 @@
         "section": "Art. 144, comma 3"
       },
       "discriminant": "fine_four_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.fine_caps",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.fine_caps",
       "calculation": "disciplinary_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_portieri_fine_text.py::test_the_fine_stops_at_four_hours_of_salary[above]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_portieri_fine_text.py::test_the_fine_stops_at_four_hours_of_salary[below]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_portieri_fine_text.py::test_the_fine_stops_at_four_hours_of_salary[above]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_portieri_fine_text.py::test_the_fine_stops_at_four_hours_of_salary[below]"
       ],
       "remediation": "Recheck art. 144 (PDF p. 84) at the next renewal."
     },
@@ -446,11 +446,11 @@
         "section": "Art. 144, comma 1 d)"
       },
       "discriminant": "suspension_five_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.absence_rules",
       "calculation": "disciplinary_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_portieri_fine_text.py::test_a_suspension_of_five_days"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_portieri_fine_text.py::test_a_suspension_of_five_days"
       ],
       "remediation": "Recheck art. 144 (PDF p. 84) at the next renewal: five days at most, which binds the employer and is not checked."
     },
@@ -463,11 +463,11 @@
         "section": "Tabella A-bis"
       },
       "discriminant": "a1_a2_a5_extra_stairs",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[stairs-4-amounts2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[stairs-4-amounts2]"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -480,11 +480,11 @@
         "section": "Tabella A-bis"
       },
       "discriminant": "a1_a2_a5_intercom",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[intercom_switchboards-2-amounts3]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[intercom_switchboards-2-amounts3]"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -497,11 +497,11 @@
         "section": "Tabella A-bis"
       },
       "discriminant": "a1_a2_a5_lifts",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[lifts-3-amounts1]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[lifts-3-amounts1]"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -514,11 +514,11 @@
         "section": "Tabella A-bis"
       },
       "discriminant": "a1_a2_a5_rooms",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[cadastral_rooms-126-amounts0]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[cadastral_rooms-126-amounts0]"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -531,11 +531,11 @@
         "section": "Tabella A-bis"
       },
       "discriminant": "a1_a2_a5_second_entrance",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[entrances-4-amounts5]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[entrances-4-amounts5]"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -548,11 +548,11 @@
         "section": "Tabella A"
       },
       "discriminant": "a3_a4_extra_stairs",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[stairs-4-amounts2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[stairs-4-amounts2]"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -565,11 +565,11 @@
         "section": "Tabella A"
       },
       "discriminant": "a3_a4_intercom",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[intercom_switchboards-2-amounts3]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[intercom_switchboards-2-amounts3]"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -582,11 +582,11 @@
         "section": "Tabella A"
       },
       "discriminant": "a3_a4_lifts",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[lifts-3-amounts1]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[lifts-3-amounts1]"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -599,11 +599,11 @@
         "section": "Tabella A"
       },
       "discriminant": "a3_a4_rooms",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[cadastral_rooms-126-amounts0]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[cadastral_rooms-126-amounts0]"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -616,11 +616,11 @@
         "section": "Tabella A"
       },
       "discriminant": "a3_a4_second_entrance",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[entrances-4-amounts5]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[entrances-4-amounts5]"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -633,11 +633,11 @@
         "section": "Tabella A-ter"
       },
       "discriminant": "a6_a7_extra_stairs",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[stairs-4-amounts2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[stairs-4-amounts2]"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -650,11 +650,11 @@
         "section": "Tabella A-ter"
       },
       "discriminant": "a6_a7_intercom",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[intercom_switchboards-2-amounts3]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[intercom_switchboards-2-amounts3]"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -667,11 +667,11 @@
         "section": "Tabella A-ter"
       },
       "discriminant": "a6_a7_lifts",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[lifts-3-amounts1]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[lifts-3-amounts1]"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -684,11 +684,11 @@
         "section": "Tabella A-ter"
       },
       "discriminant": "a6_a7_rooms",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[cadastral_rooms-126-amounts0]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[cadastral_rooms-126-amounts0]"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -701,11 +701,11 @@
         "section": "Tabella A-ter"
       },
       "discriminant": "a6_a7_second_entrance",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[entrances-4-amounts5]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[entrances-4-amounts5]"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -718,12 +718,12 @@
         "section": "Tabella A-quater"
       },
       "discriminant": "a8_a9_heating_boiler_coal",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A8-boilers_coal-1-48.29]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A8-boilers_coal-2-72.44]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A8-boilers_coal-1-48.29]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A8-boilers_coal-2-72.44]"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -736,11 +736,11 @@
         "section": "Tabella A-quater"
       },
       "discriminant": "a8_a9_rooms",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[cadastral_rooms-126-amounts0]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[cadastral_rooms-126-amounts0]"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -753,11 +753,11 @@
         "section": "Tabella A-quater"
       },
       "discriminant": "a8_a9_second_entrance",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[entrances-4-amounts5]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[entrances-4-amounts5]"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -770,11 +770,11 @@
         "section": "Tabella D"
       },
       "discriminant": "d1_commercial",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[D1-commercial_building-1-58.64]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[D1-commercial_building-1-58.64]"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -787,12 +787,12 @@
         "section": "Tabella D"
       },
       "discriminant": "d3_mail_and_keys",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[D3-registered_mail_offices-30-26.40]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[D3-flats_with_keys-2-30.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[D3-registered_mail_offices-30-26.40]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[D3-flats_with_keys-2-30.00]"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -805,12 +805,12 @@
         "section": "Tabella A"
       },
       "discriminant": "heating_boiler_coal",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-boilers_coal-1-48.34]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A1-boilers_coal-2-72.51]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-boilers_coal-1-48.34]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A1-boilers_coal-2-72.51]"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -823,11 +823,11 @@
         "section": "Tabella D"
       },
       "discriminant": "keys_each_apartment",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[D3-flats_with_keys-2-30.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[D3-flats_with_keys-2-30.00]"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -840,12 +840,12 @@
         "section": "Art. 43, comma 7; Art. 46, comma 8"
       },
       "discriminant": "opening_closing_on_call",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_gate_is_paid_to_a_porter_with_lodging",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_on_call_duty_is_part_of_the_full_time_contract"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_gate_is_paid_to_a_porter_with_lodging",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_on_call_duty_is_part_of_the_full_time_contract"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -858,35 +858,35 @@
         "section": "Tabelle A–A-quater"
       },
       "discriminant": "porter_building_tasks",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-cadastral_rooms-56-0.97]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-floors_cleaned-9-15.92]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A5-yard_square_metres-426-8.73]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A5-yard_square_metres-425-7.76]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-green_square_metres-250-4.85]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-green_square_metres_machine_watered-250-2.43]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A6-sums_collected-12345.60-61.73]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-boilers_gas_oil-2-45.96]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A8-boilers_gas_oil-2-45.92]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-boilers_gas-2-26.33]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A8-boilers_gas-2-26.30]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A8-boilers_hot_water-3-14.15]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A6-registered_mail_homes-30-18.90]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[B5-mail_and_parcels_homes-30-33.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A1-mail_and_parcels_offices-30-42.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-lifts_rescue-1-3.13]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-lifts_rescue-2-4.38]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A1-lifts_rescue-3-5.64]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A8-lifts_rescue-4-6.89]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-lifts_rescue-7-8.14]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[office_flats-2-amounts4]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_what_the_tables_leave_out_is_within_the_salary",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_a_part_time_keeps_whole_the_tasks_of_article_121",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_thirteenth_counts_the_continuous_tasks",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_hourly_pay_counts_the_continuous_tasks"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-cadastral_rooms-56-0.97]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-floors_cleaned-9-15.92]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A5-yard_square_metres-426-8.73]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A5-yard_square_metres-425-7.76]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-green_square_metres-250-4.85]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-green_square_metres_machine_watered-250-2.43]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A6-sums_collected-12345.60-61.73]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-boilers_gas_oil-2-45.96]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A8-boilers_gas_oil-2-45.92]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-boilers_gas-2-26.33]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A8-boilers_gas-2-26.30]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A8-boilers_hot_water-3-14.15]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A6-registered_mail_homes-30-18.90]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[B5-mail_and_parcels_homes-30-33.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A1-mail_and_parcels_offices-30-42.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-lifts_rescue-1-3.13]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-lifts_rescue-2-4.38]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A1-lifts_rescue-3-5.64]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A8-lifts_rescue-4-6.89]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-lifts_rescue-7-8.14]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[office_flats-2-amounts4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_what_the_tables_leave_out_is_within_the_salary",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_a_part_time_keeps_whole_the_tasks_of_article_121",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_thirteenth_counts_the_continuous_tasks",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_hourly_pay_counts_the_continuous_tasks"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -899,13 +899,13 @@
         "section": "Art. 58, comma 5"
       },
       "discriminant": "part_time_five_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].fixed_allowances",
       "calculation": "flexible_clause_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_portieri_part_time_text.py::test_the_elastic_clause[A3-68.97]",
-        "tests/knowledge/ccnl_engine/working_time/test_portieri_part_time_text.py::test_the_elastic_clause[C1-121.89]",
-        "tests/knowledge/ccnl_engine/working_time/test_portieri_part_time_text.py::test_the_elastic_clause[B1-None]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_portieri_part_time_text.py::test_the_elastic_clause[A3-68.97]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_portieri_part_time_text.py::test_the_elastic_clause[C1-121.89]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_portieri_part_time_text.py::test_the_elastic_clause[B1-None]"
       ],
       "remediation": "Recheck arts. 58, 68 and 77 c. 5 (PDF pp. 47, 51 and 54) when the text changes. The caller states the clause as the role clausola_elastica."
     },
@@ -918,11 +918,11 @@
         "section": "Art. 30"
       },
       "discriminant": "c1_quadri",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine: function_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: function_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_portieri_c_managers.py::test_c1_pays_the_function_allowance"
+        "tests/mutation/italian_payroll_engine/compensation/test_portieri_c_managers.py::test_c1_pays_the_function_allowance"
       ],
       "remediation": "Recheck the linked test against Art. 30 when the text changes"
     },
@@ -935,13 +935,13 @@
         "section": "Art. 113"
       },
       "discriminant": "employer_2027_increase",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.health_funds",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_health_fund_doubles_in_february_2027[2026-12-shares0]",
-        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_health_fund_doubles_in_february_2027[2027-1-shares1]",
-        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_health_fund_doubles_in_february_2027[2027-2-shares2]"
+        "tests/knowledge/italian_payroll_engine/fund/test_portieri_funds_text.py::test_the_health_fund_doubles_in_february_2027[2026-12-shares0]",
+        "tests/knowledge/italian_payroll_engine/fund/test_portieri_funds_text.py::test_the_health_fund_doubles_in_february_2027[2027-1-shares1]",
+        "tests/knowledge/italian_payroll_engine/fund/test_portieri_funds_text.py::test_the_health_fund_doubles_in_february_2027[2027-2-shares2]"
       ],
       "remediation": "Recheck the linked test against art. 113 c. 2 (PDF p. 71) when the amounts change; the parties meet by December 2026 to verify the fund (c. 3)."
     },
@@ -984,12 +984,12 @@
         "section": "Art. 53, comma 4"
       },
       "discriminant": "ordinary_22_06",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_portieri_part_time_text.py::test_the_ordinary_hours_with_a_premium[night]",
-        "tests/knowledge/ccnl_engine/working_time/test_portieri_part_time_text.py::test_supplementary_hours[night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_portieri_part_time_text.py::test_the_ordinary_hours_with_a_premium[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_portieri_part_time_text.py::test_supplementary_hours[night]"
       ],
       "remediation": "Recheck art. 53 c. 4 (PDF p. 44) when the text changes."
     },
@@ -1002,11 +1002,11 @@
         "section": "Art. 53, comma 4"
       },
       "discriminant": "overtime_22_06",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_overtime_rates_by_text.py::test_portieri_night_overtime_at_forty[A1]"
+        "tests/mutation/italian_payroll_engine/working_time/test_overtime_rates_by_text.py::test_portieri_night_overtime_at_forty[A1]"
       ],
       "remediation": "Recheck the linked test against Art. 53, comma 4 when the text changes"
     },
@@ -1019,11 +1019,11 @@
         "section": "Art. 44, comma 9"
       },
       "discriminant": "rotating_shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_portieri_rotating_shifts.py::test_a_month_of_rotation_takes_27_percent_of_the_salario[day]"
+        "tests/mutation/italian_payroll_engine/compensation/test_portieri_rotating_shifts.py::test_a_month_of_rotation_takes_27_percent_of_the_salario[day]"
       ],
       "remediation": "Recheck the linked test against Art. 44, comma 9 when the text changes"
     },
@@ -1036,14 +1036,14 @@
         "section": "Art. 147; Tabella E"
       },
       "discriminant": "june_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.una_tantum",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.una_tantum",
       "calculation": "one_off_contract_vacancy",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_una_tantum_text.py::test_june_pays_the_installment[A3-operaio-500.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_una_tantum_text.py::test_june_pays_the_installment[C1-impiegato-822.51]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_una_tantum_text.py::test_the_months_of_service[hired1-191.18]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_una_tantum_text.py::test_a_part_time_has_its_share"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_una_tantum_text.py::test_june_pays_the_installment[A3-operaio-500.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_una_tantum_text.py::test_june_pays_the_installment[C1-impiegato-822.51]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_una_tantum_text.py::test_the_months_of_service[hired1-191.18]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_una_tantum_text.py::test_a_part_time_has_its_share"
       ],
       "remediation": "Recheck the linked tests against art. 147 c. 4 and Table E (PDF pp. 85 and 13) when the text changes."
     },
@@ -1056,12 +1056,12 @@
         "section": "Art. 147, comma 5"
       },
       "discriminant": "termination_accelerated",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.una_tantum",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.una_tantum",
       "calculation": "one_off_contract_vacancy",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_una_tantum_text.py::test_only_a_dismissal_pays_the_balance",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_una_tantum_text.py::test_an_exit_without_a_cause_asks_for_it"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_una_tantum_text.py::test_only_a_dismissal_pays_the_balance",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_una_tantum_text.py::test_an_exit_without_a_cause_asks_for_it"
       ],
       "remediation": "Recheck the linked tests against art. 147 c. 5 (PDF p. 85: \"a seguito di licenziamento [...] sarà comunque dovuta l’intera somma\") when the text changes."
     },
@@ -1074,11 +1074,11 @@
         "section": "Art. 48"
       },
       "discriminant": "a_with_housing_daytime",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_portieri_part_time_text.py::test_the_overtime_of_a_porter_with_lodging"
+        "tests/knowledge/italian_payroll_engine/working_time/test_portieri_part_time_text.py::test_the_overtime_of_a_porter_with_lodging"
       ],
       "remediation": "Arts. 44 c. 4 and 57 c. 6 (PDF pp. 41 and 46) send the overtime of the porters with lodging to art. 53. Recheck when the text changes."
     },
@@ -1091,13 +1091,13 @@
         "section": "Art. 53, comma 2"
       },
       "discriminant": "a_without_housing_daytime",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_portieri_overtime_text.py::test_the_tenth_hour_of_the_day_is_paid_at_twenty[8-35.50-A1]",
-        "tests/knowledge/ccnl_engine/working_time/test_portieri_overtime_text.py::test_the_tenth_hour_of_the_day_is_paid_at_twenty[9-36.00-A1]",
-        "tests/knowledge/ccnl_engine/working_time/test_portieri_overtime_text.py::test_the_tenth_hour_of_the_day_is_paid_at_twenty[6-34.50-A1]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_portieri_overtime_text.py::test_the_tenth_hour_of_the_day_is_paid_at_twenty[8-35.50-A1]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_portieri_overtime_text.py::test_the_tenth_hour_of_the_day_is_paid_at_twenty[9-36.00-A1]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_portieri_overtime_text.py::test_the_tenth_hour_of_the_day_is_paid_at_twenty[6-34.50-A1]"
       ],
       "remediation": "Recheck the linked test against Art. 53, comma 2 when the text changes"
     },
@@ -1110,11 +1110,11 @@
         "section": "Artt. 61 e 63"
       },
       "discriminant": "b_c_daytime",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_overtime_rates_by_text.py::test_portieri_engine_pays_the_profile_rate[B1-1.20-OT_DIURNO_PROFILI_B_C]"
+        "tests/mutation/italian_payroll_engine/working_time/test_overtime_rates_by_text.py::test_portieri_engine_pays_the_profile_rate[B1-1.20-OT_DIURNO_PROFILI_B_C]"
       ],
       "remediation": "Recheck the linked test against Artt. 61 e 63 when the text changes"
     },
@@ -1127,13 +1127,13 @@
         "section": "Art. 72, comma 2"
       },
       "discriminant": "d_daytime",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_portieri_overtime_text.py::test_the_tenth_hour_of_the_day_is_paid_at_twenty[8-35.50-D1]",
-        "tests/knowledge/ccnl_engine/working_time/test_portieri_overtime_text.py::test_the_tenth_hour_of_the_day_is_paid_at_twenty[9-36.00-D1]",
-        "tests/knowledge/ccnl_engine/working_time/test_portieri_overtime_text.py::test_the_tenth_hour_of_the_day_is_paid_at_twenty[6-34.50-D1]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_portieri_overtime_text.py::test_the_tenth_hour_of_the_day_is_paid_at_twenty[8-35.50-D1]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_portieri_overtime_text.py::test_the_tenth_hour_of_the_day_is_paid_at_twenty[9-36.00-D1]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_portieri_overtime_text.py::test_the_tenth_hour_of_the_day_is_paid_at_twenty[6-34.50-D1]"
       ],
       "remediation": "Recheck the linked test against Art. 72, comma 2 when the text changes"
     },
@@ -1146,13 +1146,13 @@
         "section": "Art. 57, comma 5"
       },
       "discriminant": "part_time_supplementary",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_portieri_part_time_text.py::test_supplementary_hours[sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_portieri_part_time_text.py::test_supplementary_hours[night]",
-        "tests/knowledge/ccnl_engine/working_time/test_portieri_part_time_text.py::test_a_cleaner_has_overtime_beyond_the_agreed_hours"
+        "tests/knowledge/italian_payroll_engine/working_time/test_portieri_part_time_text.py::test_supplementary_hours[sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_portieri_part_time_text.py::test_supplementary_hours[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_portieri_part_time_text.py::test_a_cleaner_has_overtime_beyond_the_agreed_hours"
       ],
       "remediation": "Recheck arts. 57, 67 and 76 (PDF pp. 46, 50 and 54) when the text changes."
     },
@@ -1165,16 +1165,16 @@
         "section": "Art. 79, nota"
       },
       "discriminant": "former_four_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sunday_holidays.former_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sunday_holidays.former_days",
       "calculation": "paid_holidays",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_the_former_festivities[san-giuseppe]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_the_former_festivities[san-giuseppe-c4]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_the_former_festivities[corpus-domini-and-peter]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_the_former_festivities[none]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_a_rest_day_in_place_of_the_pay",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_the_patron_saint_of_rome"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_holidays_text.py::test_the_former_festivities[san-giuseppe]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_holidays_text.py::test_the_former_festivities[san-giuseppe-c4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_holidays_text.py::test_the_former_festivities[corpus-domini-and-peter]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_holidays_text.py::test_the_former_festivities[none]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_holidays_text.py::test_a_rest_day_in_place_of_the_pay",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_holidays_text.py::test_the_patron_saint_of_rome"
       ],
       "remediation": "Recheck the note of art. 79 (PDF p. 56) when the text changes."
     },
@@ -1187,19 +1187,19 @@
         "section": "Art. 84, comma 2"
       },
       "discriminant": "a_60_b_20_c_d_28_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.leave_rules.permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.leave_rules.permits",
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_a_month_of_ferie_and_permits[A3-5.0000]",
-        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_a_month_of_ferie_and_permits[B1-1.6667]",
-        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_a_month_of_ferie_and_permits[C4-2.3333]",
-        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_a_month_of_ferie_and_permits[D1-2.3333]",
-        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_the_permits_of_a_half_time",
-        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_the_permits_left_in_december[unstated]",
-        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_the_permits_left_in_december[not-carried]",
-        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_the_permits_left_in_december[carried]",
-        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_the_permits_left_in_december[carried-from-2025]"
+        "tests/knowledge/italian_payroll_engine/leave/test_portieri_leave_text.py::test_a_month_of_ferie_and_permits[A3-5.0000]",
+        "tests/knowledge/italian_payroll_engine/leave/test_portieri_leave_text.py::test_a_month_of_ferie_and_permits[B1-1.6667]",
+        "tests/knowledge/italian_payroll_engine/leave/test_portieri_leave_text.py::test_a_month_of_ferie_and_permits[C4-2.3333]",
+        "tests/knowledge/italian_payroll_engine/leave/test_portieri_leave_text.py::test_a_month_of_ferie_and_permits[D1-2.3333]",
+        "tests/knowledge/italian_payroll_engine/leave/test_portieri_leave_text.py::test_the_permits_of_a_half_time",
+        "tests/knowledge/italian_payroll_engine/leave/test_portieri_leave_text.py::test_the_permits_left_in_december[unstated]",
+        "tests/knowledge/italian_payroll_engine/leave/test_portieri_leave_text.py::test_the_permits_left_in_december[not-carried]",
+        "tests/knowledge/italian_payroll_engine/leave/test_portieri_leave_text.py::test_the_permits_left_in_december[carried]",
+        "tests/knowledge/italian_payroll_engine/leave/test_portieri_leave_text.py::test_the_permits_left_in_december[carried-from-2025]"
       ],
       "remediation": "Recheck art. 84 cc. 2-6 (PDF p. 58) when the text changes."
     },
@@ -1242,11 +1242,11 @@
         "section": "Art. 100"
       },
       "discriminant": "hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.parental_hourly",
-      "calculation": "src/ccnl_engine: parental_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.parental_hourly",
+      "calculation": "src/italian_payroll_engine: parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_portieri_insured_leaves_text.py::test_two_half_days_of_parental_leave"
+        "tests/knowledge/italian_payroll_engine/absence/test_portieri_insured_leaves_text.py::test_two_half_days_of_parental_leave"
       ],
       "remediation": "Recheck art. 100 (PDF pp. 64-65) when the text changes. It names no hours equal to a day, so a day of the leave by the hour is half the average day of the worker, as the law has it."
     },
@@ -1259,17 +1259,17 @@
         "section": "Art. 125"
       },
       "discriminant": "a_post_2004",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_portieri_a_profiles.py::test_a_profile_post_2004_seniority_increment[A1]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A3-hired5-77.75]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A6-hired10-70.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A3-hired6-104.25]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A3-hired7-102.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A4-hired8-102.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A3-hired9-95.28]"
+        "tests/mutation/italian_payroll_engine/compensation/test_portieri_a_profiles.py::test_a_profile_post_2004_seniority_increment[A1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A3-hired5-77.75]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A6-hired10-70.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A3-hired6-104.25]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A3-hired7-102.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A4-hired8-102.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A3-hired9-95.28]"
       ],
       "remediation": "Recheck the linked test against Art. 125 when the text changes"
     },
@@ -1282,19 +1282,19 @@
         "section": "Artt. 126–129"
       },
       "discriminant": "b_c_d_cohorts",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[C4-hired0-116.97]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[C3-hired1-159.18]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[B1-hired2-134.94]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[B2-hired3-166.08]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[B5-hired4-91.69]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[D3-hired11-60.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[D4-hired12-40.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[D1-hired13-None]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[D1-hired14-10.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[C4-hired0-116.97]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[C3-hired1-159.18]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[B1-hired2-134.94]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[B2-hired3-166.08]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[B5-hired4-91.69]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[D3-hired11-60.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[D4-hired12-40.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[D1-hired13-None]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[D1-hired14-10.00]"
       ],
       "remediation": "Recheck arts. 126 to 129 (PDF pp. 76-78) when the text changes."
     },
@@ -1307,11 +1307,11 @@
         "section": "Art. 127"
       },
       "discriminant": "c1_c2_post_2004",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_portieri_c_managers.py::test_post_2004_seniority_step[C1-23.33]"
+        "tests/mutation/italian_payroll_engine/compensation/test_portieri_c_managers.py::test_post_2004_seniority_step[C1-23.33]"
       ],
       "remediation": "Recheck the linked test against Art. 127 when the text changes"
     },
@@ -1324,14 +1324,14 @@
         "section": "Art. 106"
       },
       "discriminant": "a_c_d_daily_rates",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_the_employer_pays_a_porter[25-779.84]",
-        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_the_clerks_and_profile_d_have_the_same[C4-impiegato-115.46]",
-        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_the_clerks_and_profile_d_have_the_same[D1-operaio-109.50]",
-        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_no_table_reaches_the_minimums"
+        "tests/knowledge/italian_payroll_engine/sickness/test_portieri_sickness_text.py::test_the_employer_pays_a_porter[25-779.84]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_portieri_sickness_text.py::test_the_clerks_and_profile_d_have_the_same[C4-impiegato-115.46]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_portieri_sickness_text.py::test_the_clerks_and_profile_d_have_the_same[D1-operaio-109.50]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_portieri_sickness_text.py::test_no_table_reaches_the_minimums"
       ],
       "remediation": "Recheck the linked tests against art. 106 c. 1 (PDF p. 67: \"65% della retribuzione media globale lorda giornaliera [...] con un minimo di € 28,00\"; \"75% [...] con un minimo di € 31,00\") when the tables change: the minimums are not computed, no table reaches them."
     },
@@ -1344,11 +1344,11 @@
         "section": "Art. 108"
       },
       "discriminant": "b_inps",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sickness_rules_by_level",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sickness_rules_by_level",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_the_cleaners_have_the_inps_indemnity_alone[5]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_portieri_sickness_text.py::test_the_cleaners_have_the_inps_indemnity_alone[5]"
       ],
       "remediation": "Recheck the linked test against art. 108 c. 2 (PDF p. 69: \"non si applica ai lavoratori con profili professionali B)\") when the text changes."
     },
@@ -1361,11 +1361,11 @@
         "section": "Art. 106, comma 5"
       },
       "discriminant": "new_hire_three_month_wait",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sickness_rules.entitlement",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sickness_rules.entitlement",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_nothing_in_the_first_three_months"
+        "tests/knowledge/italian_payroll_engine/sickness/test_portieri_sickness_text.py::test_nothing_in_the_first_three_months"
       ],
       "remediation": "Recheck the linked test against art. 106 c. 5 (PDF p. 68: \"decorre dal 1° giorno successivo al terzo mese dell'assunzione\") when the text changes."
     },
@@ -1378,13 +1378,13 @@
         "section": "Art. 106, comma 1"
       },
       "discriminant": "waiting_period_post_2022",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sickness_rules.carenza_min_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sickness_rules.carenza_min_days",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_the_employer_pays_a_porter[8-172.41]",
-        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_the_employer_pays_a_porter[9-275.86]",
-        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_a_certificate_extended_in_the_next_month"
+        "tests/knowledge/italian_payroll_engine/sickness/test_portieri_sickness_text.py::test_the_employer_pays_a_porter[8-172.41]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_portieri_sickness_text.py::test_the_employer_pays_a_porter[9-275.86]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_portieri_sickness_text.py::test_a_certificate_extended_in_the_next_month"
       ],
       "remediation": "Recheck the linked tests against art. 106 c. 1 lett. a (PDF p. 67: \"decorrerà dal 3° giorno di malattia\"; \"il periodo di carenza sarà indennizzato per le malattie di durata superiore a 8 giorni\") when the text changes."
     },
@@ -1397,14 +1397,14 @@
         "section": "Art. 79, comma 4"
       },
       "discriminant": "holiday_on_rest_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_a_holiday_on_the_weekly_rest",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_a_holiday_in_a_sickness[A3-106.10]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_a_holiday_in_a_sickness[C4-118.41]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_a_holiday_in_a_sickness[B1-119.75]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_holidays_text.py::test_a_holiday_on_the_weekly_rest",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_holidays_text.py::test_a_holiday_in_a_sickness[A3-106.10]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_holidays_text.py::test_a_holiday_in_a_sickness[C4-118.41]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_holidays_text.py::test_a_holiday_in_a_sickness[B1-119.75]"
       ],
       "remediation": "Recheck art. 79 c. 4 (PDF p. 56) when the text changes."
     },
@@ -1421,9 +1421,9 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[B4-1406.97-29.01]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_holidays_on_a_sunday_and_in_a_sickness",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_a_week_of_six_days"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[B4-1406.97-29.01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_hourly_text.py::test_the_holidays_on_a_sunday_and_in_a_sickness",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_hourly_text.py::test_a_week_of_six_days"
       ],
       "remediation": "Recheck art. 79 c. 3 b and c. 4 (PDF p. 56) when the text changes."
     },
@@ -1436,12 +1436,12 @@
         "section": "Art. 48, comma 1"
       },
       "discriminant": "worked_40pct",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_portieri_part_time_text.py::test_the_ordinary_hours_with_a_premium[sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_portieri_part_time_text.py::test_the_ordinary_hours_with_a_premium[holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_portieri_part_time_text.py::test_the_ordinary_hours_with_a_premium[sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_portieri_part_time_text.py::test_the_ordinary_hours_with_a_premium[holiday]"
       ],
       "remediation": "Recheck arts. 48 c. 1 and 53 c. 3 (PDF pp. 43 and 44) when the text changes."
     },
@@ -1454,12 +1454,12 @@
         "section": "Art. 111"
       },
       "discriminant": "fonte_opt_in",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_pension_fund[3-12.09-43.44]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_pension_fund[4-8.47-31.56]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_pension_fund[3-12.09-43.44]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_pension_fund[4-8.47-31.56]"
       ],
       "remediation": "Recheck art. 111 (PDF p. 70) when the text changes. The share of the TFR is the choice of the worker, in PensionFundEnrolment."
     },
@@ -1472,11 +1472,11 @@
         "section": "Art. 135"
       },
       "discriminant": "b5",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_portieri.py::test_the_band_by_profile[B5-resignation-30-None-expected3]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_portieri.py::test_the_band_by_profile[B5-resignation-30-None-expected3]"
       ],
       "remediation": "Recheck the linked test against Art. 135 when the text changes"
     },
@@ -1489,11 +1489,11 @@
         "section": "Art. 137"
       },
       "discriminant": "c_seniority",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_portieri.py::test_the_band_by_profile[C1-dismissal-30-None-expected4]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_portieri.py::test_the_band_by_profile[C1-dismissal-30-None-expected4]"
       ],
       "remediation": "Recheck the linked test against Art. 137 when the text changes"
     },
@@ -1506,11 +1506,11 @@
         "section": "Art. 139"
       },
       "discriminant": "d",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_portieri.py::test_the_band_by_profile[D3-resignation-80-None-expected6]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_portieri.py::test_the_band_by_profile[D3-resignation-80-None-expected6]"
       ],
       "remediation": "Recheck the linked test against Art. 139 when the text changes"
     },
@@ -1523,11 +1523,11 @@
         "section": "Art. 132"
       },
       "discriminant": "porter_housing",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_portieri.py::test_the_band_by_profile[A2-resignation-30-None-expected0]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_portieri.py::test_the_band_by_profile[A2-resignation-30-None-expected0]"
       ],
       "remediation": "Recheck the linked test against Art. 132 when the text changes"
     },
@@ -1540,11 +1540,11 @@
         "section": "Art. 132"
       },
       "discriminant": "porter_without_housing",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_portieri.py::test_the_band_by_profile[A1-dismissal-30-None-expected1]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_portieri.py::test_the_band_by_profile[A1-dismissal-30-None-expected1]"
       ],
       "remediation": "Recheck the linked test against Art. 132 when the text changes"
     },
@@ -1557,15 +1557,15 @@
         "section": "Art. 143"
       },
       "discriminant": "property_transfer_doubled",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice.ownership_doubling",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice.ownership_doubling",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_portieri_end_text.py::test_the_notice_in_lieu[lodging-new-owner]",
-        "tests/knowledge/ccnl_engine/termination/test_portieri_end_text.py::test_the_notice_in_lieu[porterage-eliminated]",
-        "tests/knowledge/ccnl_engine/termination/test_portieri_end_text.py::test_the_notice_in_lieu[no-lodging-new-owner]",
-        "tests/knowledge/ccnl_engine/termination/test_portieri_end_text.py::test_the_notice_in_lieu[owner-of-over-a-year]",
-        "tests/knowledge/ccnl_engine/termination/test_portieri_end_text.py::test_a_porter_who_leaves_owes_the_plain_notice"
+        "tests/knowledge/italian_payroll_engine/termination/test_portieri_end_text.py::test_the_notice_in_lieu[lodging-new-owner]",
+        "tests/knowledge/italian_payroll_engine/termination/test_portieri_end_text.py::test_the_notice_in_lieu[porterage-eliminated]",
+        "tests/knowledge/italian_payroll_engine/termination/test_portieri_end_text.py::test_the_notice_in_lieu[no-lodging-new-owner]",
+        "tests/knowledge/italian_payroll_engine/termination/test_portieri_end_text.py::test_the_notice_in_lieu[owner-of-over-a-year]",
+        "tests/knowledge/italian_payroll_engine/termination/test_portieri_end_text.py::test_a_porter_who_leaves_owes_the_plain_notice"
       ],
       "remediation": "Recheck art. 143 c. 4 (PDF p. 83) when the text changes. The caller states the day of the change (NoticeIndemnityEvent.ownership_changed_on)."
     },
@@ -1578,11 +1578,11 @@
         "section": "Art. 99, comma 1"
       },
       "discriminant": "resignation_of_a_new_parent",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_portieri_end_text.py::test_a_new_parent_who_resigns_has_the_indemnity"
+        "tests/knowledge/italian_payroll_engine/termination/test_portieri_end_text.py::test_a_new_parent_who_resigns_has_the_indemnity"
       ],
       "remediation": "Recheck art. 99 (PDF p. 64) at the next renewal."
     },
@@ -1595,11 +1595,11 @@
         "section": "Art. 133"
       },
       "discriminant": "service_abolished",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_portieri.py::test_the_band_by_profile[A1-dismissal-30-closure-expected2]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_portieri.py::test_the_band_by_profile[A1-dismissal-30-closure-expected2]"
       ],
       "remediation": "Recheck the linked test against Art. 133 when the text changes"
     },
@@ -1616,8 +1616,8 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_portieri_end_text.py::test_the_advance_comes_off_the_tfr[half]",
-        "tests/knowledge/ccnl_engine/termination/test_portieri_end_text.py::test_the_advance_comes_off_the_tfr[none]"
+        "tests/knowledge/italian_payroll_engine/termination/test_portieri_end_text.py::test_the_advance_comes_off_the_tfr[half]",
+        "tests/knowledge/italian_payroll_engine/termination/test_portieri_end_text.py::test_the_advance_comes_off_the_tfr[none]"
       ],
       "remediation": "Recheck art. 134 c. 6 (PDF p. 80) when the text changes. The run pays the advance with its separate tax (TfrAdvanceEvent), or takes one paid before from TfrFundBalance; the end of the employment takes it off and settles its tax."
     },
@@ -1630,12 +1630,12 @@
         "section": "Art. 134, comma 3"
       },
       "discriminant": "porter_in_kind",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/employment/lodging/test_lodging_rules.py::test_tfr_base_adds_the_conventional_values[lodging1-added1]",
-        "tests/mutation/ccnl_engine/employment/lodging/test_lodging_rules.py::test_heating_substitute_is_paid_in_the_heating_months"
+        "tests/mutation/italian_payroll_engine/employment/lodging/test_lodging_rules.py::test_tfr_base_adds_the_conventional_values[lodging1-added1]",
+        "tests/mutation/italian_payroll_engine/employment/lodging/test_lodging_rules.py::test_heating_substitute_is_paid_in_the_heating_months"
       ],
       "remediation": "Recheck the collected €19.34/€1.72/€1.72 conventional TFR and €33.96 heating tests when Table A changes."
     },
@@ -1648,13 +1648,13 @@
         "section": "Art. 130"
       },
       "discriminant": "pro_rata_december",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.thirteenth_payment_day",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.thirteenth_payment_day",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_christmas_bonus[hired0-1379.32]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_christmas_bonus[hired1-1132.77]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_christmas_bonus[hired2-1019.49]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_christmas_bonus[hired0-1379.32]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_christmas_bonus[hired1-1132.77]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_christmas_bonus[hired2-1019.49]"
       ],
       "remediation": "Recheck art. 130 (PDF p. 78) when the text changes."
     },
@@ -1667,12 +1667,12 @@
         "section": "Art. 91, comma 5"
       },
       "discriminant": "inps_advance",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.absence_rules.reasons",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.absence_rules.reasons",
       "calculation": "violence_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_portieri_insured_leaves_text.py::test_the_leave_of_the_victims_of_violence",
-        "tests/knowledge/ccnl_engine/absence/test_portieri_insured_leaves_text.py::test_the_three_further_months_mature_nothing"
+        "tests/knowledge/italian_payroll_engine/absence/test_portieri_insured_leaves_text.py::test_the_leave_of_the_victims_of_violence",
+        "tests/knowledge/italian_payroll_engine/absence/test_portieri_insured_leaves_text.py::test_the_three_further_months_mature_nothing"
       ],
       "remediation": "Recheck art. 91 (PDF pp. 61-62) when the text changes."
     },
@@ -1685,14 +1685,14 @@
         "section": "Art. 118"
       },
       "discriminant": "a_b_d3_four_services",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "waste_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[B1-waste_bags-30-15.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A6-waste_bins_washed-30-15.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[D3-waste_moved_nearby-30-30.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A1-waste_moved_to_island-30-45.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[B1-waste_bags-30-15.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A6-waste_bins_washed-30-15.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[D3-waste_moved_nearby-30-30.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A1-waste_moved_to_island-30-45.00]"
       ],
       "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
@@ -1705,12 +1705,12 @@
         "section": "Art. 112, comma 2"
       },
       "discriminant": "inail_advance_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.insured_absence.injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_portieri_insured_leaves_text.py::test_an_injury_of_2026",
-        "tests/knowledge/ccnl_engine/absence/test_portieri_insured_leaves_text.py::test_an_injury_of_2025"
+        "tests/knowledge/italian_payroll_engine/absence/test_portieri_insured_leaves_text.py::test_an_injury_of_2026",
+        "tests/knowledge/italian_payroll_engine/absence/test_portieri_insured_leaves_text.py::test_an_injury_of_2025"
       ],
       "remediation": "Recheck art. 112 (PDF p. 70) when the text changes."
     }

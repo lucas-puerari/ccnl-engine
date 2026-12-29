@@ -6,11 +6,11 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.employment.fact.inputs import PublicEndOfService
+from italian_payroll_engine.employment.fact.inputs import PublicEndOfService
 
 if TYPE_CHECKING:
     pass

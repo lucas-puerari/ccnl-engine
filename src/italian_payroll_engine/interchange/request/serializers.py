@@ -1,9 +1,9 @@
-"""JSON form of the requests of :class:`~ccnl_engine.PayrollEngine`.
+"""JSON form of the requests of :class:`~italian_payroll_engine.PayrollEngine`.
 
-A :class:`~ccnl_engine.PeriodInput`, a
-:class:`~ccnl_engine.CompetenceYearPlan` or a
-:class:`~ccnl_engine.TaxYearPlan` is written as the tagged tree of
-:mod:`ccnl_engine.codec.serializers`, in an envelope that carries
+A :class:`~italian_payroll_engine.PeriodInput`, a
+:class:`~italian_payroll_engine.CompetenceYearPlan` or a
+:class:`~italian_payroll_engine.TaxYearPlan` is written as the tagged tree of
+:mod:`italian_payroll_engine.codec.serializers`, in an envelope that carries
 its schema version, and read back through the constructors of
 :data:`REQUEST_TYPES`, so a request read from JSON is validated like one
 built in Python.
@@ -19,13 +19,13 @@ import json
 from types import MappingProxyType
 from typing import TYPE_CHECKING
 
-from ccnl_engine.codec.serializers import encode, loads, reject
-from ccnl_engine.codec.tree.serializers import read_tree
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.interchange.request.types import REQUEST_TYPES
-from ccnl_engine.period.inputs import PeriodInput
-from ccnl_engine.year.competence.inputs import CompetenceYearPlan
-from ccnl_engine.year.tax_year.inputs import TaxYearPlan
+from italian_payroll_engine.codec.serializers import encode, loads, reject
+from italian_payroll_engine.codec.tree.serializers import read_tree
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.interchange.request.types import REQUEST_TYPES
+from italian_payroll_engine.period.inputs import PeriodInput
+from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
+from italian_payroll_engine.year.tax_year.inputs import TaxYearPlan
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -53,7 +53,7 @@ _OLD_SCHEMA = (
 _FEATURE = "request_json"
 _SUBJECT = "the request"
 
-#: A request of :class:`~ccnl_engine.PayrollEngine`.
+#: A request of :class:`~italian_payroll_engine.PayrollEngine`.
 type Request = PeriodInput | CompetenceYearPlan | TaxYearPlan
 
 
@@ -86,15 +86,15 @@ def request_from_json[R: (PeriodInput, CompetenceYearPlan, TaxYearPlan)](
     Every value is rebuilt through its constructor, so the request is
     validated as if built in Python.  A text that is not such JSON, of
     another schema version or holding another kind of request raises
-    :class:`~ccnl_engine.errors.InvalidInputError`, and so does the first
+    :class:`~italian_payroll_engine.errors.InvalidInputError`, and so does the first
     rejected value, with its path, e.g.
     ``"PeriodInput.facts.events[1].hours"``, as field.
 
     Args:
         text: The JSON text.
-        kind: :class:`~ccnl_engine.PeriodInput`,
-            :class:`~ccnl_engine.CompetenceYearPlan` or
-            :class:`~ccnl_engine.TaxYearPlan`.
+        kind: :class:`~italian_payroll_engine.PeriodInput`,
+            :class:`~italian_payroll_engine.CompetenceYearPlan` or
+            :class:`~italian_payroll_engine.TaxYearPlan`.
 
     Returns:
         The request.
@@ -112,7 +112,7 @@ def read_request[R: (PeriodInput, CompetenceYearPlan, TaxYearPlan)](
 
     A text that is not such JSON, of another schema version or holding
     another kind of request raises
-    :class:`~ccnl_engine.errors.InvalidInputError`: no value can be read.
+    :class:`~italian_payroll_engine.errors.InvalidInputError`: no value can be read.
 
     Returns:
         The request, meaningless when there is an error, and one error per

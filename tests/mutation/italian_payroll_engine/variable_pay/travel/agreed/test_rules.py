@@ -9,11 +9,11 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.types import present
-from ccnl_engine.variable_pay.travel.agreed.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.types import present
+from italian_payroll_engine.variable_pay.travel.agreed.rules import (
     AGREED_DIARIA,
     agreed_clause,
     at_level,
@@ -22,15 +22,17 @@ from ccnl_engine.variable_pay.travel.agreed.rules import (
     paid_share,
     with_diaria_pay,
 )
-from ccnl_engine.variable_pay.travel.rules import tfr_part
-from tests.mutation.ccnl_engine.variable_pay.travel.test_daily_share import _trip
-from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
+from italian_payroll_engine.variable_pay.travel.rules import tfr_part
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_daily_share import (
+    _trip,
+)
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-    from ccnl_engine.variable_pay.travel.terms import TravelTerms
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+    from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
 
 pytestmark = pytest.mark.census("commercio-confcommercio")
 

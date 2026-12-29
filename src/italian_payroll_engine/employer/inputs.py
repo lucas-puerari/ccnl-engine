@@ -7,18 +7,18 @@ from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.compensation.second_level.inputs import (
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.compensation.second_level.inputs import (
     SecondLevelElement,
 )
-from ccnl_engine.contribution.inail.types import InailCoverage
-from ccnl_engine.contribution.zone.models import AgriculturalZone
-from ccnl_engine.employer.headcount import Headcount
-from ccnl_engine.employer.validation import normalised_fields
-from ccnl_engine.fund.health.stated.inputs import FundRate
-from ccnl_engine.regime.models import EmployerActivity
-from ccnl_engine.types import FrozenDict
-from ccnl_engine.working_time.supplement.employer.inputs import (
+from italian_payroll_engine.contribution.inail.types import InailCoverage
+from italian_payroll_engine.contribution.zone.models import AgriculturalZone
+from italian_payroll_engine.employer.headcount import Headcount
+from italian_payroll_engine.employer.validation import normalised_fields
+from italian_payroll_engine.fund.health.stated.inputs import FundRate
+from italian_payroll_engine.regime.models import EmployerActivity
+from italian_payroll_engine.types import FrozenDict
+from italian_payroll_engine.working_time.supplement.employer.inputs import (
     SecondLevelRate,
 )
 

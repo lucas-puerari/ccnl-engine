@@ -41,7 +41,7 @@
         "section": "Art. 19, comma 1"
       },
       "discriminant": "tenure",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.leave_rules.entitlement_tiers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.leave_rules.entitlement_tiers",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -86,7 +86,7 @@
         "section": "Allegato 4, lett. a, punto 2"
       },
       "discriminant": "apprentice_professional",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#apprenticeship",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -116,7 +116,7 @@
         "section": "Allegato 1, tabella"
       },
       "discriminant": "july_2026_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -146,7 +146,7 @@
         "section": "Art. 14, comma 1"
       },
       "discriminant": "levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -161,7 +161,7 @@
         "section": "Allegato 2, punto 4"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -191,7 +191,7 @@
         "section": "Art. 15, comma 1"
       },
       "discriminant": "meal_cash",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].fixed_allowances",
       "calculation": "board_lodging",
       "state": "absent",
       "scenarios": [],
@@ -326,7 +326,7 @@
         "section": "Art. 29, comma 6"
       },
       "discriminant": "no_second_level",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].fixed_allowances",
       "calculation": "equalisation_element",
       "state": "absent",
       "scenarios": [],
@@ -341,7 +341,7 @@
         "section": "Art. 16, comma 1"
       },
       "discriminant": "cash_handling",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].fixed_allowances",
       "calculation": "fixed_allowance",
       "state": "absent",
       "scenarios": [],
@@ -356,7 +356,7 @@
         "section": "Art. 14, comma 6"
       },
       "discriminant": "ear",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].fixed_allowances",
       "calculation": "fixed_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -371,7 +371,7 @@
         "section": "Allegato 1 bis"
       },
       "discriminant": "ear_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].fixed_allowances",
       "calculation": "fixed_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -386,15 +386,15 @@
         "section": "Allegato 1, nn. 2-5"
       },
       "discriminant": "level_tenure_superminima",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].fixed_allowances[SUPERMINIMO_LIVELLO|SUPERMINIMO_LIVELLO_DIPLOMA]",
-      "calculation": "src/ccnl_engine: fixed_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].fixed_allowances[SUPERMINIMO_LIVELLO|SUPERMINIMO_LIVELLO_DIPLOMA]",
+      "calculation": "src/italian_payroll_engine: fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_marittimi_superminimi.py::test_the_superminimo_of_the_years_in_the_level[iv-8-years]",
-        "tests/knowledge/ccnl_engine/compensation/test_marittimi_superminimi.py::test_the_superminimo_of_the_years_in_the_level[iv-short]",
-        "tests/knowledge/ccnl_engine/compensation/test_marittimi_superminimi.py::test_the_superminimo_of_the_years_in_the_level[iii-diploma-4-years]",
-        "tests/knowledge/ccnl_engine/compensation/test_marittimi_superminimi.py::test_the_superminimo_of_the_years_in_the_level[iii-other-8-years]",
-        "tests/knowledge/ccnl_engine/compensation/test_marittimi_superminimi.py::test_the_superminimo_of_the_years_in_the_level[ii-no-promotion]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_marittimi_superminimi.py::test_the_superminimo_of_the_years_in_the_level[iv-8-years]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_marittimi_superminimi.py::test_the_superminimo_of_the_years_in_the_level[iv-short]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_marittimi_superminimi.py::test_the_superminimo_of_the_years_in_the_level[iii-diploma-4-years]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_marittimi_superminimi.py::test_the_superminimo_of_the_years_in_the_level[iii-other-8-years]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_marittimi_superminimi.py::test_the_superminimo_of_the_years_in_the_level[ii-no-promotion]"
       ],
       "remediation": "Recheck Allegato 1, nn. 2-5, on renewal."
     },
@@ -407,7 +407,7 @@
         "section": "Allegato 1"
       },
       "discriminant": "quadri_function",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].fixed_allowances",
       "calculation": "fixed_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -422,7 +422,7 @@
         "section": "Art. 17, commi 2 e 3"
       },
       "discriminant": "general",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#parameters.additional_months",
       "calculation": "fourteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -482,7 +482,7 @@
         "section": "Art. 10, comma 8"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
@@ -512,22 +512,22 @@
         "section": "Art. 10, commi 13-15"
       },
       "discriminant": "quadri",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VII-weekday]",
-        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VII-saturday]",
-        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VII-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VII-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VII-night]",
-        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VII-night_holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VIIQ-weekday]",
-        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VIIQ-saturday]",
-        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VIIQ-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VIIQ-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VIIQ-night]",
-        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VIIQ-night_holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VII-weekday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VII-saturday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VII-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VII-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VII-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VII-night_holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VIIQ-weekday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VIIQ-saturday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VIIQ-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VIIQ-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VIIQ-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VIIQ-night_holiday]"
       ],
       "remediation": "Art. 10 c. 13. The lump sum of c. 15 is agreed in the company."
     },
@@ -540,7 +540,7 @@
         "section": "Art. 10, comma 4"
       },
       "discriminant": "saturday",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
@@ -555,7 +555,7 @@
         "section": "Art. 10, comma 7"
       },
       "discriminant": "weekday_and_night",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
@@ -660,7 +660,7 @@
         "section": "Art. 18, comma 1"
       },
       "discriminant": "biennial_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
@@ -690,7 +690,7 @@
         "section": "Allegato 2, punto 16"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#parameters.seniority_increments.amount_by_level",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#parameters.seniority_increments.amount_by_level",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
@@ -750,7 +750,7 @@
         "section": "Art. 26, C"
       },
       "discriminant": "comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -765,7 +765,7 @@
         "section": "Art. 26, B"
       },
       "discriminant": "recurrent_events",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -810,7 +810,7 @@
         "section": "Art. 12, comma 1"
       },
       "discriminant": "calendar",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -840,7 +840,7 @@
         "section": "Art. 12, commi 4-6"
       },
       "discriminant": "saturday_semifestive",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -855,7 +855,7 @@
         "section": "Art. 12, comma 3"
       },
       "discriminant": "sunday_festivity",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -870,16 +870,16 @@
         "section": "Art. 10, comma 11"
       },
       "discriminant": "worked",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_eight_hours_on_a_sunday_or_a_holiday[level-four-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_eight_hours_on_a_sunday_or_a_holiday[level-four-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_eight_hours_on_a_sunday_or_a_holiday[quadro-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_eight_hours_on_a_sunday_or_a_holiday[quadro-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_the_ninth_sunday_hour_is_festive_overtime[day]",
-        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_the_ninth_sunday_hour_is_festive_overtime[night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_marittimi_sunday_overtime_text.py::test_eight_hours_on_a_sunday_or_a_holiday[level-four-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_marittimi_sunday_overtime_text.py::test_eight_hours_on_a_sunday_or_a_holiday[level-four-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_marittimi_sunday_overtime_text.py::test_eight_hours_on_a_sunday_or_a_holiday[quadro-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_marittimi_sunday_overtime_text.py::test_eight_hours_on_a_sunday_or_a_holiday[quadro-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_marittimi_sunday_overtime_text.py::test_the_ninth_sunday_hour_is_festive_overtime[day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_marittimi_sunday_overtime_text.py::test_the_ninth_sunday_hour_is_festive_overtime[night]"
       ],
       "remediation": "Art. 10 cc. 11 and 14: the engine pays the 50% of the quota and does not keep the compensatory rest."
     },
@@ -937,7 +937,7 @@
         "section": "Allegato 2, punto 15"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -952,7 +952,7 @@
         "section": "Art. 32, commi 4-7"
       },
       "discriminant": "pay_base",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -967,7 +967,7 @@
         "section": "Art. 3, commi 4-5"
       },
       "discriminant": "probation",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -982,7 +982,7 @@
         "section": "Art. 32, comma 1"
       },
       "discriminant": "tenure_level",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -1012,7 +1012,7 @@
         "section": "Art. 33, comma 2"
       },
       "discriminant": "included_elements",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.absence_rules",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -1042,7 +1042,7 @@
         "section": "Art. 17, commi 1 e 3"
       },
       "discriminant": "general",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#parameters.additional_months",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -1102,7 +1102,7 @@
         "section": "Art. 24, comma 4"
       },
       "discriminant": "per_diem",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.travel_allowance.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.travel_allowance.bands",
       "calculation": "travel_expenses",
       "state": "unverified",
       "scenarios": [],
@@ -1147,7 +1147,7 @@
         "section": "Allegato 4, lett. a"
       },
       "discriminant": "apprentice_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#apprenticeship",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -1177,7 +1177,7 @@
         "section": "Art. 8"
       },
       "discriminant": "higher_duties",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].base_salary",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -1192,7 +1192,7 @@
         "section": "Allegato 2, punto 4"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -1237,7 +1237,7 @@
         "section": "Art. 27"
       },
       "discriminant": "full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.sickness_rules",
       "calculation": "workplace_injury",
       "state": "unverified",
       "scenarios": [],

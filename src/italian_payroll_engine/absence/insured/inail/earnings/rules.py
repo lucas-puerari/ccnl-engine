@@ -18,8 +18,8 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.models import InjuryRates, InjuryRules
-    from ccnl_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.absence.insured.models import InjuryRates, InjuryRules
+    from italian_payroll_engine.absence.insured.rules import MonthPay
 
 __all__ = ["counted_daily", "daily_ratei", "monthly_daily", "ratei_apart"]
 

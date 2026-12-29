@@ -12,8 +12,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import EmploymentPeriod
-from tests.knowledge.ccnl_engine.portieri_cases import item, month
+from italian_payroll_engine.inputs import EmploymentPeriod
+from tests.knowledge.italian_payroll_engine.portieri_cases import item, month
 
 
 @pytest.mark.parametrize(

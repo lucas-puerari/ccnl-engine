@@ -21,18 +21,18 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.base.inputs import InpsSicknessBase
-from ccnl_engine.sickness.base.normal.types import CountedIndemnity
-from ccnl_engine.sickness.base.rules import (
+from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
+from italian_payroll_engine.sickness.base.normal.types import CountedIndemnity
+from italian_payroll_engine.sickness.base.rules import (
     extra_payments,
     share_divisor,
     stated_base,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.sickness.term.rules import SicknessTerms
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 __all__ = [
     "counted_share",

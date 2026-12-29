@@ -5,7 +5,11 @@ from __future__ import annotations
 from calendar import monthrange
 from datetime import date
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 
 
 def death_service_shortfall(

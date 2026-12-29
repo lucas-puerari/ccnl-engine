@@ -21,7 +21,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     CompetenceYearResult,
     EmployerProfile,
@@ -30,7 +30,7 @@ from ccnl_engine import (
     PayrollEngine,
     PeriodFacts,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     CurrentYearTaxFacts,
     EmploymentPeriod,
     EmploymentSector,
@@ -44,7 +44,7 @@ from ccnl_engine.inputs import (
     SubstituteTaxRegime,
     WorkerCategory,
 )
-from ccnl_engine.results import AccountKind
+from italian_payroll_engine.results import AccountKind
 
 _HIRED = date(2026, 1, 1)
 _PRE_RENEWAL = Decimal("1550.69")

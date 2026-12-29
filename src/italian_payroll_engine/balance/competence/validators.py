@@ -5,13 +5,13 @@ from __future__ import annotations
 from datetime import date, datetime
 from typing import TYPE_CHECKING
 
-from ccnl_engine.collection.validators import items_of_type, tuple_of
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.validators import reject
+from italian_payroll_engine.collection.validators import items_of_type, tuple_of
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.validators import reject
 
 if TYPE_CHECKING:
-    from ccnl_engine.balance.competence.models import EmploymentAccrualState
+    from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
 
 __all__ = ["Span", "checked_episodes", "checked_spans", "items"]
 

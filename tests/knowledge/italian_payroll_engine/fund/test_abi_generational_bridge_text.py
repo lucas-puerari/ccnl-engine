@@ -12,16 +12,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.events import BonusEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import Employment
+from italian_payroll_engine.events import BonusEvent
+from italian_payroll_engine.inputs import (
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
     WeeklyHours,
 )
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 pytestmark = pytest.mark.census("bancari-abi")
 

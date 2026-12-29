@@ -14,10 +14,10 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
-from ccnl_engine.termination.notice.types import NoticeStart
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
+from italian_payroll_engine.termination.notice.types import NoticeStart
 
 _WORK = load_ccnl("carta-cartone-assocarta").work_rules
 _RULES = None if _WORK is None else _WORK.notice

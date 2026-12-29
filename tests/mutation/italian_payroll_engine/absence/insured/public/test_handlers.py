@@ -11,22 +11,22 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine.absence.insured.permit.inputs import InsuredPermitKind
-from ccnl_engine.absence.insured.public.handlers import (
+from italian_payroll_engine.absence.insured.permit.inputs import InsuredPermitKind
+from italian_payroll_engine.absence.insured.public.handlers import (
     handle_public_permit,
     handle_public_span,
     handle_public_violence,
 )
-from ccnl_engine.absence.insured.public.models import PublicLeave
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.absence.insured.public.models import PublicLeave
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     DisabilityPermitEvent,
     GenderViolenceLeaveEvent,
     LeaveHours,
     MaternityLeaveEvent,
     PaternityLeaveEvent,
 )
-from tests.mutation.ccnl_engine.absence.insured.public.builders import (
+from tests.mutation.italian_payroll_engine.absence.insured.public.builders import (
     PAID_BY_CLAUSE,
     WEEK,
     clause,
@@ -39,7 +39,7 @@ from tests.mutation.ccnl_engine.absence.insured.public.builders import (
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from ccnl_engine.event.handlers import EventEffect
+    from italian_payroll_engine.event.handlers import EventEffect
 
 _PARTIAL = Decimal("0.8")
 _MONDAY = date(2026, 3, 9)

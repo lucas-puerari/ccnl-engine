@@ -7,15 +7,17 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.contribution.occupational_fund.models import OccupationalFund
-from ccnl_engine.contribution.occupational_fund.services import (
+from italian_payroll_engine.contribution.occupational_fund.models import (
+    OccupationalFund,
+)
+from italian_payroll_engine.contribution.occupational_fund.services import (
     pension_fraction,
     with_occupational_fund,
 )
-from ccnl_engine.contribution.results import ContributionBreakdown
+from italian_payroll_engine.contribution.results import ContributionBreakdown
 
 if TYPE_CHECKING:
-    from ccnl_engine.amount.types import _AmountsInput
+    from italian_payroll_engine.amount.types import _AmountsInput
 
 
 @pytest.mark.parametrize(

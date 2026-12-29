@@ -9,12 +9,12 @@ from typing import Any, cast
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.sickness.comporto.disability import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.sickness.comporto.disability import (
     DisabilityBand,
     DisabilityExtension,
 )
-from ccnl_engine.sickness.issue.handlers import _certificate_unstated
+from italian_payroll_engine.sickness.issue.handlers import _certificate_unstated
 
 _FROM = date(2026, 12, 4)
 _RATE = Decimal("0.80")

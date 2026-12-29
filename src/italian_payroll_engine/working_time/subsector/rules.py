@@ -19,24 +19,27 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.ladder.rules import levels_for
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.working_time.overlap import rules as overlap
-from ccnl_engine.working_time.subsector.bands import band_applies, stated_subsector
-from ccnl_engine.working_time.subsector.own.rules import (
+from italian_payroll_engine.compensation.ladder.rules import levels_for
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.working_time.overlap import rules as overlap
+from italian_payroll_engine.working_time.subsector.bands import (
+    band_applies,
+    stated_subsector,
+)
+from italian_payroll_engine.working_time.subsector.own.rules import (
     own_levels,
     own_parameters,
     own_work_rules,
 )
-from ccnl_engine.working_time.subsector.validators import check_subsector
+from italian_payroll_engine.working_time.subsector.validators import check_subsector
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.coverage.models import CCNLWorkRules
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.working_time.models import OvertimeBand
-    from ccnl_engine.working_time.supplement.models import SupplementBand
+    from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.working_time.models import OvertimeBand
+    from italian_payroll_engine.working_time.supplement.models import SupplementBand
 
 __all__ = ["subsectors_of", "with_subsector"]
 
@@ -115,7 +118,7 @@ def with_subsector(
         subsector: ``EmployerProfile.subsector``.
         category: Category of the worker, ``None`` when not known: no band
             for some categories then stays, and the run asks for the category
-            (:mod:`~ccnl_engine.working_time.category.services`).
+            (:mod:`~italian_payroll_engine.working_time.category.services`).
         level_code: ``Employment.level_code``, checked against the
             sub-sectors its level exists in; ``None`` skips the check.
 

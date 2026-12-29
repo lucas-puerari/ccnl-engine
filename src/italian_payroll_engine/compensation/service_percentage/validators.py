@@ -8,20 +8,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.service_percentage.policies import (
+from italian_payroll_engine.compensation.service_percentage.policies import (
     PERCENTAGE_FACT,
     PercentageBasis,
     service_percentage,
 )
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
+from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["BELOW_TABLE", "INDEMNITY_ON_TABLE", "service_percentage_issues"]
 

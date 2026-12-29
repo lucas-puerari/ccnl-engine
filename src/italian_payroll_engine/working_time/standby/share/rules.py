@@ -4,17 +4,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.working_time.standby.inputs import StandbyKind
+from italian_payroll_engine.agreement.validity.rules import rule_scope
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.working_time.standby.inputs import StandbyKind
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
-    from ccnl_engine.working_time.standby.inputs import StandbyEvent
-    from ccnl_engine.working_time.standby.share.models import StandbyHourShares
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.working_time.standby.inputs import StandbyEvent
+    from italian_payroll_engine.working_time.standby.share.models import (
+        StandbyHourShares,
+    )
 
 __all__ = ["share_pay"]
 

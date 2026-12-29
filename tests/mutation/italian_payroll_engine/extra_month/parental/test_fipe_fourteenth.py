@@ -21,21 +21,21 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     MaternityLeaveEvent,
     ParentalLeaveEvent,
     ParentalLeaveTaken,
     WorkEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     SeniorityFact,
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.year.competence.services import calculate_competence_year
-from tests.unit.ccnl_engine.builders import year_plan
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.year.competence.services import calculate_competence_year
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 _HIRED = date(2024, 1, 1)
 _TAKEN = ParentalLeaveTaken(0, 0, 0)

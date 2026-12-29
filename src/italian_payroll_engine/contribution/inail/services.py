@@ -18,7 +18,7 @@ run takes a final ``inail_in_domestic_contribution`` decision whatever the
 employer states.  Otherwise three cases follow:
 
 - a rate, stated or set by the sector: the premium is accrued;
-- :attr:`~ccnl_engine.contribution.inail.types.InailCoverage.NOT_APPLICABLE`
+- :attr:`~italian_payroll_engine.contribution.inail.types.InailCoverage.NOT_APPLICABLE`
   stated by the employer, which prevails over a sector rate: no premium,
   and a final ``inail_not_applicable`` decision rules the capability out;
 - neither: no premium, and a ``missing_fact`` ``inail_rate`` issue that
@@ -32,27 +32,27 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.inail.types import (
+from italian_payroll_engine.contribution.inail.types import (
     INAIL_IN_DOMESTIC_CONTRIBUTION,
     INAIL_NOT_APPLICABLE,
     InailCoverage,
 )
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.limitation.types import ResultTotal
-from ccnl_engine.pay_item.models import EmployerContributionItem
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import _make_entry, _require_resolution
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.limitation.types import ResultTotal
+from italian_payroll_engine.pay_item.models import EmployerContributionItem
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import _make_entry, _require_resolution
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.coverage.models import CCNLWorkRules
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["INAIL", "INAIL_RATE_UNKNOWN", "InailPremium", "inail_premium"]
 

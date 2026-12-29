@@ -15,8 +15,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.working_time.subsector.rules import with_subsector
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
 
 _CCNL = load_ccnl("commercio-confcommercio")
 _DAY = date(2026, 6, 7)

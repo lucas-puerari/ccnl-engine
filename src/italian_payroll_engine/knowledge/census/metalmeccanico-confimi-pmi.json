@@ -71,7 +71,7 @@
         "section": "Art. 30"
       },
       "discriminant": "four_weeks_seniority",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.leave_rules.default_annual_days",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.leave_rules.default_annual_days",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -236,7 +236,7 @@
         "section": "Art. 9 - Apprendistato"
       },
       "discriminant": "apprentice_periods",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#parameters.hourly_divisor",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#parameters.hourly_divisor",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -386,11 +386,11 @@
         "section": "Allegato 9 - Art. 10"
       },
       "discriminant": "hourly_divisor_173",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#parameters.hourly_divisor",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#parameters.hourly_divisor",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_c_2.py::TestLoadMetalmeccanicoConfimiPmi::test_metalmeccanico_confimi_pmi_hourly_divisor"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_c_2.py::TestLoadMetalmeccanicoConfimiPmi::test_metalmeccanico_confimi_pmi_hourly_divisor"
       ],
       "remediation": "173 equals the quoted divisor; exact CCNL-specific pytest node collected (not executed)."
     },
@@ -448,11 +448,11 @@
         "section": "Art. 36"
       },
       "discriminant": "level_5_june_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=5].base_salary.periods[valid_from=2026-06-01]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=5].base_salary.periods[valid_from=2026-06-01]",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_c_2.py::TestLoadMetalmeccanicoConfimiPmi::test_metalmeccanico_confimi_pmi_level5_salary_t1"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_c_2.py::TestLoadMetalmeccanicoConfimiPmi::test_metalmeccanico_confimi_pmi_level5_salary_t1"
       ],
       "remediation": "Recheck EUR 2251.35 against the 28 October 2025 agreement."
     },
@@ -480,7 +480,7 @@
         "section": "Accordo 28 ottobre 2025 - Art. 36"
       },
       "discriminant": "levels_2026",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[*].base_salary.periods[valid_from=2026-06-01]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[*].base_salary.periods[valid_from=2026-06-01]",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -495,7 +495,7 @@
         "section": "Minimi tabellari - livelli retributivi mensili"
       },
       "discriminant": "levels_2027_2028",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[*].base_salary.periods[valid_from=2027-06-01,2028-06-01]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[*].base_salary.periods[valid_from=2027-06-01,2028-06-01]",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -1005,7 +1005,7 @@
         "section": "Art. 36"
       },
       "discriminant": "element_8_9_59_39",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=8,8Q,9,9Q].fixed_allowances[ELEMENTO_RETRIBUTIVO]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=8,8Q,9,9Q].fixed_allowances[ELEMENTO_RETRIBUTIVO]",
       "calculation": "fixed_allowances",
       "state": "unverified",
       "scenarios": [],
@@ -1020,7 +1020,7 @@
         "section": "Allegato 9 - Art. 10, norme transitorie"
       },
       "discriminant": "levels_8_9_element_59_39",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=9Q].fixed_allowances[ELEMENTO_RETRIBUTIVO]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=9Q].fixed_allowances[ELEMENTO_RETRIBUTIVO]",
       "calculation": "fixed_allowances",
       "state": "unverified",
       "scenarios": [],
@@ -1035,7 +1035,7 @@
         "section": "Art. 91"
       },
       "discriminant": "quadro_a_b_69_72_49_06",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=9Q,8Q].fixed_allowances[FUNZIONE_QUADRO]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=9Q,8Q].fixed_allowances[FUNZIONE_QUADRO]",
       "calculation": "fixed_allowances",
       "state": "unverified",
       "scenarios": [],
@@ -1174,7 +1174,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_metal_level_passages_text.py::test_confimi[impiegato-2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_metal_level_passages_text.py::test_confimi[impiegato-2]"
       ],
       "remediation": "Recheck the notice after 18 months of the administrative work and its amount, 197.85 a month from June 2026. The caller states the level. The other passages of an operaio have no notice: 3 months from the hire with the certificate of a vocational school, 18 or 9 after vocational courses, 20 for the jobs over more levels and 36 for the others, these two after a month of trial, the last one with a check and a year more: facts the run does not know, and no right by the months alone."
     },
@@ -1352,7 +1352,7 @@
         "section": "Art. 27"
       },
       "discriminant": "divisor_173",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#parameters.hourly_divisor",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#parameters.hourly_divisor",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
@@ -1506,8 +1506,8 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[metalmeccanico-confimi-pmi]",
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_holiday_with_a_rest[metalmeccanico-confimi-pmi]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[metalmeccanico-confimi-pmi]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_holiday_with_a_rest[metalmeccanico-confimi-pmi]"
       ],
       "remediation": "Recheck rows f) and m): SUNDAY and NIGHT_SUNDAY are the Sunday with the rest on another day (35%, at night 55%, in shifts 50%); REST_DAY and NIGHT_HOLIDAY the day without it."
     },
@@ -2315,7 +2315,7 @@
         "section": "Art. 37"
       },
       "discriminant": "biennial_by_category_max_5",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#parameters.seniority_increments",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
@@ -2510,7 +2510,7 @@
         "section": "Art. 48"
       },
       "discriminant": "comporto_short_long",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sickness_rules.cumulation.prolonged",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sickness_rules.cumulation.prolonged",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -2555,7 +2555,7 @@
         "section": "Art. 48"
       },
       "discriminant": "hospital_extra_61",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sickness_rules.cumulation.hospital_stay",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sickness_rules.cumulation.hospital_stay",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -2585,7 +2585,7 @@
         "section": "Art. 48"
       },
       "discriminant": "paid_122_153_214_then_80",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sickness_rules.cumulation.bands",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sickness_rules.cumulation.bands",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -2600,7 +2600,7 @@
         "section": "Art. 48"
       },
       "discriminant": "repeated_short_absence_66_50",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sickness_rules.cumulation.short_absences",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sickness_rules.cumulation.short_absences",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -2615,7 +2615,7 @@
         "section": "Art. 48"
       },
       "discriminant": "reset_61_days",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sickness_rules.cumulation.reset_after_days",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sickness_rules.cumulation.reset_after_days",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -2675,7 +2675,7 @@
         "section": "Art. 29"
       },
       "discriminant": "calendar",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sunday_holidays.holidays",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sunday_holidays.holidays",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -2690,7 +2690,7 @@
         "section": "Art. 28"
       },
       "discriminant": "changed_rest_day",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sunday_holidays.on_rest_day",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sunday_holidays.on_rest_day",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -2705,7 +2705,7 @@
         "section": "Art. 29"
       },
       "discriminant": "coincident_sunday_1_26",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sunday_holidays.divisor",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sunday_holidays.divisor",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -2765,7 +2765,7 @@
         "section": "Art. 29 - Festività"
       },
       "discriminant": "san_francesco",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sunday_holidays.holidays",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sunday_holidays.holidays",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -2780,7 +2780,7 @@
         "section": "Art. 29"
       },
       "discriminant": "worked_hourly",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.time_supplements.supplement_bands[code=CONFIMI_FESTIVO]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.time_supplements.supplement_bands[code=CONFIMI_FESTIVO]",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -2799,7 +2799,7 @@
       "calculation": "holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_ordinary_hours_of_a_sunday[metalmeccanico-confimi-pmi]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_ordinary_hours_of_a_sunday[metalmeccanico-confimi-pmi]"
       ],
       "remediation": "Recheck the 10%, the premium alone."
     },
@@ -2902,7 +2902,7 @@
         "section": "Art. 68"
       },
       "discriminant": "category_tenure_table",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.notice.bands",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -2962,7 +2962,7 @@
         "section": "Art. 68"
       },
       "discriminant": "indemnity_month_table",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.notice.bands",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -3277,7 +3277,7 @@
         "section": "Art. 7 - Trasferte"
       },
       "discriminant": "daily_2021",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.travel_allowance.quotas.whole.periods[valid_from=2021-06-01]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.travel_allowance.quotas.whole.periods[valid_from=2021-06-01]",
       "calculation": "travel_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -3292,7 +3292,7 @@
         "section": "Accordo 13 giugno 2024 - Art. 7"
       },
       "discriminant": "daily_2024",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.travel_allowance.quotas.whole.periods[valid_from=2024-06-01]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.travel_allowance.quotas.whole.periods[valid_from=2024-06-01]",
       "calculation": "travel_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -3307,7 +3307,7 @@
         "section": "Accordo 28 ottobre 2025 - Art. 7"
       },
       "discriminant": "daily_2026",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.travel_allowance.quotas.whole.periods[valid_from=2026-06-01]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.travel_allowance.quotas.whole.periods[valid_from=2026-06-01]",
       "calculation": "travel_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -3322,7 +3322,7 @@
         "section": "Art. 7 - Trasferte"
       },
       "discriminant": "exclusion_from_tfr",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.travel_allowance.tfr_base",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.travel_allowance.tfr_base",
       "calculation": "travel_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -3412,7 +3412,7 @@
         "section": "Art. 7 - Trasferte"
       },
       "discriminant": "meals_overnight_eligibility",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.travel_allowance.quotas",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.travel_allowance.quotas",
       "calculation": "travel_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -3787,7 +3787,7 @@
         "section": "Art. 10"
       },
       "discriminant": "category_1_suppressed",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -3802,7 +3802,7 @@
         "section": "Art. 10"
       },
       "discriminant": "category_2_operai_impiegati",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=2]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=2]",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -3817,7 +3817,7 @@
         "section": "Art. 10"
       },
       "discriminant": "category_3_operai_impiegati",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=3]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=3]",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -3832,7 +3832,7 @@
         "section": "Art. 10"
       },
       "discriminant": "category_4_operai_impiegati",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=4]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=4]",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -3847,7 +3847,7 @@
         "section": "Art. 10"
       },
       "discriminant": "category_5_operai_impiegati",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=5]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=5]",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -3862,7 +3862,7 @@
         "section": "Art. 10 - Declaratorie"
       },
       "discriminant": "category_6",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=6]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=6]",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -3877,7 +3877,7 @@
         "section": "Art. 10 - Declaratorie"
       },
       "discriminant": "category_7",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=7]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=7]",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -3892,7 +3892,7 @@
         "section": "Art. 10 - Declaratorie"
       },
       "discriminant": "category_8_quadri",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=8Q]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=8Q]",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -3907,7 +3907,7 @@
         "section": "Art. 10 - Declaratorie"
       },
       "discriminant": "category_9_quadri",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=9Q]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=9Q]",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -3926,7 +3926,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_metal_level_passages_text.py::test_confimi[operaio-2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_metal_level_passages_text.py::test_confimi[operaio-2]"
       ],
       "remediation": "Recheck the notice after 36 months on the assembly lines and its amount, 197.85 a month from June 2026. The caller states the level."
     },
@@ -3984,7 +3984,7 @@
         "section": "Art. 10"
       },
       "discriminant": "operai_impiegati_quadri",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=2,3,4,5,8Q,9Q].description",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#levels[code=2,3,4,5,8Q,9Q].description",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -4104,11 +4104,11 @@
         "section": "Art. 47"
       },
       "discriminant": "first_day_full",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.insured_absence.injury",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.insured_absence.injury",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_confimi"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_full_pay_text.py::test_confimi"
       ],
       "remediation": "Recheck arts. 47 and 48 at the next renewal"
     },
@@ -4121,11 +4121,11 @@
         "section": "Art. 47"
       },
       "discriminant": "net_wage_topup",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.insured_absence.injury",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.insured_absence.injury",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_confimi"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_full_pay_text.py::test_confimi"
       ],
       "remediation": "Recheck arts. 47 and 48 at the next renewal"
     },
@@ -4138,11 +4138,11 @@
         "section": "Art. 47"
       },
       "discriminant": "non_cumulative_insurance",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.insured_absence.injury",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.insured_absence.injury",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_confimi_after_122_days"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_full_pay_text.py::test_confimi_after_122_days"
       ],
       "remediation": "Recheck arts. 47 and 48 at the next renewal"
     }

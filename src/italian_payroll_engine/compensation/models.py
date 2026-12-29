@@ -8,52 +8,61 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.apprenticeship.unsourced import UnsourcedDestination
-from ccnl_engine.compensation.accrual_comparison.models import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.apprenticeship.unsourced import UnsourcedDestination
+from italian_payroll_engine.compensation.accrual_comparison.models import (
     AccrualComparison as AccrualComparison,  # noqa: PLC0414
 )
-from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
-from ccnl_engine.compensation.allowance.models import Allowance as Allowance  # noqa: PLC0414
-from ccnl_engine.compensation.cohort.models import ClassTable, CohortSalary
-from ccnl_engine.compensation.entry.models import (
+from italian_payroll_engine.compensation.accrual_rule.models import (
+    ExtraMonthAccrualRule,
+)
+from italian_payroll_engine.compensation.allowance.models import Allowance as Allowance  # noqa: PLC0414
+from italian_payroll_engine.compensation.cohort.models import ClassTable, CohortSalary
+from italian_payroll_engine.compensation.entry.models import (
     LevelPassage,
     RoleTransition,
     TransitionHireBand,
 )
-from ccnl_engine.compensation.equalisation.models import EqualisationElement
-from ccnl_engine.compensation.fixed_term.models import FixedTermPay
-from ccnl_engine.compensation.hardship.models import HardshipAllowances
-from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
-from ccnl_engine.compensation.home_work.models import HomeWorkRules
-from ccnl_engine.compensation.hourly.models import HourlyPay
-from ccnl_engine.compensation.intermittent.models import IntermittentPay
-from ccnl_engine.compensation.loyalty.models import LoyaltyPremium
-from ccnl_engine.compensation.payment_day.models import AccrualYear, PaymentDay
-from ccnl_engine.compensation.presence.models import DailyPresenceAllowance
-from ccnl_engine.compensation.provincial_pay.models import ProvincialPay
-from ccnl_engine.compensation.renewal_minimum.models import RenewalAgreement
-from ccnl_engine.compensation.season_end.models import SeasonEndBonus
-from ccnl_engine.compensation.seasonal.models import SeasonalSupplement
-from ccnl_engine.compensation.service_percentage.models import ServicePercentage
-from ccnl_engine.compensation.task.models import TaskAllowances
-from ccnl_engine.compensation.una_tantum.models import UnaTantum
-from ccnl_engine.compensation.welfare.models import WelfareCredit
-from ccnl_engine.contribution.fpls.models import FplsDiscontinuousWorkers
-from ccnl_engine.contribution.occupational_fund.models import OccupationalFund
-from ccnl_engine.contribution.special_fund.models import SpecialPensionFund
-from ccnl_engine.employer.option.models import EmployerOption, check_declared
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.extra_month.offset.models import FourteenthPriorExtraOffset
-from ccnl_engine.extra_month.parental.models import ParentalLeaveAccrual
-from ccnl_engine.fund.assistance.models import AssistanceContribution
-from ccnl_engine.fund.health.models import ContractualFund, check_share
-from ccnl_engine.fund.models import ContractualFundContribution, EmployerFund
-from ccnl_engine.fund.solidarity.models import SolidarityFund
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.seniority.models import SeniorityIncrements
-from ccnl_engine.territorial.condition.models import TerritorialCondition
-from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
+from italian_payroll_engine.compensation.equalisation.models import EqualisationElement
+from italian_payroll_engine.compensation.fixed_term.models import FixedTermPay
+from italian_payroll_engine.compensation.hardship.models import HardshipAllowances
+from italian_payroll_engine.compensation.holiday_bonus.models import HolidayBonus
+from italian_payroll_engine.compensation.home_work.models import HomeWorkRules
+from italian_payroll_engine.compensation.hourly.models import HourlyPay
+from italian_payroll_engine.compensation.intermittent.models import IntermittentPay
+from italian_payroll_engine.compensation.loyalty.models import LoyaltyPremium
+from italian_payroll_engine.compensation.payment_day.models import (
+    AccrualYear,
+    PaymentDay,
+)
+from italian_payroll_engine.compensation.presence.models import DailyPresenceAllowance
+from italian_payroll_engine.compensation.provincial_pay.models import ProvincialPay
+from italian_payroll_engine.compensation.renewal_minimum.models import RenewalAgreement
+from italian_payroll_engine.compensation.season_end.models import SeasonEndBonus
+from italian_payroll_engine.compensation.seasonal.models import SeasonalSupplement
+from italian_payroll_engine.compensation.service_percentage.models import (
+    ServicePercentage,
+)
+from italian_payroll_engine.compensation.task.models import TaskAllowances
+from italian_payroll_engine.compensation.una_tantum.models import UnaTantum
+from italian_payroll_engine.compensation.welfare.models import WelfareCredit
+from italian_payroll_engine.contribution.fpls.models import FplsDiscontinuousWorkers
+from italian_payroll_engine.contribution.occupational_fund.models import (
+    OccupationalFund,
+)
+from italian_payroll_engine.contribution.special_fund.models import SpecialPensionFund
+from italian_payroll_engine.employer.option.models import EmployerOption, check_declared
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.extra_month.offset.models import FourteenthPriorExtraOffset
+from italian_payroll_engine.extra_month.parental.models import ParentalLeaveAccrual
+from italian_payroll_engine.fund.assistance.models import AssistanceContribution
+from italian_payroll_engine.fund.health.models import ContractualFund, check_share
+from italian_payroll_engine.fund.models import ContractualFundContribution, EmployerFund
+from italian_payroll_engine.fund.solidarity.models import SolidarityFund
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.seniority.models import SeniorityIncrements
+from italian_payroll_engine.territorial.condition.models import TerritorialCondition
+from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
 
 class RaccordoElement(BaseModel):
@@ -247,7 +256,8 @@ class Level(BaseModel):
             of the entry promotion by category, and those of a sub-sector.
         transition_service_months: Entry promotion after these months of
             effective service from the hire date, pushed later by the days
-            not of effective service (:mod:`~ccnl_engine.compensation.entry.service`).
+            not of effective service
+            (:mod:`~italian_payroll_engine.compensation.entry.service`).
         passages: Passages to a higher level the run notices and does not apply.
         role_transitions: Mandatory promotions of explicitly stated jobs.
         fixed_allowances, category, category_open_in: Fixed allowances and optional

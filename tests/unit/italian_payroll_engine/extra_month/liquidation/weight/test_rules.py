@@ -5,9 +5,12 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.extra_month.liquidation.weight.rules import hours_scale
-from ccnl_engine.extra_month.models import ExtraMonthAccrual
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind, ExtraMonthSchedule
+from italian_payroll_engine.extra_month.liquidation.weight.rules import hours_scale
+from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.schedule.models import (
+    ExtraMonthKind,
+    ExtraMonthSchedule,
+)
 
 _SCHEDULE = ExtraMonthSchedule(
     kind=ExtraMonthKind.THIRTEENTH,

@@ -1,7 +1,7 @@
 """Surtax stage: addizionale regionale e comunale, with the decision taken.
 
 Each jurisdiction the caller supplies yields one
-:class:`~ccnl_engine.decision.models.CalculationDecision`.  The
+:class:`~italian_payroll_engine.decision.models.CalculationDecision`.  The
 surtax of the year is determined only by its conguaglio; any other run
 takes ``determined_at_conguaglio`` (final, amount 0) for a known table and
 ``table_unknown`` for an unknown one.  On the conguaglio:
@@ -28,19 +28,19 @@ takes ``determined_at_conguaglio`` (final, amount 0) for a known table and
   rates of an earlier year (no delibera of the tax year published, or a
   table of advance rates, D.Lgs. 360/1998 art. 1 c. 4), not those of the
   tax year the conguaglio needs; they are applied and a provisional
-  :class:`~ccnl_engine.decision.models.CalculationIssue` names
+  :class:`~italian_payroll_engine.decision.models.CalculationIssue` names
   the rates year;
 - ``specific_exemptions_not_applied`` (provisional): the municipal row
   has exemptions for a category of income only, which the engine does not
   apply; a provisional issue quotes them;
 - ``table_unknown`` (incomplete, amount ``None``): the code is well formed
   but the tax year table has no row for it.  The amount withheld is zero
-  and a :class:`~ccnl_engine.decision.models.CalculationIssue`
+  and a :class:`~italian_payroll_engine.decision.models.CalculationIssue`
   marks the result as not payable.
 
 Decision amounts are the annual surtax of the tax year, computed by its
 conguaglio; how it is withheld is decided by
-:mod:`~ccnl_engine.surtax.rules`.
+:mod:`~italian_payroll_engine.surtax.rules`.
 """
 
 from __future__ import annotations
@@ -49,26 +49,26 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.irpef import rules as _irpef
-from ccnl_engine.surtax.disability.rules import regional_due
-from ccnl_engine.surtax.jurisdiction.provinces import check_domicile
-from ccnl_engine.surtax.jurisdiction.types import region_table_name
-from ccnl_engine.surtax.stage.rates import rates_status
-from ccnl_engine.surtax.table.rules import (
+from italian_payroll_engine.irpef import rules as _irpef
+from italian_payroll_engine.surtax.disability.rules import regional_due
+from italian_payroll_engine.surtax.jurisdiction.provinces import check_domicile
+from italian_payroll_engine.surtax.jurisdiction.types import region_table_name
+from italian_payroll_engine.surtax.stage.rates import rates_status
+from italian_payroll_engine.surtax.table.rules import (
     DEPENDENT_PROVISIONS_ISSUE,
     SPECIFIC_EXEMPTIONS_ISSUE,
     SurtaxTable,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.family.inputs import FamilyComposition
-    from ccnl_engine.surtax.models import SurtaxRules
-    from ccnl_engine.surtax.table.models import ComunaleEntry, RegionaleEntry
+    from italian_payroll_engine.family.inputs import FamilyComposition
+    from italian_payroll_engine.surtax.models import SurtaxRules
+    from italian_payroll_engine.surtax.table.models import ComunaleEntry, RegionaleEntry
 
 __all__ = [
     "MUNICIPAL_SURTAX",

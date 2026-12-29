@@ -7,9 +7,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employment.inputs import Employment, Permanent
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
+from italian_payroll_engine.employment.inputs import Employment, Permanent
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
 
 
 def test_valid_enrolment() -> None:

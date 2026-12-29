@@ -29,18 +29,18 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine import PayrollEngine, PayrollRun, PeriodFacts, PeriodInput
-from ccnl_engine.balance.obligation.models import (
+from italian_payroll_engine import PayrollEngine, PayrollRun, PeriodFacts, PeriodInput
+from italian_payroll_engine.balance.obligation.models import (
     SOMMA_ESENTE_RECOVERY,
     ULTERIORE_RECOVERY,
 )
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     AbsenceEvent,
     BonusEvent,
     OvertimeEvent,
     SicknessEpisode,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     CurrentYearTaxFacts,
     DependentRelationship,
     EmploymentPeriod,
@@ -50,14 +50,14 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WeeklyHours,
 )
-from tests.integration.ccnl_engine.family.builders import declared_dependent
-from tests.knowledge.ccnl_engine.irpef.oracles import net_irpef
-from tests.unit.ccnl_engine.builders import EMPLOYER_50, year_plan
+from tests.integration.italian_payroll_engine.family.builders import declared_dependent
+from tests.knowledge.italian_payroll_engine.irpef.oracles import net_irpef
+from tests.unit.italian_payroll_engine.builders import EMPLOYER_50, year_plan
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.year.results import CompetenceYearResult
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.year.results import CompetenceYearResult
 
 pytestmark = pytest.mark.census("metalmeccanico-federmeccanica")
 

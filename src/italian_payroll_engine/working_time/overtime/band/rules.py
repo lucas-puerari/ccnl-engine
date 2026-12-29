@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     from datetime import date
     from decimal import Decimal
 
-    from ccnl_engine.working_time.models import OvertimeBand
+    from italian_payroll_engine.working_time.models import OvertimeBand
 
 __all__ = ["rate_on"]
 

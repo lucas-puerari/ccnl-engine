@@ -5,17 +5,17 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.results import ContributionComponent
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.contribution.results import ContributionComponent
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.contribution.fpls.models import (
+    from italian_payroll_engine.contribution.fpls.models import (
         FplsDiscontinuousWorkers,
         FplsRules,
     )
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.sector.models import YearRules
 
 __all__ = ["fpls_ivs_base", "solidarity", "with_fpls_discontinuity"]
 

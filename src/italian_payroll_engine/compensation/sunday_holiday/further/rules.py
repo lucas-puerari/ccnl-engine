@@ -17,28 +17,33 @@ from __future__ import annotations
 import datetime as dt
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.month.room.rules import absent_days, suspended_days
-from ccnl_engine.compensation.proration.rules import SUNDAY
-from ccnl_engine.compensation.sunday_holiday.ccnl_days import day_of
-from ccnl_engine.compensation.sunday_holiday.coincidence import PATRON, patron_holiday
-from ccnl_engine.compensation.sunday_holiday.rules import employed, sundays
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.absence.month.room.rules import absent_days, suspended_days
+from italian_payroll_engine.compensation.proration.rules import SUNDAY
+from italian_payroll_engine.compensation.sunday_holiday.ccnl_days import day_of
+from italian_payroll_engine.compensation.sunday_holiday.coincidence import (
+    PATRON,
+    patron_holiday,
+)
+from italian_payroll_engine.compensation.sunday_holiday.rules import employed, sundays
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.employment.rest_day.models import RestDays
-from ccnl_engine.leave.inputs import LeaveTakenEvent
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.working_time.inputs import HolidayWorkEvent
+from italian_payroll_engine.employment.rest_day.models import RestDays
+from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.working_time.inputs import HolidayWorkEvent
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
-    from ccnl_engine.calendar.holiday.models import NationalHolidays
-    from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.calendar.holiday.models import NationalHolidays
+    from italian_payroll_engine.compensation.sunday_holiday.models import (
+        SundayHolidayPay,
+    )
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["FORMER_DAY_PAID", "ferie_dates", "former_day_issue", "further_days"]
 

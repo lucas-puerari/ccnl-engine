@@ -9,8 +9,10 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Iterable
     from datetime import date
 
-    from ccnl_engine.sickness.cumulation.doubling.models import ShortAbsenceDoubling
-    from ccnl_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.cumulation.doubling.models import (
+        ShortAbsenceDoubling,
+    )
+    from italian_payroll_engine.sickness.models import SicknessEpisode
 
 __all__ = ["doubled_window_days"]
 

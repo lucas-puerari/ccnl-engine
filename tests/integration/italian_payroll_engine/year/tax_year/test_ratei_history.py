@@ -16,27 +16,27 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearResult,
     PayrollEngine,
     PeriodResult,
     TaxYearPlan,
     TaxYearResult,
 )
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.inputs import CurrentYearTaxFacts
-from ccnl_engine.run.models import RunKind
-from tests.knowledge.ccnl_engine.builders_configuration import (
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.inputs import CurrentYearTaxFacts
+from italian_payroll_engine.run.models import RunKind
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
     HIRED,
     RESIDENT_ALGHERO,
     commercio_l4,
     year,
 )
-from tests.knowledge.ccnl_engine.paths import reloaded
+from tests.knowledge.italian_payroll_engine.paths import reloaded
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.inputs import Employment
+    from italian_payroll_engine.employment.inputs import Employment
 
 _ENGINE = PayrollEngine.bundled()
 _FULL = WeeklyHours(Decimal(40))

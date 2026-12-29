@@ -15,9 +15,9 @@
       "calculation": "absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_unimatica_insured_leaves_text.py::test_the_absences_take_no_more_than_the_month[whole-month]",
-        "tests/knowledge/ccnl_engine/absence/test_unimatica_insured_leaves_text.py::test_the_absences_take_no_more_than_the_month[one-day-worked]",
-        "tests/knowledge/ccnl_engine/absence/test_unimatica_insured_leaves_text.py::test_the_absences_take_no_more_than_the_month[one-day-absent]"
+        "tests/knowledge/italian_payroll_engine/absence/test_unimatica_insured_leaves_text.py::test_the_absences_take_no_more_than_the_month[whole-month]",
+        "tests/knowledge/italian_payroll_engine/absence/test_unimatica_insured_leaves_text.py::test_the_absences_take_no_more_than_the_month[one-day-worked]",
+        "tests/knowledge/italian_payroll_engine/absence/test_unimatica_insured_leaves_text.py::test_the_absences_take_no_more_than_the_month[one-day-absent]"
       ],
       "remediation": "Recheck 7.8 hours of 169 for a day, no more than the month: READING, no sentence settles a month with a single day worked."
     },
@@ -34,8 +34,8 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_unimatica_year_text.py::test_the_permits_of_a_year[full-time]",
-        "tests/knowledge/ccnl_engine/leave/test_unimatica_year_text.py::test_the_permits_of_a_year[part-time]"
+        "tests/knowledge/italian_payroll_engine/leave/test_unimatica_year_text.py::test_the_permits_of_a_year[full-time]",
+        "tests/knowledge/italian_payroll_engine/leave/test_unimatica_year_text.py::test_the_permits_of_a_year[part-time]"
       ],
       "remediation": "Recheck 32 hours a year, in proportion to the hours of a part-timer; what is left when the employment ends is paid (READING: 'non monetizzati' is of the hours still to take)."
     },
@@ -52,8 +52,8 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_ferie_left_at_the_end_of_the_year[a-week-taken]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_ferie_left_at_the_end_of_the_year[whole-year]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_ferie_left_at_the_end_of_the_year[a-week-taken]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_ferie_left_at_the_end_of_the_year[whole-year]"
       ],
       "remediation": "Recheck 22.5 working days of a five-day week, 27 on six, for 175 hours and 30 minutes; the operai have the same four weeks and a half (print, art. 68)."
     },
@@ -70,8 +70,8 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_ferie_left_at_the_end_of_the_year[a-week-taken]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_ferie_left_at_the_end_of_the_year[whole-year]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_ferie_left_at_the_end_of_the_year[a-week-taken]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_ferie_left_at_the_end_of_the_year[whole-year]"
       ],
       "remediation": "Recheck 22.5 days left at the month over 21.67, 175.5 / 169 of a month."
     },
@@ -88,8 +88,8 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_unimatica_year_text.py::test_the_permits_of_a_year[full-time]",
-        "tests/knowledge/ccnl_engine/leave/test_unimatica_year_text.py::test_the_permits_of_a_year[part-time]"
+        "tests/knowledge/italian_payroll_engine/leave/test_unimatica_year_text.py::test_the_permits_of_a_year[full-time]",
+        "tests/knowledge/italian_payroll_engine/leave/test_unimatica_year_text.py::test_the_permits_of_a_year[part-time]"
       ],
       "remediation": "Recheck 16 hours a year, in proportion to the hours of a part-timer."
     },
@@ -106,7 +106,7 @@
       "calculation": "banked_hours",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[banked-half-of-31]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[banked-half-of-31]"
       ],
       "remediation": "Recheck half of the 31% at once, the hours left out of the pay."
     },
@@ -138,9 +138,9 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_unimatica_apprentices_text.py::test_the_three_periods[36-months]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_unimatica_apprentices_text.py::test_the_three_periods[30-months]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_unimatica_apprentices_text.py::test_the_three_periods[24-months]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_unimatica_apprentices_text.py::test_the_three_periods[36-months]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_unimatica_apprentices_text.py::test_the_three_periods[30-months]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_unimatica_apprentices_text.py::test_the_three_periods[24-months]"
       ],
       "remediation": "Recheck three equal periods of 12, 10 or 8 months."
     },
@@ -157,9 +157,9 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_unimatica_apprentices_text.py::test_the_automatic_path_of_the_technical_area[9-to-8]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_unimatica_apprentices_text.py::test_the_automatic_path_of_the_technical_area[10-to-9]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_unimatica_apprentices_text.py::test_the_levels_after_the_automatic_path"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_unimatica_apprentices_text.py::test_the_automatic_path_of_the_technical_area[9-to-8]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_unimatica_apprentices_text.py::test_the_automatic_path_of_the_technical_area[10-to-9]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_unimatica_apprentices_text.py::test_the_levels_after_the_automatic_path"
       ],
       "remediation": "Recheck 18 months one level below; the six months at level 9 before level 8 are of a worker already hired for good, whose level the caller states."
     },
@@ -176,7 +176,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_unimatica_apprentices_text.py::test_the_three_periods[36-months]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_unimatica_apprentices_text.py::test_the_three_periods[36-months]"
       ],
       "remediation": "Recheck two levels below, one below, then the pay of the destination level."
     },
@@ -193,7 +193,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/seniority/test_unimatica_increments_text.py::test_the_superminimo_kept_in_2001"
+        "tests/knowledge/italian_payroll_engine/seniority/test_unimatica_increments_text.py::test_the_superminimo_kept_in_2001"
       ],
       "remediation": "Closed by the text: only the staff that came from another CCNL. The caller states it as Employment.individual_elements."
     },
@@ -210,17 +210,17 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr[10]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr[1]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr[2]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr[3]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr[4]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr[5]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr[6]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr[7]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr[8]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr[9]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr[Q]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr[10]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr[1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr[2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr[3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr[4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr[5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr[6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr[7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr[8]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr[9]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr[Q]"
       ],
       "remediation": "Recheck the eleven levels at the three dates of the table signed on 14 April 2025, the contingenza of annex 24 and the EDR."
     },
@@ -237,7 +237,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_unimatica_apprentices_text.py::test_a_trainee_has_the_last_level"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_unimatica_apprentices_text.py::test_a_trainee_has_the_last_level"
       ],
       "remediation": "Recheck the pay of the last level, stated as the level."
     },
@@ -254,11 +254,11 @@
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_unimatica_funds_text.py::test_the_bilateral_funds[no-rls]",
-        "tests/knowledge/ccnl_engine/fund/test_unimatica_funds_text.py::test_the_bilateral_funds[rls]",
-        "tests/knowledge/ccnl_engine/fund/test_unimatica_funds_text.py::test_the_bilateral_funds[part-time]",
-        "tests/knowledge/ccnl_engine/fund/test_unimatica_funds_text.py::test_the_bilateral_funds[part-time-rls]",
-        "tests/knowledge/ccnl_engine/fund/test_unimatica_funds_text.py::test_the_bilateral_funds[over-20-hours]"
+        "tests/knowledge/italian_payroll_engine/fund/test_unimatica_funds_text.py::test_the_bilateral_funds[no-rls]",
+        "tests/knowledge/italian_payroll_engine/fund/test_unimatica_funds_text.py::test_the_bilateral_funds[rls]",
+        "tests/knowledge/italian_payroll_engine/fund/test_unimatica_funds_text.py::test_the_bilateral_funds[part-time]",
+        "tests/knowledge/italian_payroll_engine/fund/test_unimatica_funds_text.py::test_the_bilateral_funds[part-time-rls]",
+        "tests/knowledge/italian_payroll_engine/fund/test_unimatica_funds_text.py::test_the_bilateral_funds[over-20-hours]"
       ],
       "remediation": "Recheck 72 a year for each worker, 60 in a firm with its own RLS, 3 less for a part-timer up to 20 hours."
     },
@@ -275,11 +275,11 @@
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_unimatica_funds_text.py::test_the_firm_out_of_the_bilateral_funds[month]",
-        "tests/knowledge/ccnl_engine/fund/test_unimatica_funds_text.py::test_the_firm_out_of_the_bilateral_funds[part-time]",
-        "tests/knowledge/ccnl_engine/fund/test_unimatica_funds_text.py::test_the_firm_out_of_the_bilateral_funds[thirteenth]",
-        "tests/knowledge/ccnl_engine/fund/test_unimatica_funds_text.py::test_the_element_stays_out_of_the_tfr",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_element_of_the_firm_out_of_the_funds_is_in_the_hour[firm-out]"
+        "tests/knowledge/italian_payroll_engine/fund/test_unimatica_funds_text.py::test_the_firm_out_of_the_bilateral_funds[month]",
+        "tests/knowledge/italian_payroll_engine/fund/test_unimatica_funds_text.py::test_the_firm_out_of_the_bilateral_funds[part-time]",
+        "tests/knowledge/italian_payroll_engine/fund/test_unimatica_funds_text.py::test_the_firm_out_of_the_bilateral_funds[thirteenth]",
+        "tests/knowledge/italian_payroll_engine/fund/test_unimatica_funds_text.py::test_the_element_stays_out_of_the_tfr",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_element_of_the_firm_out_of_the_funds_is_in_the_hour[firm-out]"
       ],
       "remediation": "Recheck 25.00 a month for thirteen months from a firm out of the funds, pay in every item but the TFR."
     },
@@ -296,7 +296,7 @@
       "calculation": "disciplinary_fine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_unimatica_general_part_text.py::test_a_fine_stops_at_three_hours"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_unimatica_general_part_text.py::test_a_fine_stops_at_three_hours"
       ],
       "remediation": "Recheck the cap of three hours of pay."
     },
@@ -313,7 +313,7 @@
       "calculation": "fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_unimatica_funds_text.py::test_the_cash_allowance"
+        "tests/knowledge/italian_payroll_engine/fund/test_unimatica_funds_text.py::test_the_cash_allowance"
       ],
       "remediation": "Recheck 7% of the minimo and the contingenza for twelve months, out of the hour and of the thirteenth."
     },
@@ -330,18 +330,18 @@
       "calculation": "flex_benefits",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[february]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[in-probation]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[not-again-in-march]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[part-time]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[gone]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[hired-and-gone]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[probation-over-in-january]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[gone-in-probation]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[gone-in-february]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[gone-after]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[gone-in-probation-in-april]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[gone-in-probation-in-february]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[february]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[in-probation]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[not-again-in-march]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[part-time]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[gone]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[hired-and-gone]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[probation-over-in-january]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[gone-in-probation]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[gone-in-february]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[gone-after]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[gone-in-probation-in-april]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[gone-in-probation-in-february]"
       ],
       "remediation": "Recheck 300 in February until 2027, 258 after, whole for a part time, none in the probation; whole in the month of the end for who leaves in January past the probation."
     },
@@ -358,13 +358,13 @@
       "calculation": "flex_benefits",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[in-probation]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[probation-ends-in-february]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[month-after-the-probation]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[month-the-probation-ends]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[not-again-in-june]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[hired-in-september]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[not-again-in-october]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[in-probation]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[probation-ends-in-february]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[month-after-the-probation]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[month-the-probation-ends]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[not-again-in-june]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[hired-in-september]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[not-again-in-october]"
       ],
       "remediation": "Recheck the whole 300 in the month of the hiring or of the end of the probation, once a year."
     },
@@ -411,7 +411,7 @@
       "calculation": "flexible_hours",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[flexible-10]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[flexible-10]"
       ],
       "remediation": "Recheck the 10% alone on the hours past 39 and up to 48."
     },
@@ -443,8 +443,8 @@
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_unimatica_funds_text.py::test_the_health_fund",
-        "tests/knowledge/ccnl_engine/fund/test_unimatica_funds_text.py::test_the_fixed_terms_of_the_health_fund"
+        "tests/knowledge/italian_payroll_engine/fund/test_unimatica_funds_text.py::test_the_health_fund",
+        "tests/knowledge/italian_payroll_engine/fund/test_unimatica_funds_text.py::test_the_fixed_terms_of_the_health_fund"
       ],
       "remediation": "Recheck 10.00 a month of the firm after the probation, from six months of a fixed term."
     },
@@ -457,12 +457,12 @@
         "section": "Art. 37"
       },
       "discriminant": "temporary",
-      "rule": "src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.higher_duties",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.higher_duties",
       "calculation": "compensation.duties",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_higher_duties_text.py::test_the_difference_from_the_pay_of_the_worker[three-increments]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_higher_duties_text.py::test_five_months_in_a_row_give_the_level[five-months-on-31-march]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_higher_duties_text.py::test_the_difference_from_the_pay_of_the_worker[three-increments]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_higher_duties_text.py::test_five_months_in_a_row_give_the_level[five-months-on-31-march]"
       ],
       "remediation": "Recheck art. 37 (signed text p. 72) at the next renewal: the difference from the pay in fact, the level after five months in a row or more than six in nine. The caller states the periods in Employment.higher_duties and the promotion as a change of level."
     },
@@ -509,7 +509,7 @@
       "calculation": "hourly_divisor",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_6_3.py::TestLoadInformaticaPmiUnimatica::test_informatica_pmi_unimatica_hourly_divisor"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_6_3.py::TestLoadInformaticaPmiUnimatica::test_informatica_pmi_unimatica_hourly_divisor"
       ],
       "remediation": "Bundle parameters.hourly_divisor.periods=169; collected loader test verifies 169."
     },
@@ -556,8 +556,8 @@
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_unimatica_insured_leaves_text.py::test_the_maternity_leave_has_the_whole_pay[first-month]",
-        "tests/knowledge/ccnl_engine/absence/test_unimatica_insured_leaves_text.py::test_the_maternity_leave_has_the_whole_pay[fourth-month]"
+        "tests/knowledge/italian_payroll_engine/absence/test_unimatica_insured_leaves_text.py::test_the_maternity_leave_has_the_whole_pay[first-month]",
+        "tests/knowledge/italian_payroll_engine/absence/test_unimatica_insured_leaves_text.py::test_the_maternity_leave_has_the_whole_pay[fourth-month]"
       ],
       "remediation": "Recheck the whole pay less the INPS indemnity for the whole compulsory leave."
     },
@@ -589,7 +589,7 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_unimatica_mission.py::test_ordinary_night_hours_add_fifty_five_percent"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_ordinary_night_hours_add_fifty_five_percent"
       ],
       "remediation": "Bundle work_rules.time_supplements.supplement_bands.U_NIGHT.rate=0.55; collected hand-oracle test verifies computed amount."
     },
@@ -621,12 +621,12 @@
       "calculation": "on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_work_apart_from_the_normal_hours[remote-15]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_work_apart_from_the_normal_hours[remote-night-27]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_work_apart_from_the_normal_hours[remote-holiday-30]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_work_apart_from_the_normal_hours[on-site-30]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_work_apart_from_the_normal_hours[on-site-night-54]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_work_apart_from_the_normal_hours[on-site-holiday-60]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_work_apart_from_the_normal_hours[remote-15]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_work_apart_from_the_normal_hours[remote-night-27]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_work_apart_from_the_normal_hours[remote-holiday-30]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_work_apart_from_the_normal_hours[on-site-30]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_work_apart_from_the_normal_hours[on-site-night-54]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_work_apart_from_the_normal_hours[on-site-holiday-60]"
       ],
       "remediation": "Recheck the hour with 15, 27 and 30% from remote, 30, 54 and 60% on site, out of the TFR and of every other item."
     },
@@ -643,9 +643,9 @@
       "calculation": "on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_hours_of_standby[workday-7]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_hours_of_standby[holiday-10]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_calls_and_the_standby_stay_out_of_the_tfr"
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_hours_of_standby[workday-7]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_hours_of_standby[holiday-10]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_calls_and_the_standby_stay_out_of_the_tfr"
       ],
       "remediation": "Recheck 7% and 10% of the hour of the month for each hour of standby (READING: the stipendio spettante is the whole month; on the minimo and the contingenza alone 16 hours are 13.62 for 13.95)."
     },
@@ -677,15 +677,15 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[night-shift-staff-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[night-shift-staff-night]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[night-shift-staff-night_holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[not-on-shifts-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[not-on-shifts-night]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[not-on-shifts-night_holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[not-stated-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[not-stated-night]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[not-stated-night_holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[night-shift-staff-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[night-shift-staff-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[night-shift-staff-night_holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[not-on-shifts-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[not-on-shifts-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[not-on-shifts-night_holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[not-stated-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[not-stated-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[not-stated-night_holiday]"
       ],
       "remediation": "Recheck 61% for the staff of a night shift, whom the event states as on shifts; a worker whose shifts are never at night is stated as not on shifts."
     },
@@ -702,15 +702,15 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[night-shift-staff-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[night-shift-staff-night]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[night-shift-staff-night_holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[not-on-shifts-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[not-on-shifts-night]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[not-on-shifts-night_holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[not-stated-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[not-stated-night]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[not-stated-night_holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[night-shift-staff-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[night-shift-staff-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[night-shift-staff-night_holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[not-on-shifts-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[not-on-shifts-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[not-on-shifts-night_holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[not-stated-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[not-stated-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_overtime_of_the_staff_of_a_night_shift[not-stated-night_holiday]"
       ],
       "remediation": "Recheck 61% for the staff of a night shift, whom the event states as on shifts; a worker whose shifts are never at night is stated as not on shifts."
     },
@@ -727,7 +727,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_work_apart_from_the_normal_hours[three-hours-at-night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_work_apart_from_the_normal_hours[three-hours-at-night]"
       ],
       "remediation": "Recheck the 61% of the hours at night apart from the normal ones, three hours paid at least (READING: the premium is on the minimum too)."
     },
@@ -744,7 +744,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_work_apart_from_the_normal_hours[three-hours-at-night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_work_apart_from_the_normal_hours[three-hours-at-night]"
       ],
       "remediation": "Recheck the 61% of the hours at night apart from the normal ones, three hours paid at least (READING: the premium is on the minimum too)."
     },
@@ -761,9 +761,9 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[overtime-31]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_work_apart_from_the_normal_hours[two-hours-at-least]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_work_apart_from_the_normal_hours[five-hours]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[overtime-31]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_work_apart_from_the_normal_hours[two-hours-at-least]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_work_apart_from_the_normal_hours[five-hours]"
       ],
       "remediation": "Recheck 31% by day, two hours paid at least when they are apart from the normal ones."
     },
@@ -780,13 +780,13 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_unimatica_sickness_past_comporto_text.py::test_what_a_year_matures[impiegato]",
-        "tests/knowledge/ccnl_engine/leave/test_unimatica_sickness_past_comporto_text.py::test_what_a_year_matures[operaio]",
-        "tests/knowledge/ccnl_engine/leave/test_unimatica_sickness_past_comporto_text.py::test_what_a_year_matures[operaio-six-days]",
-        "tests/knowledge/ccnl_engine/leave/test_unimatica_sickness_past_comporto_text.py::test_what_a_year_matures[disabled]",
-        "tests/knowledge/ccnl_engine/leave/test_unimatica_sickness_past_comporto_text.py::test_what_a_year_matures[disabled-operaio]",
-        "tests/knowledge/ccnl_engine/leave/test_unimatica_sickness_past_comporto_text.py::test_the_ferie_left_at_the_end[impiegato]",
-        "tests/knowledge/ccnl_engine/leave/test_unimatica_sickness_past_comporto_text.py::test_the_ferie_left_at_the_end[operaio]"
+        "tests/knowledge/italian_payroll_engine/leave/test_unimatica_sickness_past_comporto_text.py::test_what_a_year_matures[impiegato]",
+        "tests/knowledge/italian_payroll_engine/leave/test_unimatica_sickness_past_comporto_text.py::test_what_a_year_matures[operaio]",
+        "tests/knowledge/italian_payroll_engine/leave/test_unimatica_sickness_past_comporto_text.py::test_what_a_year_matures[operaio-six-days]",
+        "tests/knowledge/italian_payroll_engine/leave/test_unimatica_sickness_past_comporto_text.py::test_what_a_year_matures[disabled]",
+        "tests/knowledge/italian_payroll_engine/leave/test_unimatica_sickness_past_comporto_text.py::test_what_a_year_matures[disabled-operaio]",
+        "tests/knowledge/italian_payroll_engine/leave/test_unimatica_sickness_past_comporto_text.py::test_the_ferie_left_at_the_end[impiegato]",
+        "tests/knowledge/italian_payroll_engine/leave/test_unimatica_sickness_past_comporto_text.py::test_the_ferie_left_at_the_end[operaio]"
       ],
       "remediation": "Recheck the ferie of an operaio past the comporto: the four weeks of the law alone (art. 7 Directive 2003/88/EC), 20 days a year of 22.5, 24 of 27 on six days; three months less are 59.57 at level 5. READING: the articles of the impiegati and of the permits have no such limit, so theirs go on. In the 90 days more of a certified disability (renewal of 8 April 2025, p. 7) the ferie above the four weeks and the permits stop for every category. A category not stated goes on accruing and leaves the balance an estimate."
     },
@@ -818,8 +818,8 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_unimatica_general_part_text.py::test_the_study_permits_keep_the_month_whole[right-to-study]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_unimatica_general_part_text.py::test_the_study_permits_keep_the_month_whole[part-time-the-same]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_unimatica_general_part_text.py::test_the_study_permits_keep_the_month_whole[right-to-study]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_unimatica_general_part_text.py::test_the_study_permits_keep_the_month_whole[part-time-the-same]"
       ],
       "remediation": "Recheck 150 paid hours in three years."
     },
@@ -851,8 +851,8 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_unimatica_general_part_text.py::test_the_study_permits_keep_the_month_whole[student]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_unimatica_general_part_text.py::test_the_study_permits_keep_the_month_whole[part-time-student]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_unimatica_general_part_text.py::test_the_study_permits_keep_the_month_whole[student]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_unimatica_general_part_text.py::test_the_study_permits_keep_the_month_whole[part-time-student]"
       ],
       "remediation": "Recheck a paid week a year, 39 hours. The second week, without pay, is an absence the caller states."
     },
@@ -869,8 +869,8 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/seniority/test_unimatica_increments_text.py::test_the_union_permits_keep_the_month_whole[union-officer-fifteen-days]",
-        "tests/knowledge/ccnl_engine/seniority/test_unimatica_increments_text.py::test_the_union_permits_keep_the_month_whole[assembly-five-hours]"
+        "tests/knowledge/italian_payroll_engine/seniority/test_unimatica_increments_text.py::test_the_union_permits_keep_the_month_whole[union-officer-fifteen-days]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_unimatica_increments_text.py::test_the_union_permits_keep_the_month_whole[assembly-five-hours]"
       ],
       "remediation": "Recheck fifteen paid days a year for each union and five paid hours of assembly in firms under 16 employees: the month is paid whole. The permits of the provincial officers are without pay: AbsenceEvent."
     },
@@ -887,7 +887,7 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_elastic_clauses_of_a_part_time[added-22]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_elastic_clauses_of_a_part_time[added-22]"
       ],
       "remediation": "Recheck 22% of the minimo on the hours added."
     },
@@ -904,7 +904,7 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_elastic_clauses_of_a_part_time[moved-10]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_elastic_clauses_of_a_part_time[moved-10]"
       ],
       "remediation": "Recheck 10% of the minimo on the hours moved."
     },
@@ -921,8 +921,8 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_supplementary_hours_of_a_part_time[within-the-share]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_supplementary_hours_of_a_part_time[past-the-share]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_supplementary_hours_of_a_part_time[within-the-share]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_supplementary_hours_of_a_part_time[past-the-share]"
       ],
       "remediation": "Recheck 30% on the hours past 30% of the hours of the year, 22% within it (READING: the article names no premium for those; 15% by law without one)."
     },
@@ -939,7 +939,7 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_unimatica_year_text.py::test_a_part_time_has_its_share_of_the_month"
+        "tests/knowledge/italian_payroll_engine/leave/test_unimatica_year_text.py::test_a_part_time_has_its_share_of_the_month"
       ],
       "remediation": "Recheck the month in proportion to the hours."
     },
@@ -956,8 +956,8 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_elastic_clauses_of_a_part_time[moved-20]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_elastic_clauses_of_a_part_time[added-32]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_elastic_clauses_of_a_part_time[moved-20]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_elastic_clauses_of_a_part_time[added-32]"
       ],
       "remediation": "Recheck ten points more under five working days of notice (READING: added, not in place of the 10 and 22%)."
     },
@@ -974,8 +974,8 @@
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_unimatica_funds_text.py::test_the_pension_fund",
-        "tests/knowledge/ccnl_engine/fund/test_unimatica_funds_text.py::test_the_enrolment_fee_of_the_pension_fund"
+        "tests/knowledge/italian_payroll_engine/fund/test_unimatica_funds_text.py::test_the_pension_fund",
+        "tests/knowledge/italian_payroll_engine/fund/test_unimatica_funds_text.py::test_the_enrolment_fee_of_the_pension_fund"
       ],
       "remediation": "Recheck 1.2% each on the pay of the TFR, and the 5.68 each at the enrolment. The yearly quota of the fund, 0.09% at most of each side, is a cost of the fund taken from the contributions."
     },
@@ -1007,8 +1007,8 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_unimatica_apprentices_text.py::test_the_scatti_run_from_the_permanent_hire[two-years]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_unimatica_apprentices_text.py::test_the_scatti_run_from_the_permanent_hire[a-day-less]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_unimatica_apprentices_text.py::test_the_scatti_run_from_the_permanent_hire[two-years]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_unimatica_apprentices_text.py::test_the_scatti_run_from_the_permanent_hire[a-day-less]"
       ],
       "remediation": "Recheck the two years counted from the permanent hire."
     },
@@ -1025,8 +1025,8 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/seniority/test_unimatica_increments_text.py::test_an_increment_for_each_biennium_and_five_at_most[5-13.43]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_scatti[the-month-after]"
+        "tests/knowledge/italian_payroll_engine/seniority/test_unimatica_increments_text.py::test_an_increment_for_each_biennium_and_five_at_most[5-13.43]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_scatti[the-month-after]"
       ],
       "remediation": "Recheck five biennial increments, 13.43 each at level 5, from the first of the month after the biennium."
     },
@@ -1058,8 +1058,8 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/seniority/test_unimatica_increments_text.py::test_a_change_from_level_10_to_9[promoted]",
-        "tests/knowledge/ccnl_engine/seniority/test_unimatica_increments_text.py::test_a_change_from_level_10_to_9[automatic]"
+        "tests/knowledge/italian_payroll_engine/seniority/test_unimatica_increments_text.py::test_a_change_from_level_10_to_9[promoted]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_unimatica_increments_text.py::test_a_change_from_level_10_to_9[automatic]"
       ],
       "remediation": "Recheck that a promotion reprices the matured increments and an automatic passage does not: the caller states these as SeniorityFact.earned."
     },
@@ -1076,8 +1076,8 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/seniority/test_unimatica_increments_text.py::test_the_increments_kept_in_2001[five]",
-        "tests/knowledge/ccnl_engine/seniority/test_unimatica_increments_text.py::test_the_increments_kept_in_2001[six]"
+        "tests/knowledge/italian_payroll_engine/seniority/test_unimatica_increments_text.py::test_the_increments_kept_in_2001[five]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_unimatica_increments_text.py::test_the_increments_kept_in_2001[six]"
       ],
       "remediation": "Closed by the text: only the staff that came from another CCNL, whose increments all matured by 2012. The caller states them as SeniorityFact.earned."
     },
@@ -1094,29 +1094,29 @@
       "calculation": "shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_thirteenth_holds_the_average_of_the_year[impiegato]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_thirteenth_holds_the_average_of_the_year[operaio]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_end_of_the_employment_pays_the_twelfths",
-        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_an_absence_is_paid_on_the_average[sickness-impiegato]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_an_absence_is_paid_on_the_average[sickness-operaio]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_an_absence_is_paid_on_the_average[injury-impiegato]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_an_absence_is_paid_on_the_average[injury-operaio]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_an_absence_is_paid_on_the_average[maternity-impiegato]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_an_absence_is_paid_on_the_average[maternity-operaio]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_days_away_enter_the_tfr_base_once[sickness-impiegato]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_days_away_enter_the_tfr_base_once[sickness-operaio]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_days_away_enter_the_tfr_base_once[injury-impiegato]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_days_away_enter_the_tfr_base_once[injury-operaio]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_days_away_enter_the_tfr_base_once[maternity-impiegato]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_days_away_enter_the_tfr_base_once[maternity-operaio]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_days_away_enter_the_tfr_base_once[paternity-impiegato]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_days_away_enter_the_tfr_base_once[paternity-operaio]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_days_away_enter_the_tfr_base_once[violence-impiegato]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_days_away_enter_the_tfr_base_once[violence-operaio]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_notice_holds_the_average[impiegato-3732.35-310.96]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_notice_holds_the_average[operaio-1148.42-95.68]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_residual_leave_holds_the_average",
-        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_a_holiday_on_a_sunday_holds_the_average"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_thirteenth_holds_the_average_of_the_year[impiegato]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_thirteenth_holds_the_average_of_the_year[operaio]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_end_of_the_employment_pays_the_twelfths",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_an_absence_is_paid_on_the_average[sickness-impiegato]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_an_absence_is_paid_on_the_average[sickness-operaio]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_an_absence_is_paid_on_the_average[injury-impiegato]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_an_absence_is_paid_on_the_average[injury-operaio]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_an_absence_is_paid_on_the_average[maternity-impiegato]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_an_absence_is_paid_on_the_average[maternity-operaio]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_days_away_enter_the_tfr_base_once[sickness-impiegato]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_days_away_enter_the_tfr_base_once[sickness-operaio]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_days_away_enter_the_tfr_base_once[injury-impiegato]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_days_away_enter_the_tfr_base_once[injury-operaio]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_days_away_enter_the_tfr_base_once[maternity-impiegato]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_days_away_enter_the_tfr_base_once[maternity-operaio]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_days_away_enter_the_tfr_base_once[paternity-impiegato]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_days_away_enter_the_tfr_base_once[paternity-operaio]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_days_away_enter_the_tfr_base_once[violence-impiegato]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_days_away_enter_the_tfr_base_once[violence-operaio]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_notice_holds_the_average[impiegato-3732.35-310.96]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_notice_holds_the_average[operaio-1148.42-95.68]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_residual_leave_holds_the_average",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_a_holiday_on_a_sunday_holds_the_average"
       ],
       "remediation": "Recheck the average stated in PeriodFacts.shift_premium_average: the premiums a month of the shifts not occasional. Eight night shifts a month are 191.36 at level 5, whole in a thirteenth of twelve months, 95.68 in six twelfths at the end, whole in a month of sickness or notice, 7.36 in a holiday on a Sunday. In the ferie taken the premiums are paid as if at work: the caller states the shift hours of those days. READING, the more favourable one: art. 115 has the premiums in the 'normale retribuzione' on which those institutes are paid, and art. 114 says how to count them in two of the institutes, not that there are no others."
     },
@@ -1133,8 +1133,8 @@
       "calculation": "shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[day-shift-6]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[night-shift-24]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[day-shift-6]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[night-shift-24]"
       ],
       "remediation": "Recheck 6% by day and 24% at night on the hour of the month (READING: the base of the minimo and the contingenza is printed for the graphic sector alone)."
     },
@@ -1151,8 +1151,8 @@
       "calculation": "shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[day-shift-6]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[night-shift-24]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[day-shift-6]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[night-shift-24]"
       ],
       "remediation": "Recheck 6% by day and 24% at night on the hour of the month (READING: the base of the minimo and the contingenza is printed for the graphic sector alone)."
     },
@@ -1169,7 +1169,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_unimatica_sickness_text.py::test_an_apprentice_has_fifteen_months"
+        "tests/knowledge/italian_payroll_engine/sickness/test_unimatica_sickness_text.py::test_an_apprentice_has_fifteen_months"
       ],
       "remediation": "Recheck 456 days of comporto and the whole pay to day 180."
     },
@@ -1186,7 +1186,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_unimatica_sickness_text.py::test_the_days_that_count_set_the_pay[eight-illnesses]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_unimatica_sickness_text.py::test_the_days_that_count_set_the_pay[eight-illnesses]"
       ],
       "remediation": "Recheck the 36 months before each day."
     },
@@ -1203,8 +1203,8 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_unimatica_sickness_text.py::test_the_90_days_of_a_disability[past-the-comporto]",
-        "tests/knowledge/ccnl_engine/sickness/test_unimatica_sickness_text.py::test_the_90_days_of_a_disability[disability]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_unimatica_sickness_text.py::test_the_90_days_of_a_disability[past-the-comporto]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_unimatica_sickness_text.py::test_the_90_days_of_a_disability[disability]"
       ],
       "remediation": "Recheck 90 days more of the job kept, without pay, for a certified disability."
     },
@@ -1221,8 +1221,8 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_unimatica_notice_sickness_text.py::test_the_pay_of_an_illness_of_the_notice[impiegato-past-180-days]",
-        "tests/knowledge/ccnl_engine/sickness/test_unimatica_notice_sickness_text.py::test_the_pay_of_an_illness_of_the_notice[operaio]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_unimatica_notice_sickness_text.py::test_the_pay_of_an_illness_of_the_notice[impiegato-past-180-days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_unimatica_notice_sickness_text.py::test_the_pay_of_an_illness_of_the_notice[operaio]"
       ],
       "remediation": "Recheck the clause on the illness of the notice (signed text p. 77) at the next renewal: the normal pay less what INPS owes. The caller states SicknessEpisode.during_notice."
     },
@@ -1239,9 +1239,9 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_unimatica_sickness_text.py::test_the_days_that_count_set_the_pay[one-long-illness]",
-        "tests/knowledge/ccnl_engine/sickness/test_unimatica_sickness_text.py::test_the_days_that_count_set_the_pay[eight-illnesses]",
-        "tests/knowledge/ccnl_engine/sickness/test_unimatica_sickness_text.py::test_the_days_that_count_set_the_pay[in-hospital]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_unimatica_sickness_text.py::test_the_days_that_count_set_the_pay[one-long-illness]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_unimatica_sickness_text.py::test_the_days_that_count_set_the_pay[eight-illnesses]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_unimatica_sickness_text.py::test_the_days_that_count_set_the_pay[in-hospital]"
       ],
       "remediation": "Recheck 90 days left out of the absences over a month, and the hospital stays."
     },
@@ -1258,7 +1258,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_unimatica_sickness_text.py::test_a_fixed_term_keeps_the_job_a_quarter_of_the_contract"
+        "tests/knowledge/italian_payroll_engine/sickness/test_unimatica_sickness_text.py::test_a_fixed_term_keeps_the_job_a_quarter_of_the_contract"
       ],
       "remediation": "Recheck a quarter of the contract, in months of 30 days. The other end of the pay, the day INPS stops, is declared as not read."
     },
@@ -1275,8 +1275,8 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_unimatica_sickness_text.py::test_the_days_that_count_set_the_pay[one-long-illness]",
-        "tests/knowledge/ccnl_engine/sickness/test_unimatica_sickness_text.py::test_the_days_that_count_set_the_pay[eight-illnesses]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_unimatica_sickness_text.py::test_the_days_that_count_set_the_pay[one-long-illness]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_unimatica_sickness_text.py::test_the_days_that_count_set_the_pay[eight-illnesses]"
       ],
       "remediation": "Recheck the whole pay to day 180 counted, then half."
     },
@@ -1293,7 +1293,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_unimatica_sickness_text.py::test_the_days_that_count_set_the_pay[short-absences]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_unimatica_sickness_text.py::test_the_days_that_count_set_the_pay[short-absences]"
       ],
       "remediation": "Recheck that the fifth absence of at most three days in 36 months counts twice."
     },
@@ -1310,8 +1310,8 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_unimatica_vertical_sickness_text.py::test_the_days_agreed_set_the_pay[six-illnesses]",
-        "tests/knowledge/ccnl_engine/sickness/test_unimatica_vertical_sickness_text.py::test_the_days_agreed_set_the_pay[thirteen-illnesses]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_unimatica_vertical_sickness_text.py::test_the_days_agreed_set_the_pay[six-illnesses]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_unimatica_vertical_sickness_text.py::test_the_days_agreed_set_the_pay[thirteen-illnesses]"
       ],
       "remediation": "Recheck the table of art. 27 (signed text p. 26) at the next renewal: it still converts 120 days at a half and fifteen months of comporto, the article has six months and twelve. READING: the half lasts the six months. The caller states the days in Employment.work_pattern. The money of the absence is spread evenly on the weekdays, not on the days agreed: 145.77 where three agreed days of eleven at a half are 135.16."
     },
@@ -1328,14 +1328,14 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_role_is_asked_only_where_the_guards_are[impiegato-night]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_role_is_asked_only_where_the_guards_are[impiegato-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_role_is_asked_only_where_the_guards_are[operaio-of-another-level-night]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_role_is_asked_only_where_the_guards_are[operaio-of-another-level-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_sunday_and_the_night_of_a_guard[another-operaio-night]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_sunday_and_the_night_of_a_guard[another-operaio-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_sunday_and_the_night_of_a_guard[guard-night]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_premiums_text.py::test_the_sunday_and_the_night_of_a_guard[guard-sunday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_role_is_asked_only_where_the_guards_are[impiegato-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_role_is_asked_only_where_the_guards_are[impiegato-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_role_is_asked_only_where_the_guards_are[operaio-of-another-level-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_role_is_asked_only_where_the_guards_are[operaio-of-another-level-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_sunday_and_the_night_of_a_guard[another-operaio-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_sunday_and_the_night_of_a_guard[another-operaio-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_sunday_and_the_night_of_a_guard[guard-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_sunday_and_the_night_of_a_guard[guard-sunday]"
       ],
       "remediation": "Recheck 15% of the role discontinuo among the operai of the levels 7 and 9; the run asks those operai for the role."
     },
@@ -1352,8 +1352,8 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_unimatica_year_text.py::test_the_holidays_on_a_sunday[all-saints-and-4-november-impiegato]",
-        "tests/knowledge/ccnl_engine/leave/test_unimatica_year_text.py::test_the_holidays_on_a_sunday[december-impiegato]"
+        "tests/knowledge/italian_payroll_engine/leave/test_unimatica_year_text.py::test_the_holidays_on_a_sunday[all-saints-and-4-november-impiegato]",
+        "tests/knowledge/italian_payroll_engine/leave/test_unimatica_year_text.py::test_the_holidays_on_a_sunday[december-impiegato]"
       ],
       "remediation": "Recheck a 26th of the month for a holiday on a Sunday."
     },
@@ -1370,8 +1370,8 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_unimatica_year_text.py::test_the_holidays_on_a_sunday[all-saints-and-4-november-operaio]",
-        "tests/knowledge/ccnl_engine/leave/test_unimatica_year_text.py::test_the_holidays_on_a_sunday[december-operaio]"
+        "tests/knowledge/italian_payroll_engine/leave/test_unimatica_year_text.py::test_the_holidays_on_a_sunday[all-saints-and-4-november-operaio]",
+        "tests/knowledge/italian_payroll_engine/leave/test_unimatica_year_text.py::test_the_holidays_on_a_sunday[december-operaio]"
       ],
       "remediation": "Recheck a 26th of the month for a holiday on a Sunday."
     },
@@ -1388,7 +1388,7 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[sunday-55]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[sunday-55]"
       ],
       "remediation": "Recheck 55% on the Sunday hours, in the TFR."
     },
@@ -1405,8 +1405,8 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[sunday-55]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[sunday-with-rest-31]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[sunday-55]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[sunday-with-rest-31]"
       ],
       "remediation": "Recheck 55%, and 31% in the technical area with a day of rest."
     },
@@ -1423,8 +1423,8 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[sunday-with-rest-31]",
-        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_in_the_tfr[sunday-with-rest]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[sunday-with-rest-31]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_in_the_tfr[sunday-with-rest]"
       ],
       "remediation": "Recheck 31% with a day of rest, in the TFR and in no indirect pay (art. 115)."
     },
@@ -1441,14 +1441,14 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_unimatica_notice_text.py::test_a_quadro_has_the_notice_of_the_first_group",
-        "tests/knowledge/ccnl_engine/termination/test_unimatica_notice_text.py::test_the_indemnity_of_an_impiegato_runs_from_the_first_of_the_month",
-        "tests/knowledge/ccnl_engine/termination/test_unimatica_notice_text.py::test_the_notice_of_the_impiegati[group-a-dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_unimatica_notice_text.py::test_the_notice_of_the_impiegati[group-a-resignation]",
-        "tests/knowledge/ccnl_engine/termination/test_unimatica_notice_text.py::test_the_notice_of_the_impiegati[group-b-dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_unimatica_notice_text.py::test_the_notice_of_the_impiegati[group-b-resignation]",
-        "tests/knowledge/ccnl_engine/termination/test_unimatica_notice_text.py::test_the_notice_of_the_impiegati[group-c-dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_unimatica_notice_text.py::test_the_notice_of_the_impiegati[group-c-resignation]"
+        "tests/knowledge/italian_payroll_engine/termination/test_unimatica_notice_text.py::test_a_quadro_has_the_notice_of_the_first_group",
+        "tests/knowledge/italian_payroll_engine/termination/test_unimatica_notice_text.py::test_the_indemnity_of_an_impiegato_runs_from_the_first_of_the_month",
+        "tests/knowledge/italian_payroll_engine/termination/test_unimatica_notice_text.py::test_the_notice_of_the_impiegati[group-a-dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_unimatica_notice_text.py::test_the_notice_of_the_impiegati[group-a-resignation]",
+        "tests/knowledge/italian_payroll_engine/termination/test_unimatica_notice_text.py::test_the_notice_of_the_impiegati[group-b-dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_unimatica_notice_text.py::test_the_notice_of_the_impiegati[group-b-resignation]",
+        "tests/knowledge/italian_payroll_engine/termination/test_unimatica_notice_text.py::test_the_notice_of_the_impiegati[group-c-dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_unimatica_notice_text.py::test_the_notice_of_the_impiegati[group-c-resignation]"
       ],
       "remediation": "Recheck the three groups by service, from the 1st or the 15th. The third group is 5-6-7-9: an impiegato at 8 or 10, levels of operai in the classification, has its terms as a reading."
     },
@@ -1465,10 +1465,10 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_unimatica_notice_text.py::test_the_resignation_in_the_technical_area[level-2]",
-        "tests/knowledge/ccnl_engine/termination/test_unimatica_notice_text.py::test_the_resignation_in_the_technical_area[level-3]",
-        "tests/knowledge/ccnl_engine/termination/test_unimatica_notice_text.py::test_the_resignation_in_the_technical_area[level-5-general-terms]",
-        "tests/knowledge/ccnl_engine/termination/test_unimatica_notice_text.py::test_the_resignation_in_the_technical_area[quadro]"
+        "tests/knowledge/italian_payroll_engine/termination/test_unimatica_notice_text.py::test_the_resignation_in_the_technical_area[level-2]",
+        "tests/knowledge/italian_payroll_engine/termination/test_unimatica_notice_text.py::test_the_resignation_in_the_technical_area[level-3]",
+        "tests/knowledge/italian_payroll_engine/termination/test_unimatica_notice_text.py::test_the_resignation_in_the_technical_area[level-5-general-terms]",
+        "tests/knowledge/italian_payroll_engine/termination/test_unimatica_notice_text.py::test_the_resignation_in_the_technical_area[quadro]"
       ],
       "remediation": "Recheck the resignation terms of the role area_tecnica. 'Fino al 3° livello' is read as level 3 alone, the reading more favourable to the worker; the other one gives 3 and 3.5 months to the levels 4 to 10 too."
     },
@@ -1485,7 +1485,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_unimatica_notice_text.py::test_the_indemnity_of_an_operaio_is_two_weeks_of_work"
+        "tests/knowledge/italian_payroll_engine/termination/test_unimatica_notice_text.py::test_the_indemnity_of_an_operaio_is_two_weeks_of_work"
       ],
       "remediation": "Recheck two weeks from the Monday after the act, 78 hours of 169."
     },
@@ -1502,7 +1502,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_unimatica_notice_text.py::test_a_training_lengthens_the_resignation[certified-training]"
+        "tests/knowledge/italian_payroll_engine/termination/test_unimatica_notice_text.py::test_a_training_lengthens_the_resignation[certified-training]"
       ],
       "remediation": "Recheck four months more when both trainings hold, role formazione_certificata."
     },
@@ -1519,7 +1519,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_unimatica_notice_text.py::test_a_training_lengthens_the_resignation[training]"
+        "tests/knowledge/italian_payroll_engine/termination/test_unimatica_notice_text.py::test_a_training_lengthens_the_resignation[training]"
       ],
       "remediation": "Recheck the two months more of a resignation after a training given by the firm."
     },
@@ -1536,7 +1536,7 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_unimatica_notice_text.py::test_the_indemnity_of_an_operaio_is_two_weeks_of_work"
+        "tests/knowledge/italian_payroll_engine/termination/test_unimatica_notice_text.py::test_the_indemnity_of_an_operaio_is_two_weeks_of_work"
       ],
       "remediation": "Recheck the indemnity of the impiegati in the TFR base; that of the operai is in it for the graphic sector only."
     },
@@ -1553,9 +1553,9 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_unimatica_year_text.py::test_the_thirteenth[whole-year-impiegato]",
-        "tests/knowledge/ccnl_engine/leave/test_unimatica_year_text.py::test_the_thirteenth[sixteen-days-of-march-impiegato]",
-        "tests/knowledge/ccnl_engine/leave/test_unimatica_year_text.py::test_the_thirteenth[fifteen-days-of-march-impiegato]"
+        "tests/knowledge/italian_payroll_engine/leave/test_unimatica_year_text.py::test_the_thirteenth[whole-year-impiegato]",
+        "tests/knowledge/italian_payroll_engine/leave/test_unimatica_year_text.py::test_the_thirteenth[sixteen-days-of-march-impiegato]",
+        "tests/knowledge/italian_payroll_engine/leave/test_unimatica_year_text.py::test_the_thirteenth[fifteen-days-of-march-impiegato]"
       ],
       "remediation": "Recheck one month, a twelfth for each month and for a part of more than 15 days."
     },
@@ -1572,7 +1572,7 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_unimatica_year_text.py::test_the_thirteenth[whole-year-operaio]"
+        "tests/knowledge/italian_payroll_engine/leave/test_unimatica_year_text.py::test_the_thirteenth[whole-year-operaio]"
       ],
       "remediation": "Recheck one month of the gratifica natalizia."
     },
@@ -1589,8 +1589,8 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_unimatica_year_text.py::test_the_thirteenth[sixteen-days-of-march-operaio]",
-        "tests/knowledge/ccnl_engine/leave/test_unimatica_year_text.py::test_the_thirteenth[fifteen-days-of-march-operaio]"
+        "tests/knowledge/italian_payroll_engine/leave/test_unimatica_year_text.py::test_the_thirteenth[sixteen-days-of-march-operaio]",
+        "tests/knowledge/italian_payroll_engine/leave/test_unimatica_year_text.py::test_the_thirteenth[fifteen-days-of-march-operaio]"
       ],
       "remediation": "Recheck a twelfth for each month and for a part of more than 15 days."
     },
@@ -1607,12 +1607,12 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/extra_month/test_unimatica_sickness_past_comporto_text.py::test_the_months_past_the_comporto_do_not_count[impiegato]",
-        "tests/knowledge/ccnl_engine/extra_month/test_unimatica_sickness_past_comporto_text.py::test_the_months_past_the_comporto_do_not_count[operaio]",
-        "tests/knowledge/ccnl_engine/extra_month/test_unimatica_sickness_past_comporto_text.py::test_a_fixed_term_counts_to_a_quarter_of_the_contract",
-        "tests/knowledge/ccnl_engine/extra_month/test_unimatica_sickness_past_comporto_text.py::test_an_apprentice_counts_fifteen_months",
-        "tests/knowledge/ccnl_engine/extra_month/test_unimatica_sickness_past_comporto_text.py::test_the_year_pays_the_months_within_the_comporto[permanent]",
-        "tests/knowledge/ccnl_engine/extra_month/test_unimatica_sickness_past_comporto_text.py::test_the_year_pays_the_months_within_the_comporto[twelve-months]"
+        "tests/knowledge/italian_payroll_engine/extra_month/test_unimatica_sickness_past_comporto_text.py::test_the_months_past_the_comporto_do_not_count[impiegato]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_unimatica_sickness_past_comporto_text.py::test_the_months_past_the_comporto_do_not_count[operaio]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_unimatica_sickness_past_comporto_text.py::test_a_fixed_term_counts_to_a_quarter_of_the_contract",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_unimatica_sickness_past_comporto_text.py::test_an_apprentice_counts_fifteen_months",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_unimatica_sickness_past_comporto_text.py::test_the_year_pays_the_months_within_the_comporto[permanent]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_unimatica_sickness_past_comporto_text.py::test_the_year_pays_the_months_within_the_comporto[twelve-months]"
       ],
       "remediation": "Recheck that the sick days past the comporto mature no thirteenth: twelve months, fifteen for an apprentice, a quarter of the contract for a fixed term."
     },
@@ -1629,7 +1629,7 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[first-month]"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[first-month]"
       ],
       "remediation": "Recheck 30% of a day of pay, a 26th of the month (a reading: the clause gives no divisor). The caller states only a trip of 150 km or more outside the comune of the firm."
     },
@@ -1646,8 +1646,8 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[habitual]",
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[largest]"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[habitual]",
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[largest]"
       ],
       "remediation": "Recheck 10% when travel is habitual to the job."
     },
@@ -1664,8 +1664,8 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[second-month]",
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[third-month]"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[second-month]",
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[third-month]"
       ],
       "remediation": "Recheck 20% after the first month and 10% after the second."
     },
@@ -1697,8 +1697,8 @@
       "calculation": "union_dues",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_unimatica_general_part_text.py::test_the_union_dues[month]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_unimatica_general_part_text.py::test_the_union_dues[thirteenth]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_unimatica_general_part_text.py::test_the_union_dues[month]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_unimatica_general_part_text.py::test_the_union_dues[thirteenth]"
       ],
       "remediation": "Recheck 1% of the base salary on the twelve months: 20.65 at level 5, 20.55 without the EDR."
     },
@@ -1730,8 +1730,8 @@
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_unimatica_insured_leaves_text.py::test_the_injury_has_the_whole_pay_from_the_day_after[impiegato]",
-        "tests/knowledge/ccnl_engine/absence/test_unimatica_insured_leaves_text.py::test_the_injury_has_the_whole_pay_from_the_day_after[operaio]"
+        "tests/knowledge/italian_payroll_engine/absence/test_unimatica_insured_leaves_text.py::test_the_injury_has_the_whole_pay_from_the_day_after[impiegato]",
+        "tests/knowledge/italian_payroll_engine/absence/test_unimatica_insured_leaves_text.py::test_the_injury_has_the_whole_pay_from_the_day_after[operaio]"
       ],
       "remediation": "Recheck the whole pay from the day after the injury while INAIL pays."
     },
@@ -1748,7 +1748,7 @@
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_unimatica_apprentices_text.py::test_the_injury_of_an_apprentice_has_the_whole_pay"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_unimatica_apprentices_text.py::test_the_injury_of_an_apprentice_has_the_whole_pay"
       ],
       "remediation": "Recheck the whole pay from the day of the injury."
     }

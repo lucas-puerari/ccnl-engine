@@ -9,8 +9,13 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import CompetenceYearPlan, Employment, InvalidInputError, PeriodFacts
-from ccnl_engine.inputs import (
+from italian_payroll_engine import (
+    CompetenceYearPlan,
+    Employment,
+    InvalidInputError,
+    PeriodFacts,
+)
+from italian_payroll_engine.inputs import (
     CalendarOverride,
     CalendarOverrideReason,
     EmploymentPeriod,
@@ -18,20 +23,20 @@ from ccnl_engine.inputs import (
     Permanent,
     WorkCalendar,
 )
-from ccnl_engine.results import BlockerCode, CalculationStatus
-from tests.integration.ccnl_engine.surtax.builders import (
+from italian_payroll_engine.results import BlockerCode, CalculationStatus
+from tests.integration.italian_payroll_engine.surtax.builders import (
     MUNICIPAL_BALANCE_2025,
     REGIONAL_2025,
     opening_with_2025_surtax,
 )
-from tests.knowledge.ccnl_engine.balance.builders import (
+from tests.knowledge.italian_payroll_engine.balance.builders import (
     fresh_tax_year,
 )
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import (
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import (
     COMMERCIO,
     EMPLOYER,
     ENGINE,
@@ -39,8 +44,8 @@ from tests.knowledge.ccnl_engine.support import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine import CompetenceYearResult, PeriodResult
-    from ccnl_engine.results import CalculationDecision
+    from italian_payroll_engine import CompetenceYearResult, PeriodResult
+    from italian_payroll_engine.results import CalculationDecision
 
 _COMMERCIO_4 = Employment(
     ccnl_id=COMMERCIO, level_code="4", contract_type=Permanent(), roles=frozenset()

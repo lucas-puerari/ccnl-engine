@@ -7,7 +7,7 @@ from typing import cast
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -16,18 +16,20 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.services import _resolve_chain
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.entry.transition import transitioned_level
-from ccnl_engine.compensation.option_element.rules import with_option_elements
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.fact.services import level_start_issue
-from ccnl_engine.employment.inputs import Apprentice, Permanent
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.period.context.services import RunContext
-from ccnl_engine.seniority.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.services import _resolve_chain
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.entry.transition import transitioned_level
+from italian_payroll_engine.compensation.option_element.rules import (
+    with_option_elements,
+)
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fact.services import level_start_issue
+from italian_payroll_engine.employment.inputs import Apprentice, Permanent
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.period.context.services import RunContext
+from italian_payroll_engine.seniority.inputs import (
     EarnedIncrements,
     SeniorityFact,
     SenioritySource,

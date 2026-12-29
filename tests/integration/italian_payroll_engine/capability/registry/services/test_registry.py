@@ -11,29 +11,29 @@ from unittest.mock import patch
 
 import pytest
 
-from ccnl_engine.capability.loaders import (
+from italian_payroll_engine.capability.loaders import (
     load_capability_catalog,
 )
-from ccnl_engine.capability.registry.models import (
+from italian_payroll_engine.capability.registry.models import (
     CapabilityApplicability,
     CapabilityCatalog,
     CapabilityEntry,
     CapabilityHandler,
     CapabilityImplementation,
 )
-from ccnl_engine.capability.registry.services import (
+from italian_payroll_engine.capability.registry.services import (
     capability_report,
     registry_errors,
     validate_registry,
 )
-from ccnl_engine.capability.results import CaseFacts
-from ccnl_engine.capability.trace.services import (
+from italian_payroll_engine.capability.results import CaseFacts
+from italian_payroll_engine.capability.trace.services import (
     HANDLERS,
     build_traces,
 )
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.event.registry.handlers import _HANDLER_REGISTRY
-from ccnl_engine.period.decision.override.services import (
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.event.registry.handlers import _HANDLER_REGISTRY
+from italian_payroll_engine.period.decision.override.services import (
     CALLER_SUPPLIED_CAPABILITIES,
 )
 

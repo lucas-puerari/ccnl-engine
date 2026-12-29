@@ -14,21 +14,24 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.event.facade import OvertimeEvent, OvertimeKind
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.event.facade import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.working_time.overtime.limit.models import AnnualLimits
-from ccnl_engine.working_time.overtime.limit.rules import (
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.working_time.overtime.limit.models import AnnualLimits
+from italian_payroll_engine.working_time.overtime.limit.rules import (
     CONSENT_NEEDED,
     ELASTIC_LIMIT_PASSED,
     OVERTIME_LIMIT_PASSED,
@@ -37,7 +40,7 @@ from ccnl_engine.working_time.overtime.limit.rules import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _DAY = date(2026, 3, 10)
 _ELASTIC = OvertimeKind.ELASTIC_INCREASE

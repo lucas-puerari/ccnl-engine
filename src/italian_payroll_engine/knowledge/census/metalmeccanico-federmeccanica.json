@@ -15,19 +15,19 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_first_level_apprentice[integrative-1]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_first_level_apprentice[integrative-2]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_first_level_apprentice[qualification-2]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_first_level_apprentice[qualification-3]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_first_level_apprentice[school-2]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_first_level_apprentice[school-3]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_first_level_apprentice[school-4]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_first_level_apprentice[school-5]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_first_level_apprentice[technical]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_first_level_apprentice[upgrade]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_third_level_apprentice[first-half]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_third_level_apprentice[one-year]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_third_level_apprentice[second-half]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_first_level_apprentice[integrative-1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_first_level_apprentice[integrative-2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_first_level_apprentice[qualification-2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_first_level_apprentice[qualification-3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_first_level_apprentice[school-2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_first_level_apprentice[school-3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_first_level_apprentice[school-4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_first_level_apprentice[school-5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_first_level_apprentice[technical]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_first_level_apprentice[upgrade]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_third_level_apprentice[first-half]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_third_level_apprentice[one-year]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_third_level_apprentice[second-half]"
       ],
       "remediation": "Recheck the table of p. 230 on the page image at the next renewal."
     },
@@ -44,7 +44,7 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_first_level_permits_text.py::test_the_ferie_up_to_sixteen_years"
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_first_level_permits_text.py::test_the_ferie_up_to_sixteen_years"
       ],
       "remediation": "Recheck 30 working days of ferie a year up to 16 years of age, 20 later."
     },
@@ -61,7 +61,7 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_first_level_permits_text.py::test_the_permits_of_a_first_level_apprentice"
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_first_level_permits_text.py::test_the_permits_of_a_first_level_apprentice"
       ],
       "remediation": "Recheck 40 hours of PAR a year for the first-level apprentice."
     },
@@ -78,12 +78,12 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_the_notice_at_the_end_of_the_training[all-worked-impiegato]",
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_the_notice_at_the_end_of_the_training[all-worked-operaio]",
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_the_notice_at_the_end_of_the_training[at-the-term-impiegato]",
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_the_notice_at_the_end_of_the_training[at-the-term-operaio]",
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_the_notice_at_the_end_of_the_training[five-days-worked-impiegato]",
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_the_notice_at_the_end_of_the_training[five-days-worked-operaio]"
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_notice_text.py::test_the_notice_at_the_end_of_the_training[all-worked-impiegato]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_notice_text.py::test_the_notice_at_the_end_of_the_training[all-worked-operaio]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_notice_text.py::test_the_notice_at_the_end_of_the_training[at-the-term-impiegato]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_notice_text.py::test_the_notice_at_the_end_of_the_training[at-the-term-operaio]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_notice_text.py::test_the_notice_at_the_end_of_the_training[five-days-worked-impiegato]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_notice_text.py::test_the_notice_at_the_end_of_the_training[five-days-worked-operaio]"
       ],
       "remediation": "Recheck 15 days from the end of the training (p. 227). The days worked after it are paid at the last percentage of the track only while Apprentice.months_elapsed names the last month of the training."
     },
@@ -100,9 +100,9 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_the_apprentice[first-period]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_the_apprentice[second-period]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_the_apprentice[third-period]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_the_apprentice[first-period]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_the_apprentice[second-period]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_the_apprentice[third-period]"
       ],
       "remediation": "Recheck 85, 90 and 95% of the minimo in the three periods of a 36 month contract. The 30 and 24 month tracks have no test here."
     },
@@ -119,7 +119,7 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_whole_contract_text.py::test_a_prolonged_apprenticeship_keeps_its_last_percentage"
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_whole_contract_text.py::test_a_prolonged_apprenticeship_keeps_its_last_percentage"
       ],
       "remediation": "Recheck 95% in the months an absence of more than thirty days adds. The caller leaves those months out of months_elapsed: the run does not count them."
     },
@@ -136,15 +136,15 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[A1]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[B1]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[B2]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[B3]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[C1]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[C2]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[C3]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[D1]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[D2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[A1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[B1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[B2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[B3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[C1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[C2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[C3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[D1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[D2]"
       ],
       "remediation": "Recheck the minimi of June of 2026 and 2027 of the nine levels; those of June 2028 are in the bundle and have no test."
     },
@@ -176,8 +176,8 @@
       "calculation": "allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_cash_handling_text.py::test_the_cash_handling_allowance",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_cash_handling_text.py::test_a_run_without_the_roles_has_a_notice"
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_cash_handling_text.py::test_the_cash_handling_allowance",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_cash_handling_text.py::test_a_run_without_the_roles_has_a_notice"
       ],
       "remediation": "Recheck 6% of the minimo, in the thirteenth and in the TFR."
     },
@@ -194,7 +194,7 @@
       "calculation": "absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_absence_clauses_text.py::test_a_day_for_the_sickness_of_a_child"
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_absence_clauses_text.py::test_a_day_for_the_sickness_of_a_child"
       ],
       "remediation": "Recheck 80% of the first three days a year of each child up to four years, from 2026. The caller counts the days."
     },
@@ -226,8 +226,8 @@
       "calculation": "personal_withholding",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_whole_contract_text.py::test_a_damage_is_withheld_by_instalments[end]",
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_whole_contract_text.py::test_a_damage_is_withheld_by_instalments[month]"
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_whole_contract_text.py::test_a_damage_is_withheld_by_instalments[end]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_whole_contract_text.py::test_a_damage_is_withheld_by_instalments[month]"
       ],
       "remediation": "Recheck that the instalment stated leaves the gross alone and that the end takes the rest. The caller keeps the instalment within 10% of the pay: the run does not check it."
     },
@@ -244,8 +244,8 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_absence_clauses_text.py::test_the_days_of_a_certified_disability[disabled]",
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_absence_clauses_text.py::test_the_days_of_a_certified_disability[not-disabled]"
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_absence_clauses_text.py::test_the_days_of_a_certified_disability[disabled]",
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_absence_clauses_text.py::test_the_days_of_a_certified_disability[not-disabled]"
       ],
       "remediation": "Recheck 30, 45 or 60 days more from 2026, paid 80%, past the comporto breve or prolungato."
     },
@@ -262,9 +262,9 @@
       "calculation": "disciplinary_fine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_federmeccanica_fine_text.py::test_a_fine_is_withheld_up_to_three_hours_of_the_minimo[no-scatto]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_federmeccanica_fine_text.py::test_a_fine_is_withheld_up_to_three_hours_of_the_minimo[one-scatto]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_federmeccanica_fine_text.py::test_a_fine_within_the_cap_is_whole"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_federmeccanica_fine_text.py::test_a_fine_is_withheld_up_to_three_hours_of_the_minimo[no-scatto]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_federmeccanica_fine_text.py::test_a_fine_is_withheld_up_to_three_hours_of_the_minimo[one-scatto]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_federmeccanica_fine_text.py::test_a_fine_within_the_cap_is_whole"
       ],
       "remediation": "Recheck that a fine is withheld up to three hours of the minimo tabellare, whatever the scatti, and against the minimi of a renewal."
     },
@@ -281,7 +281,7 @@
       "calculation": "absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_whole_contract_text.py::test_the_suspension_as_a_sanction_takes_off_its_pay"
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_whole_contract_text.py::test_the_suspension_as_a_sanction_takes_off_its_pay"
       ],
       "remediation": "Recheck the pay of the hours of the suspension, three days at most: the caller states the hours and their value, the run does not check the three days."
     },
@@ -298,10 +298,10 @@
       "calculation": "special_supplement",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_the_equalising_element_of_june[company-bargaining]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_the_equalising_element_of_june[six-months]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_the_equalising_element_of_june[twelve-days]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_the_equalising_element_of_june[whole-year]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_the_equalising_element_of_june[company-bargaining]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_the_equalising_element_of_june[six-months]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_the_equalising_element_of_june[twelve-days]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_the_equalising_element_of_june[whole-year]"
       ],
       "remediation": "Recheck 485 with the June pay by the months of the year before, out of the TFR base, for a firm without company bargaining. The lower figure of a worker paid above the CCNL has no test here."
     },
@@ -318,10 +318,10 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_fixed_term_text.py::test_from_24_months_the_days_are_whole",
-        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_fixed_term_text.py::test_six_months_of_contract",
-        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_fixed_term_text.py::test_the_length_is_asked",
-        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_fixed_term_text.py::test_twelve_months_of_contract"
+        "tests/knowledge/italian_payroll_engine/sickness/test_federmeccanica_fixed_term_text.py::test_from_24_months_the_days_are_whole",
+        "tests/knowledge/italian_payroll_engine/sickness/test_federmeccanica_fixed_term_text.py::test_six_months_of_contract",
+        "tests/knowledge/italian_payroll_engine/sickness/test_federmeccanica_fixed_term_text.py::test_the_length_is_asked",
+        "tests/knowledge/italian_payroll_engine/sickness/test_federmeccanica_fixed_term_text.py::test_twelve_months_of_contract"
       ],
       "remediation": "Recheck that six months of contract have 31 days of whole pay and 46 of comporto, 69 the prolungato, and that from 24 months the days are whole. Read over 24 months; over 36 the whole pay would last 21 days."
     },
@@ -338,7 +338,7 @@
       "calculation": "absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_absence_clauses_text.py::test_the_fourth_month_of_the_leave"
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_absence_clauses_text.py::test_the_fourth_month_of_the_leave"
       ],
       "remediation": "Recheck that the employer pays whole the 90 working days past the 90 of INPS."
     },
@@ -370,7 +370,7 @@
       "calculation": "contractual_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_metasalute_is_thirteen_euros_a_month"
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_metasalute_is_thirteen_euros_a_month"
       ],
       "remediation": "Recheck 13 a month paid by the employer."
     },
@@ -387,7 +387,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_higher_duties"
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_level_clauses_text.py::test_the_higher_duties"
       ],
       "remediation": "Recheck the difference between the two levels, scatti included. After 60 days, or 4 months for B1, B2, B3 and A1, the worker moves to the higher level, which the caller states."
     },
@@ -404,10 +404,10 @@
       "calculation": "holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_ordinary_night_and_festive_hours[c]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_ordinary_night_and_festive_hours[h-shifts-from-22]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_ordinary_night_and_festive_hours[h]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_ordinary_night_and_festive_hours[i-shifts-from-22]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_ordinary_night_and_festive_hours[c]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_ordinary_night_and_festive_hours[h-shifts-from-22]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_ordinary_night_and_festive_hours[h]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_ordinary_night_and_festive_hours[i-shifts-from-22]"
       ],
       "remediation": "Recheck 50%, 60% at night and 65% on shifts from 22:00, 40% there with the compensatory rest."
     },
@@ -424,9 +424,9 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_hours_account_text.py::test_the_hours_left_are_paid_after_two_years[2024-in-december]",
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_hours_account_text.py::test_the_hours_left_are_paid_after_two_years[2024-in-november]",
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_hours_account_text.py::test_the_hours_left_are_paid_after_two_years[2025-in-december]"
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_hours_account_text.py::test_the_hours_left_are_paid_after_two_years[2024-in-december]",
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_hours_account_text.py::test_the_hours_left_are_paid_after_two_years[2024-in-november]",
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_hours_account_text.py::test_the_hours_left_are_paid_after_two_years[2025-in-december]"
       ],
       "remediation": "Recheck that the permits of a year left after 24 months in the hours account are paid in December: those of 2024 in 2026, ten hours of a C3 with one scatto 129.54. The run needs PeriodFacts.hourly_pay_elements and the balances of the opening state."
     },
@@ -458,9 +458,9 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_whole_contract_text.py::test_the_ferie_of_a_year[fifteen-days]",
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_whole_contract_text.py::test_the_ferie_of_a_year[sixteen-days]",
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_whole_contract_text.py::test_the_ferie_of_a_year[whole-month]"
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_whole_contract_text.py::test_the_ferie_of_a_year[fifteen-days]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_whole_contract_text.py::test_the_ferie_of_a_year[sixteen-days]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_whole_contract_text.py::test_the_ferie_of_a_year[whole-month]"
       ],
       "remediation": "Recheck 20 days of a week of five, a month of more than fifteen days whole, the day and the week more past 10 and 18 years until 2026."
     },
@@ -477,10 +477,10 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_permits_follow_the_week[40]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_permits_follow_the_week[44]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_permits_follow_the_week[48]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_permits_follow_the_week[half-of-48]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_permits_follow_the_week[40]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_permits_follow_the_week[44]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_permits_follow_the_week[48]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_permits_follow_the_week[half-of-48]"
       ],
       "remediation": "Recheck the hours of permits of a week of 44 or 48 hours: 114.4 and 124.8 a year."
     },
@@ -497,11 +497,11 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_permits_by_days_text.py::test_a_leave_out_of_the_seniority_takes_its_days_off",
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_permits_by_days_text.py::test_the_end_pays_the_hours_of_the_days_served",
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_permits_by_days_text.py::test_the_month_served_in_part[ended-15-june]",
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_permits_by_days_text.py::test_the_month_served_in_part[hired-16-june]",
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_permits_by_days_text.py::test_the_month_served_in_part[hired-18-june]"
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_permits_by_days_text.py::test_a_leave_out_of_the_seniority_takes_its_days_off",
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_permits_by_days_text.py::test_the_end_pays_the_hours_of_the_days_served",
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_permits_by_days_text.py::test_the_month_served_in_part[ended-15-june]",
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_permits_by_days_text.py::test_the_month_served_in_part[hired-16-june]",
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_permits_by_days_text.py::test_the_month_served_in_part[hired-18-june]"
       ],
       "remediation": "Recheck the calendar days served over those of the month, on 104 hours a year or 124 in steel. No month rule in the text: the count on the working days is the other reading."
     },
@@ -518,9 +518,9 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_whole_contract_text.py::test_the_permits_of_a_year[all]",
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_whole_contract_text.py::test_the_permits_of_a_year[shifts]",
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_whole_contract_text.py::test_the_permits_of_a_year[steel]"
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_whole_contract_text.py::test_the_permits_of_a_year[all]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_whole_contract_text.py::test_the_permits_of_a_year[shifts]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_whole_contract_text.py::test_the_permits_of_a_year[steel]"
       ],
       "remediation": "Recheck 104 hours a year, 124 in steel, 8 more on fifteen weekly shifts with the night."
     },
@@ -537,19 +537,19 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_extra_ferie_become_permits[eighteen-years]",
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_extra_ferie_become_permits[nine-years]",
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_extra_ferie_become_permits[seventeen-years]",
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_extra_ferie_become_permits[ten-years]",
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_tier_opens_in_the_month_the_service_is_reached[10]",
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_tier_opens_in_the_month_the_service_is_reached[18]",
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_hours_follow_the_sector_and_the_week[48-hours]",
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_hours_follow_the_sector_and_the_week[half-of-48]",
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_hours_follow_the_sector_and_the_week[half-time]",
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_hours_follow_the_sector_and_the_week[steel]",
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_ferie_left_from_2026_are_taken_as_ferie",
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_end_pays_the_permits_in_place_of_the_ferie[2026]",
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_end_pays_the_permits_in_place_of_the_ferie[2027]"
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_extra_ferie_become_permits[eighteen-years]",
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_extra_ferie_become_permits[nine-years]",
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_extra_ferie_become_permits[seventeen-years]",
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_extra_ferie_become_permits[ten-years]",
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_tier_opens_in_the_month_the_service_is_reached[10]",
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_tier_opens_in_the_month_the_service_is_reached[18]",
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_hours_follow_the_sector_and_the_week[48-hours]",
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_hours_follow_the_sector_and_the_week[half-of-48]",
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_hours_follow_the_sector_and_the_week[half-time]",
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_hours_follow_the_sector_and_the_week[steel]",
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_ferie_left_from_2026_are_taken_as_ferie",
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_end_pays_the_permits_in_place_of_the_ferie[2026]",
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_end_pays_the_permits_in_place_of_the_ferie[2027]"
       ],
       "remediation": "Recheck 8 hours a year past 10 years of service and 40 past 18 from 1 January 2027, in place of the extra ferie, which stay as accrued until 31 December 2026."
     },
@@ -566,9 +566,9 @@
       "calculation": "extra_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_the_eight_hours_of_the_steel_rotations[other-sectors]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_the_eight_hours_of_the_steel_rotations[steel-other-hours]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_the_eight_hours_of_the_steel_rotations[steel-rotation]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_the_eight_hours_of_the_steel_rotations[other-sectors]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_the_eight_hours_of_the_steel_rotations[steel-other-hours]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_the_eight_hours_of_the_steel_rotations[steel-rotation]"
       ],
       "remediation": "Recheck the 8 hours of the rotations of 15 or more shifts paid with the thirteenth in the steel sector: 103.63 a year for a C3 with one scatto."
     },
@@ -585,9 +585,9 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_level_passage_text.py::test_the_passages[impiegato-C2]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_level_passage_text.py::test_the_passages[impiegato-D1]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_level_passage_text.py::test_the_passages[operaio-D1]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_level_passage_text.py::test_the_passages[impiegato-C2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_level_passage_text.py::test_the_passages[impiegato-D1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_level_passage_text.py::test_the_passages[operaio-D1]"
       ],
       "remediation": "Recheck the three notices (18, 36 and 24 months) and their amounts, 194.43 and 146.55 a month from June 2026. The caller states the level. The shorter passages of an operaio at D1 rest on facts the run does not know and have no notice of their own: 3 months from the hire with the diploma of a vocational school (point a), 18 months for the jobs over more levels and 9 after vocational courses (point b). For a worker with the diploma kept in service after an apprenticeship the C3 notice says that the training counts for 12 of the 24 months (p. 227), but it comes at 24 months."
     },
@@ -604,8 +604,8 @@
       "calculation": "disability_permits",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_insured_permits_text.py::test_the_marriage_leave_of_an_operaio_costs_the_employer_less",
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_insured_permits_text.py::test_the_marriage_leave_of_an_impiegato_is_the_employer_s"
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_insured_permits_text.py::test_the_marriage_leave_of_an_operaio_costs_the_employer_less",
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_insured_permits_text.py::test_the_marriage_leave_of_an_impiegato_is_the_employer_s"
       ],
       "remediation": "Recheck seven days of an operaio offset, the net pay unchanged; an impiegato paid whole by the employer."
     },
@@ -622,7 +622,7 @@
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_the_month_of_maternity"
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_the_month_of_maternity"
       ],
       "remediation": "Recheck that the firm brings the INPS 80% to the whole gross pay for the five months. The article does not say whether the whole pay is gross or net: taken gross, the more favourable, as the 1,942.26 of INPS bear no contributions."
     },
@@ -639,10 +639,10 @@
       "calculation": "contractual_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/health/test_yearly_quotas.py::test_the_quota_of_metapprendo[april]",
-        "tests/mutation/ccnl_engine/fund/health/test_yearly_quotas.py::test_the_quota_of_metapprendo[hired-in-the-year]",
-        "tests/mutation/ccnl_engine/fund/health/test_yearly_quotas.py::test_the_quota_of_metapprendo[march]",
-        "tests/mutation/ccnl_engine/fund/health/test_yearly_quotas.py::test_the_quota_of_metapprendo[may]"
+        "tests/mutation/italian_payroll_engine/fund/health/test_yearly_quotas.py::test_the_quota_of_metapprendo[april]",
+        "tests/mutation/italian_payroll_engine/fund/health/test_yearly_quotas.py::test_the_quota_of_metapprendo[hired-in-the-year]",
+        "tests/mutation/italian_payroll_engine/fund/health/test_yearly_quotas.py::test_the_quota_of_metapprendo[march]",
+        "tests/mutation/italian_payroll_engine/fund/health/test_yearly_quotas.py::test_the_quota_of_metapprendo[may]"
       ],
       "remediation": "Recheck 1.50 in April, from 2026, for who was in force on 31 December before. The 1.50 of who left before April is not computed."
     },
@@ -659,9 +659,9 @@
       "calculation": "military_recall",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_recall_text.py::test_a_month_of_recall[impiegato]",
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_recall_text.py::test_a_month_of_recall[operaio]",
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_recall_text.py::test_the_days_after_two_months"
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_recall_text.py::test_a_month_of_recall[impiegato]",
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_recall_text.py::test_a_month_of_recall[operaio]",
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_recall_text.py::test_the_days_after_two_months"
       ],
       "remediation": "Recheck the indemnity of L. 653/1940 advanced to every category, no ferie nor thirteenth of the employer, the TFR kept."
     },
@@ -678,15 +678,15 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_month_follows_the_week[40]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_month_follows_the_week[44]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_month_follows_the_week[48]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_month_follows_the_week[half-of-48]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_month_follows_the_week[half-of-40]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_thirteenth_follows_the_week",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_a_holiday_on_sunday_follows_the_week",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_sickness_follows_the_week",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_end_follows_the_week"
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_month_follows_the_week[40]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_month_follows_the_week[44]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_month_follows_the_week[48]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_month_follows_the_week[half-of-48]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_month_follows_the_week[half-of-40]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_thirteenth_follows_the_week",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_a_holiday_on_sunday_follows_the_week",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_sickness_follows_the_week",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_end_follows_the_week"
       ],
       "remediation": "Recheck the reading of point III: a week of 44 or 48 hours is paid x 1.1 or x 1.2 to every discontinuous worker hired for it, and not only to those already hired at 9 and 10 hours a day. The other reading takes 448.21 a month from a C3 of 48 hours with one scatto."
     },
@@ -703,9 +703,9 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_ordinary_night_and_festive_hours[b-from-22]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_ordinary_night_and_festive_hours[b-shifts-from-22]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_ordinary_night_and_festive_hours[b-to-22]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_ordinary_night_and_festive_hours[b-from-22]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_ordinary_night_and_festive_hours[b-shifts-from-22]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_ordinary_night_and_festive_hours[b-to-22]"
       ],
       "remediation": "Recheck 20% to 22:00, 30% after and 25% on shifts, on eight ordinary hours."
     },
@@ -722,7 +722,7 @@
       "calculation": "disability_permits",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_insured_permits_text.py::test_the_medical_permit_is_topped_up_to_the_whole_pay"
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_insured_permits_text.py::test_the_medical_permit_is_topped_up_to_the_whole_pay"
       ],
       "remediation": "Recheck 66.66% of the average daily pay by INPS and the top-up to the whole pay of the hours."
     },
@@ -739,7 +739,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_absence_clauses_text.py::test_the_overtime_put_in_the_bank"
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_absence_clauses_text.py::test_the_overtime_put_in_the_bank"
       ],
       "remediation": "Recheck half of the premium in the month and the hours in the PAR account."
     },
@@ -756,7 +756,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_overtime_table[a-25-then-30]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_overtime_table[a-25-then-30]"
       ],
       "remediation": "Recheck 25% for the first two hours of the day and 30% after, on the pay over 173."
     },
@@ -773,12 +773,12 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_exempt_quota[across-48]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_exempt_quota[past-48]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_exempt_quota[shifts-across-40]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_exempt_quota[shifts-past-40]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_exempt_quota[shifts-up-to-40]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_exempt_quota[up-to-48]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_exempt_quota[across-48]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_exempt_quota[past-48]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_exempt_quota[shifts-across-40]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_exempt_quota[shifts-past-40]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_exempt_quota[shifts-up-to-40]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_exempt_quota[up-to-48]"
       ],
       "remediation": "Recheck 8% more past 40 hours a year on shifts or above 200 employees, 48 otherwise. The caller names the hours of the exempt quota."
     },
@@ -795,9 +795,9 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_overtime_hour_is_the_same[40]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_overtime_hour_is_the_same[44]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_overtime_hour_is_the_same[48]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_overtime_hour_is_the_same[40]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_overtime_hour_is_the_same[44]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_overtime_hour_is_the_same[48]"
       ],
       "remediation": "Recheck that the overtime hour of a week of 44 or 48 hours is that of 40: 16.19 for a C3 with one scatto."
     },
@@ -814,8 +814,8 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_overtime_table[g-50]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_overtime_table[g-shifts-40-then-45]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_overtime_table[g-50]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_overtime_table[g-shifts-40-then-45]"
       ],
       "remediation": "Recheck 50%, and 40% then 45% on shifts."
     },
@@ -832,7 +832,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_overtime_table[saturday-25-then-50]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_overtime_table[saturday-25-then-50]"
       ],
       "remediation": "Recheck 50% past two hours on a Saturday, for a need other than repair and maintenance."
     },
@@ -849,14 +849,14 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_the_overtime_of_a_sunday[day-with-rest]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_the_overtime_of_a_sunday[day-with-rest-shifts]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_the_overtime_of_a_sunday[night-with-rest]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_the_overtime_of_a_sunday[night-with-rest-shifts]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_the_overtime_of_a_sunday[day-without-rest]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_the_overtime_of_a_sunday[on-the-rest-day]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_the_overtime_of_a_sunday[night-without-rest]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_the_overtime_of_a_sunday[night-without-rest-shifts]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_sunday_text.py::test_the_overtime_of_a_sunday[day-with-rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_sunday_text.py::test_the_overtime_of_a_sunday[day-with-rest-shifts]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_sunday_text.py::test_the_overtime_of_a_sunday[night-with-rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_sunday_text.py::test_the_overtime_of_a_sunday[night-with-rest-shifts]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_sunday_text.py::test_the_overtime_of_a_sunday[day-without-rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_sunday_text.py::test_the_overtime_of_a_sunday[on-the-rest-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_sunday_text.py::test_the_overtime_of_a_sunday[night-without-rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_sunday_text.py::test_the_overtime_of_a_sunday[night-without-rest-shifts]"
       ],
       "remediation": "Recheck rows e), f), l) and m): SUNDAY and NIGHT_SUNDAY are the Sunday with the rest on another day (35%, at night 55%, on shifts 50%); HOLIDAY, REST_DAY and NIGHT_HOLIDAY the day without it (55%, at night 75%, on shifts 65%)."
     },
@@ -873,11 +873,11 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_holiday_rest_text.py::test_the_overtime_of_a_holiday_of_the_week[day-with-rest]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_holiday_rest_text.py::test_the_overtime_of_a_holiday_of_the_week[day-without-rest]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_holiday_rest_text.py::test_the_overtime_of_a_holiday_of_the_week[night-with-rest-shifts]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_holiday_rest_text.py::test_the_overtime_of_a_holiday_of_the_week[night-with-rest]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_holiday_rest_text.py::test_the_overtime_of_a_holiday_of_the_week[night-without-rest]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_holiday_rest_text.py::test_the_overtime_of_a_holiday_of_the_week[day-with-rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_holiday_rest_text.py::test_the_overtime_of_a_holiday_of_the_week[day-without-rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_holiday_rest_text.py::test_the_overtime_of_a_holiday_of_the_week[night-with-rest-shifts]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_holiday_rest_text.py::test_the_overtime_of_a_holiday_of_the_week[night-with-rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_holiday_rest_text.py::test_the_overtime_of_a_holiday_of_the_week[night-without-rest]"
       ],
       "remediation": "Recheck that the overtime of a holiday of the week with a compensatory rest has 35%, at night 55% and 50% in shifts."
     },
@@ -894,11 +894,11 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_part_time_hours[across-the-half]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_part_time_hours[added-15]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_part_time_hours[moved-10]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_part_time_hours[past-the-half-20]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_part_time_hours[supplementary-10]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_part_time_hours[across-the-half]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_part_time_hours[added-15]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_part_time_hours[moved-10]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_part_time_hours[past-the-half-20]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_part_time_hours[supplementary-10]"
       ],
       "remediation": "Recheck 10% for the supplementary hours and 20% past the half of the yearly hours; 10% for hours moved and 15% for hours added by an elastic clause."
     },
@@ -915,8 +915,8 @@
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_cometa[enrolled-under-35]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_cometa[two-per-cent]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_cometa[enrolled-under-35]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_cometa[two-per-cent]"
       ],
       "remediation": "Recheck 2% of the firm and 1.2% of the worker on the minimo, 2.2% for who enrolled under 35 after 5 February 2021."
     },
@@ -933,15 +933,15 @@
       "calculation": "sickness, injury, maternity, tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_a_holiday_is_paid_whole_in_the_reduced_band",
-        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_follows_the_rate_of_the_band[metalmeccanico-federmeccanica-207.60]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[injury-month-metalmeccanico-federmeccanica]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[maternity-month-metalmeccanico-federmeccanica]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[maternity-week-metalmeccanico-federmeccanica]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[paternity-metalmeccanico-federmeccanica]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[sickness-month-metalmeccanico-federmeccanica]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[sickness-week-metalmeccanico-federmeccanica]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[violence-metalmeccanico-federmeccanica]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_piecework_absence_text.py::test_a_holiday_is_paid_whole_in_the_reduced_band",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_piecework_absence_text.py::test_the_average_follows_the_rate_of_the_band[metalmeccanico-federmeccanica-207.60]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[injury-month-metalmeccanico-federmeccanica]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[maternity-month-metalmeccanico-federmeccanica]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[maternity-week-metalmeccanico-federmeccanica]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[paternity-metalmeccanico-federmeccanica]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[sickness-month-metalmeccanico-federmeccanica]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[sickness-week-metalmeccanico-federmeccanica]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[violence-metalmeccanico-federmeccanica]"
       ],
       "remediation": "Recheck that the pay of the absences is still what the worker 'avrebbe percepito se avesse lavorato', and the window of the average in the ferie."
     },
@@ -958,7 +958,7 @@
       "calculation": "piecework",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_guaranteed_shares_of_an_average[average]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_guaranteed_shares_of_an_average[average]"
       ],
       "remediation": "Recheck the whole average of the quarter before for the hours of ferie and of work by the hour in a trasferta."
     },
@@ -1005,7 +1005,7 @@
       "calculation": "piecework",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_guaranteed_shares_of_an_average[average]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_guaranteed_shares_of_an_average[average]"
       ],
       "remediation": "Recheck the profit kept by who passes to work by the hour in the same process, with the same conditions and output: the caller states the profit kept for an hour as the average."
     },
@@ -1022,8 +1022,8 @@
       "calculation": "piecework",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_a_long_job_is_settled_at_its_end[minimum]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_a_long_job_is_settled_at_its_end[profit]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_piecework_text.py::test_a_long_job_is_settled_at_its_end[minimum]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_piecework_text.py::test_a_long_job_is_settled_at_its_end[profit]"
       ],
       "remediation": "Recheck the count at the end of the job or at the exit, less the advances of the periods before."
     },
@@ -1040,10 +1040,10 @@
       "calculation": "piecework",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_a_profit_over_the_minimum_is_paid_as_it_is[level-without-a-share]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_a_profit_over_the_minimum_is_paid_as_it_is[reached]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_a_profit_under_the_minimum_is_topped_up",
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_minimum_of_the_month"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_piecework_text.py::test_a_profit_over_the_minimum_is_paid_as_it_is[level-without-a-share]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_piecework_text.py::test_a_profit_over_the_minimum_is_paid_as_it_is[reached]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_piecework_text.py::test_a_profit_under_the_minimum_is_topped_up",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_minimum_of_the_month"
       ],
       "remediation": "Recheck 2,211.43 x 0.97% = 21.45 for a month of a C3, the top-up on part of the hours and the levels without a share."
     },
@@ -1060,8 +1060,8 @@
       "calculation": "overtime, night_work, holiday_work, shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_premiums_of_a_pieceworker[night]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_premiums_of_a_pieceworker[overtime]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_premiums_of_a_pieceworker[night]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_premiums_of_a_pieceworker[overtime]"
       ],
       "remediation": "Recheck the premiums on the hour raised by the minimum share: 12.783 x 0.97% x 25% x 10 = 0.31 for ten hours of daytime overtime of a C3."
     },
@@ -1078,9 +1078,9 @@
       "calculation": "piecework",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_guaranteed_shares_of_an_average[long-settling]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_guaranteed_shares_of_an_average[settling]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_minimum_is_due_while_a_tariff_settles"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_guaranteed_shares_of_an_average[long-settling]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_guaranteed_shares_of_an_average[settling]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_minimum_is_due_while_a_tariff_settles"
       ],
       "remediation": "Recheck 80% of the average of the quarter before, 85% past two months, and the minimum when higher."
     },
@@ -1097,7 +1097,7 @@
       "calculation": "piecework",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_average_of_the_month_before_in_the_thirteenth"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_average_of_the_month_before_in_the_thirteenth"
       ],
       "remediation": "Recheck the average hourly profit of the month before times 173 in the thirteenth."
     },
@@ -1144,9 +1144,9 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/seniority/test_federmeccanica_apprentice_scatti_text.py::test_an_unstated_apprenticeship_is_noticed",
-        "tests/knowledge/ccnl_engine/seniority/test_federmeccanica_apprentice_scatti_text.py::test_the_first_scatto_after_an_apprenticeship[none]",
-        "tests/knowledge/ccnl_engine/seniority/test_federmeccanica_apprentice_scatti_text.py::test_the_first_scatto_after_an_apprenticeship[one-month]"
+        "tests/knowledge/italian_payroll_engine/seniority/test_federmeccanica_apprentice_scatti_text.py::test_an_unstated_apprenticeship_is_noticed",
+        "tests/knowledge/italian_payroll_engine/seniority/test_federmeccanica_apprentice_scatti_text.py::test_the_first_scatto_after_an_apprenticeship[none]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_federmeccanica_apprentice_scatti_text.py::test_the_first_scatto_after_an_apprenticeship[one-month]"
       ],
       "remediation": "Recheck 65% of the apprenticeship in the months of the scatti of a worker kept in service. For the other institutes it counts whole."
     },
@@ -1163,17 +1163,17 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[A1]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[B1]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[B2]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[B3]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[C1]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[C2]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[C3]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[D1]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[D2]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_scatto_runs_from_the_month_after[biennio-month]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_scatto_runs_from_the_month_after[month-after]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[A1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[B1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[B2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[B3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[C1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[C2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[C3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[D1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_minimo_and_the_five_scatti[D2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_scatto_runs_from_the_month_after[biennio-month]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_scatto_runs_from_the_month_after[month-after]"
       ],
       "remediation": "Recheck the amount of each level, five at most, from the month after the biennio."
     },
@@ -1190,14 +1190,14 @@
       "calculation": "severance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_nights_not_stated_as_regular_stay_out[metal]",
-        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[metal-holiday-and-overtime]",
-        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[metal-holiday-overtime]",
-        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[metal-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[metal-month]",
-        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[metal-nights]",
-        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[metal-overtime]",
-        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[metal-supplementary]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_supplement_tfr_texts.py::test_nights_not_stated_as_regular_stay_out[metal]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[metal-holiday-and-overtime]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[metal-holiday-overtime]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[metal-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[metal-month]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[metal-nights]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[metal-overtime]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[metal-supplementary]"
       ],
       "remediation": "Recheck that the work beyond the normal hours stays out and that the premiums on normal hours are in when regular. The other reading of 'onnicomprensiva' takes 19.19 of TFR from a month of regular night shifts of a C3 with one scatto."
     },
@@ -1214,8 +1214,8 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_a_holiday_reaches_the_gross_pay[impiegato]",
-        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_a_holiday_reaches_the_gross_pay[operaio]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_federmeccanica_net_sickness_text.py::test_a_holiday_reaches_the_gross_pay[impiegato]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_federmeccanica_net_sickness_text.py::test_a_holiday_reaches_the_gross_pay[operaio]"
       ],
       "remediation": "Art. 9 does not say net: read as the gross pay of the day (C3 operaio with one scatto, Easter Monday 2026: 5.88 more than on the net reading). Recheck at the next renewal."
     },
@@ -1232,10 +1232,10 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_a_long_stay_in_hospital_is_paid_in_full[impiegato-home]",
-        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_a_long_stay_in_hospital_is_paid_in_full[impiegato-hospital]",
-        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_a_long_stay_in_hospital_is_paid_in_full[operaio-home]",
-        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_a_long_stay_in_hospital_is_paid_in_full[operaio-hospital]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_federmeccanica_net_sickness_text.py::test_a_long_stay_in_hospital_is_paid_in_full[impiegato-home]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_federmeccanica_net_sickness_text.py::test_a_long_stay_in_hospital_is_paid_in_full[impiegato-hospital]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_federmeccanica_net_sickness_text.py::test_a_long_stay_in_hospital_is_paid_in_full[operaio-home]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_federmeccanica_net_sickness_text.py::test_a_long_stay_in_hospital_is_paid_in_full[operaio-hospital]"
       ],
       "remediation": "Recheck the whole pay of a stay over ten days, for at most 61 days (p. 160). The text does not say whether the 61 days count the days already whole: the run counts them from the first day of the stay."
     },
@@ -1252,8 +1252,8 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_the_integration_reaches_the_net_pay[impiegato]",
-        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_the_integration_reaches_the_net_pay[operaio]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_federmeccanica_net_sickness_text.py::test_the_integration_reaches_the_net_pay[impiegato]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_federmeccanica_net_sickness_text.py::test_the_integration_reaches_the_net_pay[operaio]"
       ],
       "remediation": "Recheck the net basis of the integration (p. 160) against the linked test, an operaio with the INPS indemnity and an impiegato without."
     },
@@ -1270,8 +1270,8 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_nothing_is_added_in_the_probation[impiegato]",
-        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_nothing_is_added_in_the_probation[operaio]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_federmeccanica_net_sickness_text.py::test_nothing_is_added_in_the_probation[impiegato]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_federmeccanica_net_sickness_text.py::test_nothing_is_added_in_the_probation[operaio]"
       ],
       "remediation": "Recheck that nothing is due beyond the INPS indemnity within the probation (p. 160). A run without the end of the probation asks for it."
     },
@@ -1288,10 +1288,10 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_the_repeated_short_absences[fifth-impiegato]",
-        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_the_repeated_short_absences[fifth-operaio]",
-        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_the_repeated_short_absences[fourth-impiegato]",
-        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_the_repeated_short_absences[fourth-operaio]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_federmeccanica_net_sickness_text.py::test_the_repeated_short_absences[fifth-impiegato]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_federmeccanica_net_sickness_text.py::test_the_repeated_short_absences[fifth-operaio]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_federmeccanica_net_sickness_text.py::test_the_repeated_short_absences[fourth-impiegato]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_federmeccanica_net_sickness_text.py::test_the_repeated_short_absences[fourth-operaio]"
       ],
       "remediation": "Recheck 66% on the first three days of the fourth absence of the calendar year up to five days and 50% from the fifth (p. 160)."
     },
@@ -1308,11 +1308,11 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[metalmeccanico-federmeccanica-monday-wednesday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[metalmeccanico-federmeccanica-thursday-friday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[metalmeccanico-federmeccanica-thursday-sunday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[metalmeccanico-federmeccanica-wednesday-friday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[metalmeccanico-federmeccanica-whole-week]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[metalmeccanico-federmeccanica-monday-wednesday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[metalmeccanico-federmeccanica-thursday-friday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[metalmeccanico-federmeccanica-thursday-sunday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[metalmeccanico-federmeccanica-wednesday-friday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[metalmeccanico-federmeccanica-whole-week]"
       ],
       "remediation": "Recheck the days off of a vertical part time in the waiting days: not taken off. The reading and the open point on the two INPS circulars are in the note of the sickness rules."
     },
@@ -1329,7 +1329,7 @@
       "calculation": "standby",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_standby_text.py::test_the_travel_of_a_call"
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_standby_text.py::test_the_travel_of_a_call"
       ],
       "remediation": "Recheck 85% of the hour, without premiums and out of the TFR."
     },
@@ -1346,8 +1346,8 @@
       "calculation": "standby",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_standby_text.py::test_a_manager_has_no_standby",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_standby_text.py::test_the_run_asks_when_the_worker_may_be_a_manager"
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_standby_text.py::test_a_manager_has_no_standby",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_standby_text.py::test_the_run_asks_when_the_worker_may_be_a_manager"
       ],
       "remediation": "Recheck the exclusion of the personale direttivo and the levels whose declaratoria names it."
     },
@@ -1364,26 +1364,26 @@
       "calculation": "standby",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_a_call_with_an_intervention_adds_five_euros",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[B1-free-day]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[B1-holiday]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[B1-week-both]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[B1-week-holiday]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[B1-week]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[B1-worked-day]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[C3-free-day]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[C3-holiday]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[C3-week-both]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[C3-week-holiday]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[C3-week]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[C3-worked-day]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[D1-8-hours]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[D1-free-day]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[D1-holiday]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[D1-week-both]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[D1-week-holiday]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[D1-week]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[D1-worked-day]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_a_call_with_an_intervention_adds_five_euros",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[B1-free-day]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[B1-holiday]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[B1-week-both]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[B1-week-holiday]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[B1-week]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[B1-worked-day]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[C3-free-day]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[C3-holiday]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[C3-week-both]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[C3-week-holiday]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[C3-week]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[C3-worked-day]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[D1-8-hours]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[D1-free-day]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[D1-holiday]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[D1-week-both]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[D1-week-holiday]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[D1-week]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_standby_table[D1-worked-day]"
       ],
       "remediation": "Recheck the three bands from 1 June 2026, the hour as a sixteenth of the worked day and 5.00 for a call with an intervention."
     },
@@ -1400,7 +1400,7 @@
       "calculation": "absent_teammate",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_pay_of_an_absent_member_is_shared"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_pay_of_an_absent_member_is_shared"
       ],
       "remediation": "Recheck 86.20 / 3 = 28.73 in the month and in the TFR; the clause is of the steel plants alone."
     },
@@ -1432,7 +1432,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_extra_hours_of_a_crew_at_the_average_hour"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_extra_hours_of_a_crew_at_the_average_hour"
       ],
       "remediation": "Recheck the hours past the shift paid at the average hour of the ordinary work of the period, which the caller states, with the overtime premium: two hours at 13.50, 33.75."
     },
@@ -1449,7 +1449,7 @@
       "calculation": "piecework",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_guaranteed_shares_of_an_average[indirect-work]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_guaranteed_shares_of_an_average[indirect-work]"
       ],
       "remediation": "Recheck 85% of the average hourly profit of the current period at the place left."
     },
@@ -1466,7 +1466,7 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_steel_rest_text.py::test_the_rest_is_held_taken_and_paid_at_the_end"
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_steel_rest_text.py::test_the_rest_is_held_taken_and_paid_at_the_end"
       ],
       "remediation": "The rest days of a shift worker for the holidays worked past the seventh of the year are days of the bucket giornate_permesso: the caller counts the holidays and states the days, the run keeps them, pays the month whole when one is taken and settles the others at the end."
     },
@@ -1483,7 +1483,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_works_of_a_crew_in_the_weekly_stop"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_works_of_a_crew_in_the_weekly_stop"
       ],
       "remediation": "Recheck the hours of the weekly stop at the average hour. Point 1.B names no premium: the caller states a multiplier of 1, two hours at 13.50, 27.00. When the hours are overtime, art. 7 of Title III adds its premium and the event without a multiplier pays it, 33.75."
     },
@@ -1515,8 +1515,8 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_the_fourth_of_october_on_a_sunday[operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_the_fourth_of_october_on_a_sunday[impiegato]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_sunday_text.py::test_the_fourth_of_october_on_a_sunday[operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_sunday_text.py::test_the_fourth_of_october_on_a_sunday[impiegato]"
       ],
       "remediation": "Recheck 1/26 of the monthly pay in the October of a year whose 4 October is a Sunday: 86.20 in 2026 for a C3 with one scatto."
     },
@@ -1533,10 +1533,10 @@
       "calculation": "holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_the_ordinary_hours_of_a_sunday_with_the_rest[day]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_the_ordinary_hours_of_a_sunday_with_the_rest[night]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_a_sunday_night_sent_as_an_ordinary_night[from-22]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_a_sunday_night_sent_as_an_ordinary_night[early]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_sunday_text.py::test_the_ordinary_hours_of_a_sunday_with_the_rest[day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_sunday_text.py::test_the_ordinary_hours_of_a_sunday_with_the_rest[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_sunday_text.py::test_a_sunday_night_sent_as_an_ordinary_night[from-22]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_sunday_text.py::test_a_sunday_night_sent_as_an_ordinary_night[early]"
       ],
       "remediation": "Recheck 10% by day and 35% at night. A night event dated on a Sunday is paid as an ordinary night (30%), with the notice sunday_night_paid_as_ordinary_night that names the right kinds."
     },
@@ -1553,7 +1553,7 @@
       "calculation": "termination",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_whole_contract_text.py::test_a_death_owes_the_notice_of_a_dismissal"
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_whole_contract_text.py::test_a_death_owes_the_notice_of_a_dismissal"
       ],
       "remediation": "Recheck the whole notice in money at the death, with the TFR; the share of each heir (art. 2122 c.c.) is outside the run."
     },
@@ -1570,16 +1570,16 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_a_sickness_does_not_suspend_it",
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_an_injury_suspends_the_notice_of_a_dismissal[before-the-notice-impiegato]",
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_an_injury_suspends_the_notice_of_a_dismissal[before-the-notice-operaio]",
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_an_injury_suspends_the_notice_of_a_dismissal[during-the-notice-impiegato]",
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_an_injury_suspends_the_notice_of_a_dismissal[during-the-notice-operaio]",
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_an_injury_suspends_the_notice_of_a_dismissal[none-impiegato]",
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_an_injury_suspends_the_notice_of_a_dismissal[none-operaio]",
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_an_injury_suspends_the_notice_of_a_dismissal[throughout-impiegato]",
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_an_injury_suspends_the_notice_of_a_dismissal[throughout-operaio]",
-        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_the_notice_of_a_resignation_runs_on"
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_notice_text.py::test_a_sickness_does_not_suspend_it",
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_notice_text.py::test_an_injury_suspends_the_notice_of_a_dismissal[before-the-notice-impiegato]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_notice_text.py::test_an_injury_suspends_the_notice_of_a_dismissal[before-the-notice-operaio]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_notice_text.py::test_an_injury_suspends_the_notice_of_a_dismissal[during-the-notice-impiegato]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_notice_text.py::test_an_injury_suspends_the_notice_of_a_dismissal[during-the-notice-operaio]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_notice_text.py::test_an_injury_suspends_the_notice_of_a_dismissal[none-impiegato]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_notice_text.py::test_an_injury_suspends_the_notice_of_a_dismissal[none-operaio]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_notice_text.py::test_an_injury_suspends_the_notice_of_a_dismissal[throughout-impiegato]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_notice_text.py::test_an_injury_suspends_the_notice_of_a_dismissal[throughout-operaio]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federmeccanica_notice_text.py::test_the_notice_of_a_resignation_runs_on"
       ],
       "remediation": "Recheck that only a work injury, and only in a dismissal, stops the notice (p. 157). The post is kept until the clinical healing (p. 156, letter b)."
     },
@@ -1596,15 +1596,15 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_the_indemnity_in_place_of_the_notice[B2-past-10-years]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_the_indemnity_in_place_of_the_notice[B2-to-10-years]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_the_indemnity_in_place_of_the_notice[B2-to-5-years]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_the_indemnity_in_place_of_the_notice[C1-past-10-years]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_the_indemnity_in_place_of_the_notice[C1-to-10-years]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_the_indemnity_in_place_of_the_notice[C1-to-5-years]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_the_indemnity_in_place_of_the_notice[C3-past-10-years]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_the_indemnity_in_place_of_the_notice[C3-to-10-years]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_the_indemnity_in_place_of_the_notice[C3-to-5-years]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_the_indemnity_in_place_of_the_notice[B2-past-10-years]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_the_indemnity_in_place_of_the_notice[B2-to-10-years]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_the_indemnity_in_place_of_the_notice[B2-to-5-years]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_the_indemnity_in_place_of_the_notice[C1-past-10-years]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_the_indemnity_in_place_of_the_notice[C1-to-10-years]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_the_indemnity_in_place_of_the_notice[C1-to-5-years]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_the_indemnity_in_place_of_the_notice[C3-past-10-years]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_the_indemnity_in_place_of_the_notice[C3-to-10-years]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_the_indemnity_in_place_of_the_notice[C3-to-5-years]"
       ],
       "remediation": "Recheck the months of indemnity of the three groups of levels and three lengths of service, on the pay with the thirteenth."
     },
@@ -1621,9 +1621,9 @@
       "calculation": "extra_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_the_thirteenth[12-days-do-not]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_the_thirteenth[22-days-count]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_year_text.py::test_the_thirteenth[whole-year]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_the_thirteenth[12-days-do-not]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_the_thirteenth[22-days-count]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_year_text.py::test_the_thirteenth[whole-year]"
       ],
       "remediation": "Recheck a month of pay in December, by twelfths of the months of more than 15 days."
     },
@@ -1655,9 +1655,9 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_harsh_site_raises_each_amount[meal]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_harsh_site_raises_each_amount[night]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_harsh_site_raises_each_amount[whole]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_harsh_site_raises_each_amount[meal]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_harsh_site_raises_each_amount[night]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_harsh_site_raises_each_amount[whole]"
       ],
       "remediation": "Recheck 14.44 for a meal, 27.53 for the night and 56.42 for the whole day, from 1 June 2026."
     },
@@ -1674,10 +1674,10 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_travel_allowance[night]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_travel_allowance[one-meal]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_travel_allowance[two-meals]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_travel_allowance[whole]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_travel_allowance[night]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_travel_allowance[one-meal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_travel_allowance[two-meals]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_travel_allowance[whole]"
       ],
       "remediation": "Recheck 13.13 for a meal, 25.03 for the night and 51.29 for the whole day, from 1 June 2026."
     },
@@ -1694,8 +1694,8 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_days_already_paid_count",
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_illness_away_is_paid_ten_days"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_days_already_paid_count",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_illness_away_is_paid_ten_days"
       ],
       "remediation": "Recheck ten days of illness away, 512.90 at the whole quota, and the days of the same illness already paid by another event or run."
     },
@@ -1727,10 +1727,10 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_personale_direttivo_has_no_pay_for_the_travel",
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_travel_hours_alone",
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_travel_hours_are_wage",
-        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_travel_hours_not_stated_raise_a_notice"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_personale_direttivo_has_no_pay_for_the_travel",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_travel_hours_alone",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_travel_hours_are_wage",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_travel_hours_not_stated_raise_a_notice"
       ],
       "remediation": "Recheck 85% of the hour as taxed wage, out of the TFR: 33.03 for three hours of a C3 with one scatto; the other reading is in the provenance."
     },
@@ -1747,9 +1747,9 @@
       "calculation": "union_dues",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_federmeccanica_union_dues_text.py::test_the_dues[july]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_federmeccanica_union_dues_text.py::test_the_dues[june]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_federmeccanica_union_dues_text.py::test_the_dues[thirteenth]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_federmeccanica_union_dues_text.py::test_the_dues[july]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_federmeccanica_union_dues_text.py::test_the_dues[june]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_federmeccanica_union_dues_text.py::test_the_dues[thirteenth]"
       ],
       "remediation": "Recheck 1% of the June minimo from July, on thirteen payments."
     },
@@ -1781,12 +1781,12 @@
       "calculation": "net_deductions",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/health/test_yearly_quotas.py::test_the_notice_of_june[july]",
-        "tests/mutation/ccnl_engine/fund/health/test_yearly_quotas.py::test_the_notice_of_june[june-stated]",
-        "tests/mutation/ccnl_engine/fund/health/test_yearly_quotas.py::test_the_notice_of_june[june]",
-        "tests/mutation/ccnl_engine/fund/health/test_yearly_quotas.py::test_the_notice_of_june[may]",
-        "tests/mutation/ccnl_engine/fund/health/test_yearly_quotas.py::test_the_union_quota_is_not_withheld_in_july",
-        "tests/mutation/ccnl_engine/fund/health/test_yearly_quotas.py::test_the_union_quota_is_off_the_net_pay"
+        "tests/mutation/italian_payroll_engine/fund/health/test_yearly_quotas.py::test_the_notice_of_june[july]",
+        "tests/mutation/italian_payroll_engine/fund/health/test_yearly_quotas.py::test_the_notice_of_june[june-stated]",
+        "tests/mutation/italian_payroll_engine/fund/health/test_yearly_quotas.py::test_the_notice_of_june[june]",
+        "tests/mutation/italian_payroll_engine/fund/health/test_yearly_quotas.py::test_the_notice_of_june[may]",
+        "tests/mutation/italian_payroll_engine/fund/health/test_yearly_quotas.py::test_the_union_quota_is_not_withheld_in_july",
+        "tests/mutation/italian_payroll_engine/fund/health/test_yearly_quotas.py::test_the_union_quota_is_off_the_net_pay"
       ],
       "remediation": "Recheck 30.00 off the net pay of June of 2026, 2027 and 2028, only when the employer names the fund; without the statement the run of June says so."
     },
@@ -1803,7 +1803,7 @@
       "calculation": "absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_permits_by_days_text.py::test_a_leave_out_of_the_seniority_takes_its_days_off"
+        "tests/knowledge/italian_payroll_engine/leave/test_federmeccanica_permits_by_days_text.py::test_a_leave_out_of_the_seniority_takes_its_days_off"
       ],
       "remediation": "Recheck that the leaves of arts. 11 and 14 ('per nessun istituto') stop the ratei and the 120 hours of art. 8 only take their pay off. The caller states the hours, their value and whether the seniority stops."
     },
@@ -1820,10 +1820,10 @@
       "calculation": "special_supplement",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_equalising_element_follows_the_week[40]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_equalising_element_follows_the_week[44]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_equalising_element_follows_the_week[48]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_equalising_element_follows_the_week[half-of-48]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_equalising_element_follows_the_week[40]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_equalising_element_follows_the_week[44]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_equalising_element_follows_the_week[48]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_equalising_element_follows_the_week[half-of-48]"
       ],
       "remediation": "Recheck the yearly element of a week of 44 or 48 hours: 533.50 and 582. The other reading keeps 485."
     },
@@ -1840,8 +1840,8 @@
       "calculation": "special_supplement",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_equalising_element_follows_the_week[20-of-40]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_equalising_element_follows_the_week[24-of-40]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_equalising_element_follows_the_week[20-of-40]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_equalising_element_follows_the_week[24-of-40]"
       ],
       "remediation": "Recheck the whole 485 of a part time. The clause cuts it only by the months of service and says nothing of the hours: general criterion, the reading more favourable to the worker. The other reading cuts it by the hours, from 'un trattamento riproporzionato in ragione della ridotta entità della prestazione' (p. 49), a rule on the treatment in general, and from the welfare sums, which alone are said to be 'non riproporzionabili' (p. 142): 242.50 at 20 hours of 40, 291 at 24. The weeks of 44 and 48 hours follow another rule, written for them alone: 'ai fini di tutti gli istituti contrattuali si applica il principio della proporzionalità diretta' (art. 6 c. III, p. 75)."
     },
@@ -1858,26 +1858,26 @@
       "calculation": "welfare",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_welfare_of_the_year[february-2026]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_welfare_of_the_year[june-2027]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_welfare_of_the_year[not-again-in-june-2026]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_welfare_of_the_year[part-time-is-not-cut]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_a_month_of_unpaid_leave_is_charged_with_a_notice[metalmeccanico-federmeccanica]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_the_welfare_named_as_paid_is_left_out[metalmeccanico-federmeccanica]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[hired-in-april-metalmeccanico-federmeccanica]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[hired-in-february-metalmeccanico-federmeccanica]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[probation-past-the-year-metalmeccanico-federmeccanica]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[probation-to-march-metalmeccanico-federmeccanica]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[term-from-january-metalmeccanico-federmeccanica]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[term-of-six-months-metalmeccanico-federmeccanica]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[term-of-two-months-metalmeccanico-federmeccanica]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[two-months-of-an-older-term-metalmeccanico-federmeccanica]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_in_january[gone-federmeccanica]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_in_january[hired-and-gone-federmeccanica]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_in_january[after-prova-federmeccanica]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_during_the_probation_has_none[april-metalmeccanico-federmeccanica]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_during_the_probation_has_none[february-metalmeccanico-federmeccanica]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_during_the_probation_has_none[january-metalmeccanico-federmeccanica]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_welfare_of_the_year[february-2026]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_welfare_of_the_year[june-2027]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_welfare_of_the_year[not-again-in-june-2026]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_welfare_of_the_year[part-time-is-not-cut]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_a_month_of_unpaid_leave_is_charged_with_a_notice[metalmeccanico-federmeccanica]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_the_welfare_named_as_paid_is_left_out[metalmeccanico-federmeccanica]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[hired-in-april-metalmeccanico-federmeccanica]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[hired-in-february-metalmeccanico-federmeccanica]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[probation-past-the-year-metalmeccanico-federmeccanica]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[probation-to-march-metalmeccanico-federmeccanica]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[term-from-january-metalmeccanico-federmeccanica]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[term-of-six-months-metalmeccanico-federmeccanica]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[term-of-two-months-metalmeccanico-federmeccanica]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[two-months-of-an-older-term-metalmeccanico-federmeccanica]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_in_january[gone-federmeccanica]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_in_january[hired-and-gone-federmeccanica]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_in_january[after-prova-federmeccanica]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_during_the_probation_has_none[april-metalmeccanico-federmeccanica]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_during_the_probation_has_none[february-metalmeccanico-federmeccanica]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_during_the_probation_has_none[january-metalmeccanico-federmeccanica]"
       ],
       "remediation": "Recheck 250 a year, in February for 2026 (in service on 1 February, norma transitoria p. 143) and in June after, whole for a part time and out of the TFR. The three months of a fixed term are read on the contract; other reading, once worked. Two terms that reach three months together, or a term extended to them later, need a WelfareEvent. In an unpaid leave of a whole month it is charged with a notice: 0 if the leave lasts to 31 December."
     },
@@ -1894,13 +1894,13 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_multiweek_hours_past_the_eightieth[across-the-80th]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_multiweek_hours_past_the_eightieth[first-hours]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_multiweek_hours_past_the_eightieth[past-the-80th]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_overtime_table[multiweek-15]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_overtime_table[multiweek-saturday-25]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_overtime_table[sudden-20]",
-        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_premiums_text.py::test_the_overtime_table[sudden-saturday-30]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_multiweek_hours_past_the_eightieth[across-the-80th]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_multiweek_hours_past_the_eightieth[first-hours]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_multiweek_hours_past_the_eightieth[past-the-80th]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_overtime_table[multiweek-15]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_overtime_table[multiweek-saturday-25]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_overtime_table[sudden-20]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federmeccanica_premiums_text.py::test_the_overtime_table[sudden-saturday-30]"
       ],
       "remediation": "Recheck 15% and 25%, 20% and 30% for sudden needs, and 8% more from the 81st hour."
     },
@@ -1917,10 +1917,10 @@
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_apprentice_injury_text.py::test_past_the_probation_the_ccnl_pays[end-not-stated]",
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_apprentice_injury_text.py::test_past_the_probation_the_ccnl_pays[probation-over]",
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_apprentice_injury_text.py::test_the_holiday_keeps_its_own_clause",
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_apprentice_injury_text.py::test_the_probation_leaves_the_pay_of_the_law"
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_apprentice_injury_text.py::test_past_the_probation_the_ccnl_pays[end-not-stated]",
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_apprentice_injury_text.py::test_past_the_probation_the_ccnl_pays[probation-over]",
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_apprentice_injury_text.py::test_the_holiday_keeps_its_own_clause",
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_apprentice_injury_text.py::test_the_probation_leaves_the_pay_of_the_law"
       ],
       "remediation": "Recheck that an apprentice injured in the probation has 60% of the waiting days from the employer and INAIL from the institute, and that a holiday is still brought to the whole pay (art. 9)."
     },
@@ -1937,10 +1937,10 @@
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[april-impiegato]",
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[april-operaio]",
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[august-80-impiegato]",
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[august-80-operaio]"
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[april-impiegato]",
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[april-operaio]",
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[august-80-impiegato]",
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[august-80-operaio]"
       ],
       "remediation": "Art. 9 does not say net: read as the gross pay of the day (C3 with one scatto, April 2026 in the 80% band 20.92; on the net reading 14.29). Recheck at the next renewal."
     },
@@ -1957,17 +1957,17 @@
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_net_pay_of_a_whole_month_is_the_ordinary_one",
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[august-80-impiegato]",
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[august-80-operaio]",
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[june-impiegato]",
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[june-operaio]",
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[march-impiegato]",
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[march-operaio]",
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[september-past-183-impiegato]",
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[september-past-183-operaio]",
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_whole_pay_lasts_by_seniority[seven-years]",
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_whole_pay_lasts_by_seniority[two-years]"
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_injury_text.py::test_the_net_pay_of_a_whole_month_is_the_ordinary_one",
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[august-80-impiegato]",
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[august-80-operaio]",
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[june-impiegato]",
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[june-operaio]",
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[march-impiegato]",
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[march-operaio]",
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[september-past-183-impiegato]",
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[september-past-183-operaio]",
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_injury_text.py::test_the_whole_pay_lasts_by_seniority[seven-years]",
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_injury_text.py::test_the_whole_pay_lasts_by_seniority[two-years]"
       ],
       "remediation": "Recheck the net basis, the whole pay for 122, 153 or 214 days, the 80% after them and the end at 183, 274 or 365 days (pp. 156, 158 and 160) at the next renewal. Open: the clause sends to the comma of the 'lavoratore non in prova'; the run pays the top-up in the probation too, the reading more favourable to the worker."
     },
@@ -1984,7 +1984,7 @@
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_waiting_days_are_paid_in_full"
+        "tests/knowledge/italian_payroll_engine/absence/test_federmeccanica_injury_text.py::test_the_waiting_days_are_paid_in_full"
       ],
       "remediation": "Recheck that the day of the injury and the three days INAIL does not pay stay whole (p. 156) when the text changes."
     },
@@ -2001,9 +2001,9 @@
       "calculation": "special_supplement",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_yearly_element_text.py::test_december_pays_the_yearly_element",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_yearly_element_text.py::test_the_end_of_the_employment_pays_the_twelfths",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_yearly_element_text.py::test_who_was_an_operaio_in_2008_states_the_role"
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_yearly_element_text.py::test_december_pays_the_yearly_element",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_yearly_element_text.py::test_the_end_of_the_employment_pays_the_twelfths",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federmeccanica_yearly_element_text.py::test_who_was_an_operaio_in_2008_states_the_role"
       ],
       "remediation": "Recheck 11 hours and 10 minutes of the hour of December, in twelfths at the end."
     }

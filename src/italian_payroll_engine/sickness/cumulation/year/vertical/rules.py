@@ -6,7 +6,8 @@ un periodo massimo non superiore alla metà delle giornate lavorative
 concordate fra le parti in un anno solare".  The "anno solare" is the 365 days
 that end on the sick day (Cass. 5288/2023, point 29, on the same words of the
 article on the 180 days).  The agreed days are those the
-:class:`~ccnl_engine.employment.fact.inputs.WorkPattern` works: a weekday with
+:class:`~italian_payroll_engine.employment.fact.inputs.WorkPattern` works: a weekday
+with
 hours, in a month worked, national holidays left out; the sick days counted
 are those of the same set.  A sick day the pattern does not work moves nothing:
 it takes the count of the agreed day before it.  The whole 365 days are the
@@ -19,12 +20,12 @@ from __future__ import annotations
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.full_time.rules import is_vertical
+from italian_payroll_engine.employment.full_time.rules import is_vertical
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.fact.inputs import WorkPattern
-    from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-    from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
+    from italian_payroll_engine.employment.fact.inputs import WorkPattern
+    from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+    from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
 
 __all__ = ["agreed_days", "vertical_beyond", "year_start"]
 

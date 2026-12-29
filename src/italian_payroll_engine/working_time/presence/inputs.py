@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.validators import (
+from italian_payroll_engine.validators import (
     reject,
     require_bool,
     require_date,

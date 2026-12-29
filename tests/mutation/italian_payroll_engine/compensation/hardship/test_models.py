@@ -7,8 +7,11 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.compensation.hardship.models import HardshipAllowances, HardshipItem
-from ccnl_engine.period.services import bundled_repository
+from italian_payroll_engine.compensation.hardship.models import (
+    HardshipAllowances,
+    HardshipItem,
+)
+from italian_payroll_engine.period.services import bundled_repository
 
 
 def _ance() -> HardshipAllowances:

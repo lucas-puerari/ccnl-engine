@@ -23,10 +23,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.contribution.sick_pay_supplement.services import EMPLOYER_COMPONENT
-from ccnl_engine.events import InpsSicknessBase, SicknessEpisode
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.fipe_cases import run
+from italian_payroll_engine.contribution.sick_pay_supplement.services import (
+    EMPLOYER_COMPONENT,
+)
+from italian_payroll_engine.events import InpsSicknessBase, SicknessEpisode
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.fipe_cases import run
 
 _SECTIONS = pytest.mark.parametrize(
     "subsector", ["stabilimenti_balneari", "alberghi_diurni"]

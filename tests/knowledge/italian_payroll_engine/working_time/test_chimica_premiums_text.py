@@ -44,8 +44,8 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.events import (
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.events import (
     HolidayWorkEvent,
     HolidayWorkKind,
     NightShiftEvent,
@@ -54,12 +54,12 @@ from ccnl_engine.events import (
     ShiftKind,
     ShiftWorkEvent,
 )
-from tests.knowledge.ccnl_engine.chimica_cases import month
-from tests.knowledge.ccnl_engine.turismo_cases import amount
+from tests.knowledge.italian_payroll_engine.chimica_cases import month
+from tests.knowledge.italian_payroll_engine.turismo_cases import amount
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census("chimica-farmaceutica-federchimica")
 

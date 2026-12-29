@@ -14,8 +14,8 @@ from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.employment.apprentice.inputs import ApprenticeshipProgramme
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = ["BASE", "SENIORITY", "DualPeriod", "DualTrack"]
 

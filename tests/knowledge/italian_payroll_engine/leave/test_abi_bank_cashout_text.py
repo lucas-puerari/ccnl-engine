@@ -10,20 +10,26 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment, PayrollRun, PeriodFacts, PeriodInput, PeriodResult
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.inputs import (
+from italian_payroll_engine import (
+    Employment,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+    PeriodResult,
+)
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.leave.balance.models import LeaveAccount
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.working_time.inputs import OvertimeEvent, OvertimeKind
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
-from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE
+from italian_payroll_engine.leave.balance.models import LeaveAccount
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.working_time.inputs import OvertimeEvent, OvertimeKind
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER, ENGINE
 
 pytestmark = pytest.mark.census("bancari-abi")
 

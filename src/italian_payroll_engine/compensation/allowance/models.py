@@ -6,9 +6,9 @@ from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 #: Elements of a service lodging an allowance can stand for.
 type LodgingElement = Literal[
@@ -74,9 +74,9 @@ class Allowance(BaseModel):
     of these codes (Area Sanità art. 17 c. 4: the guarantee tops up the
     retribuzione di posizione, so only its parte variabile absorbs it).
     ``individual=True`` marks an element of the worker, not of the CCNL
-    (:class:`~ccnl_engine.compensation.individual.inputs.IndividualElement`):
+    (:class:`~italian_payroll_engine.compensation.individual.inputs.IndividualElement`):
     the hourly base counts it as the CCNL says
-    (:class:`~ccnl_engine.working_time.supplement.models.IndividualElementsRule`).
+    (:class:`~italian_payroll_engine.working_time.supplement.models.IndividualElementsRule`).
     ``territorial=True`` marks an element of a territorial agreement
     (``EmployerProfile.second_level_elements``): an hourly percentage on the
     provincial wage counts it (``HourlyPercentage.include_territorial``).
@@ -144,7 +144,7 @@ class Allowance(BaseModel):
     ``in_kind=True``: a benefit in kind (board and lodging, domestico art. 36),
     unpaid on a regular run but in the TFR base, paid in cash in extra months.
     ``lodging`` marks an element of a service lodging
-    (:mod:`~ccnl_engine.employment.lodging.chain` keeps it by the lodging):
+    (:mod:`~italian_payroll_engine.employment.lodging.chain` keeps it by the lodging):
     the conventional TFR value of an element in kind (Portieri art. 134 c. 3:
     ``housing``, ``energy``, ``heating``), in the TFR base only and never
     paid in an extra month, or a cash substitute (``heating_substitute``,

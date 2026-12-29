@@ -6,19 +6,22 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.provenance.source.rule.models import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
 )
-from ccnl_engine.working_time.models import (
+from italian_payroll_engine.working_time.models import (
     OvertimeBand,
     TimeSupplementKind,
     TimeSupplements,
     WorkKind,
 )
-from ccnl_engine.working_time.supplement.models import SupplementBand, SupplementWork
-from tests.unit.ccnl_engine.builders import _series
+from italian_payroll_engine.working_time.supplement.models import (
+    SupplementBand,
+    SupplementWork,
+)
+from tests.unit.italian_payroll_engine.builders import _series
 
 
 def _time_series(value: str) -> TimeSeries:

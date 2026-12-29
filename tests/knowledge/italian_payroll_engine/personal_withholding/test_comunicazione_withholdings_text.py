@@ -15,9 +15,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import DisciplinaryFineEvent
-from tests.knowledge.ccnl_engine.comunicazione_cases import artisan, issues
-from tests.knowledge.ccnl_engine.employment.builders import amounts
+from italian_payroll_engine.events import DisciplinaryFineEvent
+from tests.knowledge.italian_payroll_engine.comunicazione_cases import artisan, issues
+from tests.knowledge.italian_payroll_engine.employment.builders import amounts
 
 pytestmark = pytest.mark.census("comunicazione-artigianato-confartigianato")
 

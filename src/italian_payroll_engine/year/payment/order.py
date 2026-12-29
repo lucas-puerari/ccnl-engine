@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.year.payment.services import PlannedPayment
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.year.payment.services import PlannedPayment
 
 
 def validate_competence_order(

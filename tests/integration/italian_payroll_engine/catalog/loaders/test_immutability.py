@@ -16,10 +16,10 @@ import copy
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.facade import CCNL
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.provenance.ruleset.models import RulesetIdentity
-from ccnl_engine.types import FrozenDict
+from italian_payroll_engine.agreement.facade import CCNL
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.provenance.ruleset.models import RulesetIdentity
+from italian_payroll_engine.types import FrozenDict
 
 # Any exception class accepted as proof of immutability enforcement.
 _IMMUTABLE = (TypeError, AttributeError, ValidationError)

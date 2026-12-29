@@ -4,14 +4,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.minimum_base.day.rules import span_dates, working_days
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.types import present
+from italian_payroll_engine.contribution.minimum_base.day.rules import (
+    span_dates,
+    working_days,
+)
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.contribution.minimum_base.models import (
+    from italian_payroll_engine.contribution.minimum_base.models import (
         MinimumBaseRule,
         MonthPosition,
     )

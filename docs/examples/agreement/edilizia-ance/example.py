@@ -16,7 +16,7 @@ or documents that no premium is owed.
 
 from datetime import date
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -25,7 +25,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     Permanent,
     SeniorityFact,
     SenioritySource,

@@ -1,7 +1,7 @@
 """Fail when a test directory does not mirror the code it tests.
 
-The rule of ``tests/README.md``: under ``tests/<category>/ccnl_engine/`` a
-directory that holds a test module is a directory of ``src/ccnl_engine/``,
+The rule of ``tests/README.md``: under ``tests/<category>/italian_payroll_engine/`` a
+directory that holds a test module is a directory of ``src/italian_payroll_engine/``,
 or the directory of one module (``period/services/`` for
 ``period/services.py``), which holds the tests of that module.  The
 directories listed in :data:`EXCEPTIONS` group knowledge tests by theme
@@ -55,12 +55,13 @@ EXCEPTIONS: Final = {
 
 #: Tests of a ``source_paths`` module kept out of ``tests/mutation``, with why.
 OUTSIDE_MUTATION: Final = {
-    "integration/ccnl_engine/assurance/rules/test_assessment_bundle.py": (
+    "integration/italian_payroll_engine/assurance/rules/test_assessment_bundle.py": (
         "runs every bundled CCNL end to end; not yet moved to mutation/"
     ),
-    "integration/ccnl_engine/assurance/rules/test_assessment_bundle_modes.py": (
-        "runs every bundled CCNL in each mode; not yet moved to mutation/"
-    ),
+    (
+        "integration/italian_payroll_engine/assurance/rules/"
+        "test_assessment_bundle_modes.py"
+    ): ("runs every bundled CCNL in each mode; not yet moved to mutation/"),
 }
 
 
@@ -70,10 +71,10 @@ def misplaced(root: Path = ROOT) -> list[str]:
     Returns:
         One ``<category>/<path>`` per directory, sorted.
     """
-    src = root / "src" / "ccnl_engine"
+    src = root / "src" / "italian_payroll_engine"
     found: set[str] = set()
     for category in _CATEGORIES:
-        base = root / "tests" / category / "ccnl_engine"
+        base = root / "tests" / category / "italian_payroll_engine"
         for test in base.rglob("test_*.py"):
             rel = test.parent.relative_to(base)
             mirrored = (
@@ -102,15 +103,15 @@ def outside_mutation(root: Path = ROOT) -> list[str]:
     reported.
 
     Returns:
-        One ``<category>/ccnl_engine/<path>`` per file, sorted.
+        One ``<category>/italian_payroll_engine/<path>`` per file, sorted.
     """
     found: set[str] = set()
     for module in _source_paths(root):
-        rel = Path(module).relative_to("src/ccnl_engine")
+        rel = Path(module).relative_to("src/italian_payroll_engine")
         for category in _CATEGORIES:
             if category == _MUTATION:
                 continue
-            base = root / "tests" / category / "ccnl_engine" / rel.parent
+            base = root / "tests" / category / "italian_payroll_engine" / rel.parent
             tests = [
                 *base.glob(f"test_{rel.stem}.py"),
                 *base.glob(f"test_{rel.stem}_*.py"),
@@ -131,7 +132,7 @@ def main() -> int:
     """
     found = misplaced()
     for name in found:
-        print(f"{name}: mirrors no directory or module of src/ccnl_engine")
+        print(f"{name}: mirrors no directory or module of src/italian_payroll_engine")
     missed = outside_mutation()
     for name in missed:
         print(f"{name}: tests a mutated module: move it to mutation/")

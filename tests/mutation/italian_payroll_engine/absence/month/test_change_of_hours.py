@@ -15,10 +15,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount
-from ccnl_engine.compensation.change.rules import MonthSegment
-from ccnl_engine.events import AbsenceEvent, SicknessEpisode, WorkEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.compensation.change.rules import MonthSegment
+from italian_payroll_engine.events import AbsenceEvent, SicknessEpisode, WorkEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     Permanent,
     SeniorityFact,
@@ -26,16 +26,16 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _CCNL = "aziende-termali-federterme"
 _HIRED = date(2026, 1, 1)

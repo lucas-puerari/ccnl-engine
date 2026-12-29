@@ -17,22 +17,22 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.employment.inputs import Apprentice, Permanent
-from ccnl_engine.employment.period.inputs import (
+from italian_payroll_engine.employment.inputs import Apprentice, Permanent
+from italian_payroll_engine.employment.period.inputs import (
     TerminationCause,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.models import EmployerContributionItem
-from ccnl_engine.pay_item.services import _make_entry, _require_resolution
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.termination.naspi.loaders import load_naspi_dismissal_rules
-from ccnl_engine.termination.naspi.rules import (
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.models import EmployerContributionItem
+from italian_payroll_engine.pay_item.services import _make_entry, _require_resolution
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.termination.naspi.loaders import load_naspi_dismissal_rules
+from italian_payroll_engine.termination.naspi.rules import (
     case_inputs,
     contribution_terms,
     dismissal_contribution,
@@ -43,11 +43,11 @@ from ccnl_engine.termination.naspi.rules import (
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.run.models import PayrollRunId
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.run.models import PayrollRunId
 
 __all__ = [
     "CASE_UNKNOWN",

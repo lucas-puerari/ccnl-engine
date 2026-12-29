@@ -8,9 +8,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.commission.services import _holds
-from ccnl_engine.sickness.day.rules import SickDayKind, SickDaySegment
-from tests.knowledge.ccnl_engine.variable_pay import (
+from italian_payroll_engine.absence.insured.commission.services import _holds
+from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
+from tests.knowledge.italian_payroll_engine.variable_pay import (
     test_commission_minimum_away_text as text,
 )
 

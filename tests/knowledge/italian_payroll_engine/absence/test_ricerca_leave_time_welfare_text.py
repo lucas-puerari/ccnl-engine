@@ -10,14 +10,14 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 import pytest
 
-from ccnl_engine.events import AbsenceEvent, OvertimeEvent, WelfareEvent
-from ccnl_engine.inputs import WeeklyHours, WorkerCategory
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.events import AbsenceEvent, OvertimeEvent, WelfareEvent
+from italian_payroll_engine.inputs import WeeklyHours, WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("enti-ricerca-aran")
 

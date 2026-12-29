@@ -22,13 +22,13 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import ArrearsEvent
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.run.types import PeriodId
-from tests.knowledge.ccnl_engine.federmeccanica_cases import run
+from italian_payroll_engine.events import ArrearsEvent
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.run.types import PeriodId
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import run
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("chimica-affini-pmi-unionchimica")
 

@@ -10,10 +10,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.metadata.models import CCNLMeta
+    from italian_payroll_engine.agreement.metadata.models import CCNLMeta
 
 __all__ = ["check_subsector"]
 

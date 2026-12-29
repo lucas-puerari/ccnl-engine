@@ -17,20 +17,20 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.validity.rules import (
+from italian_payroll_engine.agreement.validity.rules import (
     SalaryGapKind,
     TimeSeries,
     ValidityPeriod,
 )
-from ccnl_engine.apprenticeship.dual.models import DualTrack
-from ccnl_engine.apprenticeship.dual.share import (
+from italian_payroll_engine.apprenticeship.dual.models import DualTrack
+from italian_payroll_engine.apprenticeship.dual.share import (
     element_share,
     weighed,
     weighed_allowance,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.employment.apprentice.inputs import DualHours
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.employment.apprentice.inputs import DualHours
 
 _TRACK = next(
     t

@@ -1,6 +1,6 @@
 """The bundled somma esente against the text of L. 207/2024 art. 1 cc. 4-5.
 
-The unit tests of :func:`~ccnl_engine.tax_credit.rules.somma_esente` run on
+The unit tests of :func:`~italian_payroll_engine.tax_credit.rules.somma_esente` run on
 a copy of the bands; these run on the files the engine ships, at each limit
 of c. 4 and one cent above it, so a typo in the data cannot pass.
 """
@@ -11,8 +11,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.tax_credit.rules import somma_esente
-from ccnl_engine.tax_credit.somma_esente.loaders import load_somma_esente_rules
+from italian_payroll_engine.tax_credit.rules import somma_esente
+from italian_payroll_engine.tax_credit.somma_esente.loaders import (
+    load_somma_esente_rules,
+)
 
 _YEARS = (2026, 2027)
 

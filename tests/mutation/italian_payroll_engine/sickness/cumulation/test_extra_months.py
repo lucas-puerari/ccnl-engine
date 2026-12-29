@@ -23,26 +23,29 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine import Employment
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import SicknessEpisode
-from ccnl_engine.inputs import (
+from italian_payroll_engine import Employment
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import SicknessEpisode
+from italian_payroll_engine.inputs import (
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment, SicknessWorker
-from ccnl_engine.sickness.integration.band.models import (
+from italian_payroll_engine.sickness.cumulation.rules import (
+    CumulativeTreatment,
+    SicknessWorker,
+)
+from italian_payroll_engine.sickness.integration.band.models import (
     SicknessDayBand,
     SicknessSeniorityBand,
 )
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 _FIRST = SicknessEpisode("a", date(2026, 1, 1), date(2026, 5, 30))
 _SECOND = SicknessEpisode("b", date(2026, 6, 2), date(2026, 10, 31))

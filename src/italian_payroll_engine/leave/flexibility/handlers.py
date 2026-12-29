@@ -5,18 +5,18 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
 
 if TYPE_CHECKING:
-    from ccnl_engine.leave.flexibility.inputs import FlexibilityWeekEvent
-    from ccnl_engine.leave.flexibility.models import FlexibilityPermits
+    from italian_payroll_engine.leave.flexibility.inputs import FlexibilityWeekEvent
+    from italian_payroll_engine.leave.flexibility.models import FlexibilityPermits
 
 __all__ = ["PROGRAMME_UNSTATED", "_handle_flexibility_week"]
 

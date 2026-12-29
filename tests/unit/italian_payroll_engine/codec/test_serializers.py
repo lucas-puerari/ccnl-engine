@@ -13,9 +13,9 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import BaseModel
 
-from ccnl_engine.codec.serializers import encode, loads, reject
-from ccnl_engine.codec.tree.serializers import read_tree
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.codec.serializers import encode, loads, reject
+from italian_payroll_engine.codec.tree.serializers import read_tree
+from italian_payroll_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
     from collections.abc import Mapping

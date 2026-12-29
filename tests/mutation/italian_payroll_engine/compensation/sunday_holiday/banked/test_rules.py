@@ -12,19 +12,22 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.compensation.sunday_holiday.banked.rules import (
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.compensation.sunday_holiday.banked.rules import (
     REST_DAY_BANKED,
     banked_day_issue,
 )
-from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.employment.rest_day.inputs import Weekday
-from ccnl_engine.inputs import EmploymentPeriod
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from italian_payroll_engine.compensation.sunday_holiday.models import SundayHolidayPay
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _LISTED = ("05-01", "11-01", "12-25", "easter_monday", "patron")
 

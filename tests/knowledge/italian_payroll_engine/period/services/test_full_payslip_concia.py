@@ -1,7 +1,7 @@
 """Full-year payslip of CCNL Concia D2 against an independent oracle.
 
 The expected figures come from
-:mod:`tests.knowledge.ccnl_engine.period.oracles`,
+:mod:`tests.knowledge.italian_payroll_engine.period.oracles`,
 computed by hand from
 the signed renewal, the TUIR, L. 207/2024, L. 199/2025, the INPS rates and
 the MEF surtax tables; the module docstring lists each source.  The engine
@@ -26,7 +26,7 @@ from functools import cache
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     CompetenceYearResult,
     EmployerProfile,
@@ -36,7 +36,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodResult,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     CurrentYearTaxFacts,
     EmploymentPeriod,
     FamilyComposition,
@@ -47,14 +47,14 @@ from ccnl_engine.inputs import (
     SurtaxComponent,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.period.oracles import (
+from tests.knowledge.italian_payroll_engine.period.oracles import (
     CONCIA_D2_2026 as ORACLE,
 )
-from tests.knowledge.ccnl_engine.period.oracles import (
+from tests.knowledge.italian_payroll_engine.period.oracles import (
     ConciaPayment,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.surtax.oracles import (
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.surtax.oracles import (
     ADVANCE_MONTHS,
     BALANCE_MONTHS,
     installments,

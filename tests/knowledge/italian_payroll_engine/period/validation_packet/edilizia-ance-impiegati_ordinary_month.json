@@ -8,7 +8,7 @@
   "provenance": {
     "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 419 (Impiegati edili Catania), level 4, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
     "obtained_on": "2026-12-24",
-    "independence": "Independent software with its own pay table, INPS row, IRPEF and TFR, not derived from ccnl-engine. No amount of pay was entered by us: the four elements are rows of its table of 1 March 2026, updated on 13 April 2026 (minimo 1564.31, contingenza 521.25, EDR 10.33, premio di produzione of Catania 253.78). Its INPS row for the impiegati of the building industry on a permanent contract (area 284, 9.19% and 28.46%, valid from 1 January 2023) is used as it is. The tables of the engine come from the Cassa Edile of Catania and the CCNL.",
+    "independence": "Independent software with its own pay table, INPS row, IRPEF and TFR, not derived from italian-payroll-engine. No amount of pay was entered by us: the four elements are rows of its table of 1 March 2026, updated on 13 April 2026 (minimo 1564.31, contingenza 521.25, EDR 10.33, premio di produzione of Catania 253.78). Its INPS row for the impiegati of the building industry on a permanent contract (area 284, 9.19% and 28.46%, valid from 1 January 2023) is used as it is. The tables of the engine come from the Cassa Edile of Catania and the CCNL.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
     "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },

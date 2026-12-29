@@ -8,8 +8,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.absence.month.room.rules import (
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.month.room.rules import (
     absence_method,
     absent_days,
     deduction_order,
@@ -17,9 +17,9 @@ from ccnl_engine.absence.month.room.rules import (
     suspended_days,
     whole_days,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.event.allocation.rules import processing_order
-from ccnl_engine.events import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.event.allocation.rules import processing_order
+from italian_payroll_engine.events import (
     AbsenceEvent,
     BonusEvent,
     ParentalLeaveEvent,
@@ -28,7 +28,7 @@ from ccnl_engine.events import (
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 _JULY = date(2026, 7, 1), date(2026, 7, 31)
 

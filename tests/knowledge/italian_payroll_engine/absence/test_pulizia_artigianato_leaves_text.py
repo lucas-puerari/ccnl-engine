@@ -28,7 +28,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     DisabilityPermitEvent,
     GenderViolenceLeaveEvent,
     HourlyParentalLeaveEvent,
@@ -40,12 +40,12 @@ from ccnl_engine.events import (
     ParentalLeaveTaken,
     PaternityLeaveEvent,
 )
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
-from tests.knowledge.ccnl_engine.termination.builders import tfr_quota
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.termination.builders import tfr_quota
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("pulizia-artigianato-confartigianato")
 

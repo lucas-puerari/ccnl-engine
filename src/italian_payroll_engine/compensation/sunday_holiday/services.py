@@ -23,21 +23,23 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.element.indemnity import in_tfr, outside_tfr
-from ccnl_engine.compensation.hourly.base import holidays_by_the_hour
-from ccnl_engine.compensation.sunday_holiday.ccnl_days import clause_days
-from ccnl_engine.compensation.sunday_holiday.former.services import (
+from italian_payroll_engine.compensation.element.indemnity import in_tfr, outside_tfr
+from italian_payroll_engine.compensation.hourly.base import holidays_by_the_hour
+from italian_payroll_engine.compensation.sunday_holiday.ccnl_days import clause_days
+from italian_payroll_engine.compensation.sunday_holiday.former.services import (
     former_holidays_by_the_hour,
 )
-from ccnl_engine.compensation.sunday_holiday.further.rules import further_days
-from ccnl_engine.compensation.sunday_holiday.permit.rules import permit_days
-from ccnl_engine.compensation.sunday_holiday.posting import (
+from italian_payroll_engine.compensation.sunday_holiday.further.rules import (
+    further_days,
+)
+from italian_payroll_engine.compensation.sunday_holiday.permit.rules import permit_days
+from italian_payroll_engine.compensation.sunday_holiday.posting import (
     CAPABILITY,
     SundayHoliday,
     decision,
     posted,
 )
-from ccnl_engine.compensation.sunday_holiday.rules import (
+from italian_payroll_engine.compensation.sunday_holiday.rules import (
     STATUTORY,
     clause_of,
     day_divisor,
@@ -46,15 +48,21 @@ from ccnl_engine.compensation.sunday_holiday.rules import (
     sundays,
     unsourced,
 )
-from ccnl_engine.compensation.sunday_holiday.suspension.rules import owed_days
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.variable_pay.reflection.services import run_holiday_pay
-from ccnl_engine.variable_pay.shift_premium.rules import shift_average_outside_tfr
+from italian_payroll_engine.compensation.sunday_holiday.suspension.rules import (
+    owed_days,
+)
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.variable_pay.reflection.services import run_holiday_pay
+from italian_payroll_engine.variable_pay.shift_premium.rules import (
+    shift_average_outside_tfr,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.compensation.sunday_holiday.models import (
+        SundayHolidayPay,
+    )
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = [
     "CAPABILITY",

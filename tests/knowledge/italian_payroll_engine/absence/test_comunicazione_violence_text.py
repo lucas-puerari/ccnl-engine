@@ -17,14 +17,14 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import GenderViolenceLeaveEvent
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.comunicazione_cases import artisan
-from tests.knowledge.ccnl_engine.employment.builders import amounts
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import GenderViolenceLeaveEvent
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.comunicazione_cases import artisan
+from tests.knowledge.italian_payroll_engine.employment.builders import amounts
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("comunicazione-artigianato-confartigianato")
 

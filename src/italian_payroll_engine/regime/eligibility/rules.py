@@ -1,7 +1,7 @@
 """Eligibility of a pay item for a preferential tax regime.
 
 :func:`assess_regime` checks a
-:class:`~ccnl_engine.regime.models.PreferentialTaxRegime`
+:class:`~italian_payroll_engine.regime.models.PreferentialTaxRegime`
 against the worker facts of the request and splits the amount into the part
 taxed at the substitute rate and the part taxed as ordinary income.
 
@@ -22,19 +22,19 @@ from decimal import Decimal
 from enum import StrEnum
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.regime.requirement.rules import (
+from italian_payroll_engine.regime.requirement.rules import (
     RegimeFacts,
     ineligibility,
     missing_fact,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.regime.models import PreferentialTaxRegime
+    from italian_payroll_engine.regime.models import PreferentialTaxRegime
 
 __all__ = [
     "RegimeAssessment",
@@ -189,7 +189,7 @@ def assess_regime(
             ``None`` takes the whole :attr:`PreferentialTaxRegime.annual_cap`.
             Ignored when the regime has no cap.
         taxable_left: The most the taxable of the run lets the amount take
-            (:mod:`~ccnl_engine.regime.room.rules`), ``None`` for no bound.
+            (:mod:`~italian_payroll_engine.regime.room.rules`), ``None`` for no bound.
 
     Returns:
         The assessment.  An eligible amount above the available cap is split:

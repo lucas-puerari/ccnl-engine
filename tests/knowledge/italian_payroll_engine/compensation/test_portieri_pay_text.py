@@ -15,9 +15,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.events import AbsenceEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     IndividualElement,
@@ -26,7 +26,7 @@ from ccnl_engine.inputs import (
     ServiceLodging,
     WeeklyHours,
 )
-from tests.knowledge.ccnl_engine.portieri_cases import item, month
+from tests.knowledge.italian_payroll_engine.portieri_cases import item, month
 
 pytestmark = pytest.mark.census("portieri-fabbricati-confedilizia")
 

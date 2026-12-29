@@ -8,33 +8,41 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.amount.policies import in_engine_context
-from ccnl_engine.assurance.policies import EngineMode
-from ccnl_engine.assurance.rules import assess
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.amount.policies import in_engine_context
+from italian_payroll_engine.assurance.policies import EngineMode
+from italian_payroll_engine.assurance.rules import assess
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
 )
-from ccnl_engine.ledger.remittance.models import remittance_summary
-from ccnl_engine.period.payslip.line.services import payslip_lines, progressives
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.ledger.remittance.models import remittance_summary
+from italian_payroll_engine.period.payslip.line.services import (
+    payslip_lines,
+    progressives,
+)
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.assurance.models import ResultAssurance, ResultBlocker
-    from ccnl_engine.capability.results import CapabilityReport
-    from ccnl_engine.contribution.results import ContributionBreakdown
-    from ccnl_engine.extra_month.progress.models import ExtraMonthProgress
-    from ccnl_engine.irpef.results import TaxComputation
-    from ccnl_engine.leave.balance.models import LeaveBalance
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.ledger.remittance.models import RemittanceLine
-    from ccnl_engine.limitation.models import ModelLimitation
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.period.payslip.line.models import PayslipLine, Progressives
-    from ccnl_engine.provenance.ruleset.assurance.models import RulesetAssurance
-    from ccnl_engine.run.models import PayrollRun
-    from ccnl_engine.variable_pay.benefit.results import BenefitBreakdown
+    from italian_payroll_engine.assurance.models import ResultAssurance, ResultBlocker
+    from italian_payroll_engine.capability.results import CapabilityReport
+    from italian_payroll_engine.contribution.results import ContributionBreakdown
+    from italian_payroll_engine.extra_month.progress.models import ExtraMonthProgress
+    from italian_payroll_engine.irpef.results import TaxComputation
+    from italian_payroll_engine.leave.balance.models import LeaveBalance
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.ledger.remittance.models import RemittanceLine
+    from italian_payroll_engine.limitation.models import ModelLimitation
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.period.payslip.line.models import (
+        PayslipLine,
+        Progressives,
+    )
+    from italian_payroll_engine.provenance.ruleset.assurance.models import (
+        RulesetAssurance,
+    )
+    from italian_payroll_engine.run.models import PayrollRun
+    from italian_payroll_engine.variable_pay.benefit.results import BenefitBreakdown
 
 
 @dataclass(frozen=True)
@@ -64,7 +72,8 @@ class PeriodResult:
         closing_state: State after closing this period: the tax year state
             and the obligations.  Pass as ``opening_state`` to the next
             run of the same tax year, or to
-            :func:`~ccnl_engine.year.tax_year.closing.rules.close_tax_year` after the
+            :func:`~italian_payroll_engine.year.tax_year.closing.rules.close_tax_year`
+            after the
             last run of the year.
         pay_items: All pay items produced for this period.
         ledger_entries: All ledger entries posted for this period.
@@ -89,11 +98,11 @@ class PeriodResult:
             ruleset, or one whose review was due before
             :attr:`payment_date`.
         limitations: Model limitations that concern the run (see
-            :class:`~ccnl_engine.limitation.models.ModelLimitation`);
+            :class:`~italian_payroll_engine.limitation.models.ModelLimitation`);
             an open one with a monetary impact blocks the amounts.
         extra_months: Ratei maturati of each extra month by the end of the
             month of a regular or termination run
-            (:class:`~ccnl_engine.extra_month.progress.models.ExtraMonthProgress`).
+            (:class:`~italian_payroll_engine.extra_month.progress.models.ExtraMonthProgress`).
 
     Whether the amounts can be paid is :attr:`is_payable`: the net pay
     (:attr:`is_net_pay_payable`) and the employer cost
@@ -144,7 +153,7 @@ class PeriodResult:
     def leave_balances(self) -> tuple[LeaveBalance, ...]:
         """Leave balances after the run, per bucket and year of accrual.
 
-        Each :class:`~ccnl_engine.leave.balance.models.LeaveBalance` gives
+        Each :class:`~italian_payroll_engine.leave.balance.models.LeaveBalance` gives
         the days of ferie or the hours of a permit bucket accrued, taken,
         paid and left (``accrued``, ``taken``, ``paid``, ``residual``); they
         are those the closing state carries to the next run.
@@ -215,7 +224,7 @@ class PeriodResult:
         IRPEF withheld, surtax, substitute and separate taxes, credits paid
         and recovered, IRPEF refunded and recoveries carried for lack of
         pay, one line per account and code (see
-        :func:`~ccnl_engine.ledger.remittance.models.remittance_summary`).
+        :func:`~italian_payroll_engine.ledger.remittance.models.remittance_summary`).
 
         Returns:
             The lines of the run, uncoded ones included.

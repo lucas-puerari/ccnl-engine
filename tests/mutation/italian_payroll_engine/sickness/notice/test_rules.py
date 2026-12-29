@@ -8,23 +8,23 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.inputs import EmploymentPeriod, TerminationCause
-from ccnl_engine.sickness.day.models import SickPayRules
-from ccnl_engine.sickness.indemnity.models import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.inputs import EmploymentPeriod, TerminationCause
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.indemnity.models import (
     FixedTermSickLimit,
     InpsSickPayRates,
     SickPayBand,
     SickPayCoverage,
 )
-from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
-from ccnl_engine.sickness.notice.rules import (
+from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
+from italian_payroll_engine.sickness.notice.rules import (
     episode_terms,
     notice_due,
     notice_issues,
 )
-from ccnl_engine.sickness.term.rules import SicknessTerms
+from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 _INPS = InpsSickPayRates(
     carenza_days=3,

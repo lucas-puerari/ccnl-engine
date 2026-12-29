@@ -5,20 +5,25 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.provenance.source.models import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.provenance.source.models import (
     SourceDocument,
     SourceKind,
     SourceLocation,
 )
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
-from ccnl_engine.working_time.models import TimeSupplements
-from ccnl_engine.working_time.supplement.employer.inputs import RateUnit
-from ccnl_engine.working_time.supplement.models import SupplementBand
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.working_time.models import TimeSupplements
+from italian_payroll_engine.working_time.supplement.employer.inputs import RateUnit
+from italian_payroll_engine.working_time.supplement.models import SupplementBand
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.working_time.supplement.employer.inputs import SecondLevelRate
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.working_time.supplement.employer.inputs import (
+        SecondLevelRate,
+    )
 
 __all__ = ["with_second_level_rates"]
 

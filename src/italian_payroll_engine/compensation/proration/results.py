@@ -6,16 +6,20 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.capability.rule.services import Rule
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.proration.hourly import HourlyBasis
-    from ccnl_engine.compensation.proration.rules import MonthProration
-    from ccnl_engine.provenance.source.models import SourceLocation
+    from italian_payroll_engine.capability.rule.services import Rule
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.proration.hourly import HourlyBasis
+    from italian_payroll_engine.compensation.proration.rules import MonthProration
+    from italian_payroll_engine.provenance.source.models import SourceLocation
 
 __all__ = [
     "FULL_MONTH",

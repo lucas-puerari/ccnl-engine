@@ -6,14 +6,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.balance.obligation.models import (
+from italian_payroll_engine.balance.obligation.models import (
     SOMMA_ESENTE_RECOVERY,
     TRATTAMENTO_RECOVERY,
     EmploymentObligations,
     RecoveryObligation,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.tax_credit.recovery.models import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.tax_credit.recovery.models import (
     InstallmentRun,
     RecoveryPlan,
 )

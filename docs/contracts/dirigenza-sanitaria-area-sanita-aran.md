@@ -18,7 +18,7 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 | Livello | Dal 19 dicembre 2019 | Dal 1° gennaio 2024 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
-| **DIRIGENTE** | 3.616,60 € | 3.846,60 € | +230,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Sanit%C3%A0+2022-2024+%E2%80%94+ARAN+%28Dirigenti+Sanitari%3A+psicologi%2C+farmacisti%2C+biologi%2C+fisici%2C+chimici%29&level=DIRIGENTE&shown=3616.60+from+2019-12-19%3B+3846.60+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
+| **DIRIGENTE** | 3.616,60 € | 3.846,60 € | +230,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Sanit%C3%A0+2022-2024+%E2%80%94+ARAN+%28Dirigenti+Sanitari%3A+psicologi%2C+farmacisti%2C+biologi%2C+fisici%2C+chimici%29&level=DIRIGENTE&shown=3616.60+from+2019-12-19%3B+3846.60+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
 
 **Fonte dei minimi:** [2026-02-27-ccnl-area-sanita-2022-2024-3-pdf](https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf).
 

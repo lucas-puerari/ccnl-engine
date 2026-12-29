@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.sickness.indemnity.loaders import load_sick_pay_rates
+from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
 
 _RATES = load_sick_pay_rates()
 

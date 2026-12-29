@@ -5,12 +5,12 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.employment.plan.rules import plan_months
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.employment.plan.rules import plan_months
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.seniority.models import SeniorityIncrements
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.seniority.models import SeniorityIncrements
 
 
 def credited_increment_months(

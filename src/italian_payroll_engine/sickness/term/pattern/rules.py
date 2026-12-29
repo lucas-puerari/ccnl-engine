@@ -32,12 +32,12 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.employment.full_time.rules import is_vertical
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.employment.full_time.rules import is_vertical
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.sickness.term.rules import DailyQuota
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.sickness.term.rules import DailyQuota
 
 __all__ = ["with_days_off"]
 

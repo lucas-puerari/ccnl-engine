@@ -14,13 +14,13 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.seniority.cadence.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.seniority.cadence.rules import (
     count_across_change,
     months_before_change,
 )
-from ccnl_engine.seniority.rules import _resolve_seniority_count
+from italian_payroll_engine.seniority.rules import _resolve_seniority_count
 
 _RULES = load_ccnl(
     "turismo-confesercenti"

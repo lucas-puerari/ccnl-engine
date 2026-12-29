@@ -21,8 +21,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import SicknessEpisode
-from tests.knowledge.ccnl_engine.federmeccanica_cases import IMPIEGATO, paid, run
+from italian_payroll_engine.events import SicknessEpisode
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import (
+    IMPIEGATO,
+    paid,
+    run,
+)
 
 _WINTER = SicknessEpisode(
     "winter", date(2026, 1, 5), date(2026, 4, 10), hospital_stays=()

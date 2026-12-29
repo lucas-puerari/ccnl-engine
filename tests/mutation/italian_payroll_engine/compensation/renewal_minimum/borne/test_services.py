@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -22,15 +22,17 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.compensation.renewal_minimum.borne.services import borne_by_employer
-from ccnl_engine.events import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.compensation.renewal_minimum.borne.services import (
+    borne_by_employer,
+)
+from italian_payroll_engine.events import (
     AbsenceEvent,
     LeaveBucket,
     MaternityLeaveEvent,
     SicknessEpisode,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     EmploymentSector,
     LeaveBalance,
@@ -43,17 +45,17 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.pay_item.facade import AbsenceDeduction, CompetencePeriod
-from ccnl_engine.period.context.request.services import build_context
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.results import AccountKind
-from ccnl_engine.run.types import PeriodId
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
+from italian_payroll_engine.pay_item.facade import AbsenceDeduction, CompetencePeriod
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.results import AccountKind
+from italian_payroll_engine.run.types import PeriodId
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.period.results import PeriodResult
 
 _D = Decimal
 _HIRED = date(2025, 1, 1)

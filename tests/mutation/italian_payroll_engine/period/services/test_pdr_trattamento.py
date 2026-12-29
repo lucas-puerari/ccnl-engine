@@ -26,27 +26,27 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.event.facade import BonusEvent
-from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.event.facade import BonusEvent
+from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.reconciliation.validators import reconcile
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.tax_credit.account.models import TrattamentoAccount
-from tests.integration.ccnl_engine.period.builders import (
+from italian_payroll_engine.reconciliation.validators import reconcile
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.tax_credit.account.models import TrattamentoAccount
+from tests.integration.italian_payroll_engine.period.builders import (
     account_total,
     period_request,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _CCNL_METAL = "metalmeccanico-federmeccanica"
 _LEVEL_C3 = "C3"

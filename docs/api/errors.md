@@ -1,6 +1,6 @@
 # Errori { #errors }
 
-Intercetta `CcnlEngineError` o una sua sottoclasse quando gestisci un ingresso errato, dati mancanti o difetti del bundle. La classe è esportata dalla radice del pacchetto. Ogni errore ha un `code` stabile, una `feature`, il `ruleset` coinvolto e una `remediation`. Non è un `ValueError`.
+Intercetta `PayrollEngineError` o una sua sottoclasse quando gestisci un ingresso errato, dati mancanti o difetti del bundle. La classe è esportata dalla radice del pacchetto. Ogni errore ha un `code` stabile, una `feature`, il `ruleset` coinvolto e una `remediation`. Non è un `ValueError`.
 
 | Errore | `code` | Quando compare |
 |---|---|---|
@@ -17,22 +17,22 @@ Gli ingressi sono dataclass immutabili, validati alla creazione. I validatori co
 
 Un fatto mancante che riduce il risultato produce un `CalculationIssue`. Il suo `fact` indica il campo pubblico da compilare: `seniority`, `contribution_history`, `sector`, `activity`, `agreement_signed_on` o `employment_income`.
 
-::: ccnl_engine.CcnlEngineError
+::: italian_payroll_engine.PayrollEngineError
 
-::: ccnl_engine.DataIntegrityError
+::: italian_payroll_engine.DataIntegrityError
 
-::: ccnl_engine.InvalidInputError
+::: italian_payroll_engine.InvalidInputError
 
-::: ccnl_engine.MissingRequiredFactError
+::: italian_payroll_engine.MissingRequiredFactError
 
-::: ccnl_engine.MissingRuleError
+::: italian_payroll_engine.MissingRuleError
 
-::: ccnl_engine.OutOfScopeError
+::: italian_payroll_engine.OutOfScopeError
 
-::: ccnl_engine.UnknownCcnlError
+::: italian_payroll_engine.UnknownCcnlError
 
-::: ccnl_engine.UnknownLevelError
+::: italian_payroll_engine.UnknownLevelError
 
-::: ccnl_engine.UnsupportedTaxYearError
+::: italian_payroll_engine.UnsupportedTaxYearError
 
 Una parola chiave sconosciuta al costruttore di un ingresso, o un argomento obbligatorio omesso, genera il `TypeError` nativo di Python prima della validazione del motore. È un errore di programmazione, non un valore d'ingresso errato. Una richiesta salvata con un'altra versione dello schema genera `InvalidInputError` con un rimedio: non esiste migrazione. Leggila con la versione che l'ha scritta o ricreala.

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.event.facade import (
     AbsenceEvent,
     AbsentTeammateEvent,
     ArrearsEvent,

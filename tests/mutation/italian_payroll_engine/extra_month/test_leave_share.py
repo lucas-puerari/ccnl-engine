@@ -11,7 +11,7 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -19,19 +19,22 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.absence.insured.inputs import MaternityLeaveEvent
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.extra_month.leave_share import (
+from italian_payroll_engine.absence.insured.inputs import MaternityLeaveEvent
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.extra_month.leave_share import (
     LeaveShare,
     leave_share,
     maternity_share,
     with_leave_share,
 )
-from ccnl_engine.extra_month.models import ExtraMonthAccrual
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind, ExtraMonthSchedule
-from ccnl_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
-from ccnl_engine.period.facts.inputs import PeriodFacts
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.schedule.models import (
+    ExtraMonthKind,
+    ExtraMonthSchedule,
+)
+from italian_payroll_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
+from italian_payroll_engine.period.facts.inputs import PeriodFacts
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 _SCHEDULE = ExtraMonthSchedule(
     kind=ExtraMonthKind.THIRTEENTH,

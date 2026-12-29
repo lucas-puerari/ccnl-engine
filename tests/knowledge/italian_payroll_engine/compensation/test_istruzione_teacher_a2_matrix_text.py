@@ -5,7 +5,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
-from tests.knowledge.ccnl_engine.compensation import (
+from tests.knowledge.italian_payroll_engine.compensation import (
     test_istruzione_school_base_grid_text as grid,
 )
 

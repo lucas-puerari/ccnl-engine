@@ -35,10 +35,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import MaternityLeaveEvent
-from ccnl_engine.inputs import WorkerCategory
-from ccnl_engine.sickness.base.inputs import InpsSicknessBase
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from italian_payroll_engine.events import MaternityLeaveEvent
+from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 _LOWER = InpsSicknessBase(Decimal(1500), Decimal(0))
 

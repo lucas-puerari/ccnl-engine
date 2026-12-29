@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -25,9 +25,9 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -37,12 +37,12 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.sickness.wage.rules import derived_wages
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.wage.rules import derived_wages
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 _CCNL = "cooperative-consorzi-agricoli"
 _MONDAY = date(2026, 7, 6)

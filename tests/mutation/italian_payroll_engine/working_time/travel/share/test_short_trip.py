@@ -12,11 +12,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from ccnl_engine.working_time.travel.quotas import share_amount
-from ccnl_engine.working_time.travel.share.models import TravelDailyShare
-from ccnl_engine.working_time.travel.share.rules import short_trip
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+from italian_payroll_engine.working_time.travel.quotas import share_amount
+from italian_payroll_engine.working_time.travel.share.models import TravelDailyShare
+from italian_payroll_engine.working_time.travel.share.rules import short_trip
 
 _MONTHLY = Decimal("1740.00")
 _LEGNO = TravelDailyShare(

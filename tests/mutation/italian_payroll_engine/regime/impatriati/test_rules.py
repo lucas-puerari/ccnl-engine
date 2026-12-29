@@ -13,11 +13,14 @@ from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.regime.impatriati.inputs import ImpatriatiRegime
-from ccnl_engine.regime.impatriati.rules import impatriati_reduction
-from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, period
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.regime.impatriati.inputs import ImpatriatiRegime
+from italian_payroll_engine.regime.impatriati.rules import impatriati_reduction
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
+    commercio_l4,
+    period,
+)
 
 _CENT = Decimal("0.01")
 _MOVED = ImpatriatiRegime(date(2026, 1, 1), minor_child=False)

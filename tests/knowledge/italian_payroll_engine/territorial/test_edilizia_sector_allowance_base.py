@@ -11,8 +11,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.territorial.loaders import load_territorial_tables
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
+from italian_payroll_engine.territorial.loaders import load_territorial_tables
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
 
 pytestmark = pytest.mark.census("edilizia-ance")
 

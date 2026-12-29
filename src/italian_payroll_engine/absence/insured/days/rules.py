@@ -7,12 +7,12 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.absence.insured.rules import MonthPay
 
 __all__ = ["deducted_days", "month_of_leave", "part_month_of_leave"]
 

@@ -38,7 +38,7 @@ from typing import TYPE_CHECKING, Final
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -48,8 +48,8 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.events import AbsenceEvent, LeaveBucket, LeaveTakenEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import AbsenceEvent, LeaveBucket, LeaveTakenEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     EmploymentSector,
     FamilyComposition,
@@ -65,8 +65,8 @@ from ccnl_engine.inputs import (
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine import CompetenceYearResult, PeriodResult
-    from ccnl_engine.inputs import LeaveBalance
+    from italian_payroll_engine import CompetenceYearResult, PeriodResult
+    from italian_payroll_engine.inputs import LeaveBalance
 
 _HIRED: Final = date(2026, 1, 1)
 _ENDED: Final = date(2026, 10, 31)

@@ -23,8 +23,8 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     AbsenceEvent,
     DisabilityPermitEvent,
     DisciplinaryFineEvent,
@@ -35,14 +35,14 @@ from ccnl_engine.events import (
     StudyPermitKind,
     WorkInjuryEvent,
 )
-from tests.knowledge.ccnl_engine.employment.agri_builders import (
+from tests.knowledge.italian_payroll_engine.employment.agri_builders import (
     FLOWERS,
     PART_TIME,
     agri_run,
     otd_run,
     posted,
 )
-from tests.knowledge.ccnl_engine.employment.builders import amounts
+from tests.knowledge.italian_payroll_engine.employment.builders import amounts
 
 pytestmark = pytest.mark.census("operai-agricoli-florovivaisti")
 

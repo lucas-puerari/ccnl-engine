@@ -11,15 +11,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.apprenticeship.dual.rules import dual_chain
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.employment.apprentice.inputs import (
+from italian_payroll_engine.apprenticeship.dual.rules import dual_chain
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.employment.apprentice.inputs import (
     Apprentice,
     ApprenticeshipProgramme,
     DualHours,
 )
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 _HOURS = DualHours(Decimal(0), Decimal(0), Decimal(160))
 LEVEL = "4"

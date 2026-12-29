@@ -4,26 +4,26 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.facade import (
     BilateralFundEvent,
     TerminationTFREvent,
     TfrAdvanceEvent,
 )
-from ccnl_engine.event.handlers import (
+from italian_payroll_engine.event.handlers import (
     EventEffect,
     _EventHandlerCtx,
 )
-from ccnl_engine.fund.health.rules import cassa_edile_inps_delta
-from ccnl_engine.ledger.models import AccountKind, PostingIntent
-from ccnl_engine.ledger.remittance.models import SEVERANCE_WITHHOLDING
-from ccnl_engine.pay_item.facade import (
+from italian_payroll_engine.fund.health.rules import cassa_edile_inps_delta
+from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
+from italian_payroll_engine.ledger.remittance.models import SEVERANCE_WITHHOLDING
+from italian_payroll_engine.pay_item.facade import (
     EmployeeWithholdingItem,
     EmployerContributionItem,
     TfrSettlementItem,
 )
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import _require_resolution
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import _require_resolution
 
 
 def _handle_bilateral_fund(
@@ -115,7 +115,7 @@ def _handle_termination_tfr(
 
     A settlement without a caller payout is computed after the amounts of
     the run, which accrue its last TFR quota
-    (:func:`~ccnl_engine.severance.settlement.services.tfr_settlement`):
+    (:func:`~italian_payroll_engine.severance.settlement.services.tfr_settlement`):
     this handler posts nothing for it.
 
     Returns:
@@ -164,7 +164,7 @@ def _handle_tfr_advance(_event: TfrAdvanceEvent, _ctx: _EventHandlerCtx) -> Even
     """Handle an advance on the TFR, paid after the amounts of the run.
 
     The TFR accrued bounds it, the quota of the run included
-    (:func:`~ccnl_engine.severance.advance.services.pay_tfr`): this handler
+    (:func:`~italian_payroll_engine.severance.advance.services.pay_tfr`): this handler
     posts nothing.
 
     Returns:

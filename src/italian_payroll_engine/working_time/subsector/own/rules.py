@@ -4,14 +4,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.working_time.subsector.accrual.rules import hourly_leave, ratei_update
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.working_time.subsector.accrual.rules import (
+    hourly_leave,
+    ratei_update,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.coverage.models import CCNLWorkRules
-    from ccnl_engine.agreement.validity.rules import TimeSeries
-    from ccnl_engine.compensation.models import CCNLParameters, Level
-    from ccnl_engine.working_time.subsector.models import SubsectorRules
+    from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
+    from italian_payroll_engine.agreement.validity.rules import TimeSeries
+    from italian_payroll_engine.compensation.models import CCNLParameters, Level
+    from italian_payroll_engine.working_time.subsector.models import SubsectorRules
 
 __all__ = ["own_levels", "own_parameters", "own_work_rules"]
 

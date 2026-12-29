@@ -9,17 +9,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.variable_pay.inputs import BilateralFundEvent
+from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.variable_pay.inputs import BilateralFundEvent
 
 if TYPE_CHECKING:
-    from ccnl_engine.fund.health.models import ContractualFund
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["UNNAMED_FUND", "event_fund_notice", "less_event_funds"]
 

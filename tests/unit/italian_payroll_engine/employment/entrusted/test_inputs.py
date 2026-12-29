@@ -8,13 +8,13 @@ from typing import cast
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.employment.duties.inputs import HigherDuties
-from ccnl_engine.employment.entrusted.inputs import EntrustedWork
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import Permanent
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.types import FrozenDict
+from italian_payroll_engine import Employment
+from italian_payroll_engine.employment.duties.inputs import HigherDuties
+from italian_payroll_engine.employment.entrusted.inputs import EntrustedWork
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import Permanent
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.types import FrozenDict
 
 _DUTIES = HigherDuties("C3", date(2026, 3, 1))
 

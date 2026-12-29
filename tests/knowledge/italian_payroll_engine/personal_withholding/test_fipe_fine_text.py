@@ -21,8 +21,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import DisciplinaryFineEvent
-from tests.knowledge.ccnl_engine.fipe_cases import CATERING, MAIN, run
+from italian_payroll_engine.events import DisciplinaryFineEvent
+from tests.knowledge.italian_payroll_engine.fipe_cases import CATERING, MAIN, run
 
 
 @pytest.mark.parametrize("ccnl", [MAIN, CATERING])

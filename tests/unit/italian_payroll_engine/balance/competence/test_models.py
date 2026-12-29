@@ -7,12 +7,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.balance.competence.models import EmploymentAccrualState
-from ccnl_engine.contribution.base.models import InpsBaseYtd
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.run.models import PayrollRunId, RunKind
-from ccnl_engine.severance.provision.models import TfrQuotaYtd
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.contribution.base.models import InpsBaseYtd
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.run.models import PayrollRunId, RunKind
+from italian_payroll_engine.severance.provision.models import TfrQuotaYtd
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 _FIELD = "EmploymentAccrualState.competence_runs"
 

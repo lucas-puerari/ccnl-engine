@@ -116,8 +116,8 @@
         "section": "Art. 25"
       },
       "discriminant": "collective_superminimum_level_eight",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#levels.fixed_allowances",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#levels.fixed_allowances",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
@@ -131,8 +131,8 @@
         "section": "Art. 38"
       },
       "discriminant": "discontinuous_217_5_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
@@ -146,8 +146,8 @@
         "section": "Art. 25"
       },
       "discriminant": "edr_all_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#levels.fixed_allowances",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#levels.fixed_allowances",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
@@ -161,13 +161,13 @@
         "section": "Art. 25, Lapidei"
       },
       "discriminant": "lapidei_2025",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#levels",
-      "calculation": "src/ccnl_engine/compensation/base/services.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#levels",
+      "calculation": "src/italian_payroll_engine/compensation/base/services.py",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_materiali_confapi_renewal_text.py::test_the_pay_of_a_month[eight_november]",
-        "tests/knowledge/ccnl_engine/compensation/test_materiali_confapi_renewal_text.py::test_the_pay_of_a_month[five_november]",
-        "tests/knowledge/ccnl_engine/compensation/test_materiali_confapi_renewal_text.py::test_the_pay_of_a_month[one_september]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_renewal_text.py::test_the_pay_of_a_month[eight_november]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_renewal_text.py::test_the_pay_of_a_month[five_november]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_renewal_text.py::test_the_pay_of_a_month[one_september]"
       ],
       "remediation": "Recheck the tables at the meeting of May 2027 and at the next renewal (30 June 2028)."
     },
@@ -180,8 +180,8 @@
         "section": "Art. 9"
       },
       "discriminant": "lapidei_classification",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#levels",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#levels",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
@@ -555,8 +555,8 @@
         "section": "Art. 19"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
@@ -570,8 +570,8 @@
         "section": "Art. 19"
       },
       "discriminant": "shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
@@ -615,8 +615,8 @@
         "section": "Art. 19"
       },
       "discriminant": "night",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
@@ -630,11 +630,11 @@
         "section": "Art. 19"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_lapidei_confapi_work_rules.py::test_overtime_and_the_sixth_day"
+        "tests/mutation/italian_payroll_engine/working_time/test_lapidei_confapi_work_rules.py::test_overtime_and_the_sixth_day"
       ],
       "remediation": "Recheck the linked test and clause at next renewal."
     },
@@ -647,11 +647,11 @@
         "section": "Art. 19"
       },
       "discriminant": "sixth_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_lapidei_confapi_work_rules.py::test_overtime_and_the_sixth_day"
+        "tests/mutation/italian_payroll_engine/working_time/test_lapidei_confapi_work_rules.py::test_overtime_and_the_sixth_day"
       ],
       "remediation": "Recheck the linked test and clause at next renewal."
     },
@@ -683,7 +683,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[materiali-costruzione-lapidei-confapi]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[materiali-costruzione-lapidei-confapi]"
       ],
       "remediation": "Recheck: a working day for art. 21, so 30%, at night 50%."
     },
@@ -831,12 +831,12 @@
         "section": "Art. 52"
       },
       "discriminant": "employer_topup_50_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.insured_absence.parental",
-      "calculation": "src/ccnl_engine: parental_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.insured_absence.parental",
+      "calculation": "src/italian_payroll_engine: parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/absence/insured/parental/test_handlers.py::test_lapidei_starts_in_july_and_excludes_enhanced_months",
-        "tests/mutation/ccnl_engine/absence/insured/parental/test_handlers.py::test_lapidei_tops_up_to_the_whole_from_2027[whole]"
+        "tests/mutation/italian_payroll_engine/absence/insured/parental/test_handlers.py::test_lapidei_starts_in_july_and_excludes_enhanced_months",
+        "tests/mutation/italian_payroll_engine/absence/insured/parental/test_handlers.py::test_lapidei_tops_up_to_the_whole_from_2027[whole]"
       ],
       "remediation": "Recheck the linked test and clause at next renewal."
     },
@@ -849,11 +849,11 @@
         "section": "Art. 52"
       },
       "discriminant": "hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.parental_hourly",
-      "calculation": "src/ccnl_engine: parental_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.parental_hourly",
+      "calculation": "src/italian_payroll_engine: parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/absence/insured/parental/hourly/test_handlers.py::test_half_day_remaining_under_collective_cap"
+        "tests/mutation/italian_payroll_engine/absence/insured/parental/hourly/test_handlers.py::test_half_day_remaining_under_collective_cap"
       ],
       "remediation": "Recheck the linked test and clause at next renewal."
     },
@@ -911,11 +911,11 @@
         "section": "Art. 39"
       },
       "discriminant": "contractual_lapidei",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#parameters.contractual_fund_contribution",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#parameters.contractual_fund_contribution",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/pension_fund/services/test_contractual.py::test_owed_without_enrolment"
+        "tests/mutation/italian_payroll_engine/pension_fund/services/test_contractual.py::test_owed_without_enrolment"
       ],
       "remediation": "Recheck the linked test and clause at next renewal."
     },
@@ -928,11 +928,11 @@
         "section": "Art. 39"
       },
       "discriminant": "employer_2_4_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/pension_fund/services/test_contractual.py::test_added_to_the_ordinary_contributions"
+        "tests/mutation/italian_payroll_engine/pension_fund/services/test_contractual.py::test_added_to_the_ordinary_contributions"
       ],
       "remediation": "Recheck the linked test and clause at next renewal."
     },
@@ -960,11 +960,11 @@
         "section": "Allegato VI"
       },
       "discriminant": "tfr_wage_base",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/pension_fund/services/test_contractual.py::test_added_to_the_ordinary_contributions"
+        "tests/mutation/italian_payroll_engine/pension_fund/services/test_contractual.py::test_added_to_the_ordinary_contributions"
       ],
       "remediation": "Recheck the linked test and clause at next renewal."
     },
@@ -977,11 +977,11 @@
         "section": "Allegato VI"
       },
       "discriminant": "worker_1_4_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/pension_fund/services/test_contractual.py::test_added_to_the_ordinary_contributions"
+        "tests/mutation/italian_payroll_engine/pension_fund/services/test_contractual.py::test_added_to_the_ordinary_contributions"
       ],
       "remediation": "Recheck the linked test and clause at next renewal."
     },
@@ -1054,8 +1054,8 @@
         "section": "Art. 26"
       },
       "discriminant": "five_biennial",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority_increments",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
@@ -1114,8 +1114,8 @@
         "section": "Art. 29"
       },
       "discriminant": "lapidei_day_2_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: shift_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: shift_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
@@ -1174,8 +1174,8 @@
         "section": "Art. 51"
       },
       "discriminant": "comporto_14_of_30",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
@@ -1204,8 +1204,8 @@
         "section": "Art. 51"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
@@ -1219,8 +1219,8 @@
         "section": "Art. 51"
       },
       "discriminant": "operai_intermedi",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
@@ -1234,8 +1234,8 @@
         "section": "Art. 51"
       },
       "discriminant": "severe_disease",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
@@ -1279,11 +1279,11 @@
         "section": "Art. 21 and nota a verbale"
       },
       "discriminant": "coincident_sunday",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_materiali_confapi_renewal_text.py::test_the_fourth_of_october_2026_is_a_sunday_holiday"
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_renewal_text.py::test_the_fourth_of_october_2026_is_a_sunday_holiday"
       ],
       "remediation": "Recheck the list of art. 21 at the next renewal."
     },
@@ -1296,8 +1296,8 @@
         "section": "Art. 19"
       },
       "discriminant": "compensatory_rest",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
@@ -1311,8 +1311,8 @@
         "section": "Art. 19"
       },
       "discriminant": "holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
@@ -1345,8 +1345,8 @@
       "calculation": "holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_ordinary_hours_of_a_sunday[materiali-costruzione-lapidei-confapi]",
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_day_of_the_rest_is_a_festive_day"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_ordinary_hours_of_a_sunday[materiali-costruzione-lapidei-confapi]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_day_of_the_rest_is_a_festive_day"
       ],
       "remediation": "Recheck the 12%, the premium alone, and the 50% of the day of the rest, paid with its hours."
     },
@@ -1389,11 +1389,11 @@
         "section": "Art. 69"
       },
       "discriminant": "impiegati_levels_seniority",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_materiali_confapi.py::test_the_band_by_category_role_and_cause[6-impiegato-roles4-resignation-30-expected4]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_materiali_confapi.py::test_the_band_by_category_role_and_cause[6-impiegato-roles4-resignation-30-expected4]"
       ],
       "remediation": "Recheck the linked test and clause at next renewal."
     },
@@ -1421,11 +1421,11 @@
         "section": "Art. 69"
       },
       "discriminant": "intermedi_levels_seniority",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_materiali_confapi.py::test_the_band_by_category_role_and_cause[3-operaio-roles1-dismissal-80-expected1]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_materiali_confapi.py::test_the_band_by_category_role_and_cause[3-operaio-roles1-dismissal-80-expected1]"
       ],
       "remediation": "Recheck the linked test and clause at next renewal."
     },
@@ -1438,11 +1438,11 @@
         "section": "Art. 69"
       },
       "discriminant": "operai_seven_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_materiali_confapi.py::test_the_band_by_category_role_and_cause[5-operaio-roles0-dismissal-130-expected0]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_materiali_confapi.py::test_the_band_by_category_role_and_cause[5-operaio-roles0-dismissal-130-expected0]"
       ],
       "remediation": "Recheck the linked test and clause at next renewal."
     },
@@ -1545,8 +1545,8 @@
         "section": "Art. 28"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
@@ -1650,11 +1650,11 @@
         "section": "Art. 36"
       },
       "discriminant": "lapidei_over_24_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.travel_allowance.daily_share",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.travel_allowance.daily_share",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_lapidei_confapi_work_rules.py::test_a_mission_past_24_hours_pays_the_diaria_and_the_travel_hours"
+        "tests/mutation/italian_payroll_engine/working_time/test_lapidei_confapi_work_rules.py::test_a_mission_past_24_hours_pays_the_diaria_and_the_travel_hours"
       ],
       "remediation": "Recheck the linked test and clause at next renewal."
     },
@@ -1667,11 +1667,11 @@
         "section": "Art. 36"
       },
       "discriminant": "hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.travel_allowance.travel_hours_share",
-      "calculation": "src/ccnl_engine: travel_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.travel_allowance.travel_hours_share",
+      "calculation": "src/italian_payroll_engine: travel_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_lapidei_confapi_work_rules.py::test_a_mission_past_24_hours_pays_the_diaria_and_the_travel_hours"
+        "tests/mutation/italian_payroll_engine/working_time/test_lapidei_confapi_work_rules.py::test_a_mission_past_24_hours_pays_the_diaria_and_the_travel_hours"
       ],
       "remediation": "Recheck the linked test and clause at next renewal."
     },
@@ -1894,8 +1894,8 @@
         "section": "Art. 17"
       },
       "discriminant": "flex_10_15_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: working_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: working_time",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
@@ -1909,8 +1909,8 @@
         "section": "Art. 24"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: working_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: working_time",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
@@ -1924,8 +1924,8 @@
         "section": "Art. 16"
       },
       "discriminant": "weekly_40_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: working_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: working_time",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."

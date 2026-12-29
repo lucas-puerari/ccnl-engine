@@ -13,8 +13,8 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.events import ParentalLeaveEvent, ParentalLeaveTaken
-from tests.knowledge.ccnl_engine.chimica_cases import month
+from italian_payroll_engine.events import ParentalLeaveEvent, ParentalLeaveTaken
+from tests.knowledge.italian_payroll_engine.chimica_cases import month
 
 pytestmark = pytest.mark.census("chimica-farmaceutica-federchimica")
 

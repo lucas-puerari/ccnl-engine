@@ -37,7 +37,7 @@
     "effective_until": null,
     "published_at": "2026-12-23",
     "source": "D.L. 30 dicembre 1979 n. 663, artt. 1-2 (conv. L. 29 febbraio 1980 n. 33) for the waiting period and the indemnity; INPS circ. 9/1983, 145/1993 and 120/2004 for the 180 days of a calendar year (annual_max_provenance); cover as summarised by Assolombarda, Lavoro a tempo indeterminato - Tutele previdenziali (secondary, read 2026-10-04)",
-    "source_hash": "e49a7be3e510ca7a9fe3379be6bf0de3ad6a65f1d44d1570e16a24bb07fa4839",
+    "source_hash": "4cc2e14686d658d84caa699f558e458bf3702f58f758e7693cc2528e1a5203de",
     "source_type": "contracting_party"
   },
   "annual_max_days": 180,
@@ -375,7 +375,7 @@
             "section": "Lavoratori dipendenti: modalità di pagamento",
             "quote": "Per alcune tipologie di lavoratori è previsto il pagamento diretto da parte dell’INPS (operai agricoli a tempo determinato, lavoratori non agricoli a tempo determinato per le giornate non indennizzate dal datore di lavoro"
           },
-          "transformation": "The employer advances nothing to an operaio agricolo a tempo determinato: INPS pays its share of every day directly. The days of D.L. 463/1983 art. 5 c. 1 do not apply: the page gives the agricultural fixed-term worker 'un numero di giorni pari al numero di giorni di iscrizione negli elenchi (fino a un massimo di 180 giorni nell’anno solare)' with 51 days of agricultural work the year before or 51 in the current year (30 days at most then: INPS, Guida alla tutela previdenziale della malattia, settembre 2024, p. 4, sha256 a1e151fbffb42a87a9d93b748dc70ceeeffea1a4f246932d44259aa573144c7b), from SicknessEpisode.agricultural_days (ccnl_engine.sickness.agricultural.rules); an episode without them is capped at the 180 a year (limitation sickness_agricultural_fixed_term_days). short_work_days keeps the 30 days of c. 3 only to satisfy the shared model and is not read on this path."
+          "transformation": "The employer advances nothing to an operaio agricolo a tempo determinato: INPS pays its share of every day directly. The days of D.L. 463/1983 art. 5 c. 1 do not apply: the page gives the agricultural fixed-term worker 'un numero di giorni pari al numero di giorni di iscrizione negli elenchi (fino a un massimo di 180 giorni nell’anno solare)' with 51 days of agricultural work the year before or 51 in the current year (30 days at most then: INPS, Guida alla tutela previdenziale della malattia, settembre 2024, p. 4, sha256 a1e151fbffb42a87a9d93b748dc70ceeeffea1a4f246932d44259aa573144c7b), from SicknessEpisode.agricultural_days (italian_payroll_engine.sickness.agricultural.rules); an episode without them is capped at the 180 a year (limitation sickness_agricultural_fixed_term_days). short_work_days keeps the 30 days of c. 3 only to satisfy the shared model and is not read on this path."
         }
       }
     }

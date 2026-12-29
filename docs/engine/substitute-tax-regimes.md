@@ -51,8 +51,8 @@ Un datore pubblico può applicare un CCNL privato, ma per questi regimi il rappo
 ```python
 from decimal import Decimal
 
-from ccnl_engine import EmployerProfile, Employment, Headcount
-from ccnl_engine.inputs import (
+from italian_payroll_engine import EmployerProfile, Employment, Headcount
+from italian_payroll_engine.inputs import (
     EmployerActivity,
     EmploymentSector,
     Permanent,
@@ -84,7 +84,7 @@ Passa il rinnovo come `BonusEvent`, con `kind="contract_renewal"` e data di firm
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.events import BonusEvent
+from italian_payroll_engine.events import BonusEvent
 
 renewal = BonusEvent(
     event_date=date(2026, 3, 10),
@@ -165,7 +165,7 @@ Questi esempi costruiscono eventi, non calcolano un cedolino. Passali in `Period
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.events import HolidayWorkEvent, NightShiftEvent
+from italian_payroll_engine.events import HolidayWorkEvent, NightShiftEvent
 
 night = NightShiftEvent(
     event_date=date(2026, 3, 10), supplement_amount=Decimal(2_000)

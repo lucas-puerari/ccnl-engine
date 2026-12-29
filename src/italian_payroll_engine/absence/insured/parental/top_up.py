@@ -8,15 +8,17 @@ from typing import TYPE_CHECKING, Annotated, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.absence.insured.maternity_base import maternity_offset
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.absence.insured.maternity_base import maternity_offset
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.models import MaternityRules
-    from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
-    from ccnl_engine.absence.insured.rules import MonthPay
-    from ccnl_engine.sickness.base.inputs import InpsSicknessBase
+    from italian_payroll_engine.absence.insured.models import MaternityRules
+    from italian_payroll_engine.absence.insured.parental.inputs import (
+        ParentalLeaveEvent,
+    )
+    from italian_payroll_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
 
 __all__ = [
     "ParentalRateStep",

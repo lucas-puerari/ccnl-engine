@@ -6,8 +6,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.tax_credit.recovery.models import RecoveryPlan
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
 
 _ZERO = Decimal(0)
 

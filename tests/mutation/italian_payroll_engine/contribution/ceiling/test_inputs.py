@@ -11,11 +11,11 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.contribution.ceiling.inputs import (
+from italian_payroll_engine.contribution.ceiling.inputs import (
     ContributionHistory,
     IvsCeilingBasis,
 )
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 
 @pytest.mark.parametrize(

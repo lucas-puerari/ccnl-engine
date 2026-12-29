@@ -2,7 +2,7 @@
 
 A value of the wrong type, ``NaN``, an infinity, a ``bool`` given as an
 ``int``, a ``datetime`` given as a ``date`` or a malformed string is
-rejected with :class:`~ccnl_engine.InvalidInputError` naming the field, and
+rejected with :class:`~italian_payroll_engine.InvalidInputError` naming the field, and
 an invalid element of a collection is rejected wherever it sits, never
 accepted and never surfacing later as ``AttributeError``, ``TypeError`` or
 ``decimal.InvalidOperation``.
@@ -19,7 +19,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -29,7 +29,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     AbsenceEvent,
     ArrearsEvent,
     BilateralFundEvent,
@@ -43,7 +43,7 @@ from ccnl_engine.events import (
     TerminationTFREvent,
     WelfareEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     Apprentice,
     CalendarOverride,
     CalendarOverrideReason,
@@ -76,7 +76,7 @@ from ccnl_engine.inputs import (
     WorkCalendar,
     WorkPattern,
 )
-from tests.integration.ccnl_engine.family.builders import (
+from tests.integration.italian_payroll_engine.family.builders import (
     declared_dependent,
 )
 

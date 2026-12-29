@@ -7,16 +7,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.balance.cash.account.models import EarningsYtd
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.obligation.models import (
+from italian_payroll_engine.balance.cash.account.models import EarningsYtd
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.obligation.models import (
     EmploymentObligations,
     RecoveryObligation,
 )
-from ccnl_engine.calendar.payment.models import PaymentId
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.run.models import PayrollRunId
-from ccnl_engine.tax_credit.recovery.models import RecoveryPlan
+from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.run.models import PayrollRunId
+from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
 
 _PAYMENTS = "TaxCashState.payments"
 

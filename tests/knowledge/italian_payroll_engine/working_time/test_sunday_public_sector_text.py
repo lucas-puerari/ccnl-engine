@@ -20,9 +20,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import OvertimeEvent, OvertimeKind
-from ccnl_engine.inputs import Weekday
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from italian_payroll_engine.events import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.inputs import Weekday
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 _SUNDAY = date(2026, 11, 8)
 

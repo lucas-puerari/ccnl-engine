@@ -16,9 +16,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.working_time.subsector.rules import with_subsector
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
 
 #: Art. 17 of the operai agricoli: the kinds of the part-time hours at 15%.
 _PART_TIME = dict.fromkeys(

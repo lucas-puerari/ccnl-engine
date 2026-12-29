@@ -27,14 +27,14 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     HolidayWorkEvent,
     HolidayWorkKind,
     NightShiftEvent,
     OvertimeEvent,
     OvertimeKind,
 )
-from tests.knowledge.ccnl_engine.federmeccanica_cases import (
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import (
     IMPIEGATO,
     OPERAIO,
     paid,
@@ -42,7 +42,7 @@ from tests.knowledge.ccnl_engine.federmeccanica_cases import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.inputs import WorkerCategory
+    from italian_payroll_engine.inputs import WorkerCategory
 
 pytestmark = pytest.mark.census("metalmeccanico-federmeccanica")
 

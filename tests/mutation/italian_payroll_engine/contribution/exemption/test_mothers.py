@@ -14,18 +14,18 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import Employment, InvalidInputError
-from ccnl_engine.contribution.exemption.inputs import MothersExemption
-from ccnl_engine.contribution.exemption.mothers import (
+from italian_payroll_engine import Employment, InvalidInputError
+from italian_payroll_engine.contribution.exemption.inputs import MothersExemption
+from italian_payroll_engine.contribution.exemption.mothers import (
     MOTHERS_COMPONENT,
     with_mother_exemption,
 )
-from ccnl_engine.contribution.results import (
+from italian_payroll_engine.contribution.results import (
     ContributionBreakdown,
     ContributionComponent,
 )
-from ccnl_engine.events import BonusEvent, NoticeIndemnityEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import BonusEvent, NoticeIndemnityEvent
+from italian_payroll_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     FixedTerm,
@@ -36,17 +36,19 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
-from tests.integration.ccnl_engine.irpef.declaration.builders import RENEWAL_WAIVED
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
+from tests.integration.italian_payroll_engine.irpef.declaration.builders import (
+    RENEWAL_WAIVED,
+)
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.event.types import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.event.types import WorkEvent
 
 _YOUNGEST = date(2015, 4, 2)
 

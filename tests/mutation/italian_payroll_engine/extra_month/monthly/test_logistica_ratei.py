@@ -8,13 +8,18 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import CompetenceYearPlan, PayrollEngine, PayrollRun, PeriodFacts
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.events import MonthlyRateiEvent, WorkEvent
-from ccnl_engine.extra_month.monthly.rules import monthly_days
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
-from tests.knowledge.ccnl_engine.extra_month.builders_logistica import (
+from italian_payroll_engine import (
+    CompetenceYearPlan,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+)
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.events import MonthlyRateiEvent, WorkEvent
+from italian_payroll_engine.extra_month.monthly.rules import monthly_days
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.extra_month.builders_logistica import (
     STAFF,
     calculate,
     employer,
@@ -23,7 +28,7 @@ from tests.knowledge.ccnl_engine.extra_month.builders_logistica import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.inputs import PeriodState
+    from italian_payroll_engine.inputs import PeriodState
 
 _CRAFT = "artigianato"
 _BOTH = {"thirteenth": Decimal("163.05"), "fourteenth": Decimal("162.24")}

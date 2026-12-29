@@ -30,15 +30,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import (
     AbsenceEvent,
     InpsSicknessBase,
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.inputs import Weekday, WorkerCategory
-from tests.knowledge.ccnl_engine.fipe_cases import CATERING, MAIN, run
+from italian_payroll_engine.inputs import Weekday, WorkerCategory
+from tests.knowledge.italian_payroll_engine.fipe_cases import CATERING, MAIN, run
 
 _CCNLS = pytest.mark.parametrize("ccnl", [MAIN, CATERING])
 _OPERAIO = {"category": WorkerCategory.OPERAIO}

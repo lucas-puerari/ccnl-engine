@@ -7,8 +7,12 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.facade import CCNL
-from tests.unit.ccnl_engine.builders import _level, _series_with_prov, make_ccnl_dict
+from italian_payroll_engine.agreement.facade import CCNL
+from tests.unit.italian_payroll_engine.builders import (
+    _level,
+    _series_with_prov,
+    make_ccnl_dict,
+)
 
 
 def _with_levels(*extra: dict[str, Any], app_type: str = "none") -> dict[str, Any]:

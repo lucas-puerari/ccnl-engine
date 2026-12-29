@@ -7,9 +7,9 @@ from functools import cache
 
 from pydantic import ValidationError
 
-from ccnl_engine.bundle.loaders import read_resource
-from ccnl_engine.calendar.holiday.models import NationalHolidays
-from ccnl_engine.errors import DataIntegrityError
+from italian_payroll_engine.bundle.loaders import read_resource
+from italian_payroll_engine.calendar.holiday.models import NationalHolidays
+from italian_payroll_engine.errors import DataIntegrityError
 
 __all__ = ["load_national_holidays"]
 

@@ -1004,7 +1004,7 @@ Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli 
 
     **Quando:** si applica `inps_employer`.
 
-    **Come si risolve:** Resolved: the employer states its INPS sector (EmployerProfile.inps_sector, industria or terziario by the CSC of its ATECO in the INPS manual); without it the run has a missing_fact inps_sector blocker. Tested in tests/integration/ccnl_engine/api/test_engine_modes.py.
+    **Come si risolve:** Resolved: the employer states its INPS sector (EmployerProfile.inps_sector, industria or terziario by the CSC of its ATECO in the INPS manual); without it the run has a missing_fact inps_sector blocker. Tested in tests/integration/italian_payroll_engine/api/test_engine_modes.py.
 
 !!! note "logistica-trasporto-confetra/level_6j_apprenticeship · base_salary · effetto sugli importi: yes · resolved"
     Level 6J uses the 2018, 2019 and 2020 hire cohorts until the mandatory 1 January 2026 promotion. Pre-2018 non-apprentice hires are refused without verified prior classification. An apprentice at 6J is paid 75% and 85% of the 6J minimum in the first and second year (Table A, 6° Junior) and moves to level 6 after 24 months of apprenticeship (art. 6), or on 1 January 2026 if earlier; there it continues on the level 6 row of Table A by the same apprenticeship year (Table A: 'Dopo un biennio di apprendistato al 6° livello Junior il lavoratore prosegue l'apprendistato per un ulteriore anno al 6° livello'). Promotions with matured seniority increments are refused unless the worker states earned increments at their original amounts; that fact preserves the unfinished biennium.
@@ -1076,7 +1076,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 
 ## Dati
 
-Il file da cui nasce questa pagina: [`agreement/logistica-trasporto-confetra.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json).
+Il file da cui nasce questa pagina: [`agreement/logistica-trasporto-confetra.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json).
 
 ## Esempio in Python
 

@@ -4,7 +4,7 @@ A contract family groups the CCNLs of one productive sector (for example
 ``metalmeccanica``) across employer size, legal form and signatories.  It is
 descriptive metadata: no rule, rate or contribution regime is inherited from
 it, and it is distinct from the INPS ``tax_sector`` and from the CNEL code.
-The Art. 12 TUIR dependants live in :mod:`ccnl_engine.family`, an unrelated
+The Art. 12 TUIR dependants live in :mod:`italian_payroll_engine.family`, an unrelated
 concept.
 """
 

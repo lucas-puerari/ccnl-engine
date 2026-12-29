@@ -13,20 +13,23 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.leave.balance.models import LeaveAccount
-from ccnl_engine.leave.deadline.models import PermitDeadline
-from ccnl_engine.leave.flexibility.inputs import FlexibilityWeekEvent
-from ccnl_engine.leave.settlement.services import settle_leave
-from ccnl_engine.leave.types import LeaveBucket
+from italian_payroll_engine.leave.balance.models import LeaveAccount
+from italian_payroll_engine.leave.deadline.models import PermitDeadline
+from italian_payroll_engine.leave.flexibility.inputs import FlexibilityWeekEvent
+from italian_payroll_engine.leave.settlement.services import settle_leave
+from italian_payroll_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.leave.flexibility.models import FlexibilityPermits
-    from ccnl_engine.leave.models import LeaveRules
-    from ccnl_engine.leave.settlement.models import LeaveSettlement, SettlementTerms
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.leave.flexibility.models import FlexibilityPermits
+    from italian_payroll_engine.leave.models import LeaveRules
+    from italian_payroll_engine.leave.settlement.models import (
+        LeaveSettlement,
+        SettlementTerms,
+    )
 
 __all__ = [
     "accrue_weeks",

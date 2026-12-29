@@ -14,9 +14,9 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 | Livello | Dal 1° gennaio 2026 | Errore? |
 |---|---:|---|
-| **C** | 814,60 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavoro+Domestico+%E2%80%94+DOMINA%2FFIDALDO%2FASSINDATCOLF+%28conviventi+a+orario+ridotto%2C+art.+14+c.+2%29&level=C&shown=814.60+from+2026-01-01&details=contract+page%2C+rules+2026.3) |
-| **BS** | 737,39 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavoro+Domestico+%E2%80%94+DOMINA%2FFIDALDO%2FASSINDATCOLF+%28conviventi+a+orario+ridotto%2C+art.+14+c.+2%29&level=BS&shown=737.39+from+2026-01-01&details=contract+page%2C+rules+2026.3) |
-| **B** | 702,25 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavoro+Domestico+%E2%80%94+DOMINA%2FFIDALDO%2FASSINDATCOLF+%28conviventi+a+orario+ridotto%2C+art.+14+c.+2%29&level=B&shown=702.25+from+2026-01-01&details=contract+page%2C+rules+2026.3) |
+| **C** | 814,60 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavoro+Domestico+%E2%80%94+DOMINA%2FFIDALDO%2FASSINDATCOLF+%28conviventi+a+orario+ridotto%2C+art.+14+c.+2%29&level=C&shown=814.60+from+2026-01-01&details=contract+page%2C+rules+2026.3) |
+| **BS** | 737,39 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavoro+Domestico+%E2%80%94+DOMINA%2FFIDALDO%2FASSINDATCOLF+%28conviventi+a+orario+ridotto%2C+art.+14+c.+2%29&level=BS&shown=737.39+from+2026-01-01&details=contract+page%2C+rules+2026.3) |
+| **B** | 702,25 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavoro+Domestico+%E2%80%94+DOMINA%2FFIDALDO%2FASSINDATCOLF+%28conviventi+a+orario+ridotto%2C+art.+14+c.+2%29&level=B&shown=702.25+from+2026-01-01&details=contract+page%2C+rules+2026.3) |
 
 **Fonte dei minimi:** [CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)](https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf), p. 59; [Ministero del Lavoro, Lavoro domestico, Tabella minimi retributivi, decorrenza 1 gennaio 2026](https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/tabella-lavoro-domestico-2026), p. 1.
 

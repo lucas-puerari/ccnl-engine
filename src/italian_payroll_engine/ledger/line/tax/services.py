@@ -1,31 +1,31 @@
 """Tax and credit base lines of a run: IRPEF, credits, surtax and PdR tax.
 
 Every line posts a non-negative amount; the account gives its direction
-and :mod:`~ccnl_engine.ledger.remittance.models` its codice tributo.
+and :mod:`~italian_payroll_engine.ledger.remittance.models` its codice tributo.
 """
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.ledger.line.services import WITHHOLDING, _BaseLine
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.ledger.remittance.models import (
+from italian_payroll_engine.ledger.line.services import WITHHOLDING, _BaseLine
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.ledger.remittance.models import (
     IRPEF_WITHHOLDING,
     PDR_SUBSTITUTE_TAX,
     TRATTAMENTO_CREDIT,
 )
-from ccnl_engine.pay_item.facade import (
+from italian_payroll_engine.pay_item.facade import (
     EmployeeWithholdingItem,
     TaxCreditItem,
     TaxRefundItem,
 )
-from ccnl_engine.pay_item.services import _ZERO
+from italian_payroll_engine.pay_item.services import _ZERO
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.amount.types import _PeriodAmounts
+    from italian_payroll_engine.amount.types import _PeriodAmounts
 
 __all__ = ["tax_lines"]
 
@@ -95,7 +95,7 @@ def _surtax_lines(amounts: _PeriodAmounts) -> list[_BaseLine]:
     """Return the surtax withheld and refunded on the run.
 
     The surtax withheld after the pay cap is split over what was due
-    (:meth:`~ccnl_engine.surtax.rules.RunSurtax\
+    (:meth:`~italian_payroll_engine.surtax.rules.RunSurtax\
 .allocate`): one line per component and reference year, coded 3802
     (regional), 3848 (municipal saldo) or 3847 (municipal acconto), and one
     uncoded ``surtax`` line for the surtax carried in for lack of pay.

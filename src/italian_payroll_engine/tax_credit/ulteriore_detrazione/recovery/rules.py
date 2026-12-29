@@ -12,7 +12,7 @@ whole excess back on its payslip.  The engine tracks the part of the
 deduction each run's withholding applied (the withholding without the
 deduction less the withholding with it: before the conguaglio the share of
 the deduction the pay period took, see
-:mod:`~ccnl_engine.withholding.rules`), keeps on the conguaglio payslip
+:mod:`~italian_payroll_engine.withholding.rules`), keeps on the conguaglio payslip
 what c. 7 allows (the whole excess up to 60 EUR, otherwise what the somma
 esente of the run compensates and the first installment of the rest) and
 defers the other nine installments to the next runs as a recovery
@@ -34,27 +34,31 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.balance.obligation.models import ULTERIORE_RECOVERY
-from ccnl_engine.irpef.net.rules import run_withholding
-from ccnl_engine.irpef.results import TaxLineItem
-from ccnl_engine.tax_credit.decision.rules import credit_decision
-from ccnl_engine.tax_credit.ulteriore_detrazione.plan.rules import post_running_plan
-from ccnl_engine.tax_credit.ulteriore_detrazione.rules import settle_ulteriore
+from italian_payroll_engine.balance.obligation.models import ULTERIORE_RECOVERY
+from italian_payroll_engine.irpef.net.rules import run_withholding
+from italian_payroll_engine.irpef.results import TaxLineItem
+from italian_payroll_engine.tax_credit.decision.rules import credit_decision
+from italian_payroll_engine.tax_credit.ulteriore_detrazione.plan.rules import (
+    post_running_plan,
+)
+from italian_payroll_engine.tax_credit.ulteriore_detrazione.rules import (
+    settle_ulteriore,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.irpef.net.rules import NetIrpef
-    from ccnl_engine.sector.models import YearRules
-    from ccnl_engine.tax_credit.account.models import CreditAccount
-    from ccnl_engine.tax_credit.recovery.models import (
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.irpef.net.rules import NetIrpef
+    from italian_payroll_engine.sector.models import YearRules
+    from italian_payroll_engine.tax_credit.account.models import CreditAccount
+    from italian_payroll_engine.tax_credit.recovery.models import (
         InstallmentRun,
         RecoveryPlan,
     )
-    from ccnl_engine.tax_credit.rules import CreditOutcome
-    from ccnl_engine.tax_credit.ulteriore_detrazione.rules import (
+    from italian_payroll_engine.tax_credit.rules import CreditOutcome
+    from italian_payroll_engine.tax_credit.ulteriore_detrazione.rules import (
         UlterioreSettlement,
     )
-    from ccnl_engine.withholding.rules import PeriodTax
+    from italian_payroll_engine.withholding.rules import PeriodTax
 
 __all__ = ["ulteriore_items", "withhold_with_ulteriore"]
 

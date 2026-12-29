@@ -5,7 +5,7 @@ overtime hourly rate and an explicit multiplier, the hourly rate of an
 absence, a flat supplement, a separate tax rate, a sick pay amount or a
 TFR payout or rate that overrides the engine.  Each such event records one
 decision with origin
-:attr:`~ccnl_engine.decision.models.DecisionOrigin.CALLER_SUPPLIED`: the
+:attr:`~italian_payroll_engine.decision.models.DecisionOrigin.CALLER_SUPPLIED`: the
 fields it took from the caller, their values and, where the bundle has a
 comparable value (a CCNL band, the hourly divisor), that value for
 comparison.  The amounts do not change.  A value the caller leaves out
@@ -21,17 +21,17 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.board.price.inputs import STATED_VALUES
-from ccnl_engine.compensation.second_level.rules import (
+from italian_payroll_engine.compensation.board.price.inputs import STATED_VALUES
+from italian_payroll_engine.compensation.second_level.rules import (
     CAPABILITY as SECOND_LEVEL_CAPABILITY,
 )
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
     DecisionOrigin,
 )
-from ccnl_engine.employment.rest_day.inputs import Weekday
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.event.facade import (
     AbsenceEvent,
     ArrearsEvent,
     BilateralFundEvent,
@@ -46,23 +46,23 @@ from ccnl_engine.event.facade import (
     TravelAllowanceEvent,
     WelfareEvent,
 )
-from ccnl_engine.event.standard.handlers import (
+from italian_payroll_engine.event.standard.handlers import (
     _standard_event_gross,
 )
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.period.decision.override.bundle.services import (
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.period.decision.override.bundle.services import (
     NOT_IN_BUNDLE,
     _comparable,
     bundle_value,
 )
-from ccnl_engine.working_time.category.services import resolve_worked_event
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
-from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
-from ccnl_engine.working_time.supplement.models import SupplementWork
+from italian_payroll_engine.working_time.category.services import resolve_worked_event
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.overtime.policies import CCNLOvertimeBands
+from italian_payroll_engine.working_time.supplement.models import SupplementWork
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.event.facade import WorkEvent
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.event.facade import WorkEvent
 
 __all__ = [
     "CALLER_DECLARED_AMOUNT",

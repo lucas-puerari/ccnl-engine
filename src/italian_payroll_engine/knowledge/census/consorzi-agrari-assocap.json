@@ -11,7 +11,7 @@
         "section": "Art. 30 c. 1"
       },
       "discriminant": "after_eight_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -41,7 +41,7 @@
         "section": "Art. 30 c. 1"
       },
       "discriminant": "first_eight_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -86,7 +86,7 @@
         "section": "Allegato B, 5° livello"
       },
       "discriminant": "contingency_five",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -101,7 +101,7 @@
         "section": "Allegato B, 4° livello"
       },
       "discriminant": "contingency_four",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -116,7 +116,7 @@
         "section": "Allegato B, 4° livello super"
       },
       "discriminant": "contingency_four_super",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -131,7 +131,7 @@
         "section": "Allegato B, 1° livello"
       },
       "discriminant": "contingency_one",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -146,7 +146,7 @@
         "section": "Allegato B, 1° livello"
       },
       "discriminant": "contingency_q",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -161,7 +161,7 @@
         "section": "Allegato B, 6° livello"
       },
       "discriminant": "contingency_six",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -176,7 +176,7 @@
         "section": "Allegato B, 3° livello"
       },
       "discriminant": "contingency_three",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -191,7 +191,7 @@
         "section": "Allegato B, 3° livello super"
       },
       "discriminant": "contingency_three_super",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -206,7 +206,7 @@
         "section": "Allegato B, 2° livello"
       },
       "discriminant": "contingency_two",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -221,7 +221,7 @@
         "section": "Allegato A, 5° livello"
       },
       "discriminant": "level_five",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -236,7 +236,7 @@
         "section": "Allegato A, 4° livello"
       },
       "discriminant": "level_four",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -251,7 +251,7 @@
         "section": "Allegato A, 4° livello super"
       },
       "discriminant": "level_four_super",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -266,7 +266,7 @@
         "section": "Allegato A, 1° livello"
       },
       "discriminant": "level_one",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -281,7 +281,7 @@
         "section": "Allegato A, 1° livello"
       },
       "discriminant": "level_q",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -296,7 +296,7 @@
         "section": "Allegato A, 6° livello"
       },
       "discriminant": "level_six",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -311,7 +311,7 @@
         "section": "Allegato A, 3° livello"
       },
       "discriminant": "level_three",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -326,7 +326,7 @@
         "section": "Allegato A, 3° livello super"
       },
       "discriminant": "level_three_super",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -341,7 +341,7 @@
         "section": "Allegato A, 2° livello"
       },
       "discriminant": "level_two",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -386,7 +386,7 @@
         "section": "Art. 35 cc. 1–2"
       },
       "discriminant": "cashier",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
       "calculation": "cash_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -521,7 +521,7 @@
         "section": "Art. 41 cc. 2–3"
       },
       "discriminant": "prior_year_easter_august",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.additional_months",
       "calculation": "fourteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -536,7 +536,7 @@
         "section": "Art. 35 c. 7"
       },
       "discriminant": "level_one",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[1].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[1].fixed_allowances",
       "calculation": "function_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -551,7 +551,7 @@
         "section": "Art. 35 c. 7"
       },
       "discriminant": "level_two",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[2].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[2].fixed_allowances",
       "calculation": "function_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -566,7 +566,7 @@
         "section": "Art. 35 c. 7"
       },
       "discriminant": "quadri",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[Q].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[Q].fixed_allowances",
       "calculation": "function_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -581,11 +581,11 @@
         "section": "Art. 37 c. 3"
       },
       "discriminant": "filcoop_permanent",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.health_funds",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/health/test_services_consorzi_agrari.py::test_filcoop_sanitario_charges_a_twelfth_of_each_share"
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_consorzi_agrari.py::test_filcoop_sanitario_charges_a_twelfth_of_each_share"
       ],
       "remediation": "Recheck linked text and collected scenario at next renewal."
     },
@@ -658,7 +658,7 @@
         "section": "Art. 23 c. 9"
       },
       "discriminant": "exclusive",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
@@ -673,7 +673,7 @@
         "section": "Art. 23 c. 9"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
@@ -688,7 +688,7 @@
         "section": "Art. 23 c. 12"
       },
       "discriminant": "regular_shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
@@ -703,14 +703,14 @@
         "section": "Art. 23 c. 10"
       },
       "discriminant": "night_and_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[night]",
-        "tests/knowledge/ccnl_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[rest-day]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[rest-day]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -723,15 +723,15 @@
         "section": "Art. 23 cc. 1–2, 7"
       },
       "discriminant": "supplementary_and_weekday",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[level-2-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[level-2]",
-        "tests/knowledge/ccnl_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[level-Q]",
-        "tests/knowledge/ccnl_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[level-2-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[level-2]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[level-Q]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -849,7 +849,7 @@
         "section": "Art. 27 b) c. 11"
       },
       "discriminant": "hourly_minimum_four",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.parental_hourly",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.parental_hourly",
       "calculation": "parental_leave",
       "state": "unverified",
       "scenarios": [],
@@ -864,7 +864,7 @@
         "section": "Art. 17 cc. 3, 13"
       },
       "discriminant": "pro_rata",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters",
       "calculation": "part_time",
       "state": "unverified",
       "scenarios": [],
@@ -1044,7 +1044,7 @@
         "section": "Art. 43 cc. 1–2"
       },
       "discriminant": "pre_1997_cohort",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.loyalty_premium",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.loyalty_premium",
       "calculation": "seniority_bonus",
       "state": "unverified",
       "scenarios": [],
@@ -1059,7 +1059,7 @@
         "section": "Art. 34; Allegato C, 5° livello"
       },
       "discriminant": "biennial_five",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
       "calculation": "seniority_increments",
       "state": "unverified",
       "scenarios": [],
@@ -1074,7 +1074,7 @@
         "section": "Art. 34; Allegato C, 4° livello"
       },
       "discriminant": "biennial_four",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
       "calculation": "seniority_increments",
       "state": "unverified",
       "scenarios": [],
@@ -1089,7 +1089,7 @@
         "section": "Art. 34; Allegato C, 4° livello super"
       },
       "discriminant": "biennial_four_super",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
       "calculation": "seniority_increments",
       "state": "unverified",
       "scenarios": [],
@@ -1104,7 +1104,7 @@
         "section": "Art. 34; Allegato C, 1° livello"
       },
       "discriminant": "biennial_one",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
       "calculation": "seniority_increments",
       "state": "unverified",
       "scenarios": [],
@@ -1119,7 +1119,7 @@
         "section": "Art. 34; Allegato C, 1° livello"
       },
       "discriminant": "biennial_q",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
       "calculation": "seniority_increments",
       "state": "unverified",
       "scenarios": [],
@@ -1134,7 +1134,7 @@
         "section": "Art. 34; Allegato C, 6° livello"
       },
       "discriminant": "biennial_six",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
       "calculation": "seniority_increments",
       "state": "unverified",
       "scenarios": [],
@@ -1149,7 +1149,7 @@
         "section": "Art. 34; Allegato C, 3° livello"
       },
       "discriminant": "biennial_three",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
       "calculation": "seniority_increments",
       "state": "unverified",
       "scenarios": [],
@@ -1164,7 +1164,7 @@
         "section": "Art. 34; Allegato C, 3° livello super"
       },
       "discriminant": "biennial_three_super",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
       "calculation": "seniority_increments",
       "state": "unverified",
       "scenarios": [],
@@ -1179,7 +1179,7 @@
         "section": "Art. 34; Allegato C, 2° livello"
       },
       "discriminant": "biennial_two",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
       "calculation": "seniority_increments",
       "state": "unverified",
       "scenarios": [],
@@ -1239,7 +1239,7 @@
         "section": "Art. 36 cc. 4–7"
       },
       "discriminant": "seniority_bands",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -1299,7 +1299,7 @@
         "section": "Art. 24 c. 2"
       },
       "discriminant": "coincident",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -1314,7 +1314,7 @@
         "section": "Art. 23 c. 12"
       },
       "discriminant": "holiday_shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -1329,7 +1329,7 @@
         "section": "Art. 24 c. 4"
       },
       "discriminant": "rest_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -1344,7 +1344,7 @@
         "section": "Art. 23 c. 12"
       },
       "discriminant": "sunday_shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -1374,11 +1374,11 @@
         "section": "Art. 47 c. 2 b)"
       },
       "discriminant": "dismissal_after_five_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_tables_in_months[consorzi-agrari-assocap-6-61-dismissal-3]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[consorzi-agrari-assocap-6-61-dismissal-3]"
       ],
       "remediation": "Recheck linked text and collected scenario at next renewal."
     },
@@ -1391,11 +1391,11 @@
         "section": "Art. 47 c. 2 a)"
       },
       "discriminant": "dismissal_up_to_five_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_tables_in_months[consorzi-agrari-assocap-Q-60-dismissal-2]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[consorzi-agrari-assocap-Q-60-dismissal-2]"
       ],
       "remediation": "Recheck linked text and collected scenario at next renewal."
     },
@@ -1543,7 +1543,7 @@
         "section": "Art. 41 cc. 1, 3"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.additional_months",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -1573,7 +1573,7 @@
         "section": "Art. 39 c. 2"
       },
       "discriminant": "delegated_daily",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.capability_basis.travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.capability_basis.travel_allowance",
       "calculation": "travel_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -1783,7 +1783,7 @@
         "section": "Art. 23 c. 13"
       },
       "discriminant": "hourly_divisor_169",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.hourly_divisor",
       "calculation": "working_time",
       "state": "unverified",
       "scenarios": [],

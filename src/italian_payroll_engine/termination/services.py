@@ -10,17 +10,20 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from ccnl_engine.severance.settlement.interest.services import late_interest
-from ccnl_engine.termination.naspi.services import naspi_dismissal
-from ccnl_engine.termination.notice.settlement.services import notice_tax
+from italian_payroll_engine.severance.settlement.interest.services import late_interest
+from italian_payroll_engine.termination.naspi.services import naspi_dismissal
+from italian_payroll_engine.termination.notice.settlement.services import notice_tax
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.decision.models import (
+        CalculationDecision,
+        CalculationIssue,
+    )
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["TerminationCharges", "termination_charges"]
 

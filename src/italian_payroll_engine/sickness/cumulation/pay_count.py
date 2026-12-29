@@ -33,7 +33,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.models import SicknessEpisode
 
 __all__ = ["PayCountBand", "PayCountRules", "doubled_short_days", "excluded_pay_days"]
 

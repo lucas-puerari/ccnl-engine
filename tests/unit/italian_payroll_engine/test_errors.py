@@ -1,4 +1,4 @@
-"""Tests for the ccnl-engine structured error hierarchy."""
+"""Tests for the italian-payroll-engine structured error hierarchy."""
 
 from __future__ import annotations
 
@@ -6,29 +6,29 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.errors import (
+from italian_payroll_engine.errors import (
     PUBLIC_ERROR_CODES,
-    CcnlEngineError,
     DataIntegrityError,
     InvalidInputError,
     MissingRuleError,
     OutOfScopeError,
+    PayrollEngineError,
     UnknownCcnlError,
     UnknownLevelError,
     UnsupportedTaxYearError,
 )
 
 
-class TestCcnlEngineError:
-    """CcnlEngineError is the base exception class."""
+class TestPayrollEngineError:
+    """PayrollEngineError is the base exception class."""
 
     def test_is_exception(self) -> None:
-        """CcnlEngineError subclasses Exception."""
-        assert issubclass(CcnlEngineError, Exception)
+        """PayrollEngineError subclasses Exception."""
+        assert issubclass(PayrollEngineError, Exception)
 
     def test_structured_fields(self) -> None:
         """All structured fields are stored as attributes."""
-        err = CcnlEngineError(
+        err = PayrollEngineError(
             "test",
             code="test_code",
             feature="payroll",
@@ -44,7 +44,7 @@ class TestCcnlEngineError:
 
     def test_defaults_to_non_usable_result(self) -> None:
         """result_usable defaults to False."""
-        err = CcnlEngineError("test", code="x")
+        err = PayrollEngineError("test", code="x")
         assert err.result_usable is False
         assert err.feature is None
         assert err.ruleset is None
@@ -54,9 +54,9 @@ class TestCcnlEngineError:
 class TestUnknownCcnlError:
     """UnknownCcnlError reports an unresolvable CCNL identifier."""
 
-    def test_is_ccnl_engine_error(self) -> None:
-        """UnknownCcnlError is a CcnlEngineError."""
-        assert issubclass(UnknownCcnlError, CcnlEngineError)
+    def test_is_italian_payroll_engine_error(self) -> None:
+        """UnknownCcnlError is a PayrollEngineError."""
+        assert issubclass(UnknownCcnlError, PayrollEngineError)
 
     def test_stores_ccnl_id(self) -> None:
         """ccnl_id attribute holds the rejected identifier."""
@@ -94,9 +94,9 @@ class TestUnknownCcnlError:
 class TestUnknownLevelError:
     """UnknownLevelError reports a missing level code within a CCNL."""
 
-    def test_is_ccnl_engine_error(self) -> None:
-        """UnknownLevelError is a CcnlEngineError."""
-        assert issubclass(UnknownLevelError, CcnlEngineError)
+    def test_is_italian_payroll_engine_error(self) -> None:
+        """UnknownLevelError is a PayrollEngineError."""
+        assert issubclass(UnknownLevelError, PayrollEngineError)
 
     def test_stores_fields(self) -> None:
         """level_code and ccnl_id attributes are stored."""
@@ -124,9 +124,9 @@ class TestUnknownLevelError:
 class TestOutOfScopeError:
     """OutOfScopeError signals that a computation is outside CCNL scope."""
 
-    def test_is_ccnl_engine_error(self) -> None:
-        """OutOfScopeError is a CcnlEngineError."""
-        assert issubclass(OutOfScopeError, CcnlEngineError)
+    def test_is_italian_payroll_engine_error(self) -> None:
+        """OutOfScopeError is a PayrollEngineError."""
+        assert issubclass(OutOfScopeError, PayrollEngineError)
 
     def test_is_not_value_error(self) -> None:
         """OutOfScopeError does not subclass ValueError."""
@@ -192,9 +192,9 @@ class TestOutOfScopeError:
 class TestDataIntegrityError:
     """DataIntegrityError signals corrupted or inconsistent knowledge-base data."""
 
-    def test_is_ccnl_engine_error(self) -> None:
-        """DataIntegrityError is a CcnlEngineError."""
-        assert issubclass(DataIntegrityError, CcnlEngineError)
+    def test_is_italian_payroll_engine_error(self) -> None:
+        """DataIntegrityError is a PayrollEngineError."""
+        assert issubclass(DataIntegrityError, PayrollEngineError)
 
     def test_is_not_value_error(self) -> None:
         """DataIntegrityError does not subclass ValueError."""
@@ -206,13 +206,13 @@ class TestDataIntegrityError:
         assert err.code == "data_integrity"
 
     def test_can_raise(self) -> None:
-        """DataIntegrityError can be raised and caught as CcnlEngineError.
+        """DataIntegrityError can be raised and caught as PayrollEngineError.
 
         Raises:
             DataIntegrityError: always (this is the point of the test).
         """
         msg = "mismatch"
-        with pytest.raises(CcnlEngineError):
+        with pytest.raises(PayrollEngineError):
             raise DataIntegrityError(msg)
 
     def test_stores_remediation(self) -> None:
@@ -224,12 +224,12 @@ class TestDataIntegrityError:
 class TestInvalidInputError:
     """InvalidInputError signals invalid caller-supplied inputs."""
 
-    def test_is_ccnl_engine_error(self) -> None:
-        """InvalidInputError is a CcnlEngineError."""
-        assert issubclass(InvalidInputError, CcnlEngineError)
+    def test_is_italian_payroll_engine_error(self) -> None:
+        """InvalidInputError is a PayrollEngineError."""
+        assert issubclass(InvalidInputError, PayrollEngineError)
 
     def test_is_not_a_value_error(self) -> None:
-        """Like every public error it is caught as CcnlEngineError only."""
+        """Like every public error it is caught as PayrollEngineError only."""
         assert not issubclass(InvalidInputError, ValueError)
 
     def test_code_is_invalid_input(self) -> None:
@@ -256,7 +256,7 @@ class TestUnsupportedTaxYearError:
     def test_year_only(self) -> None:
         """Without a sector the message names the whole year."""
         err = UnsupportedTaxYearError(2027)
-        assert isinstance(err, CcnlEngineError)
+        assert isinstance(err, PayrollEngineError)
         assert err.code == "unsupported_tax_year"
         assert err.year == 2027
         assert err.sector is None
@@ -276,7 +276,7 @@ class TestMissingRuleError:
     def test_without_context(self) -> None:
         """Without a feature or ruleset the message names a rule."""
         err = MissingRuleError("the rule starts on 2026-07-01", as_of=date(2026, 6, 1))
-        assert isinstance(err, CcnlEngineError)
+        assert isinstance(err, PayrollEngineError)
         assert not isinstance(err, ValueError)
         assert err.code == "missing_rule"
         assert err.as_of == date(2026, 6, 1)

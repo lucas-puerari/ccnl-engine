@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.family.rules import (
+from italian_payroll_engine.family.rules import (
     DependentDeduction,
     phase_out,
     prorate,
@@ -14,8 +14,8 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
     from decimal import Decimal
 
-    from ccnl_engine.family.inputs import Dependent
-    from ccnl_engine.family.models import FamilyDeductionRules
+    from italian_payroll_engine.family.inputs import Dependent
+    from italian_payroll_engine.family.models import FamilyDeductionRules
 
 __all__ = ["ascendant_deductions"]
 

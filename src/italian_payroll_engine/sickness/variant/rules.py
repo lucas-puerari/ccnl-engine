@@ -6,18 +6,25 @@ from calendar import monthrange
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.employment.apprentice.inputs import Apprentice
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.sickness.integration.models import SicknessRules, SicknessRulesChange
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.employment.apprentice.inputs import Apprentice
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.sickness.integration.models import (
+    SicknessRules,
+    SicknessRulesChange,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.coverage.models import CCNLWorkRules
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.employer.inputs import EmployerProfile
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.run.types import PeriodId
+    from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.employer.inputs import EmployerProfile
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.run.types import PeriodId
 
 __all__ = [
     "section_issue",
@@ -74,7 +81,7 @@ def with_sickness_in_force(
     becomes the one of its dated changes in force on the last day of the
     month, retaining earlier serious-day bands for days before a change;
     the month an agreement takes effect in has the new rules
-    (:meth:`~ccnl_engine.sickness.integration.models.SicknessRules.in_force`),
+    (:meth:`~italian_payroll_engine.sickness.integration.models.SicknessRules.in_force`),
     before the employer's counting and the worker's kind select among them.
 
     Returns:

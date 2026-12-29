@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -13,19 +13,23 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.inputs import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
     WorkerCategory,
 )
-from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 
 if TYPE_CHECKING:
-    from ccnl_engine import PayrollRun
-    from ccnl_engine.events import LeaveTakenEvent, SicknessEpisode, WorkInjuryEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine import PayrollRun
+    from italian_payroll_engine.events import (
+        LeaveTakenEvent,
+        SicknessEpisode,
+        WorkInjuryEvent,
+    )
+    from italian_payroll_engine.period.results import PeriodResult
 
 HIRED = date(2026, 5, 1)
 

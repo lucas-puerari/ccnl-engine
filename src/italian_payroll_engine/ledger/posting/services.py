@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.ledger.models import LedgerEntry, PostingIntent
+from italian_payroll_engine.ledger.models import LedgerEntry, PostingIntent
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.pay_item.facade import CompetencePeriod
+    from italian_payroll_engine.pay_item.facade import CompetencePeriod
 
 
 def post(
@@ -34,7 +34,7 @@ def post(
         payment_date: Payment date shared by all resulting entries.
 
     Returns:
-        One :class:`~ccnl_engine.ledger.models.LedgerEntry` per intent,
+        One :class:`~italian_payroll_engine.ledger.models.LedgerEntry` per intent,
         in the same order as ``intents``.
 
     """

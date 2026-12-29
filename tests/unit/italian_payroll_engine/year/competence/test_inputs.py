@@ -8,12 +8,12 @@ from datetime import date, datetime
 
 import pytest
 
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.inputs import Employment, Permanent
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.period.inputs import PeriodFacts
-from ccnl_engine.run.models import PayrollRun
-from ccnl_engine.year.competence.inputs import CompetenceYearPlan
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.inputs import Employment, Permanent
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.period.inputs import PeriodFacts
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
 
 _EMPLOYMENT = Employment(
     ccnl_id="commercio-confcommercio", level_code="4", contract_type=Permanent()

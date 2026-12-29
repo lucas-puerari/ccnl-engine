@@ -18,22 +18,25 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.balance.competence.models import EmploymentAccrualState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.period.inputs import EmploymentPeriod, TerminationCause
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.period.services import (
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.period.inputs import (
+    EmploymentPeriod,
+    TerminationCause,
+)
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.models import PayrollRun, PayrollRunId, RunKind
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.run.models import PayrollRun, PayrollRunId, RunKind
+from italian_payroll_engine.run.types import PeriodId
 
 
 def _run(category: WorkerCategory, subsector: str, month: int) -> PeriodResult:
@@ -226,7 +229,7 @@ def test_permanent_incapacity_is_a_bool() -> None:
 def test_no_hourly_pay_settles_nothing(monkeypatch: pytest.MonkeyPatch) -> None:
     """Without a divisor the hours have no value: nothing is posted."""
     monkeypatch.setattr(
-        "ccnl_engine.compensation.loyalty.termination._hourly_pay",
+        "italian_payroll_engine.compensation.loyalty.termination._hourly_pay",
         lambda *_: None,
     )
     assert _bonus(_end(WorkerCategory.OPERAIO, TerminationCause.DEATH)) == []

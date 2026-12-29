@@ -17,23 +17,23 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
-from ccnl_engine.absence.insured.parental.hourly.rules import (
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
+from italian_payroll_engine.absence.insured.parental.hourly.rules import (
     HourlyDays,
     allocate_hours,
     hourly_top_up,
     hours_indemnity,
 )
-from ccnl_engine.absence.insured.parental.top_up import ParentalTopUp
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.absence.insured.parental.top_up import ParentalTopUp
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     HourlyParentalLeaveEvent,
     LeaveHours,
     ParentalLeaveTaken,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.absence.insured.rules import MonthPay
 
 _PAY = cast("MonthPay", SimpleNamespace(monthly=Decimal(2400)))
 _RATES = load_insured_absence_rates().parental

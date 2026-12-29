@@ -17,15 +17,15 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.events import TravelAllowanceEvent
-from ccnl_engine.inputs import WorkerCategory
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.models import TravelAllowanceItem
-from tests.knowledge.ccnl_engine.federmeccanica_cases import run
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.events import TravelAllowanceEvent
+from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.models import TravelAllowanceItem
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import run
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = pytest.mark.census("metalmeccanico-federmeccanica")
 

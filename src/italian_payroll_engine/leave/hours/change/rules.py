@@ -7,7 +7,8 @@ exceptions for the ferie, the leave counted in days:
   pay of the month.  Leave matured at full time that the worker could not take
   then is not paid less after a move to part time (Court of Justice, C-486/08
   and C-415/12); neither ruling decides the indemnity at the end.  Days whose
-  hours are known are valued at them (:mod:`~ccnl_engine.leave.hours.services`);
+  hours are known are valued at them
+  (:mod:`~italian_payroll_engine.leave.hours.services`);
 * days taken beyond the accrual are withheld at the lowest pay of the month:
   the employer recovers no more than it paid.
 """
@@ -16,12 +17,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.leave.types import LeaveBucket
+from italian_payroll_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.leave.balance.models import LeaveAccount
+    from italian_payroll_engine.leave.balance.models import LeaveAccount
 
 __all__ = ["ferie_share"]
 

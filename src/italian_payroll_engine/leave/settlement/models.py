@@ -10,14 +10,17 @@ if TYPE_CHECKING:
     from collections.abc import Mapping
     from datetime import date
 
-    from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
-    from ccnl_engine.leave.balance.models import LeaveAccount
-    from ccnl_engine.leave.deadline.models import PermitDeadline
-    from ccnl_engine.leave.handlers import LeaveTerms
-    from ccnl_engine.leave.types import LeaveBucket
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import CompetencePeriod, PayItem
-    from ccnl_engine.pay_item.policies import PolicyContext, PolicyResolver
+    from italian_payroll_engine.decision.models import (
+        CalculationDecision,
+        CalculationIssue,
+    )
+    from italian_payroll_engine.leave.balance.models import LeaveAccount
+    from italian_payroll_engine.leave.deadline.models import PermitDeadline
+    from italian_payroll_engine.leave.handlers import LeaveTerms
+    from italian_payroll_engine.leave.types import LeaveBucket
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.facade import CompetencePeriod, PayItem
+    from italian_payroll_engine.pay_item.policies import PolicyContext, PolicyResolver
 
 __all__ = [
     "PERMIT_DEADLINE",

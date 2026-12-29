@@ -1,9 +1,9 @@
-"""JSON form of the results of :class:`~ccnl_engine.PayrollEngine`.
+"""JSON form of the results of :class:`~italian_payroll_engine.PayrollEngine`.
 
-A :class:`~ccnl_engine.PeriodResult`, a
-:class:`~ccnl_engine.CompetenceYearResult` or a
-:class:`~ccnl_engine.TaxYearResult` is written as the tagged tree of
-:mod:`ccnl_engine.codec.serializers`, for a payroll system or an
+A :class:`~italian_payroll_engine.PeriodResult`, a
+:class:`~italian_payroll_engine.CompetenceYearResult` or a
+:class:`~italian_payroll_engine.TaxYearResult` is written as the tagged tree of
+:mod:`italian_payroll_engine.codec.serializers`, for a payroll system or an
 archive that does not run Python.  The JSON is output only: a result is
 recomputed from its request, never read back, so its types need no
 registry and every dataclass, Pydantic model and enum is tagged by its
@@ -21,11 +21,11 @@ import json
 from types import MappingProxyType
 from typing import TYPE_CHECKING
 
-from ccnl_engine.amount.policies import in_engine_context
-from ccnl_engine.codec.serializers import encode
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.version import __version__ as engine_version
-from ccnl_engine.year.results import CompetenceYearResult, TaxYearResult
+from italian_payroll_engine.amount.policies import in_engine_context
+from italian_payroll_engine.codec.serializers import encode
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.version import __version__ as engine_version
+from italian_payroll_engine.year.results import CompetenceYearResult, TaxYearResult
 
 if TYPE_CHECKING:
     from collections.abc import Mapping

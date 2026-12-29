@@ -14,26 +14,26 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.compensation.equalisation.rules import equalisation_outcome
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.employer.headcount import Headcount
-from ccnl_engine.employer.inputs import EmployerProfile
-from ccnl_engine.inputs import EmploymentPeriod, Permanent, PriorYearTaxFacts
-from ccnl_engine.run.models import RunKind
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from italian_payroll_engine import Employment
+from italian_payroll_engine.compensation.equalisation.rules import equalisation_outcome
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.employer.headcount import Headcount
+from italian_payroll_engine.employer.inputs import EmployerProfile
+from italian_payroll_engine.inputs import EmploymentPeriod, Permanent, PriorYearTaxFacts
+from italian_payroll_engine.run.models import RunKind
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
-from tests.unit.ccnl_engine.compensation.equalisation.test_rules import (
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
+from tests.unit.italian_payroll_engine.compensation.equalisation.test_rules import (
     _CONFAPI,
     _request,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 
 def _stated(above: Decimal) -> PeriodCalculationRequest:

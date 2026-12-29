@@ -5,11 +5,11 @@ from __future__ import annotations
 from decimal import localcontext
 from typing import TYPE_CHECKING, Literal
 
-from ccnl_engine.amount.policies import ENGINE_CONTEXT
-from ccnl_engine.balance.opening.services import opening_state
-from ccnl_engine.catalog import services as _catalog
-from ccnl_engine.default.facade import FactFacade
-from ccnl_engine.period.input.services import (
+from italian_payroll_engine.amount.policies import ENGINE_CONTEXT
+from italian_payroll_engine.balance.opening.services import opening_state
+from italian_payroll_engine.catalog import services as _catalog
+from italian_payroll_engine.default.facade import FactFacade
+from italian_payroll_engine.period.input.services import (
     competence_plan,
     next_tax_year,
     opening_balances,
@@ -17,30 +17,34 @@ from ccnl_engine.period.input.services import (
     period_request,
     tax_year_plan,
 )
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.period.services import calculate_period as _calculate_period
-from ccnl_engine.year.competence import services as _competence
-from ccnl_engine.year.payment.facade import PlanFacade
-from ccnl_engine.year.tax_year.services import calculate_tax_year as _calculate_tax_year
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.period.services import calculate_period as _calculate_period
+from italian_payroll_engine.year.competence import services as _competence
+from italian_payroll_engine.year.payment.facade import PlanFacade
+from italian_payroll_engine.year.tax_year.services import (
+    calculate_tax_year as _calculate_tax_year,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.assurance.policies import EngineMode
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.balance.opening.provider.services import OpeningBalances
-    from ccnl_engine.catalog.level.models import LevelSummary
-    from ccnl_engine.catalog.loaders import ContractSummary
-    from ccnl_engine.pay_item.policies import PolicyResolver
-    from ccnl_engine.period.inputs import PeriodInput
-    from ccnl_engine.period.ports import KnowledgeRepository
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.provenance.ruleset.assurance.models import RulesetAssurance
-    from ccnl_engine.run.types import PeriodId
-    from ccnl_engine.year.competence.inputs import CompetenceYearPlan
-    from ccnl_engine.year.results import (
+    from italian_payroll_engine.assurance.policies import EngineMode
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.balance.opening.provider.services import OpeningBalances
+    from italian_payroll_engine.catalog.level.models import LevelSummary
+    from italian_payroll_engine.catalog.loaders import ContractSummary
+    from italian_payroll_engine.pay_item.policies import PolicyResolver
+    from italian_payroll_engine.period.inputs import PeriodInput
+    from italian_payroll_engine.period.ports import KnowledgeRepository
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.provenance.ruleset.assurance.models import (
+        RulesetAssurance,
+    )
+    from italian_payroll_engine.run.types import PeriodId
+    from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
+    from italian_payroll_engine.year.results import (
         CompetenceYearResult,
         TaxYearResult,
     )
-    from ccnl_engine.year.tax_year.inputs import TaxYearPlan
+    from italian_payroll_engine.year.tax_year.inputs import TaxYearPlan
 
 __all__ = ["PayrollEngine"]
 
@@ -57,7 +61,7 @@ class PayrollEngine(FactFacade, PlanFacade):
     data.
 
     The ``mode`` sets the payability policy of every result (see
-    :class:`~ccnl_engine.assurance.policies.EngineMode`):
+    :class:`~italian_payroll_engine.assurance.policies.EngineMode`):
     ``"simulation"`` (the default) reports ruleset readiness, while
     ``"operational"`` also blocks payment from any
     ``draft`` ruleset.  Both modes compute the same amounts.
@@ -65,11 +69,11 @@ class PayrollEngine(FactFacade, PlanFacade):
     Example::
 
         from datetime import date
-        from ccnl_engine import (
+        from italian_payroll_engine import (
             Employment, EmployerProfile, Headcount, PayrollEngine,
             PayrollRun, PeriodInput,
         )
-        from ccnl_engine.inputs import Permanent
+        from italian_payroll_engine.inputs import Permanent
 
         engine = PayrollEngine.bundled()
         result = engine.calculate_period(PeriodInput(
@@ -104,7 +108,7 @@ class PayrollEngine(FactFacade, PlanFacade):
                 avoid repeated JSON parsing across many calculations.
             mode: ``"simulation"`` or ``"operational"``; any other value
                 raises
-                :class:`~ccnl_engine.errors.InvalidInputError`.
+                :class:`~italian_payroll_engine.errors.InvalidInputError`.
         """
         self._repo: KnowledgeRepository = (
             repository if repository is not None else bundled_repository()
@@ -181,7 +185,7 @@ class PayrollEngine(FactFacade, PlanFacade):
             The assurance of the CCNL ruleset.
 
         A ``ccnl_id`` that matches no CCNL of the repository raises
-        :class:`~ccnl_engine.errors.UnknownCcnlError`.
+        :class:`~italian_payroll_engine.errors.UnknownCcnlError`.
         """
         return _catalog.inspect_ruleset(self._repo, ccnl_id)
 
@@ -194,7 +198,7 @@ class PayrollEngine(FactFacade, PlanFacade):
                 state.
 
         Returns:
-            The :class:`~ccnl_engine.period.results.PeriodResult`:
+            The :class:`~italian_payroll_engine.period.results.PeriodResult`:
             assurance and payability, issues, decisions, amounts, closing
             state, pay items, ledger entries and capability report.
         """
@@ -216,7 +220,7 @@ class PayrollEngine(FactFacade, PlanFacade):
         each paid on the plan's payment day or date.  The runs paid in the
         year settle its conguaglio on the last of them; a run paid in the
         next tax year (December paid after 12 January) opens it.  See
-        :func:`~ccnl_engine.year.competence.services.calculate_competence_year`.
+        :func:`~italian_payroll_engine.year.competence.services.calculate_competence_year`.
 
         Args:
             plan: The year, the employment, the employer, the prior-year
@@ -229,7 +233,7 @@ class PayrollEngine(FactFacade, PlanFacade):
 
         A calendar override that drops or lowers an extra month the CCNL
         grants, or does not match its reason, raises
-        :class:`~ccnl_engine.errors.InvalidInputError`.
+        :class:`~italian_payroll_engine.errors.InvalidInputError`.
         """
         with localcontext(ENGINE_CONTEXT):
             return _competence.calculate_competence_year(
@@ -246,7 +250,7 @@ class PayrollEngine(FactFacade, PlanFacade):
         The payments of the competence years of ``plan`` attributed to its
         tax year, late payments of an earlier competence year included; the
         conguaglio falls on the last one.  See
-        :func:`~ccnl_engine.year.tax_year.services.calculate_tax_year`.
+        :func:`~italian_payroll_engine.year.tax_year.services.calculate_tax_year`.
 
         Args:
             plan: The tax year, its competence years and its opening state.
@@ -268,7 +272,7 @@ class PayrollEngine(FactFacade, PlanFacade):
     def close_tax_year(closing_state: PeriodState) -> PeriodState:
         """Open the next tax year from the closing state of the last run.
 
-        See :func:`~ccnl_engine.year.tax_year.closing.rules.close_tax_year`.
+        See :func:`~italian_payroll_engine.year.tax_year.closing.rules.close_tax_year`.
 
         Args:
             closing_state: ``closing_state`` of the last run of the year.

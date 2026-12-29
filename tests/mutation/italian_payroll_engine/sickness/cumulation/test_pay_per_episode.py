@@ -14,9 +14,9 @@ from __future__ import annotations
 from datetime import date, timedelta
 from decimal import Decimal
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.sickness.cumulation.rules import CumulativeTreatment
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 _WORK = load_ccnl("forze-polizia-ordinamento-civile").work_rules
 assert _WORK is not None

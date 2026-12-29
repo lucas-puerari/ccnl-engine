@@ -5,25 +5,25 @@ from __future__ import annotations
 from dataclasses import dataclass
 from decimal import Decimal
 
-from ccnl_engine.collection.validators import (
+from italian_payroll_engine.collection.validators import (
     frozenset_of,
     items_of_type,
     tuple_of,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.regime.models import SubstituteTaxRegime
-from ccnl_engine.tax_credit.foreign.inputs import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.regime.models import SubstituteTaxRegime
+from italian_payroll_engine.tax_credit.foreign.inputs import (
     ForeignTaxPaid,
     check_one_per_state,
 )
-from ccnl_engine.validators import (
+from italian_payroll_engine.validators import (
     parse_enum,
     require_bool,
     require_decimal,
     require_instance,
     require_int,
 )
-from ccnl_engine.withholding.deferral.inputs import (
+from italian_payroll_engine.withholding.deferral.inputs import (
     ShortfallDeferralRequest,
 )
 

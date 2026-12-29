@@ -12,18 +12,24 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment, PayrollEngine, PayrollRun, PeriodFacts, PeriodInput
-from ccnl_engine.inputs import (
+from italian_payroll_engine import (
+    Employment,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
     TerminationCause,
     WorkerCategory,
 )
-from ccnl_engine.period.results import PeriodResult
-from tests.knowledge.ccnl_engine.employment.builders import march_run
-from tests.knowledge.ccnl_engine.support import EMPLOYER
-from tests.knowledge.ccnl_engine.termination.builders import (
+from italian_payroll_engine.period.results import PeriodResult
+from tests.knowledge.italian_payroll_engine.employment.builders import march_run
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER
+from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     decision,
     length,

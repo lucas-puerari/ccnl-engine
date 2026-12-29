@@ -7,7 +7,7 @@ Usa questi controlli per chiamare il motore dal tuo servizio e conservare dati e
 Crea un motore e riusalo per tutti i calcoli:
 
 ```python
-from ccnl_engine import PayrollEngine
+from italian_payroll_engine import PayrollEngine
 
 ENGINE = PayrollEngine.bundled()  # or PayrollEngine(repository=..., mode=...)
 ```
@@ -63,12 +63,12 @@ Per saldi importati, passa `engine.import_opening_balances(...)` a `stored_impor
 
 ## Aggiornamenti { #upgrades }
 
-Il pacchetto è in fase alpha (vedi [Versioni e supporto](../trust/data-operations.md#versioning-and-support)). Fissa una versione esatta e leggi le [note di rilascio](https://github.com/lucas-puerari/ccnl-engine/releases). Per ripetere un cedolino, scegli cosa vuoi verificare:
+Il pacchetto è in fase alpha (vedi [Versioni e supporto](../trust/data-operations.md#versioning-and-support)). Fissa una versione esatta e leggi le [note di rilascio](https://github.com/lucas-puerari/italian-payroll-engine/releases). Per ripetere un cedolino, scegli cosa vuoi verificare:
 
 * **Riproduzione storica:** installa la versione che ha scritto il file (`engine_version`) ed esegui di nuovo la richiesta JSON conservata. Richiesta, codice e bundle sono gli originali, quindi il risultato è uguale. Quella versione legge la sua richiesta anche se lo schema attuale è diverso.
-* **Confronto tra versioni:** ricrea la richiesta con i tipi della nuova versione usando i tuoi dati normalizzati (rapporto, datore, eventi, stato iniziale), non il JSON precedente. Una richiesta dello schema precedente non viene letta e i dati richiesti possono cambiare. Esegui gli stessi dati nelle due versioni; confronta i totali con `ccnl_engine.results.compare_totals` e con i tuoi cedolini.
+* **Confronto tra versioni:** ricrea la richiesta con i tipi della nuova versione usando i tuoi dati normalizzati (rapporto, datore, eventi, stato iniziale), non il JSON precedente. Una richiesta dello schema precedente non viene letta e i dati richiesti possono cambiare. Esegui gli stessi dati nelle due versioni; confronta i totali con `italian_payroll_engine.results.compare_totals` e con i tuoi cedolini.
 
-Registra sempre `ccnl_engine.engine_version` (versione del pacchetto, anche nel JSON del risultato come `engine_version`) e `result.bundle_version` (anche `ccnl_engine.bundle_version`): serie dei dati e prime 12 cifre esadecimali del digest del manifest, che elenca gli hash di tutti i file. Il digest cambia se e solo se cambia un file di dati. A parità di `bundle_version`, risultati diversi dipendono dal codice; a parità di `engine_version`, dipendono dai dati. Se cambiano entrambi, il digest non indica quanta differenza dipende dai dati. Gli hash delle fonti in `result.rulesets` individuano quali regole lette (CCNL, INPS, imposte e addizionali) sono cambiate. Per il resto, confronta `result.decisions` dei due calcoli.
+Registra sempre `italian_payroll_engine.engine_version` (versione del pacchetto, anche nel JSON del risultato come `engine_version`) e `result.bundle_version` (anche `italian_payroll_engine.bundle_version`): serie dei dati e prime 12 cifre esadecimali del digest del manifest, che elenca gli hash di tutti i file. Il digest cambia se e solo se cambia un file di dati. A parità di `bundle_version`, risultati diversi dipendono dal codice; a parità di `engine_version`, dipendono dai dati. Se cambiano entrambi, il digest non indica quanta differenza dipende dai dati. Gli hash delle fonti in `result.rulesets` individuano quali regole lette (CCNL, INPS, imposte e addizionali) sono cambiate. Per il resto, confronta `result.decisions` dei due calcoli.
 
 ## Dati personali { #personal-data }
 

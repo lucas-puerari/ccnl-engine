@@ -12,11 +12,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import AbsenceEvent
-from ccnl_engine.run.models import PayrollRun
-from tests.knowledge.ccnl_engine.builders_configuration import (
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.run.models import PayrollRun
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
     RESIDENT_ALGHERO,
     commercio_l4,
     period,

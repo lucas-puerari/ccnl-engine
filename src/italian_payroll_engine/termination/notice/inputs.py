@@ -20,9 +20,9 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import (
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import (
     require_bool,
     require_date,
     require_decimal,

@@ -13,12 +13,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.working_time.inputs import HolidayWorkEvent, HolidayWorkKind
-from ccnl_engine.working_time.subsector.rules import with_subsector
-from ccnl_engine.working_time.supplement.models import SupplementWork
-from ccnl_engine.working_time.supplement.policies import work_of
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.working_time.inputs import HolidayWorkEvent, HolidayWorkKind
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
+from italian_payroll_engine.working_time.supplement.models import SupplementWork
+from italian_payroll_engine.working_time.supplement.policies import work_of
 
 _CCNL = load_ccnl("alimentari-federalimentare")
 

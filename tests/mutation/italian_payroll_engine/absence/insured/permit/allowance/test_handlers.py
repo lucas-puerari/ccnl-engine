@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -23,34 +23,40 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.absence.insured.issue.rules import NOT_MODELLED
-from ccnl_engine.absence.insured.permit.allowance.handlers import (
+from italian_payroll_engine.absence.insured.issue.rules import NOT_MODELLED
+from italian_payroll_engine.absence.insured.permit.allowance.handlers import (
     MARRIAGE_CATEGORY_UNKNOWN,
     MEDICAL_HOURS_UNDERIVED,
 )
-from ccnl_engine.absence.insured.permit.models import MarriageLeaveRules
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import DisabilityPermitEvent, InsuredPermitKind, LeaveHours
-from ccnl_engine.inputs import (
+from italian_payroll_engine.absence.insured.permit.models import MarriageLeaveRules
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
+    DisabilityPermitEvent,
+    InsuredPermitKind,
+    LeaveHours,
+)
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from ccnl_engine.types import present
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
-from tests.mutation.ccnl_engine.absence.insured.permit.test_handlers import (
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.types import present
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
+from tests.mutation.italian_payroll_engine.absence.insured.permit.test_handlers import (
     NO_HOURLY_BASE,
     NoHourlyBase,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _HIRED = date(2025, 1, 1)
 _FEDERMECCANICA = ("metalmeccanico-federmeccanica", "C3")

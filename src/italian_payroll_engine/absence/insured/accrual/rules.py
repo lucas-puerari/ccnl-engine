@@ -15,17 +15,21 @@ from __future__ import annotations
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.extraordinary.inputs import ExtraordinaryLeaveEvent
-from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
-from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
-from ccnl_engine.absence.insured.recall.inputs import MilitaryRecallEvent
-from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
-from ccnl_engine.absence.insured.violence.rules import unaccrued_leave
+from italian_payroll_engine.absence.insured.extraordinary.inputs import (
+    ExtraordinaryLeaveEvent,
+)
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
+from italian_payroll_engine.absence.insured.parental.inputs import ParentalLeaveEvent
+from italian_payroll_engine.absence.insured.recall.inputs import MilitaryRecallEvent
+from italian_payroll_engine.absence.insured.violence.inputs import (
+    GenderViolenceLeaveEvent,
+)
+from italian_payroll_engine.absence.insured.violence.rules import unaccrued_leave
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 __all__ = ["unaccrued_days"]
 

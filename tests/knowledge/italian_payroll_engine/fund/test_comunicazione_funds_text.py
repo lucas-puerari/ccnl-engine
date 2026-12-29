@@ -27,19 +27,23 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine.compensation.individual.inputs import IndividualElement
-from ccnl_engine.events import OvertimeEvent, SicknessEpisode
-from ccnl_engine.inputs import (
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+from italian_payroll_engine.events import OvertimeEvent, SicknessEpisode
+from italian_payroll_engine.inputs import (
     Apprentice,
     FixedTerm,
     PensionFundEnrolment,
     WeeklyHours,
 )
-from tests.knowledge.ccnl_engine.comunicazione_cases import BOTH_FUNDS, NO_FUND, artisan
-from tests.knowledge.ccnl_engine.employment.builders import amounts
+from tests.knowledge.italian_payroll_engine.comunicazione_cases import (
+    BOTH_FUNDS,
+    NO_FUND,
+    artisan,
+)
+from tests.knowledge.italian_payroll_engine.employment.builders import amounts
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("comunicazione-artigianato-confartigianato")
 

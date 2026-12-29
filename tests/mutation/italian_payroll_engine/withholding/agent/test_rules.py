@@ -6,8 +6,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.withholding.agent.rules import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.withholding.agent.rules import (
     NOT_WITHHOLDING_AGENT,
     not_withholding_agent_decision,
 )

@@ -39,7 +39,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -49,7 +49,7 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     ContributionHistory,
     EmploymentPeriod,
     InpsBaseYtd,
@@ -58,16 +58,16 @@ from ccnl_engine.inputs import (
     PeriodState,
     Permanent,
 )
-from tests.integration.ccnl_engine.year.builders import (
+from tests.integration.italian_payroll_engine.year.builders import (
     NextYearRepository,
 )
-from tests.knowledge.ccnl_engine.contribution.oracles import (
+from tests.knowledge.italian_payroll_engine.contribution.oracles import (
     contribution_base,
 )
-from tests.knowledge.ccnl_engine.period.oracles import (
+from tests.knowledge.italian_payroll_engine.period.oracles import (
     C3_MINIMUM_FROM_JUNE_2026,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 _ENGINE = PayrollEngine.bundled()
 _C3 = Employment(

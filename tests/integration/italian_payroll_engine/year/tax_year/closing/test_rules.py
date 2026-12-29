@@ -8,40 +8,40 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.balance.cash.account.models import EarningsYtd
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.competence.models import EmploymentAccrualState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.balance.obligation.models import (
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.balance.cash.account.models import EarningsYtd
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.balance.obligation.models import (
     EmploymentObligations,
     RecoveryObligation,
 )
-from ccnl_engine.calendar.payment.models import PaymentId
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.reconciliation.transition.validators import (
+from italian_payroll_engine.reconciliation.transition.validators import (
     check_carried_recovery_advance,
 )
-from ccnl_engine.run.models import PayrollRunId
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.tax_credit.account.models import TrattamentoAccount
-from ccnl_engine.tax_credit.recovery.models import RecoveryPlan
-from ccnl_engine.year.competence.services import (
+from italian_payroll_engine.run.models import PayrollRunId
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.tax_credit.account.models import TrattamentoAccount
+from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
+from italian_payroll_engine.year.competence.services import (
     calculate_competence_year,
 )
-from ccnl_engine.year.tax_year.closing.rules import close_tax_year
-from tests.integration.ccnl_engine.surtax.residence.builders import resident
-from tests.knowledge.ccnl_engine.balance.builders import (
+from italian_payroll_engine.year.tax_year.closing.rules import close_tax_year
+from tests.integration.italian_payroll_engine.surtax.residence.builders import resident
+from tests.knowledge.italian_payroll_engine.balance.builders import (
     fresh_tax_year,
 )
-from tests.unit.ccnl_engine.builders import year_plan
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 _CCNL = "metalmeccanico-federmeccanica"
 _LEVEL = "C3"

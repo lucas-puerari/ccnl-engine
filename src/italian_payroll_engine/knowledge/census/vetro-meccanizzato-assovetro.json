@@ -11,7 +11,7 @@
         "section": "Art. 24"
       },
       "discriminant": "cavo_automatico_shift",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -26,7 +26,7 @@
         "section": "Art. 52, B"
       },
       "discriminant": "illness_interrupts",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -41,7 +41,7 @@
         "section": "Art. 24"
       },
       "discriminant": "seniority_tiers",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -56,7 +56,7 @@
         "section": "Art. 24"
       },
       "discriminant": "termination_unused",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -71,7 +71,7 @@
         "section": "Art. 59"
       },
       "discriminant": "vertical_part_time",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -86,7 +86,7 @@
         "section": "Art. 18"
       },
       "discriminant": "discontinuous_work",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -101,8 +101,8 @@
         "section": "Tabella A, nota"
       },
       "discriminant": "edr",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test the €10.33 EDR in a mechanised Tabella A payroll calculation; the collected loader test only checks the fixed allowance."
@@ -116,7 +116,7 @@
         "section": "Art. 14"
       },
       "discriminant": "higher_duties",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -131,8 +131,8 @@
         "section": "Art. 28"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test an hourly pay calculation at 1/173 for this CCNL; the collected loader test checks the parameter only."
@@ -146,8 +146,8 @@
         "section": "Tabella A"
       },
       "discriminant": "ipo_positions",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test all 2026-27 organisational-position IPO amounts against Tabella A in payroll; existing D2 loader test covers one position/date only."
@@ -161,11 +161,11 @@
         "section": "Tabella A, categoria F posizione 1, colonna 1/1/26"
       },
       "discriminant": "level_f_january_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#levels[F].base_salary.periods[2026-01-01]",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#levels[F].base_salary.periods[2026-01-01]",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_vetro_subsector_levels.py::test_the_minimum_of_the_subsector_table[F-None-1683.88]"
+        "tests/mutation/italian_payroll_engine/compensation/test_vetro_subsector_levels.py::test_the_minimum_of_the_subsector_table[F-None-1683.88]"
       ],
       "remediation": "Retest upon change to the signed table."
     },
@@ -178,8 +178,8 @@
         "section": "Tabella A"
       },
       "discriminant": "mechanised_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test all levels and effective dates of 2026-27 Tabella A in payroll; collected F and D tests cover only individual dates."
@@ -193,7 +193,7 @@
         "section": "Art. 10"
       },
       "discriminant": "probation_floor",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -208,8 +208,8 @@
         "section": "Allegato 1, elemento aggiuntivo quadri"
       },
       "discriminant": "quadri_function",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test €60 quadro function allowance in a mechanised payroll calculation and its conditions; no collected test covers it."
@@ -223,7 +223,7 @@
         "section": "Art. 14"
       },
       "discriminant": "temporary_lower_position",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -238,7 +238,7 @@
         "section": "Art. 38"
       },
       "discriminant": "remote_location",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "board_lodging",
       "state": "absent",
       "scenarios": [],
@@ -253,7 +253,7 @@
         "section": "Art. 32"
       },
       "discriminant": "company",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "bonus_pdr",
       "state": "absent",
       "scenarios": [],
@@ -268,7 +268,7 @@
         "section": "Art. 37"
       },
       "discriminant": "caution_interest",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "cash_handling",
       "state": "absent",
       "scenarios": [],
@@ -283,7 +283,7 @@
         "section": "Art. 37"
       },
       "discriminant": "impiegati",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "cash_handling",
       "state": "absent",
       "scenarios": [],
@@ -298,7 +298,7 @@
         "section": "Art. 71"
       },
       "discriminant": "fine_and_suspension",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "disciplinary_deduction",
       "state": "absent",
       "scenarios": [],
@@ -313,7 +313,7 @@
         "section": "Allegato 7, punto 5"
       },
       "discriminant": "company_fund_exemption",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "healthcare_fund",
       "state": "absent",
       "scenarios": [],
@@ -328,7 +328,7 @@
         "section": "Allegato 7, punto 2"
       },
       "discriminant": "fasie_contribution",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "healthcare_fund",
       "state": "absent",
       "scenarios": [],
@@ -343,7 +343,7 @@
         "section": "Capitolo III, Assistenza sanitaria integrativa"
       },
       "discriminant": "voluntary",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "healthcare_fund",
       "state": "absent",
       "scenarios": [],
@@ -358,7 +358,7 @@
         "section": "Art. 45"
       },
       "discriminant": "impiegati_speciali",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "interruption_pay",
       "state": "absent",
       "scenarios": [],
@@ -373,7 +373,7 @@
         "section": "Art. 44"
       },
       "discriminant": "operai",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "interruption_pay",
       "state": "absent",
       "scenarios": [],
@@ -388,7 +388,7 @@
         "section": "Art. 12"
       },
       "discriminant": "quadri",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "legal_expenses",
       "state": "absent",
       "scenarios": [],
@@ -403,7 +403,7 @@
         "section": "Art. 49"
       },
       "discriminant": "fourteen_days",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "marriage_leave",
       "state": "absent",
       "scenarios": [],
@@ -418,7 +418,7 @@
         "section": "Art. 50"
       },
       "discriminant": "five_month_topup",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "maternity_leave",
       "state": "absent",
       "scenarios": [],
@@ -433,8 +433,8 @@
         "section": "Art. 20"
       },
       "discriminant": "fixed_shift_allowance",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_FIXED]",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_FIXED]",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "2026 uses €7.50 (not the quoted 2022 €6.50); Test the 2026 calculation and reconcile the quote against the 2023 renewal and the per-shift minimum of six night hours."
@@ -448,8 +448,8 @@
         "section": "Art. 20"
       },
       "discriminant": "shift_and_night",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test all Art. 20 day/night shift percentages and qualifying conditions on this CCNL; the collected night test covers the fixed sum, not the complete percentage schedule."
@@ -463,7 +463,7 @@
         "section": "Art. 18, nota a verbale"
       },
       "discriminant": "discontinuous_last_hour",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -478,7 +478,7 @@
         "section": "Art. 15"
       },
       "discriminant": "flexible_workweek",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -493,8 +493,8 @@
         "section": "Art. 19"
       },
       "discriminant": "ordinary_weekday",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test the Art. 19 18%/22%/30% weekly bands and thresholds in this CCNL, including actual pay; no collected full-band scenario."
@@ -512,8 +512,8 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[vetro-meccanizzato-assovetro]",
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_glass_shift_worker_has_the_sunday_premium_by_day"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[vetro-meccanizzato-assovetro]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_glass_shift_worker_has_the_sunday_premium_by_day"
       ],
       "remediation": "Recheck: not festive with a compensatory rest. Out of the shifts 18%, 22% and 30%, at night 50%; in shifts 38%, at night 58%."
     },
@@ -526,7 +526,7 @@
         "section": "Art. 19"
       },
       "discriminant": "time_bank",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -541,7 +541,7 @@
         "section": "Art. 62, A"
       },
       "discriminant": "examination",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -556,7 +556,7 @@
         "section": "Capitolo III, previdenza complementare"
       },
       "discriminant": "fonchim_assembly",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -571,7 +571,7 @@
         "section": "Art. 17"
       },
       "discriminant": "former_holidays",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -586,7 +586,7 @@
         "section": "Art. 48"
       },
       "discriminant": "new_father",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -601,7 +601,7 @@
         "section": "Art. 56"
       },
       "discriminant": "safety_delegates",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -616,7 +616,7 @@
         "section": "Art. 55"
       },
       "discriminant": "safety_representative",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -631,7 +631,7 @@
         "section": "Art. 62, B"
       },
       "discriminant": "study_150_hours",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -646,7 +646,7 @@
         "section": "Art. 2"
       },
       "discriminant": "union_assembly",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -661,7 +661,7 @@
         "section": "Art. 3"
       },
       "discriminant": "union_officers",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -676,7 +676,7 @@
         "section": "Art. 1, comma 6"
       },
       "discriminant": "union_rsu",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -691,7 +691,7 @@
         "section": "Art. 59"
       },
       "discriminant": "elastic_10_percent",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
@@ -706,7 +706,7 @@
         "section": "Art. 59"
       },
       "discriminant": "elastic_20_percent",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
@@ -721,7 +721,7 @@
         "section": "Art. 59"
       },
       "discriminant": "monthly_and_hourly",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
@@ -736,7 +736,7 @@
         "section": "Art. 59"
       },
       "discriminant": "supplementary_10_50_percent",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
@@ -751,7 +751,7 @@
         "section": "Art. 59"
       },
       "discriminant": "vertical_paid_holidays",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
@@ -766,8 +766,8 @@
         "section": "Capitolo III, Previdenza complementare"
       },
       "discriminant": "fonchim",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#parameters.employer_funds[FONCHIM]",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#parameters.employer_funds[FONCHIM]",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test 2026 and 2027 employer contributions on the TFR base and reconcile the 1.50% pension plus 0.25% insurance with the combined 1.75%/2.25% bundle rates and signed renewals."
@@ -781,8 +781,8 @@
         "section": "Capitolo III, Previdenza complementare"
       },
       "discriminant": "fonchim_2022_insurance",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test the 0.25% insurance share for this CCNL separately from the aggregate Fonchim employer rate; no collected test isolates it."
@@ -796,8 +796,8 @@
         "section": "Capitolo III, Previdenza complementare"
       },
       "discriminant": "insurance",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test the 0.25% insurance share and beneficiary conditions separately for this CCNL; the bundle only folds it into the aggregate employer rate."
@@ -811,7 +811,7 @@
         "section": "Art. 31, punto 22"
       },
       "discriminant": "concottimisti",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "piecework",
       "state": "absent",
       "scenarios": [],
@@ -826,7 +826,7 @@
         "section": "Art. 31, punto 2"
       },
       "discriminant": "minimum_12_percent",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "piecework",
       "state": "absent",
       "scenarios": [],
@@ -841,7 +841,7 @@
         "section": "Art. 31, punto 4"
       },
       "discriminant": "nonattributable_shortfall",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "piecework",
       "state": "absent",
       "scenarios": [],
@@ -856,7 +856,7 @@
         "section": "Art. 31"
       },
       "discriminant": "settling_guarantee",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "piecework",
       "state": "absent",
       "scenarios": [],
@@ -871,7 +871,7 @@
         "section": "Allegato 2, Tabella A"
       },
       "discriminant": "deduction_table",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "production_bonus",
       "state": "absent",
       "scenarios": [],
@@ -886,7 +886,7 @@
         "section": "Art. 32 bis"
       },
       "discriminant": "small_company",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "production_bonus",
       "state": "absent",
       "scenarios": [],
@@ -901,7 +901,7 @@
         "section": "Art. 41"
       },
       "discriminant": "family_and_category",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "relocation",
       "state": "absent",
       "scenarios": [],
@@ -916,8 +916,8 @@
         "section": "Art. 35"
       },
       "discriminant": "five_biennial_steps",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test five actual biennial pay increments for this CCNL; the collected loader test checks only cadence=24 and maximum=5."
@@ -931,7 +931,7 @@
         "section": "Art. 35"
       },
       "discriminant": "position_change",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
@@ -946,7 +946,7 @@
         "section": "Art. 20 bis"
       },
       "discriminant": "former_shift_allowance",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "shift_work",
       "state": "absent",
       "scenarios": [],
@@ -961,8 +961,8 @@
         "section": "Art. 52, C"
       },
       "discriminant": "impiegati_speciali",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.sickness_rules_by_category",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.sickness_rules_by_category",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test all Art. 52 impiegati/speciali pay and seniority/comporto bands on this CCNL; the collected gross-basis test is partial."
@@ -976,8 +976,8 @@
         "section": "Art. 52, C"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test the complete Art. 52 operaio schedule, cumulative sickness, seniority and comporto on this CCNL; the collected first-three-years test is partial."
@@ -991,7 +991,7 @@
         "section": "Art. 59"
       },
       "discriminant": "vertical_part_time",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -1006,7 +1006,7 @@
         "section": "Allegato 2, Tabella A"
       },
       "discriminant": "deduction_table",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "special_bonus",
       "state": "absent",
       "scenarios": [],
@@ -1021,7 +1021,7 @@
         "section": "Art. 34"
       },
       "discriminant": "june",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "special_bonus",
       "state": "absent",
       "scenarios": [],
@@ -1036,7 +1036,7 @@
         "section": "Art. 34"
       },
       "discriminant": "sickness_accrual",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "special_bonus",
       "state": "absent",
       "scenarios": [],
@@ -1051,8 +1051,8 @@
         "section": "Art. 16, norme di attuazione"
       },
       "discriminant": "continuous_shift_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test continuous-shift holiday pay (base plus percentage) for this CCNL; no collected clause-specific test."
@@ -1066,8 +1066,8 @@
         "section": "Art. 17"
       },
       "discriminant": "november_fourth",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test the August 8/175 November-fourth payment for this CCNL; no collected clause-specific test."
@@ -1081,8 +1081,8 @@
         "section": "Artt. 22-23"
       },
       "discriminant": "replacement_and_festive",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test holiday replacement and the 55% festive supplement for this CCNL; no collected combined-condition test."
@@ -1096,8 +1096,8 @@
         "section": "Art. 23"
       },
       "discriminant": "sunday_coincidence",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test the Art. 23 Sunday-coincidence 1/25 payment for this CCNL; the generic divisor alone does not establish this condition."
@@ -1115,8 +1115,8 @@
       "calculation": "holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_ordinary_hours_of_a_sunday[vetro-meccanizzato-assovetro]",
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_ordinary_hours_of_a_glass_shift_worker"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_ordinary_hours_of_a_sunday[vetro-meccanizzato-assovetro]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_ordinary_hours_of_a_glass_shift_worker"
       ],
       "remediation": "Recheck the 10%, and the 38% of the role turnista, the premium alone."
     },
@@ -1129,7 +1129,7 @@
         "section": "Art. 72"
       },
       "discriminant": "just_cause",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -1144,8 +1144,8 @@
         "section": "Art. 73"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test all 12/16/20 working-day tiers and both causes for this CCNL; the collected notice test checks only selected combinations."
@@ -1159,7 +1159,7 @@
         "section": "Art. 10"
       },
       "discriminant": "probation_exemption",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -1174,8 +1174,8 @@
         "section": "Art. 73"
       },
       "discriminant": "quadri_impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test the complete Art. 73 quadro/impiegato table including tenure and resignation for this CCNL; collected tests sample individual bands."
@@ -1189,7 +1189,7 @@
         "section": "Art. 73"
       },
       "discriminant": "resignation_waiver",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -1204,8 +1204,8 @@
         "section": "Art. 73"
       },
       "discriminant": "speciali",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test every special-qualification notice tier and cause for this CCNL; collected tests sample only selected bands."
@@ -1219,7 +1219,7 @@
         "section": "Art. 74"
       },
       "discriminant": "advance",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -1234,7 +1234,7 @@
         "section": "Art. 74"
       },
       "discriminant": "annual_base_components",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -1249,7 +1249,7 @@
         "section": "Art. 75"
       },
       "discriminant": "death",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -1264,7 +1264,7 @@
         "section": "Art. 45"
       },
       "discriminant": "end_of_contract_interruption",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -1279,7 +1279,7 @@
         "section": "Art. 12"
       },
       "discriminant": "quadri_company_transfer",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -1294,7 +1294,7 @@
         "section": "Art. 33"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#parameters.additional_months",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -1309,7 +1309,7 @@
         "section": "Art. 33"
       },
       "discriminant": "sickness_accrual",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "thirteenth_month",
       "state": "absent",
       "scenarios": [],
@@ -1324,8 +1324,8 @@
         "section": "Art. 40"
       },
       "discriminant": "groups_one",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.travel_allowance",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.travel_allowance",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test 40%, 12-hour threshold and discounted long/habitual missions on this CCNL; no collected complete travel scenario."
@@ -1339,8 +1339,8 @@
         "section": "Art. 40"
       },
       "discriminant": "operai_speciali",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.travel_allowance",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.travel_allowance",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test 25%, 24-hour threshold and discounted long/habitual missions on this CCNL; no collected complete travel scenario."
@@ -1354,7 +1354,7 @@
         "section": "Art. 6"
       },
       "discriminant": "authorised",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "union_dues",
       "state": "absent",
       "scenarios": [],
@@ -1369,7 +1369,7 @@
         "section": "Art. 58"
       },
       "discriminant": "apprentice",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
@@ -1384,7 +1384,7 @@
         "section": "Art. 11"
       },
       "discriminant": "organisational_positions",
-      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#levels[*]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#levels[*]",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -1399,7 +1399,7 @@
         "section": "Art. 16"
       },
       "discriminant": "continuous_shift",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "working_hours",
       "state": "absent",
       "scenarios": [],
@@ -1414,7 +1414,7 @@
         "section": "Art. 53, C"
       },
       "discriminant": "impiegati_speciali",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
@@ -1429,7 +1429,7 @@
         "section": "Art. 53, C"
       },
       "discriminant": "operai",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
@@ -1444,7 +1444,7 @@
         "section": "Art. 53, C"
       },
       "discriminant": "relapse",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],

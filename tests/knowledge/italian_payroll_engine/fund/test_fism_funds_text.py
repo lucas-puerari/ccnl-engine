@@ -22,13 +22,18 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import WelfareEvent
-from ccnl_engine.inputs import Apprentice, FixedTerm, PensionFundEnrolment, Permanent
-from tests.knowledge.ccnl_engine.fism_cases import items, school
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import WelfareEvent
+from italian_payroll_engine.inputs import (
+    Apprentice,
+    FixedTerm,
+    PensionFundEnrolment,
+    Permanent,
+)
+from tests.knowledge.italian_payroll_engine.fism_cases import items, school
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("scuole-materne-fism")
 

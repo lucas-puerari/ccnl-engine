@@ -14,10 +14,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import LeaveBucket, LeaveTakenEvent
-from ccnl_engine.inputs import TerminationCause
-from ccnl_engine.leave.balance.models import LeaveBalance
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid, run
+from italian_payroll_engine.events import LeaveBucket, LeaveTakenEvent
+from italian_payroll_engine.inputs import TerminationCause
+from italian_payroll_engine.leave.balance.models import LeaveBalance
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid, run
 
 _REST = LeaveBucket.GIORNATE_PERMESSO
 _TWO_DAYS = (LeaveBalance(_REST, 2026, Decimal(24), Decimal(0)),)

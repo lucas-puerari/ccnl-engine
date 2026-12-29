@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.facade import (
+from italian_payroll_engine.pay_item.facade import (
     BaseSalaryEarning,
     EmployeeWithholdingItem,
     EmployerContributionItem,
@@ -18,7 +18,7 @@ from ccnl_engine.pay_item.facade import (
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.ledger.models import AccountKind
+    from italian_payroll_engine.ledger.models import AccountKind
 
 _ItemType = (
     type[BaseSalaryEarning]

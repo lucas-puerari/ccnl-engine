@@ -9,19 +9,19 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.fund.health.enrolment.models import EnrolmentFee
-from ccnl_engine.fund.health.enrolment.rules import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.fund.health.enrolment.models import EnrolmentFee
+from italian_payroll_engine.fund.health.enrolment.rules import (
     enrolment_fee,
     first_enrolment_notice,
 )
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.fund.health.models import ContractualFund
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.period.context.services import RunContext
 
 _HIRED = date(2026, 6, 10)
 

@@ -23,15 +23,15 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.events import DisabilityPermitEvent, InsuredPermitKind
-from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.events import DisabilityPermitEvent, InsuredPermitKind
+from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 _WEDDING = DisabilityPermitEvent(
     tuple(date(2026, 6, day) for day in range(8, 23)),

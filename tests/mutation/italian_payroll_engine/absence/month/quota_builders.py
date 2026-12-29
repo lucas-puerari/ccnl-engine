@@ -6,12 +6,12 @@ import calendar
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.absence.paid import AbsenceReason, PaidShare
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.events import AbsenceEvent
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.paid import AbsenceReason, PaidShare
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 CHAIN = MonthlyPayChain(Decimal(2600), Decimal(0), ())
 _CCNL = load_ccnl("commercio-confcommercio")

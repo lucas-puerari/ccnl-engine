@@ -13,12 +13,15 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.contribution.base.models import InpsBaseYtd
-from ccnl_engine.inputs import EmploymentPeriod, OpeningBalances
-from ccnl_engine.run.models import PayrollRunId, RunKind
-from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, period
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.contribution.base.models import InpsBaseYtd
+from italian_payroll_engine.inputs import EmploymentPeriod, OpeningBalances
+from italian_payroll_engine.run.models import PayrollRunId, RunKind
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
+    commercio_l4,
+    period,
+)
 
 _ENGINE = PayrollEngine.bundled()
 _EMPLOYMENT = commercio_l4(EmploymentPeriod(date(2026, 1, 1), date(2026, 5, 21)))

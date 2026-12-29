@@ -5,47 +5,49 @@ from __future__ import annotations
 from functools import partial
 from typing import TYPE_CHECKING
 
-from ccnl_engine.capability.rule.contribution.services import (
+from italian_payroll_engine.capability.rule.contribution.services import (
     insured_group_rules,
     sick_pay_supplement_rules,
 )
-from ccnl_engine.capability.rule.leave.services import (
+from italian_payroll_engine.capability.rule.leave.services import (
     _leave_rules,
     _termination_leave_rules,
 )
-from ccnl_engine.capability.rule.time.services import (
+from italian_payroll_engine.capability.rule.time.services import (
     _absence_rules,
     _overtime_rules,
     _supplement_rules,
 )
-from ccnl_engine.compensation.hourly.services import percentage_rules
-from ccnl_engine.contribution.additional_ivs.services import additional_ivs_rules
-from ccnl_engine.employment.inputs import Apprentice, FixedTerm
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.compensation.hourly.services import percentage_rules
+from italian_payroll_engine.contribution.additional_ivs.services import (
+    additional_ivs_rules,
+)
+from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm
+from italian_payroll_engine.event.facade import (
     HolidayWorkEvent,
     NightShiftEvent,
     ShiftWorkEvent,
 )
-from ccnl_engine.extra_month.decision.services import accrual_rules
-from ccnl_engine.fund.assistance.policies import assistance_rules
-from ccnl_engine.fund.contractual.rules import contractual_rules
-from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
-from ccnl_engine.severance.services import (
+from italian_payroll_engine.extra_month.decision.services import accrual_rules
+from italian_payroll_engine.fund.assistance.policies import assistance_rules
+from italian_payroll_engine.fund.contractual.rules import contractual_rules
+from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
+from italian_payroll_engine.severance.services import (
     revaluation_rules,
     settlement_rules,
     tfr_rules,
 )
-from ccnl_engine.sickness.services import sickness_rules
-from ccnl_engine.surtax.jurisdiction.types import region_table_name
-from ccnl_engine.termination.naspi.rules import naspi_rules
+from italian_payroll_engine.sickness.services import sickness_rules
+from italian_payroll_engine.surtax.jurisdiction.types import region_table_name
+from italian_payroll_engine.termination.naspi.rules import naspi_rules
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from ccnl_engine.agreement.validity.rules import ValidityPeriod
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.provenance.ruleset.models import RulesetIdentity
-    from ccnl_engine.provenance.source.rule import models as models_chain
+    from italian_payroll_engine.agreement.validity.rules import ValidityPeriod
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.provenance.ruleset.models import RulesetIdentity
+    from italian_payroll_engine.provenance.source.rule import models as models_chain
 
 #: A rule the run read: its identifier and its provenance, if recorded.
 type Rule = tuple[

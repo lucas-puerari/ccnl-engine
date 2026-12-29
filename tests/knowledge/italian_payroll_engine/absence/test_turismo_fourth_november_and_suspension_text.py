@@ -28,15 +28,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     AbsenceEvent,
     HolidayWorkEvent,
     InpsSicknessBase,
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.inputs import Weekday, WorkerCategory
-from tests.knowledge.ccnl_engine.turismo_cases import MAIN, SMALL, run
+from italian_payroll_engine.inputs import Weekday, WorkerCategory
+from tests.knowledge.italian_payroll_engine.turismo_cases import MAIN, SMALL, run
 
 _CCNLS = pytest.mark.parametrize("ccnl", [MAIN, SMALL])
 _MONTH = {MAIN: Decimal("1695.69"), SMALL: Decimal("1688.98")}

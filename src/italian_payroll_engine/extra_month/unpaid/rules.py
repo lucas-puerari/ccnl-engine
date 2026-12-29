@@ -15,18 +15,21 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.compensation.entry.absences import daily_hours
-from ccnl_engine.leave.accrual.absence.rules import unpaid_absences, working_days
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.compensation.entry.absences import daily_hours
+from italian_payroll_engine.leave.accrual.absence.rules import (
+    unpaid_absences,
+    working_days,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.employment.inputs import Employment
-    from ccnl_engine.event.facade import WorkEvent
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.employment.inputs import Employment
+    from italian_payroll_engine.event.facade import WorkEvent
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["deducts_unpaid_periods", "unpaid_days", "unplaced_days"]
 

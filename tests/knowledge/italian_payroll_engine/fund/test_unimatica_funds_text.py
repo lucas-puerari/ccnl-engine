@@ -24,9 +24,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import PensionFundEnrolment
-from tests.knowledge.ccnl_engine.federmeccanica_cases import IMPIEGATO, run
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import PensionFundEnrolment
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import IMPIEGATO, run
 
 pytestmark = pytest.mark.census("informatica-pmi-unimatica")
 

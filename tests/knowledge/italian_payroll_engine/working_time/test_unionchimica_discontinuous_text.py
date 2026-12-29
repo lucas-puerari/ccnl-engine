@@ -38,14 +38,14 @@ from functools import partial
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     HolidayWorkEvent,
     HolidayWorkKind,
     NightShiftEvent,
     OvertimeEvent,
 )
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
-from tests.knowledge.ccnl_engine.federmeccanica_cases import run as _run
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import run as _run
 
 pytestmark = pytest.mark.census("chimica-affini-pmi-unionchimica")
 

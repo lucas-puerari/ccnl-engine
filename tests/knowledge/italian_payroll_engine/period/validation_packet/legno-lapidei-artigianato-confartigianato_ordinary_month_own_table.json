@@ -8,7 +8,7 @@
   "provenance": {
     "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 22 ('Legno e arredamento (aziende artigiane)', CNEL F060), level D, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
     "obtained_on": "2026-12-27",
-    "independence": "Independent software with its own pay table, INPS row and TFR, not derived from ccnl-engine. No amount of pay and no rate was entered by us. INPS is its row 1044, 'Artigiani, Operai' (worker 9.19%, employer 26.93%, dated 2019), chosen by content and not changed. Its divisors, 26 and 174, and its 13 payments a year are its own. Its table stops at 1 March 2024. How the program obtained it is not known: it may come from the same signed text as ours.",
+    "independence": "Independent software with its own pay table, INPS row and TFR, not derived from italian-payroll-engine. No amount of pay and no rate was entered by us. INPS is its row 1044, 'Artigiani, Operai' (worker 9.19%, employer 26.93%, dated 2019), chosen by content and not changed. Its divisors, 26 and 174, and its 13 payments a year are its own. Its table stops at 1 March 2024. How the program obtained it is not known: it may come from the same signed text as ours.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
     "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },

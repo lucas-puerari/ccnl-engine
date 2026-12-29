@@ -13,7 +13,7 @@ from datetime import date
 from enum import StrEnum
 from typing import ClassVar
 
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 __all__ = [
     "DEFAULT_PAYMENT_DAY",
@@ -71,7 +71,7 @@ class TaxYearPolicy:
     attributed to the payment year, and the tax tables bundled for that
     year are the practical limit.  Arrears of earlier years paid in the
     year take separate taxation (TUIR art. 17 c. 1 lett. b), computed in
-    :mod:`ccnl_engine.irpef.separate`.
+    :mod:`italian_payroll_engine.irpef.separate`.
     """
 
     EXTENDED_CASH_LAST_DAY: ClassVar[tuple[int, int]] = (1, 12)

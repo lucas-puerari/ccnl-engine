@@ -6,14 +6,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.balance.obligation.models import EmploymentObligations
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.surtax.obligation.models import (
+from italian_payroll_engine.balance.obligation.models import EmploymentObligations
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.surtax.obligation.models import (
     SURTAX_WINDOWS,
     SurtaxComponent,
     SurtaxObligation,
 )
-from ccnl_engine.tax_credit.recovery.models import (
+from italian_payroll_engine.tax_credit.recovery.models import (
     InstallmentRun,
     RecoveryPlan,
 )

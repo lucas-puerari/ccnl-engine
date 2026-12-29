@@ -7,20 +7,23 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.provenance.ruleset.models import VerificationStatus
-from ccnl_engine.provenance.source.extraction.models import (
+from italian_payroll_engine.provenance.ruleset.models import VerificationStatus
+from italian_payroll_engine.provenance.source.extraction.models import (
     BackCalculationStep,
     ExtractionMethod,
     ExtractionTrace,
 )
-from ccnl_engine.provenance.source.models import (
+from italian_payroll_engine.provenance.source.models import (
     _KIND_TO_AUTHORITY,
     SourceAuthority,
     SourceDocument,
     SourceKind,
     SourceLocation,
 )
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 _TS = datetime(2026, 1, 1, 0, 0, tzinfo=UTC)
 _DATE = date(2026, 1, 1)

@@ -56,13 +56,13 @@
         "section": "Capitolo VII Art. 36"
       },
       "discriminant": "ex_chimici",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_four_weeks_then_five_beyond_ten_years[0-20]",
-        "tests/knowledge/ccnl_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_four_weeks_then_five_beyond_ten_years[119-20]",
-        "tests/knowledge/ccnl_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_four_weeks_then_five_beyond_ten_years[120-25]"
+        "tests/knowledge/italian_payroll_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_four_weeks_then_five_beyond_ten_years[0-20]",
+        "tests/knowledge/italian_payroll_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_four_weeks_then_five_beyond_ten_years[119-20]",
+        "tests/knowledge/italian_payroll_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_four_weeks_then_five_beyond_ten_years[120-25]"
       ],
       "remediation": "Recheck Capitolo VII at the next renewal."
     },
@@ -76,7 +76,7 @@
       },
       "discriminant": "impiegati",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:annual_leave",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "A clause of Capitolo I (piastrelle and refrattari); this bundle is the ceramica sanitaria e stoviglieria of Capitolo VII, which the renewals of 2020 and 2024 name apart and which has its own article."
@@ -91,7 +91,7 @@
       },
       "discriminant": "operai",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:annual_leave",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "A clause of Capitolo I (piastrelle and refrattari); this bundle is the ceramica sanitaria e stoviglieria of Capitolo VII, which the renewals of 2020 and 2024 name apart and which has its own article."
@@ -106,7 +106,7 @@
       },
       "discriminant": "part_time_vertical",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:annual_leave",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
@@ -136,7 +136,7 @@
       },
       "discriminant": "forty_hour_week",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "absent",
       "scenarios": [],
       "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
@@ -165,8 +165,8 @@
         "section": "Art. 63"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.hourly_divisor.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.hourly_divisor.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "No collected exact test for this CCNL and clause."
@@ -180,7 +180,7 @@
         "section": "Tabella Ceramica Sanitaria p. 2"
       },
       "discriminant": "increases_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels.*.base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels.*.base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -195,8 +195,8 @@
         "section": "Tabella Ceramica Sanitaria p. 1"
       },
       "discriminant": "levels_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels.*.base_salary.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels.*.base_salary.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "No collected exact test for this CCNL and clause."
@@ -210,11 +210,11 @@
         "section": "Tabella Ceramica Sanitaria p. 3"
       },
       "discriminant": "levels_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels.*.base_salary.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels.*.base_salary.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_4.py::TestLoadCeramicaSanitariaStoviglieriaConfindustria::test_ceramica_sanitaria_minimum_and_ipo[A-day1-2400.50-414.61]"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_4.py::TestLoadCeramicaSanitariaStoviglieriaConfindustria::test_ceramica_sanitaria_minimum_and_ipo[A-day1-2400.50-414.61]"
       ],
       "remediation": "None; the quoted pay-table cell is asserted by the collected CCNL-specific case."
     },
@@ -272,8 +272,8 @@
         "section": "Tabella C 2024"
       },
       "discriminant": "sanitary_2024_tranches",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels.*.base_salary.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels.*.base_salary.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "No collected exact test for this CCNL and clause."
@@ -287,8 +287,8 @@
         "section": "Art. 65 amended 2024"
       },
       "discriminant": "sanitary_2026_2027_increments",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels.*.base_salary.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels.*.base_salary.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "No collected exact test for this CCNL and clause."
@@ -302,8 +302,8 @@
         "section": "Art. 66"
       },
       "discriminant": "unpaid_hour_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.hourly_divisor.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.hourly_divisor.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "No collected exact test for this CCNL and clause."
@@ -317,8 +317,8 @@
         "section": "Capitolo VII Art. 66"
       },
       "discriminant": "unpaid_hour_divisor_ex_chimici",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.hourly_divisor.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.hourly_divisor.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "No collected exact test for this CCNL and clause."
@@ -467,11 +467,11 @@
         "section": "Tabella Ceramica Sanitaria p. 1"
       },
       "discriminant": "ipo_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels.*.fixed_allowances",
-      "calculation": "src/ccnl_engine: fixed_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels.*.fixed_allowances",
+      "calculation": "src/italian_payroll_engine: fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_4.py::TestLoadCeramicaSanitariaStoviglieriaConfindustria::test_ceramica_sanitaria_minimum_and_ipo[D1-day3-1732.44-310.06]"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_4.py::TestLoadCeramicaSanitariaStoviglieriaConfindustria::test_ceramica_sanitaria_minimum_and_ipo[D1-day3-1732.44-310.06]"
       ],
       "remediation": "None; the quoted pay-table cell is asserted by the collected CCNL-specific case."
     },
@@ -484,8 +484,8 @@
         "section": "Tabella Ceramica Sanitaria p. 3"
       },
       "discriminant": "ipo_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels.*.fixed_allowances",
-      "calculation": "src/ccnl_engine: fixed_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels.*.fixed_allowances",
+      "calculation": "src/italian_payroll_engine: fixed_allowance",
       "state": "unverified",
       "scenarios": [],
       "remediation": "No collected exact test for this CCNL and clause."
@@ -499,8 +499,8 @@
         "section": "Tabella Ceramica Sanitaria p. 2"
       },
       "discriminant": "ipo_increases_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels.*.fixed_allowances",
-      "calculation": "src/ccnl_engine: fixed_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels.*.fixed_allowances",
+      "calculation": "src/italian_payroll_engine: fixed_allowance",
       "state": "unverified",
       "scenarios": [],
       "remediation": "No collected exact test for this CCNL and clause."
@@ -529,12 +529,12 @@
         "section": "Capitolo VII Art. 65"
       },
       "discriminant": "quadri_ear_ex_chimici",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels[A].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels[A].fixed_allowances",
       "calculation": "fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ceramica_sanitaria_quadri_ear_text.py::test_the_quadri_of_categoria_a_take_172_a_month[A]",
-        "tests/knowledge/ccnl_engine/compensation/test_ceramica_sanitaria_quadri_ear_text.py::test_the_ear_enters_the_thirteenth"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ceramica_sanitaria_quadri_ear_text.py::test_the_quadri_of_categoria_a_take_172_a_month[A]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ceramica_sanitaria_quadri_ear_text.py::test_the_ear_enters_the_thirteenth"
       ],
       "remediation": "Recheck Cap. VII art. 65 at the next renewal."
     },
@@ -562,11 +562,11 @@
         "section": "Art. 44"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.holiday_bonus",
-      "calculation": "src/ccnl_engine: holiday_bonus",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.holiday_bonus",
+      "calculation": "src/italian_payroll_engine: holiday_bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/holiday_bonus/test_ceramica.py::test_july_pays_twelve_percent_of_minimo_and_ipo[ceramica-sanitaria-stoviglieria-confindustria-A]"
+        "tests/mutation/italian_payroll_engine/compensation/holiday_bonus/test_ceramica.py::test_july_pays_twelve_percent_of_minimo_and_ipo[ceramica-sanitaria-stoviglieria-confindustria-A]"
       ],
       "remediation": "Recheck the linked test against Art. 44 on renewal"
     },
@@ -609,11 +609,11 @@
         "section": "Art. 39"
       },
       "discriminant": "leave_topup",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.insured_absence.maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_maternity_top_up_six_texts.py::test_the_top_up_lasts_five_months[ceramica-sanitaria-stoviglieria-confindustria]"
+        "tests/knowledge/italian_payroll_engine/absence/test_maternity_top_up_six_texts.py::test_the_top_up_lasts_five_months[ceramica-sanitaria-stoviglieria-confindustria]"
       ],
       "remediation": "100% for five months of the calendar from the first day of the leave."
     },
@@ -627,7 +627,7 @@
       },
       "discriminant": "clock_ex_chimici",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:night_work",
-      "calculation": "src/ccnl_engine: night_work",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "absent",
       "scenarios": [],
       "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
@@ -641,8 +641,8 @@
         "section": "Art. 25 A"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle rate differs from quoted common-cohort rate; correct the bundle/cohort selection and collect an exact test."
@@ -656,8 +656,8 @@
         "section": "Capitolo VII Art. 25 A"
       },
       "discriminant": "operai_ex_chimici",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle has general bands but does not select and verify the historical ex-chimici rate; add cohort-specific bands/selection and an exact collected test."
@@ -672,7 +672,7 @@
       },
       "discriminant": "cycle_average",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:overtime",
-      "calculation": "src/ccnl_engine: overtime",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "absent",
       "scenarios": [],
       "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
@@ -687,7 +687,7 @@
       },
       "discriminant": "cycle_average_ex_chimici",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:overtime",
-      "calculation": "src/ccnl_engine: overtime",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "absent",
       "scenarios": [],
       "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
@@ -702,7 +702,7 @@
       },
       "discriminant": "discontinuous",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:overtime",
-      "calculation": "src/ccnl_engine: overtime",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "absent",
       "scenarios": [],
       "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
@@ -717,7 +717,7 @@
       },
       "discriminant": "discontinuous_ex_chimici",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:overtime",
-      "calculation": "src/ccnl_engine: overtime",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "absent",
       "scenarios": [],
       "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
@@ -731,8 +731,8 @@
         "section": "Art. 25 B"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "No collected exact test for this CCNL and clause."
@@ -746,8 +746,8 @@
         "section": "Capitolo VII Art. 25 B"
       },
       "discriminant": "impiegati_ex_chimici",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle has general bands but does not select and verify the historical ex-chimici rate; add cohort-specific bands/selection and an exact collected test."
@@ -761,8 +761,8 @@
         "section": "Art. 25 A"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "No collected exact test for this CCNL and clause."
@@ -776,8 +776,8 @@
         "section": "Capitolo VII Art. 25 A"
       },
       "discriminant": "operai_ex_chimici",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle has general bands but does not select and verify the historical ex-chimici rate; add cohort-specific bands/selection and an exact collected test."
@@ -792,7 +792,7 @@
       },
       "discriminant": "part_time_flexible",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:overtime",
-      "calculation": "src/ccnl_engine: overtime",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "absent",
       "scenarios": [],
       "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
@@ -807,7 +807,7 @@
       },
       "discriminant": "part_time_supplementary",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:overtime",
-      "calculation": "src/ccnl_engine: overtime",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "absent",
       "scenarios": [],
       "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
@@ -822,7 +822,7 @@
       },
       "discriminant": "time_bank",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:overtime",
-      "calculation": "src/ccnl_engine: overtime",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "absent",
       "scenarios": [],
       "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
@@ -837,7 +837,7 @@
       },
       "discriminant": "time_bank_ex_chimici",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:overtime",
-      "calculation": "src/ccnl_engine: overtime",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "absent",
       "scenarios": [],
       "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
@@ -1256,8 +1256,8 @@
         "section": "Art. 7 §9"
       },
       "discriminant": "apprentice_credit",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.seniority_increments.apprenticeship_credit_share",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.seniority_increments.apprenticeship_credit_share",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
       "remediation": "No collected exact test for this CCNL and clause."
@@ -1271,8 +1271,8 @@
         "section": "Art. 7 §9"
       },
       "discriminant": "apprentice_credit_signed",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.seniority_increments.apprenticeship_credit_share",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.seniority_increments.apprenticeship_credit_share",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
       "remediation": "No collected exact test for this CCNL and clause."
@@ -1286,8 +1286,8 @@
         "section": "Art. 46"
       },
       "discriminant": "general",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
       "remediation": "No collected exact test for this CCNL and clause."
@@ -1302,7 +1302,7 @@
       },
       "discriminant": "two_shifts",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:shift_premium",
-      "calculation": "src/ccnl_engine: shift_premium",
+      "calculation": "src/italian_payroll_engine: shift_premium",
       "state": "absent",
       "scenarios": [],
       "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
@@ -1317,7 +1317,7 @@
       },
       "discriminant": "two_shifts_ex_chimici",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:shift_premium",
-      "calculation": "src/ccnl_engine: shift_premium",
+      "calculation": "src/italian_payroll_engine: shift_premium",
       "state": "absent",
       "scenarios": [],
       "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
@@ -1331,15 +1331,15 @@
         "section": "Art. 37"
       },
       "discriminant": "compensation",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sickness_rules.cumulation",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sickness_rules.cumulation",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_the_pay_steps_up_to_the_comporto[up-to-3-years]",
-        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_the_pay_steps_up_to_the_comporto[3-to-6-years]",
-        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_the_pay_steps_up_to_the_comporto[over-6-years]",
-        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_the_pay_starts_anew_after_two_months_of_work[after-two-months]",
-        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_the_pay_starts_anew_after_two_months_of_work[before-two-months]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_the_pay_steps_up_to_the_comporto[up-to-3-years]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_the_pay_steps_up_to_the_comporto[3-to-6-years]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_the_pay_steps_up_to_the_comporto[over-6-years]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_the_pay_starts_anew_after_two_months_of_work[after-two-months]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_the_pay_starts_anew_after_two_months_of_work[before-two-months]"
       ],
       "remediation": "Pay months converted at 365/12 rounded half up (91, 183, 243; 122, 213, 304; 213, 365), the convention of the comporto; the two months of work of the restart are 61 days. The net target (retribuzione di fatto netta) rides on net_basis; recheck art. 37 at the next renewal."
     },
@@ -1352,12 +1352,12 @@
         "section": "Art. 37"
       },
       "discriminant": "comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sickness_rules.cumulation",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sickness_rules.cumulation",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_the_comporto_by_seniority_over_36_months",
-        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_hospital_stays_prolong_the_half_pay_and_the_comporto[stay-of-90]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_the_comporto_by_seniority_over_36_months",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_hospital_stays_prolong_the_half_pay_and_the_comporto[stay-of-90]"
       ],
       "remediation": "Recheck art. 37 at the next renewal; the comporto of a vertical part-timer (Parte V) is a separate row."
     },
@@ -1370,12 +1370,12 @@
         "section": "Art. 37"
       },
       "discriminant": "hospital_extension",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sickness_rules.cumulation",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sickness_rules.cumulation",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_hospital_stays_prolong_the_half_pay_and_the_comporto[stay-of-90]",
-        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_hospital_stays_prolong_the_half_pay_and_the_comporto[stay-of-30]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_hospital_stays_prolong_the_half_pay_and_the_comporto[stay-of-90]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_hospital_stays_prolong_the_half_pay_and_the_comporto[stay-of-30]"
       ],
       "remediation": "The 50% runs to the comporto, which the stays (up to 60 days) extend: the pay is prolonged by the same days. Recheck art. 37 at the next renewal."
     },
@@ -1389,7 +1389,7 @@
       },
       "discriminant": "part_time_comporto",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:sickness",
-      "calculation": "src/ccnl_engine: sickness",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "absent",
       "scenarios": [],
       "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
@@ -1403,14 +1403,14 @@
         "section": "Art. 37 amended 2024"
       },
       "discriminant": "salvavita_2024",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sickness_rules.cumulation",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sickness_rules.cumulation",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_therapy_days_keep_the_job_not_the_pay[8-months]",
-        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_therapy_days_keep_the_job_not_the_pay[10-months]",
-        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_therapy_days_keep_the_job_not_the_pay[12-months]",
-        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_the_stays_and_the_therapies_add_up"
+        "tests/knowledge/italian_payroll_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_therapy_days_keep_the_job_not_the_pay[8-months]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_therapy_days_keep_the_job_not_the_pay[10-months]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_therapy_days_keep_the_job_not_the_pay[12-months]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_the_stays_and_the_therapies_add_up"
       ],
       "remediation": "The caller states the therapy days (SicknessEpisode.excluded_comporto_days) only for the illnesses the clause lists (from 22 July 2024 oncological, SLA, Parkinson, Alzheimer); they keep the job, not the pay (therapy_unpaid). The 50% cap of the 2014 text before 22 July 2024 is not modelled."
     },
@@ -1423,11 +1423,11 @@
         "section": "Art. 34"
       },
       "discriminant": "coincident_sunday",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_patron_saint_sunday_text.py::test_a_patron_saint_day_on_a_sunday_pays_a_day_more[ceramica-sanitaria-stoviglieria-confindustria]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_patron_saint_sunday_text.py::test_a_patron_saint_day_on_a_sunday_pays_a_day_more[ceramica-sanitaria-stoviglieria-confindustria]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes; the patron saint day is EmployerProfile.patron_saint_day, and a run without it gives a notice."
     },
@@ -1440,8 +1440,8 @@
         "section": "Capitolo VII Art. 34"
       },
       "discriminant": "coincident_sunday_ex_chimici",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sunday_holidays.holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sunday_holidays.holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle has general bands but does not select and verify the historical ex-chimici rate; add cohort-specific bands/selection and an exact collected test."
@@ -1455,8 +1455,8 @@
         "section": "Art. 25 A"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle rate differs from quoted common-cohort rate; correct the bundle/cohort selection and collect an exact test."
@@ -1470,8 +1470,8 @@
         "section": "Capitolo VII Art. 25 A"
       },
       "discriminant": "operai_ex_chimici",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle has general bands but does not select and verify the historical ex-chimici rate; add cohort-specific bands/selection and an exact collected test."
@@ -1486,7 +1486,7 @@
       },
       "discriminant": "operai_shift_change",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:sunday_holiday",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "absent",
       "scenarios": [],
       "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
@@ -1500,12 +1500,12 @@
         "section": "Parte IX B"
       },
       "discriminant": "fasie_enrolled",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.health_funds",
       "calculation": "supplementary_healthcare",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_fasie_only_for_the_worker_who_joins[joined]",
-        "tests/knowledge/ccnl_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_fasie_only_for_the_worker_who_joins[not-joined]"
+        "tests/knowledge/italian_payroll_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_fasie_only_for_the_worker_who_joins[joined]",
+        "tests/knowledge/italian_payroll_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_fasie_only_for_the_worker_who_joins[not-joined]"
       ],
       "remediation": "Recheck Capitolo VII at the next renewal."
     },
@@ -1518,11 +1518,11 @@
         "section": "TEC 2020"
       },
       "discriminant": "ex_chimici_2023_increase",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_foncer_on_the_tfr_pay[march-2026]"
+        "tests/knowledge/italian_payroll_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_foncer_on_the_tfr_pay[march-2026]"
       ],
       "remediation": "Recheck Capitolo VII at the next renewal."
     },
@@ -1535,11 +1535,11 @@
         "section": "TEC 2024"
       },
       "discriminant": "ex_chimici_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_foncer_on_the_tfr_pay[january-2027]"
+        "tests/knowledge/italian_payroll_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_foncer_on_the_tfr_pay[january-2027]"
       ],
       "remediation": "Recheck Capitolo VII at the next renewal."
     },
@@ -1552,12 +1552,12 @@
         "section": "Capitolo VII Parte IX"
       },
       "discriminant": "ex_chimici_foncer",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_foncer_on_the_tfr_pay[january-2027]",
-        "tests/knowledge/ccnl_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_foncer_on_the_tfr_pay[march-2026]"
+        "tests/knowledge/italian_payroll_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_foncer_on_the_tfr_pay[january-2027]",
+        "tests/knowledge/italian_payroll_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_foncer_on_the_tfr_pay[march-2026]"
       ],
       "remediation": "Recheck Capitolo VII at the next renewal."
     },
@@ -1586,7 +1586,7 @@
       },
       "discriminant": "death",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:termination_notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "absent",
       "scenarios": [],
       "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
@@ -1600,8 +1600,8 @@
         "section": "Art. 49 b"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "A clause of Capitolo I (piastrelle and refrattari); this bundle is the ceramica sanitaria e stoviglieria of Capitolo VII, which the renewals of 2020 and 2024 name apart and which has its own article."
@@ -1615,8 +1615,8 @@
         "section": "Capitolo VII Art. 49 c"
       },
       "discriminant": "impiegati_ex_chimici",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "unverified",
       "scenarios": [],
       "remediation": "No collected exact test for this CCNL and clause."
@@ -1631,7 +1631,7 @@
       },
       "discriminant": "operai",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:termination_notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "A clause of Capitolo I (piastrelle and refrattari); this bundle is the ceramica sanitaria e stoviglieria of Capitolo VII, which the renewals of 2020 and 2024 name apart and which has its own article."
@@ -1645,8 +1645,8 @@
         "section": "Capitolo VII Art. 49 a"
       },
       "discriminant": "operai_ex_chimici",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "unverified",
       "scenarios": [],
       "remediation": "No collected exact test for this CCNL and clause."
@@ -1661,7 +1661,7 @@
       },
       "discriminant": "quadri_change_of_ownership",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:termination_notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "absent",
       "scenarios": [],
       "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
@@ -1675,8 +1675,8 @@
         "section": "Capitolo VII Art. 49 b"
       },
       "discriminant": "qualifica_speciale_ex_chimici",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "unverified",
       "scenarios": [],
       "remediation": "No collected exact test for this CCNL and clause."
@@ -1735,8 +1735,8 @@
         "section": "Art. 45"
       },
       "discriminant": "general",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.additional_months.periods",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.additional_months.periods",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "unverified",
       "scenarios": [],
       "remediation": "No collected exact test for this CCNL and clause."
@@ -1780,8 +1780,8 @@
         "section": "Art. 42"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.travel_allowance.by_category.impiegato",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.travel_allowance.by_category.impiegato",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "unverified",
       "scenarios": [],
       "remediation": "No collected exact test for this CCNL and clause."
@@ -1795,8 +1795,8 @@
         "section": "Art. 42"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.travel_allowance.daily_share",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.travel_allowance.daily_share",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "unverified",
       "scenarios": [],
       "remediation": "No collected exact test for this CCNL and clause."
@@ -1840,8 +1840,8 @@
         "section": "Art. 7 §8"
       },
       "discriminant": "apprentice_95_pct",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#apprenticeship[0].periods",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#apprenticeship[0].periods",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
       "remediation": "No collected exact test for this CCNL and clause."
@@ -1855,8 +1855,8 @@
         "section": "Art. 7 §8"
       },
       "discriminant": "apprentice_95_pct_signed",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#apprenticeship[0].periods",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#apprenticeship[0].periods",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
       "remediation": "No collected exact test for this CCNL and clause."
@@ -3190,7 +3190,7 @@
         "section": "Art. 62"
       },
       "discriminant": "classification",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -3220,7 +3220,7 @@
         "section": "Capitolo VII Art. 62"
       },
       "discriminant": "domestico_c2_c3",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -3250,7 +3250,7 @@
         "section": "Capitolo VII Art. 62"
       },
       "discriminant": "domestico_d3_e1",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -3265,7 +3265,7 @@
         "section": "Capitolo VII Art. 62"
       },
       "discriminant": "domestico_e2_e3",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -3295,7 +3295,7 @@
         "section": "Capitolo VII Art. 62"
       },
       "discriminant": "ex_chimici",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -3340,7 +3340,7 @@
         "section": "Capitolo VII Art. 62"
       },
       "discriminant": "sanitaria_c2_c3",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -3355,7 +3355,7 @@
         "section": "Capitolo VII Art. 62"
       },
       "discriminant": "sanitaria_d1_d2",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -3370,7 +3370,7 @@
         "section": "Capitolo VII Art. 62"
       },
       "discriminant": "sanitaria_d3_e1",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -3385,7 +3385,7 @@
         "section": "Capitolo VII Art. 62"
       },
       "discriminant": "sanitaria_e2_e3_f",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],

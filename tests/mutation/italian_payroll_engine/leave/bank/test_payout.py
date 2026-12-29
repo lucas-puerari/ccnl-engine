@@ -10,20 +10,23 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
-from ccnl_engine.leave.bank.models import OvertimeBank
-from ccnl_engine.leave.bank.services import BANKED_OVERTIME_LATE, bank_payout
-from ccnl_engine.leave.handlers import LeaveTerms
-from ccnl_engine.leave.models import LeaveRules
-from ccnl_engine.leave.permit.models import PermitHours, PermitRules
-from ccnl_engine.leave.settlement.models import SettlementTerms
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.pay_item.facade import CompetencePeriod
-from ccnl_engine.pay_item.loaders import load_policy_resolver
-from ccnl_engine.pay_item.policies import PolicyContext
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
+from italian_payroll_engine.leave.bank.models import OvertimeBank
+from italian_payroll_engine.leave.bank.services import BANKED_OVERTIME_LATE, bank_payout
+from italian_payroll_engine.leave.handlers import LeaveTerms
+from italian_payroll_engine.leave.models import LeaveRules
+from italian_payroll_engine.leave.permit.models import PermitHours, PermitRules
+from italian_payroll_engine.leave.settlement.models import SettlementTerms
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
+from italian_payroll_engine.pay_item.loaders import load_policy_resolver
+from italian_payroll_engine.pay_item.policies import PolicyContext
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.run.types import PeriodId
 
 _BANK, _ROL = LeaveBucket.BANCA_ORE, LeaveBucket.ROL
 _OWN = OvertimeBank(

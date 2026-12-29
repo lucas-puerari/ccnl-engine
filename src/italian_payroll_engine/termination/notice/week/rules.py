@@ -4,16 +4,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.termination.notice.selection import NOTICE
+from italian_payroll_engine.termination.notice.selection import NOTICE
 
 if TYPE_CHECKING:
-    from ccnl_engine.termination.notice.band.models import NoticeBand
-    from ccnl_engine.termination.notice.services import NoticeTerms
+    from italian_payroll_engine.termination.notice.band.models import NoticeBand
+    from italian_payroll_engine.termination.notice.services import NoticeTerms
 
 __all__ = ["week_issues"]
 

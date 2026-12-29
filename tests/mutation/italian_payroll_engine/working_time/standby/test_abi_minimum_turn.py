@@ -5,9 +5,11 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.working_time.standby.inputs import StandbyEvent, StandbyKind
-from tests.knowledge.ccnl_engine.compensation.test_abi_tables_and_hours_text import _run
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.working_time.standby.inputs import StandbyEvent, StandbyKind
+from tests.knowledge.italian_payroll_engine.compensation.test_abi_tables_and_hours_text import (  # noqa: E501
+    _run,
+)
 
 
 def test_minimum_applies_only_when_prorated_turn_is_below_it() -> None:

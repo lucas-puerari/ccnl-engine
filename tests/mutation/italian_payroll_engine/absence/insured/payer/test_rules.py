@@ -11,21 +11,21 @@ from typing import TYPE_CHECKING, cast
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.absence.insured.injury_integration import worker_rules
-from ccnl_engine.absence.insured.injury_models import InjuryRules
-from ccnl_engine.absence.insured.payer.models import InjuryAdvanceShare
-from ccnl_engine.absence.insured.payer.rules import (
+from italian_payroll_engine.absence.insured.injury_integration import worker_rules
+from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+from italian_payroll_engine.absence.insured.payer.models import InjuryAdvanceShare
+from italian_payroll_engine.absence.insured.payer.rules import (
     advance_line,
     advanced_amount,
     advanced_part,
     employer_advances,
     payer_inputs,
 )
-from ccnl_engine.absence.insured.rules import InsuredPay
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.absence.insured.rules import InsuredPay
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
 
 _ON = date(2026, 1, 9)
 _INJURY = date(2026, 1, 1)

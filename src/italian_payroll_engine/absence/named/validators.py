@@ -11,14 +11,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.absence.paid import AbsenceReason
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.absence.paid import AbsenceReason
+from italian_payroll_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.event.types import WorkEvent
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.event.types import WorkEvent
 
 __all__ = ["within_their_clause"]
 

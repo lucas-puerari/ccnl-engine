@@ -6,7 +6,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -16,10 +16,10 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.agreement.facade import CCNL
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import WorkInjuryEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.agreement.facade import CCNL
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import WorkInjuryEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     PensionFundEnrolment,
@@ -28,8 +28,8 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.run.models import RunKind
 
 pytestmark = pytest.mark.census("impiegati-tecnici-agricoli")
 

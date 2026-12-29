@@ -13,7 +13,7 @@ so the share is of that element alone, the deduction of the whole pay.
 
 Autoscuole art. 23 E-F: an unpaid leave "senza decorrenza di anzianità".  An
 ``AbsenceEvent`` of that reason suspends the accrual
-(:mod:`ccnl_engine.absence.named.rules`).  Past the leave of art. 23 A the
+(:mod:`italian_payroll_engine.absence.named.rules`).  Past the leave of art. 23 A the
 employment "rimane sospeso, salvo la decorrenza dell'anzianità agli effetti
 del preavviso e del T.F.R." (c. 11): the TFR accrues on the pay deducted.
 
@@ -31,9 +31,9 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
 __all__ = ["AbsenceReason", "PaidShare", "paid_share"]
 

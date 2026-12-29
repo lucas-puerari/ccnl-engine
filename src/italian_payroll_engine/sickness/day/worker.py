@@ -5,11 +5,11 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.event.models import YearBandPay
+from italian_payroll_engine.sickness.event.models import YearBandPay
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.cumulation.rules import CcnlDay
-    from ccnl_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 __all__ = ["part_lost", "rate_below_inps", "worker_rate"]
 

@@ -6,12 +6,17 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import Any, cast
 
-from ccnl_engine.irpef.net.rules import NetIrpef
-from ccnl_engine.irpef.services import TRATTAMENTO_INCREMENT_OPEN, trattamento_issues
-from ccnl_engine.tax_credit.models import TrattamentoIntegrativoRules
-from ccnl_engine.tax_credit.recovery.models import InstallmentRun
-from ccnl_engine.tax_credit.trattamento_integrativo.rules import resolve_trattamento
-from tests.unit.ccnl_engine.builders import make_year_rules
+from italian_payroll_engine.irpef.net.rules import NetIrpef
+from italian_payroll_engine.irpef.services import (
+    TRATTAMENTO_INCREMENT_OPEN,
+    trattamento_issues,
+)
+from italian_payroll_engine.tax_credit.models import TrattamentoIntegrativoRules
+from italian_payroll_engine.tax_credit.recovery.models import InstallmentRun
+from italian_payroll_engine.tax_credit.trattamento_integrativo.rules import (
+    resolve_trattamento,
+)
+from tests.unit.italian_payroll_engine.builders import make_year_rules
 
 _RULES = make_year_rules().model_copy(
     update={

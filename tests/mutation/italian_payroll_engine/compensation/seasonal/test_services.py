@@ -7,7 +7,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -16,11 +16,11 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.compensation.seasonal.rules import SEASONAL_SUPPLEMENT
-from ccnl_engine.compensation.seasonal.services import SEASONAL_RATE_UNKNOWN
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import (
+from italian_payroll_engine.compensation.seasonal.rules import SEASONAL_SUPPLEMENT
+from italian_payroll_engine.compensation.seasonal.services import SEASONAL_RATE_UNKNOWN
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     NaspiExclusion,

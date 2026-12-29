@@ -12,13 +12,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.working_time.models import WorkKind
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.working_time.models import WorkKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.facade import OvertimeEvent
-    from ccnl_engine.working_time.models import OvertimeBand
-    from ccnl_engine.working_time.overtime.policies import (
+    from italian_payroll_engine.event.facade import OvertimeEvent
+    from italian_payroll_engine.working_time.models import OvertimeBand
+    from italian_payroll_engine.working_time.overtime.policies import (
         CCNLOvertimeBands,
         OvertimeRate,
     )

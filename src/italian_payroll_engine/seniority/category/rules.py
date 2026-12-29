@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.employment.fact.category.rules import CATEGORY_FACT
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.employment.fact.category.rules import CATEGORY_FACT
 
 if TYPE_CHECKING:
-    from ccnl_engine.provenance.source.models import SourceLocation
+    from italian_payroll_engine.provenance.source.models import SourceLocation
 
 __all__ = ["SENIORITY_CATEGORY_UNKNOWN", "increments_category_issue"]
 

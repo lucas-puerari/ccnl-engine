@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.surtax.jurisdiction.types import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.surtax.jurisdiction.types import (
     REGION_CODES,
     TRENTINO_ALTO_ADIGE,
     check_surtax_codes,

@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from ccnl_engine.absence.insured.posting.services import _never_in_tfr
+from italian_payroll_engine.absence.insured.posting.services import _never_in_tfr
 
 
 @pytest.mark.parametrize(

@@ -8,20 +8,23 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.event.facade import (
     HolidayWorkEvent,
     HolidayWorkKind,
     NightShiftEvent,
     ShiftKind,
     ShiftWorkEvent,
 )
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
-from ccnl_engine.working_time.supplement.models import SupplementBand, SupplementWork
-from ccnl_engine.working_time.supplement.policies import (
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.supplement.models import (
+    SupplementBand,
+    SupplementWork,
+)
+from italian_payroll_engine.working_time.supplement.policies import (
     HOURS_NOT_POSTED,
     resolve_supplement,
     supplement_decision,
@@ -30,7 +33,7 @@ from ccnl_engine.working_time.supplement.policies import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 _COMMERCIO = load_ccnl("commercio-confcommercio")
 _DAY = date(2026, 3, 15)

@@ -11,9 +11,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import WorkInjuryEvent
-from ccnl_engine.inputs import Apprentice, WorkerCategory
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid, run
+from italian_payroll_engine.events import WorkInjuryEvent
+from italian_payroll_engine.inputs import Apprentice, WorkerCategory
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid, run
 
 _TRAINING = Apprentice(
     30, "professionalizzante_C_H", training_ends_on=date(2027, 2, 28)

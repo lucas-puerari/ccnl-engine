@@ -13,8 +13,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import PersonalWithholding, PersonalWithholdingKind
-from tests.knowledge.ccnl_engine.chimica_cases import month
+from italian_payroll_engine.inputs import PersonalWithholding, PersonalWithholdingKind
+from tests.knowledge.italian_payroll_engine.chimica_cases import month
 
 pytestmark = pytest.mark.census("chimica-farmaceutica-federchimica")
 

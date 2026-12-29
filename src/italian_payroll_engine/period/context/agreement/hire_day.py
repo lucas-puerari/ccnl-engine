@@ -15,9 +15,9 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.employment.context.models import TemporalContext
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.employment.context.models import TemporalContext
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 
 __all__ = ["from_the_hire_day", "reading_day"]
 

@@ -6,8 +6,8 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING, Literal
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import (
     require_bool,
     require_choice,
     require_code,
@@ -66,7 +66,7 @@ class BonusEvent:
 
     The prior-year income and the written waiver the regimes check are
     declared once in
-    :class:`~ccnl_engine.irpef.declaration.inputs.PriorYearTaxFacts`.
+    :class:`~italian_payroll_engine.irpef.declaration.inputs.PriorYearTaxFacts`.
     """
 
     event_date: date

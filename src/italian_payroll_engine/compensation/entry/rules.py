@@ -4,17 +4,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.ladder.rules import level_below
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.working_time.week.proportion.rules import scaled
+from italian_payroll_engine.compensation.ladder.rules import level_below
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.working_time.week.proportion.rules import scaled
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.entry.models import EntryPay
-    from ccnl_engine.compensation.models import Level
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.entry.models import EntryPay
+    from italian_payroll_engine.compensation.models import Level
 
 __all__ = ["entry_level"]
 

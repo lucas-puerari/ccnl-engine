@@ -9,11 +9,11 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.events import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.events import (
     AbsenceEvent,
     GenderViolenceLeaveEvent,
     HolidayWorkEvent,
@@ -23,8 +23,8 @@ from ccnl_engine.events import (
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.variable_pay.shift_average.rules import (
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.variable_pay.shift_average.rules import (
     SHIFT_AVERAGE,
     extra_month_average,
     monthly_average,
@@ -32,8 +32,8 @@ from ccnl_engine.variable_pay.shift_average.rules import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _CHIMICA = load_ccnl("chimica-farmaceutica-federchimica")
 _END = date(2026, 12, 31)

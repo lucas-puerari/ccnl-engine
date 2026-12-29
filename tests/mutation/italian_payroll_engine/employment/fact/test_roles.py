@@ -15,19 +15,22 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.services import _resolve_chain
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.fact.roles import roles_issue, uncommon_role_issue
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.services import _resolve_chain
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fact.roles import (
+    roles_issue,
+    uncommon_role_issue,
+)
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.models import CCNL
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.agreement.models import CCNL
+    from italian_payroll_engine.period.context.services import RunContext
 
 _FISM = load_ccnl("scuole-materne-fism")
 _AS_OF = date(2026, 1, 1)

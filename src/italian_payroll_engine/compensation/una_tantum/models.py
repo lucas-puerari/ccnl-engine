@@ -8,8 +8,8 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.employment.period.causes import TerminationCause
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.employment.period.causes import TerminationCause
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
     "PartTimeShares",
@@ -148,7 +148,7 @@ class UnaTantum(BaseModel):
         period_reductions: Whether the clause reduces it for the unpaid
             absences, the part time and the agreed reductions of hours of
             the covered period: the months the worker lost to them are
-            :attr:`~ccnl_engine.employment.inputs.Employment.una_tantum_reduced_months`,
+            :attr:`~italian_payroll_engine.employment.inputs.Employment.una_tantum_reduced_months`,
             and the hours of the run do not reduce it.  With
             :attr:`part_time_shares` those months leave the part time out.
         whole_in_service: Whether every worker in service in the month of an

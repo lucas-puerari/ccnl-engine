@@ -26,18 +26,18 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.irpef.net.rules import CapacityTest, NetIrpef
-from ccnl_engine.tax_credit.models import TrattamentoIntegrativoRules
-from ccnl_engine.tax_credit.recovery.models import (
+from italian_payroll_engine.irpef.net.rules import CapacityTest, NetIrpef
+from italian_payroll_engine.tax_credit.models import TrattamentoIntegrativoRules
+from italian_payroll_engine.tax_credit.recovery.models import (
     InstallmentRun,
     RecoveryPlan,
 )
-from ccnl_engine.tax_credit.rules import CreditOutcome
-from ccnl_engine.tax_credit.trattamento_integrativo.rules import (
+from italian_payroll_engine.tax_credit.rules import CreditOutcome
+from italian_payroll_engine.tax_credit.trattamento_integrativo.rules import (
     increment_reading_open,
     resolve_trattamento,
 )
-from tests.unit.ccnl_engine.builders import make_year_rules
+from tests.unit.italian_payroll_engine.builders import make_year_rules
 
 _D = Decimal
 _INCOME = _D(20_000)

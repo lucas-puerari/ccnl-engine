@@ -8,8 +8,8 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.termination.notice.rules import add_months
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.termination.notice.rules import add_months
 
 __all__ = ["LateTfrInterest"]
 

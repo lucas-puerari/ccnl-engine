@@ -18,12 +18,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.coverage.models import CCNLWorkRules
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.sickness.day.models import SickPayRules
-from ccnl_engine.sickness.history import SicknessHistory
-from ccnl_engine.sickness.indemnity.loaders import load_sick_pay_rates
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.history import SicknessHistory
+from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 
 def _work() -> CCNLWorkRules:

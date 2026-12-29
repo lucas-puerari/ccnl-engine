@@ -8,11 +8,14 @@ from types import SimpleNamespace
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.compensation.hourly.models import HourlyPay
-from ccnl_engine.compensation.hourly.rate.models import SubsectorRise
-from ccnl_engine.compensation.proration.hourly_rules import paid_hourly_rate
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from italian_payroll_engine.compensation.hourly.models import HourlyPay
+from italian_payroll_engine.compensation.hourly.rate.models import SubsectorRise
+from italian_payroll_engine.compensation.proration.hourly_rules import paid_hourly_rate
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 _SOURCE = RuleProvenance(status=ProvenanceStatus.MISSING)
 _RISE = SubsectorRise(subsectors=("sea",), rate=Decimal("0.20"), provenance=_SOURCE)

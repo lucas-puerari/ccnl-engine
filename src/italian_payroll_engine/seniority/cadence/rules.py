@@ -6,8 +6,8 @@ from datetime import timedelta
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.seniority.cadence.models import CadenceChange
-    from ccnl_engine.seniority.inputs import SeniorityFact
+    from italian_payroll_engine.seniority.cadence.models import CadenceChange
+    from italian_payroll_engine.seniority.inputs import SeniorityFact
 
 __all__ = ["count_across_change", "months_before_change"]
 

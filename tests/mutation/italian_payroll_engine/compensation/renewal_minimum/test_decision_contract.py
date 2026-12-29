@@ -5,9 +5,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.compensation.renewal_minimum.models import RenewalAgreement
-from ccnl_engine.compensation.renewal_minimum.rules import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.compensation.renewal_minimum.models import RenewalAgreement
+from italian_payroll_engine.compensation.renewal_minimum.rules import (
     INCREMENT_TAXED,
     INCREMENT_UNQUANTIFIED,
     RenewalMinimum,
@@ -16,20 +16,20 @@ from ccnl_engine.compensation.renewal_minimum.rules import (
     pre_renewal_minimum,
     renewal_table_from,
 )
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.provenance.source.models import (
+from italian_payroll_engine.provenance.source.models import (
     SourceDocument,
     SourceKind,
     SourceLocation,
 )
-from ccnl_engine.regime.models import EmploymentSector
-from ccnl_engine.regime.requirement.rules import RegimeFacts
-from ccnl_engine.variable_pay.loaders import load_variable_pay_rules
+from italian_payroll_engine.regime.models import EmploymentSector
+from italian_payroll_engine.regime.requirement.rules import RegimeFacts
+from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 
 _REGIME = load_variable_pay_rules(2026).rinnovo
 _RULESET = _REGIME.ruleset

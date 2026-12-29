@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -23,11 +23,11 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.inputs import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.inputs import (
     CollectiveDismissal,
     EmploymentPeriod,
     FixedTerm,
@@ -35,12 +35,12 @@ from ccnl_engine.inputs import (
     NoPensionFund,
     Permanent,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.reconciliation.validators import reconcile
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.reconciliation.validators import reconcile
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _HIRED = date(2016, 1, 1)
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION

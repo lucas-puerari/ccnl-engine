@@ -63,7 +63,9 @@ _VENDORED: Final = {
         ),
     ),
 }
-_WHEEL: Final = re.compile(r"ccnl_engine-(?P<version>[^-]+)-py3-none-any\.whl")
+_WHEEL: Final = re.compile(
+    r"italian_payroll_engine-(?P<version>[^-]+)-py3-none-any\.whl"
+)
 _BUILD: Final = re.compile(r"[A-Za-z0-9._-]+")
 
 
@@ -86,7 +88,10 @@ def _wheel(directory: Path) -> tuple[Path, str]:
         if (match := _WHEEL.fullmatch(path.name))
     ]
     if len(found) != 1:
-        msg = f"{directory}: expected one ccnl_engine wheel, found {len(found)}"
+        msg = (
+            f"{directory}: expected one italian_payroll_engine wheel, "
+            f"found {len(found)}"
+        )
         raise SiteError(msg)
     return found[0]
 

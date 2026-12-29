@@ -13,18 +13,18 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.events import OvertimeEvent, OvertimeKind
-from ccnl_engine.working_time.overtime.exclusion.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.events import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.working_time.overtime.exclusion.rules import (
     role_exclusion_notices,
     role_exclusions,
 )
-from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
-from ccnl_engine.working_time.overtime.policies import resolve_overtime_rate
+from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
+from italian_payroll_engine.working_time.overtime.policies import resolve_overtime_rate
 
 if TYPE_CHECKING:
-    from ccnl_engine.working_time.models import OvertimeBand
+    from italian_payroll_engine.working_time.models import OvertimeBand
 
 pytestmark = pytest.mark.census("dmo-federdistribuzione")
 

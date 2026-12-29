@@ -7,10 +7,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import NightShiftEvent, ShiftWorkEvent
-from ccnl_engine.working_time.inputs import ShiftKind
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import NightShiftEvent, ShiftWorkEvent
+from italian_payroll_engine.working_time.inputs import ShiftKind
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("bancari-abi")
 

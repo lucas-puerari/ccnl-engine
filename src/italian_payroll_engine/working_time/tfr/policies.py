@@ -5,14 +5,14 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.working_time.hourly.validators import Unstated
-from ccnl_engine.working_time.supplement.bands import band_for
-from ccnl_engine.working_time.supplement.policies import work_of
+from italian_payroll_engine.working_time.hourly.validators import Unstated
+from italian_payroll_engine.working_time.supplement.bands import band_for
+from italian_payroll_engine.working_time.supplement.policies import work_of
 
 if TYPE_CHECKING:
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
-    from ccnl_engine.working_time.supplement.models import SupplementBand
-    from ccnl_engine.working_time.supplement.policies import SupplementEvent
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.working_time.supplement.models import SupplementBand
+    from italian_payroll_engine.working_time.supplement.policies import SupplementEvent
 
 __all__ = ["in_tfr_terms", "stated_band"]
 

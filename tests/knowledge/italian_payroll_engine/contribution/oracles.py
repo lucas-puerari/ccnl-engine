@@ -1,7 +1,7 @@
 """Independent oracle of six 2026 INPS rules on the contribution base.
 
 Written from the sources, deliberately without importing anything from
-``ccnl_engine``.
+``italian_payroll_engine``.
 
 Sources:
 

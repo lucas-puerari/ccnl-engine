@@ -11,8 +11,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.surtax.table.rules import (
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.surtax.table.rules import (
     has_dependent_child_or_disability,
     regional_surtax_amount,
 )
@@ -20,8 +20,8 @@ from ccnl_engine.surtax.table.rules import (
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.family.inputs import FamilyComposition
-    from ccnl_engine.surtax.table.models import RegionaleEntry
+    from italian_payroll_engine.family.inputs import FamilyComposition
+    from italian_payroll_engine.surtax.table.models import RegionaleEntry
 
 __all__ = ["regional_due"]
 

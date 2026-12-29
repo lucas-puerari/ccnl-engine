@@ -4,14 +4,14 @@ The raw count of tests says little about how far a CCNL is validated.  This
 page crosses, for each verified CCNL and each one that
 any evidence runs, the evidence the repository holds:
 
-- reference cases (``tests/knowledge/ccnl_engine/period/reference_case/``):
+- reference cases (``tests/knowledge/italian_payroll_engine/period/reference_case/``):
   the primary source they cite, or the independent output they were
   checked against, and the totals, components and rates they pin;
 - observed payslips replayed through the engine
-  (``tests/knowledge/ccnl_engine/period/observed_payslip/``, ``replay``),
+  (``tests/knowledge/italian_payroll_engine/period/observed_payslip/``, ``replay``),
   only those valid under :mod:`scripts.provenance.replay.check`;
 - the hand oracles of a year and a termination per contribution sector
-  (``tests/knowledge/ccnl_engine/period/sector/scenarios.json``);
+  (``tests/knowledge/italian_payroll_engine/period/sector/scenarios.json``);
 - the outputs each valid validation packet matched or explained
   (:func:`scripts.provenance.validation_packet.check.coverage`);
 - the divergences of the review log, by decision, and the review dates.
@@ -79,7 +79,7 @@ DEMO = ROOT / "demo" / "validation.json"
 #: The markers around the summary of the independent comparisons.
 _START = "<!-- validation-summary:start -->"
 _END = "<!-- validation-summary:end -->"
-_PERIOD = ROOT / "tests" / "knowledge" / "ccnl_engine" / "period"
+_PERIOD = ROOT / "tests" / "knowledge" / "italian_payroll_engine" / "period"
 SCENARIOS = _PERIOD / "sector" / "scenarios.json"
 #: Outcome each divergence decision stands for.
 _OUTCOMES = {

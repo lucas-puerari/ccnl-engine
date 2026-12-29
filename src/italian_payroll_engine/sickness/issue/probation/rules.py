@@ -19,14 +19,14 @@ from decimal import Decimal
 from enum import Enum
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.window.rules import months_after
+from italian_payroll_engine.sickness.window.rules import months_after
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
-    from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-    from ccnl_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+    from italian_payroll_engine.sickness.models import SicknessEpisode
 
 __all__ = ["Probation", "probation_at", "within_longest"]
 

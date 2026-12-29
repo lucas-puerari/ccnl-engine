@@ -12,8 +12,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.compensation.proration.rules import (
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.compensation.proration.rules import (
     MonthProration,
     month_working_days,
     payable_days,

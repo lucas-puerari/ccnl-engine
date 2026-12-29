@@ -15,15 +15,15 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.base.normal.rules import normal_share
-from ccnl_engine.sickness.event.models import EventPay, YearBandPay
-from ccnl_engine.sickness.event.year.rules import band_rate
+from italian_payroll_engine.sickness.base.normal.rules import normal_share
+from italian_payroll_engine.sickness.event.models import EventPay, YearBandPay
+from italian_payroll_engine.sickness.event.year.rules import band_rate
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
-    from ccnl_engine.sickness.integration.models import SicknessRules
-    from ccnl_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.sickness.models import SicknessEpisode
 
 __all__ = ["event_rate", "event_unsure", "on_event_base"]
 

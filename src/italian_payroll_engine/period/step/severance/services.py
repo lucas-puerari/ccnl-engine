@@ -6,13 +6,13 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.period.step.services import RunEvents
-from ccnl_engine.severance.advance.services import pay_tfr
-from ccnl_engine.termination.services import termination_charges
+from italian_payroll_engine.period.step.services import RunEvents
+from italian_payroll_engine.severance.advance.services import pay_tfr
+from italian_payroll_engine.termination.services import termination_charges
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.step.services import RunAmounts
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.step.services import RunAmounts
 
 __all__ = ["run_tfr_settlement"]
 

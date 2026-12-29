@@ -13,13 +13,15 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.absence.insured.violence.handlers import VIOLENCE_BASE_LIMITATION
-from ccnl_engine.events import GenderViolenceLeaveEvent, LeaveHours
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.absence.insured.violence.handlers import (
+    VIOLENCE_BASE_LIMITATION,
+)
+from italian_payroll_engine.events import GenderViolenceLeaveEvent, LeaveHours
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _ID = "acconciatura-estetica-confartigianato"
 

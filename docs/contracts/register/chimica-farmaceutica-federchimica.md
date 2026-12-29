@@ -126,7 +126,7 @@ Semplificazioni documentate: 15. Funzioni mancanti: 0. Vedi le [note di questo c
     **Ambito:** Periodic review due 2026-12-01: the trattamento economico minimo of every category and tranche of the renewal of 15 April 2025, and a year and a termination of a D1 impiegato against a hand oracle.
 
     - Allegato TEM (p. 48, scan read by OCR): the previgente minimo and IPO of the 15 categories plus the increments of July 2025, December 2025, July 2026, July 2027 and June 2028 rebuild the 75 amounts of the file; the A1 to A3 and B1 to B2 amounts add the EAR of 190 and 100 euro (art. 15 B 3), as their transformations state. Match.
-    - Hand oracle (tests/knowledge/ccnl_engine/period/sector, scenarios chimica-year and chimica-june): a D1 impiegato hired on 1 January 2026 by an employer with 50 employees, across the tranche of July 2026; every payment and the year (gross, contributions, tax, net, TFR, employer cost) match the engine to the cent. No owed amount blocks these runs.
+    - Hand oracle (tests/knowledge/italian_payroll_engine/period/sector, scenarios chimica-year and chimica-june): a D1 impiegato hired on 1 January 2026 by an employer with 50 employees, across the tranche of July 2026; every payment and the year (gross, contributions, tax, net, TFR, employer cost) match the engine to the cent. No owed amount blocks these runs.
     - The 5 derived rules stay derived: each reads its value from a cited text through a stated transformation, and this review found no primary text that states them directly.
 
 ??? note "Controllo 2026-10-19: claude-opus-5-5"
@@ -685,7 +685,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 
 ## Dati
 
-Il file da cui nasce questa pagina: [`agreement/chimica-farmaceutica-federchimica.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json).
+Il file da cui nasce questa pagina: [`agreement/chimica-farmaceutica-federchimica.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json).
 
 ## Esempio in Python
 

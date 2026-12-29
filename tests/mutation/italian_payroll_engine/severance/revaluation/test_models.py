@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.severance.revaluation.models import (
+from italian_payroll_engine.severance.revaluation.models import (
     TfrPriceIndex,
     TfrRevaluationRate,
     TfrRevaluationRules,

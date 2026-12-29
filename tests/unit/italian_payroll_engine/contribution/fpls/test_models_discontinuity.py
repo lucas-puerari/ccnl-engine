@@ -3,8 +3,8 @@
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.contribution.fpls.models import FplsDiscontinuousWorkers
-from ccnl_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.contribution.fpls.models import FplsDiscontinuousWorkers
+from italian_payroll_engine.employment.category.models import WorkerCategory
 
 _WORKERS = FplsDiscontinuousWorkers(
     categories=frozenset({WorkerCategory.IMPIEGATO, WorkerCategory.QUADRO}),

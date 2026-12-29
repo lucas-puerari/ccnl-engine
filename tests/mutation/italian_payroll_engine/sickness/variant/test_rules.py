@@ -12,16 +12,16 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.apprentice.inputs import Apprentice
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import FixedTerm, Permanent
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.sickness.variant.rules import with_sickness_variant
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.apprentice.inputs import Apprentice
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import FixedTerm, Permanent
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.sickness.variant.rules import with_sickness_variant
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 _TABACCO = load_ccnl("tabacco-apti")
 _ALIMENTARI = load_ccnl("alimentari-federalimentare")

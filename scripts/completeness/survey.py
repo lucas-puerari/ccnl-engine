@@ -13,7 +13,11 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.agreement.census.models import Census, Requirement, RuleState
+from italian_payroll_engine.agreement.census.models import (
+    Census,
+    Requirement,
+    RuleState,
+)
 
 DIRECTORY = Path(__file__).with_name("surveys")
 

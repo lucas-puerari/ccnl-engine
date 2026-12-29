@@ -7,7 +7,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.pay_item.treatment.types import (
+from italian_payroll_engine.pay_item.treatment.types import (
     ContributionTreatment,
     CostTreatment,
     TaxTreatment,

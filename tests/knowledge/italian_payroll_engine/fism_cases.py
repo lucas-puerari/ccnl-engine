@@ -7,8 +7,8 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
-from ccnl_engine import EmployerProfile, Headcount
-from ccnl_engine.inputs import (
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.inputs import (
     EmploymentChange,
     EmploymentPeriod,
     SeniorityFact,
@@ -16,15 +16,15 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.year.competence.services import calculate_competence_year
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
-from tests.unit.ccnl_engine.builders import year_plan
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.year.competence.services import calculate_competence_year
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
-    from ccnl_engine.leave.balance.models import LeaveBalance
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.leave.balance.models import LeaveBalance
+    from italian_payroll_engine.period.results import PeriodResult
 
 __all__ = [
     "CCNL_ID",

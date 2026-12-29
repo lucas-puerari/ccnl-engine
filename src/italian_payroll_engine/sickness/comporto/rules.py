@@ -19,9 +19,9 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.sickness.comporto.models import ComportoWindow
-    from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-    from ccnl_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.comporto.models import ComportoWindow
+    from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+    from italian_payroll_engine.sickness.models import SicknessEpisode
 
 __all__ = ["excluded_days", "for_worker", "hospital_days"]
 

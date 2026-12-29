@@ -7,12 +7,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employment.period.causes import NaspiCase
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.inputs import EmploymentPeriod
-from ccnl_engine.termination.notice.handlers import _cause
-from ccnl_engine.termination.notice.period.rules import period_terms
-from ccnl_engine.termination.notice.services import NoticeTerms
+from italian_payroll_engine.employment.period.causes import NaspiCase
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.termination.notice.handlers import _cause
+from italian_payroll_engine.termination.notice.period.rules import period_terms
+from italian_payroll_engine.termination.notice.services import NoticeTerms
 
 _HIRED = date(2016, 1, 1)
 _ENDED = date(2026, 3, 10)

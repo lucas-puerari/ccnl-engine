@@ -15,39 +15,44 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.compensation.fixed_term.rules import overtime_hours
-from ccnl_engine.compensation.hourly.absorption.rules import absorbed_hours
-from ccnl_engine.compensation.hourly.base import (
+from italian_payroll_engine.agreement.validity.rules import rule_scope
+from italian_payroll_engine.compensation.fixed_term.rules import overtime_hours
+from italian_payroll_engine.compensation.hourly.absorption.rules import absorbed_hours
+from italian_payroll_engine.compensation.hourly.base import (
     overtime_worked_hours,
     percentage_base,
     percentage_due,
     percentage_hourly_base,
 )
-from ccnl_engine.compensation.hourly.models import PercentageSettlement
-from ccnl_engine.compensation.hourly.postings import percentage_postings
-from ccnl_engine.compensation.hourly.supplementary.rules import supplementary_hours
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.decision.rules import _ccnl_rule
-from ccnl_engine.extra_month.settlement.services import ExtraMonthSettlement
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.compensation.hourly.models import PercentageSettlement
+from italian_payroll_engine.compensation.hourly.postings import percentage_postings
+from italian_payroll_engine.compensation.hourly.supplementary.rules import (
+    supplementary_hours,
+)
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.decision.rules import _ccnl_rule
+from italian_payroll_engine.extra_month.settlement.services import ExtraMonthSettlement
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import (
     _require_resolution,
     _treatment_from_resolution,
 )
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.capability.rule.services import Rule
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.hourly.models import HourlyPercentage
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.withholding.schedule.models import WithholdingSlot
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.capability.rule.services import Rule
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.hourly.models import HourlyPercentage
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.withholding.schedule.models import WithholdingSlot
 
 __all__ = [
     "ACCRUED",

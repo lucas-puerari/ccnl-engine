@@ -1,6 +1,6 @@
 """The decision of the una tantum a run pays from the CCNL data.
 
-:func:`~ccnl_engine.compensation.una_tantum.rules.una_tantum_events` pays
+:func:`~italian_payroll_engine.compensation.una_tantum.rules.una_tantum_events` pays
 the una tantum of the month as arrears; the run also records its own
 decision, so the capability ``una_tantum`` is traced.  It is final, or
 incomplete when the run does not state the employment period that settles
@@ -13,18 +13,21 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.una_tantum.rules import (
+from italian_payroll_engine.compensation.una_tantum.rules import (
     reductions_missing,
     subsector_missing,
     una_tantum_events,
 )
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.decision.rules import _ccnl_rule
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.decision.rules import _ccnl_rule
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.una_tantum.models import UnaTantum
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.compensation.una_tantum.models import UnaTantum
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["CAPABILITY", "una_tantum_decisions"]
 

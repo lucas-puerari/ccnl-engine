@@ -9,9 +9,12 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.probation_exit.rules import owed_clause, paid_until
-from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.probation_exit.rules import (
+    owed_clause,
+    paid_until,
+)
+from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
 
 pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 _ID = "legno-lapidei-artigianato-confartigianato"

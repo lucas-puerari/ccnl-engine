@@ -20,8 +20,8 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import TerminationCause, WorkerCategory
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import TerminationCause, WorkerCategory
 
 pytestmark = pytest.mark.census("pelli-cuoio-industria-assopellettieri")
 

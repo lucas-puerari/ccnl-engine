@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.errors import InvalidInputError
 
 __all__ = ["close_tax_year"]
 
@@ -23,23 +23,23 @@ def close_tax_year(closing: PeriodState) -> PeriodState:
     payslips of N+1 without entering the N+1 trattamento integrativo
     account.  The surtax the conguaglio of N determined is carried the same
     way and withheld on the regular payslips of N+1
-    (:mod:`~ccnl_engine.surtax.obligation.models`).  The IRPEF
+    (:mod:`~italian_payroll_engine.surtax.obligation.models`).  The IRPEF
     the conguaglio of N deferred on the worker's written request is carried
     too and withheld with its interest on the payslips of N+1 from March
-    (:mod:`~ccnl_engine.withholding.deferral.inputs`).
+    (:mod:`~italian_payroll_engine.withholding.deferral.inputs`).
 
     Year-end rule: ``closing`` must be bound to a tax year whose last
     payment settled the conguaglio
-    (:attr:`~ccnl_engine.balance.cash.models.TaxCashState.is_complete`):
+    (:attr:`~italian_payroll_engine.balance.cash.models.TaxCashState.is_complete`):
     the payment that left no slot of its withholding schedule unpaid.  The
     schedule is the payments actually made in the tax year, so a year whose
     December is paid after 12 January closes on its tredicesima or on
     whichever payment came last.  A state computed only up to an earlier
     payment, or built by hand without a run, is rejected.  For balances
     imported from another provider at the turn of the year, build the N+1 state with
-    :class:`~ccnl_engine.balance.opening.provider.services.OpeningBalances`.
+    :class:`~italian_payroll_engine.balance.opening.provider.services.OpeningBalances`.
     A state that misses the history of the employment
-    (:attr:`~ccnl_engine.balance.models.PeriodState.history_known`
+    (:attr:`~italian_payroll_engine.balance.models.PeriodState.history_known`
     ``False``) opens a year that misses it too, and the runs it names as
     uncomputed stay uncomputed.
 

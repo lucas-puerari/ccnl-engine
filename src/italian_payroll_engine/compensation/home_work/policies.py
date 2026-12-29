@@ -22,27 +22,27 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.home_work.rules import (
+from italian_payroll_engine.compensation.home_work.rules import (
     check_home_worker,
     home_work_clause,
     reject_home_work,
 )
-from ccnl_engine.compensation.proration.hourly import HourlyBasis
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.fund.health.alternative.pay.rules import element_code
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.variable_pay.commission.rules import with_commission
+from italian_payroll_engine.compensation.proration.hourly import HourlyBasis
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.fund.health.alternative.pay.rules import element_code
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.variable_pay.commission.rules import with_commission
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
-    from ccnl_engine.compensation.home_work.models import HomeWorkRules
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.home_work.inputs import HomeWorkFacts
+    from italian_payroll_engine.compensation.home_work.models import HomeWorkRules
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = [
     "EXPENSES",
@@ -262,7 +262,7 @@ def home_work_basis(
     Returns:
         The basis, ``None`` for any other worker.  The facts of home work are
         refused for another worker, and so is what a home worker is not owed
-        (:func:`~ccnl_engine.compensation.home_work.rules.check_home_worker`).
+        (:func:`~italian_payroll_engine.compensation.home_work.rules.check_home_worker`).
     """
     rules, facts = home_work_clause(ccnl, request.roles), request.home_work
     if rules is None:

@@ -12,16 +12,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.validity.models import model_window
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import HolidayWorkEvent
-from ccnl_engine.period.services import (
+from italian_payroll_engine.agreement.validity.models import model_window
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import HolidayWorkEvent
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.working_time.event_kinds import HolidayWorkKind
-from tests.mutation.ccnl_engine.sickness.test_handlers import _req
+from italian_payroll_engine.working_time.event_kinds import HolidayWorkKind
+from tests.mutation.italian_payroll_engine.sickness.test_handlers import _req
 
 
 @pytest.mark.census("vigilanza-privata-federdat-sf")

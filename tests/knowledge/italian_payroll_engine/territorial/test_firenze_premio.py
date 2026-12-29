@@ -9,7 +9,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -18,11 +18,11 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.agreement.validity.rules import SeriesGapError
-from ccnl_engine.inputs import Permanent, WorkerCategory
-from ccnl_engine.territorial.loaders import load_territorial_tables
-from ccnl_engine.territorial.models import TerritorialElement
-from ccnl_engine.types import present
+from italian_payroll_engine.agreement.validity.rules import SeriesGapError
+from italian_payroll_engine.inputs import Permanent, WorkerCategory
+from italian_payroll_engine.territorial.loaders import load_territorial_tables
+from italian_payroll_engine.territorial.models import TerritorialElement
+from italian_payroll_engine.types import present
 
 
 def test_firenze_february_fixed_pay() -> None:

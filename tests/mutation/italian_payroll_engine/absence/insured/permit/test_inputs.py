@@ -7,9 +7,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.hours.inputs import LeaveHours
-from ccnl_engine.absence.insured.permit.inputs import DisabilityPermitEvent
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.absence.insured.hours.inputs import LeaveHours
+from italian_payroll_engine.absence.insured.permit.inputs import DisabilityPermitEvent
+from italian_payroll_engine.errors import InvalidInputError
 
 _MARCH = (date(2026, 3, 1), date(2026, 3, 31))
 

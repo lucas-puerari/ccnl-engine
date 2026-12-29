@@ -13,17 +13,17 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.facade import AbsenceEvent
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.sickness.month.validators import (
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.facade import AbsenceEvent
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.month.validators import (
     QUOTA_MISMATCH,
     WITH_UNPAID_ABSENCE,
     check_absences_off_sick_days,
     month_issues,
 )
-from ccnl_engine.sickness.term.rules import (
+from italian_payroll_engine.sickness.term.rules import (
     DailyQuota,
     SicknessTerms,
 )

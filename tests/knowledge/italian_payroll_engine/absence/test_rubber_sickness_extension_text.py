@@ -12,9 +12,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.sickness.integration.models import SicknessRules
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 

@@ -13,13 +13,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.irpef.minimum.rules import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.irpef.minimum.rules import (
     MINIMUM_PROPORTIONED,
     minimum_decision,
 )
-from ccnl_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.sector.loaders import load_year_rules
 
 _RULES = load_year_rules(2026, TaxSector.INDUSTRIA, 50)
 _FLAT_BAND = Decimal(10_000)

@@ -4,16 +4,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.errors import DataIntegrityError
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.errors import DataIntegrityError
 
 if TYPE_CHECKING:
-    from ccnl_engine.capability.rule.services import Rule
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.sickness.base.models import RegimeDailyBase
-    from ccnl_engine.sickness.indemnity.models import InpsSickPayRates
+    from italian_payroll_engine.capability.rule.services import Rule
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.sickness.base.models import RegimeDailyBase
+    from italian_payroll_engine.sickness.indemnity.models import InpsSickPayRates
 
 __all__ = ["daily_base", "fixed_term_rule", "inps_cover", "inps_rates", "inps_rule"]
 
@@ -56,7 +56,7 @@ def inps_cover(
 
     Returns:
         ``False`` for a group of workers that owes no sickness contribution
-        (:mod:`~ccnl_engine.contribution.insured_group.models`), whatever the
+        (:mod:`~italian_payroll_engine.contribution.insured_group.models`), whatever the
         category; else, and for an apprentice, who pays the contribution of
         the law (L. 296/2006 art. 1 c. 773), what the coverage of the table
         says.

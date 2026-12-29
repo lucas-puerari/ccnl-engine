@@ -13,45 +13,53 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
-from ccnl_engine.absence.insured.days.rules import deducted_days
-from ccnl_engine.absence.insured.handlers import MATERNITY, _span
-from ccnl_engine.absence.insured.hours.rules import hours_pay
-from ccnl_engine.absence.insured.inputs import MaternityLeaveEvent, PaternityLeaveEvent
-from ccnl_engine.absence.insured.issue.rules import no_quota
-from ccnl_engine.absence.insured.paternity.handlers import PATERNITY
-from ccnl_engine.absence.insured.paternity.rules import employer_split
-from ccnl_engine.absence.insured.permit.handlers import HOURS_UNDERIVED, PERMITS
-from ccnl_engine.absence.insured.permit.inputs import (
+from italian_payroll_engine.absence.insured.days.rules import deducted_days
+from italian_payroll_engine.absence.insured.handlers import MATERNITY, _span
+from italian_payroll_engine.absence.insured.hours.rules import hours_pay
+from italian_payroll_engine.absence.insured.inputs import (
+    MaternityLeaveEvent,
+    PaternityLeaveEvent,
+)
+from italian_payroll_engine.absence.insured.issue.rules import no_quota
+from italian_payroll_engine.absence.insured.paternity.handlers import PATERNITY
+from italian_payroll_engine.absence.insured.paternity.rules import employer_split
+from italian_payroll_engine.absence.insured.permit.handlers import (
+    HOURS_UNDERIVED,
+    PERMITS,
+)
+from italian_payroll_engine.absence.insured.permit.inputs import (
     DisabilityPermitEvent,
     InsuredPermitKind,
 )
-from ccnl_engine.absence.insured.public.models import PublicLeave
-from ccnl_engine.absence.insured.public.rules import PublicPay
-from ccnl_engine.absence.insured.public.services import (
+from italian_payroll_engine.absence.insured.public.models import PublicLeave
+from italian_payroll_engine.absence.insured.public.rules import PublicPay
+from italian_payroll_engine.absence.insured.public.services import (
     clause_unread,
     post_public_leave,
     unpriced,
 )
-from ccnl_engine.absence.insured.violence.handlers import VIOLENCE_HOURS_UNDERIVED
-from ccnl_engine.absence.insured.violence.inputs import (
+from italian_payroll_engine.absence.insured.violence.handlers import (
+    VIOLENCE_HOURS_UNDERIVED,
+)
+from italian_payroll_engine.absence.insured.violence.inputs import (
     FEATURE as VIOLENCE,
 )
-from ccnl_engine.absence.insured.violence.inputs import (
+from italian_payroll_engine.absence.insured.violence.inputs import (
     GenderViolenceLeaveEvent,
 )
-from ccnl_engine.decision.models import CalculationIssue
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.decision.models import CalculationIssue
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from datetime import date
 
-    from ccnl_engine.absence.insured.hours.inputs import LeaveHours
-    from ccnl_engine.absence.insured.public.models import EmployerPaidLeave
-    from ccnl_engine.absence.insured.public.rules import PublicPayer
-    from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
+    from italian_payroll_engine.absence.insured.hours.inputs import LeaveHours
+    from italian_payroll_engine.absence.insured.public.models import EmployerPaidLeave
+    from italian_payroll_engine.absence.insured.public.rules import PublicPayer
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
 
 __all__ = [
     "by_payer",

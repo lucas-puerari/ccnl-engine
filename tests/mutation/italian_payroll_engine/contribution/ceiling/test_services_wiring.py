@@ -4,7 +4,7 @@ Metalmeccanico C3, June 2026, industrial employer with 50 employees.
 Sources, written by hand and not read from the engine:
 
 - gross of the run: minimo C3 from June 2026, 2,211.43
-  (``tests.knowledge.ccnl_engine.period.oracles``);
+  (``tests.knowledge.italian_payroll_engine.period.oracles``);
 - employee INPS 9.49%, of which IVS 9.19% and CIGS 0.30%; employer IVS
   23.81%; 1% addizionale on the pay of the month above 4,685.00 (INPS
   circ. 6/2026 par. 5, mensilizzazione), whatever the YTD base: June is a
@@ -25,25 +25,25 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.balance.competence.models import EmploymentAccrualState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.contribution.base.models import InpsBaseYtd
-from ccnl_engine.contribution.ceiling.inputs import ContributionHistory
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.contribution.base.models import InpsBaseYtd
+from italian_payroll_engine.contribution.ceiling.inputs import ContributionHistory
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _CEILING = Decimal("122295.00")
 _UNCAPPED_EMPLOYEE = Decimal("209.82")

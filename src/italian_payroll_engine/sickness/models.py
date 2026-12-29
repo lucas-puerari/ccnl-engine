@@ -3,7 +3,7 @@
 An episode is a fact of the medical certificates: the first and last day of
 the illness and, for a relapse (*ricaduta*), the episode it continues.  The
 engine derives everything else from the CCNL and the INPS rules
-(:mod:`~ccnl_engine.sickness.day.rules`).
+(:mod:`~italian_payroll_engine.sickness.day.rules`).
 
 An episode that spans several months is passed, with the same
 :attr:`~SicknessEpisode.episode_id` and start, to every regular run whose
@@ -18,11 +18,14 @@ from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from decimal import Decimal
 
-from ccnl_engine.sickness.agricultural.inputs import AgriculturalDays
-from ccnl_engine.sickness.base.inputs import InpsSicknessBase, SpettacoloSicknessBase
-from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
-from ccnl_engine.sickness.history import SicknessHistory
-from ccnl_engine.sickness.validators import validate_episode
+from italian_payroll_engine.sickness.agricultural.inputs import AgriculturalDays
+from italian_payroll_engine.sickness.base.inputs import (
+    InpsSicknessBase,
+    SpettacoloSicknessBase,
+)
+from italian_payroll_engine.sickness.diagnosis import SeriousIllnessKind
+from italian_payroll_engine.sickness.history import SicknessHistory
+from italian_payroll_engine.sickness.validators import validate_episode
 
 __all__ = ["SeriousIllnessKind", "SicknessEpisode", "SicknessHistory"]
 

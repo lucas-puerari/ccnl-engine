@@ -11,9 +11,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-from ccnl_engine.sickness.issue.probation.rules import Probation, probation_at
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.issue.probation.rules import (
+    Probation,
+    probation_at,
+)
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 _HIRED = date(2026, 4, 1)
 _WORKER = SicknessWorker(hired_on=_HIRED)

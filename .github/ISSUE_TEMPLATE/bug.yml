@@ -6,7 +6,7 @@ body:
     id: version
     attributes:
       label: Versions
-      description: ccnl_engine.engine_version and ccnl_engine.bundle_version.
+      description: italian_payroll_engine.engine_version and italian_payroll_engine.bundle_version.
     validations:
       required: true
   - type: textarea

@@ -13,23 +13,23 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.period.repositories import (
+from italian_payroll_engine.period.repositories import (
     BundledKnowledgeRepository,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.models import InsuredAbsenceRates
-    from ccnl_engine.agreement.facade import CCNL, TaxSector
-    from ccnl_engine.calendar.holiday.models import NationalHolidays
-    from ccnl_engine.capability.registry.models import CapabilityCatalog
-    from ccnl_engine.catalog.loaders import ContractSummary
-    from ccnl_engine.family.models import FamilyDeductionRules
-    from ccnl_engine.limitation.models import ModelLimitation
-    from ccnl_engine.sector.models import YearRules
-    from ccnl_engine.sickness.indemnity.models import InpsSickPayRates
-    from ccnl_engine.surtax.models import SurtaxRules
-    from ccnl_engine.territorial.models import TerritorialTable
-    from ccnl_engine.variable_pay.models import VariablePayRules
+    from italian_payroll_engine.absence.insured.models import InsuredAbsenceRates
+    from italian_payroll_engine.agreement.facade import CCNL, TaxSector
+    from italian_payroll_engine.calendar.holiday.models import NationalHolidays
+    from italian_payroll_engine.capability.registry.models import CapabilityCatalog
+    from italian_payroll_engine.catalog.loaders import ContractSummary
+    from italian_payroll_engine.family.models import FamilyDeductionRules
+    from italian_payroll_engine.limitation.models import ModelLimitation
+    from italian_payroll_engine.sector.models import YearRules
+    from italian_payroll_engine.sickness.indemnity.models import InpsSickPayRates
+    from italian_payroll_engine.surtax.models import SurtaxRules
+    from italian_payroll_engine.territorial.models import TerritorialTable
+    from italian_payroll_engine.variable_pay.models import VariablePayRules
 
 SOURCE_YEAR = 2026
 TARGET_YEAR = 2027

@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.assurance.models import (
+from italian_payroll_engine.assurance.models import (
     BlockerCode,
     CoverageStatus,
     EvidenceStatus,
@@ -15,29 +15,29 @@ from ccnl_engine.assurance.models import (
     ResultAssurance,
     ResultBlocker,
 )
-from ccnl_engine.assurance.policies import EngineMode
-from ccnl_engine.assurance.rules import (
+from italian_payroll_engine.assurance.policies import EngineMode
+from italian_payroll_engine.assurance.rules import (
     assess,
     assess_nothing_computed,
 )
-from ccnl_engine.capability.registry.models import CapabilityImplementation
-from ccnl_engine.capability.requirement.rules import UnresolvedRequirement
-from ccnl_engine.capability.results import (
+from italian_payroll_engine.capability.registry.models import CapabilityImplementation
+from italian_payroll_engine.capability.requirement.rules import UnresolvedRequirement
+from italian_payroll_engine.capability.results import (
     CapabilityGap,
     CapabilityGapKind,
     CapabilityReport,
 )
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     DecisionOrigin,
     IssueCause,
 )
-from ccnl_engine.limitation.models import ModelLimitation, MonetaryImpact
-from ccnl_engine.limitation.types import ResultTotal
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
-from tests.unit.ccnl_engine.provenance.ruleset.builders import tax_ruleset
+from italian_payroll_engine.limitation.models import ModelLimitation, MonetaryImpact
+from italian_payroll_engine.limitation.types import ResultTotal
+from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
+from tests.unit.italian_payroll_engine.provenance.ruleset.builders import tax_ruleset
 
 if TYPE_CHECKING:
     from collections.abc import Mapping

@@ -7,7 +7,7 @@ from decimal import Decimal
 from enum import StrEnum
 from typing import TYPE_CHECKING
 
-from ccnl_engine.validators import (
+from italian_payroll_engine.validators import (
     parse_enum,
     require_date,
     require_decimal,

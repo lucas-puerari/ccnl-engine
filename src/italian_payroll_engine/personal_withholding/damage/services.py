@@ -13,26 +13,33 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.personal_withholding.damage.rules import charged, unknown_facts
-from ccnl_engine.personal_withholding.inputs import FEATURE
-from ccnl_engine.personal_withholding.services import post_personal_withholdings
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.personal_withholding.damage.rules import (
+    charged,
+    unknown_facts,
+)
+from italian_payroll_engine.personal_withholding.inputs import FEATURE
+from italian_payroll_engine.personal_withholding.services import (
+    post_personal_withholdings,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.personal_withholding.damage.models import (
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.personal_withholding.damage.models import (
         DamageCharge,
         DamageInstalments,
     )
-    from ccnl_engine.personal_withholding.inputs import PersonalWithholding
-    from ccnl_engine.personal_withholding.services import PersonalWithholdingPostings
+    from italian_payroll_engine.personal_withholding.inputs import PersonalWithholding
+    from italian_payroll_engine.personal_withholding.services import (
+        PersonalWithholdingPostings,
+    )
 
 __all__ = ["FACTS_UNKNOWN", "NOT_CHARGED", "post_with_damages"]
 

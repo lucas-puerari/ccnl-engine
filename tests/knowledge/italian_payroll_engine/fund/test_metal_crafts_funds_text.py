@@ -21,30 +21,32 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.events import OvertimeEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     FixedTerm,
     TaxSector,
     WorkerCategory,
 )
-from ccnl_engine.ledger.models import AccountKind
-from tests.knowledge.ccnl_engine.employment.metal_builders import (
+from italian_payroll_engine.ledger.models import AccountKind
+from tests.knowledge.italian_payroll_engine.employment.metal_builders import (
     HALF_TIME,
     crafts_run,
     posted,
 )
-from tests.knowledge.ccnl_engine.pension_fund.builders import (
+from tests.knowledge.italian_payroll_engine.pension_fund.builders import (
     member_run,
     shares,
 )
-from tests.knowledge.ccnl_engine.pension_fund.builders import posted as fund_items
+from tests.knowledge.italian_payroll_engine.pension_fund.builders import (
+    posted as fund_items,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("metalmeccanico-artigianato")
 

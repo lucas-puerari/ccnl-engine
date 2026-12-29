@@ -12,8 +12,10 @@ from decimal import Decimal
 
 import pytest
 
-from tests.knowledge.ccnl_engine.leave.test_textile_smi_clerk_ferie_text import _clerk
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.leave.test_textile_smi_clerk_ferie_text import (  # noqa: E501
+    _clerk,
+)
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 pytestmark = pytest.mark.census("tessile-smi")
 

@@ -24,13 +24,15 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import WeatherStopDay, WeatherStopEvent
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
-from tests.knowledge.ccnl_engine.termination.builders import tfr_quota
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import WeatherStopDay, WeatherStopEvent
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
+from tests.knowledge.italian_payroll_engine.termination.builders import tfr_quota
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = pytest.mark.census("edilizia-ance")
 _THIRD = "edilizia-ance 3 operaio"

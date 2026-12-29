@@ -23,8 +23,8 @@ from functools import partial
 
 import pytest
 
-from ccnl_engine import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine import InvalidInputError
+from italian_payroll_engine.events import (
     AbsenceEvent,
     DisabilityPermitEvent,
     GenderViolenceLeaveEvent,
@@ -33,9 +33,9 @@ from ccnl_engine.events import (
     LeaveHours,
     StudyPermitEvent,
 )
-from ccnl_engine.leave.study.models import StudyPermitKind
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
-from tests.knowledge.ccnl_engine.federmeccanica_cases import run as _run
+from italian_payroll_engine.leave.study.models import StudyPermitKind
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import run as _run
 
 pytestmark = pytest.mark.census("chimica-affini-pmi-unionchimica")
 

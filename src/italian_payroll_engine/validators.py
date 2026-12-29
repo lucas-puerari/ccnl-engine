@@ -4,15 +4,15 @@ The public inputs are frozen dataclasses that validate themselves in
 ``__post_init__`` with these functions, so a value of the wrong type, a
 non-finite decimal, a ``bool`` given as an ``int`` or a ``datetime`` given
 as a ``date`` is rejected on construction with
-:class:`~ccnl_engine.errors.InvalidInputError`, never with a
+:class:`~italian_payroll_engine.errors.InvalidInputError`, never with a
 ``TypeError``, an ``AttributeError`` or a ``decimal`` signal deep in a
 calculation.  Collections are validated element by element by
-:mod:`ccnl_engine.collection.validators`.
+:mod:`italian_payroll_engine.collection.validators`.
 
 Every validator takes the ``path`` of the field, e.g.
 ``"PeriodFacts.events"``, and rejects through :func:`reject`, which raises
 ``InvalidInputError`` with the path as
-:attr:`~ccnl_engine.errors.InvalidInputError.field`, the
+:attr:`~italian_payroll_engine.errors.InvalidInputError.field`, the
 feature and a remediation.
 """
 
@@ -25,7 +25,7 @@ from decimal import Decimal
 from enum import StrEnum
 from typing import TYPE_CHECKING, NoReturn
 
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
     from collections.abc import Iterable

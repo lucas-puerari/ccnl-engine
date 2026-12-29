@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.ledger.models import AccountKind
-from tests.mutation.ccnl_engine.severance.revaluation.test_services import (
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.ledger.models import AccountKind
+from tests.mutation.italian_payroll_engine.severance.revaluation.test_services import (
     _with_december,
 )
-from tests.mutation.ccnl_engine.severance.settlement.test_services_wiring import (
+from tests.mutation.italian_payroll_engine.severance.settlement.test_services_wiring import (  # noqa: E501
     _ledger,
     _run,
     _settlement,

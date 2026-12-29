@@ -15,7 +15,7 @@ def test_remote_location_requires_all_conditions() -> None:
     """The signed conditions must be present before any local sum is due."""
     path = (
         Path(__file__).resolve().parents[4]
-        / "src/ccnl_engine/knowledge/census"
+        / "src/italian_payroll_engine/knowledge/census"
         / "gomma-plastica-federazione-gomma-plastica.json"
     )
     rows = json.loads(path.read_text())["requirements"]

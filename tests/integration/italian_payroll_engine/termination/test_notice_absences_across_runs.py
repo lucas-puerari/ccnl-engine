@@ -15,15 +15,15 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
     Headcount,
     PayrollEngine,
 )
-from ccnl_engine.events import LeaveTakenEvent, NoticeIndemnityEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import LeaveTakenEvent, NoticeIndemnityEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     Permanent,
     SeniorityFact,
@@ -31,10 +31,10 @@ from ccnl_engine.inputs import (
     TerminationCause,
     WorkerCategory,
 )
-from ccnl_engine.leave.types import LeaveBucket
+from italian_payroll_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 _ENGINE = PayrollEngine.bundled()
 _START = date(2025, 1, 1)

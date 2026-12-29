@@ -5,13 +5,13 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.family.deduction.rules import compute_family_deductions
-from ccnl_engine.family.inputs import (
+from italian_payroll_engine.family.deduction.rules import compute_family_deductions
+from italian_payroll_engine.family.inputs import (
     DependentRelationship,
     FamilyComposition,
 )
-from ccnl_engine.family.loaders import load_family_deduction_rules
-from tests.integration.ccnl_engine.family.builders import (
+from italian_payroll_engine.family.loaders import load_family_deduction_rules
+from tests.integration.italian_payroll_engine.family.builders import (
     declared_dependent,
 )
 

@@ -5,7 +5,7 @@ and, under a CCNL that pays only a share of a month the compulsory
 maternity leave alone makes accrue, at that share.  The weight of a window
 is the sum, month by month, of the ratei each month accrues times the
 part-time ratio of its days
-(:func:`~ccnl_engine.employment.change.services.stretch_ratio`) times its
+(:func:`~italian_payroll_engine.employment.change.services.stretch_ratio`) times its
 share; the months up to the last day a state records keep the weight it
 records.  The year plan, a run computed on its own and the state a run
 leaves all weigh the ratei with :func:`window_weight`, so a plan resumed
@@ -20,13 +20,13 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.change.services import stretch_ratio
-from ccnl_engine.extra_month.days import absence_days
+from italian_payroll_engine.employment.change.services import stretch_ratio
+from italian_payroll_engine.extra_month.days import absence_days
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from ccnl_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
 
 __all__ = ["Share", "WindowWeight", "window_weight"]
 

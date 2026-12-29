@@ -9,12 +9,12 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.types import present
-from ccnl_engine.variable_pay.commission.rules import with_commission
-from ccnl_engine.variable_pay.shift_premium.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.types import present
+from italian_payroll_engine.variable_pay.commission.rules import with_commission
+from italian_payroll_engine.variable_pay.shift_premium.rules import (
     SHIFT_PREMIUMS,
     holds_shift_premiums,
     monthly_shift_average,
@@ -22,16 +22,16 @@ from ccnl_engine.variable_pay.shift_premium.rules import (
     thirteenth_shift_average,
     with_shift_average,
 )
-from ccnl_engine.working_time.tfr.models import SupplementTfr
-from tests.knowledge.ccnl_engine.federmeccanica_cases import IMPIEGATO
-from tests.knowledge.ccnl_engine.variable_pay import (
+from italian_payroll_engine.working_time.tfr.models import SupplementTfr
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import IMPIEGATO
+from tests.knowledge.italian_payroll_engine.variable_pay import (
     test_unimatica_shift_premiums_text as text,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.events import WorkEvent
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _CCNL = load_ccnl("informatica-pmi-unimatica")
 _OTHER = load_ccnl("metalmeccanico-federmeccanica")

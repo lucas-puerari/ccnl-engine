@@ -26,23 +26,23 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.allowance.models import Allowance
-from ccnl_engine.employer.option.models import SEASONAL, SEASONAL_SEASONAL
-from ccnl_engine.employer.option.rules import option_choice
-from ccnl_engine.employment.fixed_term.inputs import NaspiExclusion
-from ccnl_engine.employment.inputs import FixedTerm
-from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.termination.notice.rules import add_months
+from italian_payroll_engine.compensation.allowance.models import Allowance
+from italian_payroll_engine.employer.option.models import SEASONAL, SEASONAL_SEASONAL
+from italian_payroll_engine.employer.option.rules import option_choice
+from italian_payroll_engine.employment.fixed_term.inputs import NaspiExclusion
+from italian_payroll_engine.employment.inputs import FixedTerm
+from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.termination.notice.rules import add_months
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.seasonal.models import SeasonalSupplement
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.seasonal.models import SeasonalSupplement
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = [
     "SEASONAL_SUPPLEMENT",

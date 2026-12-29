@@ -17,15 +17,18 @@ from dataclasses import dataclass
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employer.option.models import PATRON_PERMITS, PATRON_REPLACED
-from ccnl_engine.employer.option.rules import option_choice
+from italian_payroll_engine.employer.option.models import (
+    PATRON_PERMITS,
+    PATRON_REPLACED,
+)
+from italian_payroll_engine.employer.option.rules import option_choice
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.employer.inputs import EmployerProfile
-    from ccnl_engine.employer.option.models import EmployerOption
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.employer.inputs import EmployerProfile
+    from italian_payroll_engine.employer.option.models import EmployerOption
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 
 __all__ = ["PatronDay", "patron_permit_day"]
 

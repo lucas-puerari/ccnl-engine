@@ -5,22 +5,25 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.base.rules import run_daily_base
-from ccnl_engine.absence.insured.days.rules import deducted_days
-from ccnl_engine.absence.insured.maternity_holiday import holiday_quota
-from ccnl_engine.absence.insured.paternity.models import statutory_days
-from ccnl_engine.absence.insured.rules import InsuredPay
-from ccnl_engine.compensation.proration.rules import SUNDAY
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.absence.insured.base.rules import run_daily_base
+from italian_payroll_engine.absence.insured.days.rules import deducted_days
+from italian_payroll_engine.absence.insured.maternity_holiday import holiday_quota
+from italian_payroll_engine.absence.insured.paternity.models import statutory_days
+from italian_payroll_engine.absence.insured.rules import InsuredPay
+from italian_payroll_engine.compensation.proration.rules import SUNDAY
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.insured.inputs import PaternityLeaveEvent
-    from ccnl_engine.absence.insured.models import MaternityHoliday, PaternityRates
-    from ccnl_engine.absence.insured.paternity.models import PaternityRules
-    from ccnl_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.absence.insured.inputs import PaternityLeaveEvent
+    from italian_payroll_engine.absence.insured.models import (
+        MaternityHoliday,
+        PaternityRates,
+    )
+    from italian_payroll_engine.absence.insured.paternity.models import PaternityRules
+    from italian_payroll_engine.absence.insured.rules import MonthPay
 
 __all__ = ["employer_split", "paternity_pay"]
 

@@ -12,12 +12,12 @@ from unittest.mock import patch
 
 import pytest
 
-from ccnl_engine.bundle import loaders
-from ccnl_engine.bundle.loaders import read_resource
-from ccnl_engine.errors import DataIntegrityError
+from italian_payroll_engine.bundle import loaders
+from italian_payroll_engine.bundle.loaders import read_resource
+from italian_payroll_engine.errors import DataIntegrityError
 
 _PATH = "family/2026.json"
-_READER = "ccnl_engine.bundle.loaders.read_bundled"
+_READER = "italian_payroll_engine.bundle.loaders.read_bundled"
 
 
 @pytest.fixture(autouse=True)

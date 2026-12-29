@@ -5,10 +5,10 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.ledger.models import AccountKind, LedgerEntry
-from ccnl_engine.pay_item.facade import CompetencePeriod
-from ccnl_engine.pay_item.policies import (
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
+from italian_payroll_engine.pay_item.policies import (
     ContributionAxis,
     PolicyContext,
     PolicyResolution,
@@ -16,13 +16,13 @@ from ccnl_engine.pay_item.policies import (
     TaxAxis,
     TfrAxis,
 )
-from ccnl_engine.pay_item.treatment.models import EventTreatment
+from italian_payroll_engine.pay_item.treatment.models import EventTreatment
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.employment.fact.inputs import WeeklyHours
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.employment.fact.inputs import WeeklyHours
 
 _ZERO = Decimal(0)
 
@@ -106,10 +106,11 @@ def _apply_extra_month_policy(
         fraction: Share of a monthly pay due, the rateo times the
             contractual fraction of the extra month; above one when the
             months were accrued at more hours than the run pays (see
-            :attr:`~ccnl_engine.extra_month.models.ExtraMonthAccrual.scale`).
+            :attr:`~italian_payroll_engine.extra_month.models.ExtraMonthAccrual.scale`).
 
     Returns:
-        Adjusted :class:`~ccnl_engine.compensation.element.types.MonthlyPayChain`.
+        Adjusted
+        :class:`~italian_payroll_engine.compensation.element.types.MonthlyPayChain`.
     """
     if run_kind not in {"thirteenth", "fourteenth"}:
         return chain

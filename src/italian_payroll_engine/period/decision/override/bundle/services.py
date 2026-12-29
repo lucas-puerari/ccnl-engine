@@ -5,24 +5,24 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.event.facade import (
     AbsenceEvent,
     HolidayWorkEvent,
     NightShiftEvent,
     OvertimeEvent,
     ShiftWorkEvent,
 )
-from ccnl_engine.working_time.models import TimeSupplementKind, WorkKind
-from ccnl_engine.working_time.supplement.models import SupplementWork
-from ccnl_engine.working_time.supplement.policies import work_of
+from italian_payroll_engine.working_time.models import TimeSupplementKind, WorkKind
+from italian_payroll_engine.working_time.supplement.models import SupplementWork
+from italian_payroll_engine.working_time.supplement.policies import work_of
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.agreement.validity.rules import TimeSeries
-    from ccnl_engine.event.facade import WorkEvent
-    from ccnl_engine.working_time.models import TimeSupplements
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.validity.rules import TimeSeries
+    from italian_payroll_engine.event.facade import WorkEvent
+    from italian_payroll_engine.working_time.models import TimeSupplements
 
 __all__ = ["NOT_IN_BUNDLE", "bundle_value"]
 

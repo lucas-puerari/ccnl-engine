@@ -9,21 +9,25 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.equalisation.reference.rules import reference_window
-from ccnl_engine.compensation.equalisation.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.equalisation.reference.rules import (
+    reference_window,
+)
+from italian_payroll_engine.compensation.equalisation.rules import (
     _second_level,
     equalisation_outcome,
 )
-from ccnl_engine.compensation.equalisation.share import served
-from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours
-from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.compensation.equalisation.share import served
+from italian_payroll_engine.inputs import EmploymentPeriod, WeeklyHours
+from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.equalisation.models import EqualisationElement
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.compensation.equalisation.models import (
+        EqualisationElement,
+    )
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _CCNL = load_ccnl("studi-professionali-confprofessioni")
 _ELEMENT = cast("EqualisationElement", _CCNL.parameters.equalisation_element)

@@ -2,7 +2,8 @@
 
 The credit is made available in kind, not paid: the run names it to the
 employer, in January or at the end of the year, and posts nothing.  The
-benefits given are a :class:`~ccnl_engine.variable_pay.inputs.WelfareEvent` of
+benefits given are a :class:`~italian_payroll_engine.variable_pay.inputs.WelfareEvent`
+of
 the caller.
 """
 
@@ -12,19 +13,23 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.employment.full_time.rules import part_time_ratio
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.sickness.window.rules import months_after
-from ccnl_engine.variable_pay.inputs import WelfareEvent
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.employment.full_time.rules import part_time_ratio
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.sickness.window.rules import months_after
+from italian_payroll_engine.variable_pay.inputs import WelfareEvent
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.welfare.models import WelfareCredit
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.compensation.welfare.models import WelfareCredit
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["WELFARE_CREDIT_DUE", "welfare_issue"]
 

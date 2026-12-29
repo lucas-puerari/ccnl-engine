@@ -4,16 +4,16 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.balance.cash.account.models import TaxYtd
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.balance.cash.account.models import TaxYtd
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
-from ccnl_engine.surtax.conguaglio.rules import (
+from italian_payroll_engine.surtax.conguaglio.rules import (
     conguaglio_surtax,
 )
-from ccnl_engine.surtax.obligation.models import SurtaxComponent
-from ccnl_engine.surtax.stage.rules import SurtaxOutcome
+from italian_payroll_engine.surtax.obligation.models import SurtaxComponent
+from italian_payroll_engine.surtax.stage.rules import SurtaxOutcome
 
 _FRACTION = Decimal("0.30")
 

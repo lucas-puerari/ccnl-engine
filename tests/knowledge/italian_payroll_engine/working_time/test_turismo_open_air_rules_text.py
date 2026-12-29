@@ -17,16 +17,16 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.events import SicknessEpisode
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import SicknessEpisode
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     NaspiExclusion,
     TerminationCause,
     WorkerCategory,
 )
-from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
-from tests.knowledge.ccnl_engine.turismo_cases import MAIN, SMALL, run
+from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
+from tests.knowledge.italian_payroll_engine.turismo_cases import MAIN, SMALL, run
 
 _END = date(2026, 3, 10)
 _SEASONAL = {"options": {"seasonal_business": "seasonal"}}

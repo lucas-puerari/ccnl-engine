@@ -5,21 +5,24 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.amount.policies import in_engine_context
-from ccnl_engine.comparison.totals.items import ProviderItem, unreconciled_items
-from ccnl_engine.comparison.totals.models import (
+from italian_payroll_engine.amount.policies import in_engine_context
+from italian_payroll_engine.comparison.totals.items import (
+    ProviderItem,
+    unreconciled_items,
+)
+from italian_payroll_engine.comparison.totals.models import (
     TOTALS,
     TotalDifference,
     TotalsComparison,
     read_total,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import require_decimal
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import require_decimal
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 __all__ = ["compare_totals"]
 
@@ -39,7 +42,7 @@ def compare_totals(
 
     The other output is, for example, the payslip a payroll provider
     computed from the same facts: build the request with
-    :func:`~ccnl_engine.inputs.request_from_json` or the input types, run
+    :func:`~italian_payroll_engine.inputs.request_from_json` or the input types, run
     it, and pass the provider's totals.  Only the totals named in
     ``expected`` are compared; see the perimeter of each in the trust pages.
 
@@ -54,7 +57,8 @@ def compare_totals(
     Args:
         result: A run of the engine.
         expected: The other output's value of each total to compare, keyed
-            by a name of :data:`~ccnl_engine.comparison.totals.models.TOTALS`.
+            by a name of
+            :data:`~italian_payroll_engine.comparison.totals.models.TOTALS`.
         tolerance: The largest absolute difference that counts as a match.
         provider_items: Items of the other payslip to look for in the run
             (a withholding on the final TFR, a fund, an una tantum, a

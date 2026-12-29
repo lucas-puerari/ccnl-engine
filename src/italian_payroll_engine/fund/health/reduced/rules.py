@@ -10,13 +10,13 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.proration.hourly_rules import hourly_ratio
-from ccnl_engine.employment.full_time.rules import is_vertical
-from ccnl_engine.types import present
+from italian_payroll_engine.compensation.proration.hourly_rules import hourly_ratio
+from italian_payroll_engine.employment.full_time.rules import is_vertical
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
-    from ccnl_engine.fund.health.models import ContractualFund
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["owes_reduced_shares"]
 

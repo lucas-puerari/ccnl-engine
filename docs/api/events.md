@@ -1,130 +1,130 @@
-# `ccnl_engine.events`
+# `italian_payroll_engine.events`
 
 Passa gli eventi di lavoro in `PeriodFacts.events` quando calcoli una busta paga. Ogni evento modifica lordo, netto e costo del datore di lavoro secondo il proprio trattamento. Per le regole e le fasce CCNL, leggi [Regole di lavoro](../engine/work-rules.md).
 
-::: ccnl_engine.events.AbsenceEvent
+::: italian_payroll_engine.events.AbsenceEvent
 
-::: ccnl_engine.events.ArrearsEvent
+::: italian_payroll_engine.events.ArrearsEvent
 
-::: ccnl_engine.events.BilateralFundEvent
+::: italian_payroll_engine.events.BilateralFundEvent
 
-::: ccnl_engine.events.BonusEvent
+::: italian_payroll_engine.events.BonusEvent
 
-::: ccnl_engine.events.DisabilityPermitEvent
+::: italian_payroll_engine.events.DisabilityPermitEvent
 
-::: ccnl_engine.events.ExtraordinaryLeaveEvent
+::: italian_payroll_engine.events.ExtraordinaryLeaveEvent
 
-::: ccnl_engine.events.FringeEvent
+::: italian_payroll_engine.events.FringeEvent
 
-::: ccnl_engine.events.HolidayWorkEvent
+::: italian_payroll_engine.events.HolidayWorkEvent
 
-::: ccnl_engine.events.HolidayWorkKind
+::: italian_payroll_engine.events.HolidayWorkKind
 
-::: ccnl_engine.events.HourlyParentalLeaveEvent
-::: ccnl_engine.events.InsuredPermitKind
+::: italian_payroll_engine.events.HourlyParentalLeaveEvent
+::: italian_payroll_engine.events.InsuredPermitKind
 
-::: ccnl_engine.events.LeaveBucket
+::: italian_payroll_engine.events.LeaveBucket
 
-::: ccnl_engine.events.LeaveTakenEvent
-::: ccnl_engine.events.FlexibilityWeekEvent
-::: ccnl_engine.events.MaternityLeaveEvent
+::: italian_payroll_engine.events.LeaveTakenEvent
+::: italian_payroll_engine.events.FlexibilityWeekEvent
+::: italian_payroll_engine.events.MaternityLeaveEvent
 
-::: ccnl_engine.events.MaternityVariablePay
+::: italian_payroll_engine.events.MaternityVariablePay
 
-::: ccnl_engine.events.MonthlyRateiEvent
+::: italian_payroll_engine.events.MonthlyRateiEvent
 
-::: ccnl_engine.events.NoticeIndemnityEvent
+::: italian_payroll_engine.events.NoticeIndemnityEvent
 
-::: ccnl_engine.events.NursingRestEvent
+::: italian_payroll_engine.events.NursingRestEvent
 
-::: ccnl_engine.events.BoardLodgingEvent
+::: italian_payroll_engine.events.BoardLodgingEvent
 
-::: ccnl_engine.events.BoardTakenEvent
+::: italian_payroll_engine.events.BoardTakenEvent
 
-::: ccnl_engine.events.DisciplinaryFineEvent
+::: italian_payroll_engine.events.DisciplinaryFineEvent
 
-::: ccnl_engine.events.HardshipWorkEvent
+::: italian_payroll_engine.events.HardshipWorkEvent
 
-::: ccnl_engine.events.TrainingHoursEvent
+::: italian_payroll_engine.events.TrainingHoursEvent
 
-::: ccnl_engine.events.CallBackEvent
+::: italian_payroll_engine.events.CallBackEvent
 
-::: ccnl_engine.events.SeparateWorkEvent
+::: italian_payroll_engine.events.SeparateWorkEvent
 
-::: ccnl_engine.events.SeparateWorkKind
+::: italian_payroll_engine.events.SeparateWorkKind
 
-::: ccnl_engine.events.SeparateWorkTime
+::: italian_payroll_engine.events.SeparateWorkTime
 
-::: ccnl_engine.events.PieceworkEvent
+::: italian_payroll_engine.events.PieceworkEvent
 
-::: ccnl_engine.events.AbsentTeammateEvent
+::: italian_payroll_engine.events.AbsentTeammateEvent
 
-::: ccnl_engine.events.PollingDutyEvent
+::: italian_payroll_engine.events.PollingDutyEvent
 
-::: ccnl_engine.events.StudyPermitEvent
+::: italian_payroll_engine.events.StudyPermitEvent
 
-::: ccnl_engine.events.StudyPermitKind
+::: italian_payroll_engine.events.StudyPermitKind
 
-::: ccnl_engine.events.MealIndennityEvent
+::: italian_payroll_engine.events.MealIndennityEvent
 
-::: ccnl_engine.events.NightShiftEvent
+::: italian_payroll_engine.events.NightShiftEvent
 
-::: ccnl_engine.events.OvertimeEvent
+::: italian_payroll_engine.events.OvertimeEvent
 
-::: ccnl_engine.events.OvertimeKind
+::: italian_payroll_engine.events.OvertimeKind
 
-::: ccnl_engine.events.ParentalLeaveEvent
+::: italian_payroll_engine.events.ParentalLeaveEvent
 
-::: ccnl_engine.events.ParentalLeaveTaken
+::: italian_payroll_engine.events.ParentalLeaveTaken
 
-::: ccnl_engine.events.PaternityLeaveEvent
+::: italian_payroll_engine.events.PaternityLeaveEvent
 
-::: ccnl_engine.events.GenderViolenceLeaveEvent
+::: italian_payroll_engine.events.GenderViolenceLeaveEvent
 
-::: ccnl_engine.events.MilitaryRecallEvent
+::: italian_payroll_engine.events.MilitaryRecallEvent
 
-::: ccnl_engine.events.PeriodId
+::: italian_payroll_engine.events.PeriodId
 
-::: ccnl_engine.events.LeaveHours
+::: italian_payroll_engine.events.LeaveHours
 
-::: ccnl_engine.events.ShiftKind
+::: italian_payroll_engine.events.ShiftKind
 
-::: ccnl_engine.events.ShiftWorkEvent
+::: italian_payroll_engine.events.ShiftWorkEvent
 
-::: ccnl_engine.events.SickLeaveEvent
+::: italian_payroll_engine.events.SickLeaveEvent
 
-::: ccnl_engine.events.SicknessEpisode
+::: italian_payroll_engine.events.SicknessEpisode
 
-::: ccnl_engine.events.SeriousIllnessKind
+::: italian_payroll_engine.events.SeriousIllnessKind
 
 In un episodio di malattia, `serious_illness_kind` registra una condizione documentata, non l'idoneità prevista dal contratto. Il contratto seleziona le condizioni ammesse con `SicknessCumulation.qualifying_kinds`. Se l'insieme è vuoto, il flag `serious_illness` determina i limiti estesi. Per l'art. 41 II servono un certificato specialistico attuale per una grave patologia elencata, l'invalidità civile certificata ai sensi della L. 68/99 oppure una terapia salvavita certificata collegata a una delle due condizioni.
 
-::: ccnl_engine.events.InpsSicknessBase
+::: italian_payroll_engine.events.InpsSicknessBase
 
-::: ccnl_engine.events.SpettacoloSicknessBase
+::: italian_payroll_engine.events.SpettacoloSicknessBase
 
-::: ccnl_engine.events.AgriculturalDays
+::: italian_payroll_engine.events.AgriculturalDays
 
-::: ccnl_engine.events.StandbyEvent
+::: italian_payroll_engine.events.StandbyEvent
 
-::: ccnl_engine.events.IntermittentAvailabilityEvent
+::: italian_payroll_engine.events.IntermittentAvailabilityEvent
 
-::: ccnl_engine.events.PresenceWorkEvent
+::: italian_payroll_engine.events.PresenceWorkEvent
 
-::: ccnl_engine.events.StandbyKind
+::: italian_payroll_engine.events.StandbyKind
 
-::: ccnl_engine.events.TerminationTFREvent
+::: italian_payroll_engine.events.TerminationTFREvent
 
-::: ccnl_engine.events.TfrAdvanceEvent
+::: italian_payroll_engine.events.TfrAdvanceEvent
 
-::: ccnl_engine.events.TravelAllowanceEvent
+::: italian_payroll_engine.events.TravelAllowanceEvent
 
-::: ccnl_engine.events.WeatherStopDay
+::: italian_payroll_engine.events.WeatherStopDay
 
-::: ccnl_engine.events.WeatherStopEvent
+::: italian_payroll_engine.events.WeatherStopEvent
 
-::: ccnl_engine.events.WelfareEvent
+::: italian_payroll_engine.events.WelfareEvent
 
-::: ccnl_engine.events.WorkEvent
+::: italian_payroll_engine.events.WorkEvent
 
-::: ccnl_engine.events.WorkInjuryEvent
+::: italian_payroll_engine.events.WorkInjuryEvent

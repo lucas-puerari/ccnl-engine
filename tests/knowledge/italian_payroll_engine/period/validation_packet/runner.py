@@ -17,7 +17,8 @@ inputs.  They cover nothing, but they detect a change of the engine.  A
 change you meant is accepted with a reason, which the rewritten packets
 record with the day, so a moved value is never re-blessed silently::
 
-    uv run python -m tests.knowledge.ccnl_engine.period.validation_packet.runner \
+    uv run python -m \
+        tests.knowledge.italian_payroll_engine.period.validation_packet.runner \
         --reason "why the values move"
 """
 
@@ -31,15 +32,15 @@ from decimal import Decimal
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Final
 
-from ccnl_engine import CompetenceYearPlan, PayrollEngine
-from ccnl_engine.inputs import InpsBaseYtd, OpeningBalances
-from tests.knowledge.ccnl_engine.period.services.test_observed_replay import (
+from italian_payroll_engine import CompetenceYearPlan, PayrollEngine
+from italian_payroll_engine.inputs import InpsBaseYtd, OpeningBalances
+from tests.knowledge.italian_payroll_engine.period.services.test_observed_replay import (  # noqa: E501
     _READERS,
     _request,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 __all__ = ["FOLDER", "READER_OF", "compute", "compute_result", "rewrite"]
 

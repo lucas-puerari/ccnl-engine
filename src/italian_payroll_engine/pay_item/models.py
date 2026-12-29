@@ -7,9 +7,9 @@ from typing import Annotated, Literal
 
 from pydantic import Field
 
-from ccnl_engine.pay_item.base.models import PayItemBase
-from ccnl_engine.pay_item.presence.models import PresenceWorkEarning
-from ccnl_engine.pay_item.severance.models import (
+from italian_payroll_engine.pay_item.base.models import PayItemBase
+from italian_payroll_engine.pay_item.presence.models import PresenceWorkEarning
+from italian_payroll_engine.pay_item.severance.models import (
     OwnershipChangeItem,
     TfrAccrualItem,
     TfrAdvanceItem,

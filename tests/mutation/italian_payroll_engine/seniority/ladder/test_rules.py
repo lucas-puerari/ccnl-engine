@@ -7,16 +7,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.seniority.ladder.rules import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.seniority.ladder.rules import (
     count_from_tiers,
     resolve_tier_amount,
 )
-from ccnl_engine.seniority.models import (
+from italian_payroll_engine.seniority.models import (
     SeniorityIncrements,
     SeniorityTier,
 )
-from tests.unit.ccnl_engine.builders import TEST_PROV, _series
+from tests.unit.italian_payroll_engine.builders import TEST_PROV, _series
 
 _AS_OF = date(2026, 6, 1)
 

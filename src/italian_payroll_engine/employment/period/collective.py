@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from ccnl_engine.validators import require_bool
+from italian_payroll_engine.validators import require_bool
 
 
 @dataclass(frozen=True, slots=True)

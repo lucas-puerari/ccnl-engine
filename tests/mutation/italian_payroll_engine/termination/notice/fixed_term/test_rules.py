@@ -7,15 +7,21 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employment.period.causes import DismissalGround, TerminationCause
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
-from ccnl_engine.termination.notice.fixed_term.models import FixedTermEnd
-from ccnl_engine.termination.notice.fixed_term.rules import (
+from italian_payroll_engine.employment.period.causes import (
+    DismissalGround,
+    TerminationCause,
+)
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.termination.notice.fixed_term.models import FixedTermEnd
+from italian_payroll_engine.termination.notice.fixed_term.rules import (
     closure_covered,
     months_left,
     owed_share,
 )
-from ccnl_engine.termination.notice.models import NoticeRules
+from italian_payroll_engine.termination.notice.models import NoticeRules
 
 _D = TerminationCause.DISMISSAL
 _CLOSURE = DismissalGround.CLOSURE

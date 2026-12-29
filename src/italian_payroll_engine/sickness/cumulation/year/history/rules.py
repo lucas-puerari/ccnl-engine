@@ -1,6 +1,7 @@
 """Whether sick days before the recorded history could change the count.
 
-The days before :attr:`~ccnl_engine.sickness.cumulation.worker.SicknessWorker.
+The days before
+:attr:`~italian_payroll_engine.sickness.cumulation.worker.SicknessWorker.
 known_from` are asked only when they matter.  Over a window of days counted
 back (Commercio art. 190: 180 days "in un anno solare", 365 days) they matter
 when the days recorded and every unrecorded day of the employment in the window
@@ -13,14 +14,14 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.cumulation.year.vertical.rules import (
+from italian_payroll_engine.sickness.cumulation.year.vertical.rules import (
     vertical_beyond,
     year_start,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.comporto.models import ComportoWindow
-    from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
+    from italian_payroll_engine.sickness.comporto.models import ComportoWindow
+    from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
 
 __all__ = ["history_reach"]
 

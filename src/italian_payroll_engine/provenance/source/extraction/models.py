@@ -14,8 +14,8 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.provenance.ruleset.models import VerificationStatus
-from ccnl_engine.types import FrozenDict
+from italian_payroll_engine.provenance.ruleset.models import VerificationStatus
+from italian_payroll_engine.types import FrozenDict
 
 
 class ExtractionMethod(StrEnum):

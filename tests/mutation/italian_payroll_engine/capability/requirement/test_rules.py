@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from ccnl_engine.assurance.models import CoverageStatus
-from ccnl_engine.capability.registry.models import (
+from italian_payroll_engine.assurance.models import CoverageStatus
+from italian_payroll_engine.capability.registry.models import (
     CapabilityApplicability,
     CapabilityCatalog,
     CapabilityEntry,
@@ -11,11 +11,11 @@ from ccnl_engine.capability.registry.models import (
     CapabilityImplementation,
     CapabilityLayer,
 )
-from ccnl_engine.capability.requirement.rules import (
+from italian_payroll_engine.capability.requirement.rules import (
     UnresolvedRequirement,
     unresolved_requirements,
 )
-from ccnl_engine.capability.results import CapabilityReport
+from italian_payroll_engine.capability.results import CapabilityReport
 
 _REGIONE = "facts.regione"
 _UNKNOWN = frozenset({_REGIONE})

@@ -17,13 +17,13 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.validity.rules import (
+from italian_payroll_engine.agreement.validity.rules import (
     SalaryGapKind,
     TimeSeries,
     ValidityPeriod,
 )
-from ccnl_engine.compensation.renewal_minimum.models import RenewalAgreement
-from ccnl_engine.compensation.renewal_minimum.rules import (
+from italian_payroll_engine.compensation.renewal_minimum.models import RenewalAgreement
+from italian_payroll_engine.compensation.renewal_minimum.rules import (
     INCREMENT_UNQUANTIFIED,
     RenewalMinimum,
     assess_renewal_minimum,
@@ -31,15 +31,15 @@ from ccnl_engine.compensation.renewal_minimum.rules import (
     qualifying_renewals,
     renewal_table_from,
 )
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.provenance.source.models import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.provenance.source.models import (
     SourceDocument,
     SourceKind,
     SourceLocation,
 )
-from ccnl_engine.regime.models import EmploymentSector
-from ccnl_engine.regime.requirement.rules import RegimeFacts
-from ccnl_engine.variable_pay.loaders import load_variable_pay_rules
+from italian_payroll_engine.regime.models import EmploymentSector
+from italian_payroll_engine.regime.requirement.rules import RegimeFacts
+from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 
 _RINNOVO = load_variable_pay_rules(2026).rinnovo
 _PRIVATE = EmploymentSector.PRIVATE

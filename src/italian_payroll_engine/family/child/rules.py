@@ -12,19 +12,19 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.family.rules import (
+from italian_payroll_engine.family.rules import (
     DependentDeduction,
     phase_out,
     prorate,
 )
-from ccnl_engine.family.spouse.rules import spouse_annual
+from italian_payroll_engine.family.spouse.rules import spouse_annual
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
     from decimal import Decimal
 
-    from ccnl_engine.family.inputs import Dependent
-    from ccnl_engine.family.models import (
+    from italian_payroll_engine.family.inputs import Dependent
+    from italian_payroll_engine.family.models import (
         ChildrenDeductionRules,
         FamilyDeductionRules,
     )

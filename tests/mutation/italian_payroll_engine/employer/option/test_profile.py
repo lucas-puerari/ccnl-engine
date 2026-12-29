@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.types import FrozenDict
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.types import FrozenDict
 
 
 def test_the_options_default_to_none_stated() -> None:

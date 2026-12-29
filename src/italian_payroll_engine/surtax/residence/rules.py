@@ -13,16 +13,16 @@ missing fact, in the notation of the
 
 from __future__ import annotations
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
-from ccnl_engine.provenance.source.models import (
+from italian_payroll_engine.provenance.source.models import (
     SourceDocument,
     SourceKind,
     SourceLocation,
 )
-from ccnl_engine.surtax.stage.rules import (
+from italian_payroll_engine.surtax.stage.rules import (
     MUNICIPAL_SURTAX,
     REGIONAL_SURTAX,
 )

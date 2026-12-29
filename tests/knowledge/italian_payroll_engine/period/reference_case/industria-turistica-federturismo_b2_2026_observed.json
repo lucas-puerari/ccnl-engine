@@ -12,7 +12,7 @@
   "source": {
     "kind": "observed_payslip",
     "document": "Observed payslip p74",
-    "path": "tests/knowledge/ccnl_engine/period/observed_payslip/p74.json",
+    "path": "tests/knowledge/italian_payroll_engine/period/observed_payslip/p74.json",
     "sha256": "053f783e37389767da11d813e82f44ae269857f2ae480e11c492f004cfd25807",
     "section": "pay_elements",
     "verified_by": "claude-opus-5-6",

@@ -10,10 +10,13 @@ from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.events import BonusEvent
-from ccnl_engine.inputs import IndividualElement, WorkerCategory
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run, march_run
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.events import BonusEvent
+from italian_payroll_engine.inputs import IndividualElement, WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    commercio_run,
+    march_run,
+)
 
 pytestmark = pytest.mark.census("universita-aran")
 _ID = "universita-aran"
