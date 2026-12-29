@@ -272,7 +272,7 @@
     ]
   },
   "verification": {
-    "readiness": "draft",
+    "readiness": "ai_verified",
     "verified_cases": 0,
     "reviews": [
       {
@@ -3914,7 +3914,10 @@
           "LAST GROUP, CHOICE: from 2026 'livello di inquadramento del rapporto di apprendistato' is read as the level of the run; the hire date stands for 'in forza' on 1 January 2026."
         ]
       }
-    ]
+    ],
+    "generated_cases": 1,
+    "owner": "maintainer",
+    "review_due": "2027-02-28"
   },
   "parameters": {
     "hourly_divisor": {
@@ -8345,7 +8348,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "703c9a0f3c67946a84b28271e037f72a1729f70b3f24f847f891c040107a2346",
+    "source_hash": "f0f55533eeddcfa69a26d19e705040a59936070ad147616d40dda3619b6a5aa5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

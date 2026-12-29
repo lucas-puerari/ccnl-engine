@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 2025-12-10 |
 | **Lavoratori** | 161.320 |
 | **Versione delle regole** | `2026.2` |
-| **Verifica** | 📝 Bozza |
+| **Verifica** | 🤖 AI |
 | **Clausole con risposta** | 155 su 155 |
 
 [← Scheda del contratto](../gomma-plastica-federazione-gomma-plastica.md)
@@ -43,7 +43,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
 | **Provenienza delle regole** | 134 verified / 0 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
-| **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
+| **Verifica** | 🤖 AI | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
 

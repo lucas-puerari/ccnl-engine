@@ -11,10 +11,10 @@ floor is (1614.73 + 6.50) x 0.077224668693 = 125.20; 40/173 gives
 
 from __future__ import annotations
 
+import json
 from datetime import date
 from decimal import Decimal
 from functools import partial
-import json
 from pathlib import Path
 
 import pytest
@@ -71,8 +71,10 @@ def test_worker_paced_by_pieceworkers_receives_the_minimum() -> None:
     result = run(PieceworkEvent(_DAY, Decimal(40), Decimal(0)))
     assert paid(result, "_piecework_minimum") == Decimal("28.95")
     # Art. 22 c. 2 p. 47 and Norma transitoria 1 p. 50, via Art. 17 p. 44.
-    share = Decimal("0.08") * (Decimal("1394.23") + Decimal("6.50")) / (
-        Decimal("1444.57") + Decimal("6.50")
+    share = (
+        Decimal("0.08")
+        * (Decimal("1394.23") + Decimal("6.50"))
+        / (Decimal("1444.57") + Decimal("6.50"))
     )
     minimum = (Decimal("1614.73") + Decimal("6.50")) * share * 40 / 173
     assert round(minimum, 2) == Decimal("28.95")
@@ -112,9 +114,7 @@ def test_both_increases_preserve_the_whole_monthly_profit(
         / "gomma-plastica-federazione-gomma-plastica.json"
     )
     agreement = json.loads(path.read_text())
-    periods = agreement["work_rules"]["piecework"]["minimum_by_level"][level][
-        "periods"
-    ]
+    periods = agreement["work_rules"]["piecework"]["minimum_by_level"][level]["periods"]
     for minimum, period in zip(minima, periods, strict=True):
         whole_profit = (Decimal(minimum) + Decimal("6.50")) * Decimal(period["value"])
         assert round(whole_profit, 2) == Decimal(floor)
