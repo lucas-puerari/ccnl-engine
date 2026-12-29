@@ -221,6 +221,7 @@ EXPECTED_PUBLIC: dict[str, frozenset[str]] = {
         "ShiftKind",
         "ShiftWorkEvent",
         "SickLeaveEvent",
+        "MedicalVisitEvent",
         "SicknessEpisode",
         "SpettacoloSicknessBase",
         "StandbyEvent",
