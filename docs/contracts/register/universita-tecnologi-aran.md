@@ -10,7 +10,7 @@
 | **Lavoratori** | 1.254.737 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 57 su 132 |
+| **Clausole con risposta** | 58 su 132 |
 
 [← Scheda del contratto](../universita-tecnologi-aran.md)
 
@@ -148,6 +148,8 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     TERMINATION NOTICE (art. 43 of the University CCNL of 2008, applied by the sequence of 24 February 2026): 2, 3, 4 months up to 5, 10, over 10 years; resignation at half; from the next 1st or 16th.
     
     Salary-step eligibility assumes a positive December evaluation unless the caller states a negative review (12 months) or disciplinary suspension (12 or 24 months) through SeniorityFact.step_months_adjustment. A step earned in a year is first paid the following January (sequence art. 6, PDF p. 6).
+    
+    Sequence art. 7(2), PDF p. 7: an absorbable IndividualElement for the reserved competition loses not only future tabular increases but also newly payable salary positions after the grant; the caller states both the personal difference and recognised seniority. The element never becomes negative.
     
 
 ## Dati

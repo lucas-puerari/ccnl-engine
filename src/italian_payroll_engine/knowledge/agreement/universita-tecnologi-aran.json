@@ -676,7 +676,8 @@
         },
         "transformation": "For a university-adopted voucher, the worker contributes one third of the excess above the standard meal cost; this welfare contribution is not an additional technologist salary item (sequence art. 2, PDF p. 4)."
       }
-    }
+    },
+    "absorb_seniority_steps": true
   },
   "levels": [
     {
@@ -848,6 +849,10 @@
       {
         "kind": "info",
         "text": "Salary-step eligibility assumes a positive December evaluation unless the caller states a negative review (12 months) or disciplinary suspension (12 or 24 months) through SeniorityFact.step_months_adjustment. A step earned in a year is first paid the following January (sequence art. 6, PDF p. 6)."
+      },
+      {
+        "kind": "info",
+        "text": "Sequence art. 7(2), PDF p. 7: an absorbable IndividualElement for the reserved competition loses not only future tabular increases but also newly payable salary positions after the grant; the caller states both the personal difference and recognised seniority. The element never becomes negative."
       }
     ]
   },
@@ -857,7 +862,7 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "d8d1ced6767b86c69b143837d38d51911dce43625815c80f813277da10fc3ccf",
+    "source_hash": "81721322efdb9cbbb4f9f0a533b8fccfc7f0e7ac5d2ec12146f994c7326210d3",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

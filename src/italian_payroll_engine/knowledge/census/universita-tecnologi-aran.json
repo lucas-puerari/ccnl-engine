@@ -1300,9 +1300,11 @@
       "discriminant": "offset_by_future_increases",
       "rule": "è riassorbito con i successivi incrementi stipendiali, inclusi quelli conseguenti al passaggio alle posizioni stipendiali",
       "calculation": "ad_personam",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use the caller-provided previous pay including matured differentials; compute and then absorb the protected personal allowance on subsequent tabellare increases."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_step_protection_text.py::test_protection_absorbed_by_next_step[2027-1-0]"
+      ],
+      "remediation": "Sequence art. 7(2), PDF p. 7: future tabular increases and later salary positions absorb the caller-stated reserved-competition personal difference. EUR 300 on 25 February becomes EUR 171.85 in March and zero on the first step in January 2027, never negative."
     },
     {
       "id": "salary_protection_reserved_competition_personal_allowance",

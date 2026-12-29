@@ -25,6 +25,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.compensation.individual.inputs import FEATURE
+from italian_payroll_engine.compensation.individual.steps import step_increase
 from italian_payroll_engine.compensation.models import Allowance
 from italian_payroll_engine.decision.models import (
     CalculationDecision,
@@ -38,6 +39,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.compensation.individual.inputs import IndividualElement
     from italian_payroll_engine.compensation.models import Level
     from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.seniority.inputs import SeniorityFact
 
 __all__ = [
     "individual_element_decisions",
@@ -55,6 +57,7 @@ def monthly_on(
     level: Level,
     day: date,
     not_absorbed_from: date | None = None,
+    steps: Decimal = _ZERO,
 ) -> Decimal:
     """Return the full-time monthly amount of ``element`` on ``day``.
 
@@ -82,7 +85,7 @@ def monthly_on(
     if not_absorbed_from is not None:
         day = max(element.as_of, min(day, not_absorbed_from - timedelta(days=1)))
     increase = max(_ZERO, level.base_salary.value_at(day) - then.value)
-    return max(_ZERO, element.monthly - increase)
+    return max(_ZERO, element.monthly - increase - steps)
 
 
 def with_individual_elements(
@@ -90,6 +93,7 @@ def with_individual_elements(
     level_code: str,
     elements: tuple[IndividualElement, ...],
     day: date,
+    seniority: SeniorityFact | None = None,
 ) -> CCNL:
     """Return the CCNL with the elements among the allowances of every level.
 
@@ -114,7 +118,18 @@ def with_individual_elements(
     if _outside_tfr(ccnl):
         elements = tuple(replace(e, tfr_relevant=False) for e in elements)
     kept = ccnl.parameters.minimum_not_absorbed_from
-    amounts = {e.code: monthly_on(e, worker, day, kept) for e in elements}
+    amounts = {
+        e.code: monthly_on(
+            e,
+            worker,
+            day,
+            kept,
+            step_increase(ccnl, level_code, seniority, e.as_of or day, day)
+            if e.absorbable
+            else _ZERO,
+        )
+        for e in elements
+    }
     levels = tuple(_with(level, elements, dict(amounts), day) for level in ccnl.levels)
     return ccnl.model_copy(update={"levels": levels})
 
@@ -281,7 +296,21 @@ def individual_element_decisions(ctx: RunContext) -> tuple[CalculationDecision, 
     decisions = []
     for element in elements:
         kept = ccnl.parameters.minimum_not_absorbed_from
-        paid = monthly_on(element, contract.level, day, kept)
+        paid = monthly_on(
+            element,
+            contract.level,
+            day,
+            kept,
+            step_increase(
+                ccnl,
+                contract.level.code,
+                ctx.request.seniority,
+                element.as_of or day,
+                day,
+            )
+            if element.absorbable
+            else _ZERO,
+        )
         absorbed = paid < element.monthly
         inputs: dict[str, Decimal | str] = {
             "element": element.code,
