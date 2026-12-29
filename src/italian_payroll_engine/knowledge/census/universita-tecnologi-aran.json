@@ -1327,9 +1327,11 @@
       "discriminant": "sickness_incapacity",
       "rule": "corrispondendo al dipendente l'indennità sostitutiva del preavviso.",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 35 c. 4, PDF p. 28, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_notice_text.py::test_incapacity_exit_owes_substitute_notice"
+      ],
+      "remediation": "2008 art. 35(4) PDF p. 28: incapacity after comporto owes substitute notice; for under five years EUR 6,235.99 at the sequence March 2026 entry band."
     },
     {
       "id": "termination_notice_start_dates",
@@ -1342,9 +1344,11 @@
       "discriminant": "start_dates",
       "rule": "I termini di preavviso decorrono dal primo giorno o dal giorno 16 di ciascun mese.",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 43 c. 3, PDF p. 32, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_notice_text.py::test_notice_starts_on_first_or_sixteenth"
+      ],
+      "remediation": "2008 art. 43(3) PDF p. 32: notice given 10 March starts 16 March and two months end 15 May; in the example the missing notice is EUR 6,235.99, not a calendar-day shortcut."
     },
     {
       "id": "termination_tfr_tfs_salary_base",
