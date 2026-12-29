@@ -3884,7 +3884,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "d9a9cb10618944354a5afc3cc789992ec76adf03cee33c013d2fef44c8062bc6",
+    "source_hash": "161c334bb8f702bdc8039260bdda5572b9960dafae0b0eb043f5d7150fc42314",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -4609,7 +4609,38 @@
           }
         }
       ]
-    }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "VIII",
+          "VII",
+          "VI",
+          "V",
+          "IV",
+          "III",
+          "II",
+          "I"
+        ],
+        "hours": "4",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+              "title": "CCNL 2019-2021. Tabelle C1 and E1.5 (pp. 246, 256): tabellare from 1.2.2023.",
+              "kind": "altro",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "published_on": "2024-01-18"
+            },
+            "page": "32",
+            "section": "Art. 24 comma 1(c)",
+            "quote": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;"
+          },
+          "transformation": "The sanctioned amount is withheld up to four hours of remuneration, calculated with the contractual hourly divisor."
+        }
+      }
+    ]
   },
   "verification": {
     "readiness": "draft",

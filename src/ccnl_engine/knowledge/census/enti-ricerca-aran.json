@@ -392,9 +392,12 @@
       "discriminant": "researchers_i_iii",
       "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels.base_salary.periods",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check every service band and date against C4; collect exact test node. Add a collected exact-CCNL test comparing the complete 2026–2027 text matrix."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_salary_allowances_text.py::test_researcher_service_band_salary[I-2026-0-56695.61]",
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_salary_allowances_text.py::test_researcher_service_band_salary[III-2027-30-58961.99]"
+      ],
+      "remediation": "Table C4 p. 25: annual tabellare over 12 plus the 13th, \"Nuova retribuzione tabellare annua\"; all seven bands in I-III for 2026-27 are paid."
     },
     {
       "id": "bonus_research_agency_workers",
@@ -407,9 +410,11 @@
       "discriminant": "research_agency_workers",
       "rule": "ccnl/enti-ricerca-aran:bonus",
       "calculation": "bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 143."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_salary_allowances_text.py::test_agency_worker_locally_agreed_bonus"
+      ],
+      "remediation": "Art. 143(4) p. 170: \"secondo i criteri definiti in contrattazione integrativa\"; caller supplies the agreed performance amount as a BonusEvent."
     },
     {
       "id": "contractual_gap_statutory_advance",
@@ -422,9 +427,9 @@
       "discriminant": "statutory_advance",
       "rule": "ccnl/enti-ricerca-aran:contractual_gap",
       "calculation": "contractual_gap",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Establish if contractual vacancy advance remains owed in 2026-27 after the 2025-27 anticipatory agreement; if so implement 30/50% IPCA advance net of already paid tabellare and test."
+      "remediation": "Art. 2(6) p. 12: \"dell’anno successivo alla scadenza\"; 2025-2027 is current through 31 December 2027, so no 2026-27 vacancy advance is owed. Art. 12(3) p. 9 includes advances."
     },
     {
       "id": "disciplinary_deduction_fine_four_hours",
@@ -439,7 +444,7 @@
       "calculation": "disciplinary_deduction",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement sanctioned fine ceiling based on four hours of remuneration; test."
+      "remediation": "Up to EUR 55.64 per fine/month for VI in 2026; no verified research-body hourly base, so the four-hour cap is not checked."
     },
     {
       "id": "disciplinary_deduction_four_hour_ceiling",
@@ -454,7 +459,7 @@
       "calculation": "disciplinary_deduction",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Verify later Art. 25 supersession and calculate fine ceiling; test."
+      "remediation": "Up to EUR 55.64 per fine/month for VI in 2026; the later art. 24(1)(c) p. 32 retains four hours but lacks a verified hourly base."
     },
     {
       "id": "disciplinary_suspension_unpaid",
@@ -501,9 +506,11 @@
       "discriminant": "ente",
       "rule": "ccnl/enti-ricerca-aran:fixed_allowance",
       "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement entity allowance by level including C5 increase; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_salary_allowances_text.py::test_locally_determined_and_legacy_entity_allowance"
+      ],
+      "remediation": "Art. 14(1) p. 10, C5 p. 26: \"Incrementi annui dal 1.1.2027\"; the caller posts the annual body amount including the IV EUR 313.80 rise in June."
     },
     {
       "id": "fixed_allowance_entity_historical_1999",
@@ -546,9 +553,11 @@
       "discriminant": "entity_legacy_differential",
       "rule": "ccnl/enti-ricerca-aran:fixed_allowance",
       "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Preserve pre-1996 individually higher entity allowance differential not absorbed by later national increases; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_salary_allowances_text.py::test_locally_determined_and_legacy_entity_allowance"
+      ],
+      "remediation": "Art. 44(3) p. 101: \"valore differenziale è conservato ed erogato contestualmente\"; caller posts the unabsorbed personal difference with June entity pay."
     },
     {
       "id": "fixed_allowance_entity_legacy_june",
@@ -561,9 +570,12 @@
       "discriminant": "entity_legacy_june",
       "rule": "ccnl/enti-ricerca-aran:fixed_allowance",
       "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Verify survival and schedule of annual entity allowance in June plus 12 monthly component under later signed clauses; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_salary_allowances_text.py::test_locally_determined_and_legacy_entity_allowance",
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_salary_allowances_text.py::test_monthly_entity_component_is_the_bodys_stated_amount"
+      ],
+      "remediation": "Art. 44(1,4) p. 101: \"nel mese di giugno\" and \"mensilmente per 12 mensilità\"; June event and monthly individual element pay both parts."
     },
     {
       "id": "fixed_allowance_historical_2022",
@@ -576,9 +588,9 @@
       "discriminant": "historical_2022",
       "rule": "ccnl/enti-ricerca-aran:fixed_allowance",
       "calculation": "fixed_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Carry 2022 entity and valorization allowances into 2026 calculations; test."
+      "remediation": "Art. 147 p. 174: \"è stata incrementa\"; art. 27(1) p. 37 replaces that annual table from 1 January 2024, before any computed 2026 month."
     },
     {
       "id": "fixed_allowance_research_2024",
@@ -591,9 +603,9 @@
       "discriminant": "research_2024",
       "rule": "ccnl/enti-ricerca-aran:fixed_allowance",
       "calculation": "fixed_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: art. 2122."
+      "remediation": "Art. 26(2) p. 37: \"indennità in caso di decesso di cui all’art. 2122 c.c.\" concerns termination, not a separate fixed allowance owed monthly."
     },
     {
       "id": "fixed_allowance_research_ente_valorizzazione_2024",
