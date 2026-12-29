@@ -2004,9 +2004,10 @@
       "discriminant": "part_time_vertical_comporto",
       "rule": "ccnl/tessile-smi:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "€~1,899.25/month at level 3: the engine lacks proportional scaling of both 394-day comporto and 909-day window by vertical hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::test_vertical_part_time_scales_both_comporto_and_window"
+      ]
     },
     {
       "id": "sickness_probation_no_contractual_pay",
@@ -2088,9 +2089,10 @@
       "discriminant": "unattended_medical_check",
       "rule": "ccnl/tessile-smi:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "p. 78: loss of employer sickness pay from failed check through absence end; EUR 1,853.17/month at L3; missing missed-check date and sickness suppression."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::test_missed_medical_check_ends_employer_sick_pay"
+      ]
     },
     {
       "id": "sickness_worker_cig_full_suspension",
@@ -2120,9 +2122,10 @@
       "discriminant": "worker_cig_reduced_hours",
       "rule": "ccnl/tessile-smi:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "pp. 216-217: sickness integrated on planned work hours, CIG cap on reduced hours; EUR 1,853.17/month at L3; missing hourly CIG allocation and cap."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::test_worker_reduced_hours_cig_caps_only_reduced_hours"
+      ]
     },
     {
       "id": "special_allowance_utilitari_volanti_10_22",
@@ -2287,7 +2290,7 @@
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 91 p. 95: EUR 71.28 per holiday at level 3; no CIG insurer-offset holiday top-up for operai, including beyond week two on 25 April and 1 May."
+      "remediation": "EUR 71.28 per L3 holiday: no CIG holiday suspension weeks or stated INPS holiday offset; 25 April and 1 May remain topped up after week two."
     },
     {
       "id": "sunday_holiday_operai_overlap_1_26",

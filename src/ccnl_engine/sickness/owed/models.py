@@ -25,6 +25,8 @@ class OwedSickPay(BaseModel):
         missed_check_days: First days of the illness wholly lost after a
             missed check (``SicknessEpisode.missed_check_on``); ``None`` when
             the CCNL has no such clause.
+        missed_check_until_end: Lose employer pay from the missed check day to
+            the end of the absence, in place of the first-days rule.
         missed_check_share: Share of the employer's pay lost on the later days.
         wage_guarantee: Whether an illness in a cassa integrazione that reduces
             the hours is topped up to the net pay of that cassa integrazione
@@ -40,6 +42,7 @@ class OwedSickPay(BaseModel):
     excluded: tuple[str, ...] = ()
     excluded_after_days: int = Field(default=0, ge=0)
     missed_check_days: int | None = Field(default=None, ge=1)
+    missed_check_until_end: bool = False
     missed_check_share: Decimal = Field(default=Decimal("0.5"), ge=0, le=1)
     wage_guarantee: bool = False
     wage_guarantee_share: Decimal | None = Field(default=None, gt=0, lt=1)

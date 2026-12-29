@@ -10350,7 +10350,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "d56f43cece5f693d210460ecd5c4036df76e39e193997867dc8866fa5883b9ae",
+    "source_hash": "915f2a5037429e20e084869a1b733b4494dc8f5b418ec818245b92b1d916e441",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13067,7 +13067,8 @@
       },
       "counted_indemnity": "monthly_pay",
       "owed": {
-        "wage_guarantee": true
+        "wage_guarantee": true,
+        "missed_check_until_end": true
       },
       "after_probation": true,
       "fixed_term_comporto_share": {
@@ -13098,7 +13099,8 @@
             "review_id": "2026-12-28-ai-textile-fixed-term"
           }
         }
-      }
+      },
+      "vertical_window_proportional": true
     },
     "insured_absence": {
       "maternity": {
@@ -13425,7 +13427,8 @@
           "note": "Not modelled: the treatment before 1 January 2025 (artt. 94, 101, 111 of the CCNL of 31 January 2022); the fixed-term comporto of a third of the contract (art. 29). The rank of a short event counts every earlier event of the year the caller does not state exempt (SicknessEpisode.short_absence_exempt: the oncological and degenerative illnesses and the certified menstrual syndromes). Intermedi have no category in the engine: an intermedio stated as impiegato takes these rules. Renewal 11 November 2024, Art. 62 D, signed PDF p. 21, https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf, sha256 58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3: \"Tale integrazione sarà effettuata fino al limite del trattamento economico netto che il dipendente avrebbe percepito dall'INPS per cassa integrazione, se non fosse stato malato.\" When INPS pays CIG instead of sickness benefit: \"il datore di lavoro non erogherà alcun trattamento integrativo di malattia.\" The caller states the net CIG pay; a zero value means no employer sickness pay. For a day with planned work, the caller must state the full net entitlement of that day, not the CIG-only share; mixed-hour allocation remains untested. Renewal 11 November 2024, Art. 62 D, signed PDF p. 20, https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf, sha256 58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3: \"trattamento economico di cui sopra non è dovuto durante il periodo di prova\". Contractual waiting pay and integration start after probation, while any statutory INPS indemnity remains payable."
         },
         "owed": {
-          "wage_guarantee": true
+          "wage_guarantee": true,
+          "missed_check_until_end": true
         },
         "after_probation": true,
         "fixed_term_comporto_share": {
@@ -13456,7 +13459,8 @@
               "review_id": "2026-12-28-ai-textile-fixed-term"
             }
           }
-        }
+        },
+        "vertical_window_proportional": true
       },
       "quadro": {
         "carenza_integration_rate": "1",
@@ -13518,7 +13522,8 @@
           "note": "Not modelled: the treatment before 1 January 2025 (artt. 94, 101, 111 of the CCNL of 31 January 2022); the fixed-term comporto of a third of the contract (art. 29). The rank of a short event counts every earlier event of the year the caller does not state exempt (SicknessEpisode.short_absence_exempt: the oncological and degenerative illnesses and the certified menstrual syndromes). Intermedi have no category in the engine: an intermedio stated as impiegato takes these rules. Renewal 11 November 2024, Art. 62 D, signed PDF p. 21, https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf, sha256 58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3: \"Tale integrazione sarà effettuata fino al limite del trattamento economico netto che il dipendente avrebbe percepito dall'INPS per cassa integrazione, se non fosse stato malato.\" When INPS pays CIG instead of sickness benefit: \"il datore di lavoro non erogherà alcun trattamento integrativo di malattia.\" The caller states the net CIG pay; a zero value means no employer sickness pay. For a day with planned work, the caller must state the full net entitlement of that day, not the CIG-only share; mixed-hour allocation remains untested. Renewal 11 November 2024, Art. 62 D, signed PDF p. 20, https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf, sha256 58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3: \"trattamento economico di cui sopra non è dovuto durante il periodo di prova\". Contractual waiting pay and integration start after probation, while any statutory INPS indemnity remains payable."
         },
         "owed": {
-          "wage_guarantee": true
+          "wage_guarantee": true,
+          "missed_check_until_end": true
         },
         "after_probation": true,
         "fixed_term_comporto_share": {
@@ -13549,7 +13554,8 @@
               "review_id": "2026-12-28-ai-textile-fixed-term"
             }
           }
-        }
+        },
+        "vertical_window_proportional": true
       }
     },
     "notice": {
@@ -14978,9 +14984,11 @@
         },
         "counted_indemnity": "monthly_pay",
         "owed": {
-          "wage_guarantee": true
+          "wage_guarantee": true,
+          "missed_check_until_end": true
         },
-        "after_probation": true
+        "after_probation": true,
+        "vertical_window_proportional": true
       },
       "cotton_spinning_assistant": {
         "carenza_integration_rate": "0.6666666666666666666666666667",
@@ -15021,9 +15029,11 @@
         },
         "counted_indemnity": "monthly_pay",
         "owed": {
-          "wage_guarantee": true
+          "wage_guarantee": true,
+          "missed_check_until_end": true
         },
-        "after_probation": true
+        "after_probation": true,
+        "vertical_window_proportional": true
       },
       "cotton_finishing_printer": {
         "carenza_integration_rate": "0.6666666666666666666666666667",
@@ -15064,9 +15074,11 @@
         },
         "counted_indemnity": "monthly_pay",
         "owed": {
-          "wage_guarantee": true
+          "wage_guarantee": true,
+          "missed_check_until_end": true
         },
-        "after_probation": true
+        "after_probation": true,
+        "vertical_window_proportional": true
       },
       "silk_finishing_superspecialist": {
         "carenza_integration_rate": "1",
@@ -15107,7 +15119,8 @@
         },
         "counted_indemnity": "monthly_pay",
         "owed": {
-          "wage_guarantee": true
+          "wage_guarantee": true,
+          "missed_check_until_end": true
         },
         "after_probation": true,
         "fixed_term_comporto_share": {
@@ -15138,7 +15151,8 @@
               "review_id": "2026-12-28-ai-textile-fixed-term"
             }
           }
-        }
+        },
+        "vertical_window_proportional": true
       }
     },
     "commission_levels": {
@@ -19716,6 +19730,99 @@
           "work_rules.higher_duties",
           "work_rules.replacement_retention"
         ]
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-missed-medical-check",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 62 A p. 78, medical check during sickness; checked at 2026-12-29T04:30:22.967717+01:00",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category",
+          "work_rules.sickness_rules_by_role",
+          "census.sickness_unattended_medical_check"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Absent without documented reason at the medical visit: contractual sick pay ends from the day the physician could not examine the worker until the end of absence. The INPS indemnity is not itself removed by this CCNL rule."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-vertical-comporto",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 40 B p. 61, vertical part-time comporto and lookback; checked at 2026-12-29T04:32:59.893440+01:00",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category",
+          "work_rules.sickness_rules_by_role",
+          "census.sickness_part_time_vertical_comporto"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "For vertical part time the 13-month period of job protection and the 30-month lookback are both reduced proportionally to agreed hours; 394 and 909 calendar days at half hours become 197 and 454 whole days."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-worker-reduced-cassa",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Annex G pp. 216-217: operaio sickness with reduced-hours wage guarantee; checked at 2026-12-29T04:33:56.019494+01:00",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category",
+          "census.sickness_worker_cig_reduced_hours"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Planned hours keep their normal sickness treatment; only planned reduced hours are limited to CIG cover. SicknessEpisode.wage_guarantee_net states the combined net target: ordinary treatment of planned work hours plus the amount of CIG coverage for the reduced hours, net of INPS sickness indemnity. The waiting days have no INPS sickness indemnity."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-holiday-cassa",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 91 p. 95: operaio holiday during CIG suspension, including 25 April and 1 May; checked at 2026-12-29T04:34:20.082517+01:00",
+        "checked": [
+          "work_rules.sunday_holidays",
+          "census.sunday_holiday_operai_cig"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The firm owes the difference between INPS and 100% of normal net holiday pay in the first two weeks of CIG suspension; for holidays numbered 4 and 5 (25 April and 1 May) it also owes that difference beyond two weeks. Existing Sunday holiday rules cannot represent a wage-guarantee suspension and the INPS holiday amount as an offset; no payable CIG holiday event is available. The row stays absent."
+        ],
+        "outcome": "flagged"
       }
     ]
   },

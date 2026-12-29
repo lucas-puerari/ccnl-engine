@@ -20,7 +20,8 @@ from decimal import Decimal
 from functools import cached_property
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import MissingRequiredFactError
+from ccnl_engine.employment.full_time.rules import is_vertical
+from ccnl_engine.errors import InvalidInputError, MissingRequiredFactError
 from ccnl_engine.sickness.comporto.models import window_of, window_of_illness
 from ccnl_engine.sickness.comporto.rules import excluded_days, for_worker, hospital_days
 from ccnl_engine.sickness.cumulation.rules import CcnlDay
@@ -129,8 +130,36 @@ class YearTreatment:
         return 0 if seniority is None else seniority.months_at(self.episode.started_on)
 
     @cached_property
+    def vertical_ratio(self) -> Decimal:
+        """Agreed vertical hours as a fraction of full-year full-time hours.
+
+        Raises:
+            InvalidInputError: When the stated hours are outside the full-time range.
+        """
+        if not self.rules.vertical_window_proportional or not is_vertical(
+            self.worker.work_pattern, self.worker.week_days
+        ):
+            return _ONE
+        pattern = self.worker.work_pattern
+        ratio = self.worker.hours_share
+        if pattern is not None and pattern.months is not None:
+            ratio *= Decimal(len(pattern.months)) / Decimal(12)
+        if not 0 < ratio <= 1:
+            msg = "vertical hours must be between zero and full-time hours"
+            raise InvalidInputError(
+                msg,
+                field="Employment.weekly_hours",
+                feature="sickness",
+            )
+        return ratio
+
+    @cached_property
     def window(self) -> ComportoWindow | None:
-        """Comporto window of the seniority (first if unknown), illness, contract."""
+        """Comporto window of the seniority, illness and contract.
+
+        Raises:
+            InvalidInputError: When a proportional window has no day-based limit.
+        """
         serious = bool(self.episode.serious_illness)
         window = window_of_illness(
             self.rules.comporto_windows, self._months, serious=serious
@@ -146,10 +175,26 @@ class YearTreatment:
                 )
                 if self.episode.started_on > anniversary:
                     window = candidate
+        window = for_worker(window, self.worker)
+        if window is not None and self.vertical_ratio != 1:
+            days = window.window_days
+            if days is None:
+                msg = "proportional vertical window requires a day-based window"
+                raise InvalidInputError(
+                    msg,
+                    field="SicknessRules.comporto_windows",
+                    feature="sickness",
+                )
+            window = window.model_copy(
+                update={
+                    "comporto_days": max(
+                        1, int(window.comporto_days * self.vertical_ratio)
+                    ),
+                    "window_days": max(1, int(days * self.vertical_ratio)),
+                }
+            )
         return disability_window(
-            for_worker(window, self.worker),
-            self.worker.disabled,
-            self.rules.disabled_comporto_days,
+            window, self.worker.disabled, self.rules.disabled_comporto_days
         )
 
     @cached_property
@@ -180,6 +225,8 @@ class YearTreatment:
             )
         ):
             ordinary = max(ordinary, extended)
+        if self.vertical_ratio != 1:
+            ordinary = max(1, int(ordinary * self.vertical_ratio))
         return disability_limit(
             ordinary, self.worker.disabled, self.rules.disabled_comporto_days
         )

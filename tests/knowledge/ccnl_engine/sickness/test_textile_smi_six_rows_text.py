@@ -24,6 +24,7 @@ from ccnl_engine import (
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.errors import InvalidInputError, MissingRuleError
 from ccnl_engine.events import SicknessEpisode
 from ccnl_engine.inputs import (
     EmploymentPeriod,
@@ -32,9 +33,11 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
     Weekday,
+    WorkPattern,
 )
 from ccnl_engine.sickness.cumulation.rules import SicknessWorker
 from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
+from ccnl_engine.sickness.owed.rules import kept_share
 
 if TYPE_CHECKING:
     from ccnl_engine.sickness.integration.models import SicknessRules
@@ -58,6 +61,50 @@ def _treatment(rules: SicknessRules, worker: SicknessWorker, nth: int) -> bool:
         .day(nth, day)
         .beyond_comporto
     )
+
+
+def test_vertical_part_time_scales_both_comporto_and_window() -> None:
+    """Art. 40 B p. 61: half of 394 days = 197; half of 909 = 454.
+
+    At half of full-time hours the first unpaid day is 198; an old illness
+    455 days before the new one is outside the shortened lookback.
+    """
+    assert _WORK is not None
+    rules = _WORK.sickness_rules
+    assert rules is not None
+    pattern = WorkPattern(months=frozenset(range(1, 7)))
+    worker = SicknessWorker(work_pattern=pattern, week_days=5, hours_share=Decimal(1))
+    assert not _treatment(rules, worker, 197)
+    assert _treatment(rules, worker, 198)
+    start = date(2026, 6, 1)
+    old = SicknessEpisode(
+        "old", start - timedelta(days=555), start - timedelta(days=455)
+    )
+    new = SicknessEpisode("new", start, start + timedelta(days=196))
+    count = YearTreatment(rules, new, (old,), worker, lambda _: Decimal(1))
+    assert count.window is not None
+    assert count.window.window_days == 454
+    assert not count.day(197, new.ended_on).beyond_comporto
+    with pytest.raises(InvalidInputError, match="vertical hours"):
+        _treatment(
+            rules,
+            SicknessWorker(work_pattern=pattern, week_days=5, hours_share=Decimal(0)),
+            1,
+        )
+    with pytest.raises(InvalidInputError, match="vertical hours"):
+        _treatment(
+            rules,
+            SicknessWorker(work_pattern=pattern, week_days=5, hours_share=Decimal(3)),
+            1,
+        )
+    assert not _treatment(rules, SicknessWorker(), 198)
+    assert not _treatment(
+        rules, SicknessWorker(week_days=5, hours_share=Decimal("0.5")), 198
+    )
+    windows = (rules.comporto_windows[0].model_copy(update={"window_days": None}),)
+    broken = rules.model_copy(update={"comporto_windows": windows})
+    with pytest.raises(InvalidInputError, match="day-based window"):
+        _treatment(broken, worker, 1)
 
 
 def test_sickness_fixed_term_comporto() -> None:
@@ -187,6 +234,69 @@ def test_sickness_clerk_cig_reduced_hours() -> None:
     partial = SicknessEpisode("cig", start, end, wage_guarantee_net=Decimal("90.51"))
     assert sum(_month(zero, WorkerCategory.IMPIEGATO)[1:]) == Decimal(0)
     assert sum(_month(partial, WorkerCategory.IMPIEGATO)[1:]) == Decimal("100.00")
+
+
+def test_missed_medical_check_ends_employer_sick_pay() -> None:
+    """Art. 62 A p. 78: the missed visit loses contractual pay from that day.
+
+    On 1-3 June a level 4 clerk's three waiting days are at 100%; a check
+    missed on 2 June leaves only 1/26 of EUR 1,938.95 = EUR 74.58.
+    """
+    first, last = date(2026, 6, 1), date(2026, 6, 3)
+    ordinary = _month(SicknessEpisode("ill", first, last), WorkerCategory.IMPIEGATO)
+    missed = _month(
+        SicknessEpisode("ill", first, last, missed_check_on=date(2026, 6, 2)),
+        WorkerCategory.IMPIEGATO,
+    )
+    assert missed[0] == ordinary[0] == Decimal(0)
+    assert missed[1] == ordinary[1] == Decimal(0)
+    assert missed[2] == Decimal("74.58")
+    assert ordinary[2] == Decimal("223.73")
+    later = date(2026, 6, 5)
+    insured = _month(SicknessEpisode("ill", first, later), WorkerCategory.OPERAIO)
+    checked = _month(
+        SicknessEpisode("ill", first, later, missed_check_on=date(2026, 6, 2)),
+        WorkerCategory.OPERAIO,
+    )
+    assert checked[0] == insured[0]  # the CCNL removes only employer sick pay
+    assert sum(checked[1:]) < sum(insured[1:])
+    assert _WORK is not None
+    rules = _WORK.sickness_rules
+    assert rules is not None
+    owed = rules.owed
+    assert owed is not None
+    episode = SicknessEpisode("ill", first, last, missed_check_on=date(2026, 6, 2))
+    assert kept_share(episode, owed, 1, first) == Decimal(1)
+    assert kept_share(episode, owed, 2, date(2026, 6, 2)) == Decimal(0)
+    hospital = SicknessEpisode(
+        "ill",
+        first,
+        last,
+        missed_check_on=date(2026, 6, 2),
+        hospital_stays=((date(2026, 6, 3), last),),
+    )
+    assert kept_share(hospital, owed, 3, last) == Decimal(1)
+    with pytest.raises(MissingRuleError):
+        kept_share(episode, None, 2, date(2026, 6, 2))
+
+
+def test_worker_reduced_hours_cig_caps_only_reduced_hours() -> None:
+    """Annex G pp. 216-217: planned work stays whole, CIG hours capped.
+
+    Level 4: two planned days have net value 2 x 1,938.95 / 26 x 90.51%
+    = EUR 135.00; one day's stated CIG cover is EUR 30.00 net. On three
+    waiting days INPS sickness pays zero; the employer owes the gross of
+    EUR 165.00 net at 90.51%, EUR 182.30, not EUR 223.73.
+    """
+    first, last = date(2026, 6, 1), date(2026, 6, 3)
+    full = _month(SicknessEpisode("ill", first, last), WorkerCategory.OPERAIO)
+    reduced = _month(
+        SicknessEpisode("ill", first, last, wage_guarantee_net=Decimal("165.00")),
+        WorkerCategory.OPERAIO,
+    )
+    assert full[0] == reduced[0] == Decimal(0)
+    assert sum(full[1:]) == Decimal("223.73")
+    assert sum(reduced[1:]) == Decimal("182.30")
 
 
 def test_sickness_hospitalised_worker_cig() -> None:

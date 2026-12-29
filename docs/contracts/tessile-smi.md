@@ -10,7 +10,7 @@
 | **Workers** | 157,917 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 📝 Draft |
-| **Clauses modelled** | 208 of 228 |
+| **Clauses modelled** | 211 of 228 |
 
 [← Contracts index](index.md)
 
@@ -243,6 +243,10 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-29 | gpt-6-sol (ai) | flagged |
 | 2026-12-29 | gpt-6-sol (ai) | flagged |
 | 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | flagged |
 
 ??? note "Review 2026-11-07: claude-opus-5-5"
     **Scope:** The monthly values of the levels against the primary tables (text layer).
@@ -1201,6 +1205,26 @@ Derived from the capability registry. The scenario features and the ones outside
     **Scope:** Active higher-duty replacement pay prerequisite for retained difference, signed art. 51 pp. 69-70. Checked at 04:22:15+01:00.
 
     - During the replacement pay the higher-level difference; six-month replacements of a protected absent worker do not promote before the absent worker loses job protection. The experimental five-month passage ended with the old contract, so the ordinary three-month passage applies to nonreplacement duties.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Art. 62 A p. 78, medical check during sickness; checked at 2026-12-29T04:30:22.967717+01:00
+
+    - Absent without documented reason at the medical visit: contractual sick pay ends from the day the physician could not examine the worker until the end of absence. The INPS indemnity is not itself removed by this CCNL rule.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Art. 40 B p. 61, vertical part-time comporto and lookback; checked at 2026-12-29T04:32:59.893440+01:00
+
+    - For vertical part time the 13-month period of job protection and the 30-month lookback are both reduced proportionally to agreed hours; 394 and 909 calendar days at half hours become 197 and 454 whole days.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Annex G pp. 216-217: operaio sickness with reduced-hours wage guarantee; checked at 2026-12-29T04:33:56.019494+01:00
+
+    - Planned hours keep their normal sickness treatment; only planned reduced hours are limited to CIG cover. SicknessEpisode.wage_guarantee_net states the combined net target: ordinary treatment of planned work hours plus the amount of CIG coverage for the reduced hours, net of INPS sickness indemnity. The waiting days have no INPS sickness indemnity.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Art. 91 p. 95: operaio holiday during CIG suspension, including 25 April and 1 May; checked at 2026-12-29T04:34:20.082517+01:00
+
+    - The firm owes the difference between INPS and 100% of normal net holiday pay in the first two weeks of CIG suspension; for holidays numbered 4 and 5 (25 April and 1 May) it also owes that difference beyond two weeks. Existing Sunday holiday rules cannot represent a wage-guarantee suspension and the INPS holiday amount as an offset; no payable CIG holiday event is available. The row stays absent.
 
 ## Salary table
 

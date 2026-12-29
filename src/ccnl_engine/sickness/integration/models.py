@@ -72,6 +72,8 @@ class SicknessRules(BaseModel):
         integration_year_hospital_exempt: Whether the days of a hospital
             stay neither count towards ``integration_year_days`` nor lose
             the integration past it (CED apprentices, accordo 2012 art. 17).
+        vertical_window_proportional: Scale a day-based comporto and its
+            lookback by agreed vertical hours relative to full-time annual hours.
         comporto_windows: Comporto summed over the months before the day,
             by seniority, on top of ``max_duration_days`` for one illness.
         continuous_comporto_days: Unbroken absence past which a notice says so.
@@ -190,6 +192,7 @@ class SicknessRules(BaseModel):
     integration_year_days: int | None = Field(default=None, ge=1)
     integration_year_hospital_exempt: bool = False
     comporto_windows: tuple[ComportoWindow, ...] = ()
+    vertical_window_proportional: bool = False
     comporto_bands: tuple[ComportoBand, ...] = ()
     continuous_comporto_days: int | None = Field(default=None, ge=1)
     comporto_by_equity: bool = False
