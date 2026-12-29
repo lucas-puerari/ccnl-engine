@@ -1360,7 +1360,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_ricerca_remaining_clauses_text.py::test_prior_same_body_fixed_term_service_counts"
       ],
-      "remediation": "2024 art. 142(7) p. 169: \"periodi di lavoro con contratto a tempo determinato\" count; recognised earlier service selects the C4 band."
+      "remediation": "2024 art. 142(7) p. 169: \"periodi di lavoro con contratto a tempo determinato\" count; recognised earlier service selects the C4 band. The caller recognises only service in the same body and professional Area."
     },
     {
       "id": "seniority_iv_ix_progression",
@@ -1411,7 +1411,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_ricerca_open_clauses_text.py::test_shift_supplement_from_body_overtime_rate[day-day1-40.00]"
       ],
-      "remediation": "Art. 47 c. 2, 2017 collection p. 103: \"pari al 50%\"; eight holiday hours at the body-stated EUR 10 rate yield EUR 40 as a shift event."
+      "remediation": "Art. 47 c. 2, 2017 collection p. 103: \"pari al 50%\"; eight holiday hours at the body-stated EUR 10 rate yield EUR 40 as a shift event. The hourly minimum of EUR 3.62 never applies: 50% of the lowest hourly pay of 2024 (1833.29 / 156 = 11.75) is EUR 5.88."
     },
     {
       "id": "shift_premium_night_holiday_eighty",
@@ -1428,7 +1428,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_ricerca_open_clauses_text.py::test_shift_supplement_from_body_overtime_rate[night-day2-64.00]"
       ],
-      "remediation": "Art. 47 cc. 2-3, 2017 collection p. 103: \"pari all’80%\"; eight night-holiday hours yield EUR 64 at EUR 10/hour; 22-06, ten nights monthly."
+      "remediation": "Art. 47 cc. 2-3, 2017 collection p. 103: \"pari all’80%\"; eight night-holiday hours yield EUR 64 at EUR 10/hour; 22-06, ten nights monthly. The hourly minimum of EUR 5.16 never applies: 80% of the lowest hourly pay of 2024 (1833.29 / 156 = 11.75) is EUR 9.40."
     },
     {
       "id": "shift_premium_weekday_twenty",
@@ -1445,7 +1445,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_ricerca_open_clauses_text.py::test_shift_supplement_from_body_overtime_rate[day-day0-16.00]"
       ],
-      "remediation": "Art. 47 c. 2, 2017 collection p. 103: \"20% della misura oraria\"; eight hours at the body-stated EUR 10 rate yield EUR 16 as a shift event."
+      "remediation": "Art. 47 c. 2, 2017 collection p. 103: \"20% della misura oraria\"; eight hours at the body-stated EUR 10 rate yield EUR 16 as a shift event. The hourly minimum of EUR 1.81 never applies: 20% of the lowest hourly pay of 2024 (1833.29 / 156 = 11.75) is EUR 2.35."
     },
     {
       "id": "sickness_day_hospital_equivalent",
@@ -2265,7 +2265,7 @@
       "calculation": "working_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "EUR 0 fixed monthly; quarterly 36-hour researcher presence average (2002 art. 58 c. 1, 2017 collection p. 35) needs cross-month worked-hours tracking."
+      "remediation": "EUR 0 fixed monthly; 36-hour researcher presence average over four months (2024 art. 139 c. 3 p. 163 replaces the quarter of 2002 art. 58 c. 1, 2017 collection p. 35) needs cross-month worked-hours tracking."
     },
     {
       "id": "working_time_shift_35_hours",
