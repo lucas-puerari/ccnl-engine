@@ -9,6 +9,7 @@ from ccnl_engine.compensation.holiday_bonus.services import bonus_needs_roles
 from ccnl_engine.compensation.presence.rules import rates_of
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.employment.category.models import QUADRO_ROLE
+from ccnl_engine.employment.inputs import FixedTerm
 from ccnl_engine.event.facade import (
     HolidayWorkEvent,
     NightShiftEvent,
@@ -109,6 +110,39 @@ def roles_issue(ctx: RunContext) -> CalculationIssue | None:
             "(an empty set for none)"
         ),
         status=CalculationStatus.INCOMPLETE,
+        fact=ROLES_FACT,
+    )
+
+
+def fixed_term_appointment_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Explain an unpaid allowance restricted to a fixed-term appointment.
+
+    Returns:
+        A provisional notice if the required appointment is not stated.
+    """
+    if not isinstance(ctx.request.contract_type, FixedTerm):
+        return None
+    missing = [
+        a
+        for a in ctx.contract.level.fixed_allowances
+        if a.fixed_term_role is not None
+        and a.fixed_term_role not in (ctx.request.roles or frozenset())
+        and a.monthly.applies_on(ctx.contract.tctx.competence)
+    ]
+    if not missing:
+        return None
+    names = ", ".join(sorted(a.code for a in missing))
+    roles = ", ".join(sorted({str(a.fixed_term_role) for a in missing}))
+    return CalculationIssue(
+        code="fixed_term_appointment_allowance",
+        capability="base_salary",
+        message=(
+            f"the agreement pays {names} on a fixed term only to some "
+            f"appointments: state the role ({roles}) in Employment.roles, "
+            "without it nothing is paid"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        source=missing[0].provenance.location if missing[0].provenance else None,
         fact=ROLES_FACT,
     )
 

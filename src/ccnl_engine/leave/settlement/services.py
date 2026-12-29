@@ -30,7 +30,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.element.indemnity import in_tfr
-from ccnl_engine.decision.models import CalculationStatus
+from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.leave.settlement.decision import settlement_decision as _decision
 from ccnl_engine.leave.settlement.models import LeaveSettlement, SettlementTerms
 from ccnl_engine.leave.settlement.rules import basis_of, faults_of, quota_of
@@ -209,7 +209,64 @@ def _paid_with_hours(
     return terms.leave.with_hours and not any(residuals.values())
 
 
+def _cashout_not_declared(
+    account: LeaveAccount,
+    terms: SettlementTerms,
+    inputs: dict[str, Decimal | str],
+) -> LeaveSettlement | None:
+    """Leave a conditionally payable residual untouched without eligibility.
+
+    Returns:
+        The zero-payment settlement and article notice, or ``None`` when the
+        rule does not require the fact or the caller declared eligibility.
+    """
+    rules = terms.leave.rules
+    basis = None if rules is None else rules.termination
+    if (
+        terms.deadline is not None
+        or basis is None
+        or not basis.requires_cashout_eligibility
+        or terms.leave_cashout_eligible is True
+    ):
+        return None
+    provenance = basis.provenance
+    location = None if provenance is None else provenance.location
+    section = "termination clause" if location is None else location.section
+    notice = CalculationIssue(
+        code="leave_cashout_eligibility_not_declared",
+        capability="termination_residual_leave",
+        message=(
+            f"{section}: unspent leave is payable only on a qualifying "
+            "termination; declare EmploymentPeriod.leave_cashout_eligible "
+            "when service needs or an impossibility not attributable to the "
+            "worker prevented its use"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        source=location,
+        cause=IssueCause.CONDITION,
+        blocks=False,
+    )
+    nil = _decision(
+        terms, CalculationStatus.PROVISIONAL, "leave_cashout_ineligible", inputs, _ZERO
+    )
+    return LeaveSettlement(account=account, decision=nil, issues=(notice,))
+
+
 def settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettlement:
+    """Settle a termination only after any required eligibility is declared.
+
+    Returns:
+        The cashout, or a zero-payment settlement with the article notice.
+    """
+    residuals = _residuals(account)
+    inputs: dict[str, Decimal | str] = {
+        f"{bucket}_residual": value / _TWELVE for bucket, value in residuals.items()
+    }
+    conditional = _cashout_not_declared(account, terms, inputs)
+    return conditional if conditional is not None else _settle_leave(account, terms)
+
+
+def _settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettlement:
     """Pay the residual leave of ``account`` on the run that closes the employment.
 
     Returns:

@@ -274,6 +274,38 @@ def _walk(
         yield day, index, denied_day(kind, index, day, rules)
 
 
+def _accessory_exempt(episode: SicknessEpisode, day: date) -> bool:
+    """Whether the caller declares protected service illness or treatment.
+
+    Returns:
+        True for service cause, serious illness, hospital or protected therapy.
+    """
+    return (
+        episode.service_cause is True
+        or episode.serious_illness is True
+        or day in (episode.excluded_comporto_days or ())
+        or any(first <= day <= last for first, last in episode.hospital_stays or ())
+    )
+
+
+def _same_accessory_window(
+    episode: SicknessEpisode,
+    previous: SickDaySegment,
+    day: date,
+    index: int,
+    limit: int | None,
+) -> bool:
+    """Check whether adjacent days share the first-days treatment.
+
+    Returns:
+        True if the accessory-pay cut does not change between them.
+    """
+    return limit is None or (
+        (previous.first_index <= limit) == (index <= limit)
+        and _accessory_exempt(episode, previous.last) == _accessory_exempt(episode, day)
+    )
+
+
 def classify_days(
     episode: SicknessEpisode,
     span: tuple[date, date],
@@ -292,6 +324,9 @@ def classify_days(
         last = segments[-1] if segments else None
         if (
             last is not None
+            and _same_accessory_window(
+                episode, last, day, index, rules.ccnl.first_days_without_accessory_pay
+            )
             and all(getattr(last, k) == v for k, v in vars(treatment).items())
             and not gross_holiday_boundary(
                 rules.ccnl.holiday, rules.holidays, day, last.last

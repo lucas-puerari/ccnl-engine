@@ -49,6 +49,7 @@ class LeaveTermination(BaseModel):
     permits_in_tfr: bool | None = None
     provenance: RuleProvenance | None = None
     excess_recovery: RuleProvenance | None = None
+    requires_cashout_eligibility: bool = False
 
     def of_roles(self, roles: frozenset[str] | None) -> LeaveTermination:
         """Return the basis of a worker with ``roles``.

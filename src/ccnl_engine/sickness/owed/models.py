@@ -41,6 +41,8 @@ class OwedSickPay(BaseModel):
 
     excluded: tuple[str, ...] = ()
     excluded_after_days: int = Field(default=0, ge=0)
+    short_illness_accessory_workdays: int | None = Field(default=None, ge=1)
+    short_illness_accessory_codes: tuple[str, ...] = ()
     missed_check_days: int | None = Field(default=None, ge=1)
     missed_check_until_end: bool = False
     missed_check_share: Decimal = Field(default=Decimal("0.5"), ge=0, le=1)

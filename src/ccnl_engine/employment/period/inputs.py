@@ -100,6 +100,7 @@ class EmploymentPeriod:
     dismissal_ground: DismissalGround | None = None
     training_hours: Decimal | None = None
     recover_excess_ferie: bool | None = None
+    leave_cashout_eligible: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         require_date(self.started_on, "EmploymentPeriod.started_on", feature=FEATURE)
@@ -157,7 +158,11 @@ class EmploymentPeriod:
         )
 
     def _check_flags(self) -> None:
-        for name in ("permanent_incapacity", "recover_excess_ferie"):
+        for name in (
+            "permanent_incapacity",
+            "recover_excess_ferie",
+            "leave_cashout_eligible",
+        ):
             if getattr(self, name) is not None:
                 path = f"EmploymentPeriod.{name}"
                 require_bool(getattr(self, name), path, feature=FEATURE)

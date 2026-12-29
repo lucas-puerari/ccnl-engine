@@ -82,6 +82,7 @@ class SettlementTerms:
     premiums: Mapping[LeaveBucket, Decimal] = field(default_factory=dict)
     ferie_day_extra: Decimal = Decimal(0)
     recover_excess: bool | None = None
+    leave_cashout_eligible: bool | None = None
     hours_shares: Mapping[LeaveBucket, Decimal] = field(default_factory=dict)
     outside_tfr: Decimal = Decimal(0)
 

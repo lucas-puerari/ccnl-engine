@@ -69,6 +69,9 @@ SICKNESS_DEFAULTS: Mapping[str, FieldDefault] = {
         "the episode as an ordinary one, with a provisional "
         "sickness_serious_illness_unknown issue",
     ),
+    "SicknessEpisode.service_cause": absence_is_fact(
+        "no recognized illness due to service; ordinary sickness rates apply"
+    ),
     "SicknessEpisode.serious_illness_kind": absence_is_fact(
         "the ordinary comporto and sick-pay limit; extended eligibility requires "
         "a documented qualifying condition (including a current specialist "

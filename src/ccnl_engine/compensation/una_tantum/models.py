@@ -54,6 +54,7 @@ class UnaTantumInstallment(BaseModel):
     paid_in: date
     amounts: dict[str, Decimal] = Field(default_factory=dict)
     subsector_amounts: dict[str, dict[str, Decimal]] = Field(default_factory=dict)
+    required_role: str | None = Field(default=None, min_length=1)
 
     @model_validator(mode="after")
     def _check(self) -> Self:

@@ -253,7 +253,11 @@ def una_tantum_events(
             continue
         due = due_installments(request, una, run_kind)
         level = installment_level(request, ccnl, una) if due else ""
-        found = (level_amount(request, i, level) for i in due)
+        found = (
+            level_amount(request, i, level)
+            for i in due
+            if i.required_role is None or i.required_role in (request.roles or ())
+        )
         amounts = [amount for amount in found if amount is not None]
         if not amounts:
             continue

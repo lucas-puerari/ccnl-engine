@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 9 su 115 |
+| **Clausole con risposta** | 131 su 140 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -31,165 +31,190 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 15 clausole, 4 calcolate"
+??? note "Paga base: 22 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Assegno di perequazione AOU | Art. 64 cc. 1-3 | non ancora calcolata |
-    | Assegno di perequazione AOU | Art. 64 cc. 6-7 | non ancora calcolata |
-    | Compensi professionali degli avvocati | Art. 71 c. 3 | non ancora calcolata |
-    | Compenso per formazione (2 clausole) | Art. 54 c. 9 | non ancora calcolata |
-    | Differenziale stipendiale | Art. 86 cc. 1-3 | non ancora calcolata |
+    | Assegno di perequazione AOU | Art. 64 cc. 1-3 | calcolata |
+    | Assegno di perequazione AOU | Art. 64 cc. 6-7 | calcolata |
+    | Compensi professionali degli avvocati | Art. 71 c. 3 | calcolata |
+    | Compenso per formazione (2 clausole) | Art. 54 c. 9 | calcolata |
+    | Differenziale stipendiale | Art. 86 cc. 1-3 | calcolata |
     | Indennità di vacanza contrattuale | Art. 2 c. 6 | non cambia la busta paga |
-    | Minimo tabellare | Art. 11 c. 4 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 16 c. 3 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 68 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 78 c. 7 | non ancora calcolata |
-    | Minimo tabellare | Art. 8 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 11 c. 4 | calcolata |
+    | Minimo tabellare | Art. 113 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
+    | Minimo tabellare | Art. 16 c. 3 | calcolata |
+    | Minimo tabellare | Art. 18 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | non cambia la busta paga |
+    | Minimo tabellare | Art. 68 | calcolata |
+    | Minimo tabellare | Art. 78 c. 7 | calcolata |
+    | Minimo tabellare | Art. 8 | calcolata |
     | Minimo tabellare | Art. 84 c. 6 | non ancora calcolata |
-    | Retribuzione durante la sospensione | Art. 48 cc. 7-9 | non ancora calcolata |
-    | Retribuzione durante la sospensione | Art. 49 | non ancora calcolata |
+    | Minimo tabellare | Tabella A2 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
+    | Minimo tabellare | Tabella B1 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | non cambia la busta paga |
+    | Minimo tabellare | Tabella B2 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
+    | Minimo tabellare | Tabella B2 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | non cambia la busta paga |
+    | Minimo tabellare | Tabella C2 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
+    | Retribuzione durante la sospensione | Art. 26 c. 1 | non cambia la busta paga |
+    | Retribuzione durante la sospensione | Art. 27 cc. 7-9 | non ancora calcolata |
 
-??? note "Scatti e premi di anzianità: 8 clausole, 0 calcolate"
+??? note "Scatti e premi di anzianità: 12 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Scatti di anzianità (4 clausole) | Allegato G | non ancora calcolata |
-    | Scatti di anzianità | Art. 118 c. 2 | non ancora calcolata |
-    | Scatti di anzianità | Art. 118 c. 3 | non ancora calcolata |
-    | Scatti di anzianità | Art. 79 c. 3 | non ancora calcolata |
-    | Scatti di anzianità | Art. 83 | non ancora calcolata |
+    | Scatti di anzianità (4 clausole) | Allegato G | calcolata |
+    | Scatti di anzianità | Allegato G [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
+    | Scatti di anzianità | Art. 105 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
+    | Scatti di anzianità | Art. 118 c. 2 | calcolata |
+    | Scatti di anzianità | Art. 118 c. 3 | calcolata |
+    | Scatti di anzianità | Art. 120 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
+    | Scatti di anzianità | Art. 79 c. 3 | non cambia la busta paga |
+    | Scatti di anzianità | Art. 83 | calcolata |
+    | Scatti di anzianità | Art. 89 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
 
-??? note "Inquadramento e apprendistato: 3 clausole, 0 calcolate"
+??? note "Inquadramento e apprendistato: 3 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Formazione retribuita | Art. 73 c. 2 | non ancora calcolata |
-    | Incarico di posizione organizzativa | Art. 87 cc. 1-3 | non ancora calcolata |
-    | Mansioni superiori | Art. 24 c. 5 | non ancora calcolata |
+    | Formazione retribuita | Art. 73 c. 2 | non cambia la busta paga |
+    | Incarico di posizione organizzativa | Art. 87 cc. 1-3 | calcolata |
+    | Mansioni superiori | Art. 24 c. 5 | calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 7 clausole, 2 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 9 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Premio di risultato | Art. 120 c. 2 | non ancora calcolata |
-    | Premio di risultato | Art. 19 cc. 1-3 | non ancora calcolata |
-    | Premio di risultato | Art. 76 c. 4 | non ancora calcolata |
-    | Premio di risultato | Art. 88 c. 9 | non ancora calcolata |
-    | Premio di risultato | Art. 89 | non ancora calcolata |
-    | Tredicesima | Art. 20 c. 9 | calcolata, lettura da confermare |
-    | Tredicesima | Art. 8 | calcolata, lettura da confermare |
+    | Premio contrattuale | Art. 81 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
+    | Premio contrattuale | Art. 81 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non ancora calcolata |
+    | Premio di risultato | Art. 120 c. 2 | calcolata |
+    | Premio di risultato | Art. 19 cc. 1-3 | calcolata |
+    | Premio di risultato | Art. 76 c. 4 | calcolata |
+    | Premio di risultato | Art. 88 c. 9 | non cambia la busta paga |
+    | Premio di risultato | Art. 89 | calcolata |
+    | Tredicesima | Art. 20 c. 9 | calcolata |
+    | Tredicesima | Art. 8 | calcolata |
 
-??? note "Orario, straordinari e turni: 12 clausole, 6 calcolate"
+??? note "Orario, straordinari e turni: 13 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Indennità di turno | Art. 120 c. 2 c | non ancora calcolata |
-    | Lavoro notturno | Art. 26 c. 6 | non ancora calcolata |
-    | Orario collaboratori linguistici | Art. 91 c. 3 | non ancora calcolata |
-    | Reperibilità | Art. 56 c. 1 | non ancora calcolata |
-    | Straordinario | Art. 109 c. 5 | non ancora calcolata |
-    | Straordinario | Art. 109 c. 6 | non ancora calcolata |
-    | Straordinario | Art. 11 | calcolata, lettura da confermare |
-    | Straordinario | Art. 14 c. 3 | calcolata, lettura da confermare |
-    | Straordinario | Art. 21 c. 14 | calcolata, lettura da confermare |
-    | Straordinario | Art. 25 c. 3 f | calcolata, lettura da confermare |
-    | Straordinario | Art. 27 c. 3 | calcolata, lettura da confermare |
+    | Indennità di turno | Art. 120 c. 2 c | calcolata |
+    | Lavoro notturno | Art. 26 c. 6 | non cambia la busta paga |
+    | Orario collaboratori linguistici | Art. 91 c. 3 | calcolata |
+    | Reperibilità | Art. 56 c. 1 | non cambia la busta paga |
+    | Straordinario | Art. 109 c. 5 | calcolata |
+    | Straordinario | Art. 109 c. 6 | calcolata |
+    | Straordinario | Art. 11 | calcolata |
+    | Straordinario | Art. 14 c. 3 | non cambia la busta paga |
+    | Straordinario | Art. 21 c. 14 | non cambia la busta paga |
+    | Straordinario | Art. 22 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | non cambia la busta paga |
+    | Straordinario | Art. 25 c. 3 f | calcolata |
+    | Straordinario | Art. 27 c. 3 | calcolata |
     | Straordinario | Tabella B4, PDF p. 24 | calcolata |
 
-??? note "Ferie, permessi e congedi: 24 clausole, 4 calcolate"
+??? note "Ferie, permessi e congedi: 26 clausole, 16 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Aspettativa non retribuita | Art. 33 | non ancora calcolata |
-    | Aspettativa non retribuita | Art. 37 c. 2 | non ancora calcolata |
-    | Congedo per disintossicazione | Art. 40 c. 1 b | non ancora calcolata |
-    | Ferie | Art. 109 c. 9 | non ancora calcolata |
-    | Ferie | Art. 20 c. 9 | non ancora calcolata |
-    | Ferie | Art. 21 c. 10 | non ancora calcolata |
-    | Ferie | Art. 22 c. 2 a | non ancora calcolata |
-    | Ferie | Art. 28 c. 15 | non ancora calcolata |
-    | Ferie | Art. 28 cc. 1-5 | calcolata, lettura da confermare |
-    | Ferie | Art. 95 c. 15 e dichiarazione n. 7 | non ancora calcolata |
-    | Ferie | Art. 95 cc. 3-5 | calcolata, lettura da confermare |
-    | Ferie e permessi solidali | Art. 96 cc. 1-9 | non ancora calcolata |
-    | Permessi brevi | Art. 34 c. 3 | non ancora calcolata |
-    | Permessi per festività soppresse | Art. 28 c. 6 | non ancora calcolata |
+    | Aspettativa non retribuita | Art. 103 c. 2 | calcolata |
+    | Aspettativa non retribuita | Art. 33 | calcolata |
+    | Congedo per disintossicazione | Art. 40 c. 1 b | non cambia la busta paga |
+    | Ferie | Art. 109 c. 9 | calcolata |
+    | Ferie | Art. 21 c. 10 | calcolata |
+    | Ferie | Art. 22 c. 2 a | calcolata |
+    | Ferie | Art. 28 cc. 1-5 | calcolata |
+    | Ferie | Art. 94 c. 9 | non cambia la busta paga |
+    | Ferie | Art. 95 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
+    | Ferie | Art. 95 c. 15 | calcolata |
+    | Ferie | Art. 95 c. 15 e dichiarazione n. 7 | calcolata |
+    | Ferie | Art. 95 cc. 3-5 | calcolata |
+    | Ferie e permessi solidali | Art. 96 cc. 1-9 | non cambia la busta paga |
+    | Permessi brevi | Art. 34 c. 3 | calcolata |
+    | Permessi per esami | Art. 97 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
+    | Permessi per festività soppresse | Art. 28 c. 6 | calcolata |
     | Permessi per motivi tutelati | Art. 17 cc. 1-5 | calcolata |
     | Permessi per motivi tutelati | Art. 99 c. 1 | calcolata |
-    | Permessi per studio | Art. 32 c. 8 | non ancora calcolata |
-    | Permessi per visite mediche | Art. 101 c. 6 | non ancora calcolata |
-    | Permessi per visite mediche | Art. 101 cc. 1-2 | non ancora calcolata |
-    | Permessi retribuiti | Art. 105 c. 1 e | non ancora calcolata |
-    | Permessi retribuiti | Art. 30 | non ancora calcolata |
-    | Permessi retribuiti | Art. 98 cc. 1-4 | non ancora calcolata |
-    | Permessi sindacali retribuiti | Art. 15 | non ancora calcolata |
-    | Recupero dei permessi | Art. 100 c. 3 | non ancora calcolata |
+    | Permessi per studio | Art. 32 c. 8 | non cambia la busta paga |
+    | Permessi per visite mediche | Art. 101 c. 6 | calcolata |
+    | Permessi per visite mediche | Art. 101 cc. 1-2 | non cambia la busta paga |
+    | Permessi retribuiti | Art. 105 c. 1 e | non cambia la busta paga |
+    | Permessi retribuiti | Art. 30 | non cambia la busta paga |
+    | Permessi retribuiti | Art. 98 cc. 1-4 | non cambia la busta paga |
+    | Permessi sindacali retribuiti | Art. 15 | non cambia la busta paga |
+    | Recupero dei permessi | Art. 100 c. 3 | calcolata |
 
-??? note "Malattia e infortunio: 6 clausole, 1 calcolata"
+??? note "Malattia e infortunio: 6 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Art. 39 c. 1 | non ancora calcolata |
-    | Malattia | Art. 20 c. 3 | non ancora calcolata |
-    | Malattia | Art. 22 c. 2 b | non ancora calcolata |
-    | Malattia | Art. 35 c. 14 | non ancora calcolata |
-    | Malattia | Art. 35 c. 2 | non ancora calcolata |
-    | Malattia | Art. 35 cc. 1, 8 | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | Art. 39 c. 1 | calcolata |
+    | Malattia | Art. 105 c. 1 b | non ancora calcolata |
+    | Malattia | Art. 35 c. 14 | calcolata |
+    | Malattia | Art. 35 c. 2 | calcolata |
+    | Malattia | Art. 35 cc. 1, 8 | calcolata |
+    | Malattia | Art. 94 cc. 3, 5 | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 5 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Congedo di maternità | Art. 109 c. 9 | non ancora calcolata |
+    | Congedo di maternità | Art. 109 c. 9 | calcolata |
     | Congedo di maternità | Art. 31 c. 2 | calcolata |
-    | Congedo parentale | Art. 102 c. 2 (Art. 31 c. 13) | calcolata, lettura da confermare |
+    | Congedo parentale | Art. 102 c. 2 (Art. 31 c. 13) | non ancora calcolata |
     | Congedo parentale | Art. 31 c. 4 | calcolata |
     | Congedo per malattia del figlio | Art. 31 c. 5 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 18 clausole, 5 calcolate"
+??? note "Indennità, trasferte e rimborsi: 23 clausole, 16 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Compenso per incarico aggiuntivo | Art. 75 c. 9 | non ancora calcolata |
-    | Indennità di ateneo | Art. 10 | calcolata, lettura da confermare |
-    | Indennità di ateneo | Art. 115 | non ancora calcolata |
-    | Indennità di ateneo (4 clausole) | Tabella E2.3 | calcolata, lettura da confermare |
-    | Indennità di posizione | Art. 120 c. 4 | non ancora calcolata |
-    | Indennità di posizione | Art. 122 c. 2 | non ancora calcolata |
-    | Indennità di responsabilità | Art. 117 c. 1 | non ancora calcolata |
-    | Indennità di responsabilità | Art. 91 cc. 2-4 | non ancora calcolata |
+    | Compenso per incarico aggiuntivo | Art. 75 c. 9 | calcolata |
+    | Indennità di ateneo | Art. 10 | calcolata |
+    | Indennità di ateneo | Art. 110 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
+    | Indennità di ateneo | Art. 115 | non cambia la busta paga |
+    | Indennità di ateneo | Art. 116 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
+    | Indennità di ateneo | Art. 118 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
+    | Indennità di ateneo (4 clausole) | Tabella E2.3 | non cambia la busta paga |
+    | Indennità di ateneo | Tabella E2.3 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
+    | Indennità di disagio | Art. 81 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
+    | Indennità di posizione | Art. 120 c. 4 | calcolata |
+    | Indennità di posizione | Art. 122 c. 2 | calcolata |
+    | Indennità di responsabilità | Art. 117 c. 1 | calcolata |
+    | Indennità di responsabilità | Art. 91 cc. 2-4 | calcolata |
     | Indennità di rischio radiologico | Art. 92 | non ancora calcolata |
-    | Indennità lavoratori somministrati | Art. 106 c. 4 | non ancora calcolata |
-    | Retribuzione di posizione | Art. 75 cc. 5-6 | non ancora calcolata |
-    | Retribuzione di posizione | Art. 76 cc. 1-2 | non ancora calcolata |
-    | Retribuzione di posizione | Art. 88 c. 10 | non ancora calcolata |
-    | Retribuzione in caso di trasferimento | Art. 57 c. 3 | non ancora calcolata |
-    | Retribuzione in caso di trasferimento | Art. 57 c. 6 | non ancora calcolata |
+    | Indennità lavoratori somministrati | Art. 106 c. 4 | calcolata |
+    | Retribuzione di posizione | Art. 75 cc. 5-6 | calcolata |
+    | Retribuzione di posizione | Art. 76 cc. 1-2 | calcolata |
+    | Retribuzione di posizione | Art. 88 c. 10 | calcolata |
+    | Retribuzione in caso di trasferimento | Art. 57 c. 3 | calcolata |
+    | Retribuzione in caso di trasferimento | Art. 57 c. 6 | calcolata |
 
-??? note "Part-time e contratti a termine: 2 clausole, 0 calcolate"
+??? note "Part-time e contratti a termine: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Part-time | Art. 109 c. 10 | non ancora calcolata |
-    | Part-time | Art. 21 | non ancora calcolata |
+    | Part-time | Art. 109 c. 10 | calcolata |
+    | Part-time | Art. 21 | calcolata |
 
-??? note "Fondi, previdenza e welfare: 4 clausole, 1 calcolata"
+??? note "Fondi, previdenza e welfare: 5 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Buoni pasto | Art. 3 | non ancora calcolata |
+    | Buoni pasto | Art. 3 | calcolata |
     | Buoni pasto | Art. 60 c. 1 | non ancora calcolata |
-    | Buoni pasto | Art. 60 cc. 2, 7 | non ancora calcolata |
+    | Buoni pasto | Art. 60 cc. 2, 7 | calcolata |
     | Fondo pensione | Art. 94 c. 3 | calcolata |
+    | Welfare aziendale | Art. 110 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 4 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 4 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Assemblea sindacale retribuita | Art. 16 | non ancora calcolata |
-    | Trattenuta disciplinare | Art. 45 c. 1, Art. 46 cc. 2-4 | non ancora calcolata |
-    | Trattenuta per sciopero | Art. 17 | non ancora calcolata |
-    | Trattenute sindacali | Art. 13 | non ancora calcolata |
+    | Assemblea sindacale retribuita | Art. 16 | non cambia la busta paga |
+    | Trattenuta disciplinare | Art. 24 c. 1 c, Art. 25 cc. 3-5 | calcolata |
+    | Trattenuta per sciopero | Art. 17 | calcolata |
+    | Trattenute sindacali | Art. 13 | calcolata |
 
-??? note "Fine del rapporto e TFR: 7 clausole, 3 calcolate"
+??? note "Fine del rapporto e TFR: 10 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Arretrati per reintegro | Art. 28 c. 4 | non ancora calcolata |
     | Preavviso | Art. 105 c. 4 | non ancora calcolata |
-    | Preavviso | Art. 35 c. 4 | calcolata, lettura da confermare |
-    | Preavviso | Art. 42 c. 3 | calcolata, lettura da confermare |
-    | Preavviso | Art. 43 c. 2 | non ancora calcolata |
+    | Preavviso | Art. 35 c. 4 | calcolata |
+    | Preavviso | Art. 42 c. 3 | calcolata |
+    | Preavviso | Art. 43 c. 2 | calcolata |
     | Preavviso | Art. 43 cc. 1, 3-4 | calcolata |
-    | Trattamento di fine rapporto | Art. 9 c. 2 | non ancora calcolata |
+    | Preavviso | Art. 8 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf) | calcolata |
+    | Trattamento di fine rapporto | Art. 18 e Art. 19 c. 2 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | calcolata |
+    | Trattamento di fine rapporto | Art. 8 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf) | calcolata |
+    | Trattamento di fine rapporto | Art. 9 c. 2 | calcolata |
 
 ## Per saperne di più
 

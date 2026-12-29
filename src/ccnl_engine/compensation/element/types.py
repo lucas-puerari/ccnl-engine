@@ -207,14 +207,23 @@ class MonthlyPayChain:
         """
         return self._keeping(lambda a: not (apprentice and not a.apprentices))
 
-    def for_fixed_term(self, fixed_term: bool) -> MonthlyPayChain:
-        """Drop the allowances of the permanent workers from a fixed term.
+    def for_fixed_term(
+        self, fixed_term: bool, roles: frozenset[str] = frozenset()
+    ) -> MonthlyPayChain:
+        """Keep only fixed-term allowances allowed by the stated appointment.
 
         Returns:
-            The chain without the ``permanent_only`` allowances for a
-            fixed-term worker (Servizi postali art. 34 c. 3).
+            The chain with ineligible fixed-term allowances removed.
         """
-        return self._keeping(lambda a: not (fixed_term and a.permanent_only))
+        return self._keeping(
+            lambda a: (
+                not fixed_term
+                or (
+                    not a.permanent_only
+                    and (a.fixed_term_role is None or a.fixed_term_role in roles)
+                )
+            )
+        )
 
     def _keeping(self, keep: Callable[[Allowance], bool]) -> MonthlyPayChain:
         kept = tuple((a, v) for a, v in self.allowances if keep(a))

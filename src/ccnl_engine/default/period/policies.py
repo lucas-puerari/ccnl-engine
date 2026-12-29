@@ -115,6 +115,10 @@ PERIOD_DEFAULTS: Mapping[str, FieldDefault] = {
         "withhold them at the end (Autoscuole art. 22 c. 7): the run leaves "
         "the ferie out and has a missing_fact recover_excess_ferie blocker",
     ),
+    "EmploymentPeriod.leave_cashout_eligible": absence_is_fact(
+        "no declared qualifying termination circumstance for residual leave; "
+        "a CCNL requiring eligibility pays nothing and reports the article"
+    ),
     "EmploymentPeriod.naspi_case": requires_fact(
         "naspi_dismissal",
         "employment.employment_period.naspi_case",
