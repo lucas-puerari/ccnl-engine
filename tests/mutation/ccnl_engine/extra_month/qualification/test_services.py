@@ -2,16 +2,28 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
+from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.calendar.models import WorkCalendar
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.event.facade import AbsenceEvent, OvertimeEvent
+from ccnl_engine.events import ParentalLeaveEvent, ParentalLeaveTaken, SicknessEpisode
+from ccnl_engine.extra_month.models import ExtraMonthAccrual, MonthAccrualRule
 from ccnl_engine.extra_month.qualification.services import (
     non_accruing_days,
+    run_non_accruing_days,
     termination_settlements,
 )
+from ccnl_engine.extra_month.schedule.models import AccrualWindow, ExtraMonthKind
+from ccnl_engine.inputs import SeniorityFact, SenioritySource
+from ccnl_engine.period.requests import PeriodCalculationRequest
+from ccnl_engine.run.models import PayrollRun
+from ccnl_engine.run.types import PeriodId
 
 _YEAR = 2026
 
@@ -40,3 +52,144 @@ def test_only_flagged_absence_days_are_collected() -> None:
     )
     days = non_accruing_days((unflagged, overtime, flagged))
     assert days == frozenset({date(_YEAR, 4, 1)})
+
+
+def test_contractual_unpaid_parental_leave_suspends_two_days() -> None:
+    """The domestic unpaid-parental clause removes March 9 and 10 rateo days."""
+    leave = ParentalLeaveEvent(
+        date(_YEAR, 3, 9),
+        date(_YEAR, 3, 10),
+        date(2025, 12, 1),
+        ParentalLeaveTaken(0, 0, 0),
+    )
+    assert non_accruing_days(
+        (leave,), load_ccnl("lavoro-domestico-convivente")
+    ) == frozenset({date(_YEAR, 3, 9), date(_YEAR, 3, 10)})
+
+
+def test_probation_end_settles_only_the_thirteenth() -> None:
+    """Edilizia ANCE art. 64: probation excludes the fourteenth.
+
+    Hired January 1 and leaving March 31 gives three thirteenth ratei:
+    January, February and March, hence 3/12 of one month's salary.
+    """
+    calendar = WorkCalendar.from_additional_months(_YEAR, 14)
+    period = EmploymentPeriod(
+        date(_YEAR, 1, 1),
+        date(_YEAR, 3, 31),
+        probation_until=date(_YEAR, 3, 31),
+    )
+    rule = MonthAccrualRule(fourteenth_after_probation=True)
+    result = termination_settlements(calendar, period, frozenset(), rule)
+    (thirteenth,) = result[PayrollRun.regular(_YEAR, 3).run_id]
+    assert thirteenth == ExtraMonthAccrual(
+        kind=ExtraMonthKind.THIRTEENTH,
+        window=AccrualWindow(date(_YEAR, 1, 1), date(_YEAR, 1, 1), date(_YEAR, 12, 31)),
+        months=3,
+        ended_on=date(_YEAR, 3, 31),
+        rule=rule,
+    )
+    assert thirteenth.kind is ExtraMonthKind.THIRTEENTH
+    assert thirteenth.months == 3
+    assert thirteenth.fraction == Decimal(3) / 12
+
+
+def test_payment_on_last_day_does_not_settle_the_old_window_again() -> None:
+    """A June payment on the last employed day pays the old June window.
+
+    Leaving July 31 with a June fourteenth paid on July 31 settles only
+    July's single rateo for next year's June, not the already-paid 12 ratei.
+    """
+    calendar = WorkCalendar.from_additional_months(_YEAR, 14)
+    period = EmploymentPeriod(date(2025, 7, 1), date(_YEAR, 7, 31))
+    result = termination_settlements(
+        calendar,
+        period,
+        frozenset(),
+        payment_dates={"fourteenth": date(_YEAR, 7, 31)},
+    )
+    (thirteenth, next_fourteenth) = result[PayrollRun.regular(_YEAR, 7).run_id]
+    assert next_fourteenth == ExtraMonthAccrual(
+        kind=ExtraMonthKind.FOURTEENTH,
+        window=AccrualWindow(
+            date(_YEAR, 7, 1), date(_YEAR, 7, 1), date(_YEAR + 1, 6, 30)
+        ),
+        months=1,
+        ended_on=date(_YEAR, 7, 31),
+    )
+    assert thirteenth == ExtraMonthAccrual(
+        kind=ExtraMonthKind.THIRTEENTH,
+        window=AccrualWindow(date(_YEAR, 1, 1), date(_YEAR, 1, 1), date(_YEAR, 12, 31)),
+        months=7,
+        ended_on=date(_YEAR, 7, 31),
+    )
+    assert thirteenth.fraction == Decimal(7) / 12
+
+
+def test_run_deducts_a_whole_unpaid_day_under_the_hotel_clause() -> None:
+    """Turismo Federalberghi art. 160 c. 3: April 8 absent eight hours.
+
+    The full eight-hour day suspends one day of the April rateo; an
+    unflagged absence still takes that day off under the contractual clause.
+    """
+    ccnl = load_ccnl("turismo-federalberghi")
+    day = date(_YEAR, 4, 8)
+    request = PeriodCalculationRequest(
+        period_id=PeriodId(year=_YEAR, month=4),
+        payment_date=date(_YEAR, 4, 30),
+        ccnl_id="turismo-federalberghi",
+        level_code="4",
+        employer=EmployerProfile(headcount=Headcount(50)),
+        events=(AbsenceEvent(day, Decimal(8), hourly_rate=Decimal(5)),),
+    )
+    assert run_non_accruing_days(request, ccnl) == frozenset({day})
+
+
+def test_run_includes_the_sickness_recorded_before_it() -> None:
+    """Domestic art. 39 c. 3: ten sick days accrue, days 11 and 12 do not.
+
+    The ten-day episode from January 1 to 10 is in the opening state;
+    January 11 and 12 are past the initial six-month comporto.
+    """
+    ccnl = load_ccnl("lavoro-domestico-convivente")
+    zero = PeriodState.zero()
+    episode = SicknessEpisode("s", date(_YEAR, 1, 1), date(_YEAR, 1, 12))
+    opening = replace(zero, accrual=replace(zero.accrual, sickness_episodes=(episode,)))
+    request = PeriodCalculationRequest(
+        period_id=PeriodId(year=_YEAR, month=1),
+        payment_date=date(_YEAR, 1, 31),
+        ccnl_id="lavoro-domestico-convivente",
+        level_code="BS",
+        employer=EmployerProfile(headcount=Headcount(1)),
+        employment_period=EmploymentPeriod(date(_YEAR, 1, 1)),
+        seniority=SeniorityFact(0, date(_YEAR, 1, 1), SenioritySource.PAYSLIP),
+        opening_state=opening,
+    )
+    assert run_non_accruing_days(request, ccnl) == frozenset({
+        date(_YEAR, 1, 11),
+        date(_YEAR, 1, 12),
+    })
+
+
+def test_national_holidays_do_not_exhaust_working_day_comporto() -> None:
+    """Unionchimica art. 45: the first 215 working sick days accrue ratei.
+
+    January 1 to November 4 is 308 days, exactly 44 five-day weeks:
+    220 weekdays less five weekday national holidays (Jan 1 and 6,
+    Apr 6, May 1, Jun 2) gives 215; November 5 is day 216.
+    """
+    ccnl = load_ccnl("chimica-affini-pmi-unionchimica")
+    zero = PeriodState.zero()
+    episode = SicknessEpisode("s", date(_YEAR, 1, 1), date(_YEAR, 11, 5))
+    opening = replace(zero, accrual=replace(zero.accrual, sickness_episodes=(episode,)))
+    request = PeriodCalculationRequest(
+        period_id=PeriodId(year=_YEAR, month=11),
+        payment_date=date(_YEAR, 11, 30),
+        ccnl_id="chimica-affini-pmi-unionchimica",
+        level_code=ccnl.levels[0].code,
+        employer=EmployerProfile(headcount=Headcount(50)),
+        employment_period=EmploymentPeriod(date(_YEAR, 1, 1)),
+        seniority=SeniorityFact(0, date(_YEAR, 1, 1), SenioritySource.PAYSLIP),
+        opening_state=opening,
+    )
+    assert run_non_accruing_days(request, ccnl) == frozenset({date(_YEAR, 11, 5)})
