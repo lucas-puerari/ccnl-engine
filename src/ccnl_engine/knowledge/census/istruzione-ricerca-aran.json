@@ -2363,7 +2363,7 @@
       "calculation": "seniority_progression",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for seniority_progression_disciplinary_delay established in the school-only bundle/engine. Implement Art. 79 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 79 p. 72 (2007): suspension delays a step one or two years. EUR 168.09/month at the 2027 assistant ninth-year step; suspension-based delay is absent."
     },
     {
       "id": "seniority_progression_school_union_secondment",
@@ -2376,9 +2376,11 @@
       "discriminant": "school_union_secondment",
       "rule": "ccnl/istruzione-ricerca-aran:seniority_progression",
       "calculation": "seniority_progression",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for seniority_progression_school_union_secondment established in the school-only bundle/engine. Implement Art. 145 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_progression_ratei_group_text.py::test_union_secondment_counts_in_the_ninth_year"
+      ],
+      "remediation": "Art. 145 p. 116 (2007): \"distacco o di aspettativa sindacale è considerato servizio effettivo\"; recognised service pays the ninth-year salary."
     },
     {
       "id": "sickness_fixed_term_long",
@@ -2525,9 +2527,13 @@
       "discriminant": "educational_shift",
       "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.time_supplements.supplement_bands[*].rate",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.time_supplements.supplement_bands[*].rate encodes 17.05/17.05/34.65 EUR per shift; engine reads this field. Verify every applicable cell against Tabella E1.8, confirm 2026–27 scope, and add/collect an exact CCNL-specific value-and-eligibility payroll pytest node for sunday_holiday_educational_shift; none established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_night_turn_table_e18[ASSISTENTE-roles0-2-34.10]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[DOCENTE_SECONDARIA-roles2-night_holiday-41.25]",
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_progression_ratei_group_text.py::test_special_school_festive_ata_turn"
+      ],
+      "remediation": "Table E1.8 p. 256 (2024): \"Turno notturno o festivo\" 17.05 ATA or 20.90 educator, combined 34.65 or 41.25 per event in educational or special schools."
     },
     {
       "id": "sunday_holiday_school",
@@ -2540,9 +2546,13 @@
       "discriminant": "school",
       "rule": "ccnl/istruzione-ricerca-aran:sunday_holiday",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for sunday_holiday_school established in the school-only bundle/engine. Implement Art. 80 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[ASSISTENTE-roles1-night_holiday-34.65]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_ordinary_school_does_not_get_educational_turn",
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_progression_ratei_group_text.py::test_special_school_festive_ata_turn"
+      ],
+      "remediation": "Art. 80 c. 3 p. 94 (2024): \"indennità di lavoro notturno e/o festivo\" uses Table E1.8, paid by authorised shifts, not ordinary school work."
     },
     {
       "id": "suspension_allowance_criminal_case",
@@ -2585,9 +2595,12 @@
       "discriminant": "school",
       "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[DOCENTE_*].fixed_allowances[RPD_*].monthly",
       "calculation": "teacher_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[DOCENTE_*].fixed_allowances[RPD_*].monthly encodes 194.80–328.60 EUR/month, 2022–2027 RPD tiers; engine reads this field. Verify every applicable cell against Art. 73, confirm 2026–27 scope, and add/collect an exact CCNL-specific value-and-eligibility payroll pytest node for teacher_allowance_school; none established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_arts_fixed_allowances_all_school_components[2026-97.80-205.10-252.66]",
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_arts_fixed_allowances_all_school_components[2027-104.20-210.40-269.08]"
+      ],
+      "remediation": "Art. 73 p. 89 (2024): \"retribuzione professionale docenti\" on twelve months; later Table A3 p. 16 (2027) pays 205.10 in 2026 and 210.40 in 2027."
     },
     {
       "id": "termination_notice_school",
@@ -2719,9 +2732,11 @@
       "discriminant": "probation_exit",
       "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#parameters.additional_months; parameters.accrual_rule",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle provides repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#parameters.additional_months; parameters.accrual_rule and the engine reads salary/accrual fields. Collect an exact CCNL-specific payroll test for thirteenth_month_probation_exit asserting the proportional salary or accrued termination payment; check scope and monetary equality against Art. 62."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_progression_ratei_group_text.py::test_ata_probation_exit_pays_accrued_thirteenth"
+      ],
+      "remediation": "Art. 62 c. 8 p. 79 (2024): \"compresi i ratei della tredicesima mensilità ove maturati\"; a March exit pays 143.10 for an assistant."
     },
     {
       "id": "thirteenth_month_reduced_pay",
@@ -2736,7 +2751,7 @@
       "calculation": "thirteenth_month",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for thirteenth_month_reduced_pay established in the school-only bundle/engine. Implement Art. 80 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 80 c. 6 p. 73 (2007): half-pay should halve the rateo; EUR 71.55/month for a 2027 assistant. General reduced-pay-period share is absent."
     },
     {
       "id": "thirteenth_month_school_accrual",
@@ -2749,9 +2764,12 @@
       "discriminant": "school_accrual",
       "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#parameters.accrual_rule",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#parameters.accrual_rule encodes 1/12 per month or fraction >15 days; engine reads this field. Verify every applicable cell against Art. 80, confirm 2026–27 scope, and add/collect an exact CCNL-specific value-and-eligibility payroll pytest node for thirteenth_month_school_accrual; none established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_progression_ratei_group_text.py::test_school_thirteenth_more_than_fifteen_days[hired0-12]",
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_progression_ratei_group_text.py::test_school_thirteenth_more_than_fifteen_days[hired1-11]"
+      ],
+      "remediation": "Art. 80 c. 4 p. 72 (2007): \"un dodicesimo per ogni mese ... o frazione ... superiore a 15 giorni\"; January 16 counts, January 17 does not."
     },
     {
       "id": "thirteenth_month_school_ata_probation_exit",
@@ -2764,9 +2782,11 @@
       "discriminant": "school_ata_probation_exit",
       "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#parameters.additional_months; parameters.accrual_rule",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle provides repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#parameters.additional_months; parameters.accrual_rule and the engine reads salary/accrual fields. Collect an exact CCNL-specific payroll test for thirteenth_month_school_ata_probation_exit asserting the proportional salary or accrued termination payment; check scope and monetary equality against Art. 45."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_progression_ratei_group_text.py::test_ata_probation_exit_pays_accrued_thirteenth"
+      ],
+      "remediation": "Art. 45 c. 7 p. 49 (2007): \"compresi i ratei della tredicesima mensilità ove maturati\"; the 2024 Art. 62 c. 8 keeps the rateo on exit."
     },
     {
       "id": "training_pay_extra_teacher",
@@ -2779,9 +2799,9 @@
       "discriminant": "extra_teacher",
       "rule": "ccnl/istruzione-ricerca-aran:training_pay",
       "calculation": "training_pay",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for training_pay_extra_teacher established in the school-only bundle/engine. Implement Art. 36 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 36 c. 7 p. 56 (2024): \"compensi, anche forfettari stabiliti in contrattazione integrativa\"; the amount is left to a company agreement."
     },
     {
       "id": "violence_leave_paid_maternity",

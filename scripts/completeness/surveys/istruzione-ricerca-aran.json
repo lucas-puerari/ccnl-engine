@@ -1572,7 +1572,7 @@
       "variant": "disciplinary_delay",
       "clause": "Art. 79",
       "text": 3,
-      "page": 73,
+      "page": 72,
       "quote": "due anni di ritardo in caso di sospensione dal servizio",
       "requirement_ids": [
         "seniority_progression_disciplinary_delay"
@@ -1583,7 +1583,7 @@
       "variant": "school_union_secondment",
       "clause": "Art. 145",
       "text": 3,
-      "page": 118,
+      "page": 116,
       "quote": "Il periodo di distacco o di aspettativa sindacale è considerato servizio effettivo",
       "requirement_ids": [
         "seniority_progression_school_union_secondment"
@@ -1682,7 +1682,7 @@
       "variant": "educational_shift",
       "clause": "Tabella E1.8",
       "text": 2,
-      "page": 258,
+      "page": 256,
       "quote": "€ 41,25",
       "requirement_ids": [
         "sunday_holiday_educational_shift"
@@ -1825,7 +1825,7 @@
       "variant": "reduced_pay",
       "clause": "Art. 80",
       "text": 3,
-      "page": 74,
+      "page": 73,
       "quote": "è ridotto nella\n   stessa proporzione della riduzione del trattamento economico.",
       "requirement_ids": [
         "thirteenth_month_reduced_pay"
@@ -1836,7 +1836,7 @@
       "variant": "school_accrual",
       "clause": "Art. 80",
       "text": 3,
-      "page": 73,
+      "page": 72,
       "quote": "un dodicesimo per ogni mese di servizio prestato o frazione di mese superiore a 15",
       "requirement_ids": [
         "thirteenth_month_school_accrual"
