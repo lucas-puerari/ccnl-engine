@@ -4,7 +4,7 @@
 |---|---|
 | **Codice CNEL** | T151 |
 | **Ultimo rinnovo** | - |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 117 su 117 |
 | **Ultimo controllo** | 26 dicembre 2026 |
 

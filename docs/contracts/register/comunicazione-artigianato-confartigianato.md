@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 2024-11-18 |
 | **Lavoratori** | 28.659 |
 | **Versione delle regole** | `2026.2` |
-| **Verifica** | 🤖 Verificato da AI |
+| **Verifica** | 🤖 AI |
 | **Clausole con risposta** | 86 su 86 |
 
 [← Scheda del contratto](../comunicazione-artigianato-confartigianato.md)
@@ -45,7 +45,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
 | **Provenienza delle regole** | 70 verified / 6 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
-| **Verifica** | 🤖 Verificato da AI | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
+| **Verifica** | 🤖 AI | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
 

@@ -5,7 +5,7 @@
 | **Codice CNEL** | H012 |
 | **Ultimo rinnovo** | 22 marzo 2024 |
 | **Scadenza** | 31 marzo 2027 |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 256 su 256 |
 | **Ultimo controllo** | 26 dicembre 2026 |
 

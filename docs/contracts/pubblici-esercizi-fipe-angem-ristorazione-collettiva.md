@@ -4,7 +4,7 @@
 |---|---|
 | **Codice CNEL** | H05Y |
 | **Ultimo rinnovo** | - |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 122 su 122 |
 | **Ultimo controllo** | 26 dicembre 2026 |
 

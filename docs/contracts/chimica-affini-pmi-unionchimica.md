@@ -5,7 +5,7 @@
 | **Codice CNEL** | B018 |
 | **Ultimo rinnovo** | 23 febbraio 2026 |
 | **Scadenza** | 31 dicembre 2028 |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 94 su 94 |
 | **Ultimo controllo** | 26 dicembre 2026 |
 

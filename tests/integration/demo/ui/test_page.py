@@ -292,6 +292,16 @@ def test_readiness_shows_in_the_picker() -> None:
     assert {f"form.tier.{r.value}" for r in RulesetReadiness} <= set(_LANGS["it"])
 
 
+def test_the_info_of_the_ccnl_explains_the_symbols_a_line_each() -> None:
+    """The legend sits in the info mark, whose text keeps its line breaks."""
+    legend = _function("explainTiers")
+
+    assert '"ccnl-tip"' in legend
+    assert 'join("\\n")' in legend
+    assert "explainTiers();" in _function("readySimulator")
+    assert "white-space: pre-line" in (_DEMO / "style.css").read_text(encoding="utf-8")
+
+
 def test_trust_panel_shows_blockers_and_external_coverage() -> None:
     """One panel shows payability, tier and external comparison scope."""
     body = _function("renderTrust")
@@ -399,3 +409,10 @@ def test_the_simulator_starts_with_no_fact_of_a_worker() -> None:
         assert "data-i18n-placeholder=" in tag, field
     form = page[page.index('id="form-card"') : page.index('id="results-empty"')]
     assert "example" not in form
+
+
+def test_the_strings_are_loaded_before_a_page_is_prepared() -> None:
+    """The search fields of the simulator take their placeholder from them."""
+    start = _JS[_JS.index("async function startTool(") :]
+
+    assert start.index("await startPage()") < start.index("prepare();")

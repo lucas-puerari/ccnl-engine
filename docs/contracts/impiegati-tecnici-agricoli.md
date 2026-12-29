@@ -5,7 +5,7 @@
 | **Codice CNEL** | A021 |
 | **Ultimo rinnovo** | 18 giugno 2024 |
 | **Scadenza** | 31 dicembre 2027 |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 74 su 74 |
 | **Ultimo controllo** | 27 dicembre 2026 |
 

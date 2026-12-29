@@ -4,7 +4,7 @@
 |---|---|
 | **Codice CNEL** | G016 |
 | **Ultimo rinnovo** | 18 novembre 2024 |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 86 su 86 |
 | **Ultimo controllo** | 26 dicembre 2026 |
 

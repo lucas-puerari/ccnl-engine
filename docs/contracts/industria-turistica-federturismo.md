@@ -4,7 +4,7 @@
 |---|---|
 | **Codice CNEL** | H05B |
 | **Ultimo rinnovo** | 21 dicembre 2024 |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 186 su 186 |
 | **Ultimo controllo** | 26 dicembre 2026 |
 

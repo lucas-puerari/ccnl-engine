@@ -4,7 +4,7 @@
 |---|---|
 | **Codice CNEL** | H515 |
 | **Ultimo rinnovo** | - |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 88 su 88 |
 | **Ultimo controllo** | 26 dicembre 2026 |
 

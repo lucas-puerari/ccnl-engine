@@ -4,7 +4,7 @@
 |---|---|
 | **Codice CNEL** | T141 |
 | **Ultimo rinnovo** | - |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 192 su 192 |
 | **Ultimo controllo** | 27 dicembre 2026 |
 

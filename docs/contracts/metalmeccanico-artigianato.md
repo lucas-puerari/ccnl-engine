@@ -5,7 +5,7 @@
 | **Codice CNEL** | C030 |
 | **Ultimo rinnovo** | 19 novembre 2024 |
 | **Scadenza** | 31 dicembre 2026 |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 203 su 203 |
 | **Ultimo controllo** | 26 dicembre 2026 |
 
