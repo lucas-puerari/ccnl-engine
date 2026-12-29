@@ -1534,7 +1534,7 @@
       "calculation": "work_hours",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Sequence art. 3(2)(b), PDF p. 5: the 36-hour week is measured as a quadrimester average and accumulated across periods. The engine has no quadrimester time-account balance; 20 deficit hours represent EUR 369.00 at 2,878.15 / 156 if erroneously converted into cash, but the text orders recovery, not a deduction."
+      "remediation": "Sequence art. 3(2)(b), PDF p. 5: the 36-hour week is measured as a quadrimester average and accumulated across periods. The engine has no quadrimester time-account balance; 20 deficit hours represent EUR 368.99 at 2,878.15 / 156 if erroneously converted into cash, but the text orders recovery, not a deduction."
     },
     {
       "id": "work_hours_twenty_hour_deficit",
@@ -1549,7 +1549,7 @@
       "calculation": "work_hours",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Sequence art. 3(2)(b), PDF p. 5: no more than 20 hours in deficit, recovered in the following quadrimester. The engine has no time-credit carry or next-quadrimester recovery condition; maximum 20h corresponds to EUR 369.00 at the entry-band hourly quota, not an authorized cash debt."
+      "remediation": "Sequence art. 3(2)(b), PDF p. 5: no more than 20 hours in deficit, recovered in the following quadrimester. The engine has no time-credit carry or next-quadrimester recovery condition; maximum 20h corresponds to EUR 368.99 at the entry-band hourly quota, not an authorized cash debt."
     },
     {
       "id": "work_hours_weekly",
