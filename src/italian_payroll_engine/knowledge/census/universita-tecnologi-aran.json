@@ -447,6 +447,23 @@
       "remediation": "2025-2027 table B1, PDF p. 21: band 6 a 11, 2027-01-01, 365,89. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
     },
     {
+      "id": "base_salary_technologists_b1_advance_included",
+      "institute": "base_salary",
+      "variant": "technologists_b1_advance_included",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Art. 8 c. 3"
+      },
+      "discriminant": "technologists_b1_advance_included",
+      "rule": "Gli incrementi di cui al presente articolo devono intendersi comprensivi",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[0_a_5]"
+      ],
+      "remediation": "2025-2027 Art. 8 c. 3, PDF p. 9: The statutory advance is included in B1, not an additional pay item. Applies to permanent technologists under table B1, PDF p. 21."
+    },
+    {
       "id": "base_salary_technologists_b2_0_a_5_2026_03_01",
       "institute": "base_salary",
       "variant": "technologists_b2_0_a_5_2026_03_01",
@@ -1756,6 +1773,55 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Model Art. 43 c. 3, PDF p. 32, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "termination_technologists_b1_leaver_pension",
+      "institute": "termination_pay",
+      "variant": "technologists_b1_leaver_pension",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Art. 9 c. 2"
+      },
+      "discriminant": "technologists_b1_leaver_pension",
+      "rule": "alle scadenze e negli importi previsti dalla Tabella B1",
+      "calculation": "termination_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "2025-2027 Art. 9 c. 2, PDF p. 10: The leaver pension computation needs the applicable public pension rate and individual pension history, not stated by the supplied texts. Applies to permanent technologists under table B1, PDF p. 21."
+    },
+    {
+      "id": "termination_technologists_b1_notice_accrued",
+      "institute": "termination_pay",
+      "variant": "technologists_b1_notice_accrued",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Art. 9 c. 2"
+      },
+      "discriminant": "technologists_b1_notice_accrued",
+      "rule": "si considerano solo gli aumenti\nmaturati alla data di cessazione del rapporto di lavoro.",
+      "calculation": "termination_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_exit_text.py::test_2026_increase_enters_notice_at_exit"
+      ],
+      "remediation": "2025-2027 Art. 9 c. 2, PDF p. 10: Notice substitute counts only increases accrued by exit. Applies to permanent technologists under table B1, PDF p. 21."
+    },
+    {
+      "id": "termination_technologists_b1_tfr_accrued",
+      "institute": "termination_tfr",
+      "variant": "technologists_b1_tfr_accrued",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Art. 9 c. 2"
+      },
+      "discriminant": "technologists_b1_tfr_accrued",
+      "rule": "si considerano solo gli aumenti\nmaturati alla data di cessazione del rapporto di lavoro.",
+      "calculation": "termination_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_exit_text.py::test_public_tfr_inps_not_paid_again_at_exit"
+      ],
+      "remediation": "2025-2027 Art. 9 c. 2, PDF p. 10: Public TFR at INPS is not a second cash payment at exit; current salary includes B1. Applies to permanent technologists under table B1, PDF p. 21."
     },
     {
       "id": "termination_tfr_tfs_salary_base",

@@ -365,6 +365,17 @@
     },
     {
       "id": "base_salary",
+      "variant": "technologists_b1_advance_included",
+      "clause": "Art. 8 c. 3",
+      "text": 3,
+      "page": 9,
+      "quote": "Gli incrementi di cui al presente articolo devono intendersi comprensivi",
+      "requirement_ids": [
+        "base_salary_technologists_b1_advance_included"
+      ]
+    },
+    {
+      "id": "base_salary",
       "variant": "technologists_b2_0_a_5_2026_03_01",
       "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
       "text": 3,
@@ -1252,6 +1263,39 @@
       "quote": "Gli effetti della presente sequenza contrattuale decorrono dal giorno successivo alla",
       "requirement_ids": [
         "termination_leaver_accrued_salary"
+      ]
+    },
+    {
+      "id": "termination_pay",
+      "variant": "technologists_b1_leaver_pension",
+      "clause": "Art. 9 c. 2",
+      "text": 3,
+      "page": 10,
+      "quote": "alle scadenze e negli importi previsti dalla Tabella B1",
+      "requirement_ids": [
+        "termination_technologists_b1_leaver_pension"
+      ]
+    },
+    {
+      "id": "termination_pay",
+      "variant": "technologists_b1_notice_accrued",
+      "clause": "Art. 9 c. 2",
+      "text": 3,
+      "page": 10,
+      "quote": "si considerano solo gli aumenti\nmaturati alla data di cessazione del rapporto di lavoro.",
+      "requirement_ids": [
+        "termination_technologists_b1_notice_accrued"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "technologists_b1_tfr_accrued",
+      "clause": "Art. 9 c. 2",
+      "text": 3,
+      "page": 10,
+      "quote": "si considerano solo gli aumenti\nmaturati alla data di cessazione del rapporto di lavoro.",
+      "requirement_ids": [
+        "termination_technologists_b1_tfr_accrued"
       ]
     },
     {
