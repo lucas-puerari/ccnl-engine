@@ -3884,14 +3884,33 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "161c334bb8f702bdc8039260bdda5572b9960dafae0b0eb043f5d7150fc42314",
+    "source_hash": "9009cbe1a75075f50d9a00e1735364496d76bdd088da0eece0b8f68e3fd79d2f",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
   "work_rules": {
     "time_supplements": {
       "hourly_base_method": "minimo_tabellare",
-      "overtime_bands": []
+      "overtime_bands": [],
+      "annual_limits": {
+        "overtime_hours": "200",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ricerca-1998-2001",
+              "title": "CCNL Enti pubblici di ricerca 1998-2001, 21 febbraio 2002",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/20020221_L_CCNL.pdf",
+              "sha256": "862e64ba15c4e7287602ba271d4c504d31426b5019232818e0cef0b28a3c275a"
+            },
+            "page": "38",
+            "section": "Art. 34, comma 3, lettera o)",
+            "quote": "definizione dei casi che richiedono la deroga, in via eccezionale, per le attività connesse agli organi collegiali e dei vertici dirigenziali, dal limite individuale massimo di 200 ore annue di lavoro straordinario;"
+          },
+          "transformation": "Notice when the employee exceeds 200 annual overtime hours; the locally negotiated exceptional derogation remains an employer fact. Hours actually worked are paid."
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_30",

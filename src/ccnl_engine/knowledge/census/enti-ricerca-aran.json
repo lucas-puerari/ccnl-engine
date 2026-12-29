@@ -622,9 +622,11 @@
       "discriminant": "research_ente_valorizzazione_2024",
       "rule": "ccnl/enti-ricerca-aran:fixed_allowance",
       "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Tabella C5."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_selected_allowances_text.py::test_entity_2024_increment_paid_from_employer_entitlement"
+      ],
+      "remediation": "2022-2024 C5 p. 58: IV increases EUR 625.70 yearly; the employer states its annual entitlement and the bonus event pays it."
     },
     {
       "id": "fixed_allowance_valorizzazione",
@@ -637,9 +639,13 @@
       "discriminant": "valorizzazione",
       "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels.fixed_allowances[IND_VALORIZZAZIONE].monthly",
       "calculation": "fixed_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare monthly amount by level and 2027 start against C6; collect test. Add a collected exact-CCNL test comparing the complete 2026–2027 text matrix."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_selected_allowances_text.py::test_2027_valorizzazione_increment[I-173.95-8.20]",
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_selected_allowances_text.py::test_2027_valorizzazione_increment[II-144.56-6.80]",
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_selected_allowances_text.py::test_2027_valorizzazione_increment[III-124.26-5.90]"
+      ],
+      "remediation": "2025-2027 art. 14 and C6 p. 26: I-III receive EUR 8.20, 6.80, 5.90 more monthly from 1 January 2027 for 13 months."
     },
     {
       "id": "meal_benefit_agile_eligibility",
@@ -652,9 +658,9 @@
       "discriminant": "agile_eligibility",
       "rule": "ccnl/enti-ricerca-aran:meal_benefit",
       "calculation": "meal_benefit",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement meal-voucher eligibility on agile days using conventional ordinary hours; collect an exact variant-specific pytest node."
+      "remediation": "2025-2027 art. 3(3-bis) p. 3: \"le ore di lavoro convenzionali\" determine voucher eligibility; art. 5(8) p. 88: \"non può ... essere sostituita dalla corresponsione dell’equivalente in denaro\"."
     },
     {
       "id": "meal_benefit_ordinary_six_hours",
@@ -667,9 +673,9 @@
       "discriminant": "ordinary_six_hours",
       "rule": "ccnl/enti-ricerca-aran:meal_benefit",
       "calculation": "meal_benefit",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Eligibility for meal voucher on ordinary workday over six hours with break; test."
+      "remediation": "Art. 5(2),(8), collection pp. 87-88: \"orario di lavoro ordinario superiore alle sei ore\" qualifies for a voucher, which \"non può ... essere sostituita dalla corresponsione dell’equivalente in denaro\"."
     },
     {
       "id": "meal_benefit_overtime_three_hours",
@@ -682,9 +688,9 @@
       "discriminant": "overtime_three_hours",
       "rule": "ccnl/enti-ricerca-aran:meal_benefit",
       "calculation": "meal_benefit",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add eligibility for >=3 immediate overtime hours with break; test."
+      "remediation": "Art. 5(3),(8), collection pp. 87-88: \"almeno tre ore di lavoro straordinario\" qualifies for a voucher, which \"non può ... essere sostituita dalla corresponsione dell’equivalente in denaro\"."
     },
     {
       "id": "night_premium_local_rate",
@@ -697,9 +703,9 @@
       "discriminant": "local_rate",
       "rule": "no computing bundle path; unsigned ARAN compilation reference only",
       "calculation": "night_premium",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Verify signed source and negotiated local night rate; compute only when applicable and test exact CCNL."
+      "remediation": "Art. 25(6), collection p. 33: \"La contrattazione collettiva integrativa stabilisce ... la relativa maggiorazione retributiva\"; the amount is left to a company agreement."
     },
     {
       "id": "overtime_agile_no_overtime",
@@ -712,9 +718,9 @@
       "discriminant": "agile_no_overtime",
       "rule": "no computing bundle path; signed clause",
       "calculation": "overtime",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement the prohibition of overtime on agile-work days; add exact CCNL tests."
+      "remediation": "2019-2021 art. 14(3) p. 23: \"Nelle giornate in cui la prestazione lavorativa viene svolta in modalità agile non è possibile effettuare lavoro straordinario\"; nothing is owed."
     },
     {
       "id": "overtime_compensatory_bank",
@@ -729,7 +735,7 @@
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Bank authorized overtime on request and pay if service prevents compensatory rest by next quarter; test."
+      "remediation": "Art. 49(1)-(3) p. 47: EUR 60/month for three hours at EUR 20; missing requested bank and conditional payout when rest is prevented by next quarter."
     },
     {
       "id": "overtime_individual_200_hour_ceiling",
@@ -742,9 +748,11 @@
       "discriminant": "individual_200_hour_ceiling",
       "rule": "ccnl/enti-ricerca-aran:overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Enforce 200-hour annual overtime ceiling except individually bargained exceptional derogations; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_ricerca_selected_overtime_text.py::test_annual_ceiling_notices_but_pays_hours_worked"
+      ],
+      "remediation": "Art. 34(3)(o) p. 38: \"limite individuale massimo di 200 ore annue\"; a notice marks excess hours, and worked hours are paid."
     },
     {
       "id": "overtime_supplemental_part_time",
@@ -757,9 +765,11 @@
       "discriminant": "supplemental_part_time",
       "rule": "ccnl/enti-ricerca-aran:overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply overtime rate for supplementary hours of horizontal part-time, subject to later terms; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_ricerca_selected_overtime_text.py::test_supplementary_hours_use_locally_set_overtime_rate"
+      ],
+      "remediation": "Art. 19(15), collection p. 61: \"retribuite in misura pari a quella stabilita per le ore di lavoro straordinario\"; the employer rate pays the event."
     },
     {
       "id": "overtime_vertical_part_time",
