@@ -16,6 +16,7 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodInput,
 )
+from italian_payroll_engine.events import LeaveTakenEvent, SicknessEpisode
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
@@ -24,6 +25,7 @@ from italian_payroll_engine.inputs import (
     SenioritySource,
     TerminationCause,
     WorkerCategory,
+    WorkPattern,
 )
 from italian_payroll_engine.leave.types import LeaveBucket
 from tests.knowledge.italian_payroll_engine.support import EMPLOYER
@@ -32,7 +34,13 @@ pytestmark = pytest.mark.census("universita-tecnologi-aran")
 
 
 def _run(
-    hired: date, week: int = 5, *, eligible: bool | None = None, end: bool = False
+    hired: date,
+    week: int = 5,
+    *,
+    eligible: bool | None = None,
+    end: bool = False,
+    events: tuple[object, ...] = (),
+    pattern: WorkPattern | None = None,
 ):
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -51,11 +59,12 @@ def _run(
                 ),
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 full_time_week_days=week,
+                work_pattern=pattern,
                 pension_fund=NoPensionFund(),
                 roles=frozenset(),
             ),
             employer=EMPLOYER,
-            facts=PeriodFacts(events=()),
+            facts=PeriodFacts(events=events),
         )
     )
 
@@ -104,3 +113,65 @@ def test_certified_termination_cashout() -> None:
             issue.code == "leave_cashout_eligibility_not_declared"
             for issue in result.issues
         ) == (eligible is not True)
+
+
+def test_paid_leave_preserves_sequence_salary() -> None:
+    """2024 Art. 95(1), p. 111: one paid day leaves EUR 2,878.15 intact."""
+    hired = date(2022, 1, 1)
+    ordinary = _run(hired)
+    taken = _run(
+        hired,
+        events=(LeaveTakenEvent(date(2026, 3, 10), LeaveBucket.FERIE, Decimal(1)),),
+    )
+    assert ordinary.period_gross == Decimal("2878.15")
+    assert taken.period_gross == ordinary.period_gross
+    assert taken.closing_state.accrual.leave.balance(
+        LeaveBucket.FERIE, 2026
+    ).taken == Decimal(1)
+
+
+def test_sickness_preserves_leave_accrual() -> None:
+    """2024 Art. 95(14), p. 112: five sick days do not reduce 28/12."""
+    result = _run(
+        date(2020, 1, 1),
+        events=(SicknessEpisode("sick", date(2026, 3, 2), date(2026, 3, 6)),),
+    )
+    assert (
+        result.closing_state.accrual.leave.balance(LeaveBucket.FERIE, 2026).accrued
+        == Decimal(28) / 12
+    )
+
+
+def test_fifteen_day_boundary() -> None:
+    """2024 Art. 95(7), p. 111: March 16-31 = 16 days, 17-31 = 15."""
+    assert (
+        _run(date(2026, 3, 16))
+        .closing_state.accrual.leave.balance(LeaveBucket.FERIE, 2026)
+        .accrued
+        == Decimal(26) / 12
+    )
+    assert (
+        _run(date(2026, 3, 17))
+        .closing_state.accrual.leave.balance(LeaveBucket.FERIE, 2026)
+        .accrued
+        == 0
+    )
+
+
+def test_vertical_week_leave() -> None:
+    """2024 Art. 109(9), p. 131: 28 days * 3 / 5 / 12 = 1.4 days."""
+    pattern = WorkPattern(
+        weekday_hours=(
+            Decimal(8),
+            Decimal(8),
+            Decimal(8),
+            Decimal(0),
+            Decimal(0),
+            Decimal(0),
+            Decimal(0),
+        )
+    )
+    result = _run(date(2020, 1, 1), pattern=pattern)
+    assert result.closing_state.accrual.leave.balance(
+        LeaveBucket.FERIE, 2026
+    ).accrued == Decimal("1.4")

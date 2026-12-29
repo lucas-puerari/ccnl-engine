@@ -96,9 +96,11 @@
       "discriminant": "normal_pay",
       "rule": "Durante tale periodo al dipendente spetta la normale retribuzione",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Full-pay leave leaves the monthly salary unchanged; verify a leave event when the engine has one, otherwise mark not applicable with these words."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_leave_text.py::test_paid_leave_preserves_sequence_salary"
+      ],
+      "remediation": "2024 Art. 95(1), p. 111: normal remuneration during ferie; taking leave does not change the monthly sequence salary."
     },
     {
       "id": "annual_leave_probation_termination",
@@ -111,9 +113,9 @@
       "discriminant": "probation_termination",
       "rule": "compresi i ratei della tredicesima mensilità.",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 94 c. 9, PDF p. 81, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "2024 Art. 94(9), p. 110: \"la retribuzione viene corrisposta fino all’ultimo giorno di effettivo servizio, compresi i ratei della tredicesima mensilità\"; no automatic probation leave cashout, only certified Art. 95(15) exception. No additional amount due."
     },
     {
       "id": "annual_leave_sickness_accrual",
@@ -126,9 +128,11 @@
       "discriminant": "sickness_accrual",
       "rule": "Le assenze per malattia non riducono il periodo di ferie spettanti",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 95 c. 14, PDF p. 114, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_leave_text.py::test_sickness_preserves_leave_accrual"
+      ],
+      "remediation": "2024 Art. 95(14), p. 112: sickness does not reduce annual leave days."
     },
     {
       "id": "annual_leave_university_prorated",
@@ -141,9 +145,11 @@
       "discriminant": "university_prorated",
       "rule": "superiore a quindici giorni è considerata a tutti gli effetti come mese intero.",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 95 c. 7, PDF p. 113, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_leave_text.py::test_fifteen_day_boundary"
+      ],
+      "remediation": "2024 Art. 95(7), p. 111: only a fraction of a month exceeding fifteen days counts as a month."
     },
     {
       "id": "annual_leave_vertical_part_time",
@@ -156,9 +162,11 @@
       "discriminant": "vertical_part_time",
       "rule": "I lavoratori a tempo parziale    verticale hanno diritto ad un numero di giorni di ferie proporzionato",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 109 c. 9, PDF p. 133, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_leave_text.py::test_vertical_week_leave"
+      ],
+      "remediation": "2024 Art. 109(9), p. 131: vertical leave accrues proportional to worked days, not university pay."
     },
     {
       "id": "base_salary_0_a_5_2026_02_25",
