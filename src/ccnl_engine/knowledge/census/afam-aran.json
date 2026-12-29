@@ -407,7 +407,7 @@
       "calculation": "disciplinary_fine",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add a teacher-specific fine capped at four hourly wages, distinct from suspension, and a collected AFAM test."
+      "remediation": "Art. 101(3) 2018 p. 128: up to EUR 64.70/month for a 2026 first-band teacher at 156 hours; no verified AFAM hourly fine base, so a EUR 100 fine stays uncapped."
     },
     {
       "id": "fixed_allowance_afam_rpr_position_2025",
@@ -420,9 +420,12 @@
       "discriminant": "afam_rpr_position_2025",
       "rule": "ccnl/afam-aran:fixed_allowance",
       "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Tabella D4."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_open_clauses_text.py::test_2025_allowances_in_2026[RICERCATORE-0-3-RPR_0-147.72]",
+        "tests/knowledge/ccnl_engine/compensation/test_afam_open_clauses_text.py::test_2027_allowances"
+      ],
+      "remediation": "D4 2022-2024 p. 63, \"Valori rideterminati dal 1.1.2025\": monthly RPR EUR 147.72 in 2026; D4 2025-2027 p. 30 pays EUR 156.32 in 2027."
     },
     {
       "id": "individual_allowance_admin_2022",
@@ -467,9 +470,14 @@
       "discriminant": "technical_administrative",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#levels[OPERATORE|ASSISTENTE|FUNZIONARIO].fixed_allowances[CIA].monthly.periods",
       "calculation": "individual_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "CIA values are encoded for the three technical/admin levels (2026 assistant €126.98 already tested); collect AFAM tests for other grades, dates and complete D6 eligibility."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_open_clauses_text.py::test_2025_allowances_in_2026[OPERATORE-0-3-CIA-115.90]",
+        "tests/knowledge/ccnl_engine/compensation/test_afam_open_clauses_text.py::test_2025_allowances_in_2026[ASSISTENTE-0-3-CIA-126.98]",
+        "tests/knowledge/ccnl_engine/compensation/test_afam_open_clauses_text.py::test_2025_allowances_in_2026[FUNZIONARIO-0-3-CIA-126.98]",
+        "tests/knowledge/ccnl_engine/compensation/test_afam_open_clauses_text.py::test_2027_allowances"
+      ],
+      "remediation": "Art. 18(1)(d), D6 p. 31, \"Valori in Euro mensili\": operator EUR 115.90 in 2026 and 123.40 in 2027; assistant and functionary EUR 126.98 in 2026."
     },
     {
       "id": "individual_allowance_temporary_eligibility_and_daily_proration",
@@ -482,9 +490,9 @@
       "discriminant": "temporary_eligibility_and_daily_proration",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#levels[*].fixed_allowances[CIA].monthly.periods; work_rules.absence_rules.daily_divisor_method",
       "calculation": "individual_allowance",
-      "state": "unverified",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "CIA amounts are read by compensation/allowance and the general absence divisor is by_30 (working_time/supplement/daily.py); neither establishes temporary-staff eligibility or CIA-specific 1/30 proration. Add those rules and a collected AFAM temporary-staff/day-boundary test before marking implemented."
+      "remediation": "Art. 69 pp. 54-55: EUR 126.98/month CIA for a 2026 assistant; 1/30 proration works but fixed-term eligibility and the didactic ten-month limit are absent."
     },
     {
       "id": "maternity_leave_full_fixed_pay",
@@ -515,9 +523,11 @@
       "discriminant": "afam_staff_treatment",
       "rule": "ccnl/afam-aran:medical_leave",
       "calculation": "medical_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 170."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_open_clauses_text.py::test_medical_incapacity_uses_sickness_treatment"
+      ],
+      "remediation": "Art. 170(11-12) pp. 199-200, \"relativa assenza è imputata alla malattia\": incapacity uses sickness pay; day one excludes EUR 4.23 of CIA under art. 71."
     },
     {
       "id": "medical_visit_leave_admin_2018_hourly_daily",
@@ -530,9 +540,9 @@
       "discriminant": "admin_2018_hourly_daily",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules (medical-visit 18-hour bank missing)",
       "calculation": "medical_visit_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 2018 AFAM admin 18-hour bank and hourly vs daily accessory-pay/comporto handling; collect AFAM test."
+      "remediation": "Art. 170(16) p. 200, \"Il presente articolo abroga l’art.104 del CCNL 19/04/2018\": superseded on 18 January 2024; no 2018-only visit pay is owed."
     },
     {
       "id": "medical_visit_leave_hourly_vs_daily_deduction",
@@ -547,7 +557,7 @@
       "calculation": "medical_visit_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement medical-visit hourly/daily accessory deduction and comporto distinction under 2024 art. 170; collect AFAM test."
+      "remediation": "Art. 170 pp. 199-200: EUR 4.23 CIA/day for a 2026 assistant is at stake; no AFAM visit rules distinguish hourly protection from daily accessory cuts and comporto."
     },
     {
       "id": "notice_period_seniority_2_3_4_months",
@@ -560,9 +570,11 @@
       "discriminant": "seniority_2_3_4_months",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.notice.bands",
       "calculation": "notice_period",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "2/3/4 month bands match Art. 16; collected AFAM nodes cover 2 and 4 months, not the 3-month boundary: collect AFAM 61–120 months test and verify start/indemnity."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_open_clauses_text.py::test_notice_middle_boundary"
+      ],
+      "remediation": "Art. 16 2005 p. 16, \"3 mesi per dipendenti con anzianità di servizio fino a 10 anni\": the 61-120 month band selects three months between two and four."
     },
     {
       "id": "overtime_authorized_work_or_compensatory_rest",
@@ -575,9 +587,11 @@
       "discriminant": "authorized_work_or_compensatory_rest",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.capability_basis.overtime; work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Overtime delegates its amount to local bargaining and engine can read caller-provided variable pay; collect AFAM authorized-hours vs compensatory-rest test and prove no double payment."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_open_clauses_text.py::test_authorized_overtime_or_rest_is_a_caller_fact"
+      ],
+      "remediation": "Art. 37 2005 p. 28, \"in luogo della retribuzione, il recupero\": authorized local EUR 60 is a caller element; compensatory rest adds no pay."
     },
     {
       "id": "paid_personal_family_leave_admin_18_hours",
@@ -590,9 +604,9 @@
       "discriminant": "admin_18_hours",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules (18-hour personal leave bank missing)",
       "calculation": "paid_personal_family_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Coverage notes acknowledge it but no executable 18-hour personal/family permit bank or pay conditions; implement and collect AFAM test."
+      "remediation": "Art. 168(3) p. 197, \"spetta l’intera retribuzione\": no extra pay is owed by the monthly payroll for the paid 18-hour permit; the usage bank is not tracked."
     },
     {
       "id": "paid_personal_family_leave_admin_2018_18_hours",
