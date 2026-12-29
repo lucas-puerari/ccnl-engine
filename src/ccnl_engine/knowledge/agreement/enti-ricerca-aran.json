@@ -3884,7 +3884,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "53a8998ed446519cd1ac2f29382a0598e5cc2f73fcc9911cef2b6cc40214225f",
+    "source_hash": "d9a9cb10618944354a5afc3cc789992ec76adf03cee33c013d2fef44c8062bc6",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -3924,6 +3924,16 @@
         {
           "service_months_min": 36,
           "annual_days": "32"
+        },
+        {
+          "service_months_min": 0,
+          "annual_days": "45",
+          "role": "radiation_recovery"
+        },
+        {
+          "service_months_min": 36,
+          "annual_days": "47",
+          "role": "radiation_recovery"
         }
       ],
       "provenance": {
@@ -3959,6 +3969,16 @@
             {
               "service_months_min": 36,
               "annual_days": "28"
+            },
+            {
+              "service_months_min": 0,
+              "annual_days": "41",
+              "role": "radiation_recovery"
+            },
+            {
+              "service_months_min": 36,
+              "annual_days": "43",
+              "role": "radiation_recovery"
             }
           ],
           "provenance": {
@@ -4007,7 +4027,8 @@
           },
           "transformation": "Monthly proportional accrual for fixed-term staff under 2024 art. 142 c. 1(a), with earlier public service counted for the three-year ceiling."
         }
-      }
+      },
+      "vertical_week_prorated": true
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",

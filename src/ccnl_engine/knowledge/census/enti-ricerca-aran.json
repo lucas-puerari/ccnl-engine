@@ -99,9 +99,9 @@
       "discriminant": "probation_exit",
       "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/ccnl_engine/leave/settlement/decision.py",
       "calculation": "annual_leave",
-      "state": "unverified",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Accrual exists; verify the probation termination settlement and legal restrictions in an exact CCNL test."
+      "remediation": "Art. 4 c. 9 p. 29: about EUR 180.84/month for a VI five-day new hire; no sourced termination leave pay basis or probation exit eligibility under art. 125."
     },
     {
       "id": "annual_leave_radiation_recovery",
@@ -112,11 +112,16 @@
         "section": "Art. 6, comma 16"
       },
       "discriminant": "radiation_recovery",
-      "rule": "ccnl/enti-ricerca-aran:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Grant 15 extra non-fractionable days to radiation-eligible workers; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_radiation_recovery_entitlement[5-0-41]",
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_radiation_recovery_entitlement[5-36-43]",
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_radiation_recovery_entitlement[6-0-45]",
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_radiation_recovery_entitlement[6-36-47]"
+      ],
+      "remediation": "Art. 6 c. 16, 2002 p. 32: \"ulteriori quindici giorni di ferie, non frazionabili\"; the radiation_recovery role earns 41/43 or 45/47 annual days; caller schedules the block."
     },
     {
       "id": "annual_leave_sickness_preserves",
@@ -146,9 +151,16 @@
       "discriminant": "standard_five_six_days",
       "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/ccnl_engine/leave/services.py",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle has 32 days from month 36, but lacks the five-day 28-day conversion and cites the school agreement; add research-CCNL 32/28 tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[5-0-26]",
+        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[5-35-26]",
+        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[5-36-28]",
+        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[6-0-30]",
+        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[6-35-30]",
+        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[6-36-32]"
+      ],
+      "remediation": "Art. 6 cc. 2-5, 2002 p. 30: \"32 giorni lavorativi\" and \"ridotti, rispettivamente, a 28 e 26\"; 30/32 six-day and 26/28 five-day leave accrues by seniority."
     },
     {
       "id": "annual_leave_vertical_part_time",
@@ -159,11 +171,13 @@
         "section": "Art. 19, comma 10"
       },
       "discriminant": "vertical_part_time",
-      "rule": "ccnl/enti-ricerca-aran:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.vertical_week_prorated",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Scale leave days for vertical part-time, horizontal leave days unchanged but pay prorated; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_vertical_week_prorates_days_not_horizontal_hours"
+      ],
+      "remediation": "Art. 19 c. 10, 2006 p. 61: \"proporzionato alle giornate di lavoro prestate nell’anno\"; three of five workdays accrue 1.4 days monthly, horizontal retains 28/12."
     },
     {
       "id": "back_pay_criminal_acquittal",
@@ -178,7 +192,7 @@
       "calculation": "back_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement acquittal salary reconciliation excluding presence-based payments and overtime; test."
+      "remediation": "Art. 27 c. 8 p. 40: EUR 1085.07/month at VI base 2026 after 50% allowance; no acquittal reconciliation excluding presence pay and sanctions."
     },
     {
       "id": "back_pay_reinstatement",
@@ -193,7 +207,7 @@
       "calculation": "back_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement back pay following reinstatement on acquittal, excluding presence-linked pay and overtime; test."
+      "remediation": "Art. 28 c. 4 p. 41: up to EUR 2170.13/month VI base 2026; no reinstatement retro-pay reconciliation net of earlier suspension and presence pay."
     },
     {
       "id": "base_salary_enea_historical_2009",
@@ -251,9 +265,9 @@
       "discriminant": "historical_2022",
       "rule": "ccnl/enti-ricerca-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Verify carried-forward 2022 amounts against annex and 2026 base; test."
+      "remediation": "Art. 145 p. 173: \"sono stati rideterminati\"; its table was replaced by 2022-2024 art. 25, Tabelle C3/C4 from 1 January 2024, before 1 January 2026."
     },
     {
       "id": "base_salary_increases_historical_2009",
@@ -281,9 +295,20 @@
       "discriminant": "levels_iv_viii",
       "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels.base_salary.periods",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare every level and date against C3; collect exact test node. Add a collected exact-CCNL test comparing the complete 2026–2027 text matrix."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-IV-31148.85-31646.97]",
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-V-28301.78-28754.30]",
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-VI-26041.51-26457.91]",
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-VII-23853.54-24234.90]",
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-VIII-22563.12-22923.96]",
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-IV-31148.85-31646.97]",
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-V-28301.78-28754.30]",
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-VI-26041.51-26457.91]",
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-VII-23853.54-24234.90]",
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-VIII-22563.12-22923.96]"
+      ],
+      "remediation": "Art. 12 p. 9, C3 p. 24: \"Nuova retribuzione tabellare annua\"; all five levels in 2026 and 2027 pay annual table divided by 12."
     },
     {
       "id": "base_salary_research",
@@ -294,11 +319,22 @@
         "section": "Art. 12"
       },
       "discriminant": "research",
-      "rule": "ccnl/enti-ricerca-aran:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels.base_salary.periods",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 12."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-IV-31148.85-31646.97]",
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-V-28301.78-28754.30]",
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-VI-26041.51-26457.91]",
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-VII-23853.54-24234.90]",
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-VIII-22563.12-22923.96]",
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-IV-31148.85-31646.97]",
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-V-28301.78-28754.30]",
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-VI-26041.51-26457.91]",
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-VII-23853.54-24234.90]",
+        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-VIII-22563.12-22923.96]"
+      ],
+      "remediation": "Art. 12 p. 9, C3 p. 24: \"con le decorrenze ivi stabilite\"; monthly base at levels IV-VIII follows each 2026 and 2027 annual table divided by 12."
     },
     {
       "id": "base_salary_research_2024",
@@ -311,9 +347,9 @@
       "discriminant": "research_2024",
       "rule": "ccnl/enti-ricerca-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 25."
+      "remediation": "Art. 25 p. 36: \"con decorrenza dall’1/1/2024\"; 2024 C3/C4 replaced by art. 12 Tabelle C3/C4 effective 1 January 2025, before 1 January 2026."
     },
     {
       "id": "base_salary_researcher_historical_1999",
