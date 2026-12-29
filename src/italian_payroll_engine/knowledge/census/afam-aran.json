@@ -954,11 +954,14 @@
         "section": "Art. 13"
       },
       "discriminant": "fixed_term_first_month_full_next_two_half",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules.sickness_rules (fixed-term override missing)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules.sickness_rules_by_role.academic_year_or_didactic_appointment",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 13(3)-(4), pp. 12-13: EUR 849.26/month at 50% is at stake; sick pay must restart each academic year, unlike rolling term bands."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_paid_month_boundaries[30-50]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_academic_year_restarts_paid_month"
+      ],
+      "remediation": "Art. 13(3)-(4), pp. 12-13: fixed-term academic or didactic appointment, first 30 sick days at 100%, next 60 at 50%, restarting each November; caller supplies the eligible role."
     },
     {
       "id": "sickness_permanent_9_3_6_month_tiers",

@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 63 su 70 |
+| **Clausole con risposta** | 64 su 70 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -84,13 +84,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi personali e familiari | Art. 102(1),(3)-(4) | non cambia la busta paga |
     | Permessi personali e familiari | Art. 168 | non cambia la busta paga |
 
-??? note "Malattia e infortunio: 6 clausole, 5 calcolate"
+??? note "Malattia e infortunio: 6 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 15 | calcolata |
     | Malattia | Art. 11 | calcolata |
     | Malattia | Art. 11(9) | calcolata |
-    | Malattia | Art. 13 | non ancora calcolata |
+    | Malattia | Art. 13 | calcolata |
     | Malattia | Art. 167 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Permessi per visite mediche | Art. 170 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
 
