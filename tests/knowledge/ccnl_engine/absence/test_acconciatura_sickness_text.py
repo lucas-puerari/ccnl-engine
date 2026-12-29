@@ -95,7 +95,6 @@ def test_the_illness_of_an_apprentice() -> None:
 
     Three waiting days 159.28; four days of INPS 106.19; the firm 212.38 - 106.19 /
     0.9391 = 99.30 (1 - 0.0584 INPS - 0.0025 FSBA).
-    The four INPS days are 106.19; 212.38 - 106.19 / 0.9391 = 99.30.
     """
     found = _items(
         _ill(

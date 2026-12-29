@@ -6,7 +6,7 @@ import pytest
 
 from ccnl_engine.fund.solidarity.models import SolidarityFund, SolidarityTier
 from ccnl_engine.fund.solidarity.services import owed_rates
-from ccnl_engine.inputs import FixedTerm, Permanent, WorkerCategory
+from ccnl_engine.inputs import Apprentice, FixedTerm, Permanent, WorkerCategory
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
 
 _PROVENANCE = RuleProvenance(status=ProvenanceStatus.ASSUMED)
@@ -79,6 +79,17 @@ _PROVENANCE = RuleProvenance(status=ProvenanceStatus.ASSUMED)
         ),
         (
             SolidarityFund(
+                code="apprentice",
+                provenance=_PROVENANCE,
+                employee_rate=Decimal("0.0025"),
+                employer_rate=Decimal("0.0075"),
+            ),
+            Apprentice(months_elapsed=0),
+            WorkerCategory.OPERAIO,
+            (Decimal("0.0025"), Decimal("0.0075")),
+        ),
+        (
+            SolidarityFund(
                 code="permanent",
                 provenance=_PROVENANCE,
                 employee_rate=Decimal("0.0015"),
@@ -92,7 +103,7 @@ _PROVENANCE = RuleProvenance(status=ProvenanceStatus.ASSUMED)
 )
 def test_owed_rates_respect_coverage(
     fund: SolidarityFund | None,
-    contract: FixedTerm | Permanent,
+    contract: FixedTerm | Permanent | Apprentice,
     category: WorkerCategory,
     expected: tuple[Decimal, Decimal] | None,
 ) -> None:
