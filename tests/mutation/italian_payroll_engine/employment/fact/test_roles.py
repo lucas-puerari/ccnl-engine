@@ -224,7 +224,7 @@ def test_fixed_term_appointment_missing_start_and_known_start() -> None:
     assert issue is not None
     assert (issue.code, issue.fact, issue.status.value) == (
         "fixed_term_allowance_start_unknown",
-        "started_on",
+        None,
         "provisional",
     )
     assert "EmploymentPeriod.started_on" in issue.message

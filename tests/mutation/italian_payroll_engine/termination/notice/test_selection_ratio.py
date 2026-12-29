@@ -24,7 +24,7 @@ from tests.mutation.italian_payroll_engine.termination.notice.test_worker import
             None,
             date(2026, 12, 31),
             "notice_contract_start_unknown",
-            "started_on",
+            None,
             "EmploymentPeriod.started_on",
         ),
         (
@@ -44,7 +44,7 @@ from tests.mutation.italian_payroll_engine.termination.notice.test_worker import
     ],
 )
 def test_fixed_term_date_questions(
-    start: date | None, end: date | None, code: str, fact: str, text: str
+    start: date | None, end: date | None, code: str, fact: str | None, text: str
 ) -> None:
     """University 2024 art. 105 c. 4 pp. 125-126: unknown dates never create a debt."""
     ccnl = load_ccnl("universita-aran")

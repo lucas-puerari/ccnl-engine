@@ -151,8 +151,8 @@ def _limited_start_issue(
             "the allowance is withheld meanwhile"
         ),
         status=CalculationStatus.PROVISIONAL,
+        cause=IssueCause.CONDITION,
         source=limit.provenance.location,
-        fact="started_on",
     )
 
 
