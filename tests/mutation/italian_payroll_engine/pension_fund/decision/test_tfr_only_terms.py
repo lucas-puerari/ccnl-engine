@@ -53,6 +53,7 @@ def test_tfr_only_has_no_employer_or_fixed_contribution() -> None:
                 employment_period=None,
                 seniority=None,
                 erc_amount=None,
+                contribution_history=None,
             ),
             contract=SimpleNamespace(
                 ccnl=ccnl,

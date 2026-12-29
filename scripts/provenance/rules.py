@@ -515,6 +515,7 @@ _FUND_SERIES = (
     "employee_min_rate",
     "apprentice_rate",
     "young_member_rate",
+    "pre_1996_rate",
     "universal_rate",
     "erc_holder_rate",
     "enrolled_monthly",

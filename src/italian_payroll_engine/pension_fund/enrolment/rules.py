@@ -5,6 +5,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.contribution.ceiling.inputs import (
+    CONTRIBUTORY_COHORT_START,
+)
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.pension_fund.inputs import PENSION_FEATURE
 
@@ -114,16 +117,23 @@ def employer_series(
     *,
     apprentice: bool,
     erc: Decimal | None,
+    first_enrolled_on: date | None = None,
 ) -> TimeSeries:
     """Return the employer rate series of the enrolment, the special first.
 
     Returns:
-        The support-contract, apprentice, young member, ERC holder or tier
-        rate that applies, else the ordinary rate of the fund.
+        The support-contract, apprentice, young member, pre-1996, ERC holder
+        or tier rate that applies, else the ordinary rate of the fund.
     """
     support = fund.support_contract_rate if enrolment.support_contract else None
     apart = support or (fund.apprentice_rate if apprentice else None)
     young = fund.young_member_rate if enrolment.young_member else None
+    insured_before = (
+        fund.pre_1996_rate
+        if first_enrolled_on is not None
+        and first_enrolled_on < CONTRIBUTORY_COHORT_START
+        else None
+    )
     holder = fund.erc_holder_rate if erc else None
     tiers = [
         t
@@ -131,7 +141,7 @@ def employer_series(
         if enrolment.employee_rate >= t.employee_from
     ]
     tier = max(tiers, key=lambda t: t.employee_from).rate if tiers else None
-    return apart or young or holder or tier or fund.rate
+    return apart or young or insured_before or holder or tier or fund.rate
 
 
 def checked_minimum(

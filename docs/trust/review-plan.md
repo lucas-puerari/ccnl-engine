@@ -10,7 +10,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 |---|---:|---:|---:|---:|---:|---:|---|
 | terziario | 45 | 7 956 610 | 0 | 697 | 2981 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
 | pubblica-amministrazione | 14 | 7 809 255 | 0 | 352 | 424 | 0 | `funzioni-centrali-aran` |
-| industria | 47 | 5 358 485 | 0 | 1262 | 4810 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
+| industria | 47 | 5 358 485 | 0 | 1262 | 4813 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 2 413 392 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 280 694 | 0 | 126 | 822 | 1 | `metalmeccanico-artigianato` |
 | edilizia | 4 | 892 391 | 0 | 53 | 379 | 0 | `edilizia-ance` |
@@ -115,7 +115,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | [`trasporto-aereo-assaeroporti`](../contracts/trasporto-aereo-assaeroporti.md) | 46 026 | draft | 0 | 39 | 67 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`panificazione-assipan`](../contracts/panificazione-assipan.md) | 43 149 | draft | 0 | 16 | 39 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`calzaturiero-assocalzaturifici`](../contracts/calzaturiero-assocalzaturifici.md) | 42 620 | draft | 0 | 2 | 53 | aggregatore | nessuno | nessuno |
-| [`energia-petrolio-confindustria`](../contracts/energia-petrolio-confindustria.md) | 36 172 | draft | 0 | 34 | 154 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`energia-petrolio-confindustria`](../contracts/energia-petrolio-confindustria.md) | 36 172 | draft | 0 | 34 | 157 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`metalmeccanico-confimi-pmi`](../contracts/metalmeccanico-confimi-pmi.md) | 34 141 | draft | 0 | 22 | 49 | aggregatore | nessuno | nessuno |
 | [`alimentari-pmi-unionalimentari`](../contracts/alimentari-pmi-unionalimentari.md) | 31 744 | draft | 0 | 43 | 273 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`pelli-cuoio-industria-assopellettieri`](../contracts/pelli-cuoio-industria-assopellettieri.md) | 29 482 | draft | 0 | 2 | 50 | parte firmataria o fonte ufficiale | nessuno | nessuno |

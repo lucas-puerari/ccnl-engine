@@ -10,7 +10,7 @@ I test e i controlli di rilascio verificano che il motore applichi le regole mod
 
 ## Correttezza delle fonti { #layer-2-source-correctness }
 
-Le regole modellate corrispondono alle fonti autorevoli correnti: anche una tabella vecchia applicata senza errori resta scorretta rispetto alle fonti. Solo gli insiemi di regole CCNL hanno uno [stato di verifica](#the-three-levels). Fisco, INPS e addizionali dichiarano la [provenienza](provenance.md) per singola regola. Il bundle contiene <!-- trust:readiness-ai -->38<!-- /trust:readiness-ai --> CCNL verificati dall'AI, <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> da una persona e <!-- trust:rules-verified -->11166<!-- /trust:rules-verified --> regole pagabili verificate. In `simulation` il livello è visibile ma non vincolante; in `operational` una bozza impedisce la pagabilità.
+Le regole modellate corrispondono alle fonti autorevoli correnti: anche una tabella vecchia applicata senza errori resta scorretta rispetto alle fonti. Solo gli insiemi di regole CCNL hanno uno [stato di verifica](#the-three-levels). Fisco, INPS e addizionali dichiarano la [provenienza](provenance.md) per singola regola. Il bundle contiene <!-- trust:readiness-ai -->38<!-- /trust:readiness-ai --> CCNL verificati dall'AI, <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> da una persona e <!-- trust:rules-verified -->11169<!-- /trust:rules-verified --> regole pagabili verificate. In `simulation` il livello è visibile ma non vincolante; in `operational` una bozza impedisce la pagabilità.
 
 ---
 

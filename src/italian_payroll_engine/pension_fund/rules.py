@@ -78,6 +78,8 @@ class PensionFundTerms:
             on the contractual minimum.
         young_member_unknown: Whether the fund has a young member rate the
             enrolment does not state: the base rate is used.
+        pre_1996_unknown: The same for a worker first insured before 1996,
+            whose first enrolment the employment does not state.
         support_contract_unknown: The same for a sostegno all'occupazione.
         erc_unknown: Whether the fund has an ERC holder rate and the
             employment does not state the ERC: the base rate is used.
@@ -104,6 +106,7 @@ class PensionFundTerms:
     tfr_notional: bool = False
     minimum_base: Decimal = _ZERO
     young_member_unknown: bool = False
+    pre_1996_unknown: bool = False
     support_contract_unknown: bool = False
     erc_unknown: bool = False
     conventional_base: Decimal | None = None
@@ -164,12 +167,14 @@ def resolve_terms(
     minimum_base: Decimal = _ZERO,
     erc_amount: Decimal | None = None,
     level_code: str | None = None,
+    first_enrolled_on: date | None = None,
 ) -> PensionFundTerms:
     """Return the rates of the enrolment on ``day``.
 
     A sostegno all'occupazione contract stated by the enrolment pays its
     rate; an apprentice, the apprentice rate of the fund when it sets one; a
-    young member stated by the enrolment, the young member rate; a holder
+    young member stated by the enrolment, the young member rate; a worker
+    first insured before 1996, the rate the fund sets for them; a holder
     of the ERC (``erc_amount`` above zero), the ERC holder rate; an employee
     rate that reaches a tier, the employer rate of the highest such tier.
 
@@ -185,7 +190,14 @@ def resolve_terms(
     fund = fund_of(ccnl, enrolment.fund_code)
     check_category(fund, category)
     employer = in_force(
-        employer_series(fund, enrolment, apprentice=apprentice, erc=erc_amount), day
+        employer_series(
+            fund,
+            enrolment,
+            apprentice=apprentice,
+            erc=erc_amount,
+            first_enrolled_on=first_enrolled_on,
+        ),
+        day,
     )
     if employer is None:
         msg = f"pension fund {fund.code} has no employer rate on {day}"
@@ -208,6 +220,7 @@ def resolve_terms(
         minimum_base=minimum_base,
         young_member_unknown=fund.young_member_rate is not None
         and enrolment.young_member is None,
+        pre_1996_unknown=fund.pre_1996_rate is not None and first_enrolled_on is None,
         support_contract_unknown=fund.support_contract_rate is not None
         and enrolment.support_contract is None,
         erc_unknown=fund.erc_holder_rate is not None and erc_amount is None,

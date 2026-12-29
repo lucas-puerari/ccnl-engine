@@ -91,6 +91,7 @@ def pension_terms(ctx: RunContext, event_pay: Decimal) -> PensionFundTerms | Non
     if not isinstance(enrolment, PensionFundEnrolment):
         return None
     contract = ctx.contract
+    history = ctx.request.contribution_history
     check_tfr_only(contract.ccnl, enrolment)
     terms = resolve_terms(
         contract.ccnl,
@@ -102,6 +103,7 @@ def pension_terms(ctx: RunContext, event_pay: Decimal) -> PensionFundTerms | Non
         minimum_base=ctx.chain.base,
         erc_amount=erc_of(ctx),
         level_code=ctx.request.level_code,
+        first_enrolled_on=None if history is None else history.first_enrolled_on,
     )
     extra = minimum_extra(ctx.chain, terms.fund)
     terms = replace(terms, minimum_base=terms.minimum_base + extra)
@@ -118,6 +120,7 @@ def pension_terms(ctx: RunContext, event_pay: Decimal) -> PensionFundTerms | Non
         employer_rate=_ZERO,
         enrolled_monthly=_ZERO,
         young_member_unknown=False,
+        pre_1996_unknown=False,
         erc_unknown=False,
     )
 
