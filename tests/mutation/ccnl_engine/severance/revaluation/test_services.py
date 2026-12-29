@@ -69,14 +69,19 @@ def _bundled_rules() -> TfrRevaluationRules:
     return rules
 
 
-def _with_december(december: str, **update: object) -> _Repository:
+def _with_december(december: str, *, months: int = 12, **update: object) -> _Repository:
     """Return the bundled 2026 rules with a hypothetical December index.
+
+    ``months`` keeps the indexes of the first months alone.
 
     Returns:
         A repository serving them, with ``update`` applied to the rules.
     """
     rules = _bundled_rules()
-    index = rules.price_index.model_copy(update={"december": Decimal(december)})
+    index = rules.price_index
+    index = index.model_copy(
+        update={"december": Decimal(december), "monthly": index.monthly[:months]}
+    )
     return _Repository(rules.model_copy(update={"price_index": index, **update}))
 
 
@@ -263,9 +268,18 @@ def test_fund_of_the_year_not_stated_is_a_missing_fact(
         (5, RunKind.REGULAR, date(2026, 5, 20), 5, "266.15"),
         (5, RunKind.TERMINATION, date(2026, 5, 20), 5, "266.15"),
         (10, RunKind.TERMINATION, date(2026, 10, 10), 9, "428.56"),
+        (11, RunKind.TERMINATION, date(2026, 11, 10), 10, "523.49"),
+        (11, RunKind.TERMINATION, date(2026, 11, 30), 11, "513.51"),
         (1, RunKind.TERMINATION, date(2026, 1, 14), 0, "0.00"),
     ],
-    ids=["regular_last_month", "termination_run", "early_october", "early_january"],
+    ids=[
+        "regular_last_month",
+        "termination_run",
+        "early_october",
+        "early_november",
+        "end_of_november",
+        "early_january",
+    ],
 )
 def test_termination_before_year_end_revalues_a_fraction(
     month: int, kind: RunKind, ended_on: date, months: int, amount: str
@@ -277,7 +291,10 @@ def test_termination_before_year_end_revalues_a_fraction(
     0.00625 + 0.02036543 = 0.02661543, the ISTAT coefficient for May;
     10,000.00 x 0.02661543 = 266.15.  Out on 10 October: nine months, the
     September index 104.3: 0.01125 + 0.75 x 0.04214156 = 0.04285617,
-    428.56.  Out on 14 January: no month, nothing to revalue.
+    428.56.  Out on 10 November: ten months, the October index 105.4:
+    0.0125 + 0.75 x 0.05313251 = 0.05234938, 523.49.  Out on 30 November:
+    eleven months, the November index 105.1: 0.01375 + 0.75 x 0.05013498
+    = 0.05135123, 513.51.  Out on 14 January: no month, nothing to revalue.
     """
     period = EmploymentPeriod(date(2020, 1, 1), ended_on)
     decision = _decision(

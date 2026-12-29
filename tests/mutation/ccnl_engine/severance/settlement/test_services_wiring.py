@@ -173,9 +173,11 @@ def test_chimica_d1_terminated_in_october_2026_against_a_hand_oracle() -> None:
     68 hours, 783.70, and of 40, 461.00; out of the TFR pay (art. 42) but in
     the INPS base, 4,437.14 + 3,088.71 = 7,526 x 0.50% = 37.63, so 291.05.
     Quotas of 2026 = 6 x 163.03 + 3 x 167.18 + 291.05 =
-    1,770.77; TFR paid = 4,384.62 + 1,770.77 = 6,155.39, without the
-    revaluation of 2026 (art. 2120 c. 5), which needs the October 2026 FOI
-    index, not published on 2026-10-19.  Taxable = 6,155.39 - 41.17 =
+    1,770.77, so 4,384.62 + 1,770.77 = 6,155.39.  The fund is revalued for
+    ten months (art. 2120 c. 5) on the October 2026 FOI index: 0.015 x 10 /
+    12 + 0.75 x (105.4 x 1.214 / 121.5 - 1) = 0.05234938, 229.53, less the
+    17% tax of 39.02: 190.51, outside the taxable; TFR paid = 6,345.90.
+    Taxable = 6,155.39 - 41.17 =
     6,114.22; 34 months of service; reference income = 6,114.22 x 12 /
     (34 / 12) = 25,895.52, all in the 23% bracket, so the average rate is
     23% and the tax 6,114.22 x 23% = 1,406.27, less the 52.05 of D.M. 20
@@ -206,8 +208,13 @@ def test_chimica_d1_terminated_in_october_2026_against_a_hand_oracle() -> None:
     quotas = 6 * _quota(first) + 3 * _quota(july)
     quotas += _money(october / Decimal("13.5"))
     quotas -= _money(_euro(october + leave) * Decimal("0.005"))
-    payout = fund.amount + quotas
-    taxable = payout - Decimal("41.17")
+    index = Decimal("105.4") * Decimal("1.214") / Decimal("121.5")
+    revaluation = _money(
+        fund.amount * (Decimal("0.0125") + Decimal("0.75") * (index - 1))
+    )
+    revaluation -= _money(revaluation * Decimal("0.17"))
+    payout = fund.amount + quotas + revaluation
+    taxable = fund.amount + quotas - Decimal("41.17")
     reference = taxable * 12 / (Decimal(34) / 12)
     rate = _irpef_2026(reference) / reference
     tax = _money(taxable * rate) - Decimal("52.05")
@@ -219,12 +226,12 @@ def test_chimica_d1_terminated_in_october_2026_against_a_hand_oracle() -> None:
 
     assert (quotas, payout, tax) == (
         Decimal("1770.77"),
-        Decimal("6155.39"),
+        Decimal("6345.90"),
         Decimal("1354.22"),
     )
     assert (due.status, due.reason_code, due.amount) == (
-        CalculationStatus.INCOMPLETE,
-        "revaluation_pending",
+        CalculationStatus.FINAL,
+        "tfr_due",
         payout,
     )
     assert (separate.status, separate.reason_code, separate.amount) == (
@@ -238,7 +245,7 @@ def test_chimica_d1_terminated_in_october_2026_against_a_hand_oracle() -> None:
     assert separate.inputs["average_rate"] == rate
     assert _ledger(result, AccountKind.TFR_SETTLEMENT) == payout
     assert _ledger(result, AccountKind.SEPARATE_TAX) == tax
-    assert "tfr_settlement_revaluation_pending" in _codes(result)
+    assert "tfr_settlement_revaluation_pending" not in _codes(result)
 
 
 def test_a_reference_income_above_the_first_bracket_takes_its_average_rate() -> None:
