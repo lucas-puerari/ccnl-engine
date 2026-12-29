@@ -214,17 +214,21 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
           SHARD: ${{ matrix.shard }}
+          INDEX: ${{ strategy.job-index }}
         run: |
           META=$(uv run python scripts/quality/mutation/check.py \
             --changed-since "origin/$BASE_REF" --shard "$SHARD" --print-meta)
           mkdir shard
           cp --parents $META shard/
+          # The folder of the shard is in the artifact: one artifact alone is
+          # extracted without a folder of its own.
+          mv shard/mutants "shard/$INDEX"
 
       - name: Upload the results of the shard
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
         with:
           name: mutation-diff-shard-${{ strategy.job-index }}
-          path: shard/mutants/
+          path: shard/
           retention-days: 7
 
   # It runs whatever the shards did, so a shard that failed is a red check
@@ -268,6 +272,7 @@ jobs:
         with:
           pattern: mutation-diff-shard-*
           path: shards
+          merge-multiple: true
 
       - name: Check their mutation score (minimum 93%)
         if: needs.mutation-diff-select.outputs.shards != '[]'
