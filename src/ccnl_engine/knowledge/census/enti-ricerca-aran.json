@@ -1245,7 +1245,7 @@
       "calculation": "radiation_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Resolve referenced radiation allowance rates and eligibility in DPR 171/1991; test."
+      "remediation": "2002 art. 47, collection p. 88: DPR 171/1991 art. 26 rates not in supplied texts; EUR/month unreadable; statutory rate and eligibility missing."
     },
     {
       "id": "rehabilitation_leave_recovery",
@@ -1256,11 +1256,11 @@
         "section": "Art. 18 bis, comma 1"
       },
       "discriminant": "recovery",
-      "rule": "ccnl/enti-ricerca-aran:rehabilitation_leave",
+      "rule": "engine: monthly salary unchanged on paid hourly permit",
       "calculation": "rehabilitation_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Grant paid rehabilitation up to two hours/day; apply sickness pay staging if applicable; test."
+      "remediation": "2002 art. 18 bis(1)(b), collection p. 75: \"permessi giornalieri orari retribuiti\" up to two hours; nothing additional is owed by payroll."
     },
     {
       "id": "research_leave_foreign_institution",
@@ -1271,11 +1271,13 @@
         "section": "Art. 139, comma 1"
       },
       "discriminant": "foreign_institution",
-      "rule": "ccnl/enti-ricerca-aran:research_leave",
+      "rule": "engine: fixed monthly salary when employer confirms host below threshold",
       "calculation": "research_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Preserve fixed salary if host pays below 75% of mission lump sum for research leave up to 5 years per 10; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_remaining_clauses_text.py::test_research_leave_below_host_threshold_keeps_fixed_pay"
+      ],
+      "remediation": "2024 art. 139(1) p. 163: \"mantiene la retribuzione fissa mensile\" below 75% of mission; ordinary monthly tabellare is retained."
     },
     {
       "id": "researcher_allowance_special",
@@ -1286,11 +1288,13 @@
         "section": "Art. 9"
       },
       "discriminant": "special",
-      "rule": "no computing bundle path; unsigned ARAN compilation reference only",
+      "rule": "engine: Employment.individual_elements for decentralized award",
       "calculation": "researcher_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Confirm surviving signed provision and entity-specific measure; implement eligible researcher responsibility pay and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_remaining_clauses_text.py::test_special_researcher_duty_paid_as_locally_awarded_element"
+      ],
+      "remediation": "2002 art. 9, collection p. 109: \"criteri ... contrattazione decentrata\"; caller supplies local monthly award on 13 months."
     },
     {
       "id": "researcher_ivp_historical_2009",
@@ -1301,11 +1305,13 @@
         "section": "Art. 15; Tabelle N e G"
       },
       "discriminant": "historical_2009",
-      "rule": "no computing bundle path; unsigned ARAN compilation reference only",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels.fixed_allowances",
       "calculation": "researcher_ivp",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Verify the signed 2009 IVP clause and survival of the 119.30/99.16/85.22 monthly x13 rates and later additions; implement any preserved entitlement and test exact CCNL, without conflating IVP with the 2027 valorization allowance."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_remaining_clauses_text.py::test_historical_researcher_ivp_survives_in_2026"
+      ],
+      "remediation": "2002 art. 8 table N, collection p. 111: \"indennità professionale mensile\" x13; historical IVP and later increases are in IND_VALORIZZAZIONE."
     },
     {
       "id": "researcher_progression_accelerated",
@@ -1316,11 +1322,11 @@
         "section": "Art. 16 / Art. 8"
       },
       "discriminant": "accelerated",
-      "rule": "no computing bundle path; unsigned ARAN compilation reference only",
+      "rule": "ccnl/enti-ricerca-aran:researcher_progression",
       "calculation": "researcher_progression",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Confirm continued application with signed 2009 source; implement researcher accelerated progression and exact CCNL tests."
+      "remediation": "2006 art. 8, collection p. 111: EUR 229.04/month at III 2026 first band transition; employer-approved accelerated band selection missing."
     },
     {
       "id": "responsibility_allowance_local",
@@ -1331,11 +1337,13 @@
         "section": "Art. 10"
       },
       "discriminant": "local",
-      "rule": "no computing bundle path; unsigned ARAN compilation reference only",
+      "rule": "engine: Employment.individual_elements for local responsibility",
       "calculation": "responsibility_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Verify signed source and employer-specific allowance value; implement eligible positions and exact CCNL tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_remaining_clauses_text.py::test_responsibility_award_is_employer_stated_for_twelve_months"
+      ],
+      "remediation": "2006 art. 10, collection p. 103: \"contrattazione integrativa nazionale di Ente\" defines the 12-month allowance; caller supplies amount."
     },
     {
       "id": "seniority_fixed_term_prior_service",
@@ -1346,11 +1354,13 @@
         "section": "Art. 142, comma 7"
       },
       "discriminant": "fixed_term_prior_service",
-      "rule": "ccnl/enti-ricerca-aran:seniority",
+      "rule": "engine: Employment.seniority recognised from earlier same-entity service",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Count earlier same-entity fixed-term service towards contractual seniority; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_remaining_clauses_text.py::test_prior_same_body_fixed_term_service_counts"
+      ],
+      "remediation": "2024 art. 142(7) p. 169: \"periodi di lavoro con contratto a tempo determinato\" count; recognised earlier service selects the C4 band."
     },
     {
       "id": "seniority_iv_ix_progression",
@@ -1361,11 +1371,13 @@
         "section": "Art. 53, commi 1-2"
       },
       "discriminant": "iv_ix_progression",
-      "rule": "ccnl/enti-ricerca-aran:seniority",
+      "rule": "engine: Employment.individual_elements for awarded local position",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Verify residual level IV–VIII progression criteria and amounts against later reclassification; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_remaining_clauses_text.py::test_awarded_iv_progression_differential"
+      ],
+      "remediation": "2002 art. 53, collection pp. 41-42: \"procedure selettive\" determine positions; body records awarded differential as personal pay."
     },
     {
       "id": "seniority_preserved_ria",
@@ -1376,11 +1388,13 @@
         "section": "Art. 38, comma 1(A)(2)"
       },
       "discriminant": "preserved_ria",
-      "rule": "ccnl/enti-ricerca-aran:seniority",
+      "rule": "engine: Employment.individual_elements non-absorbable RIA",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Preserve individual pre-1996 RIA and applicable historical additions for eligible cohort; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_remaining_clauses_text.py::test_preserved_ria_is_personal_fixed_pay"
+      ],
+      "remediation": "1996 art. 38(1)(A)(2), collection p. 89: \"retribuzione individuale di anzianità\" matured before 1996 stays in fixed pay."
     },
     {
       "id": "shift_premium_holiday_fifty",

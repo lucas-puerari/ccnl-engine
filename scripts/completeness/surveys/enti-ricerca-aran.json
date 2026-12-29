@@ -744,6 +744,17 @@
       ]
     },
     {
+      "id": "researcher_ivp",
+      "variant": "historical_2009",
+      "clause": "Art. 14, comma 2",
+      "text": 0,
+      "page": 10,
+      "quote": "L’indennità di valorizzazione professionale di cui all’art. 8, comma 2, del CCNL",
+      "requirement_ids": [
+        "researcher_ivp_historical_2009"
+      ]
+    },
+    {
       "id": "seniority",
       "variant": "fixed_term_prior_service",
       "clause": "Art. 142, comma 7",
