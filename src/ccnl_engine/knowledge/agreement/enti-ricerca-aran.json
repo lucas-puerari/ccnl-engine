@@ -3884,7 +3884,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "e52fcf6ec516e324a901f215d71822c2b5b2bc7f3232e1f341c2213c14cd7067",
+    "source_hash": "290c3b8cf9296929d4b9c204ebda6c09e85d3fcec2febbc1d937bbdcb08ce19a",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -4355,6 +4355,35 @@
       }
     },
     "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ir-2019-2021",
+              "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "published_on": "2024-01-18",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            },
+            "page": "148",
+            "section": "Art. 124 c. 3, reference to art. 18 of CCNL 21 February 2002",
+            "quote": "In caso di infortunio sul lavoro o malattia per causa di servizio si applica l’art. 18 del CCNL 21/02/2002"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-29T14:33:25Z",
+            "verification_status": "unverified",
+            "effective_from": "2024-01-19"
+          },
+          "transformation": "Art. 18 c. 1 of the older research agreement (2017 compilation p. 68) retains the full fixed monthly remuneration of art. 17 c. 9(a) until clinical recovery. The public employer pays the whole wage on the payslip; no separate statutory indemnity is added to it."
+        },
+        "inail_indemnity": false
+      },
       "employer_paid": [
         {
           "leave": "maternity_leave",

@@ -2199,9 +2199,9 @@
       "discriminant": "researcher_negative_20_hours",
       "rule": "no computing bundle path; unsigned ARAN compilation reference only",
       "calculation": "working_time",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement the signed 20-hour negative balance and recovery in the next reference period; add exact CCNL tests."
+      "remediation": "2002 art. 58 c. 5, 2017 collection p. 36: \"Le ore in difetto oltre le 20 vanno recuperate nel successivo periodo di riferimento\"; recovery of time owes no payroll amount."
     },
     {
       "id": "working_time_researcher_quarter_average",
@@ -2216,7 +2216,7 @@
       "calculation": "working_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Track 36h/week averaged quarterly for researchers and technologists; test."
+      "remediation": "EUR 0 fixed monthly; quarterly 36-hour researcher presence average (2002 art. 58 c. 1, 2017 collection p. 35) needs cross-month worked-hours tracking."
     },
     {
       "id": "working_time_shift_35_hours",
@@ -2229,9 +2229,11 @@
       "discriminant": "shift_35_hours",
       "rule": "ccnl/enti-ricerca-aran:working_time",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use 35 weekly hours for approved multi-shift arrangements subject to collective integration; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_ricerca_injury_shift_text.py::test_locally_approved_35_hour_shift_is_full_time"
+      ],
+      "remediation": "2002 art. 48 c. 5, 2017 collection pp. 34-35: \"riduzione d’orario a 35 ore settimanali\"; employer-stated full-time schedule pays EUR 2,170.13."
     },
     {
       "id": "workplace_injury_full_pay",
@@ -2244,9 +2246,11 @@
       "discriminant": "full_pay",
       "rule": "ccnl/enti-ricerca-aran:workplace_injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Full fixed sickness-referenced pay until injury recovery; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_ricerca_injury_shift_text.py::test_injury_keeps_full_fixed_monthly_pay"
+      ],
+      "remediation": "2002 art. 18 c. 1, 2017 collection p. 68: \"spetta l’intera retribuzione\"; four injured days retain EUR 289.35 of fixed pay."
     }
   ]
 }
