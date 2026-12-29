@@ -118,9 +118,11 @@
       "discriminant": "sickness_preserves",
       "rule": "ccnl/enti-ricerca-aran:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Do not reduce leave accrual for sickness and injury; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_ricerca_suspension_sickness_text.py::test_sickness_does_not_reduce_leave_accrual"
+      ],
+      "remediation": "Art. 6 c. 14, p. 32: \"non riducono il periodo di ferie spettanti\"; the sickness month leaves ferie accrual unchanged."
     },
     {
       "id": "annual_leave_standard_five_six_days",
@@ -418,24 +420,28 @@
       "discriminant": "unpaid",
       "rule": "ccnl/enti-ricerca-aran:disciplinary_suspension",
       "calculation": "disciplinary_suspension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sanctioned unpaid suspension according to period imposed, up to 6 months; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_ricerca_suspension_sickness_text.py::test_sanction_withholds_five_days_of_salary"
+      ],
+      "remediation": "Art. 24 c. 1(d-e), pp. 32-33: \"privazione della retribuzione\" for the imposed days; the disciplinary absence deducts the stated daily pay."
     },
     {
       "id": "disciplinary_suspension_withheld_pay",
       "institute": "disciplinary_suspension",
       "variant": "withheld_pay",
       "source": {
-        "document_id": "ccnl-ricerca-1998-2001",
-        "section": "Art. 27, comma 1(d)"
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 24, comma 1(d-e) (supersedes Art. 27)"
       },
       "discriminant": "withheld_pay",
       "rule": "ccnl/enti-ricerca-aran:disciplinary_suspension",
       "calculation": "disciplinary_suspension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Withhold pay during ordered suspension, noting supersession by Art. 25 of 2019–21; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_ricerca_suspension_sickness_text.py::test_sanction_withholds_five_days_of_salary"
+      ],
+      "remediation": "Art. 24 c. 1(d-e), pp. 32-33 supersedes the older art. 27: \"privazione della retribuzione\" is deducted for the sanctioned days."
     },
     {
       "id": "fixed_allowance_ente",
@@ -1095,9 +1101,9 @@
       "discriminant": "paid",
       "rule": "ccnl/enti-ricerca-aran:precautionary_suspension",
       "calculation": "precautionary_suspension",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Preserve full salary during precautionary disciplinary removal (up to 30 days), reconcile any later penalty; test."
+      "remediation": "Art. 26 c. 1, p. 38: \"con conservazione della retribuzione\"; nothing additional is owed by payroll during precautionary removal."
     },
     {
       "id": "project_bonus_external_project",
@@ -1340,7 +1346,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Treat day hospital, approved domiciliary admission, day surgery and preadmission as hospital admission for sickness pay; test."
+      "remediation": "Art. 131 p. 156: up to EUR 2,170.13/month plus productivity; hospital-equivalent dates lack an accessory-pay exception for the first 10 days."
     },
     {
       "id": "sickness_eighteen_month_comporto",
@@ -1353,9 +1359,11 @@
       "discriminant": "eighteen_month_comporto",
       "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.sickness_rules.cumulation.bands; engine: src/ccnl_engine/sickness/services.py",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "540 days are present, but provenance is for school and 3-year aggregation/contract-specific handling are unproven; add exact research-CCNL tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_ricerca_suspension_sickness_text.py::test_eighteen_month_comporto_in_previous_three_years"
+      ],
+      "remediation": "Art. 17 cc. 1, 9, pp. 66-67: \"diciotto mesi\" in the prior three years, paid 270 days full, 90 at 90%, 180 at 50%."
     },
     {
       "id": "sickness_fixed_term_proportional",
@@ -1370,7 +1378,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Calculate term-worker illness/injury paid durations and full pay for under two months; test."
+      "remediation": "Art. 142 c. 1(b), pp. 167-168: up to EUR 2,170.13/month; missing proportional paid-duration cap from prior work and full pay under two months."
     },
     {
       "id": "sickness_medical_visits_hourly_exception",
@@ -1385,7 +1393,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Hourly medical visits exempt from initial 10-day sickness accessory pay deduction; daily visits are not; test."
+      "remediation": "Art. 130 cc. 3(b), 6, p. 154: up to EUR 120/month accessory pay; missing hourly versus daily visit events and first-ten-day accessory deduction."
     },
     {
       "id": "sickness_research_probation",
@@ -1398,9 +1406,11 @@
       "discriminant": "research_probation",
       "rule": "ccnl/enti-ricerca-aran:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 124."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_ricerca_suspension_sickness_text.py::test_sickness_during_research_probation_is_paid_like_other_sickness"
+      ],
+      "remediation": "Art. 124 cc. 3, 5, p. 148: \"stesso trattamento economico\" for sickness during probation, paid at the ordinary sickness rate."
     },
     {
       "id": "sickness_severe_pathology_full",
@@ -1413,9 +1423,12 @@
       "discriminant": "severe_pathology_full",
       "rule": "ccnl/enti-ricerca-aran:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Full pay for severe-pathology treatment/hospital stay outside ordinary sickness count; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_ricerca_suspension_sickness_text.py::test_certified_therapy_keeps_full_pay_outside_comporto",
+        "tests/knowledge/ccnl_engine/sickness/test_ricerca_suspension_sickness_text.py::test_severe_pathology_preserves_caller_supplied_accessory_pay"
+      ],
+      "remediation": "Art. 17 c. 3, p. 66: \"intera retribuzione, ivi compresa quella accessoria\"; certified therapy days outside comporto receive full sickness rate."
     },
     {
       "id": "sickness_staged_pay",
