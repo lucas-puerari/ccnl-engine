@@ -96,7 +96,11 @@ def test_full_time_week_distinguishes_horizontal_and_vertical(
     selected = insured_terms(replace(ctx, request=request))
     ordinary = insured_terms(ctx)
     assert selected == replace(
-        ordinary, pay=selected.pay, week_days=days, vertical=vertical
+        ordinary,
+        pay=selected.pay,
+        week_days=days,
+        vertical=vertical,
+        weekday_hours=pattern.weekday_hours if vertical else None,
     )
     assert selected.pay is not None
     assert selected.pay.extra_months == Decimal(2)

@@ -300,6 +300,9 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "site-based daily allowance has a missing_fact site_presence_days "
         "blocker; zero states no days at the site",
     ),
+    "PeriodFacts.weekly_rest_days": absence_is_fact(
+        "the regular weekly rest day applies to holiday coincidence"
+    ),
     "PeriodFacts.holidays_as_permit": absence_is_fact(
         "no holiday taken as a permit: each is paid"
     ),

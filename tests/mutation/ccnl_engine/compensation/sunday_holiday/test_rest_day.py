@@ -59,7 +59,11 @@ _CENT = Decimal("0.01")
 
 
 def _run(
-    ccnl: tuple[str, str], year: int, month: int, rest: Weekday = Weekday.SUNDAY
+    ccnl: tuple[str, str],
+    year: int,
+    month: int,
+    rest: Weekday = Weekday.SUNDAY,
+    dates: frozenset[date] | None = None,
 ) -> PeriodResult:
     slug, level = ccnl
     return calculate_period(
@@ -74,6 +78,7 @@ def _run(
             events=(),
             sector=EmploymentSector.PRIVATE,
             weekly_rest_day=rest,
+            weekly_rest_days=dates,
         ),
         repo=bundled_repository(),
         resolver=bundled_policies(),
@@ -135,6 +140,34 @@ def test_a_holiday_on_the_rest_day_pays_one_day(
 
     assert _paid(result) == (days, _quota(result))
     assert not _limited(result)
+
+
+def test_rotating_rest_selects_only_the_stated_holiday() -> None:
+    """December 2026 has Friday 25 and Saturday 26: only Friday is rest.
+
+    Monthly pay 1695.69 / 26 = 65.22 rounded to cents: one quota, not two.
+    """
+    friday = frozenset({date(2026, 12, 25), date(2026, 12, 18)})
+    result = _run(_TURISMO, 2026, 12, dates=friday)
+    assert _paid(result) == ("2026-12-25", Decimal("65.22"))
+    saturday = _run(_TURISMO, 2026, 12, dates=frozenset({date(2026, 12, 26)}))
+    assert _paid(saturday) == ("2026-12-26", Decimal("65.22"))
+    other = _run(_TURISMO, 2026, 12, dates=frozenset({date(2026, 12, 18)}))
+    assert _paid(other) is None
+    assert _paid(_run(_TURISMO, 2026, 12, dates=frozenset())) is None
+    assert _paid(_run(_TURISMO, 2026, 12, dates=None)) == _paid(
+        _run(_TURISMO, 2026, 12)
+    )
+
+
+def test_rotating_rest_on_easter_and_fourth_november() -> None:
+    """One of Easter 5 April and Monday 6 April, or 4 November, pays 1/26."""
+    easter = _run(_PULIZIA, 2026, 4, dates=frozenset({date(2026, 4, 5)}))
+    paid = _paid(easter)
+    assert paid is not None
+    assert paid[0] == "2026-04-05"
+    fourth = _run(_TURISMO, 2026, 11, dates=frozenset({date(2026, 11, 4)}))
+    assert _paid(fourth) == ("2026-11-04", _quota(fourth))
 
 
 def test_ognissanti_and_the_first_sunday_are_one_day() -> None:

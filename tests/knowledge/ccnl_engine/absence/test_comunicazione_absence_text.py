@@ -109,13 +109,16 @@ def test_the_eighth_month_of_an_injury(
 
 @pytest.mark.parametrize("category", [_OPERAIO, _IMPIEGATO])
 def test_the_maternity_reaches_the_net_pay(category: WorkerCategory) -> None:
-    """1,808.56 - 1,619.67 / 0.9081 = 24.98 beside the INPS indemnity."""
+    """1,808.56 - 1,619.67 / 0.9056 = 20.06 beside INPS.
+
+    The divisor is 1 - 0.0919 INPS - 0.0025 FSBA (20 employees).
+    """
     leave = MaternityLeaveEvent(date(2026, 3, 1), date(2026, 3, 31), _BASE)
 
     paid = _paid(_run(leave, category=category))
 
     assert paid["inps"] == Decimal("1619.67")
-    assert paid["intg"] == Decimal("24.98")
+    assert paid["intg"] == Decimal("20.06")
 
 
 @pytest.mark.parametrize(

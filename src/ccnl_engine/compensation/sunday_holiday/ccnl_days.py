@@ -56,10 +56,12 @@ def clause_days(
     if clause is None or not codes:
         return []
     year, month = ctx.request.period_id.year, ctx.request.period_id.month
-    paid = {rest_day(ctx, clause)} | ({_SATURDAY} if clause.on_saturday else set())
+    rest = rest_day(ctx, clause)
     days = (day_of(code, year) for code in codes)
     return sorted(
         day
         for day in days
-        if day.month == month and day.weekday() in paid and employed(ctx, day)
+        if day.month == month
+        and (rest.falls_on(day) or (clause.on_saturday and day.weekday() == _SATURDAY))
+        and employed(ctx, day)
     )

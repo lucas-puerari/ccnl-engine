@@ -156,10 +156,11 @@ def test_panificazione_artigianato() -> None:
     """1,883.17 / 26 = 72.430: 3 days 217.29; 5 days 362.15 less the INAIL net.
 
     INAIL's six days: 261.25 x 13 / 12 = 283.02 paid net. That stands for
-    283.02 / 0.9081 = 311.66 gross: 362.15 - 311.66 = 50.49.
+    283.02 / 0.9056 = 312.52 gross: 362.15 - 312.52 = 49.63.
+    Here 0.9056 = 1 - 0.0919 INPS - 0.0025 FSBA (20 employees).
     """
     paid = _injury("panificazione-artigianato-confartigianato")
-    assert paid == ("217.29", "283.02", "50.49", "no")
+    assert paid == ("217.29", "283.02", "49.63", "no")
 
 
 def test_recapito() -> None:

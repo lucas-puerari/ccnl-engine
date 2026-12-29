@@ -4,7 +4,9 @@
 
 ## Chi gestisce il sito
 
-Il sito è curato dal titolare dell'account GitHub [lucas-puerari](https://github.com/lucas-puerari), che pubblica il progetto `ccnl-engine`. Per una domanda sulla privacy puoi [aprire una segnalazione](https://github.com/lucas-puerari/ccnl-engine/issues). Le segnalazioni sono pubbliche: non scrivere dati personali.
+Il titolare del trattamento è Lucas Puerari, che cura il progetto `ccnl-engine`.
+
+Per una domanda sulla privacy [apri una segnalazione su GitHub](https://github.com/lucas-puerari/ccnl-engine/issues). È pubblica: non scrivere dati personali, basta chiedere di essere ricontattato.
 
 ## Quali dati circolano
 

@@ -54,21 +54,23 @@ def test_an_illness_from_the_first_day() -> None:
     """9 to 20 March 2026, eleven days of a 26th, 55.5485 each.
 
     Three waiting days whole, 166.64.  INPS pays half of the other eight, 222.20;
-    the firm the rest to the net of 444.39: 444.39 - 222.20 / 0.9081 = 199.70.
+    the firm the rest to the net of 444.39: 444.39 - 222.20 / 0.9056 = 199.03.
+    Here 0.9056 = 1 - 0.0919 INPS - 0.0025 FSBA (20 employees).
     """
     found = _items(_run(sickness_episode("s", date(2026, 3, 9), date(2026, 3, 20))))
 
     assert found["abs"] == Decimal("611.03")
     assert found["crnz"] == Decimal("166.64")
     assert found["inps"] == Decimal("222.20")
-    assert found["intg"] == Decimal("199.70")
+    assert found["intg"] == Decimal("199.03")
 
 
 def test_a_check_that_does_not_find_the_worker() -> None:
     """Art. 44 (p. 25): the integration is lost for the days INPS does not pay.
 
     9 to 27 March, the first ten days to the 18th: no waiting days and nothing to
-    the 18th, then eight days of a 26th, 444.39 - 222.20 / 0.9081 = 199.70.
+    the 18th, then eight days of a 26th, 444.39 - 222.20 / 0.9056 = 199.03.
+    Here 0.9056 = 1 - 0.0919 INPS - 0.0025 FSBA (20 employees).
     """
     episode = replace(
         sickness_episode("s", date(2026, 3, 9), date(2026, 3, 27)),
@@ -77,7 +79,7 @@ def test_a_check_that_does_not_find_the_worker() -> None:
     found = _items(_run(episode))
 
     assert "crnz" not in found
-    assert found["intg"] == Decimal("199.70")
+    assert found["intg"] == Decimal("199.03")
 
 
 def test_the_hundred_and_eightieth_day_of_the_year() -> None:
