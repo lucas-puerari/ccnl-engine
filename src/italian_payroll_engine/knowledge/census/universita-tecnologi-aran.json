@@ -1013,9 +1013,11 @@
       "discriminant": "extended_unpaid",
       "rule": "per casi particolarmente gravi, di assentarsi per un ulteriore periodo di 18 mesi, senza diritto ad alcun trattamento retributivo.",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 35 c. 2, PDF p. 28, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_tecnologi_sickness_text.py::test_extended_unpaid"
+      ],
+      "remediation": "2008 Art. 35(2), p. 28: approved 18 additional months are without pay; caller supplies approved absence."
     },
     {
       "id": "sickness_first_ten_days_accessory",
@@ -1028,9 +1030,11 @@
       "discriminant": "first_ten_days_accessory",
       "rule": "primi dieci giorni di ogni periodo di assenza per malattia.",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Exclude only accessory pay during the first ten sickness days by Art. 71 D.L. 112/2008; preserve fundamental tabellare."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_tecnologi_sickness_text.py::test_probation_and_first_ten_days"
+      ],
+      "remediation": "2024 Art. 101(6), p. 118, and Art. 71 D.L. 112/2008: cut actual accessory pay only; sequence has none in ordinary fixed salary."
     },
     {
       "id": "sickness_full_reduced_bands",
@@ -1043,9 +1047,11 @@
       "discriminant": "full_reduced_bands",
       "rule": "a) per i primi 9 mesi di assenza, il trattamento economico fondamentale di cui all’art.83;",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "9 months at 100%, 3 at 90%, 6 at 50% of fundamental tabellare; the first ten days lose only accessory pay under Art. 71 D.L. 112/2008, never tabellare twice."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_tecnologi_sickness_text.py::test_reduced_sickness_bands"
+      ],
+      "remediation": "2008 Art. 35(1,8), p. 28: 270 full, 90 at 90%, 180 at 50% of sequence tabular pay."
     },
     {
       "id": "sickness_incapacity_lower_duties_protection",
@@ -1073,9 +1079,11 @@
       "discriminant": "probation",
       "rule": "Il periodo di prova è sospeso in caso di assenza per malattia.",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 94 cc. 3, 5, PDF p. 112, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_tecnologi_sickness_text.py::test_probation_and_first_ten_days"
+      ],
+      "remediation": "2024 Art. 94(3,5), p. 110: sickness during probation has same economic treatment as after probation."
     },
     {
       "id": "sickness_serious_therapy",
@@ -1088,9 +1096,11 @@
       "discriminant": "serious_therapy",
       "rule": "Pertanto per i giorni anzidetti di assenza spetta l'intera retribuzione.",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 35 c. 14, PDF p. 29, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_tecnologi_sickness_text.py::test_protected_therapy"
+      ],
+      "remediation": "2008 Art. 35(14), p. 29: certified therapy excluded from comporto, fixed sequence salary paid whole."
     },
     {
       "id": "sickness_service_accrual",
