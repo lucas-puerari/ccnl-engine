@@ -360,7 +360,7 @@ def test_the_notices_say_who_receives_the_address() -> None:
 
 
 def test_a_wrong_amount_is_reported_without_a_payslip() -> None:
-    """The form has one-line fields only, and the link fills three of them."""
+    """The form has one-line fields only, and the link fills the known facts."""
     form = (_DEMO.parent / ".github/ISSUE_TEMPLATE/wrong-amount.yml").read_text(
         encoding="utf-8"
     )
@@ -368,13 +368,16 @@ def test_a_wrong_amount_is_reported_without_a_payslip() -> None:
 
     assert set(re.findall(r"- type: (\w+)", form)) == {"markdown", "input", "dropdown"}
     fields = set(re.findall(r"id: (\w+)", form))
-    filled = set(re.findall(r"(\w+): (?:name|level|String)\b", link))
-    assert filled == {"ccnl", "level", "period"}
+    filled = set(re.findall(r"(\w+): (?:name|level|String|\[)", link))
+    assert filled == {"ccnl", "level", "period", "details"}
     assert filled <= fields
     assert 'template: "wrong-amount.yml"' in link
     for page in ("simulator", "payslip"):
         assert "linkReport(" in _scripts(page).replace("function linkReport(", "")
         assert _PAGES[page].count('id="report-link"') == 1
+    assert "_reading" not in link
+    footer = "issues/new?template=wrong-amount.yml"
+    assert all(footer in page for page in _PAGES.values())
 
 
 def test_the_year_is_shown_month_by_month() -> None:
