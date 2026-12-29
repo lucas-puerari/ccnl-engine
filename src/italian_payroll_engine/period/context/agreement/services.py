@@ -16,6 +16,7 @@ from italian_payroll_engine.compensation.entry.absences import known_absences
 from italian_payroll_engine.compensation.entry.role.rules import with_role_transitions
 from italian_payroll_engine.compensation.entry.step.rules import category_step
 from italian_payroll_engine.compensation.entry.term.comporto.rules import (
+    with_permanent_comporto,
     with_term_comporto,
 )
 from italian_payroll_engine.compensation.entry.transition import (
@@ -163,8 +164,14 @@ def load_contract(
         request.roles,
     )
     ccnl = with_category_months(ccnl, _category(ccnl, request))
-    ccnl = with_term_comporto(
-        with_cohorts(ccnl, request, period_id), request.contract_type
+    ccnl = with_permanent_comporto(
+        with_term_comporto(
+            with_cohorts(ccnl, request, period_id), request.contract_type
+        ),
+        request.contract_type,
+        request.employment_period.started_on if request.employment_period else None,
+        date(period_id.year, period_id.month, 1),
+        request.level_code,
     )
     ccnl = with_role_transitions(
         with_worker_pay(ccnl, request, _category(ccnl, request)),

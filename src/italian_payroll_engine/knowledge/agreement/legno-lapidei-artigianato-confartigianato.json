@@ -254,7 +254,7 @@
       },
       {
         "kind": "info",
-        "text": "REINSERTION SICKNESS NOTICE (New reinsertion article, sickness preservation, 2018 renewal PDF p. 20, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966, sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6): \"E’ previsto per il lavoratore assunto con tale contratto un periodo di conservazione del posto di lavoro pari\na giorni 70, da computarsi per sommatoria nel caso di più periodi di malattia. Nell'ambito di detto periodo\nl'azienda erogherà un trattamento economico eguale a quello spettante per i dipendenti di eguale qualifica\n(operai e impiegati).\" DECLARED READING: the 70 calendar-day job guarantee is summed across illnesses without a specified lookback. AbsenceBand cannot distinguish caller-attested reinsertion from regular permanent employment; ordinary wood and stone comporto is 365 days. The caller must enforce 70 days and equal-category sick pay manually. At wood D January 2026 EUR 1,639.71 monthly, paying one full additional month of sick salary in error is EUR 1,639.71 before INPS offsets; no unsupported 2022 wage is inferred.",
+        "text": "REINSERTION SICKNESS (2018 renewal PDF p. 20): permanent reinsertion keeps the job for 70 calendar sick days summed across every episode of the contract, without a lookback. Permanent(entry_pay=True, entry_pay_clause=\"reinsertion\") selects this limit, and EmploymentPeriod.started_on is required to count from the hire. Within the 70 days the ordinary sick pay of the same category applies; beyond the limit the ordinary beyond-comporto treatment applies. Wood F and stone 7 are excluded. At wood D January 2026 a full additional month of sick salary wrongly paid after day 70 would be EUR 1,639.71 before INPS offsets.",
         "provenance": {
           "status": "verified",
           "location": {
@@ -11093,7 +11093,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "8c904831a96b4ee6eda3c23705727e7b131f27e7f4418986ef901c6e104da122",
+    "source_hash": "b8041661180c8003c833eefcae95d3bc32f75d3dd83a7cb65db95db140a29639",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -15382,9 +15382,9 @@
                 },
                 "page": "20",
                 "section": "Nuovo Articolo - Contratto a tempo indeterminato per il reinserimento al lavoro a finalità formativa",
-                "quote": "Durante i primi 24 mesi l'inquadramento retributivo sarà così determinato:\n- prima metà del periodo: due livelli inferiore rispetto al livello di inquadramento finale spettante\nper le mansioni per il cui svolgimento e formazione è stato stipulato il contratto;\n- seconda metà del periodo: un livello inferiore rispetto al livello di inquadramento finale\nspettante per le mansioni per il cui svolgimento e formazione è stato stipulato il contratto."
+                "quote": "Durante i primi 24 mesi l'inquadramento retributivo sarà così determinato:\n- prima metà del periodo: due livelli inferiore rispetto al livello di inquadramento finale spettante\nper le mansioni per il cui svolgimento e formazione è stato stipulato il contratto;\n- seconda metà del periodo: un livello inferiore rispetto al livello di inquadramento finale\nspettante per le mansioni per il cui svolgimento e formazione è stato stipulato il contratto.\nE’ previsto per il lavoratore assunto con tale contratto un periodo di conservazione del posto di lavoro pari\na giorni 70, da computarsi per sommatoria nel caso di più periodi di malattia. Nell'ambito di detto periodo\nl'azienda erogherà un trattamento economico eguale a quello spettante per i dipendenti di eguale qualifica\n(operai e impiegati)."
               },
-              "transformation": "Only caller-attested eligible permanent reinsertion contracts take this alternative: Permanent(entry_pay=True, entry_pay_clause=\"reinsertion\"). For months 0-11 use the minimum two ranks below the final level on the sector ladder; months 12-23 use one rank below; then the final level. The final wood F and stone 7 are excluded by the clause. All other pay elements and the ordinary overtime, night and holiday premiums remain payable. A level with fewer than two lower ranks is clamped at the sector minimum; worker-favourable explicit reading at wood E for the first 12 months (EUR 1,378.91 vs full E EUR 1,467.59 in March 2024, EUR 88.68 difference), rather than fabricating a lower category.",
+              "transformation": "Only caller-attested eligible permanent reinsertion contracts take this alternative: Permanent(entry_pay=True, entry_pay_clause=\"reinsertion\"). For months 0-11 use the minimum two ranks below the final level on the sector ladder; months 12-23 use one rank below; then the final level. The final wood F and stone 7 are excluded by the clause. All other pay elements and the ordinary overtime, night and holiday premiums remain payable. A level with fewer than two lower ranks is clamped at the sector minimum; worker-favourable explicit reading at wood E for the first 12 months (EUR 1,378.91 vs full E EUR 1,467.59 in March 2024, EUR 88.68 difference), rather than fabricating a lower category. The same reinsertion clause keeps the job for 70 calendar days of sickness summed over all episodes since hire, without a stated lookback; the pay within the limit follows that of the same worker category.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
@@ -15394,7 +15394,8 @@
                 "verification_status": "verified",
                 "review_id": "2026-12-27-ai-wood-stone-reinsertion"
               }
-            }
+            },
+            "comporto": 70
           }
         }
       },
@@ -15667,9 +15668,9 @@
                 },
                 "page": "20",
                 "section": "Nuovo Articolo - Contratto a tempo indeterminato per il reinserimento al lavoro a finalità formativa",
-                "quote": "Durante i primi 24 mesi l'inquadramento retributivo sarà così determinato:\n- prima metà del periodo: due livelli inferiore rispetto al livello di inquadramento finale spettante\nper le mansioni per il cui svolgimento e formazione è stato stipulato il contratto;\n- seconda metà del periodo: un livello inferiore rispetto al livello di inquadramento finale\nspettante per le mansioni per il cui svolgimento e formazione è stato stipulato il contratto."
+                "quote": "Durante i primi 24 mesi l'inquadramento retributivo sarà così determinato:\n- prima metà del periodo: due livelli inferiore rispetto al livello di inquadramento finale spettante\nper le mansioni per il cui svolgimento e formazione è stato stipulato il contratto;\n- seconda metà del periodo: un livello inferiore rispetto al livello di inquadramento finale\nspettante per le mansioni per il cui svolgimento e formazione è stato stipulato il contratto.\nE’ previsto per il lavoratore assunto con tale contratto un periodo di conservazione del posto di lavoro pari\na giorni 70, da computarsi per sommatoria nel caso di più periodi di malattia. Nell'ambito di detto periodo\nl'azienda erogherà un trattamento economico eguale a quello spettante per i dipendenti di eguale qualifica\n(operai e impiegati)."
               },
-              "transformation": "Only caller-attested eligible permanent reinsertion contracts take this alternative: Permanent(entry_pay=True, entry_pay_clause=\"reinsertion\"). For months 0-11 use the minimum two ranks below the final level on the sector ladder; months 12-23 use one rank below; then the final level. The final wood F and stone 7 are excluded by the clause. All other pay elements and the ordinary overtime, night and holiday premiums remain payable. A level with fewer than two lower ranks is clamped at the sector minimum; worker-favourable explicit reading at wood E for the first 12 months (EUR 1,378.91 vs full E EUR 1,467.59 in March 2024, EUR 88.68 difference), rather than fabricating a lower category.",
+              "transformation": "Only caller-attested eligible permanent reinsertion contracts take this alternative: Permanent(entry_pay=True, entry_pay_clause=\"reinsertion\"). For months 0-11 use the minimum two ranks below the final level on the sector ladder; months 12-23 use one rank below; then the final level. The final wood F and stone 7 are excluded by the clause. All other pay elements and the ordinary overtime, night and holiday premiums remain payable. A level with fewer than two lower ranks is clamped at the sector minimum; worker-favourable explicit reading at wood E for the first 12 months (EUR 1,378.91 vs full E EUR 1,467.59 in March 2024, EUR 88.68 difference), rather than fabricating a lower category. The same reinsertion clause keeps the job for 70 calendar days of sickness summed over all episodes since hire, without a stated lookback; the pay within the limit follows that of the same worker category.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
@@ -15679,7 +15680,8 @@
                 "verification_status": "verified",
                 "review_id": "2026-12-27-ai-wood-stone-reinsertion"
               }
-            }
+            },
+            "comporto": 70
           }
         }
       },
@@ -15952,9 +15954,9 @@
                 },
                 "page": "20",
                 "section": "Nuovo Articolo - Contratto a tempo indeterminato per il reinserimento al lavoro a finalità formativa",
-                "quote": "Durante i primi 24 mesi l'inquadramento retributivo sarà così determinato:\n- prima metà del periodo: due livelli inferiore rispetto al livello di inquadramento finale spettante\nper le mansioni per il cui svolgimento e formazione è stato stipulato il contratto;\n- seconda metà del periodo: un livello inferiore rispetto al livello di inquadramento finale\nspettante per le mansioni per il cui svolgimento e formazione è stato stipulato il contratto."
+                "quote": "Durante i primi 24 mesi l'inquadramento retributivo sarà così determinato:\n- prima metà del periodo: due livelli inferiore rispetto al livello di inquadramento finale spettante\nper le mansioni per il cui svolgimento e formazione è stato stipulato il contratto;\n- seconda metà del periodo: un livello inferiore rispetto al livello di inquadramento finale\nspettante per le mansioni per il cui svolgimento e formazione è stato stipulato il contratto.\nE’ previsto per il lavoratore assunto con tale contratto un periodo di conservazione del posto di lavoro pari\na giorni 70, da computarsi per sommatoria nel caso di più periodi di malattia. Nell'ambito di detto periodo\nl'azienda erogherà un trattamento economico eguale a quello spettante per i dipendenti di eguale qualifica\n(operai e impiegati)."
               },
-              "transformation": "Only caller-attested eligible permanent reinsertion contracts take this alternative: Permanent(entry_pay=True, entry_pay_clause=\"reinsertion\"). For months 0-11 use the minimum two ranks below the final level on the sector ladder; months 12-23 use one rank below; then the final level. The final wood F and stone 7 are excluded by the clause. All other pay elements and the ordinary overtime, night and holiday premiums remain payable. A level with fewer than two lower ranks is clamped at the sector minimum; worker-favourable explicit reading at wood E for the first 12 months (EUR 1,378.91 vs full E EUR 1,467.59 in March 2024, EUR 88.68 difference), rather than fabricating a lower category.",
+              "transformation": "Only caller-attested eligible permanent reinsertion contracts take this alternative: Permanent(entry_pay=True, entry_pay_clause=\"reinsertion\"). For months 0-11 use the minimum two ranks below the final level on the sector ladder; months 12-23 use one rank below; then the final level. The final wood F and stone 7 are excluded by the clause. All other pay elements and the ordinary overtime, night and holiday premiums remain payable. A level with fewer than two lower ranks is clamped at the sector minimum; worker-favourable explicit reading at wood E for the first 12 months (EUR 1,378.91 vs full E EUR 1,467.59 in March 2024, EUR 88.68 difference), rather than fabricating a lower category. The same reinsertion clause keeps the job for 70 calendar days of sickness summed over all episodes since hire, without a stated lookback; the pay within the limit follows that of the same worker category.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
@@ -15964,7 +15966,8 @@
                 "verification_status": "verified",
                 "review_id": "2026-12-27-ai-wood-stone-reinsertion"
               }
-            }
+            },
+            "comporto": 70
           }
         }
       },
@@ -18137,9 +18140,9 @@
                 },
                 "page": "20",
                 "section": "Nuovo Articolo - Contratto a tempo indeterminato per il reinserimento al lavoro a finalità formativa",
-                "quote": "Durante i primi 24 mesi l'inquadramento retributivo sarà così determinato:\n- prima metà del periodo: due livelli inferiore rispetto al livello di inquadramento finale spettante\nper le mansioni per il cui svolgimento e formazione è stato stipulato il contratto;\n- seconda metà del periodo: un livello inferiore rispetto al livello di inquadramento finale\nspettante per le mansioni per il cui svolgimento e formazione è stato stipulato il contratto."
+                "quote": "Durante i primi 24 mesi l'inquadramento retributivo sarà così determinato:\n- prima metà del periodo: due livelli inferiore rispetto al livello di inquadramento finale spettante\nper le mansioni per il cui svolgimento e formazione è stato stipulato il contratto;\n- seconda metà del periodo: un livello inferiore rispetto al livello di inquadramento finale\nspettante per le mansioni per il cui svolgimento e formazione è stato stipulato il contratto.\nE’ previsto per il lavoratore assunto con tale contratto un periodo di conservazione del posto di lavoro pari\na giorni 70, da computarsi per sommatoria nel caso di più periodi di malattia. Nell'ambito di detto periodo\nl'azienda erogherà un trattamento economico eguale a quello spettante per i dipendenti di eguale qualifica\n(operai e impiegati)."
               },
-              "transformation": "Only caller-attested eligible permanent reinsertion contracts take this alternative: Permanent(entry_pay=True, entry_pay_clause=\"reinsertion\"). For months 0-11 use the minimum two ranks below the final level on the sector ladder; months 12-23 use one rank below; then the final level. The final wood F and stone 7 are excluded by the clause. All other pay elements and the ordinary overtime, night and holiday premiums remain payable. A level with fewer than two lower ranks is clamped at the sector minimum; worker-favourable explicit reading at wood E for the first 12 months (EUR 1,378.91 vs full E EUR 1,467.59 in March 2024, EUR 88.68 difference), rather than fabricating a lower category.",
+              "transformation": "Only caller-attested eligible permanent reinsertion contracts take this alternative: Permanent(entry_pay=True, entry_pay_clause=\"reinsertion\"). For months 0-11 use the minimum two ranks below the final level on the sector ladder; months 12-23 use one rank below; then the final level. The final wood F and stone 7 are excluded by the clause. All other pay elements and the ordinary overtime, night and holiday premiums remain payable. A level with fewer than two lower ranks is clamped at the sector minimum; worker-favourable explicit reading at wood E for the first 12 months (EUR 1,378.91 vs full E EUR 1,467.59 in March 2024, EUR 88.68 difference), rather than fabricating a lower category. The same reinsertion clause keeps the job for 70 calendar days of sickness summed over all episodes since hire, without a stated lookback; the pay within the limit follows that of the same worker category.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
@@ -18149,7 +18152,8 @@
                 "verification_status": "verified",
                 "review_id": "2026-12-27-ai-wood-stone-reinsertion"
               }
-            }
+            },
+            "comporto": 70
           }
         }
       }

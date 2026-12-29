@@ -2,6 +2,8 @@
 
 Usa questa pagina per controllare la base giornaliera INPS, calcolata dalla paga del mese precedente, e il conteggio di più malattie. Per eventi, fasce e integrazione del datore leggi [Regole di lavoro](work-rules.md#sickness).
 
+`EntryPay.comporto` limita i giorni di malattia cumulati dall'assunzione per il reinserimento permanente; serve `EmploymentPeriod.started_on` e oltre il limite vale il normale trattamento dopo il comporto.
+
 ## Giorni e riposo settimanale { #days-and-weekly-rest }
 
 La quota giornaliera di malattia, come quella delle altre assenze, esclude il riposo `Employment.weekly_rest_day` (domenica per default). Se riposi in un altro giorno, la domenica conta. Una festività sul riposo segue la regola festiva di malattia o infortunio, salvo che sia già pagata dalla quota festività.
