@@ -67,3 +67,37 @@ def test_a_rule_without_a_first_day_takes_any_step() -> None:
     rule = _rule(("2026-03-01", "0.6"), start=None)
 
     assert rule.rate_on(date(2020, 1, 1)) == Decimal("0.5")
+
+
+def test_a_step_sets_its_own_cap_and_months() -> None:
+    """Ninety days at the standard rate, then 180 at any rate of the law."""
+    rule = ParentalTopUp.model_validate({
+        "rate": "0.5",
+        "max_days": 90,
+        "valid_from": "2025-07-01",
+        "only_standard_rate": True,
+        "later_rates": [
+            {"valid_from": "2026-01-01", "rate": "0.6"},
+            {
+                "valid_from": "2027-01-01",
+                "rate": "1",
+                "max_days": 180,
+                "only_standard_rate": False,
+            },
+        ],
+        "provenance": {"status": "missing"},
+    })
+    standard, enhanced = Decimal("0.3"), Decimal("0.8")
+    before, first = date(2025, 6, 30), date(2025, 7, 1)
+    middle, last = date(2026, 12, 31), date(2027, 1, 1)
+
+    assert [rule.max_days_on(day) for day in (first, middle, last)] == [90, 90, 180]
+    assert [
+        rule.covers(day, standard, standard) for day in (before, first, middle, last)
+    ] == [False, True, True, True]
+    assert [rule.covers(day, enhanced, standard) for day in (first, middle, last)] == [
+        False,
+        False,
+        True,
+    ]
+    assert not rule.covers(last, None, standard)

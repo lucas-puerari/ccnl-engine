@@ -331,6 +331,10 @@
       },
       {
         "kind": "info",
+        "text": "TFR WITHOUT THE 0.50%: L. 297/1982 art. 3 raised the pension contribution of the employers by 0.50% of the taxable pay and lets them take it off the TFR of the year. A web search of 29 December 2026 found no INPS text saying whether a family pays that part or takes it off, and Art. 41 c. 1 divides the whole pay of the year by 13.5. The run takes nothing off: a reading in favour of the worker, 5 euro a year on every 1,000 of pay."
+      },
+      {
+        "kind": "info",
         "text": "TAXES OF THE TFR: the household is not a withholding agent (D.P.R. 600/1973 art. 23), so the settlement is paid without the separate tax and without the 17% on the revaluations, which the worker settles with the tax return (D.Lgs. 47/2000 art. 11 c. 4). The tfr_revaluation decision gives the 17% on the revaluation of the year as worker_substitute_tax, for information; the 17% on the revaluations of the earlier years and the separate tax are not computed."
       },
       {
@@ -3341,7 +3345,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
-    "source_hash": "cf7e6992cb61e3cc7c42b51b5a965b80fe287153c5040da299780a81473ce39e",
+    "source_hash": "33db6fea51bffd478aeedfc1f94d24375f05df50563005e5608b7850a6c3a8d1",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },

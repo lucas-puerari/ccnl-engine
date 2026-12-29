@@ -154,7 +154,7 @@
       {
         "kind": "source",
         "capability": "parental_leave",
-        "text": "RENEWAL OF 2026, PARENTAL TOP-UP (art. 52, p. 12): 'A far data dal 01/01/2027 [...] l'indennità prevista dalla legge è integrata fino al 100% della retribuzione stessa per un periodo non superiore a sei mesi'. The file holds one top-up clause, the 50% for three months: a parental leave of 2027 is topped up too little until the engine takes a second clause by date."
+        "text": "RENEWAL OF 2026, PARENTAL TOP-UP (art. 52, p. 12): from 1 January 2027 the indemnity of the law is topped up to 100% 'per un periodo non superiore a sei mesi', 'esclusi i periodi in cui è prevista dalla legge un'indennità pari al 100%': the 80% months qualify, a month the law pays nothing does not, and a single parent (art. 32 c. 1 c) stays out, the clause naming letters a) and b) only. The text does not say whether the days topped up at 50% before 2027 use up the six months: the run counts them, which can leave out only a parent under the income limit who takes more than six months. The 8 hours a month of permits to make up within the next month (same page, trial from 1 January 2027) do not change the pay and are not an input."
       },
       {
         "kind": "source",
@@ -587,6 +587,28 @@
         "findings": [
           "Art. 24 (PDF p. 91, page image) divides \"gli elementi mensilizzati della retribuzione\" by 174. The quota of an absence took the base of the overtime premiums (art. 19, PDF p. 82), which lists its elements and has no EDR. It now holds every monthly element.",
           "Level 5 with five increments, one day in March 2026: 94.70 before, 95.18 now."
+        ]
+      },
+      {
+        "id": "2026-12-29-ai-materiali-costruzione-lapidei-confapi-parental-2027",
+        "date": "2026-12-29",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The parental leave clause of the renewal of 25 November 2026 in force from 1 January 2027.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.parental.later_rates"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+            "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+          }
+        ],
+        "findings": [
+          "Art. 52 (PDF p. 12, page image): from 1 January 2027 the indemnity of the law is topped up to 100% for up to six months, the months at 80% included. The file kept the 50% for three months, on the 30% only.",
+          "Ten days at 30% on a daily base of 86.67 in January 2027: top-up 173.33 before, 606.67 now."
         ]
       }
     ]
@@ -3758,7 +3780,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
     "source_type": "contracting_party",
-    "source_hash": "fa5869c03b20bd1cf40ffa89dc2a0a914bf1536c148e6ce6de10d9b136071505"
+    "source_hash": "8f4179cbae420c8598e6eedbf25ea13184d51e564bccd234f4fa165dbac18432"
   },
   "work_rules": {
     "insured_absence": {
@@ -3767,6 +3789,41 @@
         "max_days": 90,
         "valid_from": "2025-07-01",
         "only_standard_rate": true,
+        "later_rates": [
+          {
+            "valid_from": "2027-01-01",
+            "rate": "1",
+            "max_days": 180,
+            "only_standard_rate": false,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "12",
+                "section": "Art. 52 - Genitorialità",
+                "quote": "A far data dal 01/01/2027 per il periodo di congedo parentale di cui all’art. 32 D.lgs. n.151/2001 lett. a) e b), l’indennità prevista dalla legge è integrata fino al 100% della retribuzione stessa per un periodo non superiore a sei mesi nell’arco del periodo di assenza, esclusi i periodi in cui è prevista dalla legge un’indennità pari al 100%."
+              },
+              "transformation": "From 1 January 2027 the indemnity of the law is topped up to 1 of the daily base for up to 180 days, thirty a month; the days topped up at 50% before count toward the 180. The enhanced months (80%) qualify too: only those paid at 100% are left out.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-29T10:54:08Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-29T10:54:08Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-29-ai-materiali-costruzione-lapidei-confapi-parental-2027",
+                "effective_from": "2027-01-01"
+              }
+            }
+          }
+        ],
         "provenance": {
           "status": "verified",
           "location": {

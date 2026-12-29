@@ -77,6 +77,7 @@ def _ctx(
         "work_pattern": None,
         "full_time_week_days": None,
         "weekly_rest_day": Weekday.SUNDAY,
+        "weekly_rest_days": None,
         "holidays_as_permit": (),
         "level_code": "A3",
         "roles": frozenset(),
@@ -225,6 +226,7 @@ def test_a_whole_unpaid_day_is_not_served() -> None:
         ({"patron": "06-24"}, [_CORPUS, _PETER]),
         ({"weekly_rest_day": Weekday.MONDAY}, [_CORPUS]),
         ({"weekly_rest_day": Weekday.THURSDAY}, [_PETER]),
+        ({"weekly_rest_days": frozenset({_CORPUS[1]})}, [_PETER]),
         (
             {
                 "employment_period": SimpleNamespace(

@@ -1309,7 +1309,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-convivente-orario-ridotto",
       "ruleset_version": "2026.3",
-      "source_hash": "9af0ca53b27485c356de767051150df4ea30b980090fb2bc7d35824235d1f088",
+      "source_hash": "8855c54d2001946facc1133eb120c0d5d3521697fc92269ba1474ccedf455b35",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-convivente-orario-ridotto.json.gz"
@@ -1326,7 +1326,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-convivente",
       "ruleset_version": "2026.3",
-      "source_hash": "cf7e6992cb61e3cc7c42b51b5a965b80fe287153c5040da299780a81473ce39e",
+      "source_hash": "33db6fea51bffd478aeedfc1f94d24375f05df50563005e5608b7850a6c3a8d1",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-convivente.json.gz"
@@ -1343,7 +1343,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-non-convivente",
       "ruleset_version": "2026.3",
-      "source_hash": "a0b5959af67483a46bb974c31df88d39bf085dd15ecb664ac50260eac8eec770",
+      "source_hash": "8c5de71f8cfc24a4531f0bbe5e9f077ccb56611ba72f7446a8d7d37bad4fb7ae",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-non-convivente.json.gz"
@@ -1445,7 +1445,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/materiali-costruzione-lapidei-confapi",
       "ruleset_version": "2026.2",
-      "source_hash": "fa5869c03b20bd1cf40ffa89dc2a0a914bf1536c148e6ce6de10d9b136071505",
+      "source_hash": "8f4179cbae420c8598e6eedbf25ea13184d51e564bccd234f4fa165dbac18432",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/materiali-costruzione-lapidei-confapi.json.gz"
@@ -4098,7 +4098,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "dd17e07d6e2b84eb45bd82c41e4f4f0e4f3b0f96a0a3772c3d44ac306d446714",
+      "source_hash": "dcac5a23517d5fc74c63ed57f276883c868ef616f6574f1398877e80d2a6ea9f",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/materiali-costruzione-lapidei-confapi.json.gz",
