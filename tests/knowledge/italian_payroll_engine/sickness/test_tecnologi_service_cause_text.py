@@ -13,7 +13,13 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine import Employment, PayrollEngine, PayrollRun, PeriodFacts, PeriodInput
+from italian_payroll_engine import (
+    Employment,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
 from italian_payroll_engine.events import SicknessEpisode
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
@@ -46,7 +52,9 @@ def test_recognized_service_illness_retains_sequence_base() -> None:
             facts=PeriodFacts(
                 events=(
                     SicknessEpisode(
-                        "recognized", date(2026, 6, 1), date(2027, 3, 30),
+                        "recognized",
+                        date(2026, 6, 1),
+                        date(2027, 3, 30),
                         service_cause=True,
                     ),
                 )

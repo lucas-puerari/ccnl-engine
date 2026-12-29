@@ -14,7 +14,11 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.inputs import DismissalGround, TerminationCause, WorkerCategory
+from italian_payroll_engine.inputs import (
+    DismissalGround,
+    TerminationCause,
+    WorkerCategory,
+)
 from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     decision,

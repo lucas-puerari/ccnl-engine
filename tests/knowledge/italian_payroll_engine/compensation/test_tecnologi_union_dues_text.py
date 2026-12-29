@@ -26,6 +26,7 @@ pytestmark = pytest.mark.census("universita-tecnologi-aran")
 
 def test_delegated_dues_from_regular_net() -> None:
     """The union sets the rate, the caller reports the effective delegation."""
+
     def run(delegated: bool) -> PeriodResult:
         return calculate_period(
             PeriodCalculationRequest(

@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 2 su 104 |
+| **Clausole con risposta** | 27 su 104 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -27,17 +27,17 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 14 clausole, 0 calcolate"
+??? note "Paga base: 14 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assegno ad personam | Art. 7 c. 1 | non ancora calcolata |
     | Assegno ad personam | Art. 7 c. 2 | non ancora calcolata |
     | Minimo tabellare (6 clausole) | Tabella A | non ancora calcolata |
-    | Retribuzione durante la sospensione | Art. 26 c. 1 | non ancora calcolata |
+    | Retribuzione durante la sospensione | Art. 26 c. 1 | non cambia la busta paga |
     | Retribuzione durante la sospensione | Art. 26 c. 2 | non ancora calcolata |
-    | Retribuzione durante la sospensione | Art. 27 c. 1 | non ancora calcolata |
-    | Retribuzione durante la sospensione | Art. 27 c. 8 | non ancora calcolata |
-    | Retribuzione durante la sospensione | Art. 27 cc. 7-9 | non ancora calcolata |
+    | Retribuzione durante la sospensione | Art. 27 c. 1 | calcolata |
+    | Retribuzione durante la sospensione | Art. 27 c. 8 | calcolata |
+    | Retribuzione durante la sospensione | Art. 27 cc. 7-9 | calcolata |
     | Voci della retribuzione | Art. 4 | non ancora calcolata |
 
 ??? note "Scatti e premi di anzianità: 6 clausole, 0 calcolate"
@@ -59,22 +59,23 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Tredicesima | Art. 20 c. 9 | non ancora calcolata |
     | Tredicesima | Tabella A | non ancora calcolata |
 
-??? note "Orario, straordinari e turni: 10 clausole, 0 calcolate"
+??? note "Orario, straordinari e turni: 10 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Orario di lavoro (2 clausole) | Art. 3 c. 1 | non ancora calcolata |
-    | Orario di lavoro | Art. 3 c. 2 a | non ancora calcolata |
+    | Orario di lavoro | Art. 3 c. 1 | calcolata |
+    | Orario di lavoro | Art. 3 c. 1 | non ancora calcolata |
+    | Orario di lavoro | Art. 3 c. 2 a | non cambia la busta paga |
     | Orario di lavoro (2 clausole) | Art. 3 c. 2 b | non ancora calcolata |
     | Orario di lavoro | Art. 3 c. 2 c | non cambia la busta paga |
-    | Orario di lavoro | Art. 3 c. 3 | non ancora calcolata |
+    | Orario di lavoro | Art. 3 c. 3 | non cambia la busta paga |
     | Riposo compensativo (2 clausole) | Art. 3 c. 2 b | non ancora calcolata |
     | Straordinario | Art. 3 c. 2 d | non cambia la busta paga |
 
-??? note "Ferie, permessi e congedi: 31 clausole, 0 calcolate"
+??? note "Ferie, permessi e congedi: 31 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Aspettativa non retribuita | Art. 103 c. 2 | non ancora calcolata |
-    | Aspettativa non retribuita | Art. 33 | non ancora calcolata |
+    | Aspettativa non retribuita | Art. 103 c. 2 | calcolata |
+    | Aspettativa non retribuita | Art. 33 | calcolata |
     | Aspettativa non retribuita | Art. 38 c. 3 | non ancora calcolata |
     | Congedo per disintossicazione | Art. 40 c. 1 b | non ancora calcolata |
     | Ferie | Art. 109 c. 9 | non ancora calcolata |
@@ -87,8 +88,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Ferie | Art. 95 cc. 1-2 | non ancora calcolata |
     | Ferie | Art. 95 cc. 3-5 | non ancora calcolata |
     | Ferie e permessi solidali | Art. 96 cc. 1-9 | non ancora calcolata |
-    | Permessi brevi | Art. 34 c. 3 | non ancora calcolata |
-    | Permessi per esami | Art. 97 | non ancora calcolata |
+    | Permessi brevi | Art. 100 c. 3 | calcolata |
+    | Permessi per esami | Art. 97 | non cambia la busta paga |
     | Permessi per festività soppresse | Art. 28 c. 6 | non ancora calcolata |
     | Permessi per motivi tutelati | Art. 17 cc. 1-5 | non ancora calcolata |
     | Permessi per motivi tutelati | Art. 99 c. 1 | non ancora calcolata |
@@ -101,15 +102,15 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 97 c. 2 | non ancora calcolata |
     | Permessi retribuiti | Art. 98 c. 2 e | non ancora calcolata |
     | Permessi retribuiti | Art. 98 cc. 1-4 | non ancora calcolata |
-    | Permessi sindacali retribuiti | Art. 15 | non ancora calcolata |
-    | Recupero dei permessi | Art. 100 c. 3 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 15 | non cambia la busta paga |
+    | Recupero dei permessi | Art. 100 c. 3 | calcolata |
     | Trattenuta per assenze non retribuite | Art. 3 c. 5 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 9 clausole, 0 calcolate"
+??? note "Malattia e infortunio: 9 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 39 c. 1 | non ancora calcolata |
-    | Infortunio sul lavoro | Art. 39 c. 2 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 39 c. 2 | calcolata |
     | Malattia | Art. 101 c. 6 | non ancora calcolata |
     | Malattia | Art. 35 c. 14 | non ancora calcolata |
     | Malattia | Art. 35 c. 2 | non ancora calcolata |
@@ -142,25 +143,26 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Buoni pasto | Art. 60 cc. 2, 7 | non ancora calcolata |
     | Fondo pensione | Art. 94 c. 3 | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 4 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 4 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Assemblea sindacale retribuita | Art. 16 | non ancora calcolata |
-    | Trattenuta disciplinare | Art. 24 c. 1 c, Art. 25 cc. 3-5 | non ancora calcolata |
-    | Trattenuta per sciopero | Art. 17 | non ancora calcolata |
-    | Trattenute sindacali | Art. 13 | non ancora calcolata |
+    | Assemblea sindacale retribuita | Art. 82 c. 2 | non cambia la busta paga |
+    | Trattenuta disciplinare | Art. 24 c. 1 c, Art. 25 cc. 3-5 | calcolata |
+    | Trattenuta per sciopero | Art. 17 | calcolata |
+    | Trattenute sindacali | Art. 83 cc. 1-4 | calcolata |
 
-??? note "Fine del rapporto e TFR: 11 clausole, 0 calcolate"
+??? note "Fine del rapporto e TFR: 11 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Arretrati per reintegro | Art. 28 c. 4 | non ancora calcolata |
     | Indennità di fine rapporto | Art. 1 c. 3 | non ancora calcolata |
-    | Preavviso | Art. 35 c. 4 | non ancora calcolata |
-    | Preavviso (2 clausole) | Art. 42 c. 3 | non ancora calcolata |
-    | Preavviso | Art. 43 c. 2 | non ancora calcolata |
-    | Preavviso | Art. 43 c. 3 | non ancora calcolata |
-    | Preavviso (2 clausole) | Art. 43 c. 4 | non ancora calcolata |
-    | Preavviso | Art. 43 cc. 1, 3-4 | non ancora calcolata |
+    | Preavviso | Art. 35 c. 4 | calcolata |
+    | Preavviso | Art. 42 c. 3 | calcolata |
+    | Preavviso | Art. 42 c. 3 | non ancora calcolata |
+    | Preavviso | Art. 43 c. 2 | calcolata |
+    | Preavviso | Art. 43 c. 3 | calcolata |
+    | Preavviso (2 clausole) | Art. 43 c. 4 | calcolata |
+    | Preavviso | Art. 43 cc. 1, 3-4 | calcolata |
     | Trattamento di fine rapporto | Art. 84 c. 4 | non ancora calcolata |
 
 ## Per saperne di più

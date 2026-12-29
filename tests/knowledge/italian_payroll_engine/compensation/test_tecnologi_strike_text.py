@@ -7,6 +7,7 @@ p. 22. Two hours x 2,878.15 / 156 = EUR 36.90, not a whole day.
 
 from datetime import date
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
@@ -24,7 +25,7 @@ pytestmark = pytest.mark.census("universita-tecnologi-aran")
 def test_two_strike_hours_deduct_only_the_hours() -> None:
     """The caller reports actual strike duration, not a full-day absence."""
     hired = date(2026, 2, 25)
-    worker = {
+    worker: dict[str, Any] = {
         "ccnl_id": "universita-tecnologi-aran",
         "level_code": "TECNOLOGO",
         "employment_period": EmploymentPeriod(hired),

@@ -11,6 +11,7 @@ where the caller states the actual sanction and daily quota, costs
 
 from datetime import date
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
@@ -28,7 +29,7 @@ pytestmark = pytest.mark.census("universita-tecnologi-aran")
 
 def test_four_hour_fine_ceiling_and_caller_imposed_suspension() -> None:
     """The authority imposes a fine at the cap; suspension reduces gross."""
-    worker = {
+    worker: dict[str, Any] = {
         "ccnl_id": "universita-tecnologi-aran",
         "level_code": "TECNOLOGO",
         "category": WorkerCategory.IMPIEGATO,
@@ -42,7 +43,8 @@ def test_four_hour_fine_ceiling_and_caller_imposed_suspension() -> None:
     )
     assert fine.period_gross == Decimal("2878.15")
     assert next(
-        item.amount for item in fine.pay_items
+        item.amount
+        for item in fine.pay_items
         if item.item_id.endswith("disciplinary_fine_2026-03-regular")
     ) == Decimal("73.80")
 

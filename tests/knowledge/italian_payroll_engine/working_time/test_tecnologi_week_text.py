@@ -9,6 +9,7 @@ pretend to implement the separate day-credit / quadrimester rules.
 
 from datetime import date
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
@@ -26,7 +27,7 @@ pytestmark = pytest.mark.census("universita-tecnologi-aran")
 def test_normal_week_proportions_entry_salary() -> None:
     """The caller states the 36-hour reference week for part-time pay."""
     hired = date(2026, 2, 25)
-    worker = {
+    worker: dict[str, Any] = {
         "ccnl_id": "universita-tecnologi-aran",
         "level_code": "TECNOLOGO",
         "employment_period": EmploymentPeriod(hired),

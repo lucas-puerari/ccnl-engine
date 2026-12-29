@@ -9,6 +9,7 @@ whole month with no other earnings is 2,878.15 - 1,439.08 = EUR 1,439.07.
 
 from datetime import date
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
@@ -17,8 +18,8 @@ from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     SeniorityFact,
     SenioritySource,
-    WorkerCategory,
     WeeklyHours,
+    WorkerCategory,
 )
 from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.variable_pay.arrears.inputs import ArrearsEvent
@@ -27,7 +28,7 @@ from tests.knowledge.italian_payroll_engine.employment.builders import commercio
 pytestmark = pytest.mark.census("universita-tecnologi-aran")
 
 
-def _worker() -> dict[str, object]:
+def _worker() -> dict[str, Any]:
     hired = date(2026, 2, 25)
     return {
         "ccnl_id": "universita-tecnologi-aran",
@@ -81,6 +82,10 @@ def test_acquittal_settlement_is_not_a_second_full_salary() -> None:
         **_worker(),
     )
     assert sum(
-        (item.amount for item in result.pay_items if item.kind == "contract_renewal_arrears"),
+        (
+            item.amount
+            for item in result.pay_items
+            if item.kind == "contract_renewal_arrears"
+        ),
         Decimal(0),
     ) == Decimal("1439.07")
