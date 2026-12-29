@@ -603,7 +603,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2024-11-11",
+                "valid_from": "2023-01-01",
                 "valid_until": null,
                 "value": "2.00"
               }
@@ -620,21 +620,22 @@
               "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
               "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
             },
-            "page": "25",
+            "page": "25; 2022 p. 197",
             "section": "Art. 80 - Sanimoda, assistenza sanitaria e LTC",
             "quote": "Tale assicurazione sarà è finanziata con un contributo a carico delle aziende pari a 2,00 euro mensili\nper addetto, per 12 mensilità, che sarà è corrisposto a Sanimoda unitamente e nei medesimi tempi e\nmodalità del contributo sanitario di cui all’art.80."
           },
-          "transformation": "The renewed and prior words both specify EUR 2 monthly for twelve months, paid by the employer with the same eligibility as the Sanimoda health fund. No worker contribution or separate opt-in is stated.",
+          "transformation": "2022 Protocol 12 p. 197 starts EUR 2 monthly for twelve months from 1 January 2023 for workers eligible under art. 80; renewal p. 25 confirms the existing cover. Employer pays it alongside the Sanimoda contribution, without a separate opt-in or worker contribution.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
             "extraction_timestamp": "2026-12-28T16:20:15+01:00",
-            "effective_from": "2024-11-11",
+            "effective_from": "2023-01-01",
             "verified_by": "gpt-6-sol",
             "verified_at": "2026-12-28T16:20:15+01:00",
             "verification_status": "verified",
             "review_id": "2026-12-28-ai-tessile-art80-funds"
-          }
+          },
+          "note": "2022 PDF p. 197: \"con decorrenza dal 1° gennaio 2023, tramite Sanimoda sarà attivata ... una assicurazione contro la non autosufficienza (cd. LTC)\"; \"pari a 2,00 euro mensili per addetto, per 12 mensilità\"."
         }
       },
       {
@@ -13903,7 +13904,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "d15d6d7b906d848c8661e8cbcd0ef52d2bc8d0c7e1347c6c684c9ec6c294a4c5",
+    "source_hash": "22191ee9478db8f311a481d76cd9294c2c026b5aaf920cba293e602e8cdaaadc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

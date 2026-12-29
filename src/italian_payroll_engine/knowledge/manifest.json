@@ -2142,7 +2142,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-smi",
       "ruleset_version": "2026.2",
-      "source_hash": "d15d6d7b906d848c8661e8cbcd0ef52d2bc8d0c7e1347c6c684c9ec6c294a4c5",
+      "source_hash": "22191ee9478db8f311a481d76cd9294c2c026b5aaf920cba293e602e8cdaaadc",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/tessile-smi.json.gz"

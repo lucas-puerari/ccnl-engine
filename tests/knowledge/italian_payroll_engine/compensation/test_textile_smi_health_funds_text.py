@@ -45,6 +45,20 @@ def test_health_increase_starts_on_january_first_2026() -> None:
     assert fund.employer.monthly.value_at(date(2026, 1, 1)) == Decimal("18.00")
 
 
+def test_ltc_was_already_due_in_a_2023_month() -> None:
+    """2022 Protocol 12 p. 197: EUR 2 per month from 1 January 2023;
+    renewal p. 25 confirms the existing cover, not a new start date.
+    """
+    fund = next(
+        f for f in load_ccnl("tessile-smi").parameters.health_funds
+        if f.code == "sanimoda_ltc"
+    )
+    assert fund.employer is not None
+    assert fund.employer.monthly is not None
+    assert fund.employer.monthly.value_at(date(2023, 3, 1)) == Decimal("2.00")
+    assert fund.employer.monthly.value_at(date(2024, 11, 11)) == Decimal("2.00")
+
+
 def test_fund_share_is_not_reduced_for_half_time() -> None:
     """The text fixes EUR 18 and EUR 2 per addetto, not a percent of ERN."""
     worker = Employment(
