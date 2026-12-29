@@ -61,6 +61,17 @@
     },
     {
       "id": "annual_leave",
+      "variant": "fishing_net_2010_seniority",
+      "clause": "Capitolo VIII, retifici da pesca",
+      "text": 0,
+      "page": 177,
+      "quote": "Per i lavoratori intermedi ed impiegati in forza al 21 maggio 2010, l’anzianità di servizio ai fini dell’applicazione degli articoli 99 e 108 decorre dal 21 maggio 2010.",
+      "requirement_ids": [
+        "annual_leave_fishing_net_2010_seniority"
+      ]
+    },
+    {
+      "id": "annual_leave",
       "variant": "impiegati_seniority",
       "clause": "Art. 108",
       "text": 0,
@@ -76,7 +87,7 @@
       "clause": "Art. 108",
       "text": 0,
       "page": 107,
-      "quote": "potranno essere convertiti in permessi retribuiti, oppure compensati con una indennità sostitutiva",
+      "quote": "I giorni di ferie - eccedenti il periodo minimo di quattro settimane - eventualmente non usufruiti per ragioni tecniche o esigenze produttive potranno essere convertiti in permessi retribuiti, oppure compensati con una indennità sostitutiva",
       "requirement_ids": [
         "annual_leave_impiegati_unused_extra"
       ]
@@ -98,7 +109,7 @@
       "clause": "Art. 99",
       "text": 0,
       "page": 102,
-      "quote": "potranno essere convertiti in permessi retribuiti, oppure compensati con una indennità sostitutiva",
+      "quote": "I giorni di ferie - eccedenti il periodo minimo di quattro settimane - eventualmente non usufruiti per ragioni tecniche o esigenze produttive potranno essere convertiti in permessi retribuiti, oppure compensati con una indennità sostitutiva",
       "requirement_ids": [
         "annual_leave_intermedi_unused_extra"
       ]
@@ -138,17 +149,6 @@
     },
     {
       "id": "annual_leave",
-      "variant": "photogravure_2010_seniority",
-      "clause": "Capitolo VIII",
-      "text": 0,
-      "page": 177,
-      "quote": "Per i lavoratori intermedi ed impiegati in forza al 21 maggio 2010, l’anzianità di servizio ai fini dell’applicazione degli articoli 99 e 108 decorre dal 21 maggio 2010.",
-      "requirement_ids": [
-        "annual_leave_photogravure_2010_seniority"
-      ]
-    },
-    {
-      "id": "annual_leave",
       "variant": "photogravure_elba_10_hours",
       "clause": "Capitolo VIII",
       "text": 0,
@@ -167,6 +167,17 @@
       "quote": "riduzione annua dell’orario di lavoro pari a 64 ore;",
       "requirement_ids": [
         "annual_leave_rol_5x8"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "rol_5x8_50_nights",
+      "clause": "Art. 33 2.1",
+      "text": 0,
+      "page": 51,
+      "quote": "ulteriori 8 ore",
+      "requirement_ids": [
+        "annual_leave_rol_5x8_50_nights"
       ]
     },
     {
@@ -200,6 +211,28 @@
       "quote": "i permessi per riduzione di orario annualmente spettanti potranno essere monetizzati",
       "requirement_ids": [
         "annual_leave_rol_monetisation"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "rol_squad_50_nights",
+      "clause": "Art. 33 1.1",
+      "text": 0,
+      "page": 50,
+      "quote": "ulteriori 8 ore.",
+      "requirement_ids": [
+        "annual_leave_rol_squad_50_nights"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "rol_squad_52",
+      "clause": "Art. 33 1.1",
+      "text": 0,
+      "page": 50,
+      "quote": "addetti alle squadre di cui al comma 4 dell’art. 38 del presente contratto: 52 ore;",
+      "requirement_ids": [
+        "annual_leave_rol_squad_52"
       ]
     },
     {
@@ -571,7 +604,7 @@
       "clause": "Art. 112 nota",
       "text": 0,
       "page": 109,
-      "quote": "il 27% della retribuzione mensile per il 6° mese",
+      "quote": "Per le lavoratrici già in forza al 1° luglio 1995, l’azienda dovrà corrispondere il 27% della retribuzione mensile per il 6° mese di assenza.",
       "requirement_ids": [
         "maternity_impiegati_cohort_1995_27"
       ]
@@ -582,7 +615,7 @@
       "clause": "Art. 102 nota",
       "text": 0,
       "page": 104,
-      "quote": "il 27% della retribuzione mensile per il 6° mese",
+      "quote": "Per le lavoratrici già in forza al 1° luglio 1995, l’azienda dovrà corrispondere il 27% della retribuzione mensile per il 6° mese di assenza.",
       "requirement_ids": [
         "maternity_intermedi_cohort_1995_27"
       ]
@@ -688,6 +721,17 @@
     },
     {
       "id": "overtime",
+      "variant": "sunday_rest_on_another_day",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 56,
+      "quote": "lavoro straordinario festivo diurno",
+      "requirement_ids": [
+        "overtime_sunday_rest_on_another_day"
+      ]
+    },
+    {
+      "id": "overtime",
       "variant": "teleworker_unmeasured_zero",
       "clause": "Art. 42 6",
       "text": 0,
@@ -736,7 +780,7 @@
       "clause": "Capitolo VIII",
       "text": 0,
       "page": 171,
-      "quote": "Fatte salve le disposizioni vigenti in materia di cassa integrazione guadagni, in caso di diversa sospensione di lavoro o di riduzione della durata dell’orario di lavoro, disposte dall’azienda, la retribuzione mensile non subirà riduzioni.",
+      "quote": "Per la determinazione della retribuzione si fa riferimento all’art. 45 del presente contratto.",
       "requirement_ids": [
         "paid_suspension_cotton_employer_ordered"
       ]
@@ -747,7 +791,7 @@
       "clause": "Capitolo VIII",
       "text": 0,
       "page": 172,
-      "quote": "Fatte salve le disposizioni vigenti in materia di cassa integrazione guadagni, in caso di diversa sospensione di lavoro o di riduzione della durata dell’orario di lavoro, disposte dall’azienda, la retribuzione mensile non subirà riduzioni.",
+      "quote": "la retribuzione mensile non subirà riduzioni.",
       "requirement_ids": [
         "paid_suspension_silk_finishing_superspecialists"
       ]
@@ -934,7 +978,7 @@
       "clause": "Capitolo VIII",
       "text": 0,
       "page": 176,
-      "quote": "Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%",
+      "quote": "Dal 13° al 18° mese                                              40%",
       "requirement_ids": [
         "production_bonus_photogravure_new_hire"
       ]
@@ -1066,7 +1110,7 @@
       "clause": "Art. 44 B",
       "text": 0,
       "page": 66,
-      "quote": "qualora tali prestazioni siano già state programmate",
+      "quote": "saranno corrisposte anche le maggiorazioni per squadra e/o notturno, qualora tali prestazioni siano già state programmate",
       "requirement_ids": [
         "shift_work_planned_absence_premium"
       ]
@@ -1264,9 +1308,20 @@
       "clause": "Art. 40 B",
       "text": 0,
       "page": 61,
-      "quote": "il periodo di comporto, con riferimento sia al periodo di 13",
+      "quote": "sia al periodo di 13 mesi di assenza del lavoratore sia al periodo di 30 mesi durante il quale esso è computato, verrà proporzionalmente ridotto in relazione al minor orario pattuito",
       "requirement_ids": [
         "sickness_part_time_vertical_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "probation_no_contractual_pay",
+      "clause": "Art. 62 D",
+      "text": 1,
+      "page": 20,
+      "quote": "trattamento economico di cui sopra non è dovuto durante il periodo di prova",
+      "requirement_ids": [
+        "sickness_probation_no_contractual_pay"
       ]
     },
     {
@@ -1308,7 +1363,7 @@
       "clause": "Art. 62 A",
       "text": 0,
       "page": 78,
-      "quote": "incorre nella perdita del trattamento economico",
+      "quote": "con effetto dal giorno in cui il medico non ha potuto effettuare la visita di controllo e fino al termine dell’assenza",
       "requirement_ids": [
         "sickness_unattended_medical_check"
       ]
@@ -1330,7 +1385,7 @@
       "clause": "Allegati F–L",
       "text": 0,
       "page": 216,
-      "quote": "per le ore di previsto lavoro,",
+      "quote": "senza alcuna riduzione, per le ore di previsto lavoro, ed entro i limiti di copertura della CIG per le ore di prevista cassa integrazione",
       "requirement_ids": [
         "sickness_worker_cig_reduced_hours"
       ]
@@ -1352,7 +1407,7 @@
       "clause": "Annex B, art. 7",
       "text": 0,
       "page": 205,
-      "quote": "un giorno di permesso retribuito per ogni esame sostenuto.",
+      "quote": "un giorno di permesso retribuito per ogni esame sostenuto. Per gli esami di diploma universitario o di laurea i giorni di permesso retribuito saranno elevati a quattro.",
       "requirement_ids": [
         "study_leave_sales_reps_university"
       ]
@@ -1385,7 +1440,7 @@
       "clause": "Art. 33",
       "text": 0,
       "page": 50,
-      "quote": "saranno corrisposti in occasione del godimento",
+      "quote": "saranno corrisposti in occasione del godimento delle predette riduzioni di orario; Il solo compenso ... 4 novembre [norma particolare]",
       "requirement_ids": [
         "sunday_holiday_holiday_transfer_15_aug"
       ]
@@ -1410,6 +1465,17 @@
       "quote": "un importo pari a 1/26 della retribuzione stessa.",
       "requirement_ids": [
         "sunday_holiday_impiegati_overlap_1_26"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "in_ferie_1_26",
+      "clause": "Ferie",
+      "text": 1,
+      "page": 33,
+      "quote": "corso delle ferie, verrà corrisposto il trattamento economico relativo alle festività stesse",
+      "requirement_ids": [
+        "sunday_holiday_in_ferie_1_26"
       ]
     },
     {
@@ -1440,7 +1506,7 @@
       "clause": "Art. 91",
       "text": 0,
       "page": 95,
-      "quote": "In caso di intervento della cassa integrazione guadagni rimane a carico dell’azienda, limitatamente alle prime due settimane di sospensione, la differenza tra quanto corrisposto dall’Ente previdenziale ed il normale trattamento di festività. Fanno eccezione le festività di cui ai numeri 4) e 5) per le quali il trattamento integrativo sarà ugualmente corrisposto dall’azienda anche oltre le due settimane di sospensione.",
+      "quote": "I trattamenti integrativi di cui ai due commi precedenti sono commisurati al 100% della retribuzione normale netta.",
       "requirement_ids": [
         "sunday_holiday_operai_cig"
       ]
@@ -1484,7 +1550,7 @@
       "clause": "Allegati A–C",
       "text": 0,
       "page": 201,
-      "quote": "dall’1,50% della quota della tariffa di cottimo pieno esclusivamente riferita all’elemento retributivo nazionale",
+      "quote": "Una contribuzione di uguale misura sarà versata dall’azienda datrice di lavoro.",
       "requirement_ids": [
         "supplementary_pension_home_worker_pre_1993"
       ]
@@ -1627,7 +1693,7 @@
       "clause": "Capitolo VIII",
       "text": 0,
       "page": 171,
-      "quote": "la misura del TFR per l’anzianità maturata dopo il 1° giugno 1982 è stabilita in 11,10/30 per lo scaglione dal 1° al 4° anno",
+      "quote": "successivamente valgono le quote annue di cui alla Norma transitoria n. 2 dell’allegato F “Calcolo del TFR per gli operai fino al 31 dicembre 1988”",
       "requirement_ids": [
         "termination_tfr_cotton_spinning_assistants_1982"
       ]
@@ -1638,7 +1704,7 @@
       "clause": "Art. 79",
       "text": 0,
       "page": 88,
-      "quote": "le indennità predette calcolate in via",
+      "quote": "le indennità predette calcolate in via convenzionale su una anzianità di 5 anni",
       "requirement_ids": [
         "termination_tfr_death_five_year_min"
       ]
@@ -1671,7 +1737,7 @@
       "clause": "Allegati F–L",
       "text": 0,
       "page": 215,
-      "quote": "dal     1°       al         4°      anno di anzianità: 8,32/30;",
+      "quote": "Dal 1° gennaio 1989 gli scaglioni del trattamento di fine rapporto per la qualifica operaia saranno equiparati allo scaglione della qualifica impiegatizia (30/30).",
       "requirement_ids": [
         "termination_tfr_pre_1989_worker_tranches"
       ]
@@ -1682,7 +1748,7 @@
       "clause": "Capitolo VIII",
       "text": 0,
       "page": 172,
-      "quote": "nella misura di 18/30 per ogni anno di servizio compiuto fino a 18 anni di anzianità.",
+      "quote": "Le anzianità precedentemente maturate saranno liquidate in base alle disposizioni prescritte dall’art. 78 - Trattamento di fine rapporto.",
       "requirement_ids": [
         "termination_tfr_silk_finishing_superspecialists"
       ]
@@ -1792,7 +1858,7 @@
       "clause": "Allegati A–C",
       "text": 0,
       "page": 201,
-      "quote": "saranno riconosciute 16 ore annue",
+      "quote": "che verranno retribuite convenzionalmente sulla base dell’elemento retributivo nazionale e del minimo di cottimo dell’operaio qualificato.",
       "requirement_ids": [
         "union_leave_home_worker_16_hours"
       ]
@@ -1803,7 +1869,7 @@
       "clause": "Allegati F–L",
       "text": 0,
       "page": 219,
-      "quote": "una giornata di permesso retribuito",
+      "quote": "una giornata di permesso retribuito per la partecipazione alle riunioni",
       "requirement_ids": [
         "union_leave_previmoda_assembly_day"
       ]
@@ -1814,7 +1880,7 @@
       "clause": "Allegato C",
       "text": 0,
       "page": 209,
-      "quote": "moltiplicando le 8 ore mensili di permesso per 12 mesi",
+      "quote": "moltiplicando le 8 ore mensili di permesso per 12 mesi e per i 6 componenti della R.S.U.",
       "requirement_ids": [
         "union_leave_rsu_121_to_200"
       ]
@@ -1825,7 +1891,7 @@
       "clause": "Allegato C",
       "text": 0,
       "page": 209,
-      "quote": "un’ora l’anno per dipendente",
+      "quote": "un’ora l’anno per dipendente moltiplicata per il numero dei dipendenti",
       "requirement_ids": [
         "union_leave_rsu_16_to_120"
       ]
@@ -1839,6 +1905,28 @@
       "quote": "nella misura massima del 10% della retribuzione netta",
       "requirement_ids": [
         "wage_deduction_damages_10"
+      ]
+    },
+    {
+      "id": "welfare_benefit",
+      "variant": "annual_2024",
+      "clause": "Capitolo VI C",
+      "text": 1,
+      "page": 38,
+      "quote": "200 euro entro il 31 dicembre 2024",
+      "requirement_ids": [
+        "welfare_benefit_annual_2024"
+      ]
+    },
+    {
+      "id": "welfare_benefit",
+      "variant": "annual_2025",
+      "clause": "Capitolo VI C",
+      "text": 1,
+      "page": 38,
+      "quote": "200 euro entro il 31 dicembre 2025",
+      "requirement_ids": [
+        "welfare_benefit_annual_2025"
       ]
     },
     {
@@ -1902,7 +1990,7 @@
       "clause": "Capitolo VII, Cotone, livello 3",
       "text": 0,
       "page": 135,
-      "quote": "dopo 18 mesi di permanenza al secondo livello",
+      "quote": "Addetto alle macchine di tessitura (per i primi 18 mesi); (dopo 18 mesi di permanenza al secondo livello)",
       "requirement_ids": [
         "worker_category_cotton_weaving_18_month"
       ]
@@ -2001,7 +2089,7 @@
       "clause": "Capitolo VII Articoli da caccia L2",
       "text": 0,
       "page": 144,
-      "quote": "fino a una anzianità di 12 mesi",
+      "quote": "fino a una anzianità di 12 mesi sarà retribuito con la paga mensile contrattuale di cui alla corrispettiva Nota inserita nella tabella salariale",
       "requirement_ids": [
         "worker_category_hunting_12_month"
       ]
@@ -2188,7 +2276,7 @@
       "clause": "Capitolo VII Fotoincisione L2",
       "text": 0,
       "page": 166,
-      "quote": "OPERAI QUALIFICATI LUCIDISTI ed ELABORATORI A CAD in possesso di diploma di Scuola Superiore di indirizzo artistico o tecnico; La permanenza in questo livello è di due anni.",
+      "quote": "La permanenza in questo livello è di due anni.",
       "requirement_ids": [
         "worker_category_photogravure_cad_2_years"
       ]
@@ -2199,7 +2287,7 @@
       "clause": "Capitolo VII fotoincisione, livello 1",
       "text": 0,
       "page": 166,
-      "quote": "per un periodo non superiore a 12 mesi",
+      "quote": "per un periodo non superiore a 12 mesi, gli operai di prima assunzione nel settore, addetti a lavori semplici",
       "requirement_ids": [
         "worker_category_photogravure_first_hire_12_month"
       ]
@@ -2221,7 +2309,7 @@
       "clause": "Art. 51",
       "text": 0,
       "page": 70,
-      "quote": "ha diritto a conservare il 50% della differenza",
+      "quote": "Il lavoratore che ritorna alle precedenti mansioni dopo aver sostituito per almeno sei mesi un assente con diritto alla conservazione del posto, ha diritto a conservare il 50% della differenza fra le due retribuzioni (elemento retributivo nazionale più elementi collettivi aziendali).",
       "requirement_ids": [
         "worker_category_replacement_half_difference"
       ]
@@ -2294,17 +2382,6 @@
     },
     {
       "id": "working_time",
-      "variant": "discontinuous_without_lodging_50",
-      "clause": "Art. 84",
-      "text": 0,
-      "page": 91,
-      "quote": "fino alla 50ª",
-      "requirement_ids": [
-        "working_time_discontinuous_without_lodging_50"
-      ]
-    },
-    {
-      "id": "working_time",
       "variant": "discontinuous_50_72",
       "clause": "Art. 84",
       "text": 0,
@@ -2312,6 +2389,17 @@
       "quote": "ovvero 72ª ora settimanale",
       "requirement_ids": [
         "working_time_discontinuous_50_72"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "discontinuous_without_lodging_50",
+      "clause": "Art. 84",
+      "text": 0,
+      "page": 91,
+      "quote": "fino alla 50ª",
+      "requirement_ids": [
+        "working_time_discontinuous_without_lodging_50"
       ]
     },
     {
@@ -2477,39 +2565,6 @@
       "quote": "sarà corrisposta un’integrazione dell’indennità riconosciuta dagli istituti assicuratori fino al raggiungimento del 100% della retribuzione netta normale, dal 1° al 180° giorno",
       "requirement_ids": [
         "workplace_injury_silk_finishing_superspecialists"
-      ]
-    },
-    {
-      "id": "sickness",
-      "variant": "probation_no_contractual_pay",
-      "clause": "Art. 62 D",
-      "text": 1,
-      "page": 20,
-      "quote": "trattamento economico di cui sopra non è dovuto durante il periodo di prova",
-      "requirement_ids": [
-        "sickness_probation_no_contractual_pay"
-      ]
-    },
-    {
-      "id": "annual_leave",
-      "variant": "rol_squad_52",
-      "clause": "Art. 33 1.1",
-      "text": 0,
-      "page": 50,
-      "quote": "addetti alle squadre di cui al comma 4 dell’art. 38 del presente contratto: 52 ore;",
-      "requirement_ids": [
-        "annual_leave_rol_squad_52"
-      ]
-    },
-    {
-      "id": "annual_leave",
-      "variant": "rol_squad_50_nights",
-      "clause": "Art. 33 1.1",
-      "text": 0,
-      "page": 50,
-      "quote": "ulteriori 8 ore.",
-      "requirement_ids": [
-        "annual_leave_rol_squad_50_nights"
       ]
     }
   ],

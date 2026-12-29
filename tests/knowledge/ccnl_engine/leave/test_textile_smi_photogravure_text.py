@@ -1,10 +1,9 @@
-"""Photogravure clauses in signed 2022 PDF pp. 50, 106-107 and 176-177.
+"""Fishing nets transition and photogravure clauses in the signed 2022 PDF.
 
-For workers already in service on 21 May 2010, art. 108 service starts
-on that day: beyond ten years means 21 five-day ferie days in 2026, or
-21 / 12 = 1.75 days for a full month. Beyond eighteen years means 25,
-or 25 / 12 days in 2029. A compliant ELBA artisan firm can absorb ten
-art. 33.1.1 hours: 56 - 10 = 46 annual ROL hours for a day worker.
+Fishing nets p. 177 counts service from 21 May 2010 for incumbent
+intermediates and employees; photogravure p. 176 allows a compliant ELBA
+artisan firm to absorb ten art. 33.1.1 hours: 56 - 10 = 46 annual ROL
+hours for a day worker.
 The 1979 supplement has no national figure in the signed text. A declared
 EUR 50 company amount adds EUR 50 to the month; a declared EUR 72
 historical award, frozen individually at 30 June 2004, adds EUR 72.
@@ -19,6 +18,7 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine import Employment
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.inputs import (
     IndividualElement,
     NoPensionFund,
@@ -40,6 +40,7 @@ def _worker(
     roles: frozenset[str] = frozenset(),
     elements: tuple[IndividualElement, ...] = (),
     category: WorkerCategory = WorkerCategory.IMPIEGATO,
+    month: int = 3,
 ) -> Employment:
     return Employment(
         ccnl_id="tessile-smi",
@@ -47,7 +48,7 @@ def _worker(
         category=category,
         seniority=SeniorityFact(
             months=300 + 12 * (year - 2026),
-            as_of=date(year, 3, 1),
+            as_of=date(year, month, 1),
             source=SenioritySource.EMPLOYER_RECORDS,
             apprenticeship_months=0,
         ),
@@ -60,8 +61,10 @@ def _worker(
     )
 
 
-def _annual(worker: Employment, year: int, bucket: LeaveBucket) -> Decimal:
-    result = regular_period(employment=worker, year=year, month=3)
+def _annual(
+    worker: Employment, year: int, bucket: LeaveBucket, month: int = 3
+) -> Decimal:
+    result = regular_period(employment=worker, year=year, month=month)
     return next(
         b.accrued_twelfths
         for b in result.closing_state.accrual.leave.balances
@@ -69,16 +72,63 @@ def _annual(worker: Employment, year: int, bucket: LeaveBucket) -> Decimal:
     )
 
 
-def test_photogravure_2010_leave_clock() -> None:
-    """The caller identifies a clerk already in service at 21 May 2010."""
-    incumbent = frozenset({"photogravure_in_force_2010"})
-    assert _annual(_worker(roles=incumbent), 2026, LeaveBucket.FERIE) == Decimal(21)
-    assert _annual(_worker(), 2026, LeaveBucket.FERIE) == Decimal(25)
-    assert _annual(
-        _worker(roles=incumbent, category=WorkerCategory.OPERAIO),
-        2026,
-        LeaveBucket.FERIE,
-    ) == Decimal(21)
+@pytest.mark.parametrize(
+    ("year", "day", "employee", "intermediate"),
+    [
+        (2020, 21, 20, 20),
+        (2020, 22, 21, 20),
+        (2022, 21, 21, 20),
+        (2022, 22, 21, 21),
+        (2028, 21, 21, 21),
+        (2028, 22, 25, 21),
+        (2030, 21, 25, 21),
+        (2030, 22, 25, 25),
+    ],
+)
+def test_fishing_net_2010_leave_clock(
+    year: int, day: int, employee: int, intermediate: int
+) -> None:
+    """At level 3 a day = 1853.17 / 173 x 8 = EUR 85.70.
+
+    T p. 177 counts from 21 May 2010; R pp. 32-33 gives employees
+    >10/>18 years and intermediates >12/>20 years, never operai.
+    Thus 20/21/25 days are EUR 1714.00/1799.70/2142.50 at the
+    rounded EUR 85.70 daily rate (20 x 85.70 = 1714.00).
+    """
+    rules = load_ccnl("tessile-smi").work_rules
+    assert rules is not None
+    clerk = rules.leave_rules_by_category[WorkerCategory.IMPIEGATO]
+    when = date(year, 5, day)
+    assert clerk.annual_days(
+        300, when, frozenset({"fishing_net_in_force_2010"})
+    ) == Decimal(employee)
+    assert clerk.annual_days(
+        300, when, frozenset({"fishing_net_intermedio_in_force_2010", "intermedio"})
+    ) == Decimal(intermediate)
+    assert clerk.annual_days(
+        300, when, frozenset({"photogravure_in_force_2010"})
+    ) == Decimal(25)
+    operai = rules.leave_rules
+    assert operai is not None
+    assert operai.annual_days(
+        300, when, frozenset({"fishing_net_in_force_2010"})
+    ) == Decimal(20)
+
+
+def test_fishing_nets_paid_ferie_in_2026() -> None:
+    """The 2010 clerk has 21 days, the intermediate 21, the operaio 20."""
+    for roles, category, expected in [
+        (frozenset({"fishing_net_in_force_2010"}), WorkerCategory.IMPIEGATO, 21),
+        (
+            frozenset({"fishing_net_intermedio_in_force_2010", "intermedio"}),
+            WorkerCategory.IMPIEGATO,
+            21,
+        ),
+        (frozenset({"fishing_net_in_force_2010"}), WorkerCategory.OPERAIO, 20),
+    ]:
+        assert _annual(
+            _worker(roles=roles, category=category), 2026, LeaveBucket.FERIE
+        ) == Decimal(expected)
 
 
 def test_photogravure_elba_rol() -> None:

@@ -23,6 +23,8 @@ import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.sickness.comporto.models import ComportoWindow
+from ccnl_engine.sickness.day.episode_extension import serious_limit, serious_window
 from ccnl_engine.sickness.day.models import SickPayRules
 from ccnl_engine.sickness.history import SicknessHistory
 from ccnl_engine.sickness.indemnity.loaders import load_sick_pay_rates
@@ -121,6 +123,59 @@ def test_impiegati_four_months_of_each_illness(number: int, rate: Decimal) -> No
     """Four months in full (122 days), then half."""
     rules = _rules(WorkerCategory.IMPIEGATO)
     assert _day(rules, number, SicknessEpisode("a", _START, _on(500)))[1] == rate
+
+
+@pytest.mark.parametrize("block", range(10))
+@pytest.mark.parametrize(
+    ("serious", "number", "beyond"),
+    [(False, 394, False), (False, 395, True), (True, 456, False), (True, 457, True)],
+)
+def test_serious_illness_comporto_in_every_block(
+    block: int, serious: bool, number: int, beyond: bool
+) -> None:
+    """Check both sides of the serious and ordinary limits.
+
+    At level 3: EUR 1,853.17 / 26 x 50% = EUR 35.64 through
+    day 456 of a certified serious illness, then EUR 0 employer integration;
+    without it, EUR 35.64 through day 394, then EUR 0.
+    """
+    work = load_ccnl("tessile-smi").work_rules
+    assert work is not None
+    retail = work.subsector_rules["retail_distribution"]
+    blocks = (
+        work.sickness_rules,
+        *work.sickness_rules_by_category.values(),
+        *work.sickness_rules_by_role.values(),
+        retail.sickness_rules,
+        *retail.sickness_rules_by_category.values(),
+    )
+    rules = blocks[block]
+    assert rules is not None
+    episode = SicknessEpisode("a", _START, _on(500), serious_illness=serious)
+    if block >= 7 and not serious:
+        number = 183 if not beyond else 184
+    assert _day(rules, number, episode)[2] is beyond
+
+
+def test_optional_serious_extension_requires_both_window_and_diagnosis() -> None:
+    """No extension without a clause or diagnosis; 394 stays 394.
+
+    At level 3, 394 days at 50% pay EUR 35.64 on their last day;
+    an eligible 456th day pays EUR 35.64, the 457th pays EUR 0.
+    """
+    window = ComportoWindow(
+        seniority_months_from=0, window_months=30, comporto_days=394
+    )
+    assert serious_window(None, True, 456) is None
+    assert serious_window(window, False, 456) is window
+    assert serious_window(window, True, None) is window
+    extended = serious_window(window, True, 456)
+    assert extended is not None
+    assert extended.comporto_days == 456
+    assert serious_limit(394, False, 456) == 394
+    assert serious_limit(394, True, None) == 394
+    assert serious_limit(394, True, 456) == 456
+    assert serious_limit(500, True, 456) == 500
 
 
 def test_the_comporto_over_909_days_and_with_a_disability() -> None:

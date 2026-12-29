@@ -42,6 +42,7 @@ class WelfareCredit(BaseModel):
     part_time_proportional: bool = False
     service_months_proportional: bool = False
     fixed_term_contract_duration: bool = False
+    unpaid_leave_check: bool = False
     eligibility_month: int | None = Field(default=None, ge=1, le=12)
     eligibility_day: int | None = Field(default=None, ge=1, le=31)
     provenance: RuleProvenance

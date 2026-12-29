@@ -26,7 +26,9 @@ if TYPE_CHECKING:
 pytestmark = pytest.mark.census("tessile-smi")
 
 
-def _month(category: WorkerCategory, leave: bool) -> PeriodResult:
+def _month(
+    category: WorkerCategory, leave: bool, days: tuple[date, ...] | None = None
+) -> PeriodResult:
     worker = Employment(
         ccnl_id="tessile-smi",
         level_code="3",
@@ -38,8 +40,8 @@ def _month(category: WorkerCategory, leave: bool) -> PeriodResult:
         contract_type=Permanent(),
         pension_fund=NoPensionFund(),
     )
-    days = tuple(date(2026, 9, day) for day in range(7, 22))
-    event = DisabilityPermitEvent(days, kind=InsuredPermitKind.MARRIAGE)
+    leave_days = days or tuple(date(2026, 9, day) for day in range(7, 22))
+    event = DisabilityPermitEvent(leave_days, kind=InsuredPermitKind.MARRIAGE)
     return regular_period(
         employment=worker,
         year=2026,
@@ -53,6 +55,22 @@ def test_fifteen_paid_days_for_an_impiegato() -> None:
     plain = _month(WorkerCategory.IMPIEGATO, False)
     wedding = _month(WorkerCategory.IMPIEGATO, True)
     assert wedding.period_gross == plain.period_gross == Decimal("1853.17")
+
+
+def test_clothing_clerk_old_cohort_can_state_fifteen_working_days() -> None:
+    """Art. 60 p. 77: employer states cohort and actual working dates.
+
+    Fifteen weekdays from 7 to 25 September span nineteen calendar days;
+    their pay is still the level 3 EUR 1,853.17 monthly, not 19/26 extra.
+    No cohort is inferred from the dates; the employer must attest it.
+    """
+    weekdays = tuple(
+        date(2026, 9, day) for day in range(7, 26) if date(2026, 9, day).weekday() < 5
+    )
+    assert len(weekdays) == 15
+    assert _month(WorkerCategory.IMPIEGATO, True, weekdays).period_gross == Decimal(
+        "1853.17"
+    )
 
 
 def test_an_operaio_has_the_seven_day_inps_offset() -> None:

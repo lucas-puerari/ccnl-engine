@@ -107,7 +107,9 @@ def test_the_clause_of_the_section() -> None:
             SimpleNamespace(  # type: ignore[arg-type]
                 contract=SimpleNamespace(ccnl=ccnl),
                 request=SimpleNamespace(
-                    employer=SimpleNamespace(legacy_section_applicable=legacy),
+                    employer=SimpleNamespace(
+                        legacy_section_applicable=legacy, subsector=None
+                    ),
                     roles=None,
                 ),
                 worker_category=None,

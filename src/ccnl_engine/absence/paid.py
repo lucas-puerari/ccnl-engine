@@ -65,6 +65,7 @@ class AbsenceReason(BaseModel):
             institute, the ratei and the ferie among them.
         tfr_accrues: Whether the TFR accrues all the same, on the pay the
             days deduct.
+        accrues_unpaid: An unpaid absence that retains accrual for all institutes.
         retains_seniority: Whether unpaid leave excludes the extra-month and
             ferie accrual but preserves seniority for the other institutes.
         categories: The worker categories the shares are for; empty for all.
@@ -83,6 +84,7 @@ class AbsenceReason(BaseModel):
     shares: tuple[PaidShare, ...] = ()
     suspends_accrual: bool = False
     tfr_accrues: bool = False
+    accrues_unpaid: bool = False
     retains_seniority: bool = False
     categories: tuple[WorkerCategory, ...] = ()
     roles: frozenset[str] = frozenset()
@@ -96,15 +98,20 @@ class AbsenceReason(BaseModel):
         if self.retains_seniority and (not self.suspends_accrual or self.tfr_accrues):
             msg = "retained seniority needs suspended accrual without TFR pay"
             raise ValueError(msg)
-        effects = (bool(self.shares), self.suspends_accrual, self.hourly_base)
+        effects = (
+            bool(self.shares),
+            self.suspends_accrual,
+            self.hourly_base,
+            self.accrues_unpaid,
+        )
         if sum(effects) != 1:
             msg = (
-                "an absence reason has shares, suspends the accrual or divides the "
-                "hourly base, one of the three"
+                "an absence reason has shares, suspends or retains accrual, "
+                "or divides the hourly base, one of the four"
             )
             raise ValueError(msg)
-        if self.tfr_accrues and not self.suspends_accrual:
-            msg = "tfr_accrues is for a reason that suspends the accrual"
+        if self.tfr_accrues and not (self.suspends_accrual or self.accrues_unpaid):
+            msg = "tfr_accrues needs an unpaid accrual reason"
             raise ValueError(msg)
         if not self.shares and (self.categories or self.roles or self.longest_days):
             msg = "categories, roles and longest_days are for a reason with shares"

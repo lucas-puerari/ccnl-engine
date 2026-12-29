@@ -100,6 +100,14 @@ def _credit_event(
     if bank.kind_premiums and event.kind not in bank.kind_premiums:
         msg = f"the bank has no overtime tier for {event.kind.value}"
         raise InvalidInputError(msg, field="OvertimeEvent.kind", feature="leave")
+    year = leave_year(rules, event.event_date)
+    if (
+        bank.max_hours_per_year is not None
+        and account.balance(bank.bucket, year).accrued + event.hours
+        > bank.max_hours_per_year
+    ):
+        msg = "banked hours exceed the annual limit"
+        raise InvalidInputError(msg, field="OvertimeEvent.hours", feature="leave")
     credit = bank.hours_credited.get(event.kind, _ONE)
     if bank.tier_bonus is not None and bands is not None:
         rate = resolve_overtime_rate(event, bands)

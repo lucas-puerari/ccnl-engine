@@ -1,9 +1,4 @@
-"""Art. 85, signed 2022 PDF p. 91: 1.64% of the national pay hourly.
-
-At level 3 in March 2026 the national monthly amount is EUR 1853.17;
-eight hours of staggered shifts earn 1853.17 / 173 x 8 x .0164 = EUR 1.41.
-Eight ordinary squad hours instead earn EUR 1.18 at 1.38%.
-"""
+"""Art. 85 p. 91 (2022) ended on 31 December 2024 (renewal p. 26)."""
 
 from __future__ import annotations
 
@@ -13,6 +8,7 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine import Employment
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.events import ShiftKind, ShiftWorkEvent
 from ccnl_engine.inputs import NoPensionFund, Permanent
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
@@ -25,14 +21,14 @@ pytestmark = pytest.mark.census("tessile-smi")
 @pytest.mark.parametrize(
     ("roles", "expected"),
     [
-        pytest.param(frozenset({"staggered_shift"}), Decimal("1.41"), id="staggered"),
+        pytest.param(frozenset({"staggered_shift"}), Decimal("1.18"), id="staggered"),
         pytest.param(frozenset(), Decimal("1.18"), id="ordinary-squad"),
     ],
 )
 def test_staggered_shift_does_not_change_the_squad_rate(
     roles: frozenset[str], expected: Decimal
 ) -> None:
-    """The art. 85 rate is restricted to the old staggered-shift arrangement."""
+    """a1: 1.64% pays zero; ordinary squad: 1853.17 / 173 x 8 x .0138 = 1.18."""
     worker = Employment(
         ccnl_id="tessile-smi",
         level_code="3",
@@ -58,3 +54,15 @@ def test_staggered_shift_does_not_change_the_squad_rate(
         )
         == expected
     )
+
+
+def test_historical_staggered_rate() -> None:
+    """a1: before repeal, 8 x 1798.45 / 173 x .0164 = EUR 1.36."""
+    work = load_ccnl("tessile-smi").work_rules
+    assert work is not None
+    assert work.time_supplements is not None
+    band = next(
+        b for b in work.time_supplements.supplement_bands if b.code == "TESS_SCACCHI"
+    )
+    assert band.rate.value_at(date(2024, 12, 31)) == Decimal("0.0164")
+    assert not band.rate.applies_on(date(2025, 1, 1))

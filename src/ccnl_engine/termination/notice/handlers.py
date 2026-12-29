@@ -22,6 +22,10 @@ from typing import TYPE_CHECKING
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.event.handlers import EventEffect
 from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.termination.death.rules import (
+    death_service_shortfall,
+    survivor_unknown,
+)
 from ccnl_engine.termination.notice.debt.rules import worker_debt_effect
 from ccnl_engine.termination.notice.early_end.rules import owed_period
 from ccnl_engine.termination.notice.end.validators import checked_end
@@ -259,4 +263,19 @@ def _handle_notice_indemnity(
     nil = nil_reason(event, terms, cause)
     if nil is not None:
         return EventEffect(decisions=[decided(terms, nil, _ZERO, inputs)])
-    return _owed_notice(event, ctx, terms, stated, ended, inputs)
+    effect = _owed_notice(event, ctx, terms, stated, ended, inputs)
+    minimum = None if terms.rules is None else terms.rules.death_minimum_service_years
+    if (
+        cause is TerminationCause.DEATH
+        and terms.hired_on is not None
+        and death_service_shortfall(
+            minimum,
+            terms.hired_on,
+            ended,
+            permanent=terms.permanent,
+            probation_until=terms.probation_until,
+        )
+        and terms.eligible_death_survivor is None
+    ):
+        effect.issues.append(survivor_unknown("termination_notice"))
+    return effect

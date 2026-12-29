@@ -40,6 +40,31 @@ def _worker(
     return SicknessWorker(work_pattern=pattern, holidays=holidays, week_days=week_days)
 
 
+def test_a_six_month_vertical_pattern_scales_the_window_by_annual_hours() -> None:
+    """Three-fifths weekly hours for half the year is 3/10 of full time."""
+    episode = SicknessEpisode("winter", date(2026, 1, 5), date(2026, 1, 6))
+    treatment = _treatment(episode, ())
+    pattern = WorkPattern(months=frozenset(range(1, 7)))
+    treatment = replace(
+        treatment,
+        rules=treatment.rules.model_copy(update={"vertical_window_proportional": True}),
+        worker=replace(_worker(pattern), hours_share=Decimal("0.6")),
+    )
+    assert treatment.vertical_ratio == Decimal("0.3")
+
+
+def test_weekday_only_vertical_hours_have_no_months_multiplier() -> None:
+    """Three eight-hour days of five make 24/40, not half a year."""
+    episode = SicknessEpisode("winter", date(2026, 1, 5), date(2026, 1, 6))
+    treatment = _treatment(episode, ())
+    treatment = replace(
+        treatment,
+        rules=treatment.rules.model_copy(update={"vertical_window_proportional": True}),
+        worker=replace(treatment.worker, hours_share=Decimal("0.6")),
+    )
+    assert treatment.vertical_ratio == Decimal("0.6")
+
+
 def test_the_weekday_hours_set_the_agreed_days() -> None:
     """Monday, Wednesday and Friday: 153 days, Easter Monday out."""
     pattern = WorkPattern(

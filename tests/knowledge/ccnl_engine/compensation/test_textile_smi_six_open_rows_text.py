@@ -18,6 +18,8 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
@@ -30,6 +32,8 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.compensation.welfare.rules import welfare_issue
 from ccnl_engine.events import OvertimeEvent
 from ccnl_engine.inputs import (
     EarnedIncrements,
@@ -42,7 +46,12 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
+from ccnl_engine.run.models import RunKind
+from ccnl_engine.run.types import PeriodId
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+
+if TYPE_CHECKING:
+    from ccnl_engine.period.context.services import RunContext
 from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
 from tests.knowledge.ccnl_engine.support import regular_period
 
@@ -123,7 +132,13 @@ def test_housed_custodian_has_seventy_two_ordinary_hours() -> None:
     ) == Decimal("14.46")
 
 
-def _welfare_result(started: date, contract: Permanent | FixedTerm) -> PeriodResult:
+def _welfare_result(
+    started: date,
+    contract: Permanent | FixedTerm,
+    *,
+    year: int = 2026,
+    probation: date | None = None,
+) -> PeriodResult:
     """Run the annual notice for a worker with twenty of forty weekly hours.
 
     Returns:
@@ -131,13 +146,13 @@ def _welfare_result(started: date, contract: Permanent | FixedTerm) -> PeriodRes
     """
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
-            run=PayrollRun.regular(2026, 12),
-            payment_date=date(2026, 12, 27),
+            run=PayrollRun.regular(year, 12),
+            payment_date=date(year, 12, 27),
             employment=Employment(
                 ccnl_id="tessile-smi",
                 level_code="3",
                 contract_type=contract,
-                employment_period=EmploymentPeriod(started),
+                employment_period=EmploymentPeriod(started, probation_until=probation),
                 pension_fund=NoPensionFund(),
                 weekly_hours=WeeklyHours(Decimal(20)),
                 full_time_weekly_hours=WeeklyHours(Decimal(40)),
@@ -162,6 +177,59 @@ def test_welfare_is_prorated_for_service_and_part_time() -> None:
         for issue in boundary.issues
         if issue.code == "welfare_credit_due"
     )
+
+
+def _welfare_notice(
+    year: int, probation: date | None = None, *, month: int = 12
+) -> str | None:
+    """Check the yearly clause without a tax bundle for historical years.
+
+    Returns:
+        The non-cash notice, or None in probation.
+    """
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            contract=SimpleNamespace(ccnl=load_ccnl("tessile-smi")),
+            run_kind=RunKind.REGULAR,
+            request=SimpleNamespace(
+                period_id=PeriodId(year, month),
+                employment_period=EmploymentPeriod(
+                    date(year, 1, 1), probation_until=probation
+                ),
+                contract_type=Permanent(),
+                weekly_hours=WeeklyHours(Decimal(20)),
+                full_time_weekly_hours=WeeklyHours(Decimal(40)),
+                events=(),
+            ),
+        ),
+    )
+    issue = welfare_issue(ctx)
+    return None if issue is None else issue.message
+
+
+def test_welfare_outside_signed_years_and_before_december() -> None:
+    """R 38: no EUR 200 in 2023 or 2027; December is the grant deadline."""
+    assert _welfare_notice(2023) is None
+    assert _welfare_notice(2027) is None
+    assert _welfare_notice(2024, month=11) is None
+
+
+@pytest.mark.parametrize("year", [2024, 2025, 2026])
+def test_welfare_each_signed_year_and_probation(year: int) -> None:
+    """R 38: 200 x 12/12 x 20/40 = 100 EUR; probation owes zero.
+
+    The non-cash EUR 100 is excluded from gross and TFR; the employer must
+    confirm whether the worker was on unpaid leave on 31 December.
+    """
+    notice = _welfare_notice(year)
+    assert f"100.00 euro of welfare available for {year}" in (notice or "")
+    assert f"unpaid leave on {year}-12-31" in (notice or "")
+    assert _welfare_notice(year, date(year, 12, 31)) is None
+    assert _welfare_notice(year, date(year, 12, 30)) is not None
+    if year == 2026:
+        result = _welfare_result(date(year, 1, 1), Permanent())
+        assert not [i for i in result.pay_items if "welfare" in i.item_id]
 
 
 def test_welfare_fixed_term_requires_six_months() -> None:

@@ -93,6 +93,9 @@ def _work_subsectors(rules: CCNLWorkRules) -> set[str]:
         for extra in permit.extra_hours:
             named.update(extra.subsectors, extra.excluded_subsectors)
     named.update(rules.subsector_rules)
+    if rules.sunday_holidays is not None:
+        for subsectors in rules.sunday_holidays.subsector_only_holidays.values():
+            named.update(subsectors)
     travel = rules.travel_allowance
     named.update(() if travel is None else (*travel.subsectors, *travel.by_subsector))
     return named

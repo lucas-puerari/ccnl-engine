@@ -157,6 +157,8 @@ Federmeccanica art. 7: `harsh_site` aumenta ogni importo del 10% (alta montagna,
 
 `amount`, `separate_tax_rate` (entrambi facoltativi): TFR alla cessazione (art. 19 TUIR). Vedi [liquidazione](pay-components.md#settlement-at-the-termination).
 
+Se il CCNL prevede un'anzianità minima in caso di morte, indica `eligible_death_survivor=True` solo per il coniuge superstite o per un figlio minorenne già convivente e a carico del lavoratore. Con `False` il motore paga TFR e preavviso ordinari. Se non lo indichi, paga gli importi ordinari e segnala che il risultato è provvisorio. Il dato sta nell'evento del TFR e sceglie anche la fascia di preavviso per morte, se i due eventi sono nella stessa esecuzione. Chi è in prova, chi ha un contratto a termine e chi ha già superato il minimo mantengono l'anzianità ordinaria.
+
 #### Lavoro durante la presenza { #presenceworkevent }
 
 `hours`, `night_hours`, `level_code`, `rest_day_or_holiday`: lavoro richiesto durante la presenza notturna, alla paga oraria del livello (`work_rules.presence_work`) con una maggiorazione. Imponibile IRPEF, INPS e TFR. Vedi [assistenza notturna](domestic-work.md#night-care-and-relief-carers).
@@ -171,7 +173,7 @@ Federmeccanica art. 7: `harsh_site` aumenta ogni importo del 10% (alta montagna,
 
 #### Permesso studio { #studypermitevent }
 
-`kind` (`StudyPermitKind`: `exam_preparation`, `right_to_study`), `hours`, `hours_taken_before`. La paga mensile lo include. Il motore rifiuta le ore oltre il limite CCNL, riproporzionato per il part time quando previsto.
+`kind` (`StudyPermitKind`: `exam_preparation`, `right_to_study`, `compulsory_schooling`, `university_exam`, `graduation_exam`), `hours`, `hours_taken_before`. La paga mensile lo include. Il motore rifiuta le ore oltre il limite CCNL, riproporzionato per il part time quando previsto. Se il CCNL concede ore per un esame, usa un evento per ogni esame, indica solo le ore retribuite previste per quell'esame e lascia `hours_taken_before` a zero. Un CCNL può riservare queste ore a un ruolo, per esempio `sales_rep`.
 
 #### Cottimo { #pieceworkevent }
 

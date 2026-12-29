@@ -147,8 +147,12 @@ class SundayHolidayPay(BaseModel):
             further daily quota beside the pay of the sickness (art. 79 c. 4).
         paid_in_ferie: Whether a listed weekday holiday inside a span of ferie
             pays an extra daily quota (Vigilanza art. 85).
+        ferie_holidays_consume_days: A holiday in ferie counts toward the stated
+            length of leave rather than extending its calendar span.
         permit_on_request: Day codes whose further day the worker may take as a
             paid permit instead (:mod:`~.permit.rules`; FISM art. 65).
+        subsector_only_holidays: Holiday codes paid only for listed employer
+            subsectors; an unstated subsector retains the quota.
         statutory_only_roles: Roles (``Employment.roles``) the clause does not
             pay: their holders keep the civil holidays of the law, at the quota
             of the clause (Chimica art. 11: the day more is for the "lavoratore
@@ -190,8 +194,10 @@ class SundayHolidayPay(BaseModel):
     former_days_by_hour: tuple[str, ...] = ()
     paid_in_sickness: bool = False
     paid_in_ferie: bool = False
+    ferie_holidays_consume_days: bool = False
     permit_on_request: tuple[str, ...] = ()
     statutory_only_roles: tuple[str, ...] = ()
+    subsector_only_holidays: dict[str, tuple[str, ...]] = Field(default_factory=dict)
     by_category: dict[WorkerCategory, SundayHolidayPay] = Field(default_factory=dict)
     legacy_section: SundayHolidayPay | None = None
     provenance: RuleProvenance
@@ -209,6 +215,22 @@ class SundayHolidayPay(BaseModel):
             code for a in self.added_from if a.valid_from <= day for code in a.holidays
         )
         return frozenset((*self.holidays, *added))
+
+    def for_subsector(self, subsector: str | None) -> SundayHolidayPay:
+        """Keep restricted holidays for an unstated or eligible subsector.
+
+        Returns:
+            The clause with ineligible holiday quotas removed.
+        """
+        if subsector is None or not self.subsector_only_holidays:
+            return self
+        kept = tuple(
+            code
+            for code in self.holidays
+            if code not in self.subsector_only_holidays
+            or subsector in self.subsector_only_holidays[code]
+        )
+        return self.model_copy(update={"holidays": kept})
 
     def for_roles(self, roles: frozenset[str] | None) -> SundayHolidayPay:
         """Return the clause as it pays a worker holding ``roles``.

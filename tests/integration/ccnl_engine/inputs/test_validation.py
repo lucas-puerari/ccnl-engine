@@ -56,6 +56,7 @@ from ccnl_engine.inputs import (
     EmploymentPeriod,
     FamilyComposition,
     ForeignTaxPaid,
+    HomeWorkFacts,
     OpeningBalances,
     PaymentId,
     PayrollRunId,
@@ -131,6 +132,7 @@ _VALID: dict[type, dict[str, Any]] = {
         "event_date": _DAY,
         "amount": _ONE,
         "separate_tax_rate": Decimal("0.2"),
+        "eligible_death_survivor": True,
     },
     Employment: {
         "ccnl_id": "metalmeccanico-federmeccanica",
@@ -171,6 +173,7 @@ _VALID: dict[type, dict[str, Any]] = {
         "quality": "declared",
     },
     PeriodFacts: {},
+    HomeWorkFacts: {"tariff_pay": _ONE, "ern_tariff_pay": _ONE},
     PayrollRun: {"run_kind": "regular", "month": 6, "year": _YEAR},
     PayrollRunId: {"year": _YEAR, "month": 6, "kind": "regular"},
     PaymentId: {
@@ -254,6 +257,20 @@ def _build(cls: type, field: str, value: object) -> object:
         return cls(**{**_VALID[cls], field: value})
     except InvalidInputError as error:
         return error
+
+
+@pytest.mark.parametrize(
+    ("cls", "field"),
+    [
+        (HomeWorkFacts, "ern_tariff_pay"),
+        (TerminationTFREvent, "eligible_death_survivor"),
+    ],
+)
+def test_new_public_facts_reject_wrong_types(cls: type, field: str) -> None:
+    """The two optional facts must not silently coerce arbitrary objects."""
+    error = _build(cls, field, object())
+    assert isinstance(error, InvalidInputError)
+    assert error.field == f"{cls.__name__}.{field}"
 
 
 def test_every_valid_input_constructs() -> None:

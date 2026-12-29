@@ -194,6 +194,9 @@ class _AmountsInput:
     upcoming_elements: Decimal = Decimal(0)
     upcoming_substitute: Decimal = Decimal(0)
     substitute_pay: Decimal = Decimal(0)
+    home_pension_ern_base: Decimal | None = None
+    home_pension_employer_rate: Decimal | None = None
+    home_pension_tfr_amount: Decimal | None = None
 
     @property
     def tfr_pay(self) -> Decimal:

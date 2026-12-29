@@ -18,6 +18,8 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine import Employment
+from ccnl_engine.absence.insured.injury_integration import tops_up
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.events import WorkInjuryEvent
 from ccnl_engine.inputs import NoPensionFund, Permanent, SeniorityFact, SenioritySource
 from ccnl_engine.sickness.models import SicknessEpisode
@@ -63,8 +65,8 @@ def test_specialist_sickness_waiting_days() -> None:
     ) == Decimal("427.65")
 
 
-def test_specialist_sickness_ends_after_day_180() -> None:
-    """The signed chapter ends the special employer top-up on day 180."""
+def test_specialist_sickness_continues_after_day_180() -> None:
+    """The general half-rate applies after the specialist's 180 full-pay days."""
     worker = replace(
         specialist(),
         seniority=SeniorityFact.since(
@@ -77,11 +79,16 @@ def test_specialist_sickness_ends_after_day_180() -> None:
         month=3,
         events=(SicknessEpisode("long", date(2025, 9, 1), date(2026, 3, 10)),),
     )
-    assert not [i for i in result.pay_items if i.item_id.endswith("_intg")]
+    # Point 10, T 172/R 20: eight March sick days after day 180 have
+    # EUR 1853.17 / 26 * 8 * 50% = EUR 285.10 before daily rounding;
+    # eight rounded daily shares give EUR 285.11 (formerly EUR 0).
+    assert [i.amount for i in result.pay_items if i.item_id.endswith("_intg")] == [
+        Decimal("285.11")
+    ]
 
 
-def test_specialist_injury_top_up_ends_after_day_180() -> None:
-    """The 1 September injury is covered in February, not in March."""
+def test_specialist_injury_top_up_after_day_180() -> None:
+    """The art. 61 target continues through clinical recovery."""
     worker = replace(
         specialist(),
         seniority=SeniorityFact.since(
@@ -93,6 +100,14 @@ def test_specialist_injury_top_up_ends_after_day_180() -> None:
     march = regular_period(employment=worker, year=2026, month=3, events=(injury,))
     assert [i for i in february.pay_items if i.item_id.endswith("_intg")]
     assert [i for i in march.pay_items if i.item_id.endswith("_inail")]
+    work_rules = load_ccnl("tessile-smi").work_rules
+    assert work_rules is not None
+    rule = work_rules.injury_rules_by_role["silk_finishing_superspecialist"]
+    assert tops_up(rule, injury.injury_on, date(2026, 2, 27))
+    assert tops_up(rule, injury.injury_on, date(2026, 2, 28))
+    # Point 10, T 172 and T 77: art. 61 still targets 100% net beyond
+    # 180 days; here the INAIL payment of EUR 580.23 already covers the
+    # amount due for the remaining paid days, so employer top-up is EUR 0.
     assert not [i for i in march.pay_items if i.item_id.endswith("_intg")]
 
 

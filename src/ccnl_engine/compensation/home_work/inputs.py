@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from decimal import Decimal
 
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.validators import require_decimal
 
 __all__ = ["HomeWorkFacts"]
@@ -25,6 +26,9 @@ class HomeWorkFacts:
             compares the tariffs with them; ``None`` is unknown: the run then
             has a ``missing_fact`` blocker, unless it pays no tariff.
         tariff_minutes: Measured minutes not already included in tariff_pay.
+        ern_tariff_pay: The ERN-only portion of the full piecework tariff,
+            excluding all other tariff elements; required when the fund's
+            home-worker clause computes contributions on that portion.
         piecework_share: Agreed piecework percentage for tariff_minutes.
         daily_ancillary: Daily ancillary amount applied to tariff_minutes / 480.
         night_hours: Indispensable hours between 22 and 6 on an overnight job.
@@ -38,6 +42,7 @@ class HomeWorkFacts:
     tariff_pay: Decimal
     measured_hours: Decimal | None = None
     tariff_minutes: Decimal | None = None
+    ern_tariff_pay: Decimal | None = None
     piecework_share: Decimal | None = None
     daily_ancillary: Decimal | None = None
     night_hours: Decimal = Decimal(0)
@@ -49,6 +54,7 @@ class HomeWorkFacts:
             ("tariff_pay", False),
             ("measured_hours", True),
             ("tariff_minutes", True),
+            ("ern_tariff_pay", True),
             ("piecework_share", self.tariff_minutes is None),
             ("daily_ancillary", True),
             ("night_hours", False),
@@ -61,4 +67,11 @@ class HomeWorkFacts:
                 feature=_FEATURE,
                 minimum=Decimal(0),
                 optional=optional,
+            )
+        if self.ern_tariff_pay is not None and self.ern_tariff_pay > self.tariff_pay:
+            msg = "ERN-only tariff cannot exceed the full tariff"
+            raise InvalidInputError(
+                msg,
+                field="HomeWorkFacts.ern_tariff_pay",
+                feature=_FEATURE,
             )

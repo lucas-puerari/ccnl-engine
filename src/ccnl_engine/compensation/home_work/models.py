@@ -7,6 +7,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = ["HomeWorkRules"]
@@ -36,6 +37,12 @@ class HomeWorkRules(BaseModel):
         night_share: Inside-worker premium for indispensable overnight hours.
         holiday_share: Inside-worker premium for indispensable holiday hours.
         night_holiday_share: Inside-worker premium when both coincide.
+        pre_1993_pension_role: Role identifying a home worker first insured
+            before the fund's cohort boundary; ``None`` without this clause.
+        pre_1993_pension_tfr_share: Portion of the ERN-only tariff transferred
+            to the fund, instead of a portion of the TFR after IVS deduction.
+        pre_1993_pension_employer_rate: Employer's cohort rate including
+            any insurance contribution, if different from the general rate.
         provenance: The clause.
     """
 
@@ -50,4 +57,7 @@ class HomeWorkRules(BaseModel):
     night_share: _Share | None = None
     holiday_share: _Share | None = None
     night_holiday_share: _Share | None = None
+    pre_1993_pension_role: str | None = None
+    pre_1993_pension_tfr_share: _Share | None = None
+    pre_1993_pension_employer_rate: TimeSeries | None = None
     provenance: RuleProvenance

@@ -167,6 +167,25 @@ def test_retained_seniority_needs_unpaid_leave(fields: dict[str, object]) -> Non
         })
 
 
+def test_unpaid_absence_retaining_all_accrual() -> None:
+    """An unpaid month may retain every institute and its TFR base."""
+    reason = AbsenceReason.model_validate({
+        "reason": "parental",
+        "accrues_unpaid": True,
+        "tfr_accrues": True,
+        "provenance": RuleProvenance(status=ProvenanceStatus.MISSING),
+    })
+    assert reason.accrues_unpaid
+    assert reason.tfr_accrues
+    with pytest.raises(ValidationError, match="tfr_accrues needs"):
+        AbsenceReason.model_validate({
+            "reason": "invalid",
+            "shares": [{"valid_from": "2026-01-01", "share": "0.5"}],
+            "tfr_accrues": True,
+            "provenance": RuleProvenance(status=ProvenanceStatus.MISSING),
+        })
+
+
 def test_the_notice_of_a_leave_with_the_tfr() -> None:
     """The notice indemnity keeps the months: the increments alone lose them."""
     event = replace(_LEAVE, reason="suspension_after_leave")
@@ -193,13 +212,14 @@ def test_no_notice_while_the_leave_may_go_on() -> None:
             "shares": [{"valid_from": "2026-01-01", "share": "0.5"}],
         },
         {"suspends_accrual": True, "hourly_base": True},
+        {"accrues_unpaid": True, "suspends_accrual": True},
     ],
-    ids=["none", "both", "strike-out-of-the-seniority"],
+    ids=["none", "both", "strike-out-of-the-seniority", "opposed-accrual"],
 )
 def test_a_reason_has_one_effect(fields: dict[str, object]) -> None:
     """Paid in part, out of the seniority or at the hourly base."""
     provenance = RuleProvenance(status=ProvenanceStatus.MISSING)
-    with pytest.raises(ValidationError, match="one of the three"):
+    with pytest.raises(ValidationError, match="one of the four"):
         AbsenceReason.model_validate({
             "reason": "leave",
             "provenance": provenance,
@@ -252,7 +272,9 @@ def test_the_13th_of_a_year_with_the_leave(
 
 def test_the_tfr_is_of_a_suspending_reason() -> None:
     """A reason paid in part has no TFR of its own."""
-    with pytest.raises(ValidationError, match="tfr_accrues is for a reason"):
+    with pytest.raises(
+        ValidationError, match="tfr_accrues needs an unpaid accrual reason"
+    ):
         AbsenceReason.model_validate({
             "reason": "leave",
             "shares": [{"valid_from": "2026-01-01", "share": "0.5"}],

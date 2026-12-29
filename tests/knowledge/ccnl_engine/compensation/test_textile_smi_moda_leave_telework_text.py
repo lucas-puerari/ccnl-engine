@@ -6,7 +6,7 @@ unmeasured telework instead pays zero. A day's marrow testing leave
 preserves EUR 1853.17 rather than deducting 8 x 1853.17 / 176 = EUR 84.24.
 The parental month retains EUR 1853.17 / 13.5 = EUR 137.27 TFR;
 there is no IVS base for a month of unpaid leave to subtract the 0.5%
-worker contribution. It accrues no extra month or ferie.
+worker contribution. The renewal counts it toward every indirect accrual.
 """
 
 from __future__ import annotations
@@ -17,6 +17,7 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine import EmployerProfile, Employment, Headcount
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.events import AbsenceEvent, OvertimeEvent
 from ccnl_engine.inputs import (
     EmploymentPeriod,
@@ -111,15 +112,34 @@ def test_unmeasured_teleworker_overtime() -> None:
     ) == Decimal("115.69")
 
 
-def test_parental_absence_keeps_tfr_alone() -> None:
-    """Art. 56: no indirect accrual, but TFR on the deducted wage."""
+def test_parental_accrual_changes_at_renewal() -> None:
+    """a4: old TFR-only rule ends at 2025; new rule retains all accrual."""
+    work = load_ccnl("tessile-smi").work_rules
+    assert work is not None
+    assert work.absence_rules is not None
+    rules = {r.reason: r for r in work.absence_rules.reasons}
+    old = rules["parental_leave_tfr_only"]
+    new = rules["parental_leave_all_accrual"]
+    assert old.suspends_accrual
+    assert old.valid_until == date(2025, 1, 1)
+    assert new.accrues_unpaid
+    assert new.tfr_accrues
+    assert not new.suspends_accrual
+
+
+def test_parental_absence_accrues_all_institutes() -> None:
+    """a4: 1853.17 / 13.5 = EUR 137.27 TFR; / 12 = EUR 154.43 thirteenth.
+
+    One month earns 20 / 12 ferie days, 56 / 12 ROL hours and 32 / 12
+    ex-festivita hours (balances store these annual amounts in twelfths).
+    """
     event = AbsenceEvent(
         date(2026, 3, 1),
         Decimal(176),
         end_date=date(2026, 3, 31),
         working_days=26,
         no_pay_due=True,
-        reason="parental_leave_tfr_only",
+        reason="parental_leave_all_accrual",
     )
     result = regular_period(employment=_worker(), year=2026, month=3, events=(event,))
     assert [i.amount for i in result.pay_items if i.item_id.startswith("tfr_")] == [
@@ -130,4 +150,14 @@ def test_parental_absence_keeps_tfr_alone() -> None:
         for b in result.closing_state.accrual.leave.balances
         if b.bucket is LeaveBucket.FERIE
     )
-    assert ferie.accrued_twelfths == 0
+    assert ferie.accrued_twelfths == Decimal(20)
+    balances = {
+        b.bucket: b.accrued_twelfths
+        for b in result.closing_state.accrual.leave.balances
+    }
+    assert balances[LeaveBucket.ROL] == Decimal(56)
+    assert balances[LeaveBucket.EX_FESTIVITA] == Decimal(32)
+    window = result.closing_state.accrual.extra_month_windows[0]
+    assert window.matured == Decimal(3)
+    assert not window.non_accruing_days
+    assert window.weighted == Decimal(3)

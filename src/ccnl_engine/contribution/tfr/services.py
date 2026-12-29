@@ -233,7 +233,23 @@ def tfr_accrual(inp: _AmountsInput, breakdown: ContributionBreakdown) -> TfrAccr
     extra = tfr.additional_ivs
     relief = inp.social_relief is not None
     if extra is None or isinstance(inp.contract_type, Apprentice) or relief:
-        return accrual
-    ivs_base = ivs_employer_base(breakdown)
-    deduction = min(quota, money(ivs_base * extra.rate))
-    return replace(accrual, ivs_base=ivs_base, ivs_rate=extra.rate, deduction=deduction)
+        result = accrual
+    else:
+        ivs_base = ivs_employer_base(breakdown)
+        deduction = min(quota, money(ivs_base * extra.rate))
+        result = replace(
+            accrual, ivs_base=ivs_base, ivs_rate=extra.rate, deduction=deduction
+        )
+    if inp.home_pension_tfr_amount is None:
+        return result
+    amount = money(inp.home_pension_tfr_amount)
+    if amount > result.amount:
+        msg = "home-worker pension transfer exceeds the TFR substitute"
+        raise InvalidInputError(
+            msg,
+            feature="pension_fund_contribution",
+        )
+    return replace(
+        result,
+        fund_share=amount / result.amount if result.amount else Decimal(1),
+    )

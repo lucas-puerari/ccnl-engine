@@ -44,6 +44,14 @@ _CATALOG = load_capability_catalog(2026)
 
 #: ``requires_fact`` fields without a case, and why.
 _NOT_EXERCISED: dict[str, str] = {
+    "HomeWorkFacts.ern_tariff_pay": (
+        "pension fund cohort needs ERN tariff; textile pension tests check "
+        "the missing-tariff error"
+    ),
+    "TerminationTFREvent.eligible_death_survivor": (
+        "unknown recipient gives provisional death indemnity; "
+        "test_textile_smi_death_text.py checks the issue"
+    ),
     "HigherDuties.replaces_absent": (
         "honoured by the non-blocking higher_duties_passage_reached notice; "
         "test_unimatica_higher_duties_text.py::"

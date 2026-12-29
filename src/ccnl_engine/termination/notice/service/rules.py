@@ -137,6 +137,7 @@ def service_band(
     day: date,
     ground: DismissalGround | None = None,
     conventional: int | None = None,
+    minimum_months: int | None = None,
 ) -> tuple[NoticeBand | None, int]:
     """Return the band of the worker for ``cause`` on an act of ``day``.
 
@@ -162,6 +163,8 @@ def service_band(
         previous = min(months, seniority.operaio_months)
         months -= previous - int(previous * rules.prior_operaio_share)
     months += conventional_months(rules, conventional)
+    if minimum_months is not None:
+        months = max(months, minimum_months)
     band = rules.band(
         terms.level,
         cause,
