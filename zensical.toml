@@ -102,6 +102,7 @@ nav = [
 
 [theme]
 name = "material"
+language = "it"
 
 [[theme.palette]]
 scheme   = "slate"

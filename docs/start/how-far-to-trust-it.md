@@ -9,10 +9,12 @@ Trova il CCNL nell'[elenco dei contratti](../contracts/index.md) e leggi lo stat
 | Stato | Cosa significa | Cosa non significa |
 | --- | --- | --- |
 | Bozza | Gli importi sono stati inseriti, ma non hanno ancora superato un secondo controllo. | Che siano pronti per decidere una paga. |
-| Verificato da AI | Un'altra AI ha confrontato gli importi con il contratto firmato; almeno un risultato è stato confrontato con una busta paga o un esempio esterno. | Che una persona abbia controllato la tua busta paga o che siano stati provati tutti i casi. |
+| Verificato da AI | Un'altra AI ha confrontato gli importi con il contratto firmato; almeno un risultato è stato confrontato con una busta paga, un esempio pubblicato o un altro software paghe. | Che una persona abbia controllato la tua busta paga o che siano stati provati tutti i casi. |
 | Verificato da una persona | Una persona ha ricontrollato gli stessi importi. | Che i dati del tuo lavoro siano stati inseriti correttamente. |
 
 Se il nome del CCNL è abbreviato sulla busta paga, chiedi all'ufficio paghe quello esatto. Controlla anche le note nella pagina del contratto.
+
+Oggi nessun contratto è stato verificato da una persona. Anche i testi di questo sito sono scritti con l'aiuto dell'intelligenza artificiale: se una frase e la fonte non coincidono, vale la fonte.
 
 ## Cosa non viene calcolato da solo
 
