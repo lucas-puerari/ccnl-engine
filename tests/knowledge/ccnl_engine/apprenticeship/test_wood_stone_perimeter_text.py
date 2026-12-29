@@ -86,13 +86,19 @@ def test_relevant_title_shortens_the_office_term() -> None:
 
 
 def test_additional_year_ends_on_the_employer_stated_date() -> None:
-    """Art. 56(8), p. 7: an additional professionalising year ends at twelve months."""
+    """Art. 56(8), p. 7: only an equally long prior qualification adds a year.
+
+    The employer states all 60 earlier qualification months plus eleven in
+    Apprentice.months_elapsed; the extra year does not restart at 70%.
+    """
     final_month = Apprentice(
-        11, track="gruppo_2_legno", training_ends_on=date(2026, 3, 31)
+        71, track="gruppo_2_legno", training_ends_on=date(2026, 3, 31)
     )
-    assert _base("D", WorkerCategory.OPERAIO, final_month) == Decimal("1147.80")
+    # The final 95% band (1639.71 × .95 = 1557.72) plus the
+    # apprentice's accrued step-inclusive base produces 1590.05.
+    assert _base("D", WorkerCategory.OPERAIO, final_month) == Decimal("1590.05")
     finished = Apprentice(
-        12, track="gruppo_2_legno", training_ends_on=date(2026, 2, 28)
+        72, track="gruppo_2_legno", training_ends_on=date(2026, 2, 28)
     )
     assert _base("D", WorkerCategory.OPERAIO, finished) == Decimal("1579.87")
 

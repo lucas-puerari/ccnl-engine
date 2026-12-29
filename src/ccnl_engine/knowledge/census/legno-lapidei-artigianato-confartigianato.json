@@ -123,7 +123,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_perimeter_text.py::test_additional_year_ends_on_the_employer_stated_date"
       ],
-      "remediation": "The employer states the previous qualification apprenticeship and twelve-month end: Art. 56(8) p. 7: \"ulteriore periodo di apprendistato professionalizzante. In questo caso la durata massima è di 1 anno.\"; wood D rises from EUR 1147.80 to EUR 1579.87 after the contributory net ceiling."
+      "remediation": "Art. 56(8) p. 7: only where the previous qualification or diploma apprenticeship equalled the vocational apprenticeship maximum may an extra year be served. The earlier training counts toward pay progression: the employer includes its months in Apprentice.months_elapsed (60 prior + 11 extra = 71), and states training_ends_on. Wood D then receives EUR 1590.05 in the final month rather than EUR 1147.80 for a new apprentice with eleven months; after completion EUR 1579.87 is the contributory-net-ceiling reading."
     },
     {
       "id": "apprenticeship_group_duration_2018",
