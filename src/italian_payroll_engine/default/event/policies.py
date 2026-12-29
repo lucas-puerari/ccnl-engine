@@ -150,6 +150,9 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
         "without a caller rate have no separate tax, with a blocker",
     ),
     "BonusEvent.tfr_relevant": absence_is_fact("left to the CCNL, or out"),
+    "BonusEvent.project_pay": absence_is_fact(
+        "an undesignated bonus is not an annual project payment"
+    ),
     "BonusEvent.kind": absence_is_fact(
         "an ordinary bonus taxed as income; a preferential kind is declared"
     ),

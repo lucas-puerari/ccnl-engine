@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 132 su 140 |
+| **Clausole con risposta** | 135 su 140 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -31,7 +31,7 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 22 clausole, 11 calcolate"
+??? note "Paga base: 22 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assegno di perequazione AOU | Art. 64 cc. 1-3 | calcolata |
@@ -47,7 +47,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Art. 68 | calcolata |
     | Minimo tabellare | Art. 78 c. 7 | calcolata |
     | Minimo tabellare | Art. 8 | calcolata |
-    | Minimo tabellare | Art. 84 c. 6 | non ancora calcolata |
+    | Minimo tabellare | Art. 84 c. 6 | calcolata |
     | Minimo tabellare | Tabella A2 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Minimo tabellare | Tabella B1 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | non cambia la busta paga |
     | Minimo tabellare | Tabella B2 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
@@ -76,11 +76,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Incarico di posizione organizzativa | Art. 87 cc. 1-3 | calcolata |
     | Mansioni superiori | Art. 24 c. 5 | calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 9 clausole, 7 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 9 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Premio contrattuale | Art. 81 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
-    | Premio contrattuale | Art. 81 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non ancora calcolata |
+    | Premio contrattuale (2 clausole) | Art. 81 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Premio di risultato | Art. 120 c. 2 | calcolata |
     | Premio di risultato | Art. 19 cc. 1-3 | calcolata |
     | Premio di risultato | Art. 76 c. 4 | calcolata |
@@ -185,11 +184,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Part-time | Art. 109 c. 10 | calcolata |
     | Part-time | Art. 21 | calcolata |
 
-??? note "Fondi, previdenza e welfare: 5 clausole, 4 calcolate"
+??? note "Fondi, previdenza e welfare: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Buoni pasto | Art. 3 | calcolata |
-    | Buoni pasto | Art. 60 c. 1 | non ancora calcolata |
+    | Buoni pasto | Art. 60 c. 1 | calcolata |
     | Buoni pasto | Art. 60 cc. 2, 7 | calcolata |
     | Fondo pensione | Art. 94 c. 3 | calcolata |
     | Welfare aziendale | Art. 110 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |

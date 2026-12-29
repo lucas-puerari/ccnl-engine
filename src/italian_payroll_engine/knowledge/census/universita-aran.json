@@ -266,9 +266,12 @@
       "discriminant": "foreign_iis_withholding",
       "rule": "verrà applicata una ritenuta sullo stipendio metropolitano",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2008 art. 84(6), p. 60: personal IIS at 31 December 2002 per month; no overseas IIS salary deduction and pension-base treatment."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_university_foreign_salary_text.py::test_foreign_salary_withholding_preserves_pensionable_gross",
+        "tests/knowledge/italian_payroll_engine/compensation/test_university_foreign_salary_text.py::test_foreign_salary_missing_personal_amount_is_not_guessed"
+      ],
+      "remediation": "2008 art. 84(6), p. 60: net deduction of caller-stated historic monthly IIS leaves gross pensionable; foreign service without a stated amount is noticed."
     },
     {
       "id": "base_salary_promotion_personal_difference",
@@ -454,9 +457,13 @@
       "discriminant": "university_project_cap",
       "rule": "ccnl/universita-aran:bonus",
       "calculation": "bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2024 art. 81(3)(t), p. 97: up to 15% of annual tabular, EUR 292.50/month equivalent; bonus events lack an annual per-worker cap."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_university_project_cap_text.py::test_annual_cap_stops_excess_payment",
+        "tests/knowledge/italian_payroll_engine/compensation/test_university_project_cap_text.py::test_project_cap_exact_boundary_and_unrelated_bonus",
+        "tests/knowledge/italian_payroll_engine/compensation/test_university_project_cap_text.py::test_unknown_year_to_date_does_not_pay_an_unchecked_project"
+      ],
+      "remediation": "2024 art. 81(3)(t), p. 97: designated project bonus capped at 15% of caller-stated exact annual tabular, less caller-stated already paid; excess not paid and noticed; absent facts leave project bonus unpaid with notice."
     },
     {
       "id": "cel_work_hours_range",
@@ -671,9 +678,13 @@
       "discriminant": "employee_contribution",
       "rule": "E’ dovuto il contributo di 1/3 da parte del personale",
       "calculation": "meal_voucher",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2008 art. 60(1), p. 46: EUR 2.33 per EUR 7 meal above the local meal-type cost; no conditional one-third employee deduction."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_university_meal_contribution_text.py::test_employee_share_of_excess_cost_only",
+        "tests/knowledge/italian_payroll_engine/compensation/test_university_meal_contribution_text.py::test_worker_favourable_rounding_and_no_charge_below_standard",
+        "tests/knowledge/italian_payroll_engine/compensation/test_university_meal_contribution_text.py::test_missing_employer_cost_is_not_guessed"
+      ],
+      "remediation": "2008 art. 60(1), p. 46: caller states count, voucher cost and standard meal cost; one third of positive excess is rounded per voucher before net withholding, favouring the worker; missing facts noticed."
     },
     {
       "id": "meal_voucher_employer_adopted",

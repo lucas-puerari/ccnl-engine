@@ -76,9 +76,11 @@ class BonusEvent:
     )
     agreement_signed_on: date | None = None
     tfr_relevant: bool | None = None
+    project_pay: bool = False
 
     def __post_init__(self) -> None:  # noqa: D105
         check_amount(self.event_date, self.amount, "BonusEvent", "bonus")
+        require_bool(self.project_pay, "BonusEvent.project_pay", feature="bonus")
         require_choice(self.kind, _BONUS_KINDS, "BonusEvent.kind", feature="bonus")
         require_date(
             self.agreement_signed_on,
