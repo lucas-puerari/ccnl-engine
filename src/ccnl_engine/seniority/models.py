@@ -33,7 +33,14 @@ __all__ = ["PromotionRepricing", "SeniorityIncrements", "SeniorityTier"]
 
 
 class MaxedBonus(BaseModel):
-    """One-off increase to the last step of staff already maxed on cutoff."""
+    """Raise of the last increment of staff at the maximum on a day.
+
+    Attributes:
+        cutoff: Last day of a month: the maximum counts when it was paid in
+            that month.  An increment first paid later already has the new
+            amount and takes no raise.
+        amount: Monthly raise in EUR, full time, once.
+    """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
     cutoff: date

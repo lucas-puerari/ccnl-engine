@@ -9,6 +9,7 @@ the next increment matures, those matured before a promotion
 
 from __future__ import annotations
 
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.pay_item.rounding.policies import money
@@ -20,14 +21,15 @@ from ccnl_engine.seniority.rules import (
 
 if TYPE_CHECKING:
     from datetime import date
-    from decimal import Decimal
 
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.seniority.inputs import EarnedIncrements, SeniorityFact
     from ccnl_engine.seniority.models import SeniorityIncrements
     from ccnl_engine.seniority.promotion.inputs import SeniorityPromotion
 
-__all__ = ["earned_seniority", "promoted_seniority"]
+__all__ = ["earned_seniority", "maxed_bonus", "promoted_seniority"]
+
+_ZERO = Decimal(0)
 
 
 def _priced_months(increments: SeniorityIncrements, months: int) -> int | None:
@@ -208,3 +210,30 @@ def promoted_seniority(
         return priced(level, now, promoted=True)
 
     return held(level_code, promotion, months_now)
+
+
+def maxed_bonus(
+    increments: SeniorityIncrements, seniority: SeniorityFact | None, as_of: date
+) -> Decimal:
+    """Return the raise of the last increment of staff long at the maximum.
+
+    An increment first paid after the cutoff month is priced on the new table
+    and takes no raise, though its two years may end before the cutoff.
+
+    Args:
+        increments: Increment rules of the CCNL.
+        seniority: Recognised seniority of the worker, if known.
+        as_of: Day the run prices the increments on.
+
+    Returns:
+        The monthly raise, zero when the CCNL has none, before its first day
+        or for whoever was not paid the maximum in the month of the cutoff.
+    """
+    bonus = increments.maxed_bonus
+    if bonus is None or seniority is None or as_of <= bonus.cutoff:
+        return _ZERO
+    earned, maximum = seniority.earned, increments.maximum_count
+    if earned is not None and earned.count < maximum:
+        return _ZERO
+    months = seniority.service_months_on(bonus.cutoff.replace(day=1)) or 0
+    return bonus.amount if months >= increments.cadence_months * maximum else _ZERO

@@ -24,17 +24,25 @@ pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
     ],
 )
 @pytest.mark.parametrize(
-    ("hired", "maxed"),
-    [(date(2014, 12, 31), True), (date(2015, 1, 1), False)],
+    "hired",
+    [
+        date(2010, 1, 1),
+        date(2014, 12, 1),
+        date(2014, 12, 2),
+        date(2014, 12, 31),
+        date(2015, 1, 1),
+    ],
 )
-def test_fifth_step_cutoff(
-    subsector: str,
-    level: str,
-    old_step: Decimal,
-    hired: date,
-    maxed: bool,
+def test_fifth_step_around_the_cutoff(
+    subsector: str, level: str, old_step: Decimal, hired: date
 ) -> None:
-    """Five x old step, plus 5 only for the fifth completed by 31 December."""
+    """Five old steps and EUR 5, or four old steps and one at the new amount.
+
+    Hired by 1 December 2014 the worker was paid the fifth step in December
+    2024: 5 x 9.296 + 5 = 51.48.  Hired later the fifth step is first paid
+    in January 2025 at the new amount: 4 x 9.296 + 14.296 = 51.48, without
+    a further EUR 5.  For stone 5, 5 x 7.75 + 5 = 43.75.
+    """
     result = commercio_run(
         month=1,
         employer=EmployerProfile(headcount=Headcount(20), subsector=subsector),
@@ -43,13 +51,22 @@ def test_fifth_step_cutoff(
         category=WorkerCategory.OPERAIO,
         employment_period=EmploymentPeriod(hired),
     )
-    # Fifth step first payable in January/February 2025 uses the new
-    # rate: 4 x old + (old + 5), plus 5 only if maxed at the cutoff.
     assert amounts(result, "seniority_") == [
-        (
-            old_step * 4 + old_step + Decimal(5) + (Decimal(5) if maxed else Decimal(0))
-        ).quantize(Decimal("0.01"))
+        (old_step * 5 + Decimal(5)).quantize(Decimal("0.01"))
     ]
+
+
+def test_four_steps_take_no_raise() -> None:
+    """Hired in 2017, four steps in January 2026: 3 x 9.296 + 14.296 = 42.18."""
+    result = commercio_run(
+        month=1,
+        employer=EmployerProfile(headcount=Headcount(20), subsector="legno"),
+        ccnl_id="legno-lapidei-artigianato-confartigianato",
+        level_code="D",
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(date(2017, 1, 1)),
+    )
+    assert amounts(result, "seniority_") == [Decimal("42.18")]
 
 
 def test_attested_four_steps_do_not_trigger_fifth_step_bonus() -> None:

@@ -94,8 +94,8 @@ def test_additional_year_ends_on_the_employer_stated_date() -> None:
     final_month = Apprentice(
         71, track="gruppo_2_legno", training_ends_on=date(2026, 3, 31)
     )
-    # The final 95% band (1639.71 x .95 = 1557.72) plus the
-    # apprentice's accrued step-inclusive base produces 1590.05.
+    # The months already served reach the final 100% band, 1639.71, that the
+    # net-pay ceiling of Art. 56(8) p. 6 brings to 1590.05.
     assert _base("D", WorkerCategory.OPERAIO, final_month) == Decimal("1590.05")
     finished = Apprentice(
         72, track="gruppo_2_legno", training_ends_on=date(2026, 2, 28)
