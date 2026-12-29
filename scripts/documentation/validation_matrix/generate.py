@@ -331,7 +331,7 @@ def build_page(rows: dict[str, Row]) -> str:
             "calcolo manuale usa le stesse fonti. Il risultato di un altro programma "
             "è indipendente da quelle fonti. Una busta paga fittizia prodotta da un "
             "altro programma vale meno di una reale. Controllare il minimo non "
-            "convalida il netto. Le note tratte dai dati sono in inglese."
+            "convalida il netto."
         ),
         "Lo stato della verifica dipende da questa pagina. Un CCNL verificato",
         "deve coprire ogni totale (minimo, lordo, contributi del dipendente e",

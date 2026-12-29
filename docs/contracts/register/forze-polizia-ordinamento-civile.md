@@ -148,7 +148,7 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ### Di questo contratto
 
-Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
 !!! note "forze-polizia-ordinamento-civile/assegno_funzionale_conditions_and_special_ranks · seniority · effetto sugli importi: yes · resolved"
     Functional seniority allowance at 17, 27 and 32 years (D.P.R. 51/2009 art. 8): the annual measure / 12, also paid in the thirteenth. Every rank holds the row of its ruolo; commissioners only with the promoted_from_lower_rank role (art. 8 c. 3); the 'coordinatore' increment of D.P.R. 57/2022 art. 5 from four years after the denomination (level_started_on).

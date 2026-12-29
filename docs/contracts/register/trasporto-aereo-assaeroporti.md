@@ -207,7 +207,7 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ### Di questo contratto
 
-Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
 !!! note "trasporto-aereo-assaeroporti/level_9_seniority_zero · seniority · effetto sugli importi: unknown · resolved"
     LEVEL 9 SENIORITY (G23 c. 4, pp. 40-41 of the 2025-2027 text of March 2026): the table of the increments stops at level 8, and none accrues at level 9: the G6 of 4 June 2025 kept a worker at level 9 for 6 months before level 8 (p. 20 of the 2025 text: 'inizialmente assegnato al livello 9 e, dopo 6 mesi di servizio, al livello 8'), short of the biennio of G23 c. 1; the G6 in force from 1 March 2026 (verbale 23 marzo 2026, p. 71) makes level 9 'non utilizzabile ai fini inquadramentali' (p. 82). The amount 0.00 stands.

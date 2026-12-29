@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 2025-04-15 |
 | **Lavoratori** | 215.950 |
 | **Versione delle regole** | `2026.2` |
-| **Verifica** | 🤖 Verificato da AI |
+| **Verifica** | 🤖 AI |
 | **Clausole con risposta** | 157 su 157 |
 
 [← Scheda del contratto](../chimica-farmaceutica-federchimica.md)
@@ -44,7 +44,7 @@ Semplificazioni documentate: 15. Funzioni mancanti: 0. Vedi le [note di questo c
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
 | **Provenienza delle regole** | 429 verified / 3 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
-| **Verifica** | 🤖 Verificato da AI | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
+| **Verifica** | 🤖 AI | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
 
@@ -507,7 +507,7 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ### Di questo contratto
 
-Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
 !!! note "chimica-farmaceutica-federchimica/apprenticeship_minimo_without_ipo · base_salary · effetto sugli importi: yes · resolved"
     APPRENTICESHIP (art. 3 A 7, text of 19 July 2018, pp. 16-17): the contract of 6 months to 3 years is split in two halves; in the first the apprentice is one category below the destination, in the second at the destination, both paid the 'Minimo contrattuale senza I.P.O.'; 'per gli stessi non è previsto l’EDR'. Modelled as an under-classification track by halves (Apprentice.programme_months): the minimo of the category (minimum_by_group). Our reading: the EAR and the elemento perequativo, which the clause does not name, stay; the first half is at the highest position of the category below, and the midpoint month of an odd programme is in the second half. LUBRIFICANTI E GPL (art. 3 A 7, p. 17): two levels, then one, below the destination, at their minimo, on the ladder I, H, G, F, E, D, C, B, A, Q2, Q1; a D of July 2026 2,123.00 and 2,289.00; destination H the level I for two thirds of the contract, then H (two periods, the length read from programme_months, 36 when not stated; the month that holds the two thirds at the H, our reading); the I is no destination. Category F of the Chimica is no destination (p. 17) and has no track; the apprentice Informatore scientifico del farmaco is stated in category C. The Fibre and the Abrasivi have a track each with the minimi of their own table (category D from 1 July 2026, 1,998.03 and 1,828.44; the chemical sector 2,053.03). No table of theirs was found for 1 July 2027: the run of their apprentices stops from that date. Position C3, of the Abrasivi alone, has no apprentices here: the run refuses it as a destination.

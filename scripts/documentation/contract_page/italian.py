@@ -22,11 +22,11 @@ _MONTHS: Final = (
     "dicembre",
 )
 
-#: State of the verification in words, by readiness.
+#: Who verified a CCNL, by readiness: every use has "Verifica" beside or above it.
 READINESS: Final[dict[str, str]] = {
     "draft": "📝 Bozza",
-    "ai_verified": "🤖 Verificato da AI",
-    "human_verified": "🧑 Verificato da una persona",
+    "ai_verified": "🤖 AI",
+    "human_verified": "🧑 Persona",
 }
 
 

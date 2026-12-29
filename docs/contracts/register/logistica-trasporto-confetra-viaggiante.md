@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 2024-12-06 |
 | **Lavoratori** | 531.762 |
 | **Versione delle regole** | `2026.2` |
-| **Verifica** | 🤖 Verificato da AI |
+| **Verifica** | 🤖 AI |
 | **Clausole con risposta** | 151 su 151 |
 
 [← Scheda del contratto](../logistica-trasporto-confetra-viaggiante.md)
@@ -50,7 +50,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
 | **Provenienza delle regole** | 183 verified / 29 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
-| **Verifica** | 🤖 Verificato da AI | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
+| **Verifica** | 🤖 AI | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
 
@@ -822,7 +822,7 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ### Di questo contratto
 
-Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
 !!! note "logistica-trasporto-confetra-viaggiante/holiday_during_injury · sickness · effetto sugli importi: yes · resolved"
     Art. 71(5) tops up letter (b) and (c) holidays in reduced paid sickness for eligible legacy-section employers when EmployerProfile.legacy_section_applicable is true; an unknown fact blocks the target. In a work injury the travelling staff of section one take the total treatment of art. 63 A 12 (art. 63 B 5 bis: 100% then 50% of the gross retribuzione globale for 3+5 or 5+7 months); an employer of the legacy section (section two) pays art. 77(8), full actual net pay and art. 71(5) tops a covered reduced-pay holiday up to full actual pay; the injury holiday target is conditional on the legacy-section employer fact. The separate art. 60 coincident-holiday quota is calculated for national letter (b) holidays; the local patron holiday and any locally substituted day are not calendared.

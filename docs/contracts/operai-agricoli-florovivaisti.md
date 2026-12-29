@@ -5,7 +5,7 @@
 | **Codice CNEL** | A011 |
 | **Ultimo rinnovo** | 28 maggio 2026 |
 | **Scadenza** | 31 dicembre 2029 |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 148 su 148 |
 | **Ultimo controllo** | 27 dicembre 2026 |
 

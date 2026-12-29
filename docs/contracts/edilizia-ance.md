@@ -5,7 +5,7 @@
 | **Codice CNEL** | F012 |
 | **Ultimo rinnovo** | 21 febbraio 2025 |
 | **Scadenza** | 30 giugno 2028 |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 302 su 302 |
 | **Ultimo controllo** | 27 dicembre 2026 |
 

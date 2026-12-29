@@ -5,7 +5,7 @@
 | **Codice CNEL** | I100 |
 | **Ultimo rinnovo** | 6 dicembre 2024 |
 | **Scadenza** | 31 dicembre 2027 |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 119 su 119 |
 | **Ultimo controllo** | 26 dicembre 2026 |
 

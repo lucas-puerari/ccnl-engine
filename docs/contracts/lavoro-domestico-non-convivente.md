@@ -4,7 +4,7 @@
 |---|---|
 | **Codice CNEL** | H501 |
 | **Ultimo rinnovo** | 28 ottobre 2025 |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 69 su 69 |
 | **Ultimo controllo** | 26 dicembre 2026 |
 

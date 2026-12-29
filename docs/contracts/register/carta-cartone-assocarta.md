@@ -162,7 +162,7 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ### Di questo contratto
 
-Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
 !!! note "carta-cartone-assocarta/emc_absorption_unconfirmed · base_salary · effetto sugli importi: unknown · resolved"
     EMC CHECK: art. 49 of the CCNL of 2021 defines the stipendio as 'i valori del TEM e dell'Elemento di Modernizzazione Contrattuale dei minimi tabellari' (CNEL 138131, p. 44), and art. 100 bis keeps the EMC as a voce of the minimi. The signed ipotesi of 10/02/2026 (CNEL 246200, read in full, 8 pages by OCR) sets increments of the minimi and amends neither article; its only 'assorbono' is the coverage of the months of vacanza contrattuale. The unitary union communiqué of 10/02/2026 gives 275 of the 291 euro to the minimi tabellari. The 2026-2028 minimi are the minimi of 2024, EMC included, plus those increments: the model holds.

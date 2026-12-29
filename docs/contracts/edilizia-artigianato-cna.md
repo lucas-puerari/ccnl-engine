@@ -5,7 +5,7 @@
 | **Codice CNEL** | F015 |
 | **Ultimo rinnovo** | - |
 | **Scadenza** | 30 settembre 2028 |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 208 su 208 |
 | **Ultimo controllo** | 27 dicembre 2026 |
 

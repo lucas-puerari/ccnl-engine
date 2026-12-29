@@ -5,7 +5,7 @@
 | **Codice CNEL** | H011 |
 | **Ultimo rinnovo** | 22 marzo 2024 |
 | **Scadenza** | 31 marzo 2027 |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 130 su 130 |
 | **Ultimo controllo** | 26 dicembre 2026 |
 

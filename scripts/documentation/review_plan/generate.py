@@ -186,7 +186,7 @@ def build_page(items: list[Agreement]) -> str:
             "lo stesso numero, il totale del gruppo non indica lavoratori "
             "distinti. Un aggregatore usa un servizio di tabelle invece di "
             "una parte firmataria o una fonte ufficiale. Le sue regole vanno "
-            "ricondotte per prime alla fonte. Le note tratte dai dati sono in inglese."
+            "ricondotte per prime alla fonte."
         ),
         "",
         (

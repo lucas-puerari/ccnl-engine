@@ -64,11 +64,12 @@ function painted() {
   return new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
 }
 
-// Start a page that calculates: prepare() before the engine is there,
-// ready() once it answers.
+// Start a page that calculates: prepare() before the engine is there but with
+// the strings loaded, since t() gives a bare key without them; ready() once
+// the engine answers.
 async function startTool({ prepare = () => {}, ready }) {
-  prepare();
   await startPage();
+  prepare();
   document.getElementById("engine-retry").addEventListener("click", () => location.reload());
   try {
     await loadEngine();

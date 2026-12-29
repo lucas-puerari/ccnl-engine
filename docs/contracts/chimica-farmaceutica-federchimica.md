@@ -4,7 +4,7 @@
 |---|---|
 | **Codice CNEL** | B011 |
 | **Ultimo rinnovo** | - |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 157 su 157 |
 | **Ultimo controllo** | 26 dicembre 2026 |
 

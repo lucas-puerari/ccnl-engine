@@ -4,7 +4,7 @@
 |---|---|
 | **Codice CNEL** | H401 |
 | **Ultimo rinnovo** | 30 ottobre 2025 |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 93 su 93 |
 | **Ultimo controllo** | 27 dicembre 2026 |
 

@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 2024-06-26 |
 | **Lavoratori** | 592.364 |
 | **Versione delle regole** | `2026.2` |
-| **Verifica** | 🤖 Verificato da AI |
+| **Verifica** | 🤖 AI |
 | **Clausole con risposta** | 122 su 122 |
 
 [← Scheda del contratto](../pubblici-esercizi-fipe-angem-ristorazione-collettiva.md)
@@ -45,7 +45,7 @@ Semplificazioni documentate: 3. Funzioni mancanti: 0. Vedi le [note di questo co
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
 | **Provenienza delle regole** | 72 verified / 5 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
-| **Verifica** | 🤖 Verificato da AI | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
+| **Verifica** | 🤖 AI | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
 
@@ -473,7 +473,7 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ### Di questo contratto
 
-Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
 !!! note "pubblici-esercizi-fipe-angem-ristorazione-collettiva/health_and_bilateral_funds · bilateral_funds · effetto sugli importi: yes · resolved"
     BILATERAL AND HEALTH FUNDS: the EBT contribution of art. 24 (0.20% each of base salary, 14 payments) or its element of 0.60%; Fondo Est (art. 186) EUR 12 a month, 15 from 2027, from the employer for the permanent non-quadri, the vertical and mixed part time of the school canteens at 12 until the end of 2028 (sub-sector ristorazione_scolastica), a quota of 15 or 8 at the enrolment and the element of EUR 16 on 14 months of an employer that does not pay it; Qu.A.S. for the quadri (art. 153); the engine adds Quadrifor (art. 155, to which the quadri are to be enrolled) only when the employer names it.

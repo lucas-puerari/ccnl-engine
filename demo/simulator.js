@@ -247,7 +247,6 @@ function refreshCcnl(ccnlId) {
   document.getElementById("inp-fulltime").value = String(_form.full_time_hours);
   refreshFullTime();
   refreshWorkProvince(ccnlId);
-  renderTier();
 }
 
 // The full time changes the pay of a part-timer, and of every domestic
@@ -257,12 +256,12 @@ function refreshFullTime() {
   show("div-fulltime", _form.household || pct < 100);
 }
 
-// The readiness of the CCNL chosen, or what the symbols of the list mean.
-function renderTier() {
-  const chosen = _lists?.ccnls.find(c => c.id === selectedCcnl());
-  const present = new Set(_lists?.ccnls.map(c => c.readiness));
-  const tiers = chosen ? [chosen.readiness] : Object.keys(TIER_SYMBOL).filter(r => present.has(r));
-  document.getElementById("ccnl-tier").textContent = tiers.map(r => t(`form.tier.${r}`)).join(" · ");
+// What the symbols beside the names mean, a line each, in the info of the CCNL.
+function explainTiers() {
+  const present = new Set(_lists.ccnls.map(c => c.readiness));
+  const tiers = Object.keys(TIER_SYMBOL).filter(r => present.has(r));
+  document.getElementById("ccnl-tip").dataset.tip =
+    [t("form.ccnl.tip"), "", ...tiers.map(r => t(`form.tier.${r}`))].join("\n");
 }
 
 // Level descriptions come from the CCNL data, often in English: the Italian
@@ -817,6 +816,7 @@ function prepareSimulator() {
 
 async function readySimulator() {
   populate("sel-ccnl", _lists.ccnls, c => `${c.name} ${TIER_SYMBOL[c.readiness] ?? ""}`.trim());
+  explainTiers();
   populate("sel-regione", _lists.regioni, r => r.name);
   const comuni = _lists.comuni;
   for (const c of comuni) _comuneRegion[c.code] = c.region;

@@ -28,7 +28,6 @@ salvo residui dichiarati. Altrimenti `scripts/completeness/report.py --check`
 fallisce. Un CCNL completo senza un nuovo controllo dei valori resta `draft`.
 La [matrice di validazione](validation-matrix.md) mostra i confronti.
 `scripts/completeness/report.py --strict` fallisce se un CCNL è incompleto.
-Le note tratte dai dati sono in inglese.
 
 **Completi: 37/137 CCNL**; completi salvo residui dichiarati: 2. Dati inclusi: 0 regole deboli, 1 limiti aperti (1 con effetto economico), 4 residui dichiarati.
 

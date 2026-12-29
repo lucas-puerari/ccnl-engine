@@ -4,7 +4,7 @@
 |---|---|
 | **Codice CNEL** | F016 |
 | **Ultimo rinnovo** | 21 febbraio 2025 |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 111 su 111 |
 | **Ultimo controllo** | 27 dicembre 2026 |
 
