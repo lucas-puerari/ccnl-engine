@@ -18,7 +18,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.una_tantum.decisions import CAPABILITY
-from ccnl_engine.compensation.una_tantum.policies import exit_cause_missing
+from ccnl_engine.compensation.una_tantum.policies import (
+    due_installments,
+    exit_cause_missing,
+    installment_level,
+    level_amount,
+)
 from ccnl_engine.compensation.una_tantum.rules import (
     owed_months,
     reductions_missing,
@@ -49,6 +54,36 @@ def una_tantum_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         _reductions_issue(ctx),
         una_tantum_hire_issue(ctx),
         _exit_issue(ctx),
+        _role_issue(ctx),
+    )
+
+
+def _role_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Report a due installment requiring a past-service role not declared."""
+    request = ctx.request
+    ccnl = ctx.contract.ccnl
+    missing = {
+        (una.code, installment.required_role)
+        for una in ccnl.parameters.una_tantum
+        if una.covers_subsector(request.employer.subsector)
+        for installment in due_installments(request, una, ctx.run_kind)
+        if installment.required_role is not None
+        and installment.required_role not in (request.roles or ())
+        and level_amount(request, installment, installment_level(request, ccnl, una))
+        is not None
+    }
+    if not missing:
+        return None
+    names = ", ".join(f"{code}: {role}" for code, role in sorted(missing))
+    return CalculationIssue(
+        code="una_tantum_required_role_missing",
+        capability=CAPABILITY,
+        message=(
+            f"the una tantum installment requires past service ({names}); "
+            "none is paid without the declared Employment.roles fact"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        fact="roles",
     )
 
 

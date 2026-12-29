@@ -897,9 +897,10 @@
       "discriminant": "school_ata_2027",
       "rule": "ccnl/istruzione-ricerca-aran:bonus_lump_sum",
       "calculation": "bonus_lump_sum",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 7 p. 5: EUR 110 in January 2027; no historical 2025-26 service or fixed-term completion eligibility is modeled."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_ata_una_tantum_text.py"
+      ]
     },
     {
       "id": "bonus_school_functional_roles",
