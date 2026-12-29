@@ -5186,6 +5186,82 @@
             },
             "transformation": "Monthly, 12 instalments. The 2024 amount is the 2025 value less its increment from 1.1.2025 plus that from 1.1.2024 (CCNL 2022-2024 Tabelle D3-D6, p. 62-63)."
           }
+        },
+        {
+          "code": "PROF_ACCOMP",
+          "description": "Indennità professionale per accompagnatori",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2024-05-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2024-05-01",
+                "valid_until": null,
+                "value": "214.24"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "published_on": "2024-01-18",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "260",
+              "section": "Art. 177, Tabella E3.2 - AFAM",
+              "quote": "Accompagnatore al pianoforte, accompagnatore al clavicembalo, tecnico di laboratorio 214,24"
+            },
+            "transformation": "Monthly accessory pay over twelve months, for the named Art. 163 and 164 profiles; new classification applies from May 2024."
+          },
+          "role": "accompagnatore",
+          "uncommon_role": true
+        },
+        {
+          "code": "PROF_LAB",
+          "description": "Indennità professionale per tecnici di laboratorio",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2024-05-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2024-05-01",
+                "valid_until": null,
+                "value": "214.24"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "published_on": "2024-01-18",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "260",
+              "section": "Art. 177, Tabella E3.2 - AFAM",
+              "quote": "Accompagnatore al pianoforte, accompagnatore al clavicembalo, tecnico di laboratorio 214,24"
+            },
+            "transformation": "Monthly accessory pay over twelve months, for the named Art. 163 and 164 profiles; new classification applies from May 2024."
+          },
+          "role": "tecnico_laboratorio",
+          "uncommon_role": true
         }
       ],
       "provenance": {
@@ -6077,7 +6153,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "134fc39ae6ead70cedf73de4cb6bdf24f5f4431de5f34b0aec99a597b50d3f7b",
+    "source_hash": "46e1af923a2abd7354f17f1f4a6343ed20c89e87666151dd4d53606fb7dab34a",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
