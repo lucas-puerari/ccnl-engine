@@ -1733,9 +1733,11 @@
       "discriminant": "short",
       "rule": "le relative trattenute sulle retribuzioni sono limitate alla effettiva durata della astensione dal lavoro.",
       "calculation": "strike_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model strike_deduction_short in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_group_five_text.py::test_short_strike_only_deducts_hours_not_a_day"
+      ],
+      "remediation": "Art. 17 p. 14: a short strike deducts only its actual hours at the caller-stated hourly rate, not a whole day."
     },
     {
       "id": "study_leave_paid_hours",
@@ -1748,9 +1750,9 @@
       "discriminant": "paid_hours",
       "rule": "permessi straordinari retribuiti, nella misura massima di 150 ore",
       "calculation": "study_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model study_leave_paid_hours in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "Art. 32 c. 8 p. 26: \"permessi straordinari retribuiti\"; monthly pay remains unchanged for paid study hours."
     },
     {
       "id": "suspension_pay_criminal_case",
@@ -1966,9 +1968,11 @@
       "discriminant": "university",
       "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#parameters.additional_months — sono incrementati degli importi mensili lordi, per tredici mensilità, indicati",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a pytest node exercising universita-aran and this precise clause (thirteenth_month_university); verify the bundle against the cited text."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_group_five_text.py::test_thirteenth_salary_uses_thirteen_monthly_table_payments"
+      ],
+      "remediation": "Art. 8 p. 7 and B2 p. 19: thirteen payments of the monthly table salary, including the thirteenth."
     },
     {
       "id": "training_compensation_in_hours",
@@ -1981,9 +1985,11 @@
       "discriminant": "in_hours",
       "rule": "Se l’attività in questione è svolta durante l’orario di lavoro, il compenso di cui sopra spetta nella misura del 20%.",
       "calculation": "training_compensation",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model training_compensation_in_hours in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_group_five_text.py::test_training_award_from_reported_hours[during_hours]"
+      ],
+      "remediation": "Art. 54 c. 9 p. 43: 20% of EUR 25.82 per teaching hour is reported as a bonus; local increases are caller facts."
     },
     {
       "id": "training_compensation_out_of_hours",
@@ -1996,9 +2002,11 @@
       "discriminant": "out_of_hours",
       "rule": "un compenso orario di € 25,82 lorde.",
       "calculation": "training_compensation",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model training_compensation_out_of_hours in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_group_five_text.py::test_training_award_from_reported_hours[outside_hours]"
+      ],
+      "remediation": "Art. 54 c. 9 p. 43: EUR 25.82 per teaching hour outside working time is reported as a bonus."
     },
     {
       "id": "transfer_pay_intersector_excess",
@@ -2011,9 +2019,11 @@
       "discriminant": "intersector_excess",
       "rule": "la conservazione dell’eventuale eccedenza a titolo di assegno personale non riassorbibile",
       "calculation": "transfer_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model transfer_pay_intersector_excess in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_group_five_text.py::test_transfer_retains_reported_non_absorbable_difference[intersector_excess]"
+      ],
+      "remediation": "Art. 57 c. 6 p. 45: the excess over the destination salary is retained as a non-absorbable individual element."
     },
     {
       "id": "transfer_pay_retained",
@@ -2026,9 +2036,11 @@
       "discriminant": "retained",
       "rule": "al dipendente è garantita la posizione retributiva maturata nell’Amministrazione di provenienza",
       "calculation": "transfer_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model transfer_pay_retained in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_group_five_text.py::test_transfer_retains_reported_non_absorbable_difference[retained_transfer_pay]"
+      ],
+      "remediation": "Art. 57 c. 3 p. 44: former pay is retained through the caller-stated non-absorbable individual difference."
     },
     {
       "id": "union_dues_delegated",
@@ -2041,9 +2053,11 @@
       "discriminant": "delegated",
       "rule": "Le trattenute devono essere operate dalle singole amministrazioni sulle retribuzioni dei dipendenti",
       "calculation": "union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model union_dues_delegated in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_group_five_text.py::test_delegated_monthly_union_dues"
+      ],
+      "remediation": "Art. 13 cc. 1-4 p. 13: the caller states the union-set monthly quota and effective delegation; it is withheld from net."
     },
     {
       "id": "union_leave_pay_retention",
@@ -2071,9 +2085,11 @@
       "discriminant": "all",
       "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[1].fixed_allowances[0].monthly — L’indennità di Ateneo di cui all’art. 4 del CCNL 28/03/2006, come da ultimo",
       "calculation": "university_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check whether this bundle field actually covers university_allowance_all (generic base rates alone do not prove this exception); collect a universita-aran clause-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_group_five_text.py::test_ateneo_allowance_collaboratori_2026_and_2027"
+      ],
+      "remediation": "Art. 10 p. 8 and B3 p. 20: the Ateneo allowance is paid monthly at the 2027 annual rate over twelve payments."
     },
     {
       "id": "university_allowance_area_collaboratori",
@@ -2086,9 +2102,9 @@
       "discriminant": "area_collaboratori",
       "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[2].fixed_allowances[0].monthly — Baseline annual Ateneo allowance €2.053,97, subject to later increments.",
       "calculation": "university_allowance",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Reconcile historical E2.3 annual amounts with the effective 2026/2027 B3 monthly amounts (including payment months); collect a university-specific per-area amount test."
+      "remediation": "Tabella E2.3 p. 258: \"2.053,97\" was superseded from 1 January 2024 by the 2022-2024 Tabella B3 rate; no computed month uses E2.3."
     },
     {
       "id": "university_allowance_area_ep",

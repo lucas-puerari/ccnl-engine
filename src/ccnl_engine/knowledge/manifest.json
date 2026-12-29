@@ -2261,7 +2261,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/universita-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "e9c64cd1041ac4bd16fa1b04c96738873f3e4a6e7c9c682f8cc57c501d1b99e0",
+      "source_hash": "9a220f77fd0b69b130523486aeac76922f50647be2a4ba8dd2647a74fac6616b",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/universita-aran.json.gz"
@@ -5058,7 +5058,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "884fc8c48accebda22f6d20e5f12891908a0f51f0122895ed2fe271b869e1e0a",
+      "source_hash": "9b61af2a62e9c4fb36afdbeaa8d010791d8e7eed0146d7f0837be69064b24621",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/universita-aran.json.gz",

@@ -1260,7 +1260,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "e9c64cd1041ac4bd16fa1b04c96738873f3e4a6e7c9c682f8cc57c501d1b99e0",
+    "source_hash": "9a220f77fd0b69b130523486aeac76922f50647be2a4ba8dd2647a74fac6616b",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -1811,6 +1811,28 @@
           "quote": "4. La retribuzione giornaliera si ottiene dividendo la corrispondente retribuzione mensile per 30."
         },
         "transformation": "The CCNL of the comparto Istruzione e Ricerca (2019-2021, 2022-2024, 2025-2027) states no daily pay for the deduction of an unpaid absence (aspettativa, sciopero, assenza ingiustificata); no official source (MEF, NoiPA, ARAN) fixing it was found. By the maintainer's decision of 2026-11-15 the deduction takes the 1/30 of the monthly pay of the public payroll practice, the rule the ARAN states for the comparto Funzioni Centrali (art. 29 c. 4, quoted)."
+      },
+      "hours": {
+        "method": "up_to_day",
+        "each_hour_reasons": [
+          "strike"
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-universita-2006-2009",
+              "title": "CCNL Università, 16 October 2008",
+              "kind": "associazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+              "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f"
+            },
+            "page": "14",
+            "section": "Art. 17 - Trattenute per scioperi brevi",
+            "quote": "le relative trattenute sulle retribuzioni sono limitate alla effettiva durata della astensione dal lavoro."
+          },
+          "transformation": "Each hour of a short strike takes its hourly quota, not a whole day; the hourly divisor is 156."
+        }
       }
     },
     "leave_rules": {
@@ -2534,6 +2556,25 @@
           }
         }
       ]
+    },
+    "union_dues": {
+      "payments": 12,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-universita-2006-2009",
+            "title": "CCNL Università, 16 October 2008",
+            "kind": "associazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+            "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f"
+          },
+          "page": "13",
+          "section": "Art. 13 cc. 1-4 - Contributi sindacali",
+          "quote": "per la riscossione di quota mensile dello stipendio per il pagamento dei contributi sindacali nella misura stabilita dai competenti organi statutari."
+        },
+        "transformation": "The union sets the monthly share, stated by Employment.union_dues_amount; Employment.union_dues_from is the first day of the month after the delegation. Twelve regular monthly payslips, not the thirteenth."
+      }
     }
   },
   "verification": {
