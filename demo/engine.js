@@ -50,11 +50,12 @@ async function loadLists() {
   _lists = served?.year === py("default_year") ? served : py("lists");
 }
 
-// The public form for a wrong amount, with the contract, the level and the
-// period filled in.  Amounts are never copied there: the visitor writes them.
-function linkReport(ccnl, level, period) {
+// The public form for a wrong amount, filled in with what the calculation
+// used.  Nothing read in a payslip goes there but its contract, level and month.
+function linkReport(facts) {
+  const { ccnl, level, period, details } = facts;
   const name = _lists.ccnls.find(c => c.id === ccnl)?.name ?? ccnl ?? "";
-  const query = new URLSearchParams({ template: "wrong-amount.yml", ccnl: name, level: level ?? "", period: String(period ?? "") });
+  const query = new URLSearchParams({ template: "wrong-amount.yml", ccnl: name, level: level ?? "", period: String(period ?? ""), details: [...details.filter(Boolean), "engine WHEEL_VERSION"].join(", ") });
   document.getElementById("report-link").href = `https://github.com/lucas-puerari/ccnl-engine/issues/new?${query}`;
 }
 
@@ -64,10 +65,10 @@ function painted() {
 }
 
 // Start a page that calculates: prepare() before the engine is there,
-// ready() once it answers, onLanguage() as in startPage().
-async function startTool({ prepare = () => {}, ready, onLanguage }) {
+// ready() once it answers.
+async function startTool({ prepare = () => {}, ready }) {
   prepare();
-  await startPage(onLanguage);
+  await startPage();
   document.getElementById("engine-retry").addEventListener("click", () => location.reload());
   try {
     await loadEngine();

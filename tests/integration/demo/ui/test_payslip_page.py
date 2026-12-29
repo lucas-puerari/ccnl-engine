@@ -47,8 +47,7 @@ def payslip() -> types.ModuleType:
     return module
 
 
-@pytest.mark.parametrize("lang", sorted(_LANGS))
-def test_every_label_is_translated(lang: str, payslip: types.ModuleType) -> None:
+def test_every_label_is_translated(payslip: types.ModuleType) -> None:
     """Static keys, and the keys built from the codes of payslip.py."""
     keys = set(re.findall(r'\b(?:t|setStatus)\("([\w.]+)"', _JS))
     keys |= set(re.findall(r'data-i18n="(payslip\.[\w.]+)"', _HTML))
@@ -57,7 +56,8 @@ def test_every_label_is_translated(lang: str, payslip: types.ModuleType) -> None
         f"payslip.discarded.{kind}"
         for kind in (*payslip._PERSONAL, "hire_date", "sensitive_element")
     }
-    assert keys - set(_LANGS[lang]) == set()
+    assert set(_LANGS) == {"it"}
+    assert keys - set(_LANGS["it"]) == set()
 
 
 def test_the_page_loads_the_script_after_the_engine() -> None:

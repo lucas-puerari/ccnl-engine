@@ -101,6 +101,8 @@ nav = [
 ]
 
 [theme]
+# No web font: Google Fonts would receive the address of every reader.
+font = false
 name = "material"
 language = "it"
 

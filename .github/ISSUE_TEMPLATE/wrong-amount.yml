@@ -1,68 +1,76 @@
-name: Segnala un importo sbagliato
-description: Un importo del tuo contratto non torna? Bastano pochi campi, senza dati personali.
-title: "Importo da controllare"
+name: Wrong amount
+description: An amount of your contract looks wrong? A few short fields, no personal data.
+title: "Amount to check"
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        **Questa segnalazione è pubblica.** Non scrivere nomi, codice fiscale o il nome dell'azienda e non allegare la busta paga: bastano i campi qui sotto.
+        **This report is public.** Do not write names, your tax code or your employer's name, and do not attach your payslip: the fields below are enough.
   - type: input
     id: ccnl
     attributes:
-      label: Contratto
-      description: Il nome del contratto nazionale (CCNL).
+      label: Contract
+      description: The name of the national collective agreement (CCNL).
       placeholder: "Commercio Confcommercio"
     validations:
       required: true
   - type: input
     id: level
     attributes:
-      label: Livello
+      label: Level
       placeholder: "4"
     validations:
       required: true
   - type: input
     id: period
     attributes:
-      label: Anno o mese
+      label: Year or month
       placeholder: "2026-11"
     validations:
       required: true
   - type: dropdown
     id: item
     attributes:
-      label: Che cosa non torna
+      label: What looks wrong
       options:
-        - Paga base (minimo)
-        - Scatti di anzianità
-        - Straordinari e maggiorazioni
-        - Malattia, maternità o infortunio
-        - Ferie e permessi
-        - Tredicesima o quattordicesima
-        - TFR
-        - Contributi o tasse
-        - Altro
+        - Base pay (minimo)
+        - Seniority raises (scatti)
+        - Overtime and premiums
+        - Sickness, maternity or injury
+        - Holidays and paid leave
+        - Thirteenth or fourteenth month
+        - Severance (TFR)
+        - Contributions or taxes
+        - Other
     validations:
       required: true
   - type: input
     id: shown
     attributes:
-      label: Importo che vedi qui
-      placeholder: "1.292,46"
+      label: Amount shown here
+      placeholder: "1292.46"
     validations:
       required: true
   - type: input
     id: expected
     attributes:
-      label: Importo che ti aspetti
-      placeholder: "1.300,00"
+      label: Amount you expect
+      placeholder: "1300.00"
     validations:
       required: true
   - type: input
+    id: details
+    attributes:
+      label: Facts of the calculation
+      description: Filled in by the page you come from, if any. Contract type, working time and version of the rules help us repeat it.
+      placeholder: "Permanent, full time, rules 2026.2"
+    validations:
+      required: false
+  - type: input
     id: source
     attributes:
-      label: Da dove viene l'importo giusto
-      description: L'articolo o la tabella del contratto, oppure un collegamento. Se non lo sai, lascia vuoto.
+      label: Where the right amount comes from
+      description: The article or table of the contract, or a link. Leave it empty if you do not know.
     validations:
       required: false

@@ -100,7 +100,7 @@ def _latest_bundled_year() -> int:
     """
     years = [y for y in supported_tax_years() if y <= datetime.now(UTC).year]
     if not years:
-        msg = "No bundled tax year up to the current one"
+        msg = "Nessun anno fiscale disponibile fino all'anno corrente"
         raise RuntimeError(msg)
     return max(years)
 
@@ -267,9 +267,8 @@ def _level_out_of_force(level: str, months: list[int]) -> dict[str, Any]:
     """
     missing = [m for m in range(1, 13) if m not in months]
     msg = (
-        f"level {level} is not in force in months {missing} of {_DEFAULT_YEAR}: "
-        "the demo simulates the whole year, so choose a level in force in every "
-        "month"
+        f"Il livello {level} non è in vigore nei mesi {missing} del {_DEFAULT_YEAR}: "
+        "la demo simula tutto l'anno, quindi scegli un livello in vigore in ogni mese"
     )
     return {"error": msg, "level_months_out_of_force": missing}
 
@@ -824,10 +823,10 @@ def scenario_snippet(params_json: str) -> str:
         f"        default_facts=PeriodFacts({', '.join(fact_fields)}),",
         "    )",
         ")",
-        'print("Gross:", year.annual_gross)',
-        'print("Net:", year.annual_net)',
-        'print("Employer cost:", year.annual_employer_cost)',
-        'print("Payable:", year.is_payable)',
+        'print("Lordo:", year.annual_gross)',
+        'print("Netto:", year.annual_net)',
+        'print("Costo datore:", year.annual_employer_cost)',
+        'print("Pagabile:", year.is_payable)',
     ]
     return json.dumps({"code": "\n".join(lines).lstrip("\n") + "\n"})
 
