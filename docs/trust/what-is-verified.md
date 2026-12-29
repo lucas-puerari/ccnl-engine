@@ -20,7 +20,7 @@ Verifica che il tuo caso rientri nel modello. Una regola o un dato mancante rend
 
 ---
 
-## Come leggere insieme i tre livelli { #reading-all-three-layers-together }
+## Come mettere insieme i tre controlli { #reading-all-three-layers-together }
 
 | Se succede questo | Controlla | Cosa fare |
 |---|---|---|
@@ -29,7 +29,12 @@ Verifica che il tuo caso rientri nel modello. Una regola o un dato mancante rend
 | Mancano voci attese | Caso | Leggi `blockers`, `issues`, `capability_report` |
 | La differenza è piccola ma plausibile | Fonti e caso | Controlla lo stato di verifica e `decisions` |
 
-Nessun indice riassume i tre livelli. Un risultato pagabile non ha blocchi. In `simulation` devi comunque verificare lo stato degli insiemi di regole; in entrambe le modalità devi verificare che il caso sia completo.
+`result.is_payable` non riassume i tre controlli: dice solo che il motore non ha trovato blocchi. Cosa resta da controllare dipende dalla [modalità](reading-a-result.md#simulation-and-operational-modes) scelta quando crei il motore:
+
+| Modalità | Un contratto in bozza può risultare pagabile? | Cosa controlli tu |
+|---|---|---|
+| `simulation` (predefinita) | Sì | Lo stato del contratto in `result.rulesets` e che il tuo caso sia completo |
+| `operational` | No, è un blocco | Che il tuo caso sia completo |
 
 ## Completezza e stato di verifica { #completeness-and-readiness }
 
