@@ -1022,9 +1022,11 @@
       "discriminant": "hourly",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.parental_hourly.day_hours — 6 hours/full-time day; part-time scaled (repo/src/italian_payroll_engine/absence/insured/parental/hourly/handlers.py)",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2024 art. 102(2), p. 120: EUR 12.50/hour at 1,949.99/156; missing verified hourly deduction base, so even six-hour leave posts no INPS pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_universita_hourly_parental_text.py::test_six_hours_use_daily_quota_for_full_and_partial_parental_leave"
+      ],
+      "remediation": "2024 art. 102(1-2), PDF p. 122: six hours equal one leave day, scaled for part time. Reading favourable to the worker: deduct the monthly pay over the sourced daily quota (EUR 2,132.25/30 = EUR 71.08 per six hours), not the overtime hourly rate that includes a thirteenth-rateo. The first 30 days retain EUR 71.08 of that pay."
     },
     {
       "id": "part_time_all",

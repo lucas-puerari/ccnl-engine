@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 131 su 140 |
+| **Clausole con risposta** | 132 su 140 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -146,12 +146,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Malattia | Art. 35 cc. 1, 8 | calcolata |
     | Malattia | Art. 94 cc. 3, 5 | calcolata |
 
-??? note "Maternità, paternità e famiglia: 5 clausole, 4 calcolate"
+??? note "Maternità, paternità e famiglia: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo di maternità | Art. 109 c. 9 | calcolata |
     | Congedo di maternità | Art. 31 c. 2 | calcolata |
-    | Congedo parentale | Art. 102 c. 2 (Art. 31 c. 13) | non ancora calcolata |
+    | Congedo parentale | Art. 102 c. 2 (Art. 31 c. 13) | calcolata |
     | Congedo parentale | Art. 31 c. 4 | calcolata |
     | Congedo per malattia del figlio | Art. 31 c. 5 | calcolata |
 
