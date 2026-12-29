@@ -12,7 +12,7 @@ import pytest
 from scripts.documentation.contract_page.card import card_page
 from scripts.documentation.contract_page.clauses import TOPICS, clause_lines
 from scripts.documentation.contract_page.generate import DATA_DIR
-from scripts.documentation.contract_page.italian import cell, day, euro, month
+from scripts.documentation.contract_page.italian import article, cell, day, euro, month
 from scripts.documentation.contract_page.labels import institute_labels
 from scripts.documentation.contract_page.pay import (
     apprentice_lines,
@@ -72,6 +72,26 @@ def _level(code: str, order: int, *amounts: tuple[str, str]) -> dict[str, Any]:
 def test_amounts_and_dates_are_italian(printed: str, expected: str) -> None:
     """Separators, months and missing values read as an Italian page."""
     assert printed == expected
+
+
+@pytest.mark.parametrize(
+    ("section", "expected"),
+    [
+        (
+            "Art. 50 (renewal of 28 May 2026, p. 29)",
+            "Art. 50 (rinnovo del 28 maggio 2026, p. 29)",
+        ),
+        ("Verbale of 11 June 2024", "Verbale dell'11 giugno 2024"),
+        ("Art. 23 from 1 July 2026", "Art. 23 dal 1° luglio 2026"),
+        ("fino to 8 March 2005", "fino all'8 marzo 2005"),
+        ("Artt. 3 and 4, signed PDF p. 12", "Artt. 3 e 4, PDF p. 12"),
+        ("Art. 60 bis days of unpaid leave after a move", "Art. 60 bis"),
+        ("Notice to the workers, p. 40", "Notice to the workers, p. 40"),
+    ],
+)
+def test_articles_are_named_in_italian(section: str, expected: str) -> None:
+    """Dates and references of the data read in Italian; a sentence is cut."""
+    assert article(section) == expected
 
 
 def test_commercio_minimums_are_those_of_the_signed_table() -> None:

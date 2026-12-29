@@ -81,7 +81,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Art. 19 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 20 E | non ancora calcolata |
     | Minimo tabellare | Art. 23 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 46 and Art. 54 | non ancora calcolata |
+    | Minimo tabellare | Art. 46 e Art. 54 | non ancora calcolata |
     | Minimo tabellare | Art. 51 integrated 2013 | calcolata, lettura da confermare |
     | Minimo tabellare (3 clausole) | Art. 54 | calcolata |
     | Minimo tabellare | Art. 54 | calcolata, lettura da confermare |
@@ -103,7 +103,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Inquadramento e apprendistato: 19 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Categoria di inquadramento | annex 1 arts 1-4 | non ancora calcolata |
+    | Categoria di inquadramento | Allegato 1 arts 1-4 | non ancora calcolata |
     | Categoria di inquadramento | appendix 1 | non ancora calcolata |
     | Categoria di inquadramento | appendix 2 | non ancora calcolata |
     | Categoria di inquadramento | appendix 3 | non ancora calcolata |
@@ -170,7 +170,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Ferie | arts 15-16 | non ancora calcolata |
     | Ferie | arts 16-18 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non ancora calcolata |
     | Ferie | arts 17-18 | non ancora calcolata |
-    | Permessi retribuiti (2 clausole) | Annex 2 | non ancora calcolata |
+    | Permessi retribuiti (3 clausole) | Allegato 2 | non ancora calcolata |
     | Permessi retribuiti | Art. 25 a | calcolata, lettura da confermare |
     | Permessi retribuiti | Art. 25 c | calcolata, lettura da confermare |
     | Permessi retribuiti | Art. 25 h | calcolata, lettura da confermare |
@@ -182,7 +182,6 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 6 | calcolata, lettura da confermare |
     | Permessi retribuiti | Art. 75 | non ancora calcolata |
     | Permessi retribuiti | Art. 76 | non ancora calcolata |
-    | Permessi retribuiti | annex 2 | non ancora calcolata |
     | Permessi retribuiti | appendix 3 | non ancora calcolata |
     | Permessi retribuiti | art 32 | non ancora calcolata |
     | Permessi retribuiti | arts 27-28 | non ancora calcolata |
@@ -211,7 +210,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di trasferta | Art. 49 | non ancora calcolata |
-    | Indennità per assistenza domiciliare | Annex 1 art. 5 | non ancora calcolata |
+    | Indennità per assistenza domiciliare | Allegato 1 art. 5 | non ancora calcolata |
     | Vitto e alloggio (3 clausole) | Art. 62 | non ancora calcolata |
 
 ??? note "Trattenute, sindacato e sanzioni: 6 clausole, 0 calcolate"
@@ -235,7 +234,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Altro: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Decorrenza del contratto | arts 1-5 exclusion scope and procedure; | calcolata, lettura da confermare |
+    | Decorrenza del contratto | arts 1-5 exclusion scope e procedure; | calcolata, lettura da confermare |
 
 ## Per saperne di più
 

@@ -1,142 +1,126 @@
-# Examples
+# Esempi { #examples }
 
-Runnable scripts for common integration scenarios.
-Each file in `docs/examples/` is executed in CI via `tests/integration/ccnl_engine/api/test_docs_examples.py`:
-if an API change breaks an example, the build fails.
+Usa questi script per integrare il motore nei casi più comuni. Ogni file in `docs/examples/` viene eseguito in CI da `tests/integration/ccnl_engine/api/test_docs_examples.py`: se cambia l'API e un esempio si rompe, la build fallisce.
 
-## Trust — Why this number?
+## Verifica: perché questo importo? { #trust-why-this-number }
 
-The most important question a payroll engine must answer is not "what is the
-net salary?" but "why is it that number?" This example walks through all three
-verifiability layers: provenance, versioning, and the capability report.
+Per capire il netto, controlla tre aspetti: origine delle regole, loro versione e rapporto sulle funzionalità disponibili.
 
 ```python
 --8<-- "docs/examples/explanation/example.py"
 ```
 
-## Basics
+## Primi passi { #basics }
 
-### Find a CCNL and its levels
+### Trova un CCNL e i suoi livelli { #find-a-ccnl-and-its-levels }
 
-Search by name or slug before choosing a level. The catalog example lists
-levels and their validity dates:
+Cerca per nome o slug prima di scegliere il livello. Il catalogo mostra livelli e date di validità.
 
 ```python
 --8<-- "docs/examples/catalog/example.py"
 ```
 
-### Compare an example payslip
+### Confronta un cedolino di esempio { #compare-an-example-payslip }
 
-From the repository root, run `python docs/examples/period/example.py`. The checked-in files [request.json](examples/compare-case/request.json) and [provider.json](examples/compare-case/provider.json) contain the illustrative case.
-These values are illustrative, derived from engine output plus labelled deltas, and do
-not provide independent evidence. The request uses an illustrative INAIL
-rate of 12 per mille, not the rate of any real employer. The period example
-shows deltas, tolerance, decisions and totals not compared; if facts are
-missing, inspect blockers before relying on the comparison.
+Dalla radice del repository esegui `python docs/examples/period/example.py`. I file [request.json](examples/compare-case/request.json) e [provider.json](examples/compare-case/provider.json) contengono il caso illustrativo. Gli importi derivano dall'output del motore con differenze etichettate: non sono una prova indipendente. L'aliquota INAIL di 12 per mille è illustrativa, non quella di un datore di lavoro reale. L'esempio mostra differenze, tolleranza, decisioni e totali esclusi dal confronto. Se mancano dati, controlla i blocchi prima di fidarti del confronto.
 
-### Quickstart
+### Avvio rapido { #quickstart }
 
-Minimal call: build a `PeriodInput` and pass it to `PayrollEngine.calculate_period()`.
+Crea un `PeriodInput` e passalo a `PayrollEngine.calculate_period()`.
 
 ```python
 --8<-- "docs/examples/period/example.py"
 ```
 
-### Reading the result
+### Leggi il risultato { #reading-the-result }
 
-`PayrollEngine.calculate_period()` returns a `PeriodResult` for one run: its status, period
-gross, net and employer cost, the INPS contribution breakdown, the IRPEF
-computation and the pay items.
+`PayrollEngine.calculate_period()` restituisce un `PeriodResult` per la singola esecuzione: stato, lordo del periodo, netto, costo del datore di lavoro, dettaglio dei contributi INPS, calcolo IRPEF e voci retributive.
 
 ```python
 --8<-- "docs/examples/result/example.py"
 ```
 
-## Contract types
+## Tipi di contratto { #contract-types }
 
-### Fixed-term (tempo determinato)
+### Tempo determinato { #fixed-term-tempo-determinato }
 
-See [Employment types](domain/employment-types.md#fixed-term-tempo-determinato) for the surcharge and its exclusions.
+Leggi [i tipi di rapporto](domain/employment-types.md#fixed-term-tempo-determinato) per il contributo aggiuntivo e le esclusioni.
 
 ```python
 --8<-- "docs/examples/fixed_term/example.py"
 ```
 
-### Apprenticeship (apprendistato)
+### Apprendistato { #apprenticeship-apprendistato }
 
-Percentage track: the apprentice's pay is a % of the destination level, increasing with `months_elapsed`.
+Nella progressione percentuale la retribuzione è una percentuale del livello di destinazione. Cresce con `months_elapsed`.
 
 ```python
 --8<-- "docs/examples/apprenticeship/example.py"
 ```
 
-## Pay components
+## Componenti della paga { #pay-components }
 
-### Family deductions
+### Detrazioni per familiari { #family-deductions }
 
-A `FamilyComposition` with dependants raises the Art. 12 TUIR deductions and the net pay. The deductions read the reddito complessivo of the year: state the income beyond this employment with `CurrentYearTaxFacts` (zero included), or the result is not payable. See [Family deductions](engine/fiscal-adjustments.md#family-deductions-art-12-tuir).
+Una `FamilyComposition` con familiari a carico aumenta le detrazioni dell'art. 12 TUIR e il netto. Le detrazioni dipendono dal reddito complessivo annuo. Indica con `CurrentYearTaxFacts` anche il reddito esterno a questo rapporto, compreso zero, altrimenti il risultato non è liquidabile. Leggi [le detrazioni per familiari](engine/fiscal-adjustments.md#family-deductions-art-12-tuir).
 
 ```python
 --8<-- "docs/examples/family/example.py"
 ```
 
-### Seniority increments (scatti di anzianità)
+### Scatti di anzianità { #seniority-increments-scatti-di-anzianità }
 
-Pass the recognised seniority as `Employment.seniority`, a `SeniorityFact` dated and sourced; unknown seniority is a missing fact, not zero. The category selects category-specific increments.
+Passa l'anzianità riconosciuta in `Employment.seniority` come `SeniorityFact` con data e fonte. Se non la conosci, il dato manca: non vale zero. La categoria determina gli scatti specifici.
 
 ```python
 --8<-- "docs/examples/seniority/example.py"
 ```
 
-### Pension fund (previdenza complementare)
+### Fondo pensione { #pension-fund-previdenza-complementare }
 
-Declare the enrolment in the CCNL fund as `Employment.pension_fund`; without it no fund contribution is posted. See [Pension funds](engine/pay-components-funds.md#pension-funds-previdenza-complementare).
+Indica l'iscrizione al fondo CCNL in `Employment.pension_fund`. Senza iscrizione il motore non registra contributi al fondo. Leggi [la previdenza complementare](engine/pay-components-funds.md#pension-funds-previdenza-complementare).
 
 ```python
 --8<-- "docs/examples/pension_fund/example.py"
 ```
 
-### Year-to-date chaining
+### Saldi progressivi { #year-to-date-chaining }
 
-Pass the `closing_state` of one run as the `opening_state` of the next, so progressive IRPEF and the year-to-date totals carry forward.
+Passa `closing_state` di un calcolo come `opening_state` del successivo. Così proseguono l'IRPEF progressiva e i totali da inizio anno.
 
 ```python
 --8<-- "docs/examples/balance/example.py"
 ```
 
-### Company calendar (calendar override)
+### Calendario aziendale { #company-calendar-calendar-override }
 
-The day an extra month is paid, as `payment_dates`, and a company agreement that grants more than the CCNL, as a `CalendarOverride` with its reason. The monthly elements of a company or territorial agreement are an input instead: `EmployerProfile.second_level_elements` (see [Second level](engine/second-level.md)).
+Imposta in `payment_dates` la data di pagamento di una mensilità aggiuntiva. Per un accordo aziendale più favorevole del CCNL usa `CalendarOverride` e indica il motivo. Per gli elementi mensili di un accordo aziendale o territoriale usa invece `EmployerProfile.second_level_elements`. Leggi [il secondo livello](engine/second-level.md).
 
 ```python
 --8<-- "docs/examples/calendar/example.py"
 ```
 
-## Fiscal
+## Fisco { #fiscal }
 
-### Regional and municipal surcharges (addizionali)
+### Addizionali regionali e comunali { #regional-and-municipal-surcharges-addizionali }
 
-Pass `regione` (ISO 3166-2:IT region code, e.g. `IT-45`) and `comune_belfiore` (Belfiore code, e.g. `F257`) to include addizionale regionale and comunale. The surtax of a year is determined by its conguaglio and withheld the next year by installments, so a run withholds the surtax an earlier conguaglio determined: import it with `OpeningBalances.surtax_obligations`. Check `result.assurance.calculation` and `result.decisions`: an unknown table, or a `regione` or `comune_belfiore` left `None` (decision `residence_unknown`), makes the calculation `incomplete` and the result not payable.
+Passa `regione` (codice regionale ISO 3166-2:IT, per esempio `IT-45`) e `comune_belfiore` (codice Belfiore, per esempio `F257`) per includere le addizionali. Il conguaglio determina l'addizionale di un anno. Il motore la trattiene a rate nell'anno seguente: importa l'obbligo del conguaglio precedente con `OpeningBalances.surtax_obligations`. Controlla `result.assurance.calculation` e `result.decisions`. Una tabella sconosciuta, oppure `regione` o `comune_belfiore` impostati a `None` (decisione `residence_unknown`), rende il calcolo `incomplete` e il risultato non liquidabile.
 
 ```python
 --8<-- "docs/examples/surtax/example.py"
 ```
 
-### December paid in January (tax year and conguaglio)
+### Dicembre pagato a gennaio { #december-paid-in-january-tax-year-and-conguaglio }
 
-A tax year holds the payments made in it (TUIR art. 51 c. 1): December paid
-by 12 January is still income of its year, paid later it opens the next one.
-`calculate_tax_year` computes the payments of one tax year and settles the
-conguaglio on the last; `calculate_competence_year` computes the runs of one
-competence year across the tax years that pay them.
+L'anno fiscale comprende i pagamenti effettuati nell'anno (art. 51 c. 1 TUIR). Se paghi dicembre entro il 12 gennaio, resta reddito dell'anno di competenza; dopo quella data apre l'anno fiscale successivo. `calculate_tax_year` calcola i pagamenti di un anno fiscale ed effettua il conguaglio sull'ultimo. `calculate_competence_year` calcola i cedolini di un anno di competenza, anche quando il pagamento cade in anni fiscali diversi.
 
 ```python
 --8<-- "docs/examples/tax_year/example.py"
 ```
 
-### Domestic work (lavoro domestico)
+### Lavoro domestico { #domestic-work-lavoro-domestico }
 
-Flat per-hour INPS contributions; the employer does not withhold IRPEF. `weekly_hours` is required.
+I contributi INPS sono importi fissi per ora. Il datore di lavoro non trattiene l'IRPEF. Devi indicare `weekly_hours`.
 
 ```python
 --8<-- "docs/examples/domestic/example.py"

@@ -1,53 +1,29 @@
-# Architecture contract
+# Contratto di architettura { #architecture-contract }
 
-Use this contract to place a new module in the right concept and dependency tier. For example, a sickness rule belongs under `sickness/`.
+Usa questo contratto per scegliere il concetto e il livello di dipendenza di un nuovo modulo. Una regola di malattia va in `sickness/`. Per i controlli vedi [regole di architettura](architecture.md); per dati, demo, script e test vedi [struttura del repository](architecture-contract-layout.md).
 
-This page fixes the layout of the repository and the names it uses.
-[Architecture rules](architecture.md) states how the layout is checked.
+Il pacchetto è organizzato per concetti come `sickness`, `contribution` e `irpef`. Ciascuno raccoglie regole contrattuali, norme e calcoli propri.
 
-The package is arranged by concept, such as `sickness`, `contribution`
-and `irpef`. Each concept contains its own contractual, statutory and
-computation modules.
+## Principi { #principles }
 
-This contract covers principles and dependency tiers. See
-[Repository layout](architecture-contract-layout.md) for the data, demo,
-scripts and test trees.
+- Dai alla directory il nome del concetto o sottodominio, al file quello del ruolo tecnico. Non usare `<role>_<subject>.py` né `<subject>_<role>.py`: per due file con lo stesso ruolo scendi di un livello, per esempio `contribution/pension_fund/decision/services.py`. La profondità segue il dominio, senza limite.
+- Scegli i nomi dalla sezione "Directory names" del [glossario](../domain/glossary.md). Subito sotto la radice metti solo concetti. Usa lo stesso termine e significato nel codice, nei dati, negli script e nei test.
+- Non iniziare nomi di file con `_`, salvo `src/ccnl_engine/__init__.py` e i marcatori di pacchetto. Ogni directory sorgente ha un `__init__.py` con sola docstring: griffe, usato da mkdocstrings, non carica directory namespace dentro un pacchetto normale. I test non hanno marcatori: pytest li importa dal percorso.
+- In una directory foglia crea solo i ruoli necessari, senza file vuoti per simmetria.
+- Spostare un modulo non cambia identità persistenti: id degli insiemi di regole (`tax/2026/...`, `inps/2026/...`), valori `ccnl_id` e tag del codec di stato.
 
-## Principles
+## Scelte { #decisions }
 
-- A directory is a plain domain name: a concept, or a subdomain of one. A
-  file is exactly a technical role. No `<role>_<subject>.py`, no
-  `<subject>_<role>.py`: two files with one role in one domain go one domain
-  level deeper (`contribution/pension_fund/decision/services.py`).
-- Depth is not limited: it follows the domain.
-- Every directory name is listed in the "Directory names" section of the
-  [glossary](../domain/glossary.md); right below the package root only a
-  concept. One concept uses one term in production code, knowledge data,
-  scripts and tests; a name means one thing wherever it appears.
-- No file name starts with an underscore, except the package root
-  `src/ccnl_engine/__init__.py` and the docstring-only package markers.
-- Every source directory keeps a package marker: an `__init__.py` holding
-  only a docstring. The documentation tooling (griffe, behind
-  mkdocstrings) does not load a namespace directory inside a regular
-  package. Test directories carry no marker: pytest imports them by path.
-- A leaf directory holds only the roles it needs. No empty file is created
-  for symmetry.
-- A move keeps the persisted identities: ruleset ids (`tax/2026/...`,
-  `inps/2026/...`), `ccnl_id` values and the tags of the state codec do
-  not follow the directories.
-
-## Decisions
-
-| Topic | Decision |
+| Tema | Regola |
 |---|---|
-| Package root | `src/ccnl_engine/__init__.py` holds its docstring and public re-exports. |
-| Public API | The root and the namespaces `ccnl_engine.inputs`, `ccnl_engine.events`, `ccnl_engine.results`, `ccnl_engine.catalog` and `ccnl_engine.repository` keep their import paths, as pinned by `tests/integration/ccnl_engine/api/test_public_exports.py`. |
-| `catalog` | The package `catalog/` has a public namespace in `__init__.py`. It and the package root are the only initializers allowed to hold code. The catalog modules (`loaders`, `models`, `services`) sit next to it. |
-| Root modules | `api`, `inputs`, `results`, `events`, `errors`, `version`, `types` and `validators`; collection validation lives in `collection/validators.py`. |
-| Deep imports | Paths below the six public modules (the root, `inputs`, `events`, `results`, `catalog`, `repository`) are not public. Moves carry no shim and no deprecation alias. |
-| Knowledge data | The JSON bundle lives in one tree, `knowledge/`, with datasets named after the concepts that read them. |
+| Radice | `src/ccnl_engine/__init__.py` contiene docstring e riesportazioni pubbliche. |
+| API pubblica | La radice e `ccnl_engine.inputs`, `ccnl_engine.events`, `ccnl_engine.results`, `ccnl_engine.catalog`, `ccnl_engine.repository` mantengono i percorsi fissati da `tests/integration/ccnl_engine/api/test_public_exports.py`. |
+| `catalog` | `catalog/__init__.py` espone il namespace pubblico. Solo questo inizializzatore e quello della radice contengono codice. Accanto stanno `loaders`, `models`, `services`. |
+| Moduli di radice | `api`, `inputs`, `results`, `events`, `errors`, `version`, `types`, `validators`; la convalida delle raccolte sta in `collection/validators.py`. |
+| Import profondi | I percorsi sotto i sei moduli pubblici non sono pubblici. Gli spostamenti non hanno shim né alias di deprecazione. |
+| Dati | Un solo albero JSON, `knowledge/`, con dataset chiamati come i concetti che li leggono. |
 
-## Production tree
+## Albero di produzione { #production-tree }
 
 ```text
 src/ccnl_engine/
@@ -70,93 +46,82 @@ src/ccnl_engine/
 ├── provenance/  comparison/
 ```
 
-The subdomains of a concept are the folders below it in
-[the source tree](https://github.com/lucas-puerari/ccnl-engine/tree/main/src/ccnl_engine).
+I sottodomini sono le cartelle sotto ogni concetto nell'[albero dei sorgenti](https://github.com/lucas-puerari/ccnl-engine/tree/main/src/ccnl_engine).
 
-## Concepts
+## Concetti { #concepts }
 
-| Concept | Holds |
+| Concetto | Contenuto |
 |---|---|
-| `agreement` | A CCNL as a document: root model, identity, metadata, validity and time series, coverage notes |
-| `catalog` | The public catalog: bundled contracts, discovery, ruleset readiness |
-| `compensation` | Levels and allowances, the pay elements of a level, proration, hourly pay and its percentages, renewal minimum, raccordo and provincial elements |
-| `pay_item` | Pay item variants, their treatment, selection policy and rounding |
-| `employment`, `employer` | The employment relationship and its facts; the employer profile |
-| `apprenticeship`, `seniority` | Apprentice tracks and pay; seniority increments and their ladder |
-| `working_time`, `absence` | Working time, overtime and leave; absences |
-| `sickness` | Episodes, sick days, CCNL integration, INPS indemnity, cumulation |
-| `extra_month` | Tredicesima and quattordicesima: entitlement, schedule, ratei, settlement, liquidation |
-| `termination` | Termination events and their handlers |
-| `contribution` | INPS rates, bases, ceiling, minimum base, NASpI, domestic work, apprentices, ENAM |
-| `fund`, `pension_fund` | Contractual funds of the CCNL; the complementary pension fund |
-| `severance`, `end_of_service` | TFR: accrual, provision, revaluation, relief, public reduction; the public end-of-service fund |
-| `irpef`, `tax_credit`, `surtax` | IRPEF; credits paid on the payslip and their recovery; regional and municipal surtax |
-| `regime`, `variable_pay`, `family` | Substitute tax regimes; variable pay and benefits; art. 12 TUIR deductions |
-| `withholding`, `ledger`, `event` | What a run withholds; ledger entries and remittance; work events |
-| `balance` | What a run opens and closes with: competence, tax cash, YTD accounts, obligations, opening balances, the state codec |
-| `decision`, `assurance`, `reconciliation`, `limitation` | Calculation decisions and the decisions of a run; payability; result invariants; model limitations |
-| `capability` | Capability registry, requirements, traces and reports |
-| `run`, `period`, `year`, `default` | The run identity and its month; one payroll run; competence and tax years; defaults of the public inputs |
-| `calendar`, `amount` | The payroll calendar: schedules, payment identity, tax year of a payment; the amounts of a run |
-| `knowledge` | The JSON data bundle and its manifest, data only |
-| `bundle`, `sector` | Readers of the bundle: manifest, resources, hash and label checks; the rules of a tax sector and year |
-| `provenance`, `comparison` | Ruleset and source provenance; the rules diff of a CCNL |
-| `collection` | Validators of the public collections |
-| `codec`, `interchange` | The tagged JSON tree of engine values; the JSON forms of the public inputs and results |
+| `agreement` | CCNL come documento: modello, identità, metadati, validità, serie temporali, note di copertura |
+| `catalog` | Catalogo pubblico: contratti inclusi, ricerca, stato di verifica degli insiemi di regole |
+| `compensation` | Livelli, indennità, voci paga, riproporzionamento, paga oraria e percentuali, minimo di rinnovo, raccordo, elementi provinciali |
+| `pay_item` | Varianti delle voci paga, trattamento, criteri di scelta e arrotondamento |
+| `employment`, `employer` | Rapporto di lavoro e dati relativi; profilo del datore di lavoro |
+| `apprenticeship`, `seniority` | Percorsi e paga degli apprendisti; scatti e relativa progressione |
+| `working_time`, `absence` | Orario, straordinari, permessi; assenze |
+| `sickness` | Episodi, giorni di malattia, integrazione CCNL, indennità INPS, cumulo |
+| `extra_month` | Tredicesima e quattordicesima: diritto, calendario, ratei, saldo, liquidazione |
+| `termination` | Eventi di cessazione e relativi handler |
+| `contribution` | Aliquote INPS, imponibili, massimale, minimo, NASpI, lavoro domestico, apprendisti, ENAM |
+| `fund`, `pension_fund` | Fondi contrattuali CCNL; previdenza complementare |
+| `severance`, `end_of_service` | TFR: maturazione, accantonamento, rivalutazione, agevolazione, riduzione pubblica; fondo pubblico di fine servizio |
+| `irpef`, `tax_credit`, `surtax` | IRPEF; crediti nel cedolino e recuperi; addizionali regionali e comunali |
+| `regime`, `variable_pay`, `family` | Imposte sostitutive; retribuzione variabile e benefit; detrazioni art. 12 TUIR |
+| `withholding`, `ledger`, `event` | Trattenute dell'esecuzione; registrazioni contabili e versamenti; eventi di lavoro |
+| `balance` | Saldi iniziali e finali: competenza, cassa fiscale, conti progressivi annuali, obblighi, saldi importati, codec di stato |
+| `decision`, `assurance`, `reconciliation`, `limitation` | Decisioni di calcolo e dell'esecuzione; pagabilità; invarianti del risultato; limiti del modello |
+| `capability` | Registro delle funzioni, requisiti, tracce, report |
+| `run`, `period`, `year`, `default` | Identità e mese dell'esecuzione; cedolino; anni di competenza e fiscali; default degli input pubblici |
+| `calendar`, `amount` | Calendario paga: scadenze, identità e anno fiscale del pagamento; importi dell'esecuzione |
+| `knowledge` | Bundle JSON e manifest, solo dati |
+| `bundle`, `sector` | Lettura del bundle: manifest, risorse, controlli hash e label; regole per settore fiscale e anno |
+| `provenance`, `comparison` | Provenienza di fonti e insiemi di regole; differenze tra regole CCNL |
+| `collection` | Convalida delle raccolte pubbliche |
+| `codec`, `interchange` | Albero JSON con tag dei valori del motore; rappresentazioni JSON di input e risultati pubblici |
 
-## Technical roles
+## Ruoli tecnici { #technical-roles }
 
-| Role file | Holds |
+| File | Contenuto |
 |---|---|
-| `models.py`, `types.py` | State and value objects; enums and type aliases |
-| `inputs.py`, `requests.py`, `results.py` | Contracts at a boundary: facts a caller passes, requests, results |
-| `policies.py`, `rules.py` | Pure decisions: configurable policies, statutory or contractual rules |
-| `services.py`, `handlers.py` | Use cases and orchestration; one handler per event family |
-| `ports.py`, `repositories.py` | Abstract dependencies and the adapters that implement them |
-| `loaders.py`, `serializers.py` | Reading bundled data; persistence and textual forms |
-| `validators.py` | Invariants and validation |
-| `facade.py` | The single public entry of a domain |
+| `models.py`, `types.py` | Stato, valori, enum, alias di tipo |
+| `inputs.py`, `requests.py`, `results.py` | Dati passati da chi chiama, richieste e risultati ai confini |
+| `policies.py`, `rules.py` | Decisioni pure: criteri configurabili e regole di legge o contratto |
+| `services.py`, `handlers.py` | Casi d'uso e coordinamento; un handler per famiglia di eventi |
+| `ports.py`, `repositories.py` | Dipendenze astratte e adattatori |
+| `loaders.py`, `serializers.py` | Lettura dei dati inclusi; persistenza e forme testuali |
+| `validators.py` | Invarianti e convalida |
+| `facade.py` | Unico ingresso pubblico del dominio |
 
-A role that outgrows the structural limits moves part of its content into a
-subdomain directory with the same role file; it never takes a suffix.
+Se un ruolo supera i limiti strutturali, sposta contenuto in un sottodominio con lo stesso file di ruolo, senza suffissi.
 
-## Dependency tiers
+## Livelli di dipendenza { #dependency-tiers }
 
-Every concept sits in one tier. A module imports at runtime only concepts of
-its own tier or of a lower one; cycles inside a tier are allowed.
+Ogni concetto appartiene a un livello. A runtime importa solo concetti dello stesso livello o inferiori; sono ammessi cicli interni.
 
-| Tier | Concepts |
+| Livello | Concetti |
 |---|---|
-| orchestration | `api`, `inputs`, `events`, `results`, `catalog`, `repository`, `assurance`, `capability`, `comparison`, `default`, `interchange`, `period`, `reconciliation`, `year` |
-| computation | `agreement`, `amount`, `bundle`, `calendar`, `decision`, `knowledge`, `sector`, `limitation`, `balance`, `absence`, `apprenticeship`, `compensation`, `contribution`, `employer`, `employment`, `end_of_service`, `event`, `extra_month`, `family`, `fund`, `irpef`, `ledger`, `pay_item`, `pension_fund`, `regime`, `seniority`, `severance`, `sickness`, `surtax`, `tax_credit`, `territorial`, `termination`, `variable_pay`, `withholding`, `personal_withholding`, `working_time`, `leave` |
-| norms | `types`, `validators`, `errors`, `version`, `codec`, `collection`, `provenance`, `run` |
+| `orchestration` | `api`, `inputs`, `events`, `results`, `catalog`, `repository`, `assurance`, `capability`, `comparison`, `default`, `interchange`, `period`, `reconciliation`, `year` |
+| `computation` | `agreement`, `amount`, `bundle`, `calendar`, `decision`, `knowledge`, `sector`, `limitation`, `balance`, `absence`, `apprenticeship`, `compensation`, `contribution`, `employer`, `employment`, `end_of_service`, `event`, `extra_month`, `family`, `fund`, `irpef`, `ledger`, `pay_item`, `pension_fund`, `regime`, `seniority`, `severance`, `sickness`, `surtax`, `tax_credit`, `territorial`, `termination`, `variable_pay`, `withholding`, `personal_withholding`, `working_time`, `leave` |
+| `norms` | `types`, `validators`, `errors`, `version`, `codec`, `collection`, `provenance`, `run` |
 
-A root module (`api.py`, `inputs.py`) is a concept of its own; the package
-root `__init__.py` holds the public namespace and has no tier. Imports under
-`if TYPE_CHECKING:` do not count.
+Ogni modulo di radice (`api.py`, `inputs.py`) è un concetto a sé; `__init__.py` della radice espone il namespace pubblico e non ha livello. Gli import sotto `if TYPE_CHECKING:` non contano.
 
-The remaining upward imports are listed below. `scripts/architecture/check.py`
-rejects other upward imports and entries for imports that no longer exist.
+`scripts/architecture/check.py` rifiuta import verso l'alto non elencati qui e voci relative a import non più presenti.
 
-| Importer | Imported | Reason |
+| Chi importa | Cosa importa | Perché |
 |---|---|---|
-| `contribution/ceiling/services.py` | `capability/rule/services.py` | The INPS ceiling decision cites the payable rules of the run through the capability rule lookup |
-| `contribution/decision/services.py` | `capability/rule/services.py` | The INPS rate decision cites the payable rules of the run through the capability rule lookup |
-| `seniority/services.py` | `capability/rule/services.py` | The seniority decision cites the payable rules of the run through the capability rule lookup |
-| `version.py` | `bundle/loaders.py` | The bundle version is the series plus the digest of the manifest, which only the bundle loader reads |
+| `contribution/ceiling/services.py` | `capability/rule/services.py` | La decisione sul massimale INPS cita le regole pagabili dell'esecuzione tramite la ricerca delle funzioni |
+| `contribution/decision/services.py` | `capability/rule/services.py` | La decisione sull'aliquota INPS cita le regole pagabili tramite la stessa ricerca |
+| `seniority/services.py` | `capability/rule/services.py` | La decisione sugli scatti cita le regole pagabili tramite la stessa ricerca |
+| `version.py` | `bundle/loaders.py` | La versione del bundle combina serie e digest del manifest, letto solo dal loader |
 
-A module under `src/ccnl_engine` holds at most 500 lines. None is
-longer: `scripts/architecture/baseline.json`, the list of exceptions, is
-empty. A pull request that adds a module to the
-list or raises a length fails `scripts/quality/baseline/check.py`, unless
-its body justifies it with an `allow-growth:` line.
+Un modulo in `src/ccnl_engine` non supera 500 righe. `scripts/architecture/baseline.json` è vuoto: nessuna eccezione. `scripts/quality/baseline/check.py` respinge una PR che aggiunge eccezioni o aumenta la lunghezza, salvo giustificazione nel corpo con `allow-growth:`.
 
-Inside a concept the role direction holds:
+All'interno del concetto, segui la direzione dei ruoli:
 
 ```text
 facade -> handlers / services -> ports / repositories / loaders / serializers
                               -> policies / rules / validators -> models / types / inputs / requests / results
 ```
 
-Pure roles perform no I/O, and only the package root and the public
-namespaces import `api.py` or a `facade.py`.
+I ruoli puri non fanno I/O. Solo la radice e i namespace pubblici importano `api.py` o un `facade.py`.

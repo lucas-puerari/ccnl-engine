@@ -1,12 +1,8 @@
 # `ccnl_engine.inputs`
 
-Every fact a caller passes beyond the common path of the root: optional
-fields of `Employment`, `EmployerProfile` and `PeriodFacts`, tax facts, the
-calendar, the engine mode, the opening state and imported balances. See
-[Opening state and imported balances](../engine/opening-state.md) for the
-state types.
+Usa questo namespace per i dati oltre al percorso comune della radice: campi opzionali di `Employment`, `EmployerProfile` e `PeriodFacts`, fisco, calendario, modalità del motore, stato iniziale e saldi importati. Per i tipi di stato leggi [Stato iniziale e saldi importati](../engine/opening-state.md).
 
-## Contract type, hours and seniority
+## Contratto, ore e anzianità { #contract-type-hours-and-seniority }
 
 ::: ccnl_engine.inputs.Apprentice
 
@@ -108,7 +104,7 @@ state types.
 
 ::: ccnl_engine.inputs.CollectiveDismissal
 
-## Family and tax facts
+## Famiglia e dati fiscali { #family-and-tax-facts }
 
 ::: ccnl_engine.inputs.FamilyComposition
 
@@ -136,10 +132,9 @@ state types.
 
 ::: ccnl_engine.inputs.SubstituteTaxRegime
 
-## Garnishments and salary assignments
+## Pignoramenti e cessioni del quinto { #garnishments-and-salary-assignments }
 
-See [Payroll state: garnishments and salary
-assignments](../engine/payroll-state-next-year.md#garnishments-and-salary-assignments).
+Vedi [Stato paga: pignoramenti e cessioni del quinto](../engine/payroll-state-next-year.md#garnishments-and-salary-assignments).
 
 ::: ccnl_engine.inputs.PersonalWithholding
 
@@ -149,7 +144,7 @@ assignments](../engine/payroll-state-next-year.md#garnishments-and-salary-assign
 
 ::: ccnl_engine.inputs.DamagedThing
 
-## Calendar and engine mode
+## Calendario e modalità del motore { #calendar-and-engine-mode }
 
 ::: ccnl_engine.inputs.WorkCalendar
 
@@ -159,7 +154,7 @@ assignments](../engine/payroll-state-next-year.md#garnishments-and-salary-assign
 
 ::: ccnl_engine.inputs.EngineMode
 
-## Opening state and imported balances
+## Stato iniziale e saldi importati { #opening-state-and-imported-balances }
 
 ::: ccnl_engine.inputs.PeriodState
 
@@ -203,21 +198,11 @@ assignments](../engine/payroll-state-next-year.md#garnishments-and-salary-assign
 
 ::: ccnl_engine.inputs.DeferredShortfall
 
-## JSON form of a request
+## Formato JSON della richiesta { #json-form-of-a-request }
 
-`request_to_json` writes a `PeriodInput`, a `CompetenceYearPlan` or a
-`TaxYearPlan` as JSON, and `request_from_json` reads it back equal, through
-the constructors of every value, so a request read from JSON is validated
-like one built in Python. Each value is tagged with its type
-(`{"$type": "Employment", "fields": {...}}`, `{"$enum": ...}`); decimals
-are strings (`{"$decimal": "1234.50"}`), dates ISO 8601
-(`{"$date": "2026-01-28"}`), and run-keyed maps keep their `int` or `str`
-keys (`{"$map": [[3, ...], ["2026-12-thirteenth", ...]]}`). The envelope
-carries `schema_version`, bumped when a field changes; unlike a persisted
-state, a request carries no engine or bundle version and reads across
-releases.
+`request_to_json` scrive in JSON un `PeriodInput`, `CompetenceYearPlan` o `TaxYearPlan`. `request_from_json` lo ricostruisce uguale passando dai costruttori: la convalida è la stessa di una richiesta Python. Ogni valore porta un tag di tipo (`{"$type": "Employment", "fields": {...}}`, `{"$enum": ...}`); i decimali sono stringhe (`{"$decimal": "1234.50"}`), le date seguono ISO 8601 (`{"$date": "2026-01-28"}`). Le mappe indicizzate per esecuzione conservano chiavi `int` o `str` (`{"$map": [[3, ...], ["2026-12-thirteenth", ...]]}`). L'involucro ha `schema_version`, incrementato quando cambia un campo. A differenza dello stato persistito, una richiesta non contiene la versione del motore o del bundle e si legge anche tra release.
 
-The [checked-in request fixture](../examples/compare-case/request.json) shows the JSON format. This round trip builds a period request:
+La [richiesta di esempio nel repository](../examples/compare-case/request.json) mostra il formato. Ecco un periodo che supera il ciclo di scrittura e lettura:
 
 ```python
 from datetime import date
@@ -237,12 +222,6 @@ assert request_from_json(request_to_json(request), PeriodInput) == request
 
 ::: ccnl_engine.inputs.request_from_json
 
-`validate_request_json` reads the same JSON and returns every error at
-once instead of raising the first, for a batch import that shows a row all
-its problems: each `InvalidInputError` carries the path of the rejected
-value from the root, e.g. `PeriodInput.facts.events[1].hours`, and an
-empty tuple means the request reads. An object reports at most one error
-of its own, and only once its children are valid; the CCNL and the level
-are checked by the run, not here.
+Per importare più righe usa `validate_request_json`: legge lo stesso JSON e restituisce tutti gli errori invece di fermarsi al primo. Ogni `InvalidInputError` indica il percorso del valore rifiutato dalla radice, per esempio `PeriodInput.facts.events[1].hours`; una tupla vuota significa che la richiesta è valida. Un oggetto segnala al massimo un proprio errore e solo dopo la convalida dei figli. CCNL e livello vengono controllati dall'esecuzione, non qui.
 
 ::: ccnl_engine.inputs.validate_request_json

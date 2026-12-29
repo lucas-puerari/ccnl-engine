@@ -72,7 +72,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Scatti di anzianità | Art. 111 norma transitoria [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
-    | Scatti di anzianità | Art. 111 table [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
+    | Scatti di anzianità | Art. 111 tabella [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Scatti di anzianità | Art. 111, PDF p. 77 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Scatti di anzianità | Art. 27 c. 4 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Scatti di anzianità | Art. 68 - Norme e documentazione per l'assunzione, PDF p. 52 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
@@ -83,7 +83,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Quattordicesima | Art. 117 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Tredicesima | Art. 117; art. 108 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Una tantum contrattuale | Art. 142 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | non cambia la busta paga |
-    | Una tantum contrattuale | UNA TANTUM GPG; one-off 2 December 2024, clauses 2-6 [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
+    | Una tantum contrattuale | UNA TANTUM GPG; one-off 2 dicembre 2024, clauses 2-6 [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
 
 ??? note "Orario, straordinari e turni: 9 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -114,10 +114,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Aspettativa non retribuita | 2023 Art. ... - Norma generale [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
     | Aspettativa non retribuita | Art. 125 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Aspettativa per cariche elettive | 2023 Art. ... - Permessi sindacali non retribuiti (3), PDF p. 5 [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
-    | Assenze non retribuite (2 clausole) | Arts. 113 and 115 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
+    | Assenze non retribuite (2 clausole) | Arts. 113 e 115 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Congedo per assistenza a tossicodipendenti | 2023 Congedo per tossicodipendenza [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
     | Congedo per violenza di genere (2 clausole) | 2023 Congedi violenza [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
-    | Ferie | Art. 132, Malattia del bimbo table, PDF p. 93 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
+    | Ferie | Art. 132, Malattia del bimbo tabella, PDF p. 93 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Ferie (3 clausole) | Art. 85 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Ferie | Art. 87 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Permessi elettorali | 2023 Permessi elezioni [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
@@ -152,7 +152,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Congedo familiare non retribuito | Art. 98, p. 68 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Congedo matrimoniale | 2023 Congedo matrimonio [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
     | Congedo parentale | 2023 Congedo parentale [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
-    | Congedo parentale | 2023 Congedo parentale, (1)(d) and second (4), PDF p. 41 [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
+    | Congedo parentale | 2023 Congedo parentale, (1)(d) e second (4), PDF p. 41 [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
     | Congedo per malattia del figlio | 2023 Congedo malattia figlio [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
     | Permessi legge 104 | 2023 Permessi handicap [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
     | Permessi legge 104 | 2023 testi condivisi, Art. Congedi e permessi handicap [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
@@ -197,7 +197,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Fine del rapporto e TFR: 12 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Cambio di appalto | 2 December 2024 una tantum, (5), PDF p. 1 | non cambia la busta paga |
+    | Cambio di appalto | 2 dicembre 2024 una tantum, (5), PDF p. 1 | non cambia la busta paga |
     | Cambio di appalto | 2023 Assunzione del personale (1)-(3), PDF p. 19 [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
     | Cessazione del rapporto | Periodo di prova, p. 22 [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
     | Preavviso | Art. 129 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |

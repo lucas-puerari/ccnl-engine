@@ -1,249 +1,108 @@
-# Regional and municipal surcharges
+# Addizionali regionali e comunali
 
-Use this guide to inspect regional and municipal surtax decisions. For example, an assumed municipal row makes the result provisional.
+Usa questa pagina per leggere le addizionali nel cedolino e capire quando una tabella rende il risultato provvisorio o non pagabile.
 
-The engine computes *addizionale regionale* and *addizionale comunale* only
-for the jurisdictions the request names:
+Il motore calcola le addizionali solo per le giurisdizioni indicate nella richiesta. Indica la residenza fiscale con questi campi:
 
-- `regione`: the ISO 3166-2:IT subdivision code of the region, `IT-` and
-  two digits, for example `IT-45` for Emilia-Romagna or `IT-25` for
-  Lombardia (source: [ISO Online Browsing Platform](https://www.iso.org/obp/ui/#iso:code:3166:IT)).
-  The regional surtax is set separately by the autonomous provinces, so use
-  `IT-BZ` (Bolzano) or `IT-TN` (Trento); `IT-32` (Trentino-Alto Adige) is
-  rejected.  `ccnl_engine.catalog.regions(year)` lists the codes with their names.
-- `comune_belfiore`: the *codice catastale* (Belfiore code) of the
-  municipality, one upper-case letter and three digits, for example `F257`
-  for Modena.
+| Nome | Cosa indica | Quando serve |
+|---|---|---|
+| `regione` | Codice ISO 3166-2:IT, `IT-` e due cifre: `IT-45` Emilia-Romagna, `IT-25` Lombardia. Usa `IT-BZ` per Bolzano e `IT-TN` per Trento; `IT-32` (Trentino-Alto Adige) non è valido perché le province autonome stabiliscono l'addizionale separatamente. [Elenco ISO](https://www.iso.org/obp/ui/#iso:code:3166:IT); `ccnl_engine.catalog.regions(year)` elenca codici e nomi. | Per l'addizionale regionale. |
+| `comune_belfiore` | Codice catastale Belfiore: una lettera maiuscola e tre cifre, per esempio `F257` per Modena. | Per l'addizionale comunale. |
 
-A comune lies in one region: with `comune_belfiore` stated and `regione`
-left `None`, the run takes the region of the comune's province in the MEF
-list of the payment's year (then of the competence year), Trento and
-Bolzano apart, before anything reads it. `A192` alone (Alghero) is `IT-88`.
-A comune the list does not place in a province leaves the region unknown;
-a stated region the comune contradicts is still rejected.
+Se passi `comune_belfiore` ma lasci `regione` a `None`, l'esecuzione ricava la regione dalla provincia del comune nell'elenco MEF dell'anno di pagamento, poi di competenza, prima di usarla. Trento e Bolzano fanno eccezione. Per esempio `A192` (Alghero) dà `IT-88`. Se l'elenco non assegna una provincia, la regione resta ignota. Una `regione` esplicita incompatibile con il comune viene respinta.
 
-A malformed code (`ER`, `Lombardia`, `IT45`, `f257`) is rejected with
-`InvalidInputError`.  A well-formed code without a row in the tax year table
-is not an input error: see the decisions below.  A code left `None` is an
-unknown residence, not a residence without surtax. The regional surtax is
-due to the region, and the municipal one to the municipality, of the
-*domicilio fiscale* on 1 January of the tax year (D.Lgs. 446/1997 art. 50
-c. 5: "alla regione in cui il contribuente ha il domicilio fiscale alla
-data del 1° gennaio dell'anno cui si riferisce l'addizionale stessa";
-D.Lgs. 360/1998 art. 1 c. 4: "L'addizionale è dovuta alla provincia e al
-comune nel quale il contribuente ha il domicilio fiscale alla data del 1°
-gennaio dell'anno cui si riferisce l'addizionale stessa"). Without the code
-the engine cannot tell which surtax, if any, is due: when the employer is a
-withholding agent, the run records a `residence_unknown` decision on that
-surtax (below) and has a `requirement_unresolved` blocker on it (see
-[Fail-closed payability](../trust/reading-a-result.md#fail-closed-payability)).
+Codici malformati come `ER`, `Lombardia`, `IT45`, `f257` causano `InvalidInputError`. Un codice ben formato senza riga nella tabella dell'anno fiscale non è invece un errore di input. `None` significa residenza ignota, non assenza di addizionale. Conta il domicilio fiscale al 1° gennaio dell'anno fiscale: l'addizionale regionale spetta alla regione (art. 50 c. 5 D.Lgs. 446/1997: "alla regione in cui il contribuente ha il domicilio fiscale alla data del 1° gennaio dell'anno cui si riferisce l'addizionale stessa"); quella comunale al comune (art. 1 c. 4 D.Lgs. 360/1998: "L'addizionale è dovuta alla provincia e al comune nel quale il contribuente ha il domicilio fiscale alla data del 1° gennaio dell'anno cui si riferisce l'addizionale stessa"). Se manca il codice, il motore non sa se e quanto sia dovuto. Con un datore sostituto d'imposta registra `residence_unknown` e il blocco `requirement_unresolved`: vedi [Pagabilità del risultato](../trust/reading-a-result.md#fail-closed-payability).
 
 ```python
 --8<-- "docs/examples/surtax/example.py"
 ```
 
-## When the surtax is withheld
+## Quando avviene la trattenuta { #when-the-surtax-is-withheld }
 
-The surtax of tax year N is **determined by the conguaglio of N** and
-**withheld on the payslips of N+1**:
+Il conguaglio dell'anno N determina le addizionali di N. I cedolini di N+1 le trattengono:
 
-| Component | Determined by | Withheld | Codice tributo | Source |
+| Componente | Calcolo al conguaglio di N | Trattenuta in N+1 | Codice tributo | Norma |
 |---|---|---|---|---|
-| Regional surtax of N | conguaglio of N | up to 11 installments, January to November of N+1 | 3802 | D.Lgs. 446/1997 art. 50 c. 4 |
-| Municipal saldo of N | conguaglio of N: municipal surtax of N less the acconto withheld in N | up to 11 installments, January to November of N+1 | 3848 | D.Lgs. 360/1998 art. 1 c. 5 |
-| Municipal acconto of N+1 | conguaglio of N: 30% of the municipal surtax on the income of N, rate and threshold of N, or of N+1 when the bundle holds a delibera of N+1 (published by 20 December of N) | up to 9 installments, March to November of N+1 | 3847 | D.Lgs. 360/1998 art. 1 cc. 4-5 |
+| Addizionale regionale N | Importo di N | Fino a 11 rate, da gennaio a novembre | 3802 | art. 50 c. 4 D.Lgs. 446/1997 |
+| Saldo comunale N | Addizionale N meno acconto trattenuto in N | Fino a 11 rate, da gennaio a novembre | 3848 | art. 1 c. 5 D.Lgs. 360/1998 |
+| Acconto comunale N+1 | 30% dell'addizionale sul reddito di N; aliquota e soglia di N, oppure di N+1 se il bundle contiene una delibera di N+1 pubblicata entro il 20 dicembre di N | Fino a 9 rate, da marzo a novembre | 3847 | art. 1 cc. 4-5 D.Lgs. 360/1998 |
 
-Art. 50 c. 4 reads "trattenuto in un numero massimo di undici rate, a
-partire dal periodo di paga successivo a quello in cui le stesse sono
-effettuate e non oltre quello relativamente al quale le ritenute sono
-versate nel mese di dicembre"; art. 1 c. 5 applies the same words to the
-municipal saldo and sets the acconto "in un numero massimo di nove rate
-mensili, effettuate a partire dal mese di marzo". The withholding remitted
-in December is the one of the November pay period, so the engine, whose
-conguaglio is the last payslip of the year, withholds:
+L'art. 50 c. 4 prevede al massimo undici rate dal periodo di paga successivo al conguaglio, non oltre il periodo le cui ritenute si versano a dicembre. L'art. 1 c. 5 applica la stessa regola al saldo comunale e prevede al massimo nove rate mensili per l'acconto da marzo. Le ritenute versate a dicembre riguardano il cedolino di novembre. Il motore fa il conguaglio nell'ultimo cedolino dell'anno e:
 
-- one installment on each **regular** payslip of the window, the maximum
-  number of equal installments rounded to the cent, the last one taking
-  the residual; the November payslip takes whatever is left;
-- nothing on the extra-month payslips (tredicesima, quattordicesima), the
-  December payslip or an adjustment run;
-- on the **last run of the employment**, every residual at once ("in caso
-  di cessazione del rapporto l'importo è trattenuto in unica soluzione",
-  art. 50 c. 4; "l'addizionale residua dovuta è prelevata in unica
-  soluzione", art. 1 c. 5). That run is also the conguaglio of its year:
-  the regional surtax and the municipal saldo of the year are withheld on
-  it, and no acconto of the next year is determined (CU 2026 instructions,
-  point 29 "non dovrà essere compilato" at the cessazione).
+- trattiene una rata su ogni cedolino **ordinario** nel periodo previsto. Divide in quante più rate uguali possibili, arrotonda ai centesimi e assegna il residuo all'ultima. A novembre trattiene tutto ciò che resta;
+- non trattiene nulla su tredicesima, quattordicesima, cedolino di dicembre o esecuzione di rettifica;
+- nell'**ultima esecuzione del rapporto** trattiene tutto il residuo in un'unica soluzione (art. 50 c. 4 e art. 1 c. 5). Questa esecuzione è anche il conguaglio dell'anno: trattiene l'addizionale regionale e il saldo comunale dell'anno, senza determinare l'acconto per l'anno dopo (istruzioni CU 2026, punto 29: "non dovrà essere compilato" alla cessazione).
 
-When the acconto withheld in the year exceeds the municipal surtax due, the
-conguaglio gives the excess back on a `SURTAX_REFUNDS` line (CU 2026
-instructions, point 26: the acconto "effettivamente trattenuto, al netto,
-quindi, di quanto eventualmente restituito"). The CU text covers the
-cessazione; the engine applies the same refund at the ordinary conguaglio,
-where the saldo "determinato all'atto delle operazioni di conguaglio"
-(art. 1 c. 5) is negative.
+Se l'acconto trattenuto supera l'addizionale comunale dovuta, il conguaglio restituisce l'eccedenza nella voce `SURTAX_REFUNDS`. Le istruzioni CU 2026, punto 26, considerano l'acconto «effettivamente trattenuto, al netto, quindi, di quanto eventualmente restituito» alla cessazione. Il motore rimborsa anche al conguaglio ordinario se il saldo determinato (art. 1 c. 5) è negativo.
 
-A termination run after the last withholding slot is a second conguaglio
-of the year: it determines the surtax of the year again on the final
-income, drops what the first conguaglio deferred, and withholds the
-difference from what an earlier conguaglio of the year already withheld.
+Una cessazione successiva all'ultima rata è un secondo conguaglio: ricalcola l'addizionale dell'anno sul reddito finale, elimina il rinvio del primo conguaglio e trattiene la differenza rispetto a quanto già trattenuto al primo. Ogni debito conserva la regione o il comune dell'anno che lo ha determinato: le rate in N+1 non leggono `regione` e `comune_belfiore` delle esecuzioni di N+1.
 
-A debt keeps the region or municipality of the year that determined it:
-the installments of N+1 do not read the `regione` and `comune_belfiore` of
-the N+1 runs.
+### Primo anno gestito dal motore { #first-year-computed-by-the-engine }
 
-### First year computed by the engine
+In N il motore trattiene solo le addizionali già determinate da un conguaglio precedente. Se inizi a calcolare un rapporto da gennaio 2026, importa saldi 2025 e acconto 2026 determinati dal conguaglio 2025 del precedente fornitore o del datore. Passa `OpeningBalances.surtax_obligations` e `municipal_advance_withheld`. Senza questi dati il motore **non trattiene addizionali nel 2026** e rimanda tutta l'addizionale 2026 al 2027. Il datore che ha certificato gli importi 2025 deve comunque trattenerli nel 2026.
 
-The engine withholds in year N only the surtax an earlier conguaglio
-determined. For an employment it computes from January 2026 the 2025
-saldi and the 2026 acconto come from the conguaglio of 2025, run by the
-previous provider or by the employer before the engine: import them with
-`OpeningBalances.surtax_obligations` and `municipal_advance_withheld`.
-Without them **no surtax is withheld in 2026** and the whole 2026 surtax
-is deferred to 2027. The law still requires the 2025 amounts to be
-withheld in 2026 by the employer that certified them.
+Per un assunto in N senza precedente rapporto con lo stesso datore, non si trattiene l'acconto N, che dipende dal conguaglio dell'anno prima. Il conguaglio N determina tutta l'addizionale comunale come saldo; calcola l'acconto N+1 sul reddito pagato da questo datore in N.
 
-For a worker hired during N with no earlier employment at the same
-employer, no acconto of N is withheld (the acconto is determined by the
-conguaglio of the year before), the conguaglio of N determines the whole
-municipal surtax as saldo, and the acconto of N+1 is computed on the income
-this employer paid in N.
+## Decisioni sulle addizionali { #surtax-decisions }
 
-## Surtax decisions
+In ogni esecuzione di un sostituto d'imposta trovi in `result.decisions` una `CalculationDecision` per addizionale e anno fiscale. La funzione è `addizionale_regionale` o `addizionale_comunale`, senza `inputs["component"]`. Al conguaglio, per una giurisdizione indicata, `amount` è l'addizionale annua sul reddito imponibile annuo; nelle altre esecuzioni non viene determinata. `inputs` contiene codice, nome della riga, anno fiscale e imponibile. `rule` e `rule_version` indicano l'insieme di regole del bundle.
 
-On every run of a withholding agent, each surtax records one
-`CalculationDecision` on the tax year in `result.decisions`, with
-capability `addizionale_regionale` or `addizionale_comunale` and no
-`inputs["component"]`. For a jurisdiction named in the request, on the
-conguaglio its `amount` is the annual surtax of the tax year on the annual
-taxable income; on any other run the surtax is not determined. Its `inputs`
-hold the code, the table row name, the tax year and the taxable income, and
-its `rule` and `rule_version` the bundled ruleset.
-
-| `reason_code` | Status | Amount | Meaning |
+| `reason_code` | Stato | Importo | Significato |
 |---|---|---|---|
-| `determined_at_conguaglio` | `final` | 0 | A run before the conguaglio: the table exists, nothing of the year is determined yet. |
-| `table_applied` | `final` | computed | The bundled row of the tax year was applied: brackets, and for a regional row its whole-income rate and income-only deductions. |
-| `dependent_provisions_not_applied` | `provisional` | computed | The regional row has provisions for dependents or disability that are not applied, and the request declares a child or a disabled dependent; issue `regional_surtax_dependent_provisions_not_applied` quotes them. |
-| `prior_year_rates_in_force` | `final` | computed | The municipal row holds the rates of an earlier year (`inputs["rates_year"]`) from a list retrieved after 20 December of the tax year (row record `derived`): no delibera can take effect any more (D.Lgs. 23/2011 art. 14 c. 8), so the rates in force stay in force by law (art. 1 c. 169 L. 296/2006). |
-| `prior_year_rates_applied` | `provisional` | computed | The municipal row holds the rates of an earlier year (`inputs["rates_year"]`) from a list retrieved up to 20 December (row record `assumed`): a delibera may still take effect; issue `municipal_surtax_prior_year_rates`. |
-| `specific_exemptions_not_applied` | `provisional` | computed | The municipal row exempts only a category of income (for example lavoro dipendente up to a limit); issue `municipal_surtax_specific_exemptions_not_applied` quotes the exemptions. |
-| `below_exemption_threshold` | `final` | 0 | The regional or municipal exemption threshold covers the taxable income. |
-| `no_irpef_due` | `final` | 0 | Net IRPEF (gross less the deductions) of the year is zero, so no surtax is due. |
-| `table_unknown` | `incomplete` | `None` | The code is well formed but the tax year table has no row for it. |
-| `residence_unknown` | `incomplete` | `None` | The request leaves `regione` (or `comune_belfiore`) `None`: the jurisdiction, hence whether and how much surtax is due, is undetermined. `inputs["fact"]` names the fact (`facts.regione`, `facts.comune_belfiore`), as the `requirement_unresolved` blocker does; `rule` is `dlgs446-1997-art50-c5` or `dlgs360-1998-art1-c4`, `rule_version` the tax year. Never `not_applicable`: an unknown residence does not rule the surtax out. |
+| `determined_at_conguaglio` | `final` | 0 | Prima del conguaglio, la tabella esiste ma l'importo annuo non è ancora determinato. |
+| `table_applied` | `final` | calcolato | Riga dell'anno applicata: scaglioni, oppure aliquota sul reddito intero e detrazioni legate solo al reddito per la regione. |
+| `dependent_provisions_not_applied` | `provisional` | calcolato | Regione con agevolazioni per familiari o disabilità non applicate; è dichiarato un figlio o un familiare disabile. La segnalazione `regional_surtax_dependent_provisions_not_applied` le riporta. |
+| `prior_year_rates_in_force` | `final` | calcolato | Aliquote comunali di anno precedente (`inputs["rates_year"]`), da elenco recuperato dopo il 20 dicembre (riga `derived`). Non possono più entrare in vigore nuove delibere (art. 14 c. 8 D.Lgs. 23/2011): restano le aliquote vigenti (art. 1 c. 169 L. 296/2006). |
+| `prior_year_rates_applied` | `provisional` | calcolato | Aliquote dell'anno prima (`inputs["rates_year"]`), elenco recuperato entro il 20 dicembre (riga `assumed`): può ancora entrare in vigore una delibera. Segnalazione `municipal_surtax_prior_year_rates`. |
+| `specific_exemptions_not_applied` | `provisional` | calcolato | Esenzione comunale per una categoria di reddito, per esempio lavoro dipendente sotto un limite, non applicata. Segnalazione `municipal_surtax_specific_exemptions_not_applied`. |
+| `below_exemption_threshold` | `final` | 0 | L'imponibile rientra nella soglia di esenzione regionale o comunale. |
+| `no_irpef_due` | `final` | 0 | IRPEF netta annua, al lordo meno le detrazioni, pari a zero: addizionale non dovuta. |
+| `table_unknown` | `incomplete` | `None` | Codice ben formato, ma senza riga nella tabella dell'anno fiscale. |
+| `residence_unknown` | `incomplete` | `None` | `regione` o `comune_belfiore` è `None`: non si conoscono giurisdizione e importo dovuto. `inputs["fact"]` e il blocco `requirement_unresolved` indicano `facts.regione` o `facts.comune_belfiore`. `rule` vale `dlgs446-1997-art50-c5` o `dlgs360-1998-art1-c4`; `rule_version` è l'anno fiscale. Mai `not_applicable`: residenza ignota non esclude l'addizionale. |
 
-A `table_unknown` decision comes with a `CalculationIssue` coded
-`regional_surtax_unknown` or `municipal_surtax_unknown`, on every run, not
-only on the conguaglio. Nothing is determined for that surtax and the
-period result, hence the year result, is `incomplete`: **it must not be
-paid as is**. The same holds for a `residence_unknown` decision: the run
-is `incomplete`, with a `calculation_issue` and a `capability_not_computed`
-blocker besides the `requirement_unresolved` one. Nothing of the surtax of
-the tax year is determined, withheld, refunded or left to withhold, on the
-conguaglio too, and no annual table is loaded; the installments carried
-in, which keep the jurisdiction of the year that determined them, are
-withheld all the same. On the conguaglio the municipal acconto of the tax
-year is, as always, not posted as an installment: the municipal saldo
-would absorb it, and that saldo is the amount the run cannot determine.
-Such a conguaglio opens no obligation for the next year either, so its
-closing state is marked `history_known=False`: every later run, the first
-of the next tax year included, has a `missing_fact opening_state` blocker
-until the conguaglio is recomputed with the residence (see
-[Opening state](opening-state.md)).
+`table_unknown` produce a ogni esecuzione, non solo al conguaglio, una `CalculationIssue` `regional_surtax_unknown` o `municipal_surtax_unknown`. Non determina l'addizionale; periodo e anno sono `incomplete` e **non pagabili così**. Anche `residence_unknown` rende l'esecuzione `incomplete`, con `calculation_issue`, `capability_not_computed` e `requirement_unresolved`. Non determina, trattiene, rimborsa né rinvia l'addizionale dell'anno, neppure al conguaglio, e non carica la tabella annua. Trattiene comunque le rate già importate, che conservano la giurisdizione originaria. Al conguaglio non registra una rata di acconto comunale dell'anno: la assorbirebbe il saldo, che qui non può calcolare. Non apre obblighi per l'anno dopo; lo stato finale ha `history_known=False`. Ogni esecuzione successiva, anche la prima dell'anno fiscale seguente, ha il blocco `missing_fact opening_state` finché ricalcoli il conguaglio con la residenza. Vedi [Stato iniziale](opening-state.md).
 
-The conguaglio and each installment record one more decision per
-component, with the same capability and `inputs["component"]`
-(`regional_balance`, `municipal_balance` or `municipal_advance`),
-`inputs["reference_year"]` and `inputs["jurisdiction"]`:
+Il conguaglio e ogni rata aggiungono una decisione per componente, con la stessa funzione, `inputs["component"]` (`regional_balance`, `municipal_balance`, `municipal_advance`), `inputs["reference_year"]` e `inputs["jurisdiction"]`:
 
-| `reason_code` | Amount | Meaning |
+| `reason_code` | Importo | Significato |
 |---|---|---|
-| `deferred_to_installments` | deferred | The conguaglio opened the obligation; `inputs["installments_total"]`, and `inputs["advance_withheld"]` for the saldo. |
-| `withheld_at_termination` | withheld | The last run of the employment withheld the surtax of its year at once. |
-| `surtax_refunded` | negative | The surtax withheld in the year (usually the acconto) exceeded what is due; the difference is refunded. |
-| `installment_posted`, `last_installment_posted` | withheld | An installment of a carried obligation; `inputs["installment_number"]`, `installments_total`, `residual_before`. |
-| `settled_at_termination` | withheld | The residual of a carried obligation, on the last run of the employment. |
+| `deferred_to_installments` | rinviato | Il conguaglio apre l'obbligo; indica `inputs["installments_total"]` e, per il saldo, `inputs["advance_withheld"]`. |
+| `withheld_at_termination` | trattenuto | L'ultima esecuzione del rapporto trattiene l'addizionale dell'anno in una volta. |
+| `surtax_refunded` | negativo | Restituisce la differenza quando il trattenuto annuo, di solito l'acconto, supera il dovuto. |
+| `installment_posted`, `last_installment_posted` | trattenuto | Rata di obbligo precedente, con `inputs["installment_number"]`, `installments_total`, `residual_before`. |
+| `settled_at_termination` | trattenuto | Residuo di obbligo precedente nell'ultima esecuzione del rapporto. |
 
-The surtax is due only when the IRPEF net of its deductions is due
-(D.Lgs. 446/1997 art. 50 c. 2 for the regional, D.Lgs. 360/1998 art. 1 c. 4
-for the municipal): a worker whose deductions absorb the whole gross IRPEF
-owes neither.
+Le addizionali sono dovute solo se è dovuta IRPEF netta delle detrazioni (art. 50 c. 2 D.Lgs. 446/1997; art. 1 c. 4 D.Lgs. 360/1998). Se le detrazioni azzerano l'IRPEF lorda, non sono dovute.
 
-### Foreign tax credit
+### Credito per imposte estere { #foreign-tax-credit }
 
-Both articles take the IRPEF net of the deductions **and of the credit for
-taxes paid abroad**: art. 50 c. 2 D.Lgs. 446/1997 names the "crediti di cui
-agli articoli 14 e 15" of the TUIR in its former numbering (art. 15 is now
-art. 165), art. 1 c. 4 D.Lgs. 360/1998 the "credito di cui all'articolo 165".
-See [Foreign tax credit at the conguaglio](fiscal-adjustments.md#foreign-tax-credit-at-the-conguaglio):
-when the credit brings the net IRPEF to zero, both surtax decisions are
-`no_irpef_due`.
+Entrambi gli articoli considerano anche il credito per imposte pagate all'estero: l'art. 50 c. 2 D.Lgs. 446/1997 cita i «crediti di cui agli articoli 14 e 15» del TUIR nella vecchia numerazione (l'art. 15 ora è l'art. 165); l'art. 1 c. 4 D.Lgs. 360/1998 cita l'art. 165. Vedi [Credito estero al conguaglio](fiscal-adjustments.md#foreign-tax-credit-at-the-conguaglio). Se il credito azzera l'IRPEF netta, entrambe le decisioni sono `no_irpef_due`.
 
-### Regional rates of 2026
+### Aliquote regionali 2026 { #regional-rates-of-2026 }
 
-`regionale-2026.json` is taken from the MEF Dipartimento delle Finanze
-pages of the addizionale regionale, one per region or autonomous province
-(`addregirpef.php?reg=NN&anno=2026`, retrieved on 27 September 2026). Each
-row records the URL of its page, the MEF publication date and a
-`derived` provenance. See [Dataset provenance and review](../trust/provenance.md)
-for the current review log.
-Where MEF lists two delibere for 2026 (Molise, Puglia) the later one, which
-raises the rates under art. 1 c. 174 L. 311/2004, is bundled.
+`regionale-2026.json` deriva dalle pagine MEF Dipartimento delle Finanze per regione o provincia autonoma (`addregirpef.php?reg=NN&anno=2026`, consultate il 27 settembre 2026). Ogni riga conserva URL, data di pubblicazione MEF e provenienza `derived`. Vedi [Provenienza e revisione](../trust/provenance.md). Per Molise e Puglia, con due delibere 2026, il bundle usa la più recente, che aumenta le aliquote ai sensi dell'art. 1 c. 174 L. 311/2004.
 
-The provisions that depend on income only are computed:
+Il motore applica le agevolazioni legate solo al reddito:
 
-| Row | Provision |
+| Regione | Regola |
 |---|---|
-| Valle d'Aosta | Exempt up to 15,000 euro, then 1.23% on the whole income. |
-| Trento | A 30,000 euro deduction for income up to 30,000 euro, stored as an exemption threshold. |
-| Friuli-Venezia Giulia | 0.70% on the whole income up to 15,000 euro, otherwise 1.23% on the whole income. |
-| Lazio | 1.73% on the whole income up to 28,000 euro; a 60 euro detrazione above 28,000 and up to 30,000 euro. |
-| Umbria | 1.23% on the whole income up to 28,000 euro; a 150 euro detrazione above 28,000 and up to 50,000 euro. |
-| Bolzano | A 430.50 euro detrazione up to 90,000 euro, and up to 125 euro above 50,000 euro (125 x (income - 50,000) / 25,000). |
+| Valle d'Aosta | Esente fino a 15.000 €; poi 1,23% sul reddito intero. |
+| Trento | Deduzione di 30.000 € per redditi fino a 30.000 €, registrata come soglia di esenzione. |
+| Friuli-Venezia Giulia | 0,70% sul reddito intero fino a 15.000 €, altrimenti 1,23% sul reddito intero. |
+| Lazio | 1,73% sul reddito intero fino a 28.000 €; detrazione di 60 € sopra 28.000 € e fino a 30.000 €. |
+| Umbria | 1,23% sul reddito intero fino a 28.000 €; detrazione di 150 € sopra 28.000 € e fino a 50.000 €. |
+| Bolzano | Detrazione di 430,50 € fino a 90.000 € e fino a 125 € sopra 50.000 € (125 x (reddito - 50.000) / 25.000). |
 
-Regional deductions never create a credit: the surtax is floored at zero.
-Income limits are checked on the IRPEF taxable income of the employment,
-also where the regional law refers to *reddito complessivo* (Valle
-d'Aosta) or adds income taxed separately (Bolzano).
+Le detrazioni regionali non generano credito: il minimo è zero. Il motore verifica le soglie sull'imponibile IRPEF del rapporto, anche se la norma regionale parla di *reddito complessivo* (Valle d'Aosta) o include redditi tassati separatamente (Bolzano).
 
-Provisions for dependents or disability are **not** computed: per-child
-detrazioni (Bolzano, Campania, Piemonte, Puglia, Sardegna, Trento) and
-reduced rates for a disabled taxpayer or family member (Marche, Veneto).
-The row states them in `dependent_provisions`. When the request declares a
-child or a disabled dependent in `family_composition`, the regional
-decision is `provisional` with the issue
-`regional_surtax_dependent_provisions_not_applied`; the surtax withheld
-may be too high. The engine has no input for the disability of the worker,
-so the Veneto rate for a disabled taxpayer without dependents is not
-flagged.
+Il motore non applica le detrazioni per figlio (Bolzano, Campania, Piemonte, Puglia, Sardegna, Trento) né le aliquote ridotte per contribuente o familiare disabile (Marche, Veneto). La riga le descrive in `dependent_provisions`. Se `family_composition` dichiara un figlio o un familiare disabile, la decisione regionale è `provisional`, con `regional_surtax_dependent_provisions_not_applied`; la trattenuta può essere troppo alta. Non c'è un input per la disabilità del lavoratore: senza familiari a carico, l'aliquota veneta per il contribuente disabile non viene segnalata.
 
-### Municipal rates of the tax year
+### Aliquote comunali dell'anno fiscale { #municipal-rates-of-the-tax-year }
 
-The acconto of N+1 uses the rate and threshold "nella misura vigente
-nell'anno precedente" (art. 1 c. 4), which at the conguaglio of N are those
-of N; the saldo of N uses them too. `comunale-2026.json` is generated by
-`scripts/knowledge/build.py` from the MEF *elenco generale*
-CSV of 2026, 2025 and 2024, downloaded on 28 December 2026 (their sha256 is
-in the file notes), after the 2026 list closed on 20 December. The rates of
-the 7,011 municipalities that published or confirmed them for 2026 are
-`final`, Milano, Roma, Napoli and Torino included. The 882 with `0*` in the
-closed list never instituted the surtax and have a zero rate row. For three
-(Bova, Campana, Palizzi) the list marks the 2026 delibera inapplicable,
-because it was adopted after the deadline: the rates in force in 2025 stay in
-force (art. 1 c. 169 L. 296/2006), with `rates_year: 2025`, and are `final`
-too. Castegnero Nanto (M439), created by a merger, has one rate for the
-residents of each former municipality: the code alone does not tell which
-applies, so it has no row, its code is unknown and the result is not payable.
+L'acconto N+1 usa aliquota e soglia vigenti nell'anno prima (art. 1 c. 4), quindi quelle di N al conguaglio N. Anche il saldo N le usa. `scripts/knowledge/build.py` genera `comunale-2026.json` dai CSV MEF dell'*elenco generale* 2026, 2025 e 2024, scaricati il 28 dicembre 2026 (sha256 nelle note del file), dopo la chiusura dell'elenco 2026 il 20 dicembre.
 
-While the list of a year is open (until 20 December) a municipality without a
-delibera of the year keeps the rates of the year before with an `assumed`
-record: its decision is `provisional`, with the issue
-`municipal_surtax_prior_year_rates`, until the table is rebuilt.
+Le aliquote dei 7.011 comuni che le hanno pubblicate o confermate per il 2026, inclusi Milano, Roma, Napoli e Torino, sono `final`. Gli 882 comuni con `0*` nell'elenco chiuso non hanno mai istituito l'addizionale: hanno una riga ad aliquota zero. Per Bova, Campana e Palizzi la delibera 2026 è inapplicabile perché adottata dopo la scadenza. Restano le aliquote 2025 (art. 1 c. 169 L. 296/2006), con `rates_year: 2025` e stato `final`. Castegnero Nanto (`M439`), nato da fusione, applica aliquote diverse ai residenti dei due ex comuni: il codice non basta, quindi non ha una riga, risulta sconosciuto e impedisce il pagamento.
 
-Exemptions for a category of income only (`FLAG_NUOVA` 5 and 6 of the
-list, for example lavoro dipendente up to 12,000 euro) are kept as text in
-`specific_exemptions` and not computed; a row with them is `provisional`
-with the issue `municipal_surtax_specific_exemptions_not_applied`. The
-refresh procedure is in [Data operations](../trust/data-operations.md); a
-row the script cannot read stops the build.
+Finché l'elenco dell'anno resta aperto, fino al 20 dicembre, un comune senza delibera corrente conserva provvisoriamente le aliquote precedenti con riga `assumed`. La decisione è `provisional`, con `municipal_surtax_prior_year_rates`, finché non aggiorni la tabella.
+
+Le esenzioni limitate a una categoria di reddito (`FLAG_NUOVA` 5 e 6, per esempio lavoro dipendente fino a 12.000 €) restano come testo in `specific_exemptions`: il motore non le calcola. La riga è `provisional`, con `municipal_surtax_specific_exemptions_not_applied`. Per aggiornare i dati vedi [Operazioni sui dati](../trust/data-operations.md). Una riga che lo script non riesce a leggere interrompe la generazione.

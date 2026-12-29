@@ -1,13 +1,8 @@
 # ccnl_engine.repository
 
-The knowledge port of the engine. A `PayrollEngine` reads every CCNL, tax
-year, surtax table, capability catalog and limitation through a
-`KnowledgeRepository`; `BundledKnowledgeRepository` is the one the package
-ships. To add a CCNL variant or a year the bundle does not hold, pass a
-repository of your own, typically one that wraps the bundled repository and
-overrides the loaders it changes:
+Usa un `KnowledgeRepository` se devi aggiungere una variante CCNL o un anno assente dal bundle. `PayrollEngine` legge attraverso questo repository ogni CCNL, anno fiscale, tabella delle addizionali, catalogo delle funzioni e limite. Il pacchetto fornisce `BundledKnowledgeRepository`.
 
-The following subclass only demonstrates the method signature; it does not change any rules. To add a year, return a valid `YearRules` for it, delegate other calls to the bundled repository and test that no other loader falls back unexpectedly.
+Crea di norma un repository che estende quello incluso e modifica solo i metodi di caricamento necessari. L'esempio mostra la firma del metodo, ma non cambia alcuna regola. Per aggiungere un anno, restituisci un `YearRules` valido, delega le altre chiamate al repository incluso e verifica che nessun altro metodo di caricamento usi dati inattesi.
 
 ```python
 from ccnl_engine import PayrollEngine
@@ -22,10 +17,7 @@ class WithMyYear(BundledKnowledgeRepository):
 engine = PayrollEngine(repository=WithMyYear())
 ```
 
-Below the facade every service receives the repository it is given: none
-falls back to the bundled data, so a run never mixes two sources. The
-models the port returns are frozen; build a variant with
-`model_copy(update=...)`.
+Ogni servizio riceve il repository passato al motore. Nessuno ripiega sui dati inclusi: un'esecuzione non mescola due fonti. I modelli restituiti sono immutabili; crea una variante con `model_copy(update=...)`.
 
 ::: ccnl_engine.repository.KnowledgeRepository
 

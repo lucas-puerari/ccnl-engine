@@ -586,12 +586,12 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! note "turismo-federalberghi/balneari_reduction_hours · leave · impact yes · resolved"
+!!! note "turismo-federalberghi/balneari_reduction_hours · leave · effetto sugli importi: yes · resolved"
     LEAVE AND EXTRAS, ANNEXED BEACHES (Art. 111 c. 2, p. 114; Art. 155 c. 4, p. 139): 108 hours of reduction a year instead of 104, and 20% more pay of the extra staff, for an employer whose EmployerProfile.subsector is 'stabilimenti_balneari'. In this CCNL that is a beach annexed to a hotel under the direct management of the hotelier (Art. 1 I b of 2024, p. 4): the beaches that stand alone left it. The two clauses do not say whether they reach an annexed beach. General criterion, the reading more favourable to the worker: they do, 108 hours and 142.56 EUR for eight hours of an extra of level 5 in July 2026. On the other reading 104 hours and 118.80 EUR: such an employer states no sub-sector.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Remediation:** Resolved: rol annual_hours tier of 108 hours for the sub-sector stabilimenti_balneari, read on 2026-11-06.
+    **Come si risolve:** Resolved: rol annual_hours tier of 108 hours for the sub-sector stabilimenti_balneari, read on 2026-11-06.
 
 ### Di tutto il motore
 

@@ -1,30 +1,21 @@
-# Errors
+# Errori { #errors }
 
-Every error the engine raises for an input, a data gap or a bundle defect
-is a `CcnlEngineError` exported at the root, with a stable `code` (listed
-in the table below), the `feature` and the `ruleset` it concerns and a
-`remediation`. None of them is a `ValueError`: catch `CcnlEngineError`, or
-one of its subclasses.
+Intercetta `CcnlEngineError` o una sua sottoclasse quando gestisci un ingresso errato, dati mancanti o difetti del bundle. La classe è esportata dalla radice del pacchetto. Ogni errore ha un `code` stabile, una `feature`, il `ruleset` coinvolto e una `remediation`. Non è un `ValueError`.
 
-| Error | `code` | Raised when |
+| Errore | `code` | Quando compare |
 |---|---|---|
-| `InvalidInputError` | `invalid_input` | An input or a facade argument is not what it must be; `field` names it, e.g. `"PeriodFacts.events[2]"` or `"Employment.roles['x']"` |
-| `UnknownCcnlError` | `unknown_ccnl` | The CCNL slug or code is not in the bundle |
-| `UnknownLevelError` | `unknown_level` | The level code is not a level of the CCNL |
-| `MissingRuleError` | `missing_rule` | The bundle has no value of a rule on the date a run reads it |
-| `MissingRequiredFactError` | `missing_required_fact` | A computation path needs a fact the caller did not supply |
-| `UnsupportedTaxYearError` | `unsupported_tax_year` | The bundle has no tax tables for the tax year of the payment |
-| `OutOfScopeError` | `out_of_scope` | The engine does not model the requested computation |
-| `DataIntegrityError` | `data_integrity` | A bundled file is missing, unreadable, not JSON or not the content its manifest hash records (checked once per resource), or a run breaks a state invariant: reinstall the package |
+| `InvalidInputError` | `invalid_input` | Un ingresso o argomento della facciata non è valido; `field` lo identifica, per esempio `"PeriodFacts.events[2]"` o `"Employment.roles['x']"` |
+| `UnknownCcnlError` | `unknown_ccnl` | Lo slug o il codice CCNL non è nel bundle |
+| `UnknownLevelError` | `unknown_level` | Il codice del livello non appartiene al CCNL |
+| `MissingRuleError` | `missing_rule` | Il bundle non ha un valore della regola alla data in cui l'esecuzione la legge |
+| `MissingRequiredFactError` | `missing_required_fact` | Il calcolo richiede un fatto non fornito da chi chiama |
+| `UnsupportedTaxYearError` | `unsupported_tax_year` | Mancano le tabelle fiscali per l'anno del pagamento |
+| `OutOfScopeError` | `out_of_scope` | Il motore non modella il calcolo richiesto |
+| `DataIntegrityError` | `data_integrity` | Un file incluso manca, è illeggibile, non è JSON o non corrisponde all'hash del manifesto, verificato una volta per risorsa; oppure l'esecuzione viola un'invariante di stato. Reinstalla il pacchetto |
 
-Inputs are frozen dataclasses validated on construction by shared
-validators: scalars by type and range (`Decimal` amounts finite and below
-`1E+9` in magnitude, `int` fields never a `bool`, dates never a
-`datetime`, enums as a member or its string value), collections element by
-element and stored as tuples or frozensets once valid. A missing fact that
-lowers a result is a `CalculationIssue` whose `fact` is the name of the
-public field to set (`seniority`, `contribution_history`, `sector`,
-`activity`, `agreement_signed_on`, `employment_income`).
+Gli ingressi sono dataclass immutabili, validati alla creazione. I validatori condivisi controllano tipo e intervallo degli scalari: gli importi `Decimal` devono essere finiti e avere valore assoluto inferiore a `1E+9`; un campo `int` non accetta `bool`; una data non accetta `datetime`; un enum accetta un membro o il suo valore stringa. Le raccolte sono controllate elemento per elemento e memorizzate come tuple o insiemi immutabili.
+
+Un fatto mancante che riduce il risultato produce un `CalculationIssue`. Il suo `fact` indica il campo pubblico da compilare: `seniority`, `contribution_history`, `sector`, `activity`, `agreement_signed_on` o `employment_income`.
 
 ::: ccnl_engine.CcnlEngineError
 
@@ -44,9 +35,4 @@ public field to set (`seniority`, `contribution_history`, `sector`,
 
 ::: ccnl_engine.UnsupportedTaxYearError
 
-A keyword the constructor of an input type does not know, or a missing
-required argument, raises the builtin `TypeError` of Python, before any
-validation of the engine: it is a programming error, not an input value.
-A stored request of another schema version raises `InvalidInputError`
-with a remediation: there is no migration, so read it with the release
-that wrote it or build it again.
+Una parola chiave sconosciuta al costruttore di un ingresso, o un argomento obbligatorio omesso, genera il `TypeError` nativo di Python prima della validazione del motore. È un errore di programmazione, non un valore d'ingresso errato. Una richiesta salvata con un'altra versione dello schema genera `InvalidInputError` con un rimedio: non esiste migrazione. Leggila con la versione che l'ha scritta o ricreala.

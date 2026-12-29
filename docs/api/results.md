@@ -1,13 +1,10 @@
 # `ccnl_engine.results`
 
-The types read from a result: its assurance, blockers, decisions and
-issues, the model limitations, the capability gaps, the runs a year left
-out, the ledger account kinds and the remittance lines.
+Leggi qui i tipi del risultato quando devi controllare stato di verifica, blocchi, decisioni, problemi, limiti del modello, funzioni mancanti, esecuzioni escluse dall'anno, conti contabili e righe di versamento.
 
-## Assurance and payability
+## Stato di verifica e pagabilità { #assurance-and-payability }
 
-See [reading a result](../trust/reading-a-result.md) for payability, blockers,
-decisions and assurance axes.
+Per pagabilità, blocchi, decisioni e dimensioni dello stato di verifica, leggi [come leggere un risultato](../trust/reading-a-result.md).
 
 ::: ccnl_engine.results.PUBLIC_FACTS
 
@@ -55,14 +52,9 @@ decisions and assurance axes.
 
 ::: ccnl_engine.results.UnresolvedRequirement
 
-## JSON form of a result
+## Risultato in JSON { #json-form-of-a-result }
 
-`result_to_json` writes a `PeriodResult`, a `CompetenceYearResult` or a
-`TaxYearResult` as JSON, with the same tagged values as a request: every
-field under `result` and, under `derived`, `is_payable`,
-`is_net_pay_payable`, `is_employer_cost_complete`, `blockers`, `notices`
-and the totals, which a reader outside Python could not compute. The JSON is output
-only: a result is recomputed from its request, not read back.
+Usa `result_to_json` per esportare `PeriodResult`, `CompetenceYearResult` o `TaxYearResult`. Il JSON usa gli stessi valori con tag della richiesta. Contiene tutti i campi sotto `result` e, sotto `derived`, `is_payable`, `is_net_pay_payable`, `is_employer_cost_complete`, `blockers`, `notices` e i totali, che chi legge fuori da Python non potrebbe calcolare. È solo un formato di uscita: per ottenere un risultato, ricalcola la richiesta, non rileggere il JSON.
 
 ::: ccnl_engine.results.result_to_json
 
@@ -76,32 +68,13 @@ only: a result is recomputed from its request, not read back.
 
 ::: ccnl_engine.results.VoceSide
 
-## Comparing with another payroll
+## Confronto con un altro cedolino { #comparing-with-another-payroll }
 
-A comparison validates only the supplied totals. Always check `result.is_payable` and `result.blockers` separately.
+Per confrontare un'esecuzione con un cedolino calcolato sugli stessi fatti, crea la richiesta con `request_from_json` o con i tipi di ingresso ed eseguila. Passa a `compare_totals` i totali dell'altro cedolino per nome (`TOTALS`). Leggi un `TotalDifference` per ogni totale, quelli esclusi (`not_compared`) e la pagabilità. Il perimetro di ogni totale è descritto nei [pacchetti di verifica](../trust/validation-packet.md).
 
-`compare_totals` compares the eight totals of a run with the payslip of
-another payroll computed from the same facts: build the request with
-`request_from_json` or the input types, run it, pass the other payroll's
-totals by name (`TOTALS`), and read one `TotalDifference` per total, the
-totals left out (`not_compared`) and whether the run is payable. The
-perimeter of each total is the one of the
-[validation packets](../trust/validation-packet.md).
-
-What a comparison does and does not say:
-
-- A total is **within tolerance** when the absolute difference between the
-  engine and the supplied value is at most `tolerance` (one cent by
-  default). `matches` is true when every *supplied* total is within
-  tolerance: it says nothing about the totals in `not_compared`.
-- An empty mapping raises `InvalidInputError` (field `expected`): a provider
-  row whose columns were all dropped is an error, never a successful
-  comparison. Check `not_compared` against the totals your provider exports,
-  so that a dropped column shows up.
-- A match does not make the run payable. `payable` copies the result's
-  `is_payable`, and the result can carry blockers (missing facts,
-  unresolved requirements) while every supplied total matches, as in the
-  example below: read `payable` and `result.blockers` apart from `matches`.
+- Un totale rientra nella tolleranza se la differenza assoluta non supera `tolerance`, pari a un centesimo per default. `matches` è vero solo per i totali forniti: non dice nulla su `not_compared`.
+- Una mappa vuota genera `InvalidInputError` sul campo `expected`. Se tutte le colonne di un fornitore sono state scartate, il confronto fallisce. Confronta `not_compared` con i totali esportati dal fornitore per trovare colonne perse.
+- Il confronto verifica solo i totali forniti, non rende pagabile l'esecuzione. `payable` riprende `result.is_payable`. Anche con tutti i totali corrispondenti possono esserci blocchi, per fatti mancanti o requisiti irrisolti. Leggi `result.blockers` e `payable` separatamente da `matches`.
 
 ```python
 --8<-- "docs/examples/comparison/example.py"

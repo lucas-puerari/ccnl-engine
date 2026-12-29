@@ -258,7 +258,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Infortunio sul lavoro | Art. 69 | calcolata |
     | Malattia (2 clausole) | Art. 62 | calcolata |
     | Malattia (2 clausole) | Art. 69 | calcolata |
-    | Malattia | Artt. 62 and 69 | calcolata |
+    | Malattia | Artt. 62 e 69 | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |

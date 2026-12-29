@@ -79,9 +79,9 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Elemento perequativo | Art. 48 | calcolata |
-    | Elemento professionale retributivo | Art. 11 note, pp. 83-84 | non cambia la busta paga |
+    | Elemento professionale retributivo | Art. 11 nota, pp. 83-84 | non cambia la busta paga |
     | Interessi per ritardo della paga | Art. 39, p. 113 | non cambia la busta paga |
-    | Minimo tabellare | Accordo of 24 July 2025 | calcolata |
+    | Minimo tabellare | Accordo del 24 luglio 2025 | calcolata |
     | Minimo tabellare | Art. 10 bis, p. 51 | calcolata |
     | Minimo tabellare | Art. 10 ter, p. 54 | calcolata |
     | Minimo tabellare | Art. 10, pp. 47-48 | calcolata |
@@ -94,14 +94,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare (2 clausole) | Art. 40, 2026 p. 5 | calcolata |
     | Minimo tabellare | Art. 40, p. 113 | calcolata |
     | Minimo tabellare | Art. 7 XI a), p. 43 | calcolata |
-    | Minimo tabellare | Verbale of 11 June 2024 | calcolata |
-    | Minimo tabellare | Verbale of 17 June 2026 | calcolata |
-    | Minimo tabellare | Verbale of 19 June 2025 | calcolata |
+    | Minimo tabellare | Verbale del 17 giugno 2026 | calcolata |
+    | Minimo tabellare | Verbale del 19 giugno 2025 | calcolata |
+    | Minimo tabellare | Verbale dell'11 giugno 2024 | calcolata |
     | Retribuzione a cottimo | Art. 14, p. 86 | non cambia la busta paga |
     | Retribuzione a cottimo | Art. 37 point 17, p. 111 | non cambia la busta paga |
     | Retribuzione a cottimo (2 clausole) | Art. 37 point 2, p. 109 | calcolata |
-    | Retribuzione a cottimo | Art. 37 points 10 and 19, pp. 110-112 | calcolata |
-    | Retribuzione a cottimo | Art. 54, p. 133, art. 55, p. 138 and art. 57, p. 140 | calcolata |
+    | Retribuzione a cottimo | Art. 37 points 10 e 19, pp. 110-112 | calcolata |
+    | Retribuzione a cottimo | Art. 54, p. 133, art. 55, p. 138 e art. 57, p. 140 | calcolata |
     | Superminimo aziendale | Allegato 8, p. 227 | non cambia la busta paga |
     | Trattamento economico di miglior favore | Art. 89, p. 179 | non cambia la busta paga |
     | Trattamento economico di miglior favore | D.Lgs. 81/2015 art. 35 | non cambia la busta paga |
@@ -154,12 +154,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Pausa retribuita | Art. 20, p. 91 | non cambia la busta paga |
     | Reperibilità (2 clausole) | Art. 28, p. 99 | calcolata |
     | Reperibilità | Art. 28, pp. 98-99 | calcolata |
-    | Reperibilità | Verbale of 11 June 2024 | calcolata |
-    | Reperibilità | Verbale of 17 June 2026 | calcolata |
-    | Reperibilità | Verbale of 19 June 2025 | calcolata |
+    | Reperibilità | Verbale del 17 giugno 2026 | calcolata |
+    | Reperibilità | Verbale del 19 giugno 2025 | calcolata |
+    | Reperibilità | Verbale dell'11 giugno 2024 | calcolata |
     | Reperibilità | Verbali of 2024-2026 | calcolata |
     | Straordinario | Art. 15, pp. 86-87 | calcolata |
-    | Straordinario | Art. 29 rows f) and m), PDF p. 101; art. 32, PDF p. 104 | calcolata |
+    | Straordinario | Art. 29 rows f) e m), PDF p. 101; art. 32, PDF p. 104 | calcolata |
     | Straordinario | Art. 29, p. 101 row a) | calcolata |
     | Straordinario | Art. 29, p. 102; 2021 p. 10 | calcolata |
     | Straordinario | Art. 31, p. 103 | calcolata |
@@ -177,14 +177,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 18, p. 89 | non cambia la busta paga |
-    | Aspettativa non retribuita | Arts. 63 and 65, pp. 152-154 | non cambia la busta paga |
+    | Aspettativa non retribuita | Arts. 63 e 65, pp. 152-154 | non cambia la busta paga |
     | Ferie | Art. 10 bis, p. 51 | calcolata |
     | Ferie | Art. 15, p. 87 | calcolata |
     | Ferie | Art. 33, norme transitorie, p. 107 | non cambia la busta paga |
     | Ferie (2 clausole) | Art. 33, p. 106 | calcolata |
     | Ferie | Art. 33, pp. 105-106 | calcolata |
     | Permessi retribuiti | Allegato 11, p. 238 | non cambia la busta paga |
-    | Permessi retribuiti | Annexed accord of 20 September 2011, pp. 273-274 | non cambia la busta paga |
     | Permessi retribuiti | Art. 21, p. 91 | calcolata |
     | Permessi retribuiti | Art. 21, pp. 91-92 | calcolata |
     | Permessi retribuiti | Art. 22, 2026 p. 18 | calcolata |
@@ -201,7 +200,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 79, p. 175 | non cambia la busta paga |
     | Permessi retribuiti | Art. 84, p. 176 | non cambia la busta paga |
     | Permessi retribuiti | Art. 85, p. 177 | non cambia la busta paga |
-    | Permessi retribuiti | Arts. 61 and 62, pp. 149-150 | non cambia la busta paga |
+    | Permessi retribuiti | Arts. 61 e 62, pp. 149-150 | non cambia la busta paga |
+    | Permessi retribuiti | allegato accordo del 20 settembre 2011, pp. 273-274 | non cambia la busta paga |
     | Richiamo alle armi | Art. 59, p. 143 | calcolata |
 
 ??? note "Malattia e infortunio: 10 clausole, 10 calcolate"
@@ -216,7 +216,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Malattia | Art. 55, p. 139 | calcolata |
     | Malattia | Art. 55, pp. 136-138 | calcolata |
     | Malattia | Art. 7 XI a), p. 43 | calcolata |
-    | Malattia | Arts. 3 and 55, pp. 29 and 136-139 | calcolata |
+    | Malattia | Arts. 3 e 55, pp. 29 e 136-139 | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 6 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -239,9 +239,9 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità di trasferta | Art. 7 V, pp. 41-42 | calcolata |
     | Indennità di trasferta | Art. 7 X, p. 43 | calcolata |
     | Indennità di trasferta | Art. 7 XI b), pp. 43-44 | non cambia la busta paga |
-    | Indennità di trasferta | Verbale of 11 June 2024 | calcolata |
-    | Indennità di trasferta | Verbale of 17 June 2026 | calcolata |
-    | Indennità di trasferta | Verbale of 19 June 2025 | calcolata |
+    | Indennità di trasferta | Verbale del 17 giugno 2026 | calcolata |
+    | Indennità di trasferta | Verbale del 19 giugno 2025 | calcolata |
+    | Indennità di trasferta | Verbale dell'11 giugno 2024 | calcolata |
     | Indennità di trasferta | Verbali of 2024-2026 | calcolata |
 
 ??? note "Part-time e contratti a termine: 5 clausole, 5 calcolate"
@@ -279,7 +279,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenute sindacali | Art. 86, p. 177 | calcolata |
     | Trattenute sindacali | Art. 86, pp. 177-178 | calcolata |
     | Trattenute sindacali (2 clausole) | Art. 88, p. 178 | non cambia la busta paga |
-    | Trattenute sindacali | Declaration of Fim, Fiom and Uilm, 2026 pp. 39-40 | calcolata |
+    | Trattenute sindacali | Declaration of Fim, Fiom e Uilm, 2026 pp. 39-40 | calcolata |
     | Trattenute sindacali | Notice to the workers, 2026 p. 40 | calcolata |
     | Trattenute sulla retribuzione | Art. 70, p. 164 | calcolata |
 

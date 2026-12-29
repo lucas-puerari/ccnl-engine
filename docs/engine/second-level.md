@@ -1,20 +1,18 @@
-# Second-level bargaining
+# Contrattazione di secondo livello { #second-level-bargaining }
 
-Use employer inputs to add company or territorial pay. For example, declare a 50 EUR monthly `SecondLevelElement` for an agreed allowance.
+Usa gli input del datore di lavoro per aggiungere importi aziendali o territoriali al minimo nazionale. Il bundle contiene solo i CCNL nazionali: passa ogni importo concordato come `SecondLevelElement` in `EmployerProfile`, per esempio un'indennità mensile di 50 €.
 
-Company or territorial agreements may add allowances on top of the national
-CCNL minimum. The bundle carries only the national agreements: a
-second-level amount is a caller input, declared on the employer as a
-`SecondLevelElement`.
+## Elementi di secondo livello { #second-level-elements }
 
-## Second-level elements
-
-Each element names its code, its full-time monthly amount, its kind of
-agreement (`company` or `territorial`) and the day it starts; it may end on
-a day, apply only to some levels, stay out of the extra months or out of the
-TFR base. Set `apprenticeship_pct=True` to scale the element by an
-apprentice's pay percentage; the default `False` pays the full amount.
-`monthly` must be positive, and `code` must be unique for the employer:
+| Campo | Cosa indica | Quando serve |
+|---|---|---|
+| `code` | Codice unico presso il datore di lavoro | Per identificare l'elemento |
+| `monthly` | Importo mensile a tempo pieno, positivo | Per calcolare la paga |
+| `agreement` | Accordo `company` o `territorial` | Per indicare l'origine |
+| `valid_from` | Primo giorno di validità | Sempre |
+| Data finale e `levels` | Scadenza ed eventuali livelli ammessi | `levels` vuoto vale per tutti i livelli |
+| `extra_months`, `tfr_relevant` | Inclusione nelle mensilità aggiuntive e nel TFR | `extra_months=False` o `tfr_relevant=False` le esclude |
+| `apprenticeship_pct=True` | Riduce l'importo secondo la percentuale dell'apprendista | Il default `False` paga l'intero importo |
 
 ```python
 from datetime import date
@@ -37,39 +35,21 @@ employer = EmployerProfile(
 )
 ```
 
-On every run whose competence date falls in its validity and whose level it
-lists (every level when `levels` is empty), the element is paid as a fixed
-allowance of the level: scaled by part time and partial months like an
-allowance of the CCNL, in the extra months unless `extra_months=False`, in
-the TFR base unless `tfr_relevant=False`. It is part of the INPS and IRPEF
-bases like any ordinary earning.
+Il motore paga l'elemento nei cedolini la cui data di competenza rientra nella validità e il cui livello è ammesso. Lo tratta come indennità fissa CCNL: lo riduce per part time e mesi parziali, lo include nelle mensilità aggiuntive e nell'imponibile TFR salvo esclusione. Entra negli imponibili INPS e IRPEF come la retribuzione ordinaria.
 
-Each element paid adds one decision under `company_supplement` or
-`territorial_supplement`, with origin `caller_supplied` and reason
-`caller_supplied_amount`: no bundled source backs the amount, and the
-capability report lists the element among the caller-supplied values.
+Ogni elemento pagato produce una decisione `company_supplement` o `territorial_supplement`, con origine `caller_supplied` e motivo `caller_supplied_amount`. Il report delle funzionalità lo elenca tra i valori forniti da te: il bundle non ne certifica l'importo.
 
-A one-off amount (a premio di risultato, an una tantum) is not an element:
-declare it as a work event of the run, for example a `BonusEvent`.
+Per un premio una tantum, come un premio di risultato, usa invece un evento del cedolino, per esempio `BonusEvent`. Leggi [Dominio: contrattazione di secondo livello](../domain/components.md#12-second-level-bargaining-contrattazione-di-secondo-livello) per il quadro giuridico.
 
-See [Domain: Second-level bargaining](../domain/components.md#12-second-level-bargaining-contrattazione-di-secondo-livello)
-for the legal background.
+## Accordi aziendali e calendario { #company-agreements-and-the-calendar }
 
-## Company agreements and the calendar
-
-A company agreement can change when an extra month is paid, or grant more
-than the CCNL. Another day of payment is an entry of `payment_dates`. Another
-calendar is accepted only as a `CalendarOverride` with its reason, validated
-against the CCNL calendar:
+Un accordo aziendale può spostare il pagamento di una mensilità aggiuntiva o concedere più di quanto prevede il CCNL. Indica una nuova data in `payment_dates`. Per sostituire il calendario, passa `CalendarOverride` con una motivazione: il motore lo verifica rispetto al calendario CCNL.
 
 ```python
 --8<-- "docs/examples/calendar/example.py"
 ```
 
 !!! note
-    A *premio di risultato* paid under a second-level agreement is a
-    `BonusEvent` with `kind="productivity_bonus"`. Its 1% substitute tax
-    needs the prior-year employment income in `PriorYearTaxFacts`; without
-    it the bonus is taxed at ordinary rates.
+    Un *premio di risultato* da accordo di secondo livello è un `BonusEvent` con `kind="productivity_bonus"`. Per applicare l'imposta sostitutiva dell'1% serve il reddito da lavoro dell'anno precedente in `PriorYearTaxFacts`; altrimenti il premio segue le aliquote ordinarie.
 
-**API reference:** [`CompetenceYearPlan`, `CalendarOverride`](../api/ccnl_engine.md)
+**Riferimento API:** [`CompetenceYearPlan`, `CalendarOverride`](../api/ccnl_engine.md)

@@ -41,39 +41,40 @@ def ccnl_registry(ccnl: CCNL) -> tuple[ModelLimitation, ...]:
 
 def _scope_text(capability: str, scope: LimitationScope) -> str:
     if scope.trigger == "outside_input":
-        return "a fact the request cannot express: never recorded on a run"
-    parts = [f"`{capability}` applies"]
+        return "un fatto che la richiesta non può esprimere: non compare in un calcolo"
+    parts = [f"si applica `{capability}`"]
     if scope.trigger == "path":
-        parts.append("the run takes the engine code path")
+        parts.append("il calcolo passa da quella parte del motore")
     for label, values in (
-        ("contract type", scope.contract_types),
-        ("level", scope.levels),
-        ("category", scope.worker_categories),
-        ("run kind", scope.run_kinds),
+        ("tipo di rapporto", scope.contract_types),
+        ("livello", scope.levels),
+        ("categoria", scope.worker_categories),
+        ("tipo di calcolo", scope.run_kinds),
     ):
         if values is not None:
-            parts.append(f"{label} in {', '.join(sorted(values))}")
+            parts.append(f"{label}: {', '.join(sorted(values))}")
     if scope.seniority_months_from is not None:
-        parts.append(f"seniority of at least {scope.seniority_months_from} months")
+        parts.append(f"almeno {scope.seniority_months_from} mesi di anzianità")
     if scope.headcount_from is not None:
-        parts.append(f"at least {scope.headcount_from} employees")
+        parts.append(f"almeno {scope.headcount_from} dipendenti")
     if scope.effective_from is not None:
-        parts.append(f"from {scope.effective_from.isoformat()}")
+        parts.append(f"dal {scope.effective_from.isoformat()}")
     if scope.effective_until is not None:
-        parts.append(f"before {scope.effective_until.isoformat()}")
+        parts.append(f"prima del {scope.effective_until.isoformat()}")
     return "; ".join(parts)
 
 
 def _limitation_block(lim: ModelLimitation) -> list[str]:
     kind = "warning" if lim.blocks else "note"
-    title = f"{lim.id} · {lim.capability} · impact {lim.monetary_impact} · {lim.status}"
+    impact = f"effetto sugli importi: {lim.monetary_impact}"
+    title = f"{lim.id} · {lim.capability} · {impact} · {lim.status}"
     return [
         f'!!! {kind} "{title}"',
         *(f"    {line.rstrip()}" for line in lim.summary.splitlines()),
         "",
-        f"    **Applies when:** {_scope_text(lim.capability, lim.applies_when)}.",
+        f"    **Quando:** {_scope_text(lim.capability, lim.applies_when)}.",
         "",
-        f"    **Remediation:** {lim.remediation}",
+        f"    **Come si risolve:** {lim.remediation}",
         "",
     ]
 

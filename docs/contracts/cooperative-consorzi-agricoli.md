@@ -125,7 +125,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Lavoro notturno (3 clausole) | Art. 58 | calcolata, lettura da confermare |
     | Straordinario (2 clausole) | Art. 46 | calcolata, lettura da confermare |
     | Straordinario (2 clausole) | Art. 58 | calcolata, lettura da confermare |
-    | Straordinario | Arts. 28, 46 and 58, the same in the text 2024-2027, PDF pp. 67, 94 and 107 | calcolata |
+    | Straordinario | Arts. 28, 46 e 58, the same in the text 2024-2027, PDF pp. 67, 94 e 107 | calcolata |
 
 ??? note "Domeniche e festività: 7 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |

@@ -181,12 +181,12 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! note "assicurazioni-ania/inps_credit_rate_unverified · inps_employer · impact unknown · resolved"
+!!! note "assicurazioni-ania/inps_credit_rate_unverified · inps_employer · effetto sugli importi: unknown · resolved"
     INPS employer_rate 26.76% flat from kitech.it (Credito e Assicurazioni 2026); reuses 2026-credito.json. Verify against the annual INPS circular.
 
-    **Applies when:** `inps_employer` applies.
+    **Quando:** si applica `inps_employer`.
 
-    **Remediation:** Resolved as a duplicate of assicurazioni-ania/inps_sector_rates_unsourced (review of 2026-10-30), itself closed on 2026-12-06 by maintainer decision: both say the credito employer rate is not confirmed by a 2026 INPS source. contribution/2026/credito.json now takes 26.76 from the INPS 2012 table and keeps the Fondo di solidarietà out of the totals, in parameters.solidarity_fund.
+    **Come si risolve:** Resolved as a duplicate of assicurazioni-ania/inps_sector_rates_unsourced (review of 2026-10-30), itself closed on 2026-12-06 by maintainer decision: both say the credito employer rate is not confirmed by a 2026 INPS source. contribution/2026/credito.json now takes 26.76 from the INPS 2012 table and keeps the Fondo di solidarietà out of the totals, in parameters.solidarity_fund.
 
 ### Di tutto il motore
 

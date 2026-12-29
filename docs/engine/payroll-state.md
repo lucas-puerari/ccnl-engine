@@ -1,198 +1,72 @@
-# Payroll state and the year change
+# Stato paghe e cambio d'anno { #payroll-state-and-the-year-change }
 
-Use payroll state to keep payments and obligations in order. For example, December pay after 12 January belongs to the next tax year.
+Usa lo stato per seguire pagamenti e obblighi tra le esecuzioni. Ti serve, per esempio, quando lo stipendio di dicembre è pagato dopo il 12 gennaio e passa all'anno fiscale successivo.
 
-Every run opens with a `PeriodState` and returns the next one as
-`result.closing_state`. Competence and cash are two clocks, so the state
-has two parts with different lifetimes:
+Passa un `PeriodState` a ogni esecuzione e conserva `result.closing_state` per la successiva. Competenza e cassa seguono tempi diversi:
 
-| Part | Type | Lifetime | Holds |
+| Parte | Tipo | Durata | Cosa conserva |
 |---|---|---|---|
-| `state.accrual` | `EmploymentAccrualState` | the employment | competence runs closed (`competence_runs`, a tuple of `PayrollRunId` in closing order): the months and extra months of each competence year already paid; the INPS base toward the IVS massimale per competence year (`inps_bases`, see [INPS base by competence](#inps-base-by-competence)); the TFR accrued with the employer per competence year (`tfr_quotas`, `TfrQuotaYtd(year, amount, advances)`, `advances` being the `TfrAdvancePaid(paid_on, amount)` of that year), known from `tfr_quotas_known_from` when balances were imported without them, which the [TFR settlement](pay-components.md#settlement-at-the-termination) adds to the fund of the year before |
-| `state.cash` | `TaxCashState` | one tax year | payments of the tax year (`payments`, a tuple of `PaymentId`, in payment order), the payment that settled the conguaglio (`conguaglio`), YTD earnings, fringe, tax withheld (with the municipal acconto withheld), trattamento integrativo, somma esente, night/holiday/shift cap, IRPEF and surtax not yet withheld (`shortfall`) |
-| `state.cash.obligations` | `EmploymentObligations` | carried from year to year | installment recoveries still running (trattamento integrativo, D.L. 3/2020 art. 1 c. 3; somma esente and ulteriore detrazione, L. 207/2024 art. 1 c. 7) surtax a conguaglio determined, still to withhold (`surtax`), and IRPEF of a conguaglio deferred on the worker's written request (`deferred_shortfall`, art. 23 c. 3 DPR 600/1973) |
+| `state.accrual` | `EmploymentAccrualState` | rapporto di lavoro | `competence_runs`, tupla di `PayrollRunId` in ordine di chiusura: mesi e mensilità aggiuntive pagati per anno di competenza; `inps_bases`, imponibili verso il massimale IVS per anno (vedi [imponibile INPS](#inps-base-by-competence)); `tfr_quotas`, quote TFR per anno presso il datore di lavoro, `TfrQuotaYtd(year, amount, advances)` con acconti `TfrAdvancePaid(paid_on, amount)`. Se importi saldi senza quote, `tfr_quotas_known_from` indica da quando sono note; la [liquidazione TFR](pay-components.md#settlement-at-the-termination) le aggiunge al fondo dell'anno precedente. |
+| `state.cash` | `TaxCashState` | anno fiscale | `payments`, tupla di `PaymentId` in ordine di pagamento; `conguaglio`, pagamento che lo chiude; progressivi di redditi, fringe, imposte e acconto comunale trattenuti, trattamento integrativo, somma esente, tetto per lavoro notturno, festivo e a turni; IRPEF e addizionali da trattenere (`shortfall`). |
+| `state.cash.obligations` | `EmploymentObligations` | anche negli anni successivi | Recuperi rateali di trattamento integrativo (D.L. 3/2020 art. 1 c. 3), somma esente e ulteriore detrazione (L. 207/2024 art. 1 c. 7); addizionali da conguaglio ancora da trattenere (`surtax`); IRPEF da conguaglio rinviata su richiesta scritta del lavoratore (`deferred_shortfall`, art. 23 c. 3 DPR 600/1973). |
 
-`state.tax_year` is a shortcut for `state.cash.tax_year`.
+`state.tax_year` equivale a `state.cash.tax_year`.
 
-## Within a tax year
+## Nello stesso anno fiscale { #within-a-tax-year }
 
-Pass the `closing_state` of a run as the `opening_state` of the next run.
-`PeriodState.zero()` opens only the first run of an employment whose start
-is stated; any other run opened without the history of the employment has a
-`missing_fact opening_state` blocker
-(see [Opening state](opening-state.md#history-of-the-employment)). A run whose
-payment is attributed to another tax year than the state
-(see [Tax year and payment date](index.md#tax-year-and-payment-date)) is rejected with
-`InvalidInputError`.
+Passa `closing_state` come `opening_state` dell'esecuzione seguente. Usa `PeriodState.zero()` solo per la prima esecuzione di un rapporto con data iniziale nota. Senza lo storico, le altre esecuzioni hanno il blocco `missing_fact opening_state` (vedi [stato iniziale](opening-state.md#history-of-the-employment)). Se l'anno fiscale del pagamento non coincide con quello dello stato, il motore solleva `InvalidInputError` (vedi [anno fiscale e data](index.md#tax-year-and-payment-date)).
 
-## Competence runs and payments
+## Esecuzioni di competenza e pagamenti { #competence-runs-and-payments }
 
-A run is the competence of a month or an extra month; a payment is the cash
-event that settles it. December 2026 paid on 13 January 2027 is a 2026
-competence run and a payment of tax year 2027 (TUIR art. 51 c. 1).
+Un'esecuzione riguarda un mese o una mensilità aggiuntiva; il pagamento la salda. Dicembre 2026 pagato il 13 gennaio 2027 è competenza 2026 e cassa 2027 (art. 51 c. 1 TUIR).
 
-- `state.accrual.competence_runs` lists the runs closed over the whole
-  employment. `accrual.regular_months(year)` counts the regular months of a
-  competence year, at most 12 because a run closes once;
-  `accrual.extra_months_paid(year)` lists its tredicesima and
-  quattordicesima runs.
-- `state.cash.payments` lists the payments of the tax year as `PaymentId`
-  (`run_id` and `payment_date`; text form `"2026-12-regular@2027-01-13"`,
-  read back with `PaymentId.parse()`). Their number has no maximum: a tax
-  year with a late December holds fifteen payments on a CCNL with
-  tredicesima and quattordicesima.
-  `cash.prior_competence_payments` are the payments of an earlier
-  competence year.
-- `state.cash.withholding_payments_closed` counts the payments that took an
-  IRPEF withholding slot (every run kind but adjustment), with no maximum;
-  it is read from `payments`, not stored.
-- `state.cash.conguaglio` is the payment that settled the conguaglio of the
-  tax year, `None` until then; `cash.is_complete` is true once it is set.
+- `state.accrual.competence_runs` conserva le esecuzioni chiuse nell'intero rapporto. `accrual.regular_months(year)` conta i mesi ordinari dell'anno, al massimo 12. `accrual.extra_months_paid(year)` elenca tredicesima e quattordicesima.
+- `state.cash.payments` conserva i `PaymentId` dell'anno fiscale: `run_id` e `payment_date`, per esempio `"2026-12-regular@2027-01-13"`; `PaymentId.parse()` legge la forma testuale. Non c'è un massimo: con dicembre tardivo, tredicesima e quattordicesima puoi avere 15 pagamenti. `cash.prior_competence_payments` indica quelli di competenze precedenti.
+- `state.cash.withholding_payments_closed` conta i pagamenti con uno slot di trattenuta IRPEF, cioè ogni tipo tranne gli aggiustamenti. Non ha un massimo e deriva da `payments`.
+- `state.cash.conguaglio` contiene il pagamento del conguaglio, prima è `None`. Con esso impostato, `cash.is_complete` è vero.
 
-A `PayrollRunId` holds the year and month of the run, its `RunKind` and a
-sequence number; its text form is the `run_id` of `PayrollRun`
-(`"2026-12-thirteenth"`), and `PayrollRunId.parse()` reads it back. Every
-kind closes once per month except an adjustment: a second correction of
-the same month is `PayrollRun.adjustment(2026, 12, sequence=2)`, with run id
-`"2026-12-adjustment-2"`, and closes once like any run. A period computed
-without a `run` closes the regular run of its month.
+`PayrollRunId` contiene anno, mese, `RunKind` e numero di sequenza. La sua forma testuale è il `run_id` di `PayrollRun`, per esempio `"2026-12-thirteenth"`; `PayrollRunId.parse()` la legge. Ogni tipo si chiude una volta per mese, salvo gli aggiustamenti numerati. Una seconda correzione è `PayrollRun.adjustment(2026, 12, sequence=2)`, identificata da `"2026-12-adjustment-2"`, e anch'essa si chiude una volta. Senza `run`, il periodo chiude il mese ordinario.
 
-A run is rejected with `InvalidInputError` before any amount is computed
-when:
+Il motore solleva `InvalidInputError` prima di calcolare importi se:
 
-- its competence run is already closed, in this tax year or an earlier
-  one: the accrual state is carried across the year change (feature
-  `accrual_state`);
-- it is a regular month of a competence year that comes before a regular
-  month of the same year already closed, or any run but an adjustment of a
-  competence year whose termination run is already closed (feature
-  `accrual_state`). The tredicesima and the quattordicesima are not ordered
-  against the regular months: their ratei are counted from the employment
-  dates, so an employer that pays in arrears may pay the December
-  tredicesima before the December salary, or the quattordicesima before a
-  July salary paid in August. An adjustment run, which corrects a run
-  already closed, is not ordered; runs of different competence years are
-  not ordered against each other;
-- its payment belongs to another tax year than the state, or is dated
-  before the last payment closed in it (feature `tax_cash_state` or
-  `tax_year`);
-- it is a tredicesima or quattordicesima run, at or after the month the
-  employment ends, of an extra month whose ratei the run of that month
-  liquidates (feature `payroll_run`; see below).
+- la competenza è già chiusa, anche in un anno fiscale precedente: lo stato di competenza attraversa il cambio d'anno (funzione `accrual_state`);
+- un mese ordinario precede un mese ordinario già chiuso dello stesso anno, oppure una competenza non di aggiustamento segue la cessazione dello stesso anno (`accrual_state`). Tredicesima e quattordicesima non devono seguire l'ordine dei mesi ordinari: i ratei dipendono dalle date del rapporto. Puoi quindi pagare la tredicesima di dicembre prima dello stipendio di dicembre, o la quattordicesima prima dello stipendio di luglio pagato in agosto. Aggiustamenti e anni di competenza diversi non hanno questo vincolo d'ordine;
+- il pagamento appartiene a un altro anno fiscale o precede l'ultimo pagamento chiuso (`tax_cash_state` o `tax_year`);
+- una tredicesima o quattordicesima cade nel mese di cessazione o dopo, quando la mensilità aggiuntiva è già liquidata dall'esecuzione di quel mese (`payroll_run`).
 
-### Extra months at the termination
+### Mensilità aggiuntive alla cessazione { #extra-months-at-the-termination }
 
-An extra month paid after the end of the employment is liquidated on the
-run that pays the termination month (its regular run, or a termination run
-when the regular is not closed), on the window of the next payment counted
-up to the termination date: extra-month earnings `ratei:
-n/12`. Chained `calculate_period` runs pay what a competence year pays, and
-an extra-month run of a liquidated kind in or after that month is refused.
-Two cases block the run instead of settling it: an extra month of the window
-already paid by an earlier run of the state is not liquidated again
-(`extra_month_paid_before_termination`, the residual is not computed), and
-the absences of the earlier months of the window, which can suspend the
-accrual, are not in the state (`termination_window_absences_unknown`); a
-`CompetenceYearPlan` settles both.
+Alla cessazione, il motore liquida le mensilità aggiuntive che sarebbero pagate dopo la fine del rapporto: usa l'esecuzione che paga il mese della cessazione, quella ordinaria oppure quella di cessazione se l'ordinaria non è chiusa. Conta i ratei nella finestra fino al pagamento successivo, limitandola alla data di cessazione, e applica `ratei: n/12`. Le esecuzioni `calculate_period` concatenate pagano così quanto dovuto per l'anno di competenza. Una mensilità aggiuntiva già liquidata, nel mese o dopo, è rifiutata.
 
-A state is persisted between runs as JSON with
-`ccnl_engine.inputs.stored_state_to_json` and read back with
-`stored_state_from_json`, as a `StoredState`: the state, its producer and
-its migrations. The producer is bound when the state is first stored:
-`stored_closing_state(result)` names this engine and the `bundle_version` of
-the repository the result read (the injected one, not the installed bundle);
-a year result that ran no payment, because the plan was repeated on the
-state its last payment closed with, produced no state and is refused: keep
-the `StoredState` it was opened from, with its producer. And `stored_imported_state(state)` names the import of another provider's
-totals (`StateOrigin.OPENING_BALANCES`, no bundle version). The JSON carries
-`PeriodState.SCHEMA_VERSION`, the producer and the migrations. Reading checks
-only the schema version: the producer stays as written, for audit, so a
-release of the engine or of the bundle does not invalidate the stored
-states, and writing a state read back keeps its producer instead of
-stamping the running engine and bundle. A JSON of the first envelope, with
-`engine_version` and `bundle_version` at the top, reads as a state the
-engine produced with those versions. A state of an earlier
-schema is brought to the current one, one step per version (an internal
-table of migrations), before it is decoded, and the migration is appended
-to `StoredState.migrations` with the version of the engine that applied it,
-separate from the producer; a schema bump ships
-with its step, and a test fails the build when one is missing. Schema 15
-added the TFR quotas: a state of schema 14 counted none, so its quotas are
-known from the year after its last closed run. A state of a
-newer schema than the engine, or older than the first one persisted, is
-rejected: it is recomputed, or its totals are imported with
-`OpeningBalances`. Each value is tagged with the name of its
-type in an explicit internal registry, never with a module path, and
-rebuilt through its constructor; any malformed or foreign payload raises
-`InvalidInputError`.
+Due casi bloccano invece la liquidazione: `extra_month_paid_before_termination` se una mensilità della finestra era già pagata, perché il residuo non è calcolato; `termination_window_absences_unknown` se mancano le assenze dei mesi precedenti della finestra, che possono sospendere la maturazione. `CompetenceYearPlan` risolve entrambi.
 
-Closing is idempotent by payment: the same request on the same opening
-state yields the same closing state, and a state that already closed the
-payment rejects it, so a retry never counts competence, gross or
-withholdings twice. A state built by hand follows the same rules: a
-`TaxCashState` needs a `tax_year` when it lists payments, each of that tax
-year and of a different run (an extra month once per year, whatever its
-month), in payment-date order, with a `conguaglio` that is the last
-slot-consuming payment; a `PeriodState` rejects a payment whose
-run the accrual state has not closed.
+Per conservare lo stato tra esecuzioni usa `ccnl_engine.inputs.stored_state_to_json` e `stored_state_from_json`. Un `StoredState` contiene stato, produttore e migrazioni. Al primo salvataggio `stored_closing_state(result)` registra il motore e la `bundle_version` del repository letto dal risultato, anche se iniettato e diverso dal bundle installato. Se un piano annuale ripetuto sullo stato finale non produce pagamenti né stato, questa funzione lo rifiuta: conserva il `StoredState` iniziale e il suo produttore. `stored_imported_state(state)` registra invece saldi di un altro fornitore (`StateOrigin.OPENING_BALANCES`, senza versione del bundle).
 
-## Leave balances
+Il JSON contiene `PeriodState.SCHEMA_VERSION`, produttore e migrazioni. La lettura verifica solo lo schema; conserva il produttore per la revisione, anche dopo aggiornamenti del motore o del bundle. Anche un nuovo salvataggio non lo sostituisce. Un JSON con `engine_version` e `bundle_version` al livello superiore viene letto come prodotto da quelle versioni. Gli schemi precedenti vengono migrati un passo alla volta, tramite una tabella interna, prima della decodifica; `StoredState.migrations` registra ogni passaggio con la versione del motore, distinta dal produttore. Ogni nuovo schema richiede il proprio passaggio, verificato da un test. Lo schema 15 ha aggiunto le quote TFR: per uno stato di schema 14 sono note solo dall'anno successivo all'ultima esecuzione chiusa. Schemi futuri o anteriori al primo schema conservato sono rifiutati: ricalcola o importa i totali con `OpeningBalances`. Un registro interno esplicito identifica ogni valore per nome di tipo, mai per percorso di modulo, e lo ricostruisce col costruttore. Dati malformati o estranei causano `InvalidInputError`.
 
-The competence state carries the leave of the employment
-(`EmploymentAccrualState.leave`, a `LeaveAccount`): one `LeaveBalance` per
-bucket (`ferie`, `rol`, `ex_festivita`) and year of accrual, with the days
-or hours accrued, taken and paid and the residual. The accrual and the
-leave taken are kept in twelfths (`accrued_twelfths`, `taken_twelfths`), so
-ten months of 26 days are exactly 260 twelfths: the residual is divided and
-rounded only when paid. The account is carried across tax years by
-`close_tax_year`; the leave of a year is taken before that of the next. The
-run that closes the employment settles every balance, so no residual is
-paid twice. Balances imported with `OpeningBalances.leave_balances` continue
-the chain; leaving it `None` marks the account unknown and the closing run
-pays no residual (`missing_fact leave_balances`). A state of schema 14,
-written before the leave accrued, reads with the leave unknown.
+La chiusura è idempotente per pagamento: stessa richiesta e stesso stato iniziale producono lo stesso stato finale. Lo stato che contiene già il pagamento lo rifiuta, senza ricontare competenza, lordo e trattenute. Anche uno stato costruito a mano deve rispettare le regole: `TaxCashState` richiede `tax_year` se elenca pagamenti, tutti di quell'anno, di esecuzioni distinte, ordinati per data; una mensilità aggiuntiva compare una sola volta nell'anno, qualunque sia il mese. `conguaglio` deve essere l'ultimo pagamento con slot di trattenuta. `PeriodState` rifiuta pagamenti di esecuzioni non chiuse nello stato di competenza.
 
-## Withholding schedule of the tax year
+## Saldi ferie e permessi { #leave-balances }
 
-The IRPEF projection and the conguaglio run on a `WithholdingSchedule`: one
-slot per payment of the tax year, whatever its competence. Positions are
-read by identity, never by count: a slot is paid when `cash.payments` holds
-a payment of its run (an extra month matched by kind and year), and a
-payment settles the conguaglio (art. 23 c. 3 DPR 600/1973) when it leaves no
-other slot unpaid. Before it a payment withholds the IRPEF of its own pay
-period (art. 23 c. 2; see [Fiscal](fiscal.md#withholding-of-a-run)); the
-trattamento integrativo and the somma esente still divide what is due by
-the slots not yet paid, the current one included.
+`EmploymentAccrualState.leave` è un `LeaveAccount` per l'intero rapporto. Contiene un `LeaveBalance` per anno di maturazione e tipo (`ferie`, `rol`, `ex_festivita`): giorni o ore maturati, goduti, liquidati e residui. Maturazione e godimento sono in dodicesimi (`accrued_twelfths`, `taken_twelfths`): dieci mesi da 26 giorni sono 260 dodicesimi. Il residuo si divide e arrotonda solo alla liquidazione. `close_tax_year` conserva il conto; si usano prima i saldi più vecchi. La cessazione liquida tutti i saldi una sola volta. `OpeningBalances.leave_balances` permette di continuare i saldi importati; `None` li rende ignoti e impedisce di liquidare il residuo (`missing_fact leave_balances`). Uno stato di schema 14 legge i saldi come ignoti.
 
-- `calculate_tax_year` and `calculate_competence_year` build the schedule
-  from the payments actually made in the tax year: those already closed in
-  the opening state, then the planned ones in payment-date order. The last
-  is the conguaglio.
-- A standalone `calculate_period` builds it from the payments closed, its
-  own and `PeriodInput.planned_payments` when given; otherwise from every
-  run of the CCNL standard calendar of the tax year not yet paid, in a month
-  of the employment. Pass `planned_payments=()` on the last payment of a
-  year that the standard calendar does not foresee, e.g. the tredicesima of
-  a year whose December salary is paid after 12 January.
-- A payment made after the conguaglio (a late payment the schedule did not
-  plan) settles the year again on the new totals: the conguaglio balance is
-  computed on the YTD taxable and withholdings, so the second settlement
-  corrects the first.
+## Calendario delle trattenute dell'anno fiscale { #withholding-schedule-of-the-tax-year }
 
-## Competence and tax year plans
+IRPEF previsionale e conguaglio usano `WithholdingSchedule`: uno slot per pagamento dell'anno fiscale, qualunque sia la competenza. Il motore identifica gli slot dal pagamento, non dal numero: uno slot è pagato se `cash.payments` contiene il pagamento della sua esecuzione (per una mensilità aggiuntiva confronta tipo e anno). Il pagamento che non lascia slot aperti fa il conguaglio (art. 23 c. 3 DPR 600/1973). Prima, ogni pagamento trattiene l'IRPEF del proprio periodo (art. 23 c. 2; vedi [fisco](fiscal.md#withholding-of-a-run)). Trattamento integrativo e somma esente dividono invece il dovuto tra gli slot ancora aperti, incluso quello corrente.
 
-`CompetenceYearPlan` lists the runs of one competence year: employment,
-employer, facts per run, calendar override and when each run is paid
-(`payment_day`, or a date per run in `payment_dates`, keyed like
-`periods`). `TaxYearPlan` lists the competence years whose runs are paid in
-one tax year; its payments are those attributed to the tax year by their
-payment date, after the ones already closed in its `opening_state`.
+- `calculate_tax_year` e `calculate_competence_year` usano i pagamenti già chiusi e quelli previsti, ordinati per data. L'ultimo è il conguaglio.
+- `calculate_period` da solo usa pagamenti chiusi, pagamento corrente e, se forniti, `PeriodInput.planned_payments`. Altrimenti aggiunge le esecuzioni non pagate del calendario standard CCNL nell'anno fiscale, nei mesi del rapporto. Passa `planned_payments=()` se l'ultimo pagamento non è previsto dal calendario, per esempio la tredicesima quando lo stipendio di dicembre è pagato dopo il 12 gennaio.
+- Se arriva un pagamento non previsto dopo il conguaglio, il motore rifà il conguaglio con imponibili e trattenute progressivi aggiornati e corregge il saldo precedente.
 
-| December 2026 paid on | Tax year 2026 | Conguaglio of 2026 | Tax year 2027 |
+## Piani di competenza e fiscali { #competence-and-tax-year-plans }
+
+`CompetenceYearPlan` elenca le esecuzioni di un anno di competenza: rapporto, datore di lavoro, dati per esecuzione, calendario personalizzato e date di pagamento (`payment_day` oppure `payment_dates`, con chiavi come `periods`). `TaxYearPlan` raccoglie gli anni di competenza pagati in un anno fiscale; usa la data per selezionare i pagamenti, dopo quelli già chiusi in `opening_state`.
+
+| Dicembre 2026 pagato il | Pagamenti 2026 | Conguaglio 2026 | Pagamenti 2027 |
 |---|---|---|---|
-| 28 December 2026 | 14 payments | tredicesima (28 December) | 14 payments |
-| 12 January 2027 (cassa allargata) | 14 payments | December salary (12 January 2027) | 14 payments |
-| 13 January 2027 | 13 payments | tredicesima (28 December) | 15 payments, the late December first |
+| 28 dicembre 2026 | 14 | tredicesima (28 dicembre) | 14 |
+| 12 gennaio 2027 (cassa allargata) | 14 | stipendio di dicembre (12 gennaio 2027) | 14 |
+| 13 gennaio 2027 | 13 | tredicesima (28 dicembre) | 15, prima il dicembre tardivo |
 
 ```python
 from datetime import date
@@ -227,210 +101,78 @@ tax_2027 = engine.calculate_tax_year(
 )
 ```
 
-`calculate_competence_year(plan)` is the common case: it computes the runs
-paid in the competence year on the schedule of that tax year, closes it
-with `close_tax_year`, then computes the runs paid in the next tax year on
-a schedule that projects the CCNL standard runs of that year after them.
-`result.next_opening_state` opens the next competence year:
-`close_tax_year()` of the closing state when the last payment settled its
-tax year, else the closing state itself, a state of the next tax year that
-already holds the late December. `result.conguagli` lists the payments that
-settled a conguaglio. Use `calculate_tax_year` instead when a run of the
-year is paid after the first payment of the next tax year (a December paid
-in June, for instance): a competence year computes its late payment alone,
-and the earlier runs of the next year would then be dated before it. The
-late run needs tax rules for its payment year and INPS rules for its
-competence year. Check both years in the installed bundle before choosing
-a year plan. To keep a late December out of the 2026 tax year, compute
-2026 with `calculate_tax_year(TaxYearPlan(tax_year=2026, ...))`.
+Per il caso comune usa `calculate_competence_year(plan)`. Calcola prima i pagamenti nell'anno di competenza e chiude l'anno fiscale con `close_tax_year`; poi calcola quelli pagati nell'anno fiscale successivo, proiettando le esecuzioni standard CCNL ancora da pagare. `result.next_opening_state` apre l'anno di competenza seguente: è il risultato di `close_tax_year()` se l'ultimo pagamento ha fatto il conguaglio, altrimenti è lo stato finale, già nell'anno fiscale successivo con dicembre tardivo. `result.conguagli` elenca i pagamenti di conguaglio.
 
-Ordering: the payments of a tax year close in payment-date order, because
-each withholding reads the totals of the payments before it. Within a
-competence year only the regular months are ordered (by month), and nothing
-closes after the termination run. The tredicesima and the quattordicesima
-are not ordered against the regular months, because their ratei are counted
-from the employment dates: an employer that pays in arrears may pay the
-tredicesima on 15 December and the December salary on 10 January, or the
-quattordicesima in June and the June salary in July.
+Se un pagamento arriva dopo il primo pagamento dell'anno di competenza seguente, per esempio dicembre pagato in giugno, usa `calculate_tax_year`: il piano di competenza isolerebbe il pagamento tardivo e daterebbe quelli precedenti dell'anno successivo prima di esso. Servono regole fiscali dell'anno di pagamento e INPS dell'anno di competenza: controlla entrambi gli anni nel bundle installato. Per escludere un dicembre tardivo dall'anno fiscale 2026, calcola il 2026 con `calculate_tax_year(TaxYearPlan(tax_year=2026, ...))`.
 
-Retries are idempotent by payment id. A plan resumed on a state that
-already closed some of its payments with the same `PaymentId` skips them:
-resuming after k payments gives the same closing state as one pass, and a
-retry on the final state computes nothing. A run closed with another
-payment (another date, or in another tax year) is rejected
-(`InvalidInputError`, feature `accrual_state`). A plan opening state with
-YTD totals but no payments is rejected: its payments are needed to tell
-which runs not to compute again.
+Chiudi i pagamenti dell'anno fiscale in ordine di data: ogni trattenuta legge i totali precedenti. Nell'anno di competenza solo i mesi ordinari sono ordinati; dopo la cessazione non si chiude nulla. I ratei delle mensilità aggiuntive dipendono dalle date del rapporto: puoi pagare la tredicesima il 15 dicembre e lo stipendio di dicembre il 10 gennaio, o la quattordicesima in giugno e lo stipendio di giugno in luglio.
 
-The example below runs as written and checks what it states: the plan
-stopped after May, its state stored as JSON and read back, pays June to
-December as the whole year does, with the same closing state; the
-tredicesima is paid on 24 December, before the ordinary run of the 28th;
-a December paid on 13 January 2027 belongs to the tax year 2027, which
-pays the same quattordicesima as the competence year 2027 opened on 2026.
+Se riprendi un piano, i `PaymentId` già chiusi sono saltati. Riprendere dopo k pagamenti dà lo stesso stato finale di un'unica elaborazione; ripetere sullo stato finale non calcola nulla. Una competenza chiusa con altra data o in altro anno fiscale causa `InvalidInputError` (`accrual_state`). Il piano rifiuta uno stato iniziale con totali progressivi ma senza pagamenti: non può sapere quali saltare.
+
+L'esempio eseguibile interrompe il piano dopo maggio, salva e rilegge il JSON, poi paga da giugno a dicembre con lo stesso stato finale del piano intero. Paga la tredicesima il 24 dicembre prima dello stipendio del 28. Dicembre pagato il 13 gennaio 2027 entra nel 2027 fiscale, che paga la stessa quattordicesima dell'anno di competenza 2027 aperto nel 2026.
 
 ```python
 --8<-- "docs/examples/resume/example.py"
 ```
 
-## INPS base by competence
+## Imponibile INPS per competenza { #inps-base-by-competence }
 
-INPS contributions follow competence: the pay of a month is declared in the
-denuncia of that month whatever day it is paid, and the IVS massimale (L.
-335/1995 art. 2 c. 18) caps the base of a calendar year (INPS circ.
-237/2016 par. 2.1 and 3.1). The INPS base therefore lives in the accrual
-state, per competence year (`accrual.inps_bases`, one `InpsBaseYtd(year,
-own, other_employers)` per year), and survives `close_tax_year`. December
-2026 paid on 13 January 2027 is IRPEF income of 2027 and INPS base of 2026,
-contributed at the 2026 rates under the 2026 massimale: a run reads the INPS
-rules of its competence year and the IRPEF rules of its tax year. A late
-December of 2025 therefore needs the 2025 INPS tables, which the bundle
-does not hold (`UnsupportedTaxYearError`).
+I contributi INPS seguono il mese di competenza, qualunque sia la data di pagamento. Il massimale IVS limita l'imponibile dell'anno solare (art. 2 c. 18 L. 335/1995; circolare INPS 237/2016 parr. 2.1 e 3.1). `accrual.inps_bases` conserva un `InpsBaseYtd(year, own, other_employers)` per anno e attraversa `close_tax_year`. Dicembre 2026 pagato il 13 gennaio 2027 è reddito IRPEF 2027 ma imponibile INPS 2026, con aliquote e massimale 2026. L'esecuzione usa regole INPS della competenza e IRPEF della cassa. Dicembre 2025 tardivo richiede tabelle INPS 2025 assenti dal bundle (`UnsupportedTaxYearError`).
 
-The massimale is per worker: the base of earlier or simultaneous
-employments of the same year counts toward it (circ. 237/2016 par. 3.1, on
-the CU of the earlier employer or the worker's declaration). State it in
-`CurrentYearTaxFacts.other_employment_inps_base` or import it in
-`InpsBaseYtd.other_employers` (`None` is unknown and blocks, see
-[Opening state](opening-state.md#inps-base-of-other-employments)); it caps
-the IVS base and the 1% additional of this employment, and is never
-contributed by it. The variable elements
-of December that an employer settles with January (DM 7.10.1993) follow the
-January regime for rates and massimale; the engine does not model that
-option and attributes every element of a run to its competence month.
+Il massimale è per lavoratore: conta anche l'imponibile di altri rapporti precedenti o simultanei nell'anno (circolare 237/2016 par. 3.1, CU del precedente datore o dichiarazione del lavoratore). Passalo in `CurrentYearTaxFacts.other_employment_inps_base` oppure importa `InpsBaseYtd.other_employers`; `None` è ignoto e blocca (vedi [stato iniziale](opening-state.md#inps-base-of-other-employments)). Limita imponibile IVS e addizionale dell'1% di questo rapporto, ma qui non genera contributi. Gli elementi variabili di dicembre liquidati in gennaio possono seguire aliquote e massimale di gennaio (DM 7.10.1993): il motore non gestisce questa opzione e attribuisce tutto al mese di competenza.
 
-## Year-to-date totals and credit accounts
+## Progressivi e conti dei crediti { #year-to-date-totals-and-credit-accounts }
 
-Every YTD total (`earnings`, `tax`, `fringe`) is non-negative: a run can post
-a negative adjustment, but no total of the year falls below zero. A state
-that would break this is rejected; a run that produces one fails with
-`DataIntegrityError`. No relation between totals is enforced beyond
-`fringe.taxed <= fringe.value`: taxable income can exceed gross (a fringe
-benefit above the threshold is taxable without cash gross).
+I progressivi `earnings`, `tax` e `fringe` non scendono sotto zero, anche con aggiustamenti negativi. Uno stato non valido è rifiutato; un'esecuzione che lo produce genera `DataIntegrityError`. Oltre a `fringe.taxed <= fringe.value`, non ci sono vincoli tra totali: un fringe imponibile senza lordo in denaro può rendere l'imponibile superiore al lordo.
 
-The trattamento integrativo, the somma esente and the ulteriore detrazione
-share one account schema, `CreditAccount` (`TrattamentoAccount`,
-`SommaEsenteAccount`, `UlterioreDetrazioneAccount`; for the deduction,
-`recognized` is the part the withholding applied, see
-[Fiscal](tax-credits.md#ulteriore-detrazione-recognized-and-recovered)):
+Trattamento integrativo, somma esente e ulteriore detrazione condividono `CreditAccount` (`TrattamentoAccount`, `SommaEsenteAccount`, `UlterioreDetrazioneAccount`). Per la detrazione `recognized` è la quota applicata alla trattenuta (vedi [fisco](tax-credits.md#ulteriore-detrazione-recognized-and-recovered)).
 
-| Field | Meaning |
-|---|---|
-| `recognized` | credit paid this tax year |
-| `recovered` | credit taken back this tax year, never above `recognized` |
-| `due` | updated annual entitlement computed by the last run |
-| `reason` | reason code of the last decision on the credit |
-| `net` | `recognized - recovered` |
-| `residual` | over-payment still to recover, `max(net - due, 0)` |
+| Nome | Cosa indica | Quando serve |
+|---|---|---|
+| `recognized` | credito pagato nell'anno fiscale | Per calcolare il saldo |
+| `recovered` | credito recuperato nell'anno, non oltre `recognized` | Per sottrarlo dal pagato |
+| `due` | diritto annuale aggiornato dall'ultima esecuzione | Per verificare l'eccedenza |
+| `reason` | codice dell'ultima decisione | Per spiegare il calcolo |
+| `net` | `recognized - recovered` | Per il saldo netto |
+| `residual` | eccedenza da recuperare, `max(net - due, 0)` | Per il recupero |
 
-The recovery plan is not in the account: it can outlast the tax year, so
-it lives in `state.cash.obligations`, one per credit and origin year
-(`obligations.recovery_of(tax_year, kind)`), carried across the year
-change.
+Il piano rateale può superare l'anno: sta in `state.cash.obligations`, per credito e anno d'origine, accessibile con `obligations.recovery_of(tax_year, kind)`.
 
-## Somma esente
+## Somma esente { #somma-esente }
 
-The somma esente (L. 207/2024 art. 1 c. 4) is paid on every run as its share
-of the annual amount on the projected income, capped at what is still due.
-The annual amount is a percentage of the employment income of the year; the
-percentage is chosen on that income "rapportato all'intero anno" (c. 5),
-`income * 365 / days`, as in circolare AdE 4/E of 16 May 2025, esempio 1
-(€2,000 in 62 days: 5.3%, €106). The 20,000 EUR limit applies to the
-reddito complessivo: the employment income plus the income beyond this
-employment that `current_year` states (`CurrentYearTaxFacts`, net of the
-main dwelling as c. 9 requires). Other income can only raise it, so only a
-run with an amount due needs it: without `current_year` such a run carries
-the `incomplete` issue `somma_esente_income_unknown` and a `missing_fact
-current_year` blocker. With employment income of other employers the
-percentage is still taken on the income of this employer, and the run
-carries the `provisional` issue `somma_esente_band_assumed`.
-Its entitlement is verified at the conguaglio, the last withholding slot
-(art. 1 c. 7):
+La somma esente (art. 1 c. 4 L. 207/2024) è pagata a ogni esecuzione nella quota dell'importo annuale sul reddito previsto, entro il residuo dovuto. L'importo annuale è una percentuale del reddito da lavoro dell'anno. La fascia dipende dal reddito «rapportato all'intero anno» (c. 5): `income * 365 / days`. La circolare AdE 4/E del 16 maggio 2025, esempio 1, indica 2.000 € in 62 giorni: 5,3%, cioè 106 €.
 
-- the balance still due is paid, so the credits of the year add up to the
-  annual amount;
-- an amount paid and not due is recovered, net of the ulteriore detrazione the
-  same run gives (`inputs["compensated"]`, see
-  [Fiscal](tax-credits.md#ulteriore-detrazione-recognized-and-recovered)): a
-  difference up to 60 EUR in full, otherwise in ten equal installments from the
-  conguaglio payslip. The installments after the last run of the year are
-  carried into N+1.
+Il limite di 20.000 € riguarda il reddito complessivo: reddito di questo rapporto più quanto dichiarato in `current_year` (`CurrentYearTaxFacts`), esclusa l'abitazione principale come richiede c. 9. Gli altri redditi possono solo aumentarlo. Solo se l'esecuzione ha un importo dovuto e manca `current_year`, segnala `somma_esente_income_unknown` (`incomplete`) e blocca con `missing_fact current_year`. Il reddito da lavoro presso altri datori non cambia la base percentuale, che resta il reddito presso questo datore; l'esecuzione segnala `somma_esente_band_assumed` (`provisional`).
 
-A run before the conguaglio that finds the due below what was paid pays
-nothing and recovers nothing (`overpayment_pending_conguaglio`); the excess
-waits for the conguaglio. Every run records a `CalculationDecision` with
-capability `somma_esente`, the signed amount of the run and one of the
-reasons `share_paid`, `not_due`, `overpayment_pending_conguaglio`,
-`settled_at_conguaglio`, `overpayment_recovered`,
-`overpayment_recovery_opened`, `overpayment_recovered_at_termination`,
-`installment_posted`, `last_installment_posted`,
-`installment_posted_adjustment_run`, `settled_at_termination`. A recovery
-posts the line `somma_esente_recovery_{run_id}` on account
-`CREDIT_RECOVERIES`, coded 1704 like the amount paid (see
-[Ledger accounts and F24 remittance](payroll-state-next-year.md#ledger-accounts-and-f24-remittance)).
+All'ultimo slot, il conguaglio verifica il diritto (art. 1 c. 7):
 
-The trattamento integrativo follows its own rule: an over-payment is
-recovered as soon as a run finds it, in eight installments above 60 EUR
-(D.L. 3/2020 art. 1 c. 3). Every recovery of the trattamento records a
-`CalculationDecision` with capability `trattamento_integrativo_recovery`,
-the negative amount of the run and the residual left after it.
+- paga il saldo ancora dovuto, fino all'importo annuale;
+- recupera l'indebito al netto dell'ulteriore detrazione della stessa esecuzione (`inputs["compensated"]`, vedi [fisco](tax-credits.md#ulteriore-detrazione-recognized-and-recovered)). Fino a 60 € recupera tutto; oltre, usa dieci rate uguali dal cedolino del conguaglio, proseguendo in N+1 se serve.
 
-## Recovery at the end of the employment
+Prima del conguaglio, se il dovuto scende sotto il pagato, non paga e non recupera (`overpayment_pending_conguaglio`). Ogni esecuzione registra una `CalculationDecision` per la funzione `somma_esente`, con importo firmato e motivo: `share_paid`, `not_due`, `overpayment_pending_conguaglio`, `settled_at_conguaglio`, `overpayment_recovered`, `overpayment_recovery_opened`, `overpayment_recovered_at_termination`, `installment_posted`, `last_installment_posted`, `installment_posted_adjustment_run`, `settled_at_termination`. Il recupero registra `somma_esente_recovery_{run_id}` su `CREDIT_RECOVERIES`, codice 1704 come l'importo pagato (vedi [conti e F24](payroll-state-next-year.md#ledger-accounts-and-f24-remittance)).
 
-No installment outlives the employment. AdE circ. 29/E/2020 par. 6
-(trattamento integrativo) and circ. 4/E/2025 par. 1.2 (somma esente and
-ulteriore detrazione) state that at the conguaglio di fine rapporto the
-withholding agent recovers the credits not due "in un'unica soluzione,
-indipendentemente dall'importo, in mancanza di ulteriori retribuzioni sulle
-quali operare il recupero in maniera dilazionata". The laws themselves
-(D.L. 3/2020 art. 1 c. 3, L. 207/2024 art. 1 c. 7) are silent on the
-cessation.
+Il trattamento integrativo segue una regola diversa: recupera l'indebito appena rilevato, in otto rate se supera 60 € (art. 1 c. 3 D.L. 3/2020). Ogni recupero registra una `CalculationDecision` per `trattamento_integrativo_recovery`, con importo negativo e residuo.
 
-A run is the last one of the employment when it is a `termination` run, or
-when the employment period ends in the tax year and the run takes its last
-withholding slot. For an employment ending on 31 December the last run is
-the tredicesima, not the regular December payslip. On that run the three
-credits follow one rule (`RecoveryPlan.post`):
+## Recupero alla cessazione { #recovery-at-the-end-of-the-employment }
 
-- an excess found by the conguaglio is recovered in full, above 60 EUR too
-  (`overpayment_recovered_at_termination`);
-- a plan of the current year or carried from an earlier year posts its
-  whole residual (`settled_at_termination`) and closes. A plan of the current
-  year whose residual is no longer the excess still paid ends instead, and the
-  run settles the balance: a trattamento integrativo due again is paid.
+Nessuna rata supera la fine del rapporto. Le circolari AdE 29/E/2020 par. 6 e 4/E/2025 par. 1.2 richiedono al conguaglio di fine rapporto il recupero dei crediti non dovuti «in un'unica soluzione, indipendentemente dall'importo, in mancanza di ulteriori retribuzioni sulle quali operare il recupero in maniera dilazionata». Le leggi (art. 1 c. 3 D.L. 3/2020 e art. 1 c. 7 L. 207/2024) non disciplinano la cessazione.
 
-What the pay cannot cover is not lost: the circolari refer to art. 23 c. 3
-DPR 600/1973, the amount is communicated to the worker. The withholding cap
-takes the credit recoveries first, then IRPEF and surtax; the part of a
-recovery the pay leaves uncovered is given back by one
-`credit_recovery_shortfall_{run_id}` line on `CREDIT_RECOVERY_SHORTFALL`
-(a part carried in and withheld later posts the same line on
-`CREDIT_RECOVERIES`), tracked as
-`shortfall.credit_recovery` apart from the IRPEF, and reported by the
-provisional issue `withholding_shortfall_unrecovered`.
+L'ultima esecuzione è quella `termination`, oppure l'ultimo slot di trattenuta se il rapporto finisce nell'anno fiscale. Se finisce il 31 dicembre, è la tredicesima e non lo stipendio ordinario di dicembre. Qui i tre crediti seguono `RecoveryPlan.post`:
 
-Example: a 2025 somma esente plan of 200 EUR in ten installments of 20,
-three posted, with an employment from 1 January to 31 March 2026. January
-and February post 20 EUR each; March posts 200 - 5 x 20 = 100 EUR and the
-closing state carries no recovery.
+- recupera per intero un'eccedenza rilevata al conguaglio, anche sopra 60 € (`overpayment_recovered_at_termination`);
+- registra tutto il residuo di un piano corrente o precedente (`settled_at_termination`) e lo chiude. Se il residuo del piano corrente non è più un'eccedenza, chiude il piano e salda il credito: può pagare di nuovo il trattamento integrativo dovuto.
 
-## Adjustment runs after the conguaglio
+Se il cedolino non copre il recupero, l'importo non scompare: le circolari richiamano l'art. 23 c. 3 DPR 600/1973 e va comunicato al lavoratore. Il tetto delle trattenute dà precedenza ai recuperi dei crediti, poi a IRPEF e addizionali. La parte scoperta genera `credit_recovery_shortfall_{run_id}` su `CREDIT_RECOVERY_SHORTFALL`; quando viene poi trattenuta, la stessa riga va su `CREDIT_RECOVERIES`. È tracciata in `shortfall.credit_recovery`, separata da IRPEF, e segnalata da `withholding_shortfall_unrecovered` (`provisional`).
 
-An adjustment run paid after the conguaglio of year N is a payslip "alla
-quale si applicano gli effetti del conguaglio", so it posts the next
-installment of every plan the conguaglio opened, with reason
-`installment_posted_adjustment_run`:
+Esempio: piano somma esente 2025 di 200 EUR in dieci rate da 20, tre già registrate; rapporto dal 1 gennaio al 31 marzo 2026. Gennaio e febbraio registrano 20 EUR ciascuno, marzo 200 - 5 x 20 = 100 EUR. Nessun recupero resta nello stato finale.
 
-- trattamento integrativo and somma esente post the installment on
-  `CREDIT_RECOVERIES`. The plan runs on only while its residual is the excess
-  still paid: an adjustment that changes the income of the year ends it and
-  settles the balance, e.g. pays the credit due again;
-- the ulteriore detrazione plan lives inside the IRPEF of N. The adjustment
-  run settles the cumulative balance again, so it withholds the balance
-  less what is still deferred after its installment. When the balance falls
-  below that, e.g. an adjustment that restores the deduction, the plan is
-  closed and the cumulative balance settles the year
-  (`recovery_absorbed_by_conguaglio`). An excess found again while the plan
-  runs is recovered in full on the run, not merged into the plan.
+## Aggiustamenti dopo il conguaglio { #adjustment-runs-after-the-conguaglio }
 
-See [next-year state and ledger](payroll-state-next-year.md) for the remaining tasks.
+Un aggiustamento pagato dopo il conguaglio dell'anno N applica ancora i suoi effetti: registra la rata seguente di ogni piano aperto, con `installment_posted_adjustment_run`.
+
+- Trattamento integrativo e somma esente registrano la rata su `CREDIT_RECOVERIES`. Il piano continua solo finché il residuo resta pari all'eccedenza ancora pagata; se un aggiustamento cambia il reddito e il residuo non è più tale eccedenza, lo chiude e salda quanto ora dovuto, anche pagando il credito tornato spettante.
+- Il piano dell'ulteriore detrazione fa parte dell'IRPEF di N. L'aggiustamento rifà il saldo cumulato, trattenendo il saldo meno quanto resta rinviato dopo la rata. Se il saldo scende sotto quel residuo, per esempio perché torna la detrazione, chiude il piano e salda l'anno (`recovery_absorbed_by_conguaglio`). Un nuovo indebito durante il piano è recuperato per intero nell'esecuzione, senza aggiungerlo al piano.
+
+Per gli obblighi residui, vedi [stato dell'anno successivo e conti](payroll-state-next-year.md).
+
+<!-- docguard: frammenti di backtick prodotti da due righe spezzate nella pagina originale: ` per year), and survives ` e `. Chained ` -->

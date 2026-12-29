@@ -170,7 +170,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 6 | non ancora calcolata |
     | Straordinario (4 clausole) | Art. 7 | calcolata |
     | Straordinario | Art. 7 IV | non ancora calcolata |
-    | Straordinario | Art. 7 rows f) and m), PDF p. 100; art. 9, PDF p. 101 | calcolata |
+    | Straordinario | Art. 7 rows f) e m), PDF p. 100; art. 9, PDF p. 101 | calcolata |
     | Straordinario | Art. 8 2 | non ancora calcolata |
 
 ??? note "Domeniche e festività: 5 clausole, 4 calcolate"

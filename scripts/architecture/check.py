@@ -4,7 +4,7 @@ Gates over ``src/ccnl_engine``, the last over the docs, scripts and tests too:
 
 - Import gate: every module belongs to the concept of its first path
   segment (``sickness/day/rules.py`` to ``sickness``, ``api.py`` to
-  ``api``), and every concept to the tier the "Dependency tiers" table of
+  ``api``), and every concept to the tier the ``#dependency-tiers`` table of
   ``docs/engine/architecture-contract.md`` gives it (norms, computation,
   orchestration).  A runtime import of a higher tier fails unless the
   exception table of that section lists the module pair; a listed pair no
@@ -83,7 +83,8 @@ ROLES = frozenset({
 })
 #: The modules of the package root besides the roles.
 ROOT_MODULES = frozenset({"api", "events", "errors", "version"})
-_SECTION = "## Dependency tiers"
+#: The anchor of the heading of the section, whatever its language.
+_SECTION = "{ #dependency-tiers }"
 #: The folders searched for the markers of a merge conflict.
 MERGED = ("docs", "scripts", "src", "tests")
 _MARKER = re.compile(rb"^(?:<{7}|>{7}) ", re.MULTILINE)
@@ -113,7 +114,7 @@ def read_contract(text: str) -> Contract:
     """Read the tier table and the exception table of the contract page.
 
     Returns:
-        The contract of the "Dependency tiers" section.
+        The contract of the ``#dependency-tiers`` section.
 
     Raises:
         ValueError: The section or its tier table is missing.
@@ -129,8 +130,9 @@ def read_contract(text: str) -> Contract:
         if not line.startswith("|"):
             continue
         cells = _cells(line)
-        if cells[0] in TIERS:
-            rank = TIERS.index(cells[0])
+        tier = cells[0].strip("`")
+        if tier in TIERS:
+            rank = TIERS.index(tier)
             tiers.update(dict.fromkeys(_CODE.findall(cells[1]), rank))
         elif len(cells) >= 2 and cells[0].endswith(".py`"):
             exceptions.add((cells[0].strip("`"), cells[1].strip("`")))

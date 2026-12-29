@@ -131,7 +131,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 42 c. 17 | calcolata |
     | Straordinario | Art. 42 c. 23 | calcolata |
     | Straordinario | Art. 42 c. 25 | calcolata |
-    | Straordinario | Art. 42, opening sentence and c. 17 | calcolata |
+    | Straordinario | Art. 42, opening sentence e c. 17 | calcolata |
 
 ??? note "Domeniche e festività: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -202,7 +202,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso (3 clausole) | Art. 32 c. 1 | calcolata |
     | Preavviso | Art. 32 c. 3 | calcolata |
     | Trattamento di fine rapporto | Art. 33 c. 8 | calcolata |
-    | Trattamento di fine rapporto | Art. 33 c. 8; art. 16 c. 1; art. 15 cc. 1 and 5 | calcolata |
+    | Trattamento di fine rapporto | Art. 33 c. 8; art. 16 c. 1; art. 15 cc. 1 e 5 | calcolata |
 
 ## Per saperne di più
 

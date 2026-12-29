@@ -190,7 +190,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 18, nota a verbale [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
     | Straordinario | Art. 19 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata, lettura da confermare |
     | Straordinario | Art. 19 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
-    | Straordinario | Arts. 19, 20 and 22 (CNEL 192160, PDF pp. 86, 88 and 90) [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata |
+    | Straordinario | Arts. 19, 20 e 22 (CNEL 192160, PDF pp. 86, 88 e 90) [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata |
 
 ??? note "Domeniche e festività: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -199,7 +199,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Domeniche e festività | Art. 17 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata, lettura da confermare |
     | Domeniche e festività | Art. 23 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata, lettura da confermare |
     | Domeniche e festività | Artt. 22-23 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata, lettura da confermare |
-    | Lavoro domenicale | Arts. 19 and 20 (CNEL 192160, PDF pp. 86 and 88) [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata |
+    | Lavoro domenicale | Arts. 19 e 20 (CNEL 192160, PDF pp. 86 e 88) [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata |
 
 ??? note "Ferie, permessi e congedi: 15 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |

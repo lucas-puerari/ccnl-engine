@@ -192,7 +192,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Assistenza sanitaria integrativa | Articolo 69 | calcolata |
     | Enti bilaterali | Articolo 66 | calcolata |
-    | Fondo pensione | Allegati 17 and 19 | calcolata |
+    | Fondo pensione | Allegati 17 e 19 | calcolata |
     | Fondo pensione | Appendice Articolo 54 | calcolata |
     | Fondo pensione | Articolo 54 | calcolata |
 

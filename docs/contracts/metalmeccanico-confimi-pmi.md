@@ -152,7 +152,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 26 | non ancora calcolata |
     | Straordinario | Art. 27 | calcolata, lettura da confermare |
     | Straordinario (4 clausole) | Art. 27 | non ancora calcolata |
-    | Straordinario | Art. 27 rows f) and m), PDF pp. 135-136; art. 29, PDF p. 138 | calcolata |
+    | Straordinario | Art. 27 rows f) e m), PDF pp. 135-136; art. 29, PDF p. 138 | calcolata |
     | Straordinario | Art. 4 D - Lavoro supplementare | non ancora calcolata |
     | Straordinario | Art. 4 D - Norme particolari | non ancora calcolata |
 

@@ -345,11 +345,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Contributi al fondo pensione | Allegato B2025, amendment | non cambia la busta paga |
     | Contributi al fondo pensione | Allegato B2025, art. 1 | non cambia la busta paga |
     | Contributi al fondo pensione | Allegato B2025, art. 3 | non cambia la busta paga |
-    | Contributi al fondo pensione | Allegato B2025, renewal | non cambia la busta paga |
+    | Contributi al fondo pensione | Allegato B2025, rinnovo | non cambia la busta paga |
     | Contributi al fondo pensione (2 clausole) | Allegato Y, par. 6 | calcolata |
     | Contributi al fondo pensione | Allegato Y, par. 7 | calcolata |
     | Contributi al fondo pensione | Allegato Y, par. 9 | calcolata |
-    | Contributi al fondo pensione | Allegato Y, table | calcolata |
+    | Contributi al fondo pensione | Allegato Y, tabella | calcolata |
     | Contributi al fondo pensione (2 clausole) | Art. 90 | calcolata |
     | Contributi al fondo pensione | Art. 90 | non cambia la busta paga |
     | Enti bilaterali | Allegato B2025, art. 1 | calcolata |

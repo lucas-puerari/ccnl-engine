@@ -127,7 +127,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Elemento di garanzia retributiva (2 clausole) | Art. 39.2 | non ancora calcolata |
     | Elemento perequativo | Art. 39 | non ancora calcolata |
     | Interessi per ritardo della paga | Art. 37 | non ancora calcolata |
-    | Minimi tabellari 2017 | 2017 wage table | non ancora calcolata |
+    | Minimi tabellari 2017 | 2017 wage tabella | non ancora calcolata |
     | Minimo tabellare | Art. 112 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 112 | non ancora calcolata |
     | Minimo tabellare | Art. 22 | non ancora calcolata |

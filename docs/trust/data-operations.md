@@ -1,72 +1,40 @@
-# Data operations policy
+# Gestione dei dati
 
-This page documents how CCNL and statutory data is kept current, how errors
-are corrected, and what compatibility guarantees the knowledge base provides.
+Usa questa pagina per aggiornare i dati CCNL e di legge, segnalare errori e valutare la compatibilità tra versioni. Prima controlla lo stato delle fonti, poi segui la procedura di aggiornamento.
 
----
+## Stati degli insiemi di regole { #ruleset-states }
 
-## Ruleset states
+Ogni CCNL ha due segnali indipendenti:
 
-Every CCNL ruleset is classified by two orthogonal signals:
+| Nome | Cosa indica | Quando serve |
+|---|---|---|
+| `verification.readiness` | `draft`, `ai_verified`, `human_verified`: chi ha controllato i valori | Esposto come `RulesetAssurance.readiness`; applicato in modalità `operational` |
+| `provenance.status` per ogni regola pagabile | `verified`, `derived`, `assumed`, `missing`: forza della fonte | Una regola letta `assumed` o `missing` rende il risultato non pagabile; `missing` anche `incomplete` |
 
-| Signal | Field | Values | Meaning |
-|---|---|---|---|
-| Readiness | `verification.readiness` | `draft` / `ai_verified` / `human_verified` | Who checked the values; public as `RulesetAssurance.readiness`, enforced in `operational` mode |
-| Rule provenance | `provenance.status` on each payable rule | `verified` / `derived` / `assumed` / `missing` | How far each value is backed by its source; `assumed` or `missing` makes a result that reads it not payable, `missing` also `incomplete` (see [Provenance](what-is-verified.md)) |
+Vedi [i tre livelli](what-is-verified.md#the-three-levels), [provenienza](what-is-verified.md) e [criteri di promozione](../contributing/quality-and-review.md#promotion-criteria).
 
-See [the three levels](what-is-verified.md#the-three-levels) and the
-[promotion criteria](../contributing/quality-and-review.md#promotion-criteria).
+## Tempi indicativi di aggiornamento { #update-targets-non-binding }
 
----
+Sono obiettivi tecnici, non livelli di servizio contrattuali.
 
-## Update targets (non-binding)
-
-The following are engineering targets, not contractual SLAs.
-
-| Event | Target update window |
+| Evento | Obiettivo |
 |---|---|
-| CCNL renewal published | Within 60 days of the official signing date |
-| Salary table update (mid-agreement tranche) | Within 30 days of the effective date |
-| IRPEF bracket / deduction change | Within 14 days of the Gazzetta Ufficiale publication |
-| INPS rate change | Within 14 days of the INPS circular |
+| Rinnovo CCNL pubblicato | Entro 60 giorni dalla firma ufficiale |
+| Nuova tranche tabellare | Entro 30 giorni dalla decorrenza |
+| Nuovi scaglioni o detrazioni IRPEF | Entro 14 giorni dalla pubblicazione in Gazzetta Ufficiale |
+| Nuova aliquota INPS | Entro 14 giorni dalla circolare INPS |
 
-When a renewal is in progress but not yet modelled, the active ruleset's
-`effective_until` is left open and a `needs_review` flag is set on the
-affected salary table values.
+Se il rinnovo è in corso ma non modellato, lascia aperto `effective_until` dell'insieme attivo e imposta `needs_review` sui valori tabellari interessati.
 
-### Owners and next reviews
+### Responsabili e prossime revisioni { #owners-and-next-reviews }
 
-Each verified CCNL names an owner (`verification.owner`),
-who monitors its renewals and the INPS and tax rules of its sector within
-the windows above, and the date of its next review
-(`verification.review_due`), after its last review: the evidence gate of
-`scripts/provenance/check.py` fails without them. The date falls on the
-next tranche or check the agreement schedules, or, for an expired or
-pending renewal, on the date by which its status is checked again. The
-[Review plan](review-plan.md) lists both for every CCNL.
+Ogni CCNL verificato indica `verification.owner`, responsabile di rinnovi, regole INPS e fiscali del settore nei tempi indicati, e `verification.review_due`, dopo l'ultima revisione. Il controllo prove di `scripts/provenance/check.py` li richiede. Fissa la data alla prossima tranche o verifica prevista dall'accordo; per rinnovo scaduto o atteso, alla prossima verifica dello stato. Il [piano revisioni](review-plan.md) elenca responsabile e data per CCNL.
 
----
+## Aggiornare la tabella delle addizionali comunali { #refreshing-the-municipal-surtax-table }
 
-## Refreshing the municipal surtax table
+`scripts/knowledge/build.py` costruisce `surtax/municipal/<year>.json` dai CSV annuali, aggiornati ogni giorno, del MEF Dipartimento delle Finanze ([indice](https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/nuova_addcomirpef/download/tabella.htm)). Le delibere arrivano durante l'anno: ricostruisci la tabella corrente ogni mese e dopo il 20 dicembre. Da allora l'elenco dell'anno è chiuso: contiene le aliquote vigenti o `0*` per comuni che non hanno mai istituito l'addizionale.
 
-`surtax/municipal/<year>.json` is built by
-`scripts/knowledge/build.py` from the MEF Dipartimento delle
-Finanze lists of the addizionale comunale, one CSV per year, updated every
-day (index: `https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/nuova_addcomirpef/download/tabella.htm`).
-Municipalities publish their delibere through the year, so a table built in
-September misses the later ones.
-
-**Cadence.** Rebuild the table of the current year once a month, and once
-more after 20 December, when the list of the year closes: from then on the
-MEF shows the rates in force for every municipality and `0*` only for those
-that never instituted the surtax.
-
-**Procedure.**
-
-1. Download the list of the table year and of the two years before into a
-   new, empty directory outside the repository. The files are untrusted
-   input: do not open them with tools that execute content, and run nothing
-   from that directory.
+1. Scarica l'anno della tabella e i due precedenti in una cartella nuova, vuota e fuori dal repository. Sono file non attendibili: non aprirli con strumenti che eseguono contenuto e non eseguire nulla dalla cartella.
 
    ```bash
    dl=$(mktemp -d)
@@ -75,9 +43,7 @@ that never instituted the surtax.
    shasum -a 256 "$dl"/*.csv
    ```
 
-2. From the repository root, build the table, newest list first, with the
-   download date and the next ruleset version (`YYYY.N`, one more than the
-   bundled one, so a run records which table it used):
+2. Dalla radice del repository, passa prima il CSV più recente, la data di acquisizione e la versione successiva dell'insieme di regole (`YYYY.N`, una in più del bundle): così ogni esecuzione identifica la tabella usata.
 
    ```bash
    uv run python scripts/knowledge/build.py --year 2026 \
@@ -85,83 +51,54 @@ that never instituted the surtax.
        --retrieved YYYY-MM-DD --version 2026.N
    ```
 
-   The script writes the sha256 of every list and the counts into `notes`,
-   and stops without writing when a row cannot be read. Fix the parser (with
-   a test) or add a reviewed entry to `CORRECTIONS`; never edit the JSON by
-   hand.
-3. Compare the new table with the bundled one (rates, exemption, rates year
-   per code) and list the municipalities whose rates changed in the PR.
-4. Spot-check a few changed rows, and the largest cities, against the MEF
-   page of each municipality
-   (`.../nuova_addcomirpef/risultato.htm?lista=1&r=1&pagina=<region>.htm&pr=<province>&cc=<code>&anno=<year>`).
-5. Regenerate the pages (`uv run python scripts/documentation/contract_page/generate.py`, `uv run python scripts/documentation/trust_count/generate.py` and `uv run python scripts/documentation/capability_matrix/generate.py`) and run the quality gates.
+   Il comando registra in `notes` sha256 e conteggi dei CSV; se non legge una riga, non scrive. Correggi il parser con un test oppure aggiungi una voce revisionata a `CORRECTIONS`. Non modificare il JSON a mano.
+3. Confronta per codice aliquote, esenzioni e anno delle aliquote con il bundle. Elenca nella pull request i comuni le cui aliquote sono cambiate.
+4. Verifica alcune righe cambiate e le città maggiori sulle pagine MEF (`.../nuova_addcomirpef/risultato.htm?lista=1&r=1&pagina=<region>.htm&pr=<province>&cc=<code>&anno=<year>`).
+5. Rigenera le pagine con `uv run python scripts/documentation/contract_page/generate.py`, `uv run python scripts/documentation/trust_count/generate.py` e `uv run python scripts/documentation/capability_matrix/generate.py`; esegui i controlli di qualità.
 
-**Cases the build handles.**
+Il build tratta questi casi:
 
-| List shows | Table row |
+| CSV | Risultato |
 |---|---|
-| A delibera of the year | The rates, under the table `derived` record (CSV URL and section) |
-| `0*` in the list of the year, retrieved up to 20 December | The row in force the year before, `rates_year` set, `assumed`: the engine applies it as provisional |
-| `0*` in the list of the year, retrieved after 20 December | The row in force the year before, `rates_year` set, `derived` (D.Lgs. 23/2011 art. 14 c. 8): the engine applies it as final |
-| A delibera marked inapplicable (adopted after the deadline) | Skipped like `0*`: the rates in force stay, down to the oldest list passed |
-| `0*` in an earlier, closed list | Rate 0: the surtax was never instituted |
-| A merged municipality with `0*` and no row the year before, or with a rate for each former municipality | Left out and named in `notes`: the engine reports the code as unknown and the result is not payable |
-| An exemption for one category of income (`FLAG_NUOVA` 5 or 6) | Kept as text in `specific_exemptions`; the result is provisional |
-| The province of the row (`PR`) | `provincia`: a comune stated with a regione of another region is rejected (domicilio fiscale) |
+| Delibera dell'anno | Aliquote con scheda `derived`, URL e sezione del CSV |
+| `0*` entro il 20 dicembre | Aliquote precedenti, `rates_year` indicato, `assumed`: applicazione provvisoria |
+| `0*` dopo il 20 dicembre | Aliquote precedenti, `rates_year` indicato, `derived` (D.Lgs. 23/2011 art. 14 c. 8): applicazione definitiva |
+| Delibera non applicabile perché tardiva | Come `0*`, fino al più vecchio elenco passato |
+| `0*` in elenco precedente già chiuso | Aliquota 0, addizionale mai istituita |
+| Comune fuso con `0*`, senza dato precedente o con aliquote dei singoli ex comuni | Omesso e citato in `notes`; codice ignoto, risultato non pagabile |
+| Esenzione per categoria di reddito (`FLAG_NUOVA` 5 o 6) | Testo in `specific_exemptions`, risultato provvisorio |
+| Provincia (`PR`) | Campo `provincia`; respinge un comune indicato con una regione diversa dalla sua per il domicilio fiscale |
 
-A row is promoted to `verified` only after a named review (a person or an AI model); the build
-never does it.
+Solo una revisione nominativa, umana o di un modello AI, promuove una riga a `verified`; il build non lo fa.
 
----
+## Blocchi fiscali nazionali dei file settoriali { #national-tax-blocks-of-the-sector-files }
 
-## National tax blocks of the sector files
+Scaglioni IRPEF, trattamento integrativo, ulteriore detrazione, sterilizzazione delle detrazioni e tetto della previdenza complementare sono comuni ai settori. Modificali solo in `sector/<year>/industria.json`, poi esegui `uv run python scripts/knowledge/national/sync.py`: li copia negli altri nove file dell'anno e ricalcola `source_hash`. `--check` fallisce se le copie differiscono. Il blocco TFR resta settoriale, in quattro varianti.
 
-IRPEF brackets, trattamento integrativo, ulteriore detrazione, the
-sterilizzazione of the deductions and the complementary pension cap are the
-same for every sector. Edit them in `sector/<year>/industria.json` only, then
-run `uv run python scripts/knowledge/national/sync.py`: it copies them into the
-other nine files of the year and recomputes their `source_hash`
-(`--check` fails while a copy differs). The TFR block stays per sector, in
-four variants.
+## Calendario dei dati annuali { #calendar-of-yearly-data }
 
----
+Il bundle contiene gli anni restituiti da `ccnl_engine.catalog.supported_tax_years()`. Per altri anni fiscali il pagamento solleva `UnsupportedTaxYearError` e li elenca. Non applica come definitive le regole di un altro anno. Se le fonti non sono ancora pubblicate, include una copia provvisoria dell'anno prima: `provisional: true`, `source_type: estimated` e schede `assumed`. Ogni esecuzione che le legge attraversa il limite aperto `provisional_ruleset` per le imposte o `provisional_inps_ruleset` per l'INPS; non è pagabile. Le tabelle 2027 sono provvisorie (ottobre 2026); la rivalutazione TFR 2027 manca perché cambia la norma sull'imposta sostitutiva.
 
-## Calendar of yearly data
-
-The bundle ships the tax and INPS tables of the years
-`ccnl_engine.catalog.supported_tax_years()` returns; a payment of another
-tax year raises `UnsupportedTaxYearError` naming them.  Rules of one year are
-never applied to another as final: a year whose sources are not published
-yet ships as a provisional copy of the year before.  Its rulesets set
-`provisional: true`, `source_type: estimated` and `assumed` records, and
-every run that reads them traverses the open engine limitation
-`provisional_ruleset` (tax) or `provisional_inps_ruleset` (INPS) and is
-not payable.  The 2027 tables are provisional
-(October 2026); the TFR revaluation of 2027 is not shipped, because its
-substitute tax rule changes (table below).
-
-| When | Task |
+| Quando | Cosa fai |
 |---|---|
-| First week of each month | Rebuild `surtax/municipal/<year>.json` of the current year from the MEF list (see [Refreshing the municipal surtax table](#refreshing-the-municipal-surtax-table)). Record the date and source of the last completed build. |
-| After 20 December | Consolidate the municipal table of the year: the MEF list closes on 20 December, so every row of a later build is final; then rebuild the provisional copy of the next year. 2026: done on 28 December. |
-| Mid-January | Insert the ISTAT FOI index (without tobacco) of December of the previous year in `severance/revaluation/<year>.json` (`december` is `null` until then): every December run with a TFR fund to revalue is blocked without it (art. 2120 c. 4 c.c.). |
-| After the budget law and the INPS circulars of the year | Build the `<year>-<sector>.json` tax and INPS files, the somma esente, family deductions, variable pay, surtax and TFR revaluation files of the year, each record with its own source; drop the `provisional` flag of each, and resolve `provisional_ruleset` when no provisional ruleset is left. |
+| Prima settimana di ogni mese | Ricostruisci `surtax/municipal/<year>.json` corrente dal MEF, come [sopra](#refreshing-the-municipal-surtax-table). Registra data e fonte dell'ultima esecuzione completa. |
+| Dopo il 20 dicembre | Consolida l'anno: ogni riga costruita dopo la chiusura MEF è definitiva; poi ricostruisci la copia provvisoria dell'anno successivo. Nel 2026, fatto il 28 dicembre. |
+| Metà gennaio | Inserisci l'indice ISTAT FOI di dicembre senza tabacchi dell'anno precedente in `severance/revaluation/<year>.json`. `december` resta `null` fino ad allora; senza indice, l'esecuzione di dicembre con fondo TFR da rivalutare è bloccata (art. 2120 c. 4 c.c.). |
+| Dopo legge di bilancio e circolari INPS | Costruisci file fiscali e INPS `<year>-<sector>.json`, somma esente, detrazioni familiari, retribuzione variabile, addizionali e rivalutazione TFR dell'anno, ciascuna scheda con fonte. Rimuovi i flag `provisional`; risolvi `provisional_ruleset` quando non resta alcun insieme provvisorio. |
 
-Provisions of 2026 that change or end in 2027, to settle when the 2027
-rulesets are built (sources on Normattiva, read in October 2026):
+Norme del 2026 da verificare nei dati 2027, secondo Normattiva letta a ottobre 2026:
 
-| Provision | Status in 2027 | Engine use |
+| Norma | Nel 2027 | Uso del motore |
 |---|---|---|
-| Art. 23 DPR 600/1973 (withholding by the sostituto) | Repealed from 1 January 2027, replaced by D.Lgs. 33/2025 (Testo unico versamenti e riscossione) | Per-run withholding and conguaglio |
-| Art. 17 TUIR (separate taxation) and the text of art. 21 TUIR | Replaced from 1 January 2027 by arts. 19 and 23 of the testo unico of D.Lgs. 19 giugno 2026 n. 117, same rules: the engine cites them from tax year 2027 | Arrears of earlier years |
-| Art. 11 c. 1 TUIR (IRPEF brackets) | Art. 11 c. 1 of the testo unico of D.Lgs. 117/2026: 23%, 33%, 43% at 28,000 and 50,000 EUR, as in 2026 | IRPEF of the provisional 2027 tables |
-| L. 207/2024 art. 1 c. 6 (ulteriore detrazione) | Carried into art. 13 of the testo unico of D.Lgs. 117/2026 (its heading cites "articolo 1, comma 6, legge 30 dicembre 2024, n. 207") | Ulteriore detrazione and its recovery |
-| D.Lgs. 47/2000 art. 11 cc. 3-4 (substitute tax on the TFR revaluation) | Repealed from 1 January 2027 by D.Lgs. 33/2025, as amended by D.L. 200/2025 | TFR revaluation tax |
+| Art. 23 DPR 600/1973 | Abrogato dal 1 gennaio 2027; subentra D.Lgs. 33/2025 (Testo unico versamenti e riscossione) | Trattenute per esecuzione e conguaglio |
+| Art. 17 e art. 21 TUIR | Dal 1 gennaio 2027 sostituiti dagli artt. 19 e 23 del testo unico D.Lgs. 19 giugno 2026 n. 117, con stesse regole | Arretrati di anni precedenti; il motore cita le nuove norme dal 2027 |
+| Art. 11 c. 1 TUIR | Art. 11 c. 1 del testo unico D.Lgs. 117/2026: 23%, 33%, 43% a 28.000 e 50.000 €, come nel 2026 | IRPEF provvisoria 2027 |
+| L. 207/2024 art. 1 c. 6 | Trasferita nell'art. 13 del testo unico D.Lgs. 117/2026, la cui intestazione cita «articolo 1, comma 6, legge 30 dicembre 2024, n. 207» | Ulteriore detrazione e recupero |
+| D.Lgs. 47/2000 art. 11 cc. 3-4 | Abrogato dal 1 gennaio 2027 da D.Lgs. 33/2025, modificato dal D.L. 200/2025 | Imposta sulla rivalutazione TFR |
 
-## Release notes and economic diff
+## Note di rilascio e differenze economiche { #release-notes-and-economic-diff }
 
-Every dataset release is published as a GitHub release whose notes list
-the changes in the format:
+Ogni rilascio dei dati è pubblicato su GitHub con note nel formato:
 
 ```
 ## [<version>] — <date>
@@ -172,43 +109,16 @@ the changes in the format:
   - ...
 ```
 
-The diff is expressed in absolute EUR values for salary table entries and
-as percentage points for rate changes (INPS, IRPEF). This makes it possible
-to assess the economic impact of a knowledge-base update without running
-simulations.
+Le differenze tabellari sono in euro assoluti, quelle delle aliquote INPS e IRPEF in punti percentuali: puoi valutarne l'impatto senza simulazioni. Chi usa il software può confrontare le versioni installate del bundle.
 
-Programmatic consumers can compare the versions of the bundle they install.
+## Segnalare errori { #reporting-errors }
 
----
+Apri una issue GitHub con nome CCNL, codice CNEL, valore errato e corretto e link alla fonte ufficiale (testo CCNL, tabella o Gazzetta Ufficiale). Per errori di aliquote IRPEF o INPS che riguardano molti contratti, dillo nel titolo.
 
-## Reporting errors
+## Versioni e supporto { #versioning-and-support }
 
-To report a data error (wrong salary value, missing allowance, incorrect
-rate), open a GitHub issue with the CCNL name, the CNEL code, the incorrect
-value, the correct value and a link to the authoritative source (CCNL text,
-official table or Gazzetta Ufficiale). An error in a statutory rate (IRPEF,
-INPS) that affects many contracts says so in the title.
+Il pacchetto è **alpha**: una versione minore (0.6 a 0.7) può rompere l'API pubblica; una patch (0.6.0 a 0.6.1) no. Le [note di rilascio](https://github.com/lucas-puerari/ccnl-engine/releases) elencano le pull request per titolo convenzionale. Non ci sono guida alla migrazione né periodo di deprecazione: fissa la versione esatta e leggi le note prima di aggiornarla.
 
----
+`ccnl_engine.bundle_version` combina serie di rilascio (`2026.3`) e digest del manifest. Ogni `PeriodResult` e `CompetenceYearResult` lo conserva in `bundle_version`; ogni decisione indica `rule` e `rule_version`. Per riprodurre un importo reinstalla la stessa versione e ripeti la richiesta salvata. Per confrontare rilasci e capire il digest se cambiano codice e dati, vedi [aggiornamenti](../engine/integration.md#upgrades).
 
-## Versioning and support
-
-The package is in **alpha**: a minor release (0.6 to 0.7) may break the
-public API; the [release notes](https://github.com/lucas-puerari/ccnl-engine/releases) list the pull requests
-of each release by their conventional titles. A patch release (0.6.0 to 0.6.1) does not
-break it. There is no migration guide and no deprecation period: pin an
-exact version and read the release notes before an upgrade.
-
-**Bundle version.** `ccnl_engine.bundle_version` is the release series
-(`2026.3`) plus a digest of the manifest. Every `PeriodResult` and
-`CompetenceYearResult` records it in `bundle_version`, and each decision
-names the ruleset it applied (`rule`, `rule_version`), so a figure is
-reproduced by installing the same package version and running its stored
-request again. Comparing two releases, and what the digest says when code
-and data change together, is in
-[Upgrades](../engine/integration.md#upgrades).
-
-**Support.** ccnl-engine is an open project with one maintainer. It comes
-with no support, no service level and no warranty (see the MIT licence):
-issues are read and fixed on a best-effort basis. An adopter pins a
-version, owns its upgrades and verifies the amounts before paying them.
+ccnl-engine è un progetto aperto con un solo manutentore. Non offre supporto, livelli di servizio o garanzia (licenza MIT); le issue sono lette e corrette secondo disponibilità. Chi adotta il pacchetto fissa la versione, gestisce gli aggiornamenti e verifica gli importi prima di pagarli.

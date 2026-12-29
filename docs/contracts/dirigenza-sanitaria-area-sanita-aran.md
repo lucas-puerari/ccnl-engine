@@ -109,7 +109,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità di docenza (2 clausole) | Art. 45(9) | non ancora calcolata |
     | Indennità di esclusività | Art. 20(1)(e) | non ancora calcolata |
     | Indennità di esclusività | Art. 62(2) | non ancora calcolata |
-    | Indennità di esclusività (4 clausole) | Art. 64(3), table | non ancora calcolata |
+    | Indennità di esclusività (4 clausole) | Art. 64(3), tabella | non ancora calcolata |
     | Indennità di esclusività | Art. 87(10) | non ancora calcolata |
     | Indennità di guardia (2 clausole) | Art. 29(5) | non ancora calcolata |
     | Indennità di polizia giudiziaria | Art. 19(1-2) | non ancora calcolata |
@@ -120,8 +120,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità di specificità sanitaria | Art. 15(3) | calcolata |
     | Indennità direzione struttura complessa | Art. 16(1) | calcolata |
     | Retribuzione di posizione | Art. 14(10) | non ancora calcolata |
-    | Retribuzione di posizione (6 clausole) | Art. 14(3), table | non ancora calcolata |
-    | Retribuzione di posizione | Art. 14(4), tables | non ancora calcolata |
+    | Retribuzione di posizione (6 clausole) | Art. 14(3), tabella | non ancora calcolata |
+    | Retribuzione di posizione | Art. 14(4), tabelle | non ancora calcolata |
     | Retribuzione di posizione | Art. 14(9) | non ancora calcolata |
     | Retribuzione di posizione | Art. 23(12) | non ancora calcolata |
     | Retribuzione di posizione | Art. 62(5) | non ancora calcolata |

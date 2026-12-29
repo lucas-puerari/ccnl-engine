@@ -1,27 +1,14 @@
-# Home work (*lavoro a domicilio*)
+# Lavoro a domicilio { #home-work-lavoro-a-domicilio }
 
-Use `PeriodFacts.home_work` to price a home worker's tariff pay. For example, 1,000 EUR of tariff pay gives a 220 EUR indirect allowance under the bundled clause.
+Usa `PeriodFacts.home_work` per calcolare la paga a tariffa del lavorante a domicilio. Per esempio, con 1.000,00 € di tariffa (`1,000`) la clausola del bundle paga 220,00 € di indennità indiretta (`220`).
 
-`parameters.home_work` is the clause of the workers paid by the piecework tariffs
-(L. 877/1973), the bundled Area comunicazione artigianato agreement has this clause in
-art. 54. Set the role `lavorante_a_domicilio` and supply
-`PeriodFacts.home_work=HomeWorkFacts(tariff_pay=..., measured_hours=...)`.
-`tariff_pay` is the gross tariff pay before CCNL percentages. `measured_hours`
-are the tariff's measured hours, not the hours worked. Both are non-negative
-`Decimal` values. If hours are unknown, the run has a `missing_fact` blocker
-unless tariff pay is zero. No tariff is national. See
-[Input reference](../api/inputs.md).
+La clausola `parameters.home_work` riguarda il cottimo a tariffa (L. 877/1973); il CCNL Area comunicazione artigianato la prevede all'art. 54. Indica il ruolo `lavorante_a_domicilio` e passa `PeriodFacts.home_work=HomeWorkFacts(tariff_pay=..., measured_hours=...)`. `tariff_pay` è la paga lorda a tariffa prima delle percentuali CCNL. `measured_hours` sono le ore misurate dalla tariffa, non quelle lavorate. Entrambi sono `Decimal` non negativi. Se mancano le ore, il cedolino ha un blocco `missing_fact`, salvo tariffa zero. Non esiste una tariffa nazionale. Leggi il [riferimento degli input](../api/inputs.md).
 
-| On 1,000.00 by the tariffs | Item | Amount |
+| Su 1.000,00 € a tariffa | Componente | Importo |
 |---|---|---|
-| The tariffs, at least the pay of an inside worker + 7% on `measured_hours` | `base_salary` | 1,000.00 |
-| 22% in place of the thirteenth, the *ferie* and the holidays | `allowance_home_work_indirect` | 220.00 |
-| 3% for machines, premises and energy, taxed with a notice | `allowance_home_work_expenses` | 30.00 |
-| 7.4% in place of the TFR, less the 0.50% of L. 297/1982 | `tfr` | 67.75 |
+| Tariffa almeno pari alla paga interna + 7% sulle `measured_hours` | `base_salary` | 1.000,00 € |
+| 22% sostitutivo di tredicesima, ferie e festività | `allowance_home_work_indirect` | 220,00 € |
+| 3% per macchine, locali ed energia, tassato con avviso | `allowance_home_work_expenses` | 30,00 € |
+| 7.4% sostitutivo del TFR, meno lo 0.50% della L. 297/1982 | `tfr` | 67,75 € |
 
-The elements owed in place of the bilateral funds are paid whole, and are in the
-22% and the 3%; a month without work pays nothing. The INPS minimum
-is counted on `presence_days`, the days paid, and asked for only when the pay may be
-under it. The run of an extra month, a `LeaveTakenEvent`, a part time, an
-apprenticeship and the events that rest on the hours of the firm are rejected with
-what stands for them.
+Gli importi sostitutivi dei fondi bilaterali si pagano interi e rientrano nel 22% e nel 3%; senza lavoro nel mese non si paga nulla. Il minimo INPS usa `presence_days`, i giorni retribuiti, e viene richiesto solo se la paga può essere inferiore al minimo. Il motore rifiuta il cedolino di mensilità aggiuntiva, `LeaveTakenEvent`, part time, apprendistato ed eventi basati sull'orario aziendale, indicando i relativi motivi.

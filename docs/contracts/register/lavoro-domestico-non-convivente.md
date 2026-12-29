@@ -336,40 +336,40 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! warning "lavoro-domestico-non-convivente/tranches_from_2027 · base_salary · impact yes · awaiting_publication"
+!!! warning "lavoro-domestico-non-convivente/tranches_from_2027 · base_salary · effetto sugli importi: yes · awaiting_publication"
     SINGLE PERIOD 2026-01-01. Pre-2026 tranches out of scope. Post-2026 CCNL 2025-2028 tranches not yet modelled: art. 55 c. 1 gives an amount to live-in BS only, +30 from Jan 2027, +15 from Jan 2028, +15 from Sep 2028 (BS of this file and every other level in proportion — exact amounts require official ASSINDATCOLF/DOMINA table for those periods).
 
-    **Applies when:** `base_salary` applies; from 2027-01-01.
+    **Quando:** si applica `base_salary`; dal 2027-01-01.
 
-    **Remediation:** Add the 2027 and 2028 tranches from the official ASSINDATCOLF/DOMINA tables.
+    **Come si risolve:** Add the 2027 and 2028 tranches from the official ASSINDATCOLF/DOMINA tables.
 
-!!! note "lavoro-domestico-non-convivente/seniority_frozen_at_2026 · seniority · impact unknown · resolved"
+!!! note "lavoro-domestico-non-convivente/seniority_frozen_at_2026 · seniority · effetto sugli importi: unknown · resolved"
     SENIORITY: Art. 37 c. 1 (p. 44) gives 'un aumento del 4% sulla retribuzione minima contrattuale' every two years, at most 7; the minimum includes the indennità di funzione of levels D and D super (Art. 34 c. 2 a). The amounts are stored per minimum period, and a test holds them at 4% of every minimum, so a new ISTAT minimum fails until its increments are added.
 
-    **Applies when:** `seniority` applies; from 2027-01-01.
+    **Quando:** si applica `seniority`; dal 2027-01-01.
 
-    **Remediation:** Resolved: art. 37 read on 2026-11-15; the 4% share is enforced by tests/knowledge/ccnl_engine/seniority/test_domestic_seniority_share.py.
+    **Come si risolve:** Resolved: art. 37 read on 2026-11-15; the 4% share is enforced by tests/knowledge/ccnl_engine/seniority/test_domestic_seniority_share.py.
 
-!!! note "lavoro-domestico-non-convivente/extra_month_hours · assistance_contribution · impact unknown · resolved"
+!!! note "lavoro-domestico-non-convivente/extra_month_hours · assistance_contribution · effetto sugli importi: unknown · resolved"
     The INPS and Cas.Sa.Colf contributions of the tredicesima are paid on the hours of the year: INPS bands them on the paga oraria effettiva, which spreads the tredicesima over the hours (INPS, scheda "Contributi e agevolazioni fiscali per chi assume un lavoratore domestico", sha256 c24c2b4d...: "la tredicesima mensilità (gratifica natalizia), ripartita per ore"), and Cas.Sa.Colf charges the hours of the same quarterly INPS bollettino (Cas.Sa.Colf, "Versamento contributi", text sha256 56f318e6...: "La quota dei contributi si calcola moltiplicando il numero di ore retribuite nel trimestre per 0,06€"; Regolamento Lavoratori art. 5, text sha256 b8612cf6...: "codice F2 (FONDO COLF) all’interno del bollettino trimestrale dell’INPS"). A tredicesima run charges neither.
 
-    **Applies when:** `assistance_contribution` applies; run kind in thirteenth.
+    **Quando:** si applica `assistance_contribution`; tipo di calcolo: thirteenth.
 
-    **Remediation:** Resolved: an extra-month run charges no INPS and no Cas.Sa.Colf hours; the regular runs of the year carry them (review of 2026-11-16).
+    **Come si risolve:** Resolved: an extra-month run charges no INPS and no Cas.Sa.Colf hours; the regular runs of the year carry them (review of 2026-11-16).
 
-!!! note "lavoro-domestico-non-convivente/oncological_comporto · sickness · impact unknown · resolved"
+!!! note "lavoro-domestico-non-convivente/oncological_comporto · sickness · effetto sugli importi: unknown · resolved"
     Art. 27 c. 6: the comporto is 50% longer for an oncological illness certified by the ASL. The sickness bands carry it (serious_comporto_days 15, 68 and 270 days, the periods of c. 4 raised by 50%) and apply it when the episode states SicknessEpisode.serious_illness.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Remediation:** Resolved: the bands carry the comporto of an oncological illness (serious_comporto_days 15, 68 and 270 days, the periods of c. 4 raised by 50%), applied when the episode states SicknessEpisode.serious_illness; 45 x 1.5 = 67.5 is read as 68, the 68th day being still in part within the period.
+    **Come si risolve:** Resolved: the bands carry the comporto of an oncological illness (serious_comporto_days 15, 68 and 270 days, the periods of c. 4 raised by 50%), applied when the episode states SicknessEpisode.serious_illness; 45 x 1.5 = 67.5 is read as 68, the 68th day being still in part within the period.
 
-!!! warning "lavoro-domestico-non-convivente/annual_minimi_not_updated · base_salary · impact yes · awaiting_publication"
+!!! warning "lavoro-domestico-non-convivente/annual_minimi_not_updated · base_salary · effetto sugli importi: yes · awaiting_publication"
     ANNUAL MINIMI: the minimi of the CCNL are updated every year from 1 January by the Commissione nazionale (Art. 38, ISTAT variation of the consumer prices); the bundle holds the table of 2026. Art. 55 c. 1 (PDF p. 47) also prints the increases of the renewal: for level B super of Tabella A 30.00 from 1 January 2027, 15.00 from 1 January 2028 and 15.00 from 1 September 2028, in proportion for the other levels and tables. They are not in the bundle, since the amounts of 2027 depend on the ISTAT variation too. The text asks the new amounts from 1 January 2027: until the table of 2027 is published and added, a run of 2027 shows those of 2026 and is not payable. The hourly values of work_rules.presence_work (Tabella C, art. 11 c. 2) are those of the 2026 table too.
 
-    **Applies when:** `base_salary` applies; from 2027-01-01.
+    **Quando:** si applica `base_salary`; dal 2027-01-01.
 
-    **Remediation:** Add the minimi of 2027 set by the Commissione nazionale with their source, and the 2027 hourly values of Tabella C in work_rules.presence_work, then remove this note.
+    **Come si risolve:** Add the minimi of 2027 set by the Commissione nazionale with their source, and the 2027 hourly values of Tabella C in work_rules.presence_work, then remove this note.
 
 ### Di tutto il motore
 
