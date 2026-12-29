@@ -696,9 +696,11 @@
       "discriminant": "school_teachers",
       "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle levels[DOCENTE_INFANZIA_PRIMARIA].base_salary: 1945.26 and 1978.53 EUR; test all teacher profiles and brackets."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_teacher_a2_matrix_text.py::test_every_teacher_fascia_at_current_effective_dates[2026-0-DOCENTE_INFANZIA_PRIMARIA]"
+      ],
+      "remediation": "A2 p. 19: \"Docente scuola dell'infanzia ed elementare\"; all four teacher profiles and six bands use annual tabellare / 12 for 2026 and 2027."
     },
     {
       "id": "base_salary_school_teachers_2021",
@@ -711,9 +713,9 @@
       "discriminant": "school_teachers_2021",
       "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods[0]",
       "calculation": "base_salary",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods[0] encodes dated school profile/fascia values; engine reads this field. Verify every applicable cell against Tabella B1, confirm 2026–27 scope, and add/collect an exact CCNL-specific value-and-eligibility payroll pytest node for base_salary_school_teachers_2021; none established."
+      "remediation": "B1 p. 239: \"Tabella B1 – SCUOLA\"; superseded by A2 p. 51 (2022-2024), from 1 January 2024. The scanned B1 numbers cannot be read with certainty."
     },
     {
       "id": "base_salary_school_teachers_2024",
@@ -726,9 +728,9 @@
       "discriminant": "school_teachers_2024",
       "rule": "ccnl/istruzione-ricerca-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The 1 (Tabella A2) dated treatment is not represented by the later CCNL row. Encode its own rates/effective dates and add a CCNL-specific exact-value payroll test."
+      "remediation": "A2 p. 51: \"Nuova retribuzione tabellare annua\"; superseded by A2 p. 19 (2025-2027), from 1 January 2025."
     },
     {
       "id": "base_salary_school_teachers_2024_increment",
@@ -741,9 +743,9 @@
       "discriminant": "school_teachers_2024_increment",
       "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods; parameters.seniority_increments.tiers[*].amount_by_level",
       "calculation": "base_salary",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The school bundle contains dated fascia salaries and seniority increments; reconcile the full profile matrix with this table and collect a CCNL-specific pytest node asserting the exact increase and effective date (none established)."
+      "remediation": "A1 p. 49: \"Incrementi mensili della retribuzione tabellare\"; included in A2 p. 51, superseded by A2 p. 19 from 1 January 2025."
     },
     {
       "id": "base_salary_school_teachers_equalisation_embedded",
@@ -756,9 +758,9 @@
       "discriminant": "school_teachers_equalisation_embedded",
       "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods[1]",
       "calculation": "base_salary",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods[1] encodes dated school profile/fascia values; engine reads this field. Verify every applicable cell against Tabella C1, confirm 2026–27 scope, and add/collect an exact CCNL-specific value-and-eligibility payroll pytest node for base_salary_school_teachers_equalisation_embedded; none established."
+      "remediation": "C1 p. 246: \"Elemento perequativo\" conglobato; superseded by A2 p. 51 (2022-2024), from 1 January 2024."
     },
     {
       "id": "base_salary_school_teachers_historical",
@@ -771,9 +773,9 @@
       "discriminant": "school_teachers_historical",
       "rule": "ccnl/istruzione-ricerca-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_school_teachers_historical established in the school-only bundle/engine. Implement Tabella A1 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "A1 p. 232: \"Incrementi mensili\"; superseded by A2 p. 51 (2022-2024), from 1 January 2024."
     },
     {
       "id": "base_salary_teacher_external_ep2",
@@ -786,9 +788,9 @@
       "discriminant": "teacher_external_ep2",
       "rule": "ccnl/istruzione-ricerca-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_teacher_external_ep2 established in the school-only bundle/engine. Implement Art. 113 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 113 c. 3 p. 137: \"personale docente incaricato esterno\" EP2 is university staff, not state-school staff. Nothing is owed by this school payroll."
     },
     {
       "id": "base_salary_teacher_higher_post_temp",
@@ -803,7 +805,7 @@
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_teacher_higher_post_temp established in the school-only bundle/engine. Implement Art. 10 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 10 c. 10 p. 19: EUR 160.33/month (2026 0-8 secondary versus primary); school assignment differential and partial-hours rule are missing."
     },
     {
       "id": "bereavement_leave_fixed_term",
@@ -816,9 +818,9 @@
       "discriminant": "fixed_term",
       "rule": "ccnl/istruzione-ricerca-aran:bereavement_leave",
       "calculation": "bereavement_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for bereavement_leave_fixed_term established in the school-only bundle/engine. Implement Art. 35 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 35 c. 8 p. 56: \"tre giorni di permesso retribuito per lutto\" within the fixed-term contract; full monthly pay is unchanged. No separate payroll amount is owed."
     },
     {
       "id": "bereavement_leave_school",
@@ -831,9 +833,9 @@
       "discriminant": "school",
       "rule": "ccnl/istruzione-ricerca-aran:bereavement_leave",
       "calculation": "bereavement_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for bereavement_leave_school established in the school-only bundle/engine. Implement Art. 15 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 15 cc. 1, 5 pp. 24-25: \"gg. 3 per evento\" and \"intera retribuzione\"; full monthly pay is unchanged. No separate payroll amount is owed."
     },
     {
       "id": "board_lodging_school_ata_meals",
