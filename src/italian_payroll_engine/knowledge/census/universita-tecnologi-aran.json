@@ -1165,9 +1165,11 @@
       "discriminant": "custody",
       "rule": "con privazione della retribuzione per la durata dello stato di",
       "calculation": "suspension_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 27 c. 1, PDF p. 41, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_criminal_suspension_text.py::test_custody_still_receives_half_table_indemnity"
+      ],
+      "remediation": "2024 art. 27(1),(7) PDF pp. 41-42: custody removes ordinary salary but art. 27(7) grants half-table indemnity, EUR 1,439.08 of sequence EUR 2,878.15 in March 2026. The caller reports the custody suspension with the same criminal suspension event; no RIA is assumed."
     },
     {
       "id": "suspension_pay_disciplinary_pending",
@@ -1180,9 +1182,9 @@
       "discriminant": "disciplinary_pending",
       "rule": "con conservazione della retribuzione.",
       "calculation": "suspension_pay",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 26 c. 1, PDF p. 40, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "2024 art. 26(1) PDF p. 40: precautionary removal up to 30 days is \"con conservazione della retribuzione\". Entry-band fixed monthly tabellare remains EUR 2,878.15, without extra pay or a change to the monthly payroll; this is not a disciplinary sanction yet."
     },
     {
       "id": "suspension_pay_pretrial_converted_to_discipline",
@@ -1197,7 +1199,7 @@
       "calculation": "suspension_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 26 c. 2, PDF p. 40, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "2024 art. 26(2) PDF p. 40: a precautionary period converted into an unpaid disciplinary suspension must withhold the total days of the sanction. For two already-paid days at 2,878.15 / 30 the retroactive clawback is EUR 191.88. The engine can deduct an AbsenceEvent in its run month but has no conversion or cross-period recovery event to unwind a previously paid month; cannot model the conversion without engine changes."
     },
     {
       "id": "termination_leaver_accrued_salary",

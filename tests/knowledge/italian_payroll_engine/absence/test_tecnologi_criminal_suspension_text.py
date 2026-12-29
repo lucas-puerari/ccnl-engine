@@ -55,6 +55,21 @@ def test_half_of_sequence_table_during_criminal_case() -> None:
     assert result.paid_gross == Decimal("1439.08")
 
 
+def test_custody_still_receives_half_table_indemnity() -> None:
+    """Art. 27(1),(7): detention suspends salary, not the half-table indemnity."""
+    result = commercio_run(
+        AbsenceEvent(
+            date(2026, 3, 1),
+            Decimal(160),
+            end_date=date(2026, 3, 31),
+            reason="criminal_case_suspension",
+            ria_monthly=Decimal(0),
+        ),
+        **_worker(),
+    )
+    assert result.paid_gross == Decimal("1439.08")
+
+
 def test_acquittal_settlement_is_not_a_second_full_salary() -> None:
     """The caller reports only the difference not paid during suspension."""
     result = commercio_run(
