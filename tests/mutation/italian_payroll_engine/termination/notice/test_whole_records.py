@@ -38,7 +38,7 @@ def _terms(**facts: object) -> NoticeTerms:
     Returns:
         A typed stub of a worker of level C3 with the stated facts.
     """
-    return cast("NoticeTerms", SimpleNamespace(**({"level": "C3"} | facts)))
+    return cast("NoticeTerms", SimpleNamespace(rules=None, **({"level": "C3"} | facts)))
 
 
 def _issue(code: str, message: str, fact: str | None) -> CalculationIssue:
