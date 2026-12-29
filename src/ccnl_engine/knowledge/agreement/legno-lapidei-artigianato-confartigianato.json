@@ -10423,7 +10423,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "fce5e56ef97310ef87f07260317f8a3cf8aa5f4a607d1f80b5fa50d7e985fe99",
+    "source_hash": "fe8e6a8cdae0daac0133406ac787592fbbe6f51dd1a2bb18c7629fa8703c8c15",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -15120,6 +15120,46 @@
                 "verified_at": "2026-12-27T14:12:08.326314+01:00",
                 "verification_status": "verified",
                 "review_id": "2026-12-27-ai-wood-stone-disciplinary-fine"
+              }
+            }
+          },
+          {
+            "levels": [
+              "F",
+              "E",
+              "D",
+              "C",
+              "CS",
+              "B",
+              "A",
+              "AS"
+            ],
+            "category": "impiegato",
+            "hours": "3",
+            "of_minimum": false,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-83-legno-lapidei-2014",
+                  "title": "CCNL Legno-Lapidei, 25 March 2014",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                  "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                },
+                "page": "68",
+                "section": "Art. 85(c), wood office workers including PMI",
+                "quote": "c) multa non superiore all'importo di tre ore di retribuzione;"
+              },
+              "transformation": "Three hours of full hourly pay for legno_pmi office workers, rather than the base-only cap for operai.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-29T00:00:00Z",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-29T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-28-ai-wood-stone-payroll-perimeter"
               }
             }
           }
