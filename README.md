@@ -6,7 +6,7 @@ cost, each amount traced to the clause or law it comes from.
 > **Alpha.** The API may change between minor versions. Check amounts
 > against official sources or a payroll professional.
 
-There are two ways to use it, in the [Italian-only demo](https://lucas-puerari.github.io/ccnl-engine/demo/) and in Python:
+There are two ways to use it, in the [demo](https://lucas-puerari.github.io/ccnl-engine/demo/), which is in Italian, and in Python:
 
 - **[Check a payslip](#check-a-payslip):** compare the totals printed on a
   payslip with those the engine calculates for the same month.

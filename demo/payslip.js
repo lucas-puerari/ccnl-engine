@@ -191,7 +191,7 @@ function comparePayslip() {
     const fields = confirmedFields();
     const facts = py("_payslip.typed_facts_json", JSON.stringify(fields), JSON.stringify(closedLists(fields)));
     result = py("_payslip.compare_payslip", JSON.stringify(facts));
-    linkReport(fields.ccnl, fields.level, fields.competence);
+    linkReport({ ccnl: fields.ccnl, level: fields.level, period: fields.competence, details: ["payslip comparison"] });
   } catch (err) {
     document.getElementById("ps-compare-failed").textContent = t("payslip.compare.failed", { detail: String(err) });
     return;

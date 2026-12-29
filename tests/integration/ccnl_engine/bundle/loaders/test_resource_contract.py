@@ -102,10 +102,10 @@ class TestReadBundledErrorContracts:
     def test_valid_gz_but_invalid_json_returns_raw_text(self, tmp_path: Path) -> None:
         """read_bundled returns raw text even when JSON is malformed; caller parses."""
         bad_json = "this is not json {{{"
-        (tmp_path / "invalid.json.gz").write_bytes(
+        (tmp_path / "broken.json.gz").write_bytes(
             gzip.compress(bad_json.encode("utf-8"), compresslevel=1, mtime=0)
         )
-        result = read_bundled(tmp_path, "invalid.json")
+        result = read_bundled(tmp_path, "broken.json")
         assert result == bad_json
 
 

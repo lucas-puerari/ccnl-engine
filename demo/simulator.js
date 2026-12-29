@@ -557,7 +557,10 @@ function gapsOf(blockers) {
 }
 
 function renderTrust(r) {
-  linkReport(r.ccnl_id, r.level_code, r.year);
+  linkReport({
+    ccnl: r.ccnl_id, level: r.level_code, period: r.year,
+    details: [r.contract, `${r.part_time_pct}% time`, r.weekly_hours && `${r.weekly_hours} h/week`],
+  });
   document.getElementById("trust").classList.toggle("trust-payable", r.payability === "payable");
   document.getElementById("trust-payability").textContent = t(
     r.payability === "payable" ? "trust.payable" : "trust.not_payable",
