@@ -1178,7 +1178,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_textile_smi_bank_settlement_text.py::test_two_unrested_hours_are_paid_in_the_following_december"
       ],
-      "remediation": "Art. 37 p. 57: two 2026 hours pay EUR 21.96 in December 2027, not November; test does not check worker-requested early rest."
+      "remediation": "Art. 37 p. 57: two 2026 hours pay EUR 21.96 in December 2027, not November; test does not check worker-requested early rest. Declared reading: the unspent 2026 hours cash out in December 2027 at the then-current 1899.25 ERN, two hours x 1899.25 / 173 = EUR 21.96. An early November 2027 payment would shift EUR 21.96 one month; valuing at 2026 ERN would pay EUR 21.42 instead, EUR 0.54 less. The text fixes neither payment month nor valuation rate."
     },
     {
       "id": "overtime_weekday_tiers",
@@ -1284,7 +1284,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_moda_leave_telework_text.py::test_parental_absence_accrues_all_institutes",
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_moda_leave_telework_text.py::test_parental_accrual_changes_at_renewal"
       ],
-      "remediation": "Declared reading of the struck art. 56 exclusion: March 2026 level 3 parental absence accrues EUR 137.27 TFR, EUR 154.43 thirteenth and one twelfth of annual ferie and reduction hours, not TFR alone. The older TFR-only rule ends at 2025."
+      "remediation": "Declared reading: renewal p. 18 omits the 2022 p. 75 TFR-only exclusion; renewal pp. 33-34 expressly count parental leave for ferie and thirteenth. Art. 8 p. 2 starts modified institutions on 11 November 2024 unless separately dated (the old category chapters are abrogated from January 2025, p. 26). March 2026 level 3 accrues EUR 137.27 TFR and EUR 154.43 thirteenth; retaining the old TFR-only reading would lose EUR 154.43 of thirteenth plus ferie accrual. One twelfth of ROL is an implementation choice, since p. 12 mentions twelfths on hiring and termination only."
     },
     {
       "id": "part_time_elastic_extra_24",
@@ -2277,7 +2277,7 @@
         "tests/knowledge/italian_payroll_engine/leave/test_textile_smi_holiday_in_ferie_text.py::test_august_holiday_in_leave_follows_reduction_hours[abbigliamento-71.28]",
         "tests/knowledge/italian_payroll_engine/leave/test_textile_smi_holiday_in_ferie_text.py::test_august_holiday_in_leave_follows_reduction_hours[retail_distribution-0]"
       ],
-      "remediation": "Art. 33 p. 50 and art. 91 p. 95: the 1/26 of 15 August (on a Saturday, a Sunday or in the leave) is inside the pay of the hours of working-time reduction and is not paid apart; abbigliamento, magliecalze, cappello, berretto, cappello di paglia, copertoni and tende keep it in August: EUR 71.28 at level 3. The same holds for 4 November in every sector. Sub-sector not stated: 15 August is paid."
+      "remediation": "Art. 33 p. 50 and art. 91 p. 95: the 1/26 of 15 August (on a Saturday, a Sunday or in the leave) is inside the pay of the hours of working-time reduction and is not paid apart; abbigliamento, magliecalze, cappello, berretto, cappello di paglia, copertoni and tende keep it in August: EUR 71.28 at level 3. The same holds for 4 November in every sector. Sub-sector not stated: 15 August is paid. Declared default for an unstated sector: transfer the 15 August quota into reduction hours rather than pay EUR 71.28 separately in August; for the named special sectors the opposite reading pays EUR 71.28 in August. The 4 November quota remains transferred in either case."
     },
     {
       "id": "sunday_holiday_home_worker",
@@ -3023,7 +3023,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_six_open_rows_text.py::test_welfare_each_signed_year_and_probation[2024]"
       ],
-      "remediation": "R 38: EUR 200 non-cash in 2024, EUR 100 at half time for a full year; 15 days count as a service month. Exclude probation, unpaid leave and fixed terms under six months; confirm the historical leave fact, and keep welfare out of payslip and TFR (year-end eligibility is a declared reading)."
+      "remediation": "R 38: EUR 200 non-cash in 2024, EUR 100 at half time for a full year; 15 days count as a service month. Exclude probation, unpaid leave and fixed terms under six months; confirm the historical leave fact, and keep welfare out of payslip and TFR (year-end eligibility is a declared reading). Declared implementation choice: non-cash welfare stays off the payslip; treating the full-year value as cash instead would add EUR 200 gross (EUR 100 at half time). The text does not direct payslip treatment."
     },
     {
       "id": "welfare_benefit_annual_2025",
@@ -3040,7 +3040,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_six_open_rows_text.py::test_welfare_each_signed_year_and_probation[2025]"
       ],
-      "remediation": "R 38: EUR 200 non-cash in 2025, EUR 100 at half time for a full year; 15 days count as a service month. Exclude probation, unpaid leave and fixed terms under six months; confirm the historical leave fact, and keep welfare out of payslip and TFR (year-end eligibility is a declared reading)."
+      "remediation": "R 38: EUR 200 non-cash in 2025, EUR 100 at half time for a full year; 15 days count as a service month. Exclude probation, unpaid leave and fixed terms under six months; confirm the historical leave fact, and keep welfare out of payslip and TFR (year-end eligibility is a declared reading). Declared implementation choice: non-cash welfare stays off the payslip; treating the full-year value as cash instead would add EUR 200 gross (EUR 100 at half time). The text does not direct payslip treatment."
     },
     {
       "id": "welfare_benefit_annual_2026",
@@ -3861,7 +3861,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_textile_smi_interruption_text.py::test_first_day_sent_home_keeps_full_pay[no-warning-impiegato]",
         "tests/knowledge/italian_payroll_engine/working_time/test_textile_smi_interruption_text.py::test_first_day_rule_does_not_extend_to_two_days"
       ],
-      "remediation": "The old full-month guarantee ended with arts. 97/106 in 2024; the common point 2 now pays the first interrupted day in full. At level 3 eight of 176 March hours retain EUR 84.24 with EUR 0.00 deducted; a second day does not inherit that guarantee."
+      "remediation": "The old full-month guarantee ended with arts. 97/106 in 2024; the common point 2 now pays the first interrupted day in full. At level 3 eight of 176 March hours retain EUR 84.24 with EUR 0.00 deducted; a second day does not inherit that guarantee. Declared reading of the OCR replacement on renewal p. 27: 100% of a March 2026 eight-hour day is EUR 84.24; if the visible old 80% applied, it would be EUR 67.39, EUR 16.85 less."
     },
     {
       "id": "working_time_intermedi_interruption_full",

@@ -524,7 +524,7 @@
           "section": "Art. 12 F - Elemento di garanzia retributiva",
           "quote": "Con decorrenza dal 1° gennaio 2025 l'importo dell’E.G.R. è elevato a 350,00 euro lordi annui, con corresponsione da gennaio 2026."
         },
-        "transformation": "Pay EUR 350 with January payroll to workers employed on January 1 without company bargaining, prorate prior-year months served (a fraction over 15 days counts), reduce by pay above CCNL, prorate for part time. Inclusive of TFR and all indirect elements. A crisis-company agreement may suspend, reduce or defer this payment; the employer states its terms (2022 p. 17; renewal p. 4).",
+        "transformation": "Pay EUR 350 with January payroll to workers employed on January 1 without company bargaining, prorate prior-year months served (a fraction over 15 days counts), reduce by pay above CCNL, prorate for part time. Inclusive of TFR and all indirect elements. A crisis-company agreement may suspend, reduce or defer this payment; the employer states its terms (2022 p. 17; renewal p. 4). Declared reading: the January 2026 EUR 350 payment assesses 2025 service; if instead 2026 is the reference year, EUR 350 would move by one year for a full-year eligible worker. The text does not expressly settle the reference year.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -798,7 +798,7 @@
           "section": "Capitolo VI C - Strumenti di welfare",
           "quote": "200 euro entro il 31 dicembre 2024; 200 euro entro il 31 dicembre 2025; 200 euro entro il 31 dicembre 2026. Non hanno diritto a tali importi i lavoratori in aspettativa non retribuita. Valori omnicomprensivi ed esclusi dalla base di calcolo del TFR."
         },
-        "transformation": "Annual non-cash EUR 200 in 2024, 2025 and 2026, with months of at least 15 days counted and part time prorated. No entitlement in probation, on unpaid leave or for fixed terms shorter than six months; employer confirms historical unpaid leave at year end. No payslip or TFR entry; declared reading of the year-end eligibility date from the page image.",
+        "transformation": "Annual non-cash EUR 200 in 2024, 2025 and 2026, with months of at least 15 days counted and part time prorated. No entitlement in probation, on unpaid leave or for fixed terms shorter than six months; employer confirms historical unpaid leave at year end. No payslip or TFR entry; declared reading of the year-end eligibility date from the page image. Alternative payslip reading would add EUR 200 gross for a full-time eligible worker (EUR 100 half time) instead of EUR 0 cash; the clause grants welfare instruments, not a stated cash payment.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -13904,7 +13904,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "3985de9e6a03b07acb61f08d7757d7b909bdaa9009efeece92d4ae934a7f0c91",
+    "source_hash": "74bf8404131b7de01de6d33268be2cba0d295f98a3f9fc92676af8b37570603b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
