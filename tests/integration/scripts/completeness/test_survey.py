@@ -79,7 +79,7 @@ def test_empty_census_requires_explicit_perimeter_verification() -> None:
 
 
 def test_survey_baseline_never_grows(
-    built: report.Report, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """A newly missing survey cannot be inserted via baseline regeneration."""
     baseline = tmp_path / "baseline.json"
@@ -100,11 +100,9 @@ def test_survey_baseline_never_grows(
         capabilities=(),
         survey_errors=("survey missing",),
     )
-    monkeypatch.setattr(
-        report,
-        "build_report",
-        lambda: replace(built, rows=(row, replace(row, ccnl_id="new"))),
-    )
+    rows = (row, replace(row, ccnl_id="new"))
+    small = report.Report(rows, 0, 0, 0, report.Window.of((2026,)))
+    monkeypatch.setattr(report, "build_report", lambda: small)
     assert report.main(["--update-survey-baseline"]) == 1
     assert baseline.read_text() == '[\n  "old"\n]\n'
 

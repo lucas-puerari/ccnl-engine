@@ -18,6 +18,7 @@ from calendar import monthrange
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from functools import cache
 
 import pytest
 from hypothesis import given, settings
@@ -50,6 +51,11 @@ _CCNLS = st.sampled_from([
     "pubblici-esercizi-fipe-angem",
     "turismo-federalberghi",
 ])
+
+
+@cache
+def _whole_fourteenth() -> Decimal:
+    return paths(year(commercio_l4()))[0].period_gross
 
 
 @_SETTINGS
@@ -127,8 +133,7 @@ def test_a_takeover_pays_no_more_than_it_matured(
     found = paths(plan)
     gross = {r.period_gross for r in found}
     assert len(gross) == 1
-    full = paths(year(commercio_l4()))[0].period_gross
-    assert gross.pop() <= full * (6 - paid) / 6 + Decimal("0.01")
+    assert gross.pop() <= _whole_fourteenth() * (6 - paid) / 6 + Decimal("0.01")
 
 
 @_SETTINGS

@@ -191,8 +191,8 @@ def test_a_reference_case_is_checked_against_the_census_ccnl() -> None:
     assert errors == (f"a: reference case {case} runs concia-unic, not x",)
 
 
-def test_the_bundle_totals_match_the_evidence_snapshot(built: report.Report) -> None:
-    """The report counts every weak rule and every open limitation once."""
+def _check_totals(built: report.Report) -> None:
+    """Compare the weak rules and the open limitations: each counted once."""
     evidence = snapshot()
 
     pending = sum(len(evidence.weak_rules.get(path, {})) for path in built.pending)
@@ -349,7 +349,7 @@ _COMPLETE_CCNLS = [
 ]
 
 
-def test_the_complete_ccnls(built: report.Report) -> None:
+def _check_ccnls(built: report.Report) -> None:
     """127 CCNLs have a survey; the census of thirty-seven files is closed."""
     assert sorted(row.ccnl_id for row in built.complete) == [
         "acconciatura-estetica-confartigianato",
@@ -525,41 +525,63 @@ def test_the_complete_ccnls(built: report.Report) -> None:
     ]
 
 
-def test_the_page_names_every_ccnl_and_the_totals(built: report.Report) -> None:
-    """One table row per CCNL, the totals above it."""
+def _check_page(built: report.Report) -> None:
+    """One table row per CCNL, the totals above it, and what is due by when."""
     page = report.render(built)
 
     assert f"**Completi: 37/{len(built.rows)} CCNL**" in page
     assert "completi salvo residui dichiarati: 2." in page
     assert "| [anas](../contracts/anas.md) | `trasporti-logistica` |" in page
+    assert "in attesa di pubblicazione" in page
+    assert "`provisional_inps_ruleset`:" in page
+    assert "entro il 2027-02-28" in page
+
+
+def test_the_report_of_the_bundle() -> None:
+    """The whole bundle on 16 November 2026, assessed once: it takes a minute."""
+    built = report.build_report(_TODAY)
+
+    _check_totals(built)
+    _check_ccnls(built)
+    _check_page(built)
+
+
+_WINDOW = report.Window.of((2027, 2026))
+
+
+def _small(*rows: report.CcnlCompleteness) -> report.Report:
+    return report.Report(rows, 0, 0, 0, _WINDOW)
 
 
 def test_strict_fails_on_open_work(
-    built: report.Report,
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     """One open requirement fails ``--strict``; residuals alone do not."""
-    first = replace(built.rows[0], open_rows=("open",), residuals=())
-    monkeypatch.setattr(
-        report, "build_report", lambda: replace(built, rows=(first, *built.rows[1:]))
-    )
+    declared = replace(_COMPLETE, ccnl_id="y", residuals=("declared",))
+    opened = replace(_COMPLETE, ccnl_id="z", open_rows=("open",))
     monkeypatch.setattr(report, "OUTPUT", tmp_path / "completeness.md")
 
+    monkeypatch.setattr(report, "build_report", lambda: _small(_COMPLETE, declared))
+    assert report.main(["--strict"]) == 0
+    monkeypatch.setattr(
+        report, "build_report", lambda: _small(_COMPLETE, declared, opened)
+    )
     assert report.main(["--strict"]) == 1
-    assert "open: 99." in capsys.readouterr().out
+    assert (
+        "Complete: 1/3 CCNLs; complete except declared residuals: 1; open: 1."
+        in capsys.readouterr().out
+    )
 
 
 def test_check_and_strict_modes(
-    built: report.Report,
-    monkeypatch: pytest.MonkeyPatch,
-    tmp_path: Path,
-    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     """``--check`` fails on drift, ``--strict`` only while a CCNL has open work."""
     page = tmp_path / "completeness.md"
-    monkeypatch.setattr(report, "build_report", lambda: built)
+    small = _small(replace(_COMPLETE, open_rows=("open",)))
+    monkeypatch.setattr(report, "build_report", lambda: small)
     monkeypatch.setattr(report, "OUTPUT", page)
     monkeypatch.setattr(report, "ROOT", tmp_path)
 
@@ -568,26 +590,17 @@ def test_check_and_strict_modes(
     assert page.is_file()
     assert report.main(["--check"]) == 0
     assert report.main(["--check", "--strict"]) == 1
-    assert (
-        "Complete: 37/137 CCNLs; complete except declared residuals: 2; open: 98."
-        in capsys.readouterr().out
-    )
 
 
 def test_a_census_error_fails_every_mode(
-    built: report.Report, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     """A dangling name in a census fails even the plain write."""
-    broken = replace(built.rows[0], census_errors=("a: no rule r",))
-    monkeypatch.setattr(
-        report, "build_report", lambda: replace(built, rows=(broken, *built.rows[1:]))
-    )
+    broken = _small(replace(_COMPLETE, census_errors=("a: no rule r",)))
+    monkeypatch.setattr(report, "build_report", lambda: broken)
     monkeypatch.setattr(report, "OUTPUT", tmp_path / "completeness.md")
 
     assert report.main([]) == 1
-
-
-_WINDOW = report.Window.of((2027, 2026))
 
 
 def test_the_window_spans_the_supported_years() -> None:
@@ -732,14 +745,6 @@ def test_an_awaited_publication_past_its_date_is_open_work_again() -> None:
     assert not report.ccnl_awaiting(ccnl, engine, date(2027, 4, 1))
     assert "base_salary" not in report.non_native(ccnl, (2026, 2027), date(2027, 1, 31))
     assert "base_salary" in report.non_native(ccnl, (2026, 2027), date(2027, 2, 1))
-
-
-def test_the_page_lists_the_awaited_publications() -> None:
-    """Each awaiting limitation with what is due and by when."""
-    page = report.render(report.build_report(_TODAY))
-    assert "in attesa di pubblicazione" in page
-    assert "`provisional_inps_ruleset`:" in page
-    assert "entro il 2027-02-28" in page
 
 
 def test_a_residual_covers_only_as_unsourced() -> None:
