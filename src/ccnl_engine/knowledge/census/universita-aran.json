@@ -211,9 +211,11 @@
       "discriminant": "ep_additional",
       "rule": "tra il 50% e 66% dell’importo disponibile",
       "calculation": "assignment_supplement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model assignment_supplement_ep_additional in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_salary_clauses_text.py::test_ep_additional_assignment_paid_at_locally_bargained_share"
+      ],
+      "remediation": "2008 art. 75(9), p. 53: the locally negotiated 50%-66% net fee share is paid as a caller-stated accessory bonus event."
     },
     {
       "id": "base_salary_agile_equal_pay",
@@ -226,9 +228,11 @@
       "discriminant": "agile_equal_pay",
       "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[3].base_salary — il dipendente conserva i medesimi diritti e gli obblighi nascenti dal rapporto di lavoro in presenza",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check whether this bundle field actually covers base_salary_agile_equal_pay (generic base rates alone do not prove this exception); collect a universita-aran clause-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_salary_clauses_text.py::test_agile_and_remote_work_keep_the_same_table_salary[agile_work]"
+      ],
+      "remediation": "2024 art. 11(4), p. 23: agile work keeps office pay; 2026 table B2, p. 22 pays the same Funzionari base."
     },
     {
       "id": "base_salary_cel",
@@ -241,9 +245,11 @@
       "discriminant": "cel",
       "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[0].base_salary — Il trattamento complessivo annuo lordo di cui all’art. 7 del CCNL del 28 marzo 2006",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check whether this bundle field actually covers base_salary_cel (generic base rates alone do not prove this exception); collect a universita-aran clause-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_salary_clauses_text.py::test_cel_receives_the_current_linguistic_expert_salary"
+      ],
+      "remediation": "2008 art. 68, p. 50 is superseded; 2026 table B2, p. 22 pays the current CEL base of EUR 1,582.13 monthly."
     },
     {
       "id": "base_salary_foreign_iis_withholding",
@@ -258,7 +264,7 @@
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing clause-specific rule to the bundle and engine for base_salary_foreign_iis_withholding; collect a universita-aran test."
+      "remediation": "2008 art. 84(6), p. 60: EUR equal to personal IIS at 31 Dec 2002 per month; no foreign-service IIS withholding and pension-base rule."
     },
     {
       "id": "base_salary_promotion_personal_difference",
@@ -271,9 +277,11 @@
       "discriminant": "promotion_personal_difference",
       "rule": "conserva a titolo personale la differenza retributiva",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing clause-specific rule to the bundle and engine for base_salary_promotion_personal_difference; collect a universita-aran test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_salary_clauses_text.py::test_promotion_preserves_caller_stated_personal_difference"
+      ],
+      "remediation": "2008 art. 78(7), p. 55: the previous pay difference is paid as a caller-stated personal element until further vertical promotion."
     },
     {
       "id": "base_salary_remote_equal_pay",
@@ -286,9 +294,11 @@
       "discriminant": "remote_equal_pay",
       "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[3].base_salary — Sono altresì garantiti tutti i diritti previsti dalle vigenti disposizioni legislative e contrattuali per il lavoro svolto presso la sede",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check whether this bundle field actually covers base_salary_remote_equal_pay (generic base rates alone do not prove this exception); collect a universita-aran clause-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_salary_clauses_text.py::test_agile_and_remote_work_keep_the_same_table_salary[remote_work]"
+      ],
+      "remediation": "2024 art. 16(3), p. 27: remote work retains office pay; 2026 table B2, p. 22 pays the same Funzionari base."
     },
     {
       "id": "base_salary_university_2021",
@@ -301,9 +311,9 @@
       "discriminant": "university_2021",
       "rule": "ccnl/universita-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Tabella B2."
+      "remediation": "2024 table B2, p. 52 replaces 2021 table B2, p. 240 on 1 January 2024; no computed month uses the earlier table."
     },
     {
       "id": "base_salary_university_2024",
@@ -316,9 +326,9 @@
       "discriminant": "university_2024",
       "rule": "ccnl/universita-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 18."
+      "remediation": "2025 art. 18, p. 29 was replaced by 2026 table B2, p. 22 effective 1 January 2025; no computed month uses this rate."
     },
     {
       "id": "base_salary_university_2024_increment",
@@ -331,9 +341,9 @@
       "discriminant": "university_2024_increment",
       "rule": "ccnl/universita-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Tabella B1."
+      "remediation": "2025 table B1, p. 51 was replaced by 2026 table B2, p. 22 effective 1 January 2025; no computed month uses this increment."
     },
     {
       "id": "base_salary_university_2024_levels",
@@ -346,9 +356,9 @@
       "discriminant": "university_2024_levels",
       "rule": "ccnl/universita-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Tabella B2."
+      "remediation": "2025 table B2, p. 52 was replaced by 2026 table B2, p. 22 effective 1 January 2025; no computed month uses this table."
     },
     {
       "id": "base_salary_university_areas",
