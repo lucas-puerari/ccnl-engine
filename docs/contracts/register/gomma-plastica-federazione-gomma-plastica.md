@@ -6,7 +6,7 @@
 | **Settore** | gomma-plastica |
 | **Famiglia** | `chimica` |
 | **Settore fiscale** | `industria` |
-| **Ultimo rinnovo** | — |
+| **Ultimo rinnovo** | 2025-12-10 |
 | **Lavoratori** | 161.320 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
@@ -49,7 +49,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 
 | | |
 |---|---|
-| **Ultimo rinnovo** | — |
+| **Ultimo rinnovo** | 2025-12-10 |
 | **Ultimo controllo** | 2026-12-28 |
 | **Ultimo aumento noto** | 2028-12-01 |
 

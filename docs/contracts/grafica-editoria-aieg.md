@@ -6,7 +6,7 @@
 | Lavoratori | 65.528 |
 |---|---|
 | **Codice CNEL** | G011 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 19 dicembre 2023 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 18 su 164 |
 | **Ultimo controllo** | 23 dicembre 2026 |

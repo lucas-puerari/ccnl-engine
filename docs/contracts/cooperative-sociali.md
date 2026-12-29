@@ -3,7 +3,7 @@
 | Lavoratori | 370.134 |
 |---|---|
 | **Codice CNEL** | T151 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 26 gennaio 2024 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 117 su 117 |
 | **Ultimo controllo** | 26 dicembre 2026 |

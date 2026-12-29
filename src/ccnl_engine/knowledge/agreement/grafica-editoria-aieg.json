@@ -20,6 +20,7 @@
       "Uilcom-UIL",
       "UGL"
     ],
+    "agreement_date": "2023-12-19",
     "sources": [
       {
         "document_id": "cnel-g011-196244",
@@ -5455,7 +5456,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
-    "source_hash": "bdca97cc413e2eae0fba74854273485591ceade5c224c902fec304de9defc3ab",
+    "source_hash": "ddda1b740077a61fd0a4018e01f6609a216e7fcdcf77f891cef40edeb20faf8a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

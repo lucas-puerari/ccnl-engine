@@ -16,6 +16,7 @@
       "FISTel CISL",
       "UILCOM UIL"
     ],
+    "agreement_date": "2025-01-23",
     "sources": [
       {
         "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
@@ -3229,7 +3230,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
-    "source_hash": "81d11b2f39b730a814aa19406908d1ac8ece0b29e9a882e1f458c0764462e56b",
+    "source_hash": "7d7c16245be6c04781ebe8b718a9086cab2a582b2beaefcdda6e0e4b435ccdbb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

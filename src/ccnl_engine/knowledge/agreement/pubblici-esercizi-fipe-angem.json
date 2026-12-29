@@ -20,6 +20,7 @@
       "FISASCAT-CISL",
       "UILTuCS"
     ],
+    "agreement_date": "2024-06-05",
     "sources": [
       {
         "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
@@ -7436,7 +7437,7 @@
     "effective_from": "2024-06-01",
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
-    "source_hash": "23f8c7d319601fe75378c687faae4e65545310374733a8e2b3f17c425b0e764d",
+    "source_hash": "de245b57106f82502dd1f2d818fdfc4c9aaa44f2616232b772b150cbc30903e8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

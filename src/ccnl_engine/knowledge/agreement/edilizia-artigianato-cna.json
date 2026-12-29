@@ -52,6 +52,7 @@
       "Filca-CISL",
       "Fillea-CGIL"
     ],
+    "agreement_date": "2025-05-20",
     "extraction": {
       "method": "ai",
       "model": "claude-sonnet-4-6",
@@ -6629,7 +6630,7 @@
     "effective_from": "2025-05-01",
     "effective_until": "2028-09-30",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
-    "source_hash": "0762469b32e0bb1677699018956fba75e5dff624bc3c6d764057774b42523d9a",
+    "source_hash": "a2966c6c0084c2c30b87e1746c5637a84791780656ff7bc8bdc6ebbce34d6ecd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -6,7 +6,7 @@
 | **Settore** | istruzione privata |
 | **Famiglia** | `istruzione-formazione` |
 | **Settore fiscale** | `terziario` |
-| **Ultimo rinnovo** | 2024-07-03 |
+| **Ultimo rinnovo** | 2026-05-19 |
 | **Lavoratori** | 35.484 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
@@ -49,7 +49,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 
 | | |
 |---|---|
-| **Ultimo rinnovo** | 2024-07-03 |
+| **Ultimo rinnovo** | 2026-05-19 |
 | **Ultimo controllo** | 2026-12-23 |
 | **Ultimo aumento noto** | 2027-12-01 |
 

@@ -3,7 +3,7 @@
 | Lavoratori | 21.147 |
 |---|---|
 | **Codice CNEL** | G029 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 8 aprile 2025 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 96 su 96 |
 | **Ultimo controllo** | 26 dicembre 2026 |

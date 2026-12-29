@@ -6,7 +6,7 @@
 | **Settore** | metalmeccanico |
 | **Famiglia** | `metalmeccanica` |
 | **Settore fiscale** | `industria` |
-| **Ultimo rinnovo** | 2025-10-28 |
+| **Ultimo rinnovo** | 2026-08-06 |
 | **Lavoratori** | 34.141 |
 | **Versione delle regole** | `2025.1` |
 | **Verifica** | 📝 Bozza |
@@ -48,7 +48,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 
 | | |
 |---|---|
-| **Ultimo rinnovo** | 2025-10-28 |
+| **Ultimo rinnovo** | 2026-08-06 |
 | **Ultimo controllo** | 2026-12-23 |
 | **Ultimo aumento noto** | 2028-06-01 |
 

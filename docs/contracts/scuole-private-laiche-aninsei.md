@@ -6,7 +6,7 @@
 | Lavoratori | 63.999 |
 |---|---|
 | **Codice CNEL** | T231 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 15 giugno 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 24 su 128 |
 | **Ultimo controllo** | 23 dicembre 2026 |

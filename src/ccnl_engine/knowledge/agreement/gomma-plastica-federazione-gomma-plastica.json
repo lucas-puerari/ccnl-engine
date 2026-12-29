@@ -17,6 +17,7 @@
       "FEMCA-CISL",
       "UILTEC-UIL"
     ],
+    "agreement_date": "2025-12-10",
     "sources": [
       {
         "document_id": "cnel-b371-138012",
@@ -8217,7 +8218,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "f7db9b69315a779c3332b8904cf7af889e9d2d6730bc22a282baa2d5b8e9fcf2",
+    "source_hash": "2103ecd9f46b1bb5da48615d8bd4aca66e6111f9bb5240a37e643c5482c18a2d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

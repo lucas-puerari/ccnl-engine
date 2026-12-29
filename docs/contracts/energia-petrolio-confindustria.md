@@ -6,7 +6,7 @@
 | Lavoratori | 36.172 |
 |---|---|
 | **Codice CNEL** | B254 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 16 aprile 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 3 su 69 |
 | **Ultimo controllo** | 23 dicembre 2026 |

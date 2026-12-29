@@ -6,7 +6,7 @@
 | **Settore** | terziario |
 | **Famiglia** | `commercio` |
 | **Settore fiscale** | `terziario` |
-| **Ultimo rinnovo** | 2025-09-29 |
+| **Ultimo rinnovo** | 2024-04-23 |
 | **Lavoratori** | 195.873 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 🤖 AI |
@@ -49,7 +49,7 @@ Semplificazioni documentate: 3. Funzioni mancanti: 0. Vedi le [note di questo co
 
 | | |
 |---|---|
-| **Ultimo rinnovo** | 2025-09-29 |
+| **Ultimo rinnovo** | 2024-04-23 |
 | **Ultimo controllo** | 2026-12-26 |
 | **Ultimo aumento noto** | 2027-02-01 |
 

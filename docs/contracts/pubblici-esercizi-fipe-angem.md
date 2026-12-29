@@ -3,7 +3,7 @@
 | Lavoratori | 592.364 |
 |---|---|
 | **Codice CNEL** | H05Y |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 5 giugno 2024 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 153 su 153 |
 | **Ultimo controllo** | 26 dicembre 2026 |

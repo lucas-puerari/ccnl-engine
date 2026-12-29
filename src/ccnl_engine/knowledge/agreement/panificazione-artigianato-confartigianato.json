@@ -20,6 +20,7 @@
       "FLAI-CGIL",
       "UILA-UIL"
     ],
+    "agreement_date": "2024-06-06",
     "sources": [
       {
         "document_id": "uila-eu-web-wp-content-uploads-2022-04-2024-06-06-ccnl-area-alimentazione-artigi",
@@ -2151,7 +2152,7 @@
     "effective_from": "1996-01-01",
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
-    "source_hash": "edc5cc5935cd4b3781bc3fa0c601b63c688399a0e41936f9067acd76fc55c9b0",
+    "source_hash": "0af3b17013ed7b74cd056883c797c7cb3bcb8786e4bfe75e5d361830afbe8774",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

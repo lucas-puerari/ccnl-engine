@@ -17,6 +17,7 @@
       "Fisascat-CISL",
       "Uiltucs-UIL"
     ],
+    "agreement_date": "2024-04-23",
     "sources": [
       {
         "document_id": "federdistribuzione-it-app-uploads-2026-04-testo-unico-ccnl-dmo-pdf",
@@ -5337,7 +5338,7 @@
     "effective_from": "2023-04-01",
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
-    "source_hash": "148ccfe4be621ccf8f304f264b0e1ecb83305b1595f66542a3b5a698743fc62a",
+    "source_hash": "9019060ddb80963ce7cbeb2e590f0027e807d839d943ebc5a2d9bd7aa02f9510",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

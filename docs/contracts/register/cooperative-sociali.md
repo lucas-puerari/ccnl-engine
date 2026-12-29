@@ -6,7 +6,7 @@
 | **Settore** | servizi socio-assistenziali |
 | **Famiglia** | `socio-sanitario` |
 | **Settore fiscale** | `terziario` |
-| **Ultimo rinnovo** | 2025-11-20 |
+| **Ultimo rinnovo** | 2024-01-26 |
 | **Lavoratori** | 370.134 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 🤖 AI |
@@ -51,7 +51,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 
 | | |
 |---|---|
-| **Ultimo rinnovo** | 2025-11-20 |
+| **Ultimo rinnovo** | 2024-01-26 |
 | **Ultimo controllo** | 2026-12-26 |
 | **Ultimo aumento noto** | 2025-10-01 |
 

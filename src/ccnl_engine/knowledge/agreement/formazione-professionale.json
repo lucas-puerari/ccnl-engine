@@ -22,6 +22,7 @@
       "SNALS-CONFSAL",
       "ANIEF"
     ],
+    "agreement_date": "2024-03-01",
     "sources": [
       {
         "document_id": "cislscuola-it-download-ccnl-formazione-professionale-2024-2027",
@@ -1150,7 +1151,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.cislscuola.it/download/ccnl-formazione-professionale-2024-2027/",
-    "source_hash": "5cc08128716cec64c517ca6bcf4ed3804c65b3042043de614b82afdf0ee934a5",
+    "source_hash": "1bc588b77e84d4a72eeed0c2f5f12e5e8e6f290030510b97374077ef09dcb276",
     "published_at": "2026-09-11",
     "source_type": "contracting_party"
   },

@@ -18,6 +18,7 @@
       "UIL Scuola RUA",
       "SNALS-CONFSAL"
     ],
+    "agreement_date": "2026-07-07",
     "sources": [
       {
         "document_id": "fism-net-wp-content-uploads-2026-06-28-05-25-ccnl-24-27-definitivo-con-firme-pdf",
@@ -6957,7 +6958,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
-    "source_hash": "af277baba21da0e9b9579f703ec696293b4d4f262e17ad9a085965a34336e7f2",
+    "source_hash": "391e19c1c9ad54447e4cec5e1de207a45fd190d959c7e758d76194cb14f2f2b0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

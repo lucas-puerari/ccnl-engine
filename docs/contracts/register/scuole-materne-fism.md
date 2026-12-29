@@ -6,7 +6,7 @@
 | **Settore** | istruzione privata cattolica per l'infanzia |
 | **Famiglia** | `istruzione-formazione` |
 | **Settore fiscale** | `terziario` |
-| **Ultimo rinnovo** | 2025-05-28 |
+| **Ultimo rinnovo** | 2026-07-07 |
 | **Lavoratori** | 39.233 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 🤖 AI |
@@ -50,7 +50,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 
 | | |
 |---|---|
-| **Ultimo rinnovo** | 2025-05-28 |
+| **Ultimo rinnovo** | 2026-07-07 |
 | **Ultimo controllo** | 2026-12-26 |
 | **Ultimo aumento noto** | 2027-09-01 |
 

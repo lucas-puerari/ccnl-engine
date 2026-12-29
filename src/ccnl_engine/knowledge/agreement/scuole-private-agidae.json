@@ -17,6 +17,7 @@
       "CISL-Scuola",
       "UIL-Scuola"
     ],
+    "agreement_date": "2026-05-19",
     "sources": [
       {
         "document_id": "terrazzini-it-wp-content-uploads-14bis-2024-pdf",
@@ -1756,7 +1757,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.terrazzini.it/wp-content/uploads/14bis-2024.pdf",
-    "source_hash": "e01c0707d9733800ca27e7fe4d261962905633a2ebd067fd02421fdb7521104d",
+    "source_hash": "56f5e264775fb25267e22cbc56f9f1e0aa111ec57f3855f855c5317b020cb7ab",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
