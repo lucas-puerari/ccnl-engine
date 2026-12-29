@@ -2053,7 +2053,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_articles_45_47_text.py::test_stone_1995_frozen_amount_is_attested"
       ],
-      "remediation": "Art. 45 bis PDF p. 44: \"Ai lavoratori che al 1° ottobre 1995 avessero maturato, in seguito all'applicazione di qualsiasi normativa, importi a titolo di aumenti periodici di anzianità, tali cifre verranno congelate \"ad personam\" e concorreranno al raggiungimento dell'importo massimo previsto dal c.c.n.l. per il livello nel quale sono inquadrati.\" The employer attests three frozen increments worth EUR 40 in SeniorityFact.earned; two subsequent increments at EUR 7.75 and EUR 12.75 yield EUR 60.50 monthly, within the five-increment ceiling."
+      "remediation": "Art. 45 bis PDF p. 44: \"Ai lavoratori che al 1° ottobre 1995 avessero maturato, in seguito all'applicazione di qualsiasi normativa, importi a titolo di aumenti periodici di anzianità, tali cifre verranno congelate \"ad personam\" e concorreranno al raggiungimento dell'importo massimo previsto dal c.c.n.l. per il livello nel quale sono inquadrati.\" The employer attests three frozen increments worth EUR 40 in SeniorityFact.earned; one more completed in December 2025 at EUR 12.75 yields EUR 52.75 monthly, within the five-increment ceiling."
     },
     {
       "id": "seniority_stone_level_five_post_2025",
@@ -2167,13 +2167,14 @@
         "section": "Art. 45"
       },
       "discriminant": "wood_next_month",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.seniority_increments.pay_after_completion_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_articles_45_47_text.py::test_biennium_begins_to_pay_in_following_month"
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_articles_45_47_text.py::test_biennium_begins_to_pay_in_following_month[ends-in-december]",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_articles_45_47_text.py::test_biennium_begins_to_pay_in_following_month[ends-in-january]"
       ],
-      "remediation": "Art. 45 PDF p. 42: \"Gli aumenti periodici decorreranno dal primo mese immediatamente successivo a quello in cui si compie il biennio di anzianità.\" A January 2026 biennium pays EUR 0 in January instead of EUR 14.30, and EUR 14.30 from February; the same effective date applies to stone under art. 45 bis."
+      "remediation": "Art. 45 PDF p. 42: \"Gli aumenti periodici decorreranno dal primo mese immediatamente successivo a quello in cui si compie il biennio di anzianità.\" Hired on 1 January 2024, the two years end on 31 December 2025 and wood D has EUR 14.30 from January 2026; hired on 15 January 2024, they end in January 2026 and the step starts in February. The same date applies to stone under art. 45 bis."
     },
     {
       "id": "seniority_wood_office_1980",
@@ -3355,7 +3356,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_wood_stone_transfer_perimeter_text.py::test_office_fine_uses_three_hours_of_normal_pay"
       ],
-      "remediation": "2014 signed CCNL Art. 85(c) PDF p. 68: \"c) multa non superiore all'importo di tre ore di retribuzione;\" A proposed EUR 50 office fine takes only three normal hourly wages, EUR 28.59 at D, rather than three hours of base salary EUR 28.27 under the manual-worker clause."
+      "remediation": "2014 signed CCNL Art. 85(c) PDF p. 68: \"c) multa non superiore all'importo di tre ore di retribuzione;\" A proposed EUR 50 office fine takes only three normal hourly wages, EUR 28.84 at D, rather than three hours of base salary EUR 28.27 under the manual-worker clause."
     },
     {
       "id": "wood_office_transfer_notice_seniority",

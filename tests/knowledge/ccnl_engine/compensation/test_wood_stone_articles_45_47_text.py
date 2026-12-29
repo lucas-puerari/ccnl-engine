@@ -40,11 +40,22 @@ def test_f_level_excludes_periodic_increases() -> None:
     assert amounts(result, "seniority_") == []
 
 
-def test_biennium_begins_to_pay_in_following_month() -> None:
-    """Art. 45 p. 42: January completion pays EUR 0 then EUR 14.30."""
+@pytest.mark.parametrize(
+    ("hired", "january"),
+    [(date(2024, 1, 1), [Decimal("14.30")]), (date(2024, 1, 15), [])],
+    ids=["ends-in-december", "ends-in-january"],
+)
+def test_biennium_begins_to_pay_in_following_month(
+    hired: date, january: list[Decimal]
+) -> None:
+    """Art. 45 p. 42: from the month after the one the two years end in.
+
+    Hired on 1 January 2024 they end on 31 December 2025, on 15 January on
+    14 January 2026: both have EUR 14.30 in February, only the first in January.
+    """
 
     def step(month: int) -> list[Decimal]:
-        """Return the monthly seniority pay for the same January hire.
+        """Return the monthly seniority pay of the worker.
 
         Returns:
             The euro seniority items.
@@ -55,11 +66,11 @@ def test_biennium_begins_to_pay_in_following_month() -> None:
             level_code="D",
             employer=_WOOD,
             category=WorkerCategory.OPERAIO,
-            employment_period=EmploymentPeriod(date(2024, 1, 1)),
+            employment_period=EmploymentPeriod(hired),
         )
         return amounts(result, "seniority_")
 
-    assert step(1) == []
+    assert step(1) == january
     assert step(2) == [Decimal("14.30")]
 
 
@@ -117,7 +128,11 @@ def test_promotion_reprices_stone_steps() -> None:
 
 
 def test_stone_1995_frozen_amount_is_attested() -> None:
-    """Art. 45 bis p. 44: EUR 40 frozen plus EUR 7.75 and EUR 12.75."""
+    """Art. 45 bis p. 44: EUR 40 of three frozen steps plus a new one of 12.75.
+
+    The three steps cover the 72 months of 1 January 2024; the fourth two
+    years end on 31 December 2025.
+    """
     result = commercio_run(
         ccnl_id=_ID,
         level_code="5",
@@ -130,7 +145,7 @@ def test_stone_1995_frozen_amount_is_attested() -> None:
             earned=EarnedIncrements(3, Decimal(40)),
         ),
     )
-    assert amounts(result, "seniority_") == [Decimal("60.50")]
+    assert amounts(result, "seniority_") == [Decimal("52.75")]
 
 
 def test_justified_absence_preserves_christmas_accrual() -> None:

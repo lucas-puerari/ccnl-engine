@@ -3094,6 +3094,27 @@
           "All seven artisan stone, eight PMI wood and seven PMI stone second-tranche final minima were already dated correctly; the census and survey now identify the later signed tables and all grades.",
           "Artisan stone level 6 prints an increase of EUR 47.10 although EUR 1,553.78 plus EUR 47.70 equals the printed final minimum of EUR 1,601.48; the stored final minimum is correct."
         ]
+      },
+      {
+        "id": "2026-12-29-ai-wood-stone-increment-start",
+        "date": "2026-12-29",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2014 signed CCNL art. 45 p. 42 and art. 45 bis p. 44, start of the periodic increments.",
+        "checked": [
+          "census.seniority_wood_next_month"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/cannata/LAPIDEI/2014_CcnlLegnoLapideiArtigiani.pdf",
+            "sha256": "d5b66672860a63bf6e51adacccf6030ea09ddabaa88fc036f08bbb3bfcbbd6ef"
+          }
+        ],
+        "findings": [
+          "Who is hired on 1 January 2024 completes the two years on 31 December 2025: the month after is January 2026. The entry 2026-12-28-ai-wood-stone-seniority-christmas deferred the step to February, EUR 14.30 less at wood level D; its rule pay_after_completion_month is removed."
+        ]
       }
     ]
   },
@@ -3611,8 +3632,7 @@
             "review_id": "2026-12-27-ai-wood-stone-seniority-age-promotion-max"
           }
         }
-      },
-      "pay_after_completion_month": true
+      }
     },
     "accrual_rule": {
       "min_days": 15,
@@ -10399,7 +10419,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "47d4df4ed181ab608d16f09d82432a555b2d91ee8bae428caf790c1f102ab44c",
+    "source_hash": "846ff3d0fe39b48b7494789cf17f5a237df665c314598699b189fa92cc6a839e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

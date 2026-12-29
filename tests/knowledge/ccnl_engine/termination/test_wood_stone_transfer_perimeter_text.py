@@ -136,7 +136,10 @@ def test_damage_instalments_use_normal_pay_and_settle_at_exit(
 
 
 def test_office_fine_uses_three_hours_of_normal_pay() -> None:
-    """The office cap includes normal pay, unlike the manual base-only cap."""
+    """The office cap includes normal pay, unlike the manual base-only cap.
+
+    28.27 of the base and 3 hours of the three steps in force in January.
+    """
     result = commercio_run(
         DisciplinaryFineEvent(date(2026, 1, 15), Decimal(50)),
         month=1,
@@ -146,4 +149,4 @@ def test_office_fine_uses_three_hours_of_normal_pay() -> None:
         category=WorkerCategory.IMPIEGATO,
         employment_period=EmploymentPeriod(date(2020, 1, 1)),
     )
-    assert amounts(result, "disciplinary_fine") == [Decimal("28.59")]
+    assert amounts(result, "disciplinary_fine") == [Decimal("28.84")]

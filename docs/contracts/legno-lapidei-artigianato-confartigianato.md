@@ -181,6 +181,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | claude-opus-5-6 (ai) | corrected |
 
 ??? note "Review 2026-10-18: claude-opus-5-5"
     **Scope:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
@@ -872,6 +873,11 @@ Derived from the capability registry. The scenario features and the ones outside
 
     - All seven artisan stone, eight PMI wood and seven PMI stone second-tranche final minima were already dated correctly; the census and survey now identify the later signed tables and all grades.
     - Artisan stone level 6 prints an increase of EUR 47.10 although EUR 1,553.78 plus EUR 47.70 equals the printed final minimum of EUR 1,601.48; the stored final minimum is correct.
+
+??? note "Review 2026-12-29: claude-opus-5-6"
+    **Scope:** 2014 signed CCNL art. 45 p. 42 and art. 45 bis p. 44, start of the periodic increments.
+
+    - Who is hired on 1 January 2024 completes the two years on 31 December 2025: the month after is January 2026. The entry 2026-12-28-ai-wood-stone-seniority-christmas deferred the step to February, EUR 14.30 less at wood level D; its rule pay_after_completion_month is removed.
 
 ## Salary table
 

@@ -128,12 +128,8 @@ def _resolve_chain(
         component rounded, and optional apprenticeship scaling.
 
     """
-    rules = ccnl.parameters.seniority_increments
-    at_change = months_before_change(rules.cadence_change, seniority)
-    payable_months = (
-        (None if seniority_months is None else max(0, seniority_months - 1))
-        if rules.pay_after_completion_month
-        else seniority_months
+    at_change = months_before_change(
+        ccnl.parameters.seniority_increments.cadence_change, seniority
     )
     if isinstance(contract_type, Apprentice):
         contract_type = dual_cohort(ccnl, level, contract_type, hired_on)
@@ -156,9 +152,7 @@ def _resolve_chain(
             as_of,
             seniority_months=seniority_months,
             increment_months=(
-                payable_months
-                if increment_months is None
-                else max(0, increment_months - int(rules.pay_after_completion_month))
+                seniority_months if increment_months is None else increment_months
             ),
             roles=roles,
             worker_category=worker_category,
@@ -176,7 +170,7 @@ def _resolve_chain(
         if (
             seniority is not None
             and seniority.earned is not None
-            and payable_months is not None
+            and seniority_months is not None
             and eligible_for_seniority
         ):
             with rule_scope(feature="seniority"):
@@ -184,8 +178,8 @@ def _resolve_chain(
                     ccnl.parameters.seniority_increments,
                     level.code,
                     seniority.earned,
-                    max(0, seniority.months - int(rules.pay_after_completion_month)),
-                    payable_months,
+                    seniority.months,
+                    seniority_months,
                     as_of,
                     worker_category=worker_category,
                     roles=roles,
@@ -195,7 +189,7 @@ def _resolve_chain(
         elif (
             seniority is not None
             and seniority.promotion is not None
-            and payable_months is not None
+            and seniority_months is not None
             and _reprices_on_promotion(ccnl, worker_category)
             and eligible_for_seniority
         ):
@@ -205,7 +199,7 @@ def _resolve_chain(
                     level.code,
                     seniority.promotion,
                     seniority,
-                    payable_months,
+                    seniority_months,
                     as_of,
                     worker_category=worker_category,
                     roles=roles,
