@@ -182,9 +182,21 @@ class SickPayRules:
         base_treatment = self._treatment(episode, history)
 
         def with_episode_length(index: int, day: date) -> CcnlDay:
-            return full_from_first_day(
+            treated = full_from_first_day(
                 self.ccnl, episode, index, base_treatment(index, day)
             )
+            if (
+                self.ccnl.service_cause_full_pay
+                and episode.service_cause is True
+                and not treated.beyond_comporto
+            ):
+                return replace(
+                    treated,
+                    rate=Decimal(1),
+                    carenza_rate=Decimal(1),
+                    uncovered_only=False,
+                )
+            return treated
 
         length = (episode.ended_on - episode.started_on).days
         unpaid_from = _unpaid_carenza_from(self.ccnl, length)

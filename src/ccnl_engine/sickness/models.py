@@ -180,6 +180,7 @@ class SicknessEpisode:
     has_dependants: bool | None = None
     convalescence: tuple[tuple[date, date], ...] | None = None
     serious_illness: bool | None = None
+    service_cause: bool | None = None
     serious_illness_kind: SeriousIllnessKind | None = None
     intensive_support_disability_illness: bool | None = None
     excluded_comporto_days: tuple[date, ...] | None = None

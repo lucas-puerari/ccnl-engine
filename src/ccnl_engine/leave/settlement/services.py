@@ -209,7 +209,64 @@ def _paid_with_hours(
     return terms.leave.with_hours and not any(residuals.values())
 
 
+def _cashout_not_declared(
+    account: LeaveAccount,
+    terms: SettlementTerms,
+    inputs: dict[str, Decimal | str],
+) -> LeaveSettlement | None:
+    """Leave a conditionally payable residual untouched without eligibility.
+
+    Returns:
+        The zero-payment settlement and article notice, or ``None`` when the
+        rule does not require the fact or the caller declared eligibility.
+    """
+    rules = terms.leave.rules
+    basis = None if rules is None else rules.termination
+    if (
+        terms.deadline is not None
+        or basis is None
+        or not basis.requires_cashout_eligibility
+        or terms.leave_cashout_eligible is True
+    ):
+        return None
+    provenance = basis.provenance
+    location = None if provenance is None else provenance.location
+    section = "termination clause" if location is None else location.section
+    notice = CalculationIssue(
+        code="leave_cashout_eligibility_not_declared",
+        capability="termination_residual_leave",
+        message=(
+            f"{section}: unspent leave is payable only on a qualifying "
+            "termination; declare EmploymentPeriod.leave_cashout_eligible "
+            "when service needs or an impossibility not attributable to the "
+            "worker prevented its use"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        source=location,
+        cause=IssueCause.CONDITION,
+        blocks=False,
+    )
+    nil = _decision(
+        terms, CalculationStatus.PROVISIONAL, "leave_cashout_ineligible", inputs, _ZERO
+    )
+    return LeaveSettlement(account=account, decision=nil, issues=(notice,))
+
+
 def settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettlement:
+    """Settle a termination only after any required eligibility is declared.
+
+    Returns:
+        The cashout, or a zero-payment settlement with the article notice.
+    """
+    residuals = _residuals(account)
+    inputs: dict[str, Decimal | str] = {
+        f"{bucket}_residual": value / _TWELVE for bucket, value in residuals.items()
+    }
+    conditional = _cashout_not_declared(account, terms, inputs)
+    return conditional if conditional is not None else _settle_leave(account, terms)
+
+
+def _settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettlement:
     """Pay the residual leave of ``account`` on the run that closes the employment.
 
     Returns:
@@ -221,31 +278,6 @@ def settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettleme
     inputs: dict[str, Decimal | str] = {
         f"{bucket}_residual": value / _TWELVE for bucket, value in residuals.items()
     }
-    basis = None if rules is None else rules.termination
-    if (
-        terms.deadline is None
-        and basis is not None
-        and basis.requires_cashout_eligibility
-        and terms.leave_cashout_eligible is not True
-    ):
-        notice = CalculationIssue(
-            code="leave_cashout_eligibility_not_declared",
-            capability="termination_residual_leave",
-            message=(
-                "Art. 38 and Joint Declaration 2 (school 2019-2021, p. 59): "
-                "unspent leave is payable only when service needs or an "
-                "impossibility not attributable to the worker prevented its use; "
-                "declare EmploymentPeriod.leave_cashout_eligible to pay it"
-            ),
-            status=CalculationStatus.PROVISIONAL,
-            source=None if basis.provenance is None else basis.provenance.location,
-            cause=IssueCause.CONDITION,
-            blocks=False,
-        )
-        nil = _decision(
-            terms, CalculationStatus.PROVISIONAL, "leave_cashout_ineligible", inputs, _ZERO
-        )
-        return LeaveSettlement(account=account, decision=nil, issues=(notice,))
     if _paid_with_hours(terms, residuals):
         code = "leave_paid_with_hours"
         nil = _decision(terms, CalculationStatus.FINAL, code, inputs, _ZERO)

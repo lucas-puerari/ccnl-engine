@@ -133,7 +133,7 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_istruzione_school_cashout_text.py"
+        "tests/knowledge/ccnl_engine/leave/test_istruzione_school_cashout_text.py::test_eligible_short_term_or_probation_exit[True-False]"
       ]
     },
     {
@@ -183,7 +183,7 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_istruzione_school_cashout_text.py"
+        "tests/knowledge/ccnl_engine/leave/test_istruzione_school_cashout_text.py::test_eligible_short_term_or_probation_exit[False-True]"
       ]
     },
     {
@@ -248,7 +248,7 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_istruzione_school_cashout_text.py"
+        "tests/knowledge/ccnl_engine/leave/test_istruzione_school_cashout_text.py::test_declared_non_attributable_impossibility_pays"
       ]
     },
     {
@@ -902,7 +902,7 @@
       "calculation": "bonus_lump_sum",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_ata_una_tantum_text.py"
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_ata_una_tantum_text.py::test_eligible_ata_and_half_time"
       ]
     },
     {
@@ -2528,9 +2528,10 @@
       "discriminant": "service_cause",
       "rule": "ccnl/istruzione-ricerca-aran:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 20 c. 2 p. 31: EUR 757.30/month at stake after ordinary 12-month pay; no service-caused sickness flag or full-pay band."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_istruzione_service_cause_text.py::test_service_cause_versus_ordinary"
+      ]
     },
     {
       "id": "sunday_holiday_educational_shift",

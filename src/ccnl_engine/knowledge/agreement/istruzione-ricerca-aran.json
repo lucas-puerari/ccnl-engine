@@ -13383,7 +13383,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "3f8fb95d3701e21690ccadf2ab41546b089e2281c7ac9c10f22b9d03f267b97a",
+    "source_hash": "99baf16532461cb65a4e89fa7e1834c99c387be36588187fa469b0814ebb2fd8",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -14459,7 +14459,25 @@
           "day_from": 1,
           "integration_rate": "1"
         }
-      ]
+      ],
+      "service_cause_full_pay": true,
+      "service_cause_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-scuola-2006-2009-aran",
+            "title": "CCNL Comparto Scuola 2006-2009, 29 novembre 2007",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
+            "published_on": "2007-11-29",
+            "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
+          },
+          "page": "31",
+          "section": "Art. 20 c. 2",
+          "quote": "se l’assenza è dovuta a malattia riconosciuta dipendente da causa di servizio, al lavoratore spetta l’intera retribuzione per tutto il periodo di conservazione del posto di cui all’art. 17, commi 1, 2 e 3."
+        },
+        "transformation": "The caller states the recognized service cause on the episode; pay each sick day at 100% within the ordinary comporto, without extending job protection."
+      }
     },
     "parental_hourly": {
       "day_hours": "6",
@@ -14865,6 +14883,24 @@
             "effective_from": "2007-11-29"
           },
           "note": "Annual and June school appointments: first 30 days full, next 60 days half, up to 270 days job retention without further pay. Short appointments: 30 days at half pay within the contract. The caller states the actual type of school appointment as a role."
+        },
+        "service_cause_full_pay": true,
+        "service_cause_provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-scuola-2006-2009-aran",
+              "title": "CCNL Comparto Scuola 2006-2009, 29 novembre 2007",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
+              "published_on": "2007-11-29",
+              "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
+            },
+            "page": "31",
+            "section": "Art. 20 c. 2",
+            "quote": "se l’assenza è dovuta a malattia riconosciuta dipendente da causa di servizio, al lavoratore spetta l’intera retribuzione per tutto il periodo di conservazione del posto di cui all’art. 17, commi 1, 2 e 3."
+          },
+          "transformation": "The caller states the recognized service cause on the episode; pay each sick day at 100% within the ordinary comporto, without extending job protection."
         }
       },
       "school_short_appointment": {
@@ -14903,6 +14939,24 @@
             "effective_from": "2007-11-29"
           },
           "note": "Annual and June school appointments: first 30 days full, next 60 days half, up to 270 days job retention without further pay. Short appointments: 30 days at half pay within the contract. The caller states the actual type of school appointment as a role."
+        },
+        "service_cause_full_pay": true,
+        "service_cause_provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-scuola-2006-2009-aran",
+              "title": "CCNL Comparto Scuola 2006-2009, 29 novembre 2007",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
+              "published_on": "2007-11-29",
+              "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
+            },
+            "page": "31",
+            "section": "Art. 20 c. 2",
+            "quote": "se l’assenza è dovuta a malattia riconosciuta dipendente da causa di servizio, al lavoratore spetta l’intera retribuzione per tutto il periodo di conservazione del posto di cui all’art. 17, commi 1, 2 e 3."
+          },
+          "transformation": "The caller states the recognized service cause on the episode; pay each sick day at 100% within the ordinary comporto, without extending job protection."
         }
       }
     },

@@ -158,7 +158,11 @@ class EmploymentPeriod:
         )
 
     def _check_flags(self) -> None:
-        for name in ("permanent_incapacity", "recover_excess_ferie", "leave_cashout_eligible"):
+        for name in (
+            "permanent_incapacity",
+            "recover_excess_ferie",
+            "leave_cashout_eligible",
+        ):
             if getattr(self, name) is not None:
                 path = f"EmploymentPeriod.{name}"
                 require_bool(getattr(self, name), path, feature=FEATURE)

@@ -24,14 +24,15 @@ from ccnl_engine.inputs import (
     Permanent,
     SeniorityFact,
     SenioritySource,
-    WorkerCategory,
     WeeklyHours,
+    WorkerCategory,
 )
+from ccnl_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("istruzione-ricerca-aran")
 
 
-def _run(roles: frozenset[str] | None, hours: Decimal | None = None):
+def _run(roles: frozenset[str] | None, hours: Decimal | None = None) -> PeriodResult:
     hired = date(2025, 9, 1)
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -48,7 +49,7 @@ def _run(roles: frozenset[str] | None, hours: Decimal | None = None):
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
                 weekly_hours=WeeklyHours(hours) if hours is not None else None,
-                full_time_weekly_hours=WeeklyHours(Decimal(36)), 
+                full_time_weekly_hours=WeeklyHours(Decimal(36)),
             ),
             employer=EmployerProfile(
                 headcount=Headcount(20), legacy_section_applicable=False
@@ -57,10 +58,13 @@ def _run(roles: frozenset[str] | None, hours: Decimal | None = None):
     )
 
 
-def _amount(result) -> Decimal:
+def _amount(result: PeriodResult) -> Decimal:
     return sum(
-        (decision.amount or Decimal(0) for decision in result.decisions
-         if decision.reason_code == "contractual_una_tantum"),
+        (
+            decision.amount or Decimal(0)
+            for decision in result.decisions
+            if decision.reason_code == "contractual_una_tantum"
+        ),
         Decimal(0),
     )
 
@@ -68,7 +72,9 @@ def _amount(result) -> Decimal:
 def test_eligible_ata_and_half_time() -> None:
     """Art. 7 p. 5: EUR 110 full-time; EUR 110 x 18/36 = EUR 55."""
     role = frozenset({"ata_service_2025_26_eligible"})
-    assert _amount(_run(role)) == Decimal("110.00")
+    full = _run(role)
+    assert _amount(full) == Decimal("110.00")
+    assert not any(i.code == "una_tantum_hire_share_unstated" for i in full.issues)
     assert _amount(_run(role, Decimal(18))) == Decimal("55.00")
 
 

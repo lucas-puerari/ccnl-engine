@@ -59,7 +59,11 @@ def una_tantum_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
 
 
 def _role_issue(ctx: RunContext) -> CalculationIssue | None:
-    """Report a due installment requiring a past-service role not declared."""
+    """Report a due installment requiring a past-service role not declared.
+
+    Returns:
+        The missing-role notice, or ``None`` if none is due.
+    """
     request = ctx.request
     ccnl = ctx.contract.ccnl
     missing = {
@@ -177,7 +181,15 @@ def una_tantum_hire_issue(ctx: RunContext) -> CalculationIssue | None:
     """
     period = ctx.request.employment_period
     events, met = una_tantum_events(ctx.request, ctx.contract.ccnl, ctx.run_kind)
-    una = next((u for u in met if u.whole_in_service), None)
+    una = next(
+        (
+            u
+            for u in met
+            if u.whole_in_service
+            and any(i.required_role is None for i in u.installments)
+        ),
+        None,
+    )
     if una is None or period is None or not events:
         return None
     if period.started_on < una.covers_from:

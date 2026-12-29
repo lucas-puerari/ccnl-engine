@@ -151,7 +151,9 @@ def _settlement_terms(
         ),
         ferie_day_extra=ferie_day_extra(ctx),
         recover_excess=None if period is None else period.recover_excess_ferie,
-        leave_cashout_eligible=None if period is None else period.leave_cashout_eligible,
+        leave_cashout_eligible=None
+        if period is None
+        else period.leave_cashout_eligible,
         outside_tfr=outside_tfr(chains.closing)
         + shift_average_outside_tfr(ccnl, ctx.request),
     )

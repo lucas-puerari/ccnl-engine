@@ -113,6 +113,7 @@ def validate_episode(episode: SicknessEpisode) -> None:
     )
     for flag in (
         "serious_illness",
+        "service_cause",
         "intensive_support_disability_illness",
         "periodic_check",
         "has_dependants",
