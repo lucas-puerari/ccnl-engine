@@ -1189,7 +1189,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_textile_smi_suspension_rows_text.py::test_ordered_interruption_retains_full_pay[cotton_cylinder_printer-cotton_employer_interruption]"
-      ]
+      ],
+      "remediation": "Chapter VIII, cotton, pp. 171-172: a stop of work the employer orders outside CIG does not reduce the monthly pay: EUR 1,853.17 at level 3. The employer states the hours not worked as paid."
     },
     {
       "id": "paid_suspension_silk_finishing_superspecialists",
@@ -1205,7 +1206,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_textile_smi_suspension_rows_text.py::test_ordered_interruption_retains_full_pay[silk_finishing_superspecialist-silk_finishing_employer_interruption]"
-      ]
+      ],
+      "remediation": "Chapter VIII, silk finishing, p. 172: the superspecialist keeps the whole monthly pay in a stop ordered by the employer outside CIG: EUR 1,853.17 at level 3."
     },
     {
       "id": "paid_training_company_150_hours",
@@ -1497,7 +1499,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_photo_award_rows_text.py::test_photogravure_new_hire_progression[hired3-expected3]"
-      ]
+      ],
+      "remediation": "Chapter VIII, photogravure, p. 176: who is hired after 1 July 2004 without the award gets a share of the yearly table by months of service: nothing for six months, 20% from the 7th, 40% from the 13th, 60% from the 25th, 100% from the 31st. Months 19 to 24 are not printed: 40% goes on, declared reading. Level 2: EUR 863.88 a year, 71.99 a month at 100%."
     },
     {
       "id": "production_bonus_silk_finishing_legacy",
@@ -1702,7 +1705,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_last_rows_text.py::test_scheduled_night_absence"
-      ]
+      ],
+      "remediation": "Art. 44 B, p. 66: in paid absences for union leave, marriage, work injury, occupational illness, sickness and study the shift and night premiums are due for the hours already planned. The employer states those hours: eight night hours at level 3 are 1,853.17 / 173 x 8 x 44% = EUR 37.71."
     },
     {
       "id": "shift_work_premium_1_38",
@@ -2019,7 +2023,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::test_vertical_part_time_scales_both_comporto_and_window"
-      ]
+      ],
+      "remediation": "Art. 40 B, p. 61: in vertical part time both the job protection and the period it is counted in are reduced in proportion to the hours: at half hours 197 days in 454, whole days, instead of 394 in 909."
     },
     {
       "id": "sickness_probation_no_contractual_pay",
@@ -2104,7 +2109,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::test_missed_medical_check_ends_employer_sick_pay"
-      ]
+      ],
+      "remediation": "Art. 62 A, p. 78: who is not found at home for the medical check loses the pay of the employer from the day of the check to the end of the absence. Level 4, three days of illness, check missed on the second: EUR 74.58 instead of 223.73."
     },
     {
       "id": "sickness_worker_cig_full_suspension",
@@ -2137,7 +2143,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::test_worker_reduced_hours_cig_caps_only_reduced_hours"
-      ]
+      ],
+      "remediation": "Annex G, pp. 216-217: ill during CIG with reduced hours: the hours planned as work keep the ordinary sickness treatment, those in CIG are capped at the net CIG pay the employer states. Level 4, example of three waiting days: EUR 182.30."
     },
     {
       "id": "special_allowance_utilitari_volanti_10_22",
@@ -2227,7 +2234,8 @@
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_last_rows_text.py::test_transferred_holiday[8-retail_distribution-0]",
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_last_rows_text.py::test_transferred_holiday[8-abbigliamento-71.28]",
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_last_rows_text.py::test_november_fourth_has_no_separate_quota"
-      ]
+      ],
+      "remediation": "Art. 33 p. 50 and art. 91 p. 95: the 1/26 of 15 August (on a Saturday, a Sunday or in the leave) is inside the pay of the hours of working-time reduction and is not paid apart; abbigliamento, magliecalze, cappello, berretto, cappello di paglia, copertoni and tende keep it in August: EUR 71.28 at level 3. The same holds for 4 November in every sector. Sub-sector not stated: 15 August is paid."
     },
     {
       "id": "sunday_holiday_home_worker",
@@ -2379,7 +2387,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/pension_fund/test_textile_smi_home_pre_1993_rows_text.py::test_pre_1993_home_worker_ern_fund_and_substitute"
-      ]
+      ],
+      "remediation": "Annex A p. 201 and renewal pp. 25-26: home worker insured before 28 April 1993 and enrolled in the fund: worker 1.50% and employer 1.50% plus 0.24% of the national pay element of the tariff, and 2% of it goes to the fund in place of the TFR share. On EUR 800: 12.00, 13.92 and 16.00."
     },
     {
       "id": "supplementary_pension_life_insurance_point_two",
@@ -2622,7 +2631,8 @@
         "tests/knowledge/ccnl_engine/termination/test_textile_smi_death_text.py::test_fixed_term_keeps_ordinary_service",
         "tests/knowledge/ccnl_engine/termination/test_textile_smi_death_text.py::test_notice_boundary_is_five_year_anniversary",
         "tests/knowledge/ccnl_engine/termination/test_textile_smi_death_text.py::test_past_probation_receives_conventional_service"
-      ]
+      ],
+      "remediation": "Art. 79, p. 88: permanent worker past probation who dies before five years of service: for the spouse or the minor children living with and dependent on the worker the TFR and the notice are computed on five years. The employer states whether the recipient is one of them; not stated, the ordinary amounts are paid with a notice. Four missing years at level 3: EUR 7,138.14."
     },
     {
       "id": "termination_tfr_general",
@@ -2862,7 +2872,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_four_clauses_text.py::test_home_worker_union_leave_minimum"
-      ]
+      ],
+      "remediation": "Annex A p. 201 and art. 88 b p. 93: the home worker designated by a union has 16 hours a year paid on the national pay element and the piecework minimum of 4.13% of the qualified worker, read as level 3: 1,853.17 / 173 x 16 x 1.0413 = EUR 178.47. The employer states the hours as tariff minutes; the 22% of the home worker is added to them too."
     },
     {
       "id": "union_leave_previmoda_assembly_day",
@@ -3191,7 +3202,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_four_clauses_text.py::test_hunting_first_hire_level_two"
-      ]
+      ],
+      "remediation": "Chapter VII, hunting articles, p. 144: the first hire of level 2 is paid for 12 months by a note of the pay table that neither text prints. Declared reading: the pay of level 2 from the first day, EUR 1,760.02 in 2026, 290.34 more than level 1."
     },
     {
       "id": "worker_category_inkjet_training_3_to_12",
@@ -3461,7 +3473,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_four_clauses_text.py::test_photo_cad_transition"
-      ]
+      ],
+      "remediation": "Chapter VII, photogravure, p. 166: \"La permanenza in questo livello è di due anni\": level 2 becomes level 3, EUR 93.15 a month more in 2026. The table of the sector, p. 175, ends on 31 March 2024: the general table applies, declared reading."
     },
     {
       "id": "worker_category_photogravure_first_hire_12_month",
@@ -3477,7 +3490,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_four_clauses_text.py::test_photo_first_hire_transition"
-      ]
+      ],
+      "remediation": "Chapter VII, photogravure, p. 166: first hires stay at level 1 at most 12 months, then level 2, EUR 290.34 a month more in 2026. The table of the sector, p. 175, ends on 31 March 2024: the general table applies, declared reading."
     },
     {
       "id": "worker_category_professional_apprentice_levels",

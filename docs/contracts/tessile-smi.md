@@ -10,7 +10,7 @@
 | **Workers** | 157,917 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 📝 Draft |
-| **Clauses modelled** | 227 of 228 |
+| **Clauses modelled** | 228 of 228 |
 
 [← Contracts index](index.md)
 
@@ -259,6 +259,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-29 | gpt-6-sol (ai) | confirmed |
 | 2026-12-29 | gpt-6-sol (ai) | confirmed |
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
 | 2026-12-29 | gpt-6-sol (ai) | confirmed |
 | 2026-12-29 | gpt-6-sol (ai) | confirmed |
 | 2026-12-29 | gpt-6-sol (ai) | confirmed |
@@ -1340,6 +1341,11 @@ Derived from the capability registry. The scenario features and the ones outside
 
     - Art. 91, 2022 p. 95: first two weeks of CIG suspension, employer covers difference between INPS payment and normal holiday treatment at 100% of net normal pay. Holidays 25 April and 1 May remain eligible beyond week two. Employer knows actual net INPS payment and states gross equivalent; sample EUR 71.28 net target less EUR 20 net INPS means EUR 51.28 net difference, with illustrative employer-stated gross EUR 51.28, not an automatic gross-up.
 
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Art. 79 death indemnities, signed 2022 PDF p. 88, compared at 2026-12-29T05:42:00+01:00
+
+    - An indefinite worker past probation dying before five calendar years has TFR and notice computed at five conventional years, only for the surviving spouse or minor children already living with and dependent on the worker. Level 3 at EUR 1853.17 with 13 monthly payments adds EUR 7138.14 for four deemed years before any statutory deduction. Other recipients keep ordinary entitlement.
+
 ## Salary table
 
 Latest effective values per level (monthly gross, EUR).
@@ -1517,6 +1523,7 @@ Inspect the [result](../trust/reading-a-result.md#model-limitations) for applica
     Renewal p. 38: the OCR entitlement snapshot reads only "in forza alla data di mes:". NOT READ: exact date. Reporting in December for workers then in service is an operational reading, not a transcription. The caller must attest absence of unpaid leave.
     
     Art. 33 p. 50: if subsector is unstated, the August 15 quota is retained (EUR 71.28 at level 3 in August 2026); state the employer subsector to suppress it when the paid ROL hours absorb it. A continuous-cycle company arrangement or an employer-chosen substitute holiday requires an employer fact.
+    
 
 ## Raw data
 
