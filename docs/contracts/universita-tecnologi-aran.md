@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 27 su 104 |
+| **Clausole con risposta** | 37 su 104 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -27,14 +27,14 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 14 clausole, 3 calcolate"
+??? note "Paga base: 14 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assegno ad personam | Art. 7 c. 1 | non ancora calcolata |
     | Assegno ad personam | Art. 7 c. 2 | non ancora calcolata |
     | Minimo tabellare (6 clausole) | Tabella A | non ancora calcolata |
     | Retribuzione durante la sospensione | Art. 26 c. 1 | non cambia la busta paga |
-    | Retribuzione durante la sospensione | Art. 26 c. 2 | non ancora calcolata |
+    | Retribuzione durante la sospensione | Art. 26 c. 2 | calcolata |
     | Retribuzione durante la sospensione | Art. 27 c. 1 | calcolata |
     | Retribuzione durante la sospensione | Art. 27 c. 8 | calcolata |
     | Retribuzione durante la sospensione | Art. 27 cc. 7-9 | calcolata |
@@ -63,12 +63,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Orario di lavoro | Art. 3 c. 1 | calcolata |
-    | Orario di lavoro | Art. 3 c. 1 | non ancora calcolata |
+    | Orario di lavoro | Art. 3 c. 1 | non cambia la busta paga |
     | Orario di lavoro | Art. 3 c. 2 a | non cambia la busta paga |
-    | Orario di lavoro (2 clausole) | Art. 3 c. 2 b | non ancora calcolata |
+    | Orario di lavoro (2 clausole) | Art. 3 c. 2 b | non cambia la busta paga |
     | Orario di lavoro | Art. 3 c. 2 c | non cambia la busta paga |
     | Orario di lavoro | Art. 3 c. 3 | non cambia la busta paga |
-    | Riposo compensativo (2 clausole) | Art. 3 c. 2 b | non ancora calcolata |
+    | Riposo compensativo (2 clausole) | Art. 3 c. 2 b | non cambia la busta paga |
     | Straordinario | Art. 3 c. 2 d | non cambia la busta paga |
 
 ??? note "Ferie, permessi e congedi: 31 clausole, 4 calcolate"
@@ -76,7 +76,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Aspettativa non retribuita | Art. 103 c. 2 | calcolata |
     | Aspettativa non retribuita | Art. 33 | calcolata |
-    | Aspettativa non retribuita | Art. 38 c. 3 | non ancora calcolata |
+    | Aspettativa non retribuita | Art. 38 c. 3 | non cambia la busta paga |
     | Congedo per disintossicazione | Art. 40 c. 1 b | non ancora calcolata |
     | Ferie | Art. 109 c. 9 | non ancora calcolata |
     | Ferie | Art. 94 c. 9 | non ancora calcolata |
@@ -104,7 +104,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 98 cc. 1-4 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 15 | non cambia la busta paga |
     | Recupero dei permessi | Art. 100 c. 3 | calcolata |
-    | Trattenuta per assenze non retribuite | Art. 3 c. 5 | non ancora calcolata |
+    | Trattenuta per assenze non retribuite | Art. 3 c. 5 | non cambia la busta paga |
 
 ??? note "Malattia e infortunio: 9 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
@@ -151,14 +151,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenuta per sciopero | Art. 17 | calcolata |
     | Trattenute sindacali | Art. 83 cc. 1-4 | calcolata |
 
-??? note "Fine del rapporto e TFR: 11 clausole, 7 calcolate"
+??? note "Fine del rapporto e TFR: 11 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Arretrati per reintegro | Art. 28 c. 4 | non ancora calcolata |
+    | Arretrati per reintegro | Art. 28 c. 4 | calcolata |
     | Indennità di fine rapporto | Art. 1 c. 3 | non ancora calcolata |
     | Preavviso | Art. 35 c. 4 | calcolata |
     | Preavviso | Art. 42 c. 3 | calcolata |
-    | Preavviso | Art. 42 c. 3 | non ancora calcolata |
+    | Preavviso | Art. 42 c. 3 | non cambia la busta paga |
     | Preavviso | Art. 43 c. 2 | calcolata |
     | Preavviso | Art. 43 c. 3 | calcolata |
     | Preavviso (2 clausole) | Art. 43 c. 4 | calcolata |

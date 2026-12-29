@@ -44,6 +44,8 @@ def test_six_hours_deduct_one_daily_quota() -> None:
         item.amount for item in result.pay_items if item.kind == "absence_deduction"
     ] == [Decimal("95.94")]
     assert [
-        item.amount for item in result.pay_items if item.kind == "absence_integration_item"
+        item.amount
+        for item in result.pay_items
+        if item.kind == "absence_integration_item"
     ] == [Decimal("95.94")]
     assert result.period_gross - result.unpaid_absence_deduction == Decimal("2878.15")
