@@ -156,26 +156,26 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! note "vigilanza-privata-federdat-sf/level_f_transition_2026 · base_salary · impact yes · resolved"
+!!! note "vigilanza-privata-federdat-sf/level_f_transition_2026 · base_salary · effetto sugli importi: yes · resolved"
     LEVEL F: the 2023 table pays level F until June 2026; the 2026 renewal (from July 2026) drops it from the table (art. 156) and the classification, and gives E to the months 13-24 of D duties. From July 2026 a run at F asks the caller to restate the level: E for the first 24 months of D duties, D after them.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Remediation:** Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the F of the first 12 months of D duties is classified E from July 2026 (1188.57, 1207.14 from December 2026), the lowest level the 2026 table pays; the text prints no wage below E and keeps E as the step of months 13-24, so D for the first months would undo it. The level is stated by Employment.level_code; the F level ends on 30 June 2026 and a later run at F is rejected with the instruction to restate it.
+    **Come si risolve:** Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the F of the first 12 months of D duties is classified E from July 2026 (1188.57, 1207.14 from December 2026), the lowest level the 2026 table pays; the text prints no wage below E and keeps E as the step of months 13-24, so D for the first months would undo it. The level is stated by Employment.level_code; the F level ends on 30 June 2026 and a later run at F is rejected with the instruction to restate it.
 
-!!! note "vigilanza-privata-federdat-sf/ordinary_hours_premiums · overtime · impact yes · resolved"
+!!! note "vigilanza-privata-federdat-sf/ordinary_hours_premiums · overtime · effetto sugli importi: yes · resolved"
     ORDINARY HOURS (Art. 143): the premiums of 40% on ordinary Sunday and holiday work by day, 50% on Sunday and holiday work by night (SF_DOMENICA_NOTTURNO, SF_FESTIVO_NOTTURNO) and the indennità sesto giorno of 10% (SF_SESTO_GIORNO) are modelled as supplement bands.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Remediation:** Resolved (review of 2026-12-07). The 50% of ordinary Sunday work by night is the band SF_DOMENICA_NOTTURNO (HolidayWorkEvent kind night_sunday), the 10% of the sixth day the band SF_SESTO_GIORNO (kind saturday_sixth_day), both on the hourly quota of art. 142 (normale retribuzione over 173). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the sixth-day 10% is paid on each hour of the sixth day worked in the week and adds to the Sunday or holiday premium of the same hours.
+    **Come si risolve:** Resolved (review of 2026-12-07). The 50% of ordinary Sunday work by night is the band SF_DOMENICA_NOTTURNO (HolidayWorkEvent kind night_sunday), the 10% of the sixth day the band SF_SESTO_GIORNO (kind saturday_sixth_day), both on the hourly quota of art. 142 (normale retribuzione over 173). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the sixth-day 10% is paid on each hour of the sixth day worked in the week and adds to the Sunday or holiday premium of the same hours.
 
-!!! note "vigilanza-privata-federdat-sf/federdat_sf_fund_substitutes_fourteen · contractual_funds · impact yes · resolved"
+!!! note "vigilanza-privata-federdat-sf/federdat_sf_fund_substitutes_fourteen · contractual_funds · effetto sugli importi: yes · resolved"
     Arts. 21 and 64: the elements an employer owes when it does not pay EBILAV (25 EUR) or the health fund (15 EUR) are paid 'per 14 mensilità', while this section has 13 monthly payments (art. 158): the engine pays the fourteenth in twelfths on the regular runs.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Remediation:** Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the clause owes the elements on 14 payments whatever the monthly payments of the section, so each regular run pays a twelfth of the fourteenth on top (alternative_extra_payments 1: 25 x 13/12 = 27.08 and 15 x 13/12 = 16.25 a month, the full element on the tredicesima), which also accrues it in proportion to the months served.
+    **Come si risolve:** Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the clause owes the elements on 14 payments whatever the monthly payments of the section, so each regular run pays a twelfth of the fourteenth on top (alternative_extra_payments 1: 25 x 13/12 = 27.08 and 15 x 13/12 = 16.25 a month, the full element on the tredicesima), which also accrues it in proportion to the months served.
 
 ### Senza effetto sugli importi
 

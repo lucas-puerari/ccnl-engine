@@ -195,12 +195,12 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! note "funzioni-centrali-aran/ctps_rates_proxy · inps_employer · impact unknown · resolved"
+!!! note "funzioni-centrali-aran/ctps_rates_proxy · inps_employer · effetto sugli importi: unknown · resolved"
     aliquote INPS CTPS (ex-INPDAP) — dipendente 8,80%, datore 24,20% — da proxy kitech.it 2026; verificare circolare INPS annuale per valori esatti.
 
-    **Applies when:** `inps_employer` applies.
+    **Quando:** si applica `inps_employer`.
 
-    **Remediation:** Resolved: the CTPS rates of the bundle (employee 8.80%, employer 24.20%) are read from the INPS page 'I contributi dei dipendenti pubblici', table of the Gestione Dipendenti Pubblici, checked again on 2026-10-17 (contribution/2026/pubblica-amministrazione.json, inps.provenance, verified).
+    **Come si risolve:** Resolved: the CTPS rates of the bundle (employee 8.80%, employer 24.20%) are read from the INPS page 'I contributi dei dipendenti pubblici', table of the Gestione Dipendenti Pubblici, checked again on 2026-10-17 (contribution/2026/pubblica-amministrazione.json, inps.provenance, verified).
 
 ### Di tutto il motore
 

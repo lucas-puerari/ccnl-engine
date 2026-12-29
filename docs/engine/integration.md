@@ -1,14 +1,10 @@
-# Integrating the engine
+# Integrare il motore { #integrating-the-engine }
 
-Use these checks to integrate payroll calls and persist their inputs and state. For example, store `stored_closing_state(result)` to open the next run.
+Usa questi controlli per chiamare il motore dal tuo servizio e conservare dati e stato dei cedolini. Per aprire il cedolino successivo, salva `stored_closing_state(result)`.
 
-How to run ccnl-engine inside a service: one engine per process, what it
-reads and caches, how it rounds, what to persist, how to upgrade, and which
-personal data a persisted state can hold.
+## Un motore per processo { #one-engine-per-process }
 
-## One engine per process
-
-Create the engine once and reuse it for every calculation:
+Crea un motore e riusalo per tutti i calcoli:
 
 ```python
 from ccnl_engine import PayrollEngine
@@ -16,162 +12,64 @@ from ccnl_engine import PayrollEngine
 ENGINE = PayrollEngine.bundled()  # or PayrollEngine(repository=..., mode=...)
 ```
 
-The engine holds no state between calls: the state of a worker travels in
-the request (`opening_state`) and in the result (`closing_state`). Every
-calculation runs in its own decimal context (28 digits, the context is
-local to the call and to the thread), so calls from several threads do not
-interfere. The totals a result derives when read (`annual_net`, `paid_gross`,
-`remittance_summary()` and the others) and `result_to_json()` run in the same
-context, so the caller's `decimal.getcontext()` changes no cent. The knowledge bundle is read lazily, parsed and checked against
-its manifest hash once per process, and kept in process-wide caches of
-frozen models that no call mutates.
+Il motore non conserva lo stato tra chiamate: lo stato del lavoratore passa da `opening_state` a `closing_state`. Ogni calcolo usa un contesto decimale locale alla chiamata e al thread, con 28 cifre; più thread non interferiscono. Anche i totali calcolati alla lettura (`annual_net`, `paid_gross`, `remittance_summary()` e altri) e `result_to_json()` usano quel contesto: `decimal.getcontext()` del chiamante non cambia i centesimi. Il bundle è letto al bisogno, analizzato e verificato una volta per processo con l'hash del manifest. Le cache condivise contengono modelli immutabili.
 
-## Facts a scenario needs
+## Dati necessari per un caso { #facts-a-scenario-needs }
 
-`engine.required_facts(request)` computes the run of a `PeriodInput` and
-returns the facts it needs and was not given (`RequiredFact`): the public
-field, the fact, the capability it feeds, how the engine honours it, the
-consequence of leaving it out and, for an enumeration, the values to ask
-for. A fact is `missing` when a blocker of the run names it, and `assumed`
-when the run took the field's default for a fact the engine does not yet
-report on a capability it decided. Ask the caller for an `assumed` fact
-when it may apply rather than deducing it. The JSON shape of a request is
-checked apart, by `validate_request_json`.
+`engine.required_facts(request)` calcola il cedolino di un `PeriodInput` e restituisce i dati necessari ma non forniti (`RequiredFact`): campo pubblico, fatto, funzione interessata, trattamento del dato, conseguenza dell'assenza e valori possibili per un'enumerazione. Un dato è `missing` se un blocco lo nomina; è `assumed` se il motore usa il default di un campo senza segnalare ancora il fatto per la funzione decisa. Chiedi al chiamante un dato `assumed` quando può servire, senza dedurlo. Per la struttura JSON della richiesta usa `validate_request_json`.
 
-The following defaults can leave relevant facts assumed. Ask for them
-when the listed conditions apply:
-
-| Field | What the default assumes | Ask when |
+| Campo | Default | Quando chiedere il dato |
 |---|---|---|
-| `Employment.employment_period` | a full month and full ratei | the employment starts or ends in the year |
-| `Employment.weekly_hours` | full time | part time, unless the days of `WorkPattern` state it |
-| `Employment.qualifying_shifts`, `Employment.weekly_shifts` | no rotation of 15 or more shifts | a CCNL grants PAR hours by rotation (Federmeccanica art. 5) |
-| `Employment.legacy_pay_element` | the hire date decides | the recognised seniority alone reaches back to a day by which the CCNL left an element to who was in service (Chimica affini PMI art. 22, before 6 February 1987) |
-| `SeniorityFact.birth_date` | an adult hire | a CCNL counts increments from an age |
-| `EmploymentPeriod.uninterrupted_service_started_on` | service uninterrupted since the hire | a conventional seniority or a break |
-| `SeniorityFact.career_months` | the service months | a career-gated allowance or loyalty award |
-| `EmployerProfile.patron_saint_day` | no local holiday | sickness or leave across the patron saint's day, and a CCNL that pays it on a Sunday (the run then gives a notice) |
-| `PeriodFacts.holidays_as_permit` | each holiday on a Sunday paid, and each former festivity the CCNL pays to who works on it (Portieri art. 79) | the worker takes one as a paid permit or has a rest day in its place, where the CCNL gives the choice (Cooperative sociali, 4 November; FISM; Formazione professionale; Portieri, the four former festivities) |
-| `EmployerProfile.flexibility_programme_month` | calendar-year permits | a programme of flexibility |
-| `FixedTerm.peak_period` | not a peak-period contract | a fixed term under a CCNL that spares them (Pubblici esercizi art. 114 c. 5) |
-| `FixedTerm.first_term_ends_on` | a term never extended | a term was extended and the fund of the CCNL reads the length first agreed (FISM, health fund) |
+| `Employment.employment_period` | Mese e ratei pieni | Il rapporto inizia o finisce durante l'anno. |
+| `Employment.weekly_hours` | Tempo pieno | Part time, salvo che i giorni di `WorkPattern` lo definiscano. |
+| `Employment.qualifying_shifts`, `Employment.weekly_shifts` | Nessuna rotazione di almeno 15 turni | Il CCNL concede ore PAR per rotazione (Federmeccanica art. 5). |
+| `Employment.legacy_pay_element` | Decide la data di assunzione | L'anzianità riconosciuta risale da sola a quando il CCNL riservava un elemento a chi era in servizio (Chimica affini PMI art. 22, prima del 6 febbraio 1987). |
+| `SeniorityFact.birth_date` | Assunzione da adulto | Il CCNL fa partire gli scatti da una certa età. |
+| `EmploymentPeriod.uninterrupted_service_started_on` | Servizio continuo dall'assunzione | Anzianità convenzionale o interruzione. |
+| `SeniorityFact.career_months` | Mesi di servizio | Indennità legata alla carriera o premio di fedeltà. |
+| `EmployerProfile.patron_saint_day` | Nessuna festività locale | Malattia o permesso nella festa patronale, oppure CCNL che la paga se cade di domenica (il cedolino avvisa). |
+| `PeriodFacts.holidays_as_permit` | Festività domenicali pagate e festività soppresse pagate dal CCNL a chi lavora (Portieri art. 79) | Il lavoratore usa un permesso retribuito o un riposo sostitutivo, se il CCNL dà scelta (Cooperative sociali, 4 novembre; FISM; Formazione professionale; Portieri, quattro festività soppresse). |
+| `EmployerProfile.flexibility_programme_month` | Permessi nell'anno solare | Esiste un programma di flessibilità. |
+| `FixedTerm.peak_period` | Non è un contratto per periodo di punta | Il CCNL esenta questi contratti (Pubblici esercizi art. 114 c. 5). |
+| `FixedTerm.first_term_ends_on` | Nessuna proroga | Il termine è prorogato e il fondo considera la durata iniziale (FISM, fondo sanitario). |
 
-## Adding the facts of a payslip
+## Aggiungere i dati al cedolino { #adding-the-facts-of-a-payslip }
 
-`plan.with_events(3, absence)` returns the plan with the absence added to
-March: the run keeps its facts, or the plan's `default_facts`, and adds
-the events. An entry of `periods` replaces the default facts for its run,
-so a change of residence or family is stated there.
+`plan.with_events(3, absence)` aggiunge l'assenza a marzo. Il cedolino conserva i suoi dati, oppure i `default_facts` del piano, e aggiunge gli eventi. Una voce in `periods` sostituisce i dati di default di quel cedolino: usala per cambiare residenza o famiglia.
 
-## Annual payment order
+## Ordine annuale dei pagamenti { #annual-payment-order }
 
-`CompetenceYearPlan` and `TaxYearPlan` require payment dates to close
-competence months in order, even when a December payment falls in the next
-tax year. Payments on the same date use run order; multiple runs in one
-competence month may have different dates. The complete pending sequence
-is validated against the opening state's closed runs before the first
-payslip is calculated. For a late December payment, close it before January
-of the next competence year. Out-of-order payment with separate competence
-and cash transitions is not supported.
+`CompetenceYearPlan` e `TaxYearPlan` chiudono i mesi di competenza nell'ordine dei pagamenti, anche se dicembre viene pagato nell'anno fiscale seguente. A pari data vale l'ordine dei cedolini; più cedolini dello stesso mese possono avere date diverse. Prima del primo cedolino, il motore confronta tutta la sequenza ancora da pagare con i cedolini chiusi nello stato iniziale. Chiudi un dicembre pagato tardi prima di gennaio dell'anno di competenza successivo. Non sono supportati pagamenti fuori ordine con transizioni separate di competenza e cassa.
 
-`engine.plan_payments(plan)` returns the calendar of the plan: every run
-with the date the CCNL fixes (Commercio: the quattordicesima on 1 July, the
-tredicesima on 24 December) or the plan names, in the order the year computes
-them (payment date, then run order on the same day), the runs a state already
-closed included. It checks the plan as the calculation does: payment dates
-out of competence order raise the same `InvalidInputError`.
-`engine.remaining_payments(plan, state)` returns only the runs `state` has
-not closed, empty once the year is done. `engine.calculate_next_period(plan, state)` computes the first run
-`state` has not closed exactly as the whole year computes it; feed its
-`closing_state` back for the run after it. Build a `PeriodInput` by hand
-only for a payslip outside a plan.
+`engine.plan_payments(plan)` restituisce il calendario, inclusi i cedolini già chiusi: le date fissate dal CCNL (Commercio: quattordicesima il 1 luglio, tredicesima il 24 dicembre) o dal piano, ordinate per data e poi per ordine del cedolino. Controlla l'ordine come il calcolo e solleva lo stesso `InvalidInputError` se le date lo violano. `engine.remaining_payments(plan, state)` dà solo i cedolini ancora aperti, oppure un elenco vuoto a fine anno. `engine.calculate_next_period(plan, state)` calcola il primo aperto come nel piano annuale: passa il suo `closing_state` alla chiamata successiva. Crea `PeriodInput` a mano solo per cedolini fuori piano.
 
-## Cost of a run
+## Costo di un cedolino { #cost-of-a-run }
 
-The first calculation of a process loads the CCNL and the tax year it
-needs; later ones read the caches. Measure cold and warm runs on your own
-hardware. To keep the first run of a batch off the critical path, compute one run per CCNL and tax year you serve at start-up;
-that also surfaces a damaged bundle (`DataIntegrityError`) at deploy time,
-not during payroll.
+Il primo calcolo carica CCNL e anno fiscale necessari; i seguenti usano le cache. Misura tempi a freddo e a caldo sul tuo hardware. Per non caricare durante il primo cedolino di un gruppo, all'avvio calcola un cedolino per ogni CCNL e anno fiscale servito: così un bundle danneggiato genera `DataIntegrityError` al rilascio, non durante la paga.
 
-## Rounding
+## Arrotondamenti { #rounding }
 
-Amounts are `Decimal`, never `float`. A monetary result (a rate times a
-base, a bracket, a proportion) is rounded to the cent half up when it is
-computed; sums of rounded amounts are not rounded again. The net is not
-rounded to the euro: an arrotondamento netto in busta is outside the
-engine (see [Perimeter and tolerance](../trust/what-is-verified.md)).
+Gli importi sono `Decimal`, mai `float`. Il motore arrotonda ogni risultato monetario (aliquota per imponibile, scaglione, proporzione) al centesimo, metà per eccesso, quando lo calcola. Non arrotonda di nuovo le somme. Il netto non viene arrotondato all'euro: l'arrotondamento netto in busta è esterno (vedi [Ambito e tolleranze](../trust/what-is-verified.md)).
 
-## What to persist
+## Cosa conservare { #what-to-persist }
 
-For each payslip keep:
+Per ogni cedolino salva:
 
-- the request JSON (`request_to_json`) and the result JSON
-  (`result_to_json`), which carries the payslip lines, the progressivi and
-  the remittance lines;
-- the closing state JSON
-  (`stored_state_to_json(stored_closing_state(result))`), which opens the
-  next run and names its producer: the engine version and the
-  `bundle_version` of the repository the run read, the injected one when
-  you inject one;
-- `engine_version`, `bundle_version` and, from `result.rulesets`, the id,
-  version and source hash of each ruleset the run read.
+* richiesta JSON (`request_to_json`) e risultato JSON (`result_to_json`), con voci del cedolino, progressivi e versamenti;
+* stato finale JSON (`stored_state_to_json(stored_closing_state(result))`) per il prossimo cedolino: identifica il produttore, la versione del motore e il `bundle_version` del repository letto, anche se iniettato;
+* `engine_version`, `bundle_version` e, da `result.rulesets`, id, versione e hash della fonte di ogni insieme di regole letto.
 
-To persist imported balances, pass `engine.import_opening_balances(...)` to
-`stored_imported_state(...)`. Imported states record the import as producer
-and have no bundle version. `stored_state_from_json` preserves the producer
-when you read and write a state. It records any schema migration in
-`StoredState.migrations`, with the engine version that applied it.
-Stored requests are different: `request_from_json` accepts only
-`REQUEST_SCHEMA_VERSION` and raises `InvalidInputError` otherwise.
-Recompute results from their requests instead of deserializing them.
+Per saldi importati, passa `engine.import_opening_balances(...)` a `stored_imported_state(...)`. Lo stato indica l'importazione come produttore, senza versione del bundle. `stored_state_from_json` conserva il produttore alla lettura e riscrittura; registra le migrazioni dello schema in `StoredState.migrations` con la versione del motore. Diversamente, `request_from_json` accetta solo `REQUEST_SCHEMA_VERSION` e altrimenti solleva `InvalidInputError`. Ricalcola i risultati dalle richieste: non deserializzarli.
 
-## Upgrades
+## Aggiornamenti { #upgrades }
 
-The package is in alpha (see
-[Versioning and support](../trust/data-operations.md#versioning-and-support)):
-pin an exact version and read the
-[release notes](https://github.com/lucas-puerari/ccnl-engine/releases).
-Two operations replay a stored payslip, and they answer different
-questions.
+Il pacchetto è in fase alpha (vedi [Versioni e supporto](../trust/data-operations.md#versioning-and-support)). Fissa una versione esatta e leggi le [note di rilascio](https://github.com/lucas-puerari/ccnl-engine/releases). Per ripetere un cedolino, scegli cosa vuoi verificare:
 
-**Historical replay: what did we compute then?** Install the release that
-wrote the artifact (its `engine_version`) and run its stored request JSON
-again. The request, the code and the bundle are those of the original run,
-so the result is the same; that release also reads the request whatever
-the current schema is.
+* **Riproduzione storica:** installa la versione che ha scritto il file (`engine_version`) ed esegui di nuovo la richiesta JSON conservata. Richiesta, codice e bundle sono gli originali, quindi il risultato è uguale. Quella versione legge la sua richiesta anche se lo schema attuale è diverso.
+* **Confronto tra versioni:** ricrea la richiesta con i tipi della nuova versione usando i tuoi dati normalizzati (rapporto, datore, eventi, stato iniziale), non il JSON precedente. Una richiesta dello schema precedente non viene letta e i dati richiesti possono cambiare. Esegui gli stessi dati nelle due versioni; confronta i totali con `ccnl_engine.results.compare_totals` e con i tuoi cedolini.
 
-**Cross-release comparison: what does the new release compute?** Rebuild
-the request for the new release with its input types, from your own
-normalised facts (employment, employer, events, opening state), not from
-the stored JSON: a request of an earlier schema does not read, and a
-release can add or change the facts a request carries. Run the same
-facts on both releases and compare the totals of the two results with
-`ccnl_engine.results.compare_totals`, and with your own payslips.
+Registra sempre `ccnl_engine.engine_version` (versione del pacchetto, anche nel JSON del risultato come `engine_version`) e `result.bundle_version` (anche `ccnl_engine.bundle_version`): serie dei dati e prime 12 cifre esadecimali del digest del manifest, che elenca gli hash di tutti i file. Il digest cambia se e solo se cambia un file di dati. A parità di `bundle_version`, risultati diversi dipendono dal codice; a parità di `engine_version`, dipendono dai dati. Se cambiano entrambi, il digest non indica quanta differenza dipende dai dati. Gli hash delle fonti in `result.rulesets` individuano quali regole lette (CCNL, INPS, imposte e addizionali) sono cambiate. Per il resto, confronta `result.decisions` dei due calcoli.
 
-For every execution record both versions:
+## Dati personali { #personal-data }
 
-- `ccnl_engine.engine_version`: the version of the installed package, the
-  code (also in the result JSON as `engine_version`);
-- `result.bundle_version` (and `ccnl_engine.bundle_version`): the series of
-  the bundled data and the first 12 hex digits of the digest of its
-  manifest, which lists the content hash of every data file.
-
-The bundle digest changes when any data file changes, and only then. Two
-executions with the same `bundle_version` and different results differ by
-code. Two with the same `engine_version` and different `bundle_version`
-differ by data. A release usually changes both: then the digest says only
-that the data changed, not which part of the difference the data caused.
-`result.rulesets` narrows it: the source hash of each ruleset the run read
-(the CCNL, the INPS, tax and surtax files) says which of them changed.
-Tracing the rest needs the decisions of the two results
-(`result.decisions`) side by side.
-
-## Personal data
-
-The engine logs nothing and writes nothing: it computes from what it is
-given. What you persist can hold personal data, and a state can hold
-special categories of data (GDPR art. 9): a sickness episode or a
-maternity leave in the state of a run is health data. Store states and
-requests with the protections those data need, and keep exception texts
-(which can quote input values) out of shared logs.
+Il motore non scrive né registra log: calcola dai dati ricevuti. Richieste e stati che conservi possono contenere dati personali, anche particolari ai sensi del GDPR art. 9: episodi di malattia e congedi di maternità nello stato sono dati sanitari. Proteggili di conseguenza. Evita di mettere nei log condivisi i testi delle eccezioni: possono riportare valori di input.

@@ -325,47 +325,47 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! note "ced-assoced/conditional_allowances_title_xxiii · base_salary · impact yes · resolved"
+!!! note "ced-assoced/conditional_allowances_title_xxiii · base_salary · effetto sugli importi: yes · resolved"
     Title XXIII: the daily meal benefit (Art. 179) is valued only when the caller supplies verified eligible days; the caller must check the absence of a canteen and a lunch break or split shift. Only caller-confirmed electronic vouchers are posted as exempt welfare; paper vouchers (different tax limits) remain unmodelled. The municipal public-transport subscription cost (Art. 180) and the episodic custody or transport of valuables above EUR 250 (Art. 181) remain unmodelled. Art. 177 was a conditional April 2025 one-off payment, not a Title XXIII allowance; it was repealed from September 2025.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Remediation:** Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the amounts are facts of the employer, stated as events: a paper meal voucher as WelfareEvent for the exempt EUR 4 a day and BonusEvent for the rest; the municipal public-transport pass of art. 180 at its actual cost as WelfareEvent when the employer buys it (art. 51 c. 2 lett. d-bis TUIR), as BonusEvent when paid in cash; the art. 181 custody or transport of valuables above EUR 250 as BonusEvent of 0.1% of the delivered value. Art. 177 is not recurring.
+    **Come si risolve:** Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the amounts are facts of the employer, stated as events: a paper meal voucher as WelfareEvent for the exempt EUR 4 a day and BonusEvent for the rest; the municipal public-transport pass of art. 180 at its actual cost as WelfareEvent when the employer buys it (art. 51 c. 2 lett. d-bis TUIR), as BonusEvent when paid in cash; the art. 181 custody or transport of valuables above EUR 250 as BonusEvent of 0.1% of the delivered value. Art. 177 is not recurring.
 
-!!! note "ced-assoced/terziario_inps_rates_unverified · inps_employer · impact unknown · resolved"
+!!! note "ced-assoced/terziario_inps_rates_unverified · inps_employer · effetto sugli importi: unknown · resolved"
     INPS SECTOR OF THE EMPLOYER: INPS classifies an employer by the activity it carries out (art. 49 L. 88/1989), not by the CCNL it applies. The Manuale di classificazione dei datori di lavoro of 2021 (annex 1 to INPS message 2185/2021) gives 62.01.00 Produzione di software CSC 10635 (industria) or 40635 (artigianato) and 63.11.11 / 63.11.19 Elaborazione elettronica di dati CSC 10635 (PDF pp. 218-219), 62.02.00 consulenza, 62.03.00 housing, 62.09 and 63.11.20 / 63.11.30 CSC 70708 (terziario, pp. 219-220). meta.inps_sectors lists terziario, industria and artigianato and EmployerProfile.inps_sector chooses; without it the run reads the terziario and has a missing_fact inps_sector blocker.
 
-    **Applies when:** `inps_employer` applies.
+    **Quando:** si applica `inps_employer`.
 
-    **Remediation:** Resolved (review of 2026-12-07): the H601 code names the contract, not an INPS class; the employer's class comes from its activity (INPS manual of 2021, sha256 ad8704fb..., pp. 218-220), and each sector reads the statutory rates of its contribution file.
+    **Come si risolve:** Resolved (review of 2026-12-07): the H601 code names the contract, not an INPS class; the employer's class comes from its activity (INPS manual of 2021, sha256 ad8704fb..., pp. 218-220), and each sector reads the statutory rates of its contribution file.
 
-!!! note "ced-assoced/maternity_holiday_scope · maternity_leave · impact yes · resolved"
+!!! note "ced-assoced/maternity_holiday_scope · maternity_leave · effetto sugli importi: yes · resolved"
     Art. 157 (p. 102): every holiday of the compulsory and optional leave, Sundays included, is topped up to one daily quota; the art. 116 further quota of a listed holiday on a Sunday is paid apart; an optional-leave day INPS does not indemnify is topped up from zero; 4 October is covered from 2026 as a holiday by law (decision of 2026-11-17).
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Remediation:** Resolved (review of 2026-12-07): Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): includes_sundays on the compulsory and optional leave targets; the optional leave tops up a day with INPS rate zero.
+    **Come si risolve:** Resolved (review of 2026-12-07): Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): includes_sundays on the compulsory and optional leave targets; the optional leave tops up a day with INPS rate zero.
 
-!!! note "ced-assoced/injury_rate_text_conflict · workplace_injury · impact yes · resolved"
+!!! note "ced-assoced/injury_rate_text_conflict · workplace_injury · effetto sugli importi: yes · resolved"
     Art. 147 prints '75% (cento per cento)' for the injury integration from the fourth day; the bundle applies 100% (worker-favourable reading of 2026-12-07).
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Remediation:** Resolved (review of 2026-12-07): Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the words '(cento per cento)'; no signed rectification was found (art. 147 of 2022, p. 97; art. 87 of 2015, p. 41).
+    **Come si risolve:** Resolved (review of 2026-12-07): Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the words '(cento per cento)'; no signed rectification was found (art. 147 of 2022, p. 97; art. 87 of 2015, p. 41).
 
-!!! note "ced-assoced/shift_allowances · shift_work · impact yes · resolved"
+!!! note "ced-assoced/shift_allowances · shift_work · effetto sugli importi: yes · resolved"
     SHIFT WORK (Title XI, art. 111): the 15% of the hourly retribuzione di fatto on the shift hours outside the normal schedule (lett. a) is paid by the day_shift and night_shift bands; the 25% of the monthly retribuzione di fatto to a worker on a fixed night and/or holiday shift (lett. b) by the TURNO_FISSO_NOTTURNO_FESTIVO allowance of the role turno_fisso_notturno_festivo.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Remediation:** Resolved (review of 2026-12-07): the 15% bands of lett. a and the 25% role allowance of lett. b are modelled; the employer states the role of a worker assigned to a fixed night or holiday shift.
+    **Come si risolve:** Resolved (review of 2026-12-07): the 15% bands of lett. a and the 25% role allowance of lett. b are modelled; the employer states the role of a worker assigned to a fixed night or holiday shift.
 
-!!! note "ced-assoced/fixed_night_shift_allowance · shift_work · impact yes · resolved"
+!!! note "ced-assoced/fixed_night_shift_allowance · shift_work · effetto sugli importi: yes · resolved"
     SHIFT WORK (Title XI, art. 111): the 15% of the hourly retribuzione di fatto on the shift hours outside the normal schedule (lett. a) is paid by the day_shift and night_shift bands; the 25% of the monthly retribuzione di fatto to a worker on a fixed night and/or holiday shift (lett. b) by the TURNO_FISSO_NOTTURNO_FESTIVO allowance of the role turno_fisso_notturno_festivo.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Remediation:** Resolved (review of 2026-12-07): the 15% bands of lett. a and the 25% role allowance of lett. b are modelled; the employer states the role of a worker assigned to a fixed night or holiday shift.
+    **Come si risolve:** Resolved (review of 2026-12-07): the 15% bands of lett. a and the 25% role allowance of lett. b are modelled; the employer states the role of a worker assigned to a fixed night or holiday shift.
 
 ### Di tutto il motore
 

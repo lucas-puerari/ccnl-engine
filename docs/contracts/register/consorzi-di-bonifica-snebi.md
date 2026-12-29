@@ -185,19 +185,19 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! note "consorzi-di-bonifica-snebi/higher_tier_scatto_amounts · seniority · impact unknown · resolved"
+!!! note "consorzi-di-bonifica-snebi/higher_tier_scatto_amounts · seniority · effetto sugli importi: unknown · resolved"
     Seniority: 10 increments, 6 biennial, 1 after twelve years and 3 quadriennial. Art. 72 (PDF p. 80, https://www.faicisl.it/attachments/article/2356/FAI%20CISL%20-%20CCNL%20BONIFICA%202023%20-%202026.pdf, sha256 8f09770620642bc2d3179029ddacf84f7f5530831c5d5d5d6f854f2fb955c83a): 'L'importo di ciascun aumento periodico è determinato in cifra fissa, di ammontare pari, per ciascuna fascia funzionale e per ciascun livello, a quello indicato al precedente 4° comma', so every tier pays the same unit amount.
 
-    **Applies when:** `seniority` applies.
+    **Quando:** si applica `seniority`.
 
-    **Remediation:** Resolved: art. 72 read on 2026-11-15, one unit amount for every increment.
+    **Come si risolve:** Resolved: art. 72 read on 2026-11-15, one unit amount for every increment.
 
-!!! note "consorzi-di-bonifica-snebi/quadri_function_allowance · base_salary · impact unknown · resolved"
+!!! note "consorzi-di-bonifica-snebi/quadri_function_allowance · base_salary · effetto sugli importi: unknown · resolved"
     AQ-category levels (AQ162, AQ164, AQ185, AQ187) are quadri. An indennita di funzione may apply per standard quadri CCNL practice, but the amount could not be confirmed from available public sources; not modeled.
 
-    **Applies when:** `base_salary` applies; level in AQ162, AQ164, AQ185, AQ187.
+    **Quando:** si applica `base_salary`; livello: AQ162, AQ164, AQ185, AQ187.
 
-    **Remediation:** Resolved: the AQ levels carry IND_FUNZIONE_QUADRI, 140.00 for 14 months (Art. 78, p. 83 of the FLAI-CGIL text).
+    **Come si risolve:** Resolved: the AQ levels carry IND_FUNZIONE_QUADRI, 140.00 for 14 months (Art. 78, p. 83 of the FLAI-CGIL text).
 
 ### Di tutto il motore
 

@@ -134,7 +134,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Scatti di anzianità | Allegati F–L | calcolata |
-    | Scatti di anzianità (2 clausole) | Annex B, art. 4 | calcolata |
+    | Scatti di anzianità (2 clausole) | Allegato B, art. 4 | calcolata |
     | Scatti di anzianità | Art. 31 B | calcolata |
     | Scatti di anzianità | Art. 46 | calcolata |
 
@@ -187,7 +187,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Premio di risultato | Art. 12 C | non cambia la busta paga |
     | Premio di risultato (2 clausole) | Protocollo 12 / Allegato A | non cambia la busta paga |
     | Provvigioni sulle vendite | Allegati A–C | calcolata |
-    | Tredicesima | Annex B, art. 11 | calcolata |
+    | Tredicesima | Allegato B, art. 11 | calcolata |
     | Tredicesima | Art. 100 | calcolata |
     | Tredicesima | Art. 109 | calcolata |
     | Tredicesima | Art. 93 | calcolata |
@@ -218,7 +218,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario (2 clausole) | Art. 37 | calcolata |
     | Straordinario | Art. 42 6 | calcolata |
     | Straordinario | Art. 87 | calcolata |
-    | Straordinario | Arts. 36 and 39, PDF pp. 56 and 58 | calcolata |
+    | Straordinario | Arts. 36 e 39, PDF pp. 56 e 58 | calcolata |
 
 ??? note "Domeniche e festività: 9 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -251,7 +251,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Ferie (2 clausole) | Capitolo VIII | calcolata |
     | Ferie | Protocollo 5 / 7 | non cambia la busta paga |
     | Permessi e congedi (3 clausole) | Art. 55 | calcolata |
-    | Permessi per studio | Annex B, art. 7 | non ancora calcolata |
+    | Permessi per studio | Allegato B, art. 7 | non ancora calcolata |
     | Permessi sindacali retribuiti (3 clausole) | Allegati A–C | non ancora calcolata |
     | Permessi sindacali retribuiti | Allegati F–L | non ancora calcolata |
 
@@ -288,7 +288,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Indennità di cassa | Allegati A–C | calcolata |
     | Indennità di cassa | Art. 110 | calcolata |
-    | Indennità di trasferta | Annex B, art. 6 | calcolata |
+    | Indennità di trasferta | Allegato B, art. 6 | calcolata |
     | Indennità speciale di mansione | Capitolo VII Abbigliamento L3/L2 | calcolata |
     | Retribuzione delle ore di viaggio | Art. 48 | calcolata |
     | Retribuzione in caso di trasferimento (2 clausole) | Art. 49 | calcolata |
@@ -330,7 +330,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Fine del rapporto e TFR: 14 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Preavviso | Annex B, art. 16 | calcolata |
+    | Preavviso | Allegato B, art. 16 | calcolata |
     | Preavviso | Art. 29 | calcolata |
     | Preavviso | Art. 30, PDF p. 44 | calcolata |
     | Preavviso | Art. 31 B | calcolata |

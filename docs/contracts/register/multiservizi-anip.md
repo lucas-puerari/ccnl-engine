@@ -392,19 +392,19 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! warning "multiservizi-anip/renewal_not_signed_by_anip · base_salary · impact yes · unsourced"
+!!! warning "multiservizi-anip/renewal_not_signed_by_anip · base_salary · effetto sugli importi: yes · unsourced"
     SIGNATORIES AND LATER TRANCHES: ANIP is not among the signatories of the renewal of 13 June 2025 and its tables of 6 August 2025 (CNEL K511, deposits 234754 and 234752), whose level 2 tranches run from 1 July 2025 (+40.00, 819.21), 1 May 2026 (+35.00) and 1 October 2026 (+35.00). A search dated 2026-12-11 (Filcams, Uiltrasporti, Fisascat, Confindustria; anip.it unreachable) found no ANIP accession and no separate ANIP agreement, which are not excluded. The companies of the four associations that signed (AGCI Servizi, Confcooperative Lavoro e Servizi, Legacoop Produzione e Servizi, Unionservizi Confapi) are in multiservizi-cooperative-confapi. From July 2025 this file applies the ANIP-signed fifth tranche of the 8 June 2021 renewal (CNEL 139292 p. 34) and leaves out the unsigned tranches: at level 2 the tabellare since October 2026 is 779.21 here and 889.21 there. Whether an ANIP company owes the new minimi all the same (by accession, by its own practice or as the measure of a sufficient pay) is open: this file does not say so. One limitation from July 2025 covers the first unsigned tranche and the later ones (May and October 2026).
 
-    **Applies when:** `base_salary` applies; from 2025-07-01.
+    **Quando:** si applica `base_salary`; dal 2025-07-01.
 
-    **Remediation:** A company of AGCI Servizi, Confcooperative Lavoro e Servizi, Legacoop Produzione e Servizi or Unionservizi Confapi uses multiservizi-cooperative-confapi: level 2 is 889.21 there against 779.21 here since October 2026. For an ANIP company, source an accession to the 13 June 2025 renewal, or an ANIP-signed later agreement, with its decorrenza; then add its minima from their dates (July 2025, May 2026, October 2026).
+    **Come si risolve:** A company of AGCI Servizi, Confcooperative Lavoro e Servizi, Legacoop Produzione e Servizi or Unionservizi Confapi uses multiservizi-cooperative-confapi: level 2 is 889.21 there against 779.21 here since October 2026. For an ANIP company, source an accession to the 13 June 2025 renewal, or an ANIP-signed later agreement, with its decorrenza; then add its minima from their dates (July 2025, May 2026, October 2026).
 
-!!! warning "multiservizi-anip/anip_ipca_consuntivo · base_salary · impact unknown · unsourced"
+!!! warning "multiservizi-anip/anip_ipca_consuntivo · base_salary · effetto sugli importi: unknown · unsourced"
     IPCA CONSUNTIVO: art. 73 (CNEL 139292 p. 34) makes the July 2025 table provisional: in June 2025, "indipendentemente dalla ultrattività", the parties check the IPCA net of imported energy of 2021-2024 against the 3.9% of the renewal, and "gli importi contenuti nella tabella 1 luglio 2025 verranno coerentemente modificati". The 3.9% is the sum of the ISTAT forecast of 4 June 2021 (0.5, 1.0, 1.2, 1.2); the actual rates are 0.7, 6.6, 6.9 and 1.3, 15.5 in all (ISTAT, communication of 12 June 2025). By the printed formula (3.9 : 45.75 = 15.5 : X, where 45.75 is 3.9% of the 1,173.17 of level 2 before the renewal) the balance is 136.08 a month at level 2, on the other levels by the scale 100-220 of art. 73 (p. 32). The file pays the table as printed, without the balance: no verbale of the check was found as of 2026-12-24, and the renewal of 13 June 2025, which folds the recovery into its own increases, is not signed by ANIP. Arts. 73-bis and 73-ter (pp. 34-36) add a rise from July 2025 on the forecast of 2025 (2.0%) and from July 2026 on the actual rate, for the years the contract goes on without a "disdetta": whether one was given is not known, so no rise is paid. On the forecasts of ISTAT the rise of 2025 would be 2.0% of 1,293.17 at level 2, 25.86 a month, and that of 2026 2.4%, about 31.66, more if the balance enters the base. The check of 2025 gives nothing: its actual rate is 1.9%, a tenth below the forecast (ISTAT, 15 June 2026), and art. 73-bis raises nothing on a negative difference.
 
-    **Applies when:** `base_salary` applies; from 2025-07-01.
+    **Quando:** si applica `base_salary`; dal 2025-07-01.
 
-    **Remediation:** Source the verbale of the IPCA check of June 2025, any "disdetta" and any later IPCA adjustment for ANIP, then adjust the July 2025 minima. By the formula of art. 73 and the ISTAT actual rates the balance is 136.08 a month at level 2 from July 2025.
+    **Come si risolve:** Source the verbale of the IPCA check of June 2025, any "disdetta" and any later IPCA adjustment for ANIP, then adjust the July 2025 minima. By the formula of art. 73 and the ISTAT actual rates the balance is 136.08 a month at level 2 from July 2025.
 
 ### Di tutto il motore
 

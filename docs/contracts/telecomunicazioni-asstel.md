@@ -98,7 +98,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Categoria di inquadramento (2 clausole) | Allegato 9 | non ancora calcolata |
     | Categoria di inquadramento | Art. 23 comma 3 | non ancora calcolata |
-    | Categoria di inquadramento | Art. 23 from 1 July 2026 | non ancora calcolata |
+    | Categoria di inquadramento | Art. 23 dal 1° luglio 2026 | non ancora calcolata |
     | Categoria di inquadramento | Art. 4 Parte speciale CRM/BPO | non ancora calcolata |
     | Mansioni superiori | Art. 24 comma 3 | calcolata |
     | Mansioni superiori | Art. 24 comma 4 | calcolata |

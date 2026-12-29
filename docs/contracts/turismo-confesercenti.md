@@ -197,29 +197,29 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Compenso per formazione | Art. 67 | non ancora calcolata |
     | Elemento perequativo (2 clausole) | Art. 13 | non ancora calcolata |
     | Minimo tabellare | 2018 apprendistato qualification pay | non ancora calcolata |
-    | Minimo tabellare | 2018 art. 23 and 51 | non ancora calcolata |
+    | Minimo tabellare | 2018 art. 23 e 51 | non ancora calcolata |
     | Minimo tabellare | 2018 art. 323 catering guarantee | non ancora calcolata |
     | Minimo tabellare | 2018 art. 51 hotel higher duties | non ancora calcolata |
     | Minimo tabellare | 2018 art. 58 apprentice pay | calcolata, lettura da confermare |
     | Minimo tabellare | 2018 art. 58 travel apprentice | calcolata, lettura da confermare |
-    | Minimo tabellare | 2018 arts. 23 and 51 | non ancora calcolata |
+    | Minimo tabellare | 2018 arts. 23 e 51 | non ancora calcolata |
     | Minimo tabellare | 2018 higher-education apprenticeship | non ancora calcolata |
     | Minimo tabellare | 2018 hotel art. 58 apprentice pay | calcolata, lettura da confermare |
     | Minimo tabellare | 2018 hotel qualification apprentice | non ancora calcolata |
     | Minimo tabellare | 2018 travel qualifying apprentice pay | non ancora calcolata |
-    | Minimo tabellare | Agency and smaller agency pay tables | non ancora calcolata |
+    | Minimo tabellare | Agency e smaller agency pay tabelle | non ancora calcolata |
     | Minimo tabellare | Agency pay increases | non ancora calcolata |
     | Minimo tabellare | Allegato 4 | non ancora calcolata |
     | Minimo tabellare | Allegato B | non ancora calcolata |
     | Minimo tabellare | Allegato R Bingo artt. 2-3 | non ancora calcolata |
-    | Minimo tabellare | Allegato Z1 2024 hotel table | calcolata, lettura da confermare |
+    | Minimo tabellare | Allegato Z1 2024 hotel tabella | calcolata, lettura da confermare |
     | Minimo tabellare | Allegato Z1 hotel 2024 minori ed extra | non ancora calcolata |
     | Minimo tabellare | Allegato Z2 2024 general Dec 2027/catering | calcolata, lettura da confermare |
     | Minimo tabellare | Allegato Z2 2024 general June 2024-2025 | calcolata, lettura da confermare |
     | Minimo tabellare | Allegato Z2 2024 general June 2026-2027 | calcolata, lettura da confermare |
     | Minimo tabellare | Allegato Z2 collective catering June/Dec 2027 | calcolata, lettura da confermare |
     | Minimo tabellare | Allegato Z2 collective catering Sept 2025-2026 | calcolata, lettura da confermare |
-    | Minimo tabellare | Allegato Z2 minori December 2027 and extra | non ancora calcolata |
+    | Minimo tabellare | Allegato Z2 minori December 2027 e extra | non ancora calcolata |
     | Minimo tabellare | Allegato Z2 minori June 2026 | calcolata, lettura da confermare |
     | Minimo tabellare | Allegato Z2 minori June 2027 | calcolata, lettura da confermare |
     | Minimo tabellare | Allegato Z2 small public 2024-2025 | calcolata, lettura da confermare |
@@ -230,7 +230,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Art. 159 | calcolata |
     | Minimo tabellare (3 clausole) | Art. 159 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 161 | non ancora calcolata |
-    | Minimo tabellare | Art. 23 and 51 | non ancora calcolata |
+    | Minimo tabellare | Art. 23 e 51 | non ancora calcolata |
     | Minimo tabellare | Art. 239 | non ancora calcolata |
     | Minimo tabellare (2 clausole) | Art. 244 hotel classification | non ancora calcolata |
     | Minimo tabellare | Art. 275 | calcolata |
@@ -255,23 +255,23 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Artt. 64-66 | calcolata, lettura da confermare |
     | Minimo tabellare | Artt. 72-76 | non ancora calcolata |
     | Minimo tabellare | Artt. 76-77 | non ancora calcolata |
-    | Minimo tabellare | Fixed term and hotel increases | calcolata, lettura da confermare |
+    | Minimo tabellare | Fixed term e hotel increases | calcolata, lettura da confermare |
     | Minimo tabellare | Hotel extra wages | non ancora calcolata |
-    | Minimo tabellare | Hotel pay table | calcolata, lettura da confermare |
-    | Minimo tabellare | Hotel small pay table | non ancora calcolata |
+    | Minimo tabellare | Hotel pay tabella | calcolata, lettura da confermare |
+    | Minimo tabellare | Hotel small pay tabella | non ancora calcolata |
     | Minimo tabellare (2 clausole) | Public establishments classification | non ancora calcolata |
     | Minimo tabellare | Public establishments extra worker rates | non ancora calcolata |
     | Minimo tabellare (2 clausole) | Public establishments wages | calcolata, lettura da confermare |
-    | Minimo tabellare | Renewal catering December 2027 | calcolata, lettura da confermare |
-    | Minimo tabellare | Renewal catering September 2025 | calcolata, lettura da confermare |
-    | Minimo tabellare | Renewal catering September 2026 | calcolata, lettura da confermare |
-    | Minimo tabellare | Renewal public establishments Dec 2027/catering | non ancora calcolata |
-    | Minimo tabellare | Renewal public establishments June 2027 | calcolata, lettura da confermare |
-    | Minimo tabellare | Renewal public small employers 2024 | calcolata, lettura da confermare |
-    | Minimo tabellare | Renewal public small employers December 2027 | calcolata, lettura da confermare |
-    | Minimo tabellare | Renewal public small employers June 2025 | calcolata, lettura da confermare |
-    | Minimo tabellare | Renewal public small employers June 2026 | calcolata, lettura da confermare |
-    | Minimo tabellare | Renewal public small employers June 2027 | calcolata, lettura da confermare |
+    | Minimo tabellare | Rinnovo catering December 2027 | calcolata, lettura da confermare |
+    | Minimo tabellare | Rinnovo catering September 2025 | calcolata, lettura da confermare |
+    | Minimo tabellare | Rinnovo catering September 2026 | calcolata, lettura da confermare |
+    | Minimo tabellare | Rinnovo public establishments Dec 2027/catering | non ancora calcolata |
+    | Minimo tabellare | Rinnovo public establishments June 2027 | calcolata, lettura da confermare |
+    | Minimo tabellare | Rinnovo public small employers 2024 | calcolata, lettura da confermare |
+    | Minimo tabellare | Rinnovo public small employers December 2027 | calcolata, lettura da confermare |
+    | Minimo tabellare | Rinnovo public small employers June 2025 | calcolata, lettura da confermare |
+    | Minimo tabellare | Rinnovo public small employers June 2026 | calcolata, lettura da confermare |
+    | Minimo tabellare | Rinnovo public small employers June 2027 | calcolata, lettura da confermare |
     | Retribuzione onnicomprensiva stagionale | Artt. 15-16 | non ancora calcolata |
 
 ??? note "Scatti e premi di anzianità: 9 clausole, 7 calcolate"
@@ -419,14 +419,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità di trasferta | Artt. 397-398 | calcolata, lettura da confermare |
     | Rimborso spese di trasferta | Artt. 113-114 | non ancora calcolata |
     | Rimborso spese di trasferta | Artt. 137-139 | non ancora calcolata |
-    | Vitto e alloggio | 2018 annex D1 meal and accommodation | non cambia la busta paga |
-    | Vitto e alloggio | 2018 annex D2 meal | non ancora calcolata |
+    | Vitto e alloggio | 2018 Allegato D1 meal e accommodation | non cambia la busta paga |
+    | Vitto e alloggio | 2018 Allegato D2 meal | non ancora calcolata |
     | Vitto e alloggio | Allegato C D1/B | non ancora calcolata |
     | Vitto e alloggio | Allegato C D2/A D2/B | non ancora calcolata |
     | Vitto e alloggio | Allegato C D2/B | non ancora calcolata |
     | Vitto e alloggio | Artt. 347-349 | non ancora calcolata |
-    | Vitto e alloggio | Hotel board and lodging 2026 | non ancora calcolata |
-    | Vitto e alloggio | Hotel board and lodging territorial | non ancora calcolata |
+    | Vitto e alloggio | Hotel board e lodging 2026 | non ancora calcolata |
+    | Vitto e alloggio | Hotel board e lodging territorial | non ancora calcolata |
 
 ??? note "Part-time e contratti a termine: 23 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -460,7 +460,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Contributi all'ente bilaterale | 2018 bilateral fund | non ancora calcolata |
     | Enti bilaterali | 2018 arts. 13, 23 bilateral fund | non ancora calcolata |
     | Enti bilaterali | 2018 hotel bilateral fund | non ancora calcolata |
-    | Enti bilaterali | Art. 13 and 23 | non ancora calcolata |
+    | Enti bilaterali | Art. 13 e 23 | non ancora calcolata |
     | Enti bilaterali | Art. 23 | non ancora calcolata |
     | Enti bilaterali | Art. 25 | non ancora calcolata |
     | Enti bilaterali | Art. 25 c. 3 | non ancora calcolata |

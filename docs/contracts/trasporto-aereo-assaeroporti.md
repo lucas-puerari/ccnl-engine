@@ -90,7 +90,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Elemento perequativo | Art. G1 cc. 19-20 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
-    | Minimo tabellare | Annex 3 p. 68 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Minimo tabellare | Allegato 3 p. 68 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
     | Minimo tabellare | Art. G11 c. 3 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
     | Minimo tabellare | Art. G12 c. 2 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
     | Minimo tabellare | Art. G5 c. 7 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
@@ -140,7 +140,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Lavoro notturno | G15 c. 7 e [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
     | Lavoro notturno | G15 c. 7 f [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
     | Reperibilità | Art. G9 c. 4 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
-    | Straordinario | Annex 3 p. 68 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Straordinario | Allegato 3 p. 68 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
     | Straordinario | Art. G8 C.II [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
     | Straordinario | G15 c. 7 a [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata |
     | Straordinario | G15 c. 7 b [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata |

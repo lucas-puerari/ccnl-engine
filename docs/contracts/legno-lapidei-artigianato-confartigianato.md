@@ -201,7 +201,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Paga base: 24 clausole, 24 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Minimi retributivi del rinnovo | Nuovo Art. 44, pre-renewal tabular minima PDF pp. 2, 5, 7, 10 [↗](https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf) | calcolata |
+    | Minimi retributivi del rinnovo | Nuovo Art. 44, pre-rinnovo tabular minima PDF pp. 2, 5, 7, 10 [↗](https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf) | calcolata |
     | Minimo tabellare | Art. 26 | calcolata |
     | Minimo tabellare | Art. 38 | calcolata |
     | Minimo tabellare | Art. 42 | calcolata |
@@ -301,8 +301,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Aspettativa non retribuita | Art. 60 PDF pp. 62-63 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
     | Aspettativa non retribuita | Art. 62 PDF p. 64; Art. 69 bis PDF p. 65 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
-    | Aspettativa non retribuita | Art. 62 PDF p. 64; Arts. 68 and 69 bis PDF p. 65 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
-    | Aspettativa non retribuita | Arts. 67 and 69 bis, PDF p. 65 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
+    | Aspettativa non retribuita | Art. 62 PDF p. 64; Arts. 68 e 69 bis PDF p. 65 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
+    | Aspettativa non retribuita | Arts. 67 e 69 bis, PDF p. 65 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
     | Assenze non retribuite | Art. 42; Art. 72 | calcolata |
     | Assenze non retribuite | Art. 72 | calcolata |
     | Congedo per vittime di violenza | Nuovo articolo, congedi donne vittime di violenza [↗](https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf) | calcolata |
@@ -316,7 +316,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 27 bis p. 31 | calcolata |
     | Permessi retribuiti | Art. 36 | calcolata |
     | Permessi retribuiti (2 clausole) | Art. 37 | calcolata |
-    | Permessi retribuiti | Arts. 34 and 37 PDF pp. 35-36 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
+    | Permessi retribuiti | Arts. 34 e 37 PDF pp. 35-36 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
     | Permessi sindacali retribuiti | Art. 10 | non cambia la busta paga |
     | Permessi sindacali retribuiti | Art. 11 | non cambia la busta paga |
     | Richiamo alle armi | Art. 74 | calcolata |
@@ -325,7 +325,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 49 | calcolata |
-    | Malattia | Art. 49, 2014 p. 50; 2022 renewal p. 7 | calcolata |
+    | Malattia | Art. 49, 2014 p. 50; 2022 rinnovo p. 7 | calcolata |
     | Malattia | Art. 49, lapidei impiegati | calcolata |
     | Malattia | Art. 49, lapidei operai | calcolata |
     | Malattia | Art. 49, legno ex impiegati | calcolata |

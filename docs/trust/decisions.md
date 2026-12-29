@@ -1,122 +1,65 @@
-# Decisions and versioning
+# Decisioni e versioni { #decisions-and-versioning }
 
-Trace each posted amount to its decision and pin the package version to reproduce it.
+Usa le decisioni per risalire da ogni importo del cedolino alla regola applicata. Fissa la versione del pacchetto per riprodurre il calcolo.
 
-## Decisions and attribution
+## Decisioni e attribuzione { #decisions-and-attribution }
 
-`result.decisions` explains a payslip line by line. Every amount the run
-posts to the ledger rests on at least one `CalculationDecision`: the
-capability that decided, the rule and rule version applied, its source, the
-normalized inputs and the amount. The reconciliation invariant
-`amount_has_decision` fails the run when a posted amount has none.
+`result.decisions` spiega gli importi riga per riga. Ogni importo contabilizzato ha almeno una `CalculationDecision` che indica capacità, regola, versione, fonte, input normalizzati e importo; altrimenti il controllo `amount_has_decision` fa fallire l'esecuzione.
 
-| Field | Content |
-|---|---|
-| `capability` | Catalog feature, e.g. `base_salary`, `irpef`, `overtime` |
-| `status` | `final`, `provisional`, `incomplete` or `rejected` |
-| `reason_code` | Why the capability decided as it did, e.g. `withheld` |
-| `rule`, `rule_version` | Payable rule applied and its ruleset version |
-| `source` | Normative source of the rule, when the bundle records one |
-| `inputs` | Normalized inputs, decimals and strings |
-| `amount` | Amount the decision produced, `None` when it yields none |
-| `origin` | `engine` (a bundled or statutory rule) or `caller_supplied` |
+| Campo | Cosa indica | Quando serve |
+|---|---|---|
+| `capability` | Funzione del catalogo, per esempio `base_salary`, `irpef`, `overtime` | Identificare chi decide |
+| `status` | `final`, `provisional`, `incomplete`, `rejected` | Valutare il calcolo |
+| `reason_code` | Motivo, per esempio `withheld` | Capire il ramo scelto |
+| `rule`, `rule_version` | Regola pagabile e versione del ruleset | Riprodurre il risultato |
+| `source` | Fonte normativa, se registrata nel bundle | Verificare la regola |
+| `inputs` | Input normalizzati, decimali e stringhe | Controllare i fatti |
+| `amount` | Importo prodotto o `None` | Spiegare la cifra |
+| `origin` | `engine` per regola del bundle o di legge, `caller_supplied` per valore fornito | Distinguere le origini |
 
-### Base stages
+### Fasi di base { #base-stages }
 
-Every run records one decision per base stage. The rule is the payable rule
-of the stage as the capability report lists it, and the source is its
-provenance location; decisions other capabilities take on the same amounts
-are referenced, not repeated.
+Ogni esecuzione registra una decisione per fase di base. La regola pagabile è quella indicata dal rapporto sulle capacità; la fonte è la posizione di provenienza della regola. Altre decisioni sugli stessi importi sono richiamate, non duplicate.
 
-| Capability | Reason codes | Rule | Main inputs | Amount |
+| Capacità | Motivi | Regola | Input principali e importo |
+|---|---|---|---|
+| `base_salary` | `pay_chain_applied`, `pay_chain_prorated`, `partial_month_rule_missing`, `monthly_pay_posted_by_another_run`, `vertical_part_time_month_not_worked` | `<ccnl>:levels[<code>].base_salary[<tranche>]`; con riproporzionamento anche `<ccnl>:work_rules.absence_rules` e, per `by_hourly`, `<ccnl>:hourly_divisor[<tranche>]` | `minimum`, `seniority`, `allowances`, `allowance_codes`, `apprenticeship`; per mese parziale `employed_from`, `employed_until`, `divisor_method`, `payable_days`, `divisor`. Lordo della catena; `None` e `provisional` se manca la regola per mese parziale; 0.00 nell'esecuzione di cessazione dopo quella ordinaria dello stesso mese, nell'esecuzione di rettifica o in un mese non lavorato nel part time verticale |
+| `inps_employee` | `rates_applied`, `minimum_base_undetermined`, `domestic_hourly_rates` | `<inps>:inps`, `<inps>:apprentice` o `<inps>:domestic_contributions`, più `<inps>:inps.minimum_base` | `base` elevato al minimo, `ytd_base`, `ivs_ceiling` (`applied`, `not_applied`, `undetermined`), `actual_base`, `minimum_base`, `minimum_base_bound`, `minimum_base_reason` (`above_minimum`, `raised_to_minimum`, `apprentice_excluded`, `category_excluded`, `extra_month` o il motivo per cui è indeterminato), `rate`. Contributi lavoratore; `None` e `incomplete` se massimale indeterminato o minimo indeterminato |
+| `inps_employer` | Come sopra | Come sopra | Stessi input con `rate` del datore; contributi del datore, stessa gestione dell'incertezza |
+| `ivs_ceiling_eligibility` | `first_enrolment_after_1995`, `contributory_option`, `enrolled_before_1996`, `ceiling_not_reached`, `required_fact_missing` | `<inps>:inps.ceiling` | `first_enrolled_on`, `contributory_option`, `cohort_start`, `legal_basis`, `ceiling`, `ytd_base`, `period_base`, `ceiling_applies`; se manca il fatto anche `employee_capped`, `employee_uncapped`, `employer_capped`, `employer_uncapped`. Importo `None` |
+| `tfr` | `accrued` | `<tax>:tfr`; se il settore lo detrae, `<tax>:tfr.additional_ivs` | `base`, `accrual_divisor`, `quota`, `additional_ivs_base`, `additional_ivs_rate`, `additional_ivs_deduction`, `treasury_fund` (`true`, `false`, `unknown`), `account` (`tfr_accrual`, `tfr_treasury_fund`, `pension_fund_tfr`), `fund_share` (quota al fondo pensione, 0 se assente). Quota TFR in azienda, Fondo Tesoreria o fondo pensione, meno 0,50% IVS aggiuntivo (art. 3 c. 16 L. 297/1982); apprendisti esenti dallo 0,50% e quota intera (INPS circ. 70/2007 nota 5) |
+| `tfr_revaluation` | `revalued`, `no_opening_fund`, `required_fact_missing`, `fund_of_another_year`, `termination_not_computed`, `price_index_not_published`, `negative_rate` | `tax/<year>/tfr-revaluation:rate` | `moment` (`year_end`, `termination`), `fund`; se calcolato `fixed_rate`, `index_share`, `previous_december_index`, `december_index`, `link_coefficient`, `rate`, `substitute_tax_rate`, `substitute_tax`, `net_revaluation`; alla cessazione `months`, `ended_on`, `month_index` invece di `december_index`. Rivalutazione del fondo al 31 dicembre (art. 2120 c. 4 c.c.) nell'esecuzione ordinaria di dicembre o in quella di cessazione; `incomplete` e senza importo salvo `revalued` o `no_opening_fund`. Non contabilizzata |
+| `irpef` | `withheld`, `refunded`, `nothing_due` | `<tax>:irpef_brackets` | `projected_taxable`, componenti annuali, `withholding_due`, `withholding_slots`, `decisions`. IRPEF dell'esecuzione prima del limite della retribuzione |
+
+`ivs_ceiling_eligibility` compare in ogni esecuzione le cui regole INPS prevedono un massimale, non nei CCNL domestici. Spiega l'applicabilità del massimale (art. 2 c. 18 L. 335/1995), indicando il valore del massimale e la sua fonte INPS nel bundle; l'importo della decisione è `None`. Senza storia contributiva usa `ceiling_not_reached` finché i due rami coincidono; superata la soglia usa `required_fact_missing` (`provisional`), simula il ramo senza massimale e lascia le decisioni INPS `incomplete` senza importo.
+
+L'input `apprenticeship` di `base_salary` indica la decisione `apprenticeship_scaling` quando si applica una percentuale. `seniority` ha sempre una propria decisione: `not_applicable_by_contract`, `zero_confirmed`, `increments_applied` o `required_fact_missing`. L'IRPEF è la quota del conguaglio progressivo prima del limite della paga. Se non c'è capienza, `withholding_shortfall` registra il rinvio alle esecuzioni successive. `decisions` indica i crediti che riducono l'imposta annua: detrazioni familiari, ulteriore detrazione, trattamento integrativo e credito per imposte estere.
+
+Se la ritenuta riproporziona ai giorni il minimo dell'art. 13 TUIR al di sotto del minimo intero, `irpef` registra anche `minimum_proportioned_to_days`, regola `tuir-art13-c1-a-minimum`, senza importo. Gli input sono `taxable_income`, `eligible_work_days`, `contract`, `minimum` e `tax_return_balance`, quota del minimo riconosciuta dalla dichiarazione (istruzioni CU 2026, punto 367; [regole fiscali](../engine/fiscal.md)). Un datore non sostituto d'imposta conserva solo `not_withholding_agent` per `irpef`.
+
+### Valori forniti dal chiamante { #caller-supplied-values }
+
+Alcuni eventi riportano aliquote o importi che il motore applica come forniti dal chiamante, anche quando il bundle potrebbe contenere una regola. La decisione ha `origin` `caller_supplied`, `source` assente, regola `request:events[<index>].<Event>`, versione `request` e input `fields` con valori forniti e, se presente, il confronto col bundle.
+
+| Evento | Capacità | Motivo | Campi forniti | Confronto |
 |---|---|---|---|---|
-| `base_salary` | `pay_chain_applied`, `pay_chain_prorated`, `partial_month_rule_missing`, `monthly_pay_posted_by_another_run`, `vertical_part_time_month_not_worked` | `<ccnl>:levels[<code>].base_salary[<tranche>]`; a prorated run also reads `<ccnl>:work_rules.absence_rules` (and `<ccnl>:hourly_divisor[<tranche>]` for `by_hourly`) | `minimum`, `seniority`, `allowances`, `allowance_codes`, `apprenticeship`; on a partly employed month also `employed_from`, `employed_until`, `divisor_method`, `payable_days`, `divisor` | Gross of the pay chain; `None` and `provisional` with `partial_month_rule_missing`; 0.00 on a termination run after the regular run of its month, on an adjustment run and on a month a vertical part time does not work |
-| `inps_employee` | `rates_applied`, `minimum_base_undetermined`, `domestic_hourly_rates` | `<inps>:inps`, `<inps>:apprentice` or `<inps>:domestic_contributions`, and `<inps>:inps.minimum_base` | `base` (raised to the minimum), `ytd_base`, `ivs_ceiling` (`applied`, `not_applied`, `undetermined`), `actual_base`, `minimum_base`, `minimum_base_bound`, `minimum_base_reason` (`above_minimum`, `raised_to_minimum`, `apprentice_excluded`, `category_excluded`, `extra_month`, or why it is undetermined), `rate` | Worker contributions; `None` and `incomplete` when `ivs_ceiling` is `undetermined` or with `minimum_base_undetermined` |
-| `inps_employer` | as above | as above | as above, with the employer `rate` | Employer contributions, as above |
-| `ivs_ceiling_eligibility` | `first_enrolment_after_1995`, `contributory_option`, `enrolled_before_1996`, `ceiling_not_reached`, `required_fact_missing` | `<inps>:inps.ceiling` | `first_enrolled_on`, `contributory_option`, `cohort_start`, `legal_basis`, `ceiling`, `ytd_base`, `period_base`, `ceiling_applies`; with `required_fact_missing` also `employee_capped`, `employee_uncapped`, `employer_capped`, `employer_uncapped` | `None` |
-| `tfr` | `accrued` | `<tax>:tfr`, and `<tax>:tfr.additional_ivs` where the sector deducts it | `base`, `accrual_divisor`, `quota`, `additional_ivs_base`, `additional_ivs_rate`, `additional_ivs_deduction`, `treasury_fund` (`true`, `false`, `unknown`), `account` (`tfr_accrual`, `tfr_treasury_fund`, `pension_fund_tfr`), `fund_share` (share paid to the pension fund, 0 when none) | TFR accrued, in the company, at the Fondo Tesoreria or in the pension fund: the quota less the 0.50% additional IVS of L. 297/1982 art. 3 c. 16; an apprentice owes no 0.50% (INPS circ. 70/2007 note 5) and accrues the whole quota |
-| `tfr_revaluation` | `revalued`, `no_opening_fund`, `required_fact_missing`, `fund_of_another_year`, `termination_not_computed`, `price_index_not_published`, `negative_rate` | `tax/<year>/tfr-revaluation:rate` | `moment` (`year_end`, `termination`), `fund`; when computed `fixed_rate`, `index_share`, `previous_december_index`, `december_index`, `link_coefficient`, `rate`, `substitute_tax_rate`, `substitute_tax`, `net_revaluation`; at a termination `months`, `ended_on`, `month_index` in place of `december_index` | Revaluation of the TFR fund at 31 December (art. 2120 c. 4 c.c.), on the December regular run and on the run that ends the employment; `incomplete` with no amount unless `revalued` or `no_opening_fund`. Not posted to the ledger |
-| `irpef` | `withheld`, `refunded`, `nothing_due` | `<tax>:irpef_brackets` | `projected_taxable`, the annual components, `withholding_due`, `withholding_slots`, `decisions` | IRPEF of the run before the pay cap |
-
-The `ivs_ceiling_eligibility` decision is recorded on every run whose INPS
-rules carry a massimale, not on domestic CCNLs: it says why the massimale
-applies or not (L. 335/1995 art. 2 c. 18), with the massimale and its INPS
-source from the bundle. Without a contribution history it is
-`ceiling_not_reached` while both branches coincide, and `required_fact_missing`
-(`provisional`) once the run crosses the massimale: the run simulates the
-uncapped branch, the INPS decisions are `incomplete` with no amount.
-
-The `apprenticeship` input of `base_salary` names the
-`apprenticeship_scaling` decision when a percentage apprenticeship scaled
-the chain; `seniority` has its own decision on every run, with the reason
-`not_applicable_by_contract`, `zero_confirmed`, `increments_applied` or
-`required_fact_missing`. The IRPEF amount is the conguaglio YTD share of the run before the
-pay cap: when the pay does not cover it, a `withholding_shortfall` decision
-records what was carried to the next runs. Its `decisions` input names the
-credit decisions the annual tax was netted with (family deductions,
-ulteriore detrazione, trattamento integrativo, foreign tax credit).
-
-A run whose withholding proportions the art. 13 TUIR minimum to the days
-below the whole minimum also records an `irpef` decision with reason
-`minimum_proportioned_to_days`, rule `tuir-art13-c1-a-minimum`, no amount,
-and the inputs `taxable_income`, `eligible_work_days`, `contract`,
-`minimum` and `tax_return_balance`: the part of the minimum the tax return
-grants (istruzioni CU 2026, punto 367; see
-[Fiscal rules](../engine/fiscal.md)). An employer that is not a
-withholding agent keeps its `not_withholding_agent` decision for `irpef`
-and records no other.
-
-### Caller-supplied values
-
-Some events carry a rate or an amount the engine applies as given, where
-the bundle could hold a rule. Each such event records one decision with
-`origin` `caller_supplied`, no `source`, the rule
-`request:events[<index>].<Event>` at version `request`, and in its inputs
-the `fields` taken from the caller, their values and, when the bundle has
-one, the comparable bundled value.
-
-| Event | Capability | Reason | Caller fields | Bundle value for comparison |
-|---|---|---|---|---|
-| `OvertimeEvent` | `overtime` | `caller_supplied_rate` | `hourly_rate` and `multiplier`, each when given | Bands of the event's `kind` `bundle_band[<code>]`, `caller_supplement` (multiplier minus 1, when given), `bundle_hourly_divisor` |
-| `NightShiftEvent` | `night_work` | `caller_supplied_amount` | `supplement_amount` | Night supplement bands |
-| `HolidayWorkEvent` | `holiday_work` | `caller_supplied_amount` | `supplement_amount` | Supplement bands of its kind |
-| `ShiftWorkEvent` | `shift_work` | `caller_supplied_amount` | `supplement_amount` | Shift supplement bands and per-shift allowances |
+| `OvertimeEvent` | `overtime` | `caller_supplied_rate` | `hourly_rate`, `multiplier` se presenti | Fasce del `kind`, `bundle_band[<code>]`, `caller_supplement` (moltiplicatore meno 1), `bundle_hourly_divisor` |
+| `NightShiftEvent` | `night_work` | `caller_supplied_amount` | `supplement_amount` | Fasce notturne |
+| `HolidayWorkEvent` | `holiday_work` | `caller_supplied_amount` | `supplement_amount` | Fasce del tipo |
+| `ShiftWorkEvent` | `shift_work` | `caller_supplied_amount` | `supplement_amount` | Fasce e indennità per turno |
 | `AbsenceEvent` | `absence` | `caller_supplied_rate` | `hourly_rate` | `bundle_hourly_divisor` |
-| `SickLeaveEvent` | `sickness` | `caller_override` | `amount` | None |
-| `ArrearsEvent` | `contract_renewal_arrears` | `caller_supplied_rate` | `separate_tax_rate` | None |
-| `TerminationTFREvent` | `termination_tfr` | `caller_override` | `amount` and `separate_tax_rate`, those given | None |
-| `BilateralFundEvent` | `bilateral_funds` | `caller_supplied_amount` | `employee_amount`, `employer_amount` | None |
-| `BonusEvent` | `bonus` | `caller_declared_amount` | `amount` | None |
-| `WelfareEvent` | `welfare` | `caller_declared_amount` | `amount` | None |
+| `SickLeaveEvent` | `sickness` | `caller_override` | `amount` | Nessuno |
+| `ArrearsEvent` | `contract_renewal_arrears` | `caller_supplied_rate` | `separate_tax_rate` | Nessuno |
+| `TerminationTFREvent` | `termination_tfr` | `caller_override` | `amount`, `separate_tax_rate` se presenti | Nessuno |
+| `BilateralFundEvent` | `bilateral_funds` | `caller_supplied_amount` | `employee_amount`, `employer_amount` | Nessuno |
+| `BonusEvent` | `bonus` | `caller_declared_amount` | `amount` | Nessuno |
+| `WelfareEvent` | `welfare` | `caller_declared_amount` | `amount` | Nessuno |
 
-A band of kind `percentage` holds the supplement (`0.15` for 15%), not the
-multiplier, so an overtime decision also records `caller_supplement`. A
-comparable value missing from the bundle reads `not_in_bundle`. A bonus or
-welfare amount is a declared fact, not a rule: its decision attributes the
-amount and is not reported as caller-supplied. A sick pay amount
-(`caller_override`) overrides the native `sickness` capability, and a TFR
-payout or rate the native `termination_tfr` one: each is reported as
-caller-supplied and the result is never payable. A fringe
-benefit keeps its own `fringe_benefit` decision.
+Una fascia `percentage` indica la maggiorazione (`0.15` per 15%), non il moltiplicatore; nello straordinario leggi anche `caller_supplement`. Se nel bundle manca un valore confrontabile, compare `not_in_bundle`. Bonus e welfare sono fatti dichiarati, non regole: attribuiscono l'importo ma non vengono segnalati come regole fornite. `caller_override` per malattia sostituisce `sickness` nativa; importo o aliquota TFR sostituiscono `termination_tfr`: sono segnalati e il risultato non è mai pagabile. Il fringe benefit mantiene la decisione `fringe_benefit`.
 
-The amounts always follow the caller's values; the bundled value is shown
-for comparison only. For overtime the caller's multiplier prevails over the
-CCNL band; when it matches no band of the event's kind the run is
-`provisional` with issue `caller_multiplier_differs_from_ccnl`. An overtime
-event without a multiplier is paid with the CCNL band: the handler records
-an engine decision `ccnl_overtime_band_applied` citing the band, and the
-caller-supplied decision lists `hourly_rate` only. See
-[Work rules](../engine/work-rules.md#overtime-multiplier).
+Prevalgono sempre i valori del chiamante. Il confronto non cambia la cifra. Per lo straordinario, se il moltiplicatore non corrisponde a nessuna fascia del `kind`, l'esecuzione è `provisional` con `caller_multiplier_differs_from_ccnl`. Senza moltiplicatore si usa la fascia CCNL: il motore registra `ccnl_overtime_band_applied` con la fascia e la decisione fornita cita solo `hourly_rate` ([regole sul lavoro](../engine/work-rules.md#overtime-multiplier)).
 
-A caller-supplied decision does not trace its capability: the event traces
-it as before, computed when it had an effect. The capability report lists
-the fields in `caller_supplied`, apart from `rule_sources`, and never
-reports such a capability as `verified` or `derived`. Each capability in
-`caller_supplied` is a `caller_supplied_rule` blocker: the result is not
-payable until the values are validated outside the engine (see
-[Assurance](reading-a-result.md#payability-rules)). In the
-[capability matrix](../contracts/capability-matrix.md) these capabilities
-are labelled `caller-supplied`.
+La decisione fornita non traccia la capacità: lo fa l'evento, se ha prodotto un effetto. Il rapporto elenca i campi in `caller_supplied`, separati da `rule_sources`, senza qualificare la capacità `verified` o `derived`. Ciascuna produce un blocco `caller_supplied_rule` finché i valori non sono verificati fuori dal motore ([garanzia](reading-a-result.md#payability-rules)). La [matrice](../contracts/capability-matrix.md) le marca `caller-supplied`.
 
 ```python
 from datetime import date
@@ -162,36 +105,20 @@ print([(b.code.value, b.feature) for b in result.blockers if b.feature == "overt
 # [('caller_supplied_rule', 'overtime')]
 ```
 
-The overtime decision of this run records the caller's multiplier `1.25`
-(`caller_supplement` `0.25`) next to the metalmeccanico weekday bands
-`OT_DIURNO` `0.25` and `OT_DIURNO_EXTRA` `0.30`; the overtime paid is
-10 * 15.00 * 1.25 = 187.50. The multiplier matches a band, so no
-`caller_multiplier_differs_from_ccnl` issue is raised; a multiplier of
-`1.40` would raise it.
+Qui `1.25` (`caller_supplement` `0.25`) corrisponde alla fascia feriale metalmeccanica `OT_DIURNO` `0.25`; l'altra, `OT_DIURNO_EXTRA`, vale `0.30`. Lo straordinario è 10 * 15.00 * 1.25 = 187.50. Non compare `caller_multiplier_differs_from_ccnl`; comparirebbe con `1.40`.
 
-### Attribution invariant
+### Controllo dell'attribuzione { #attribution-invariant }
 
-`amount_has_decision` maps each non-zero ledger entry to the capabilities
-that can post it and requires a decision of at least one of them in the
-run.
+`amount_has_decision` associa ogni movimento non nullo del libro contabile alle capacità autorizzate e richiede almeno una loro decisione.
 
-- An entry on `CASH_EARNINGS`, `NON_CASH_BENEFITS` or
-  `EMPLOYEE_DEDUCTIONS` maps by its pay-item kind: the base salary,
-  allowances and extra-month ratei to `base_salary`, an overtime earning to
-  `overtime`, an absence deduction to `absence` or `sickness`.
-- Any other entry maps by its account: `EMPLOYEE_CONTRIBUTIONS` to
-  `inps_employee`, `ORDINARY_TAX` to `irpef`, `withholding_shortfall` or
-  `shortfall_deferral`, `SURTAX` to the regional and municipal surtax or
-  to `withholding_shortfall` for surtax carried from an earlier run,
-  `TFR_ACCRUAL`, `TFR_TREASURY_FUND` and `PENSION_FUND_TFR` to `tfr`.
+- `CASH_EARNINGS`, `NON_CASH_BENEFITS`, `EMPLOYEE_DEDUCTIONS` seguono il tipo di voce: paga base, indennità e ratei di mensilità aggiuntive a `base_salary`; straordinario a `overtime`; trattenuta per assenza a `absence` o `sickness`.
+- Gli altri movimenti seguono il conto: `EMPLOYEE_CONTRIBUTIONS` a `inps_employee`; `ORDINARY_TAX` a `irpef`, `withholding_shortfall` o `shortfall_deferral`; `SURTAX` alle addizionali regionale e comunale o a `withholding_shortfall` per addizionali rinviate da un'esecuzione precedente; `TFR_ACCRUAL`, `TFR_TREASURY_FUND`, `PENSION_FUND_TFR` a `tfr`.
 
-An entry whose kind or account maps to no capability is a violation too, so
-a new posting has to name the capability that decides it. The mapping is in
-`ccnl_engine.reconciliation.attribution.validators`.
+Anche una voce o un conto senza capacità associata viola il controllo. Per una nuova registrazione indica la capacità che la decide in `ccnl_engine.reconciliation.attribution.validators`.
 
-## Versioning {#versioning}
+## Versioni {#versioning}
 
-Every payroll computation records exactly which ruleset versions it used. With `result` from the preceding calculation example:
+Ogni calcolo conserva le versioni esatte dei ruleset. Con il `result` dell'esempio precedente:
 
 ```python
 from ccnl_engine import engine_version
@@ -202,6 +129,4 @@ for decision in result.decisions:
     print(decision.capability, decision.rule, decision.rule_version)
 ```
 
-Each decision names the ruleset it applied (`rule`, `rule_version`), e.g.
-`tax/variable-pay-rules/2026` at `2026.1`. To reproduce a historical result,
-pin the same `ccnl-engine` package version: it ships the knowledge bundle.
+Ogni decisione indica `rule` e `rule_version`, per esempio `tax/variable-pay-rules/2026` alla versione `2026.1`. Per riprodurre il risultato fissa la stessa versione di `ccnl-engine`: contiene anche il bundle.

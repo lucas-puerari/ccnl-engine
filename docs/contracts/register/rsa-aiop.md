@@ -201,12 +201,12 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! note "rsa-aiop/apprenticeship_under_classification · base_salary · impact yes · resolved"
+!!! note "rsa-aiop/apprenticeship_under_classification · base_salary · effetto sugli importi: yes · resolved"
     Apprenticeship: art. 23 pays the apprentice a share of the minimo of the destination level, 80% then 90% (A-D: 18 + 18 months; E-F: 21 + 21 months); the earlier note read it as sotto-inquadramento. (review of 2026-12-04)
 
-    **Applies when:** `base_salary` applies.
+    **Quando:** si applica `base_salary`.
 
-    **Remediation:** Resolved: percentage tracks of art. 23 (review of 2026-12-04).
+    **Come si risolve:** Resolved: percentage tracks of art. 23 (review of 2026-12-04).
 
 ### Di tutto il motore
 

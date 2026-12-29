@@ -107,7 +107,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare (2 clausole) | Art. 38 | calcolata, lettura da confermare |
     | Minimo tabellare (2 clausole) | Art. 38 | non ancora calcolata |
     | Minimo tabellare (5 clausole) | Art.15 | non ancora calcolata |
-    | Minimo tabellare (2 clausole) | Art.38 table | non ancora calcolata |
+    | Minimo tabellare (2 clausole) | Art.38 tabella | non ancora calcolata |
     | Minimo tabellare | Arts.12 bis-14 | non ancora calcolata |
     | Minimo tabellare | Arts.14-15 | non ancora calcolata |
     | Minimo tabellare | Arts.34-38 | non ancora calcolata |

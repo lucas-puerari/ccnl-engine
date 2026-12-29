@@ -335,19 +335,19 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! note "impiegati-tecnici-agricoli/eban_agrifondo_missing · bilateral_funds · impact yes · resolved"
+!!! note "impiegati-tecnici-agricoli/eban_agrifondo_missing · bilateral_funds · effetto sugli importi: yes · resolved"
     BILATERAL AND PENSION FUNDS. Agrifondo (art. 43): employer 1.2% and worker 1.2% of a worker enrolled voluntarily (employer_funds AGRIFONDO), and the contributo contrattuale aggiuntivo of 10 EUR a month for every quadro and impiegato until 31/12/2027 (contractual_fund_contribution). EBAN: art. 7 funds the committee for these workers from a share of the contributo di assistenza contrattuale of art. 67, whose measure a separate agreement sets; ENPAIA collects it at 1.72 EUR a month for 12 months, half each (health_funds cac).
 
-    **Applies when:** `bilateral_funds` applies.
+    **Quando:** si applica `bilateral_funds`.
 
-    **Remediation:** Resolved: art. 7, 43 and 67 of the CCNL, the ENPAIA manual of October 2025 and the ENPAIA-Agrifondo circular of 15 June 2022 read on 2026-11-28.
+    **Come si risolve:** Resolved: art. 7, 43 and 67 of the CCNL, the ENPAIA manual of October 2025 and the ENPAIA-Agrifondo circular of 15 June 2022 read on 2026-11-28.
 
-!!! note "impiegati-tecnici-agricoli/dual_apprenticeship_school_year · base_salary · impact yes · resolved"
+!!! note "impiegati-tecnici-agricoli/dual_apprenticeship_school_year · base_salary · effetto sugli importi: yes · resolved"
     FIRST-LEVEL PERIOD (All. F, pp. 86-87): 'la retribuzione, in ragione del titolo da conseguire e dell'anno scolastico/formativo di effettiva frequenza, è stabilita in percentuale'. The tracks qualifica, diploma, attivato_primo_anno, corso_integrativo and diploma_o_certificato_annuale follow the rows of the table by course and school year (Apprentice.track and Apprentice.school_year).
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Remediation:** Resolved: the first-level tracks are keyed by the course and the school year attended (Apprentice.school_year), read on 2026-11-28.
+    **Come si risolve:** Resolved: the first-level tracks are keyed by the course and the school year attended (Apprentice.school_year), read on 2026-11-28.
 
 ### Di tutto il motore
 

@@ -599,33 +599,33 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! note "metalmeccanico-federmeccanica/overtime_exempt_quota_supplement · overtime · impact yes · resolved"
+!!! note "metalmeccanico-federmeccanica/overtime_exempt_quota_supplement · overtime · effetto sugli importi: yes · resolved"
     OVERTIME, QUOTE ESENTI (art. 7, ipotesi of 22 November 2025 p. 35): 8% more per overtime hour of the regime past 40 hours a year (shift workers, firms above 200 employees) or 48 (workers not on shifts in firms up to 200) is added when the event states the hours of the regime worked earlier in the year (OvertimeEvent.exempt_quota_hours_before) and, in a firm up to 200 employees, whether the worker is on shifts (OvertimeEvent.in_periodic_shift). Without those facts the premium is not added and the run carries this limitation.
 
-    **Applies when:** `overtime` applies; the run takes the engine code path.
+    **Quando:** si applica `overtime`; il calcolo passa da quella parte del motore.
 
-    **Remediation:** Resolved (2026-11-15): exempt_quota_hours_before stated places the overtime in the regime, absent it is agreed overtime; an event in the regime whose quota needs the turnista status has a missing_fact in_periodic_shift (overtime_exempt_quota_unknown).
+    **Come si risolve:** Resolved (2026-11-15): exempt_quota_hours_before stated places the overtime in the regime, absent it is agreed overtime; an event in the regime whose quota needs the turnista status has a missing_fact in_periodic_shift (overtime_exempt_quota_unknown).
 
-!!! note "metalmeccanico-federmeccanica/part_time_supplementary_rate · overtime · impact yes · resolved"
+!!! note "metalmeccanico-federmeccanica/part_time_supplementary_rate · overtime · effetto sugli importi: yes · resolved"
     PART-TIME SUPPLEMENTARY HOURS: work up to 40 weekly hours earns an all-inclusive 10% on the overtime-premium pay elements until supplementary hours exceed 50% of agreed annual part-time hours; the excess earns 20% (CCNL 5 February 2021, PDF p. 58). The rate past the yearly share is paid when the event states the supplementary hours worked earlier in the year and the agreed annual hours (OvertimeEvent.supplementary_hours_before, agreed_annual_hours); without them the base rate is paid and the run carries this limitation. The elastic clauses of the same section (PDF p. 57: 10% for a rearranged placement of hours, 15% for an increase in duration up to 25% of the normal annual part-time hours) and the conditions of supplementary work are not modelled.
 
-    **Applies when:** `overtime` applies; the run takes the engine code path.
+    **Quando:** si applica `overtime`; il calcolo passa da quella parte del motore.
 
-    **Remediation:** Resolved (2026-11-15): the supplementary hours without the earlier hours or the agreed annual hours have a missing_fact supplementary_hours_before or agreed_annual_hours (overtime_supplementary_share_unknown).
+    **Come si risolve:** Resolved (2026-11-15): the supplementary hours without the earlier hours or the agreed annual hours have a missing_fact supplementary_hours_before or agreed_annual_hours (overtime_supplementary_share_unknown).
 
-!!! note "metalmeccanico-federmeccanica/elemento_perequativo · base_salary · impact yes · resolved"
+!!! note "metalmeccanico-federmeccanica/elemento_perequativo · base_salary · effetto sugli importi: yes · resolved"
     ELEMENTO PEREQUATIVO (Sez. Quarta Tit. IV Art. 13): 485 euro a year with the June pay to the worker in service on 1 January of a company without second-level bargaining (EmployerProfile.second_level_premium false), for the months of the year before over twelve; the engine pays it (parameters.equalisation_element). It is reduced by the pay above the CCNL of the year before, which the caller states in PriorYearTaxFacts.pay_above_ccnl; not stated, the run reads the individual elements in force on 31 December of the year before, for each month served, on twelve monthly payments, and names the missing fact. A run without the employment period pays none; a second-level element the employer states counts when in force in the year before.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Remediation:** Resolved (2026-11-15): PriorYearTaxFacts.pay_above_ccnl states the pay above the CCNL of the year before, which the element is reduced by 'fino a concorrenza'; not stated, the run reads the individual elements and names the missing fact pay_above_ccnl.
+    **Come si risolve:** Resolved (2026-11-15): PriorYearTaxFacts.pay_above_ccnl states the pay above the CCNL of the year before, which the element is reduced by 'fino a concorrenza'; not stated, the run reads the individual elements and names the missing fact pay_above_ccnl.
 
-!!! note "metalmeccanico-federmeccanica/part_time_elastic_clauses · overtime · impact yes · resolved"
+!!! note "metalmeccanico-federmeccanica/part_time_elastic_clauses · overtime · effetto sugli importi: yes · resolved"
     PART-TIME ELASTIC CLAUSES (CCNL 5 February 2021, PDF p. 57): 10% for a rearranged placement of the hours and 15% for an increase in duration up to 25% of the normal annual part-time hours. The caller states the hours in an OvertimeEvent of kind elastica_collocazione or elastica_aumento.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Remediation:** Resolved (2026-11-15): OvertimeEvent kind elastica_collocazione pays the 10% on the moved hours, elastica_aumento the added hours at 15% (bands OT_ELASTICA_*).
+    **Come si risolve:** Resolved (2026-11-15): OvertimeEvent kind elastica_collocazione pays the 10% on the moved hours, elastica_aumento the added hours at 15% (bands OT_ELASTICA_*).
 
 ### Di tutto il motore
 

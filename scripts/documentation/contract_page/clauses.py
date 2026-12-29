@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, Final
 
 from ccnl_engine.agreement.census.loaders import load_census
 from ccnl_engine.agreement.census.models import CensusOrigin, RuleState
-from scripts.documentation.contract_page.italian import cell
+from scripts.documentation.contract_page.italian import article
 from scripts.documentation.contract_page.labels import institute_labels, require_labels
 
 if TYPE_CHECKING:
@@ -62,7 +62,7 @@ def _article(row: Requirement, documents: dict[str, str]) -> str:
     """
     if row.source is None:
         return "-"
-    section = cell(row.source.section)
+    section = article(row.source.section)
     url = documents.get(row.source.document_id, "")
     if not url.startswith(("http://", "https://")):
         return section

@@ -1,198 +1,76 @@
-# Bilateral fund reference
+# Riferimento sui fondi bilaterali
 
-Use this reference when a contract declares a bilateral fund. For example, a fund without an alternative is posted whether or not the employer names it.
+Usa questa pagina quando il CCNL prevede un fondo bilaterale: trovi quote, alternative e casi particolari. Per decidere cosa dichiarare, parti da [fondi del datore](pay-components-funds.md#bilateral-funds-fondi-bilaterali).
 
-Use [Employer funds](pay-components-funds.md#bilateral-funds-fondi-bilaterali)
-to decide what to declare. This page details the fund rules and examples.
+## Fondi bilaterali { #bilateral-funds-fondi-bilaterali }
 
-## Bilateral funds (*fondi bilaterali*)
+Molti CCNL prevedono fondi sanitari o di formazione per ogni lavoratore. Se il datore non li versa, al lavoratore spetta invece un elemento distinto. Controlla `parameters.health_funds` e passa i codici dei fondi pagati in `EmployerProfile.contractual_funds`, oppure un insieme vuoto.
 
-Many CCNLs require contributions to sector bilateral bodies (health funds,
-training funds) for every worker, and owe the worker of an employer that does
-not pay them an *elemento distinto* instead. A CCNL that models them lists
-them in `parameters.health_funds`; the employer states the codes of the funds
-it pays in `EmployerProfile.contractual_funds` (an empty set for none):
+I fondi senza alternativa e senza gruppo (mètaSalute, EBM Salute, Qu.A.S., Quadrifor, benefici flessibili) si versano comunque. Per gli altri vale:
 
-A fund the CCNL owes with no alternative element and no group (mètaSalute,
-EBM Salute, Qu.A.S., Quadrifor, the flexible benefits) is posted whatever the
-employer states: there is nothing to choose. The fact decides the funds with
-an element or a group:
-
-| Employer fact | Effect on the run (capability `contractual_funds`) |
+| Scelta del datore | Esito nella funzionalità `contractual_funds` |
 |---|---|
-| `None` | the owed funds posted, the others not, `missing_fact contractual_funds` blocker |
-| the fund is named | employer share to `bilateral_fund_employer`, INPS solidarity on it (10% for a health fund) to `employer_contributions`, worker share withheld to `bilateral_fund_employee` and, for a health fund, taken out of the IRPEF base (TUIR art. 51 c. 2 lett. a); on the extra months only when the CCNL says so |
-| the fund is not named | the elemento distinto as an earning in the INPS and IRPEF bases (and the TFR base when the CCNL says so), on the extra months when it is due "per 14 mensilità" |
+| `None` | Versa i fondi obbligatori, non gli altri; blocco `missing_fact contractual_funds` |
+| Fondo indicato | Quota datore in `bilateral_fund_employer`, solidarietà INPS in `employer_contributions` (10% per fondo sanitario); quota lavoratore trattenuta in `bilateral_fund_employee`, fuori dall'imponibile IRPEF per fondi sanitari (art. 51 c. 2 lett. a TUIR). Sulle mensilità aggiuntive solo se previsto dal CCNL |
+| Fondo omesso | Elemento distinto nella base INPS e IRPEF, anche nella base TFR se previsto; sulle mensilità aggiuntive se dovuto «per 14 mensilità» |
 
-A CCNL may owe a contribution and leave its measure to agreements it does not
-print (Commercio art. 259, the contributo di assistenza contrattuale,
-`ascom_covelco`). The employer that pays it names the fund and states the
-rate: `EmployerProfile.fund_rates={"ascom_covelco": FundRate(employer, worker,
-FundRateBase.MINIMUM)}`, `MONTHLY_PAY` for a share of the gross pay. Named
-without a rate, nothing is posted, with the non-blocking notice
-`contractual_fund_rate_unknown`; not named, nothing is posted.
+Se il CCNL lascia l'aliquota ad accordi non riportati, come il contributo di assistenza contrattuale del Commercio art. 259 (`ascom_covelco`), indica il fondo e la tariffa: `EmployerProfile.fund_rates={"ascom_covelco": FundRate(employer, worker, FundRateBase.MINIMUM)}`. Per una quota sulla paga lorda usa `MONTHLY_PAY`. Se indichi il fondo senza tariffa non versa nulla e segnala, senza blocco, `contractual_fund_rate_unknown`; se non lo indichi non versa nulla.
 
-The shares are per capita: a fixed share is due in full whatever the part
-time, a share in percent follows the minimo of the run. A health fund is
-owed for every month of the employment, the months of a vertical part time
-not worked included (Fondo Est, FAQ "part time verticale": "sia per i mesi
-di effettivo svolgimento dell'attività lavorativa, sia per i mesi non
-lavorati"): such a month posts the employer share and its solidarity, and
-does not withhold the worker share from a payslip without pay; the
-non-blocking notice `contractual_fund_share_not_withheld` names the funds.
-The texts do not say what becomes of that share: not withholding it is our
-reading, and in the other one it stays a debt of the worker, which the
-employer recovers as agreed with the worker. A month whose events leave no
-pay, a work injury INAIL covers by itself included, is read alike.
+La quota fissa è per persona e non si riduce per il tempo parziale; quella percentuale segue il minimo del periodo. Il fondo sanitario è dovuto ogni mese del rapporto, compresi i mesi non lavorati del tempo parziale verticale (FAQ Fondo Est «part time verticale»). In un mese senza paga, anche per infortunio coperto solo dall'INAIL, il datore versa la propria quota e la solidarietà; il motore non trattiene quella del lavoratore e segnala `contractual_fund_share_not_withheld`. Le fonti non dicono che fine faccia la quota: questa è un'interpretazione; secondo l'altra resta un debito del lavoratore recuperabile secondo accordo.
 
-A fund whose regulation suspends the contribution in an unpaid leave
-(`suspended_in_unpaid_leave`: Fondo Est, Regolamento delle attività art. 3)
-posts no share, neither of the employer nor of the worker, in a month wholly
-in one. The kind of leave decides, not the pay:
+Se `suspended_in_unpaid_leave` è previsto (Fondo Est, Regolamento delle attività art. 3), un mese interamente in aspettativa non retribuita sospende entrambe le quote. Conta il tipo di assenza, non la paga.
 
-| Month wholly in | Fondo Est |
+| Mese intero in | Fondo Est |
 |---|---|
-| an absence no pay is due for (`no_pay_due`) | suspended |
-| a parental leave, with the INPS indemnity or without | suspended (circular 2/2010, FAQ "maternità facoltativa") |
-| a sickness past the comporto | suspended (circular 2/2010, "aspettativa non retribuita per malattia"); that the days past the comporto are such a leave is our reading |
-| a sickness within the comporto, paid or not | due |
-| a disciplinary suspension, an unjustified absence or a strike | due: none is a leave; our reading |
-| a maternity leave, compulsory or anticipated | due (FAQ) |
-| another leave INPS or INAIL indemnifies | due: the fund does not list it; our reading |
+| Assenza senza paga dovuta (`no_pay_due`) | Sospeso |
+| Congedo parentale, con o senza indennità INPS | Sospeso (circ. 2/2010, FAQ «maternità facoltativa») |
+| Malattia oltre il comporto | Sospeso (circ. 2/2010, «aspettativa non retribuita per malattia»); assimilare quei giorni all'aspettativa è una nostra interpretazione |
+| Malattia entro il comporto, pagata o no | Dovuto |
+| Sospensione disciplinare, assenza ingiustificata, sciopero | Dovuto: non sono aspettative, secondo la nostra interpretazione |
+| Maternità obbligatoria o anticipata | Dovuto (FAQ) |
+| Altro congedo indennizzato da INPS o INAIL | Dovuto: il fondo non lo elenca, secondo la nostra interpretazione |
 
-FONTUR (Terme) has the same clause (regulation art. 4 c. 4), so its shares of
-10.00 and 2.00 EUR stop too, with the same leaves as our reading. The year is
-paid by 31 January and no clause gives an instalment back: a firm that has paid
-it bears 11.00 EUR for the month, the solidarity contribution included.
+FONTUR (Terme) ha la stessa clausola, art. 4 c. 4 del regolamento: le quote di 10,00 € e 2,00 € si fermano negli stessi casi, secondo questa interpretazione. L'anno si paga entro il 31 gennaio e non è previsto un rimborso: chi ha già pagato sostiene 11,00 € per quel mese, solidarietà inclusa. Anche ASTER (Terziario Confesercenti) sospende 13,00 € e 2,00 €: lo dice la FAQ sul regolamento non pubblicato. Per i tipi di assenza si usa l'interpretazione della tabella.
 
-ASTER (Terziario Confesercenti) suspends its 13.00 and 2.00 EUR too: the FAQ
-of the fund says so of its Regolamento, which is not published. Which leaves
-count is the reading of the table above.
+### Anno di iscrizione a Qu.A.S. { #the-year-of-the-enrolment-in-quas }
 
-### The year of the enrolment in Qu.A.S.
+Qu.A.S. incassa l'anno insieme (regolamento art. 3). `ContractualFund.first_year_whole_from` determina quanto si paga nell'anno d'iscrizione del quadro.
 
-The fund charges a year at once (regulation art. 3), so
-`ContractualFund.first_year_whole_from` changes the year a quadro is enrolled:
-
-| Run | Worker | Employer |
+| Periodo | Lavoratore | Datore |
 |---|---|---|
-| the month of the enrolment | the whole yearly share, 56.00 or 50.00 EUR | the months left of the year, the month itself up to its 15th day: hired on 10 March 2026, 390 x 10 / 12 = 325.00 |
-| the other months of that year | nothing | nothing |
-| from the 1 January after it | a twelfth a month | a twelfth a month |
+| Mese d'iscrizione | Quota annua intera, 56.00 o 50.00 € | Mesi residui dell'anno, incluso il mese d'ingresso fino al giorno 15: assunto il 10 marzo 2026, 390 x 10 / 12 = 325.00 |
+| Altri mesi di quell'anno | Nulla | Nulla |
+| Dal 1 gennaio successivo | Un dodicesimo al mese | Un dodicesimo al mese |
 
-The enrolment is the hiring, or the passage from a level the fund does not
-cover when the plan has the change of level (`SeniorityFact.promotion` for a
-single run). Nothing is given back when the employment ends in the year.
+L'iscrizione avviene all'assunzione oppure al passaggio da un livello non coperto, se il piano registra la promozione (`SeniorityFact.promotion` per un singolo calcolo). Alla cessazione nell'anno non c'è rimborso.
 
-The first employer of the year pays the year, so a later one owes nothing,
-neither the shares nor the fee of the enrolment: name the fund in
-`Employment.funds_paid_this_year`, also for a quadro the same firm hires again
-in the year. Not stated, the run of a worker hired after 1 January charges the
-year, with the non-blocking notice `fund_year_paid_before_unknown`; an empty
-set confirms that nobody paid it.
+Paga l'anno il primo datore. Se un altro lo ha già pagato, o lo stesso datore riassume il quadro nell'anno, indica il fondo in `Employment.funds_paid_this_year`: non sono dovute né quote né iscrizione. Se il dato non è fornito per un assunto dopo il 1 gennaio, il motore addebita l'anno e segnala `fund_year_paid_before_unknown` senza blocco; un insieme vuoto conferma che nessuno ha pagato. In un mese d'iscrizione senza paga, non trattiene la quota intera: resta da recuperare, come indica `contractual_fund_share_not_withheld`.
 
-A month of the enrolment without pay withholds nothing: the whole share stays
-to recover, as the notice `contractual_fund_share_not_withheld` says.
+La trattenuta in busta paga è una nostra interpretazione: il testo non la prescrive e il datore versa tutto al fondo all'iscrizione. La regola parte dal regolamento letto del 2025. Non si applica al Terziario Confesercenti, che usa Hygeia e non figura nel regolamento Qu.A.S.
 
-The payslip of the withholding is our reading: no text names it, and the firm
-pays the whole sum to the fund at the enrolment. The rule starts in 2025, the
-first regulation read. It is not in Terziario Confesercenti, whose fund is
-Hygeia and which the regulation of Qu.A.S. does not list.
+### Quota d'iscrizione sanitaria { #enrolment-fee-of-a-health-fund-quota-una-tantum }
 
-### Enrolment fee of a health fund (*quota una tantum*)
+`ContractualFund.enrolment_fee` è una quota una tantum del datore, con solidarietà del 10%, senza effetto sulla paga del lavoratore. Si addebita solo per un fondo versato dal datore, anche se il primo mese è interamente in aspettativa non retribuita: si sospendono solo le quote mensili.
 
-Some funds charge the employer a fee once (`ContractualFund.enrolment_fee`).
-It is a cost of the firm, with the 10% solidarity contribution on it, and never
-touches the pay of the worker. A run charges it only for a fund the employer
-pays, also when the first month is wholly in an unpaid leave, which suspends
-the monthly shares alone. Who owes it depends on the clause:
-
-| Clause | Example | The run charges it | Not stated |
+| Clausola | Esempio | Quando si addebita | Se manca il dato |
 |---|---|---|---|
-| at the enrolment, no word on an earlier one | Qu.A.S. in Commercio, 285.90 | in the month of hiring | |
-| at the first enrolment of the worker (`first_only`) | Fontur in Terme, 15.00; Fondo Est in Pubblici esercizi and FIAVET, 15.00 (8.00 part time); Qu.A.S. in Turismo, 340.00 | in the month of hiring, unless `Employment.funds_joined_before` names the fund | charged, with the non-blocking notice `fund_first_enrolment_unknown` and the amount |
-| when the firm first joins (`firm_joining`) | Fondo Est in Commercio and Autoscuole, 30.00 | in the month `EmployerProfile.funds_joined_on` gives for the fund, for each worker in force and not enrolled before | not charged, with the non-blocking notice `fund_firm_joining_unknown` and the amount, in the month of hiring |
+| Iscrizione senza condizioni precedenti | Qu.A.S. Commercio, 285.90 | Mese d'assunzione | |
+| Prima iscrizione del lavoratore (`first_only`) | Fontur Terme, 15.00; Fondo Est Pubblici esercizi e FIAVET, 15.00 (8.00 per tempo parziale); Qu.A.S. Turismo, 340.00 | Mese d'assunzione, salvo fondo in `Employment.funds_joined_before` | Addebita e segnala `fund_first_enrolment_unknown`, con importo, senza blocco |
+| Prima adesione dell'impresa (`firm_joining`) | Fondo Est Commercio e Autoscuole, 30.00 | Mese indicato per il fondo in `EmployerProfile.funds_joined_on`, per ogni lavoratore in forza non già iscritto | Non addebita; nel mese d'assunzione segnala `fund_firm_joining_unknown`, con importo, senza blocco |
 
-A worker in service when a fund starts (Terme, 1 January 2025) is not charged
-by any run.
+Non addebita la quota a chi era già in servizio quando nasce il fondo (Terme, 1 gennaio 2025). Un mese trascorso solo in parte in aspettativa paga la quota intera: la FAQ dice che il mese «non può essere frazionato». Il datore può continuare a pagare a proprie spese durante la sospensione; `contractual_fund_suspended_in_unpaid_leave` indica senza blocco quota mensile e assenze coperte.
 
-A month partly in a leave owes the whole contribution: the month "non può essere
-frazionato" (FAQ, on the month of leaving). The regulation leaves the employer free to go on paying at its own cost: the non-blocking notice
-`contractual_fund_suspended_in_unpaid_leave` says so, with the monthly amount
-and the leaves it covers.
+Se assenze non retribuite o malattia senza retribuzione azzerano la busta paga, un fondo non sospeso mantiene la quota fissa del datore ma non trattiene quella del lavoratore, come nel tempo parziale verticale. Le quote percentuali (enti bilaterali, Co.Ve.L.Co. «sulle retribuzioni corrisposte», quota contrattuale previdenziale) e gli elementi alternativi al fondo vanno invece a zero con la paga.
 
-A month whose absences without pay or unpaid sickness leave nothing to pay
-has a payslip at zero:
+L'elemento distinto è retribuzione: si proporziona per tempo parziale, mese parziale e ratei di mensilità aggiuntiva. Se il CCNL non specifica il tempo parziale, vale l'art. 7 c. 2 D.Lgs. 81/2015; resta intero solo se previsto (`alternative_scaled: false`: CED art. 221 e Studi professionali art. 13, «non è riproporzionabile»). Se la clausola dice che entra in tutti gli istituti o nella retribuzione di fatto, `alternative_in_pay` lo include nella paga del mese: straordinario, malattia, ratei, ferie residue e preavviso lo comprendono. Se è dovuto per 13 mensilità in un CCNL da 14, entra nella tredicesima. Altrimenti resta una somma separata. Se la clausola lo esclude dal TFR, resta escluso anche dal calcolo delle ferie retribuite, del preavviso, delle festività di domenica, delle ore e dei premi basati sulla paga.
 
-- a fund not suspended is read like a month of vertical part time not worked:
-  the fixed employer share is owed, the worker share is not withheld;
-- a share in percent (the bilateral bodies, Co.Ve.L.Co. "sulle retribuzioni
-  corrisposte", the contractual contribution to a pension fund) and the
-  elements in place of a fund are zero with the pay.
+`annual` ripartisce una quota annua su dodici mesi, come Qu.A.S. dopo il primo anno. Un `group` riunisce fondi alternativi per un solo obbligo: E.B.M. Confapi costa 5 € con RLS interno, 6 € senza; se non ne indichi nessuno, paga una volta l'elemento. `alternative_in` condivide un elemento fra fondi versati insieme: CADIPROF ed EBIPRO Studi professionali, 43 € per 14 mesi; anche il fondo che nomina l'elemento altrui è una scelta, e ometterli entrambi genera un solo elemento. `reduced_employer` e `reduced_up_to_weekly_hours` riducono la quota del datore per tempi parziali entro una soglia di ore settimanali.
 
-The element is pay: part time, a partial month and the ratei of an extra month
-scale it. D.Lgs. 81/2015 art. 7 c. 2 is the rule for a clause that says nothing
-of the part time ("riproporzionato in ragione della ridotta entità della
-prestazione lavorativa"); a part-timer has it whole only where the text says so
-(`alternative_scaled: false`: CED art. 221 and Studi professionali art. 13, "non
-è riproporzionabile").
+Con `charged_in_month`, la quota annua intera va solo nel calcolo ordinario del mese. Un fondo `welfare`, come i benefici flessibili Federmeccanica, Confapi e Unimatica, genera un beneficio non monetario: costo del datore fuori da paga, imponibili e TFR. Con `late_entry_whole` chi viene assunto o supera la prova più tardi riceve tutto in quel mese; con `leaver_whole` (Confapi e Unimatica) chi cessa prima riceve tutto nel mese di cessazione. Chi cessa durante la prova non riceve nulla. Per aspettativa non retribuita nell'intero mese il motore lo addebita e segnala `welfare_charged_in_unpaid_leave`; non spetta se l'aspettativa copre l'intero periodo previsto dalla clausola, e `Employment.funds_paid_this_year` lo esclude. Per fondi CCNL non ancora modellati resta una limitazione aperta: passa gli importi dovuti nel periodo tramite `BilateralFundEvent`.
 
-Where the clause puts it in the pay ("incide su tutti gli istituti", "rientra
-nella retribuzione di fatto"), `alternative_in_pay` makes it an allowance of the
-month: the hour of overtime, the day of sickness, the ratei, the leave left and
-the notice hold it. An element due on thirteen payments of a CCNL with fourteen
-is then in the 13th. Without those words it is a sum apart. An element out of
-the TFR ("escluso il TFR") stays out of it in what is measured on the pay too:
-the leave paid, the notice, a holiday on a Sunday, the hours and the premiums.
+Una tariffa provinciale può imporre un minimo mensile del datore (`floor`): A.P.E. su 160 ore, intero anche per tempo parziale, non dovuto se l'assunzione è dopo il 13, la cessazione prima del 19 oppure ci sono 60 ore d'assenza. `counted_allowances` aggiunge voci CCNL ai calcoli percentuali orari: a Vicenza l'EDR entra nel 4.95% e nel 18.5%.
 
-A yearly amount (`annual`, e.g. Qu.A.S. after the first year) is charged a twelfth a month.
-Funds that are alternative ways to meet one obligation share a `group` (the E.B.M. of
-Confapi: 5 EUR for a firm with an internal RLS, 6 EUR without): the employer
-names the one it pays, and naming none owes the element once. Funds paid
-together with a single element share it through `alternative_in` (CADIPROF and
-EBIPRO of the Studi professionali: 43 EUR for 14 months for both): the fund
-that names another's element is a choice too, and not naming either owes the
-element once. A fund may set
-a reduced employer share for a part-timer up to a number of weekly hours
-(`reduced_employer`, `reduced_up_to_weekly_hours`). A yearly amount charged
-whole in one month (`charged_in_month`) is posted only on the regular run of
-that month; a `welfare` fund (the flexible benefits of Federmeccanica, Confapi
-and Unimatica) posts the employer amount as a non-cash benefit, an employer
-cost outside the pay, its bases and the TFR. With `late_entry_whole` who is
-hired, or ends the probation, later in the year has it whole in that month;
-with `leaver_whole` (Confapi and Unimatica) who leaves earlier in the year has it
-whole in the month of the end. Who leaves during the probation has none. A
-worker in an unpaid leave for the whole month is charged it with the notice
-`welfare_charged_in_unpaid_leave`: it is not due when the leave lasts the whole
-period of the clause, and `Employment.funds_paid_this_year` leaves it out. A CCNL whose funds are not modelled
-yet keeps its open limitation; for those, pass the amounts due in the period
-as a `BilateralFundEvent`.
-
-A provincial fund rate may have a least employer share for each worker and
-month (`floor`: the A.P.E. on 160 hours, whole for a part time, not owed for a
-hire after the 13th, an end before the 19th or 60 hours of absence), and a
-provincial table may count an allowance of the CCNL in its hourly percentages
-(`counted_allowances`: the EDR in the 4.95% and the 18.5% of Vicenza).
-
-The employee portion of an event
-reduces net pay; the employer portion increases employer cost. Under a CCNL
-with a Cassa Edile, 15% of both portions of an operaio's event joins the INPS
-base and the employee portion, withheld from a pay already in it, leaves it
-in full (L. 153/1969 art. 12 c. 6: the worker's sums paid to the Cassa enter
-at 15% only); state the quote di adesione contrattuale, and
-any line the provincial Cassa leaves out of its 15%, in an event of their own
-with `in_cassa_edile_share=False`. When the run pays that fund too (one of the
-CCNL or of the provincial table), name it in `fund` (`"quota_nazionale"`,
-`"sanedil"`, `"ape"`): the event then replaces what the run would charge. An
-event without a name raises the notice `bilateral_fund_event_unnamed` when the
-run pays funds, and a quota out of the 15% without a name is refused while the
-run withholds one by default. For the
-pension fund of the CCNL use the enrolment described in
-[Pension funds](pay-components-funds.md#pension-funds-previdenza-complementare) instead.  A CCNL that
-fixes its contribution per paid hour in the bundle (the Cas.Sa.Colf of the
-CCNL lavoro domestico, see [Domestic work](domestic-work.md)) is charged by the
-engine itself, on the same accounts, under the `assistance_contribution`
-capability.
+In un evento, la quota lavoratore riduce il netto e quella del datore aumenta il costo. Per un operaio con Cassa Edile, il 15% di entrambe entra nella base INPS; la quota lavoratore, trattenuta da una paga che già la comprende, non ne riduce la base (art. 12 c. 6 L. 153/1969). Indica le quote di adesione contrattuale e le voci escluse dal 15% dalla Cassa provinciale in un evento distinto con `in_cassa_edile_share=False`. Se il motore paga già quel fondo, CCNL o tariffa provinciale, indica `fund` (`"quota_nazionale"`, `"sanedil"`, `"ape"`): l'evento sostituisce la quota automatica. Se ometti il nome mentre il motore paga fondi, segnala `bilateral_fund_event_unnamed`; rifiuta una quota esclusa dal 15% senza nome quando trattiene automaticamente. Per il fondo pensione del CCNL usa invece l'[adesione previdenziale](pay-components-funds.md#pension-funds-previdenza-complementare). Il contributo a ore pagate già nel bundle, come Cas.Sa.Colf del [lavoro domestico](domestic-work.md), è calcolato dal motore sugli stessi conti nella funzionalità `assistance_contribution`.
 
 ```python
 from datetime import date
@@ -235,4 +113,3 @@ result = engine.calculate_period(
 )
 print(result.period_net, result.period_employer_cost)
 ```
-

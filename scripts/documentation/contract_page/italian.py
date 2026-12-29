@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Final
@@ -84,3 +85,72 @@ def cell(text: str) -> str:
         The text on one line, with its pipes escaped.
     """
     return " ".join(text.split()).replace("|", "\\|")
+
+
+_ENGLISH_MONTHS: Final = (
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+)
+_ENGLISH_DATE: Final = re.compile(
+    rf"(?:\b(of|from|to) )?\b(\d{{1,2}}) ({'|'.join(_ENGLISH_MONTHS)}) (\d{{4}})\b"
+)
+_JOIN: Final = {"of": "del ", "from": "dal ", "to": "al ", None: ""}
+#: Words the maintainers of the data write around an article.
+_WORDS: Final = (
+    (r"\bsigned PDF\b", "PDF"),
+    (r"\b(?:the )?renewal\b", "rinnovo"),
+    (r"\bRenewal\b", "Rinnovo"),
+    (r"\b[Aa]nnexed\b", "allegato"),
+    (r"\b[Aa]nnex(?:es)?\b", "Allegato"),
+    (r"\baccord\b", "accordo"),
+    (r"\bTable\b", "Tabella"),
+    (r"\btable\b", "tabella"),
+    (r"\btables\b", "tabelle"),
+    (r"\bnote\b", "nota"),
+    (r"\brule\b", "norma"),
+    (r"\band\b", "e"),
+)
+_ENGLISH: Final = re.compile(
+    r"\b(?:the|of|with|from|for|by|on|during|after|within|under|over|not|only"
+    r"|pay|worker|workers|office|days|months|years|hours|first|second)\b"
+)
+_REFERENCE: Final = re.compile(
+    r"^(?:\d{4} )?(?:Artt?\. ?|Allegato |Rinnovo artt?\. )\d+[\w-]*"
+    r"(?: (?:bis|ter|quater)\b)?(?:\(\d+\))?"
+)
+
+
+def article(section: str) -> str:
+    """Return the article of a source in Italian.
+
+    The data name it in the words of their maintainers, partly English.  A
+    whole English sentence leaves the article it starts with.
+
+    Returns:
+        ``Art. 50 (rinnovo del 28 maggio 2026, p. 29)``.
+    """
+
+    def _date(match: re.Match[str]) -> str:
+        join, number_, name, year = match.groups()
+        first = "1°" if number_ == "1" else number_
+        joined = _JOIN[join]
+        if first.startswith(("8", "11")) and joined:
+            joined = f"{joined[:-2]}ll'" if joined != "al " else "all'"
+        return f"{joined}{first} {_MONTHS[_ENGLISH_MONTHS.index(name)]} {year}"
+
+    text = _ENGLISH_DATE.sub(_date, cell(section))
+    for pattern, word in _WORDS:
+        text = re.sub(pattern, word, text)
+    if _ENGLISH.search(text) and (found := _REFERENCE.match(text)):
+        return found.group()
+    return text

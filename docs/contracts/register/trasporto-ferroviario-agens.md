@@ -193,12 +193,12 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! note "trasporto-ferroviario-agens/seniority_amounts_before_june_2026 · seniority · impact unknown · resolved"
+!!! note "trasporto-ferroviario-agens/seniority_amounts_before_june_2026 · seniority · effetto sugli importi: unknown · resolved"
     SENIORITY AMOUNTS: art. 69 of the CCNL signed on 22 May 2025 (PDF p. 118) has one table of biennial increments, with no date of its own; the same amounts apply from 1 June 2025, 1 November 2025 and 1 June 2026.
 
-    **Applies when:** `seniority` applies; before 2026-06-01.
+    **Quando:** si applica `seniority`; prima del 2026-06-01.
 
-    **Remediation:** Resolved: art. 69 read on 2026-11-15, one table for every tranche.
+    **Come si risolve:** Resolved: art. 69 read on 2026-11-15, one table for every tranche.
 
 ### Di tutto il motore
 

@@ -1,18 +1,10 @@
-# Engine
+# Motore { #engine }
 
-Use `PayrollEngine` to calculate one payroll run or a competence year. For example, the first block below computes a January run.
+Usa `PayrollEngine` per calcolare un cedolino o un anno di competenza. Passi rapporto, datore di lavoro, dati del periodo e regole applicabili; ricevi un `PeriodResult` dettagliato. A parità di input e versione delle regole, il risultato è identico: il motore è una funzione pura.
 
-The engine takes a payroll scenario (the employment, the employer, the facts
-of the run and the applicable rules) and returns a fully itemised
-`PeriodResult`. It is a pure
-function: given the same inputs and the same knowledge base version, it always
-produces the same output.
+## Punto di ingresso: `PayrollEngine` { #entry-point-payrollengine }
 
-## Entry point: `PayrollEngine`
-
-Construct the engine with `PayrollEngine.bundled()` and call
-`calculate_period()` for a single pay run or `calculate_competence_year()` for a full
-year:
+Crea il motore con `PayrollEngine.bundled()`. Chiama `calculate_period()` per un cedolino, `calculate_competence_year()` per l'anno.
 
 ```python
 from datetime import date
@@ -48,13 +40,9 @@ print(result.period_gross)
 print(result.period_net)
 ```
 
-This first run is a simulation. Missing employment history and required facts
-can block payment. See [Opening state](opening-state.md) and
-[Required facts](integration.md#facts-a-scenario-needs) for a payable run.
+Questo primo calcolo è una simulazione. La mancanza della storia del rapporto o di dati obbligatori può impedire il pagamento. Leggi [lo stato iniziale](opening-state.md) e [i dati richiesti](integration.md#facts-a-scenario-needs).
 
-The next example continues with `engine`, `employment` and `employer` above.
-To add period-specific events (overtime, absences, benefits), pass them in
-the `PeriodFacts` of the run:
+Per aggiungere straordinari, assenze o benefit al periodo, passa gli eventi in `PeriodFacts`. L'esempio riusa `engine`, `employment` ed `employer`:
 
 ```python
 from datetime import date
@@ -82,70 +70,31 @@ result = engine.calculate_period(
 )
 ```
 
-`calculate_period()` returns a `PeriodResult` with its assurance, issues, decisions,
-gross, net, pay items, the closing state and a full ledger of every
-accounting entry. See [API: `ccnl_engine`](../api/ccnl_engine.md).
+`calculate_period()` restituisce stato di affidabilità, problemi, decisioni, lordo, netto, voci, stato finale e tutte le registrazioni contabili. Leggi [API: `ccnl_engine`](../api/ccnl_engine.md).
 
-## Tax year and payment date
+## Anno fiscale e data di pagamento { #tax-year-and-payment-date }
 
-`payment_date` is required on every `PeriodInput`. It selects the tax year
-of the run (TUIR art. 51 c. 1, `TaxYearPolicy`), while the run year and month
-keep selecting the contractual values (salary table, seniority, allowances):
+Indica sempre `payment_date` in `PeriodInput`. La data attribuisce l'anno fiscale secondo l'art. 51 c. 1 TUIR (`TaxYearPolicy`). L'anno e il mese del cedolino scelgono invece le regole contrattuali: tabella retributiva, scatti e indennità.
 
-| Payment of a December 2026 run | Tax year | Rule |
+| Pagamento del cedolino di dicembre 2026 | Anno fiscale | Regola |
 |---|---|---|
-| any day of December 2026 | 2026 | cash |
-| 1 to 12 January 2027 | 2026 | *cassa allargata* |
-| 13 January 2027 or later in 2027 | 2027 | cash |
-| June 2028 | 2028 | cash |
+| Qualsiasi giorno di dicembre 2026 | 2026 | Cassa |
+| Dal 1 al 12 gennaio 2027 | 2026 | *Cassa allargata* |
+| Dal 13 gennaio 2027, entro il 2027 | 2027 | Cassa |
+| Giugno 2028 | 2028 | Cassa |
 
-- The 12 January extension covers only runs of the previous year: December
-  2025 paid on 10 January 2027 belongs to 2027.
-- A payment before the first day of the run month raises `InvalidInputError`.
-- There is no upper bound on the payment date. Separate taxation of arrears
-  (TUIR art. 17) is not modelled.
-- The tax tables, INPS rates, surtax tables and year-to-date state are those
-  of the attributed tax year. The bundle ships 2026 and provisional 2027
-  tables (`ccnl_engine.catalog.supported_tax_years()`). The 2027 sources
-  are not published yet: the bundle carries the 2026 values forward.
-  A run using them, including a December 2026 paid after 12 January 2027,
-  is not payable (`provisional_ruleset` or `provisional_inps_ruleset`).
-  Any other tax year raises `UnsupportedTaxYearError`.
-- A CCNL rule the run needs with no value on the competence date (the date
-  precedes the first tranche of the bundle, or falls in a gap the data
-  declares, such as the seniority amounts of `grafica-editoria-aieg` before
-  July 2026) raises `MissingRuleError` with the CCNL (`ruleset`), the
-  `feature`, the date (`as_of`), the declared `gap_kind` and a
-  `remediation`. A rule is read only when it pays something: a worker with
-  no seniority increment due is computed even where the increment amounts
-  are missing.
-- `opening_state.tax_year`, when set, must match the attributed tax year: a
-  December 2026 run paid on 13 January 2027 does not close into the 2026
-  state and raises `InvalidInputError`. Open the new year with
-  `PayrollEngine.close_tax_year()` on the closing state of the last run of
-  the previous year: it resets the tax cash state and carries the
-  obligations, such as an installment recovery, and the competence runs
-  already closed. See
-  [Payroll state and the year change](payroll-state.md).
-- `opening_state` holds the history of the employment: the zero state is
-  the fact only for the first run of an employment whose start is stated,
-  and the INPS base of the worker's other employments is a fact too; a run
-  without them is not payable. See
-  [Opening state and imported balances](opening-state.md).
+- La cassa allargata vale solo per i cedolini dell'anno precedente. Dicembre 2025 pagato il 10 gennaio 2027 appartiene al 2027.
+- Pagare prima del primo giorno del mese di competenza causa `InvalidInputError`. Non c'è un limite massimo per la data. Il motore non modella la tassazione separata degli arretrati (art. 17 TUIR).
+- Tabelle fiscali, aliquote INPS, addizionali e stato progressivo sono quelli dell'anno fiscale attribuito. Il bundle include 2026 e tabelle provvisorie 2027 (`ccnl_engine.catalog.supported_tax_years()`). Le fonti 2027 non sono ancora pubblicate: il bundle ripete i valori 2026. Un calcolo che le usa, incluso dicembre 2026 pagato dopo il 12 gennaio 2027, non è liquidabile (`provisional_ruleset` o `provisional_inps_ruleset`). Ogni altro anno fiscale causa `UnsupportedTaxYearError`.
+- Se manca una regola CCNL alla data di competenza, perché la data precede la prima tranche del bundle o cade in una lacuna dichiarata, il motore causa `MissingRuleError`. L'errore indica CCNL (`ruleset`), `feature`, data (`as_of`), `gap_kind` e `remediation`. Per esempio mancano gli importi degli scatti di `grafica-editoria-aieg` prima di luglio 2026. Il motore legge la regola solo quando deve pagare quella voce: senza scatti dovuti può comunque calcolare il cedolino.
+- Se è impostato, `opening_state.tax_year` deve corrispondere all'anno fiscale attribuito. Dicembre 2026 pagato il 13 gennaio 2027 non chiude nello stato 2026: causa `InvalidInputError`. Apri il nuovo anno con `PayrollEngine.close_tax_year()` sullo stato finale dell'ultimo cedolino dell'anno precedente. Il metodo azzera lo stato fiscale di cassa e conserva gli obblighi, come un recupero rateale, e i cedolini di competenza già chiusi. Leggi [lo stato al cambio d'anno](payroll-state.md).
+- `opening_state` conserva la storia del rapporto. Lo stato zero è un dato valido solo per il primo cedolino se indichi la data di assunzione. Devi dichiarare anche l'imponibile INPS degli altri rapporti del lavoratore: senza questi dati il cedolino non è liquidabile. Leggi [i saldi iniziali importati](opening-state.md).
 
-## Full year: `calculate_competence_year()`
+## Anno intero: `calculate_competence_year()` { #full-year-calculate_competence_year }
 
-`calculate_competence_year()` runs every payslip of a competence year. The
-calendar is derived from the CCNL `additional_months`: tredicesima in
-December and, when granted, quattordicesima in June. The runs follow from
-that calendar; the IRPEF withholding schedule follows from the payments
-actually made in each tax year, so a December paid after 12 January settles
-the conguaglio of the year on its tredicesima and opens the next tax year
-(see [Payroll state](payroll-state.md#competence-and-tax-year-plans)).
-`calculate_tax_year(TaxYearPlan(...))` computes every payment of one tax
-year instead, late payments of an earlier competence year included.
+`calculate_competence_year()` calcola tutti i cedolini dell'anno di competenza. Il calendario deriva da `additional_months` del CCNL: tredicesima a dicembre e, se prevista, quattordicesima a giugno. Le trattenute IRPEF seguono i pagamenti effettivi nei rispettivi anni fiscali. Se paghi dicembre dopo il 12 gennaio, la tredicesima chiude il conguaglio dell'anno e il cedolino di dicembre apre l'anno fiscale seguente. Leggi [i piani per competenza e anno fiscale](payroll-state.md#competence-and-tax-year-plans). `calculate_tax_year(TaxYearPlan(...))` calcola invece tutti i pagamenti di un anno fiscale, inclusi quelli tardivi di anni di competenza precedenti.
 
-The next example uses `engine` and `employer` from the first example.
+L'esempio riusa `engine` ed `employer`:
 
 ```python
 from ccnl_engine import CompetenceYearPlan, Employment
@@ -162,44 +111,20 @@ year = engine.calculate_competence_year(
 print(len(year.period_results))  # 14: 12 regular runs, tredicesima, quattordicesima
 ```
 
-Each run takes its `PeriodFacts` from `CompetenceYearPlan.periods`, keyed by month
-(1-12, the regular run of that month) or by run id (for example
-`"2026-12-thirteenth"`), and otherwise from `default_facts`. An entry replaces
-`default_facts` for its run, so repeat the region and the family in it, for
-example with `dataclasses.replace(default_facts, events=...)`.
-`default_facts` must carry no event. Naming a run twice (by month and by run
-id) raises `InvalidInputError`. `year.closing_state` is the state after the
-last run; `year.next_opening_state` opens the next competence year.
+Per ogni cedolino, il motore prende `PeriodFacts` da `CompetenceYearPlan.periods`, indicizzato con il mese (1-12, cedolino ordinario) oppure con l'identificativo, per esempio `"2026-12-thirteenth"`. Altrimenti usa `default_facts`. La voce specifica sostituisce interamente `default_facts`: ripeti quindi regione e famiglia, per esempio con `dataclasses.replace(default_facts, events=...)`. `default_facts` non può contenere eventi. Indicare due volte lo stesso cedolino, per mese e identificativo, causa `InvalidInputError`. `year.closing_state` è lo stato dopo l'ultimo calcolo; `year.next_opening_state` apre l'anno di competenza successivo.
 
-A different calendar is accepted only as a `CalendarOverride` with a
-`CalendarOverrideReason` and a non-blank note. The override is checked
-against the CCNL calendar and raises `InvalidInputError` when a rule fails:
+Per cambiare calendario passa `CalendarOverride`, con `CalendarOverrideReason` e una nota non vuota. Il motore confronta la modifica con il CCNL; se non rispetta queste regole causa `InvalidInputError`:
 
-| Reason | Allowed | Rejected |
+| Motivo | Consentito | Non consentito |
 |---|---|---|
-| `PAYMENT_MONTH` | another payment month, e.g. quattordicesima in July, where the CCNL names no accrual period; where it does (July to June), move the day with `payment_dates` | any change of the extra months or their fractions; a month other than the last of the accrual period |
-| `MORE_FAVOURABLE_TREATMENT` (art. 2077 c.c.) | adding an extra month or raising a fraction | an override that grants nothing more |
+| `PAYMENT_MONTH` | Cambiare il mese di pagamento, per esempio quattordicesima a luglio, se il CCNL non indica il periodo di maturazione. Se lo indica (da luglio a giugno), sposta il giorno con `payment_dates` | Cambiare mensilità aggiuntive o frazioni; pagare in un mese diverso dall'ultimo del periodo di maturazione |
+| `MORE_FAVOURABLE_TREATMENT` (art. 2077 c.c.) | Aggiungere una mensilità o aumentare una frazione | Una modifica che non concede nulla in più |
 
-No reason allows dropping or lowering an extra month the CCNL grants. Every
-extra month must accrue over the 12 months ending in its payment month
-(`accrual_window_start_month == payment_month % 12 + 1`, which
-`WorkCalendar.from_additional_months` sets): any other window pays a
-full-year worker less than the fraction, so a tredicesima stays in December. Paying
-the ratei monthly (mensilizzazione) is not supported: the engine does not
-pay ratei inside regular runs. The effective calendar and the override are
-returned on the year result as `calendar` and `calendar_override`.
+Non puoi eliminare o ridurre una mensilità prevista dal CCNL. Ogni mensilità aggiuntiva matura nei 12 mesi che terminano nel mese di pagamento (`accrual_window_start_month == payment_month % 12 + 1`, impostato da `WorkCalendar.from_additional_months`). Una finestra diversa pagherebbe meno della frazione a chi lavora l'intero anno: la tredicesima resta quindi a dicembre. Il motore non supporta la mensilizzazione dei ratei nei cedolini ordinari. Il risultato annuo espone calendario effettivo e modifica in `calendar` e `calendar_override`.
 
-Every run is paid on `payment_day` of its own month, 28 by default; any day
-from 1 to 28 is accepted, another raises `InvalidInputError`. A
-quattordicesima whose day the CCNL fixes (`parameters.fourteenth_payment_day`)
-is paid on that day unless the plan overrides the calendar: the Commercio
-quattordicesima of June is paid on 1 July (CCNL Terziario art. 221).
-`payment_dates` names the date of a run, keyed like `periods`: an employer
-that pays in arrears pays each month on the 10th of the next one and may pay
-the extra months before the salary of their month. A date before the first
-day of its run month, or of a run the year does not compute, is rejected.
+Ogni cedolino è pagato il `payment_day` del suo mese, per default il 28. Sono validi i giorni da 1 a 28; gli altri causano `InvalidInputError`. Se il CCNL fissa il giorno della quattordicesima (`parameters.fourteenth_payment_day`), il motore usa quello, salvo modifica del calendario: nel Commercio la quattordicesima di giugno è pagata il 1 luglio (art. 221 CCNL Terziario). `payment_dates` assegna una data a ciascun cedolino, con le stesse chiavi di `periods`. Un datore di lavoro può pagare il 10 del mese seguente e le mensilità aggiuntive prima dello stipendio del loro mese. Sono rifiutate date precedenti al primo giorno del mese di competenza e date di cedolini non calcolati dal piano.
 
-This example continues with `engine`, `commercio` and `employer` above.
+Questo esempio riusa `engine`, `commercio` ed `employer`:
 
 ```python
 tenth = engine.calculate_competence_year(
@@ -208,17 +133,9 @@ tenth = engine.calculate_competence_year(
 print(tenth.period_results[0].payment_date)  # 2026-01-10
 ```
 
-### Changes during the year
+### Cambiamenti durante l'anno { #changes-during-the-year }
 
-`CompetenceYearPlan.employment_changes` lists changes of level, weekly
-hours or category in date order. Monthly changes start on the first day.
-A promotion can start on any day; its month prices each level for its days. The extra months are paid on the pay in force when they are
-paid (the "retribuzione in atto" of the CCNLs), so a promotion raises the
-whole rateo; a change of hours does not: each stretch of the rateo is paid at
-the hours it was accrued at. A change of level is recorded on the seniority
-as its last promotion, for a CCNL that reprices the earlier increments only
-at the next one, and the return to the level it left takes it away
-([Pay components](pay-components.md)).
+Elenca in ordine di data in `CompetenceYearPlan.employment_changes` i cambi di livello, ore settimanali o categoria. I cambi mensili iniziano il primo giorno. Una promozione può iniziare in qualunque giorno: il motore valorizza ciascun livello per i giorni spettanti. Le mensilità aggiuntive seguono la retribuzione in atto al pagamento: la promozione aumenta tutto il rateo. Se cambiano le ore, ogni tratto del rateo conserva invece le ore a cui è maturato. Il cambio di livello viene registrato nell'anzianità come ultima promozione, se il CCNL rivaluta gli scatti precedenti solo al successivo. Tornare al livello lasciato elimina tale promozione. Leggi [le componenti della paga](pay-components.md).
 
 ```python
 from datetime import date
@@ -231,54 +148,46 @@ changes = (
 )
 ```
 
-A monthly change on another day, or any change outside the year or the
-employment period, is rejected. State the day of hire on the employment.
+Il motore rifiuta un cambio mensile in un altro giorno o un cambio fuori dall'anno o dal rapporto. Indica il giorno di assunzione nel rapporto.
 
-### Employment period
+### Durata del rapporto { #employment-period }
 
-`Employment.employment_period` selects the runs of the year and pays a month
-covered in part by the daily quota of its employed days: see
-[Employment period](employment-period.md).
+`Employment.employment_period` seleziona i cedolini dell'anno. Per un mese lavorato solo in parte, paga una quota giornaliera dei giorni di rapporto. Leggi [la durata del rapporto](employment-period.md).
 
-## Computation chain
+## Sequenza del calcolo { #computation-chain }
 
-A run loads its rules, prices events, computes amounts and taxes, posts the
-ledger, and assembles the result. See [Tracing a payslip line](trace-a-line.md)
-for the functions to inspect at each step. For tax treatment, see
-[Fiscal](fiscal.md) and [Art. 15 deductions](fiscal-adjustments.md#art-15-deductions-at-the-conguaglio).
-For event treatment, see [Work rules](work-rules.md).
+Per ogni cedolino, il motore carica le regole, valorizza gli eventi, calcola importi e imposte, registra le voci e compone il risultato. Per seguire le funzioni leggi [una voce del cedolino](trace-a-line.md); per le imposte leggi [fisco](fiscal.md) e [detrazioni art. 15](fiscal-adjustments.md#art-15-deductions-at-the-conguaglio); per gli eventi leggi [regole del lavoro](work-rules.md).
 
-## Input types
+## Tipi di input { #input-types }
 
-| Type | What it describes |
+| Nome | Cosa indica e quando serve |
 |---|---|
-| `PeriodInput` | One run: `PayrollRun`, payment date, employment, employer, facts of the run, prior-year facts, opening state |
-| `CompetenceYearPlan` | Every run of a competence year: employment, employer, prior-year facts, `periods` and `default_facts`, calendar override, payment day and `payment_dates`, employment changes, opening state |
-| `TaxYearPlan` | Every payment of a tax year: the competence years whose runs are paid in it and the opening state |
-| `OpeningBalances` | Totals, payments, competence runs and INPS bases of another provider, imported with `engine.import_opening_balances()` |
-| `Employment` | CCNL slug, level, contract type, category, `EmploymentPeriod`, `WeeklyHours`, `SeniorityFact`, roles, `ContributionHistory` and sector; impossible values are rejected on construction |
-| `EmployerProfile` | The employer: its `Headcount` (required, at least 1) selects the INPS rate tier; `activity` feeds the L. 199/2025 c. 18 exclusion |
-| `PriorYearTaxFacts` | Prior-year employment income and written waivers, declared once and read by every substitute-tax regime |
-| `CurrentYearTaxFacts` | Income of the tax year beyond this employment (other employers, other income, main dwelling excluded), its date and quality; read by the Art. 12 family deductions on `PeriodInput.current_year`, `CompetenceYearPlan.current_year` or `TaxYearPlan.current_year` |
-| `PeriodFacts` | Events, contributable hours, region and Belfiore code, family composition of one run |
-| `PayrollRun` | The pay run: year, month, and run kind (regular / thirteenth / fourteenth) |
-| `FamilyComposition` | Dependent spouse, children and ascendants (Art. 12 TUIR), each with its dependency interval and its conditions (`None` unknown, never met); `sole_parent` for the first-child rule |
-| `OvertimeEvent` | Overtime hours for a specific date |
-| `AbsenceEvent` | Unpaid absence in the period; `suspends_accrual` also stops the extra-month ratei |
-| `SicknessEpisode` | Sickness episode; the engine pays its days in each month it touches |
-| `MaternityLeaveEvent` | Maternity leave; the engine pays its days in each month it touches |
-| `WorkInjuryEvent` | Inability after a work injury; the engine pays its days in each month it touches |
-| `SickLeaveEvent` | Sick pay computed by the caller: an override, never payable |
-| `FringeEvent` | Fringe-benefit value; the annual threshold follows the children of `PeriodFacts.family_composition` |
-| `WelfareEvent` | Welfare benefit annual amount |
-| `BonusEvent` | Bonus amount and kind (ordinary, PdR, contract renewal with its signing date) |
+| `PeriodInput` | Un cedolino: `PayrollRun`, data di pagamento, rapporto, datore di lavoro, dati del periodo, dati dell'anno precedente, stato iniziale |
+| `CompetenceYearPlan` | Tutti i cedolini dell'anno: rapporto, datore, dati dell'anno precedente, `periods`, `default_facts`, calendario, giorno e `payment_dates`, cambi del rapporto, stato iniziale |
+| `TaxYearPlan` | Tutti i pagamenti di un anno fiscale: anni di competenza dei cedolini pagati e stato iniziale |
+| `OpeningBalances` | Totali, pagamenti, cedolini di competenza e imponibili INPS di un altro fornitore; importa con `engine.import_opening_balances()` |
+| `Employment` | Slug CCNL, livello, tipo di contratto, categoria, `EmploymentPeriod`, `WeeklyHours`, `SeniorityFact`, ruoli, `ContributionHistory`, settore; rifiuta valori impossibili alla creazione |
+| `EmployerProfile` | Datore di lavoro: `Headcount` obbligatorio (almeno 1) sceglie la fascia di aliquota INPS; `activity` serve per l'esclusione della L. 199/2025 c. 18 |
+| `PriorYearTaxFacts` | Reddito da lavoro e rinunce scritte dell'anno precedente, dichiarati una volta per tutti i regimi di imposta sostitutiva |
+| `CurrentYearTaxFacts` | Redditi dell'anno fiscale esterni al rapporto (altri datori, altri redditi, esclusa l'abitazione principale), data e qualità del dato. Servono per le detrazioni familiari art. 12 in `PeriodInput.current_year`, `CompetenceYearPlan.current_year` o `TaxYearPlan.current_year` |
+| `PeriodFacts` | Eventi, ore contributive, regione, codice Belfiore e famiglia del singolo cedolino |
+| `PayrollRun` | Anno, mese e tipo di cedolino: ordinario, tredicesima o quattordicesima |
+| `FamilyComposition` | Coniuge, figli e ascendenti a carico (art. 12 TUIR), periodo e condizioni di ciascuno (`None` significa sconosciuto, mai soddisfatto); `sole_parent` per la regola del primo figlio |
+| `OvertimeEvent` | Ore di straordinario in una data |
+| `AbsenceEvent` | Assenza non retribuita; `suspends_accrual` ferma anche i ratei delle mensilità aggiuntive |
+| `SicknessEpisode` | Malattia; il motore paga i giorni nei mesi interessati |
+| `MaternityLeaveEvent` | Maternità; il motore paga i giorni nei mesi interessati |
+| `WorkInjuryEvent` | Inabilità dopo infortunio; il motore paga i giorni nei mesi interessati |
+| `SickLeaveEvent` | Retribuzione di malattia calcolata da chi chiama: sostituzione mai liquidabile |
+| `FringeEvent` | Valore del benefit; la soglia annuale dipende dai figli in `PeriodFacts.family_composition` |
+| `WelfareEvent` | Importo annuale del welfare |
+| `BonusEvent` | Importo e tipo del premio: ordinario, PdR o rinnovo contrattuale con data della firma |
 
-Full type reference: [API: `ccnl_engine`](../api/ccnl_engine.md).
+Riferimento completo: [API: `ccnl_engine`](../api/ccnl_engine.md).
 
-## Output: `PeriodResult`
+## Risultato: `PeriodResult` { #output-periodresult }
 
-The result contains every gross, net, and cost component. This example
-uses `result` from the first example above. Key fields:
+`PeriodResult` contiene lordo, netto e costo. Usa `result` del primo esempio per leggere i campi principali:
 
 ```python
 result.is_payable           # whether the amounts can be paid as computed
@@ -300,52 +209,29 @@ result.payslip_lines({"base_salary_earning": "0001"})  # the cedolino: one line 
 result.progressives         # progressivi: tax year, INPS base, TFR, ratei
 ```
 
-`payslip_lines()` turns the ledger into the lines of the payslip: each
-`PayslipLine` has the voce (the provider's code when `voci` maps the engine
-code, e.g. `{"base_salary_earning": "0001"}`), its quantity, unit (hours,
-days or units) and unit rate, and the amount in the competenze or the
-trattenute column. The competenze less the trattenute are `period_net`, so
-the payslip needs no arithmetic of the caller. A statutory line (INPS,
-IRPEF, surtax) is keyed by the account it posts to and has no quantity.
-Every pay item has the same voce properties (`voce_code`, `unit`,
-`voce_quantity`, `rate`, `side`). `progressives` gives the gross, taxable
-income, INPS employee contributions, IRPEF and surtax of the tax year and
-the INPS base of the competence year, as the run closes them, the TFR the
-runs of the competence year accrued with the employer (`tfr_accrued`) and,
-for a regular or termination run, the ratei maturati of each extra month by
-the end of its month (`extra_months`, one `ExtraMonthProgress` each: the
-months of the current window and the share of a monthly pay they are
-worth). They are the ratei of the window the run leaves in its closing
-state, counted before a payment or the termination takes it out: the
-absences that suspend accrual count whether they are in the run, in the
-state's earlier runs or, in a year plan, on its other runs.
+`payslip_lines()` trasforma le registrazioni in righe di cedolino. Ogni `PayslipLine` espone voce (codice del fornitore se `voci` associa quello del motore, per esempio `{"base_salary_earning": "0001"}`), quantità, unità (ore, giorni o unità), tariffa unitaria e importo nelle competenze o trattenute. Competenze meno trattenute danno `period_net`: non devi rifare il calcolo. Una riga di legge (INPS, IRPEF, addizionale) usa come chiave il conto in cui viene registrata e non ha quantità. Ogni voce retributiva espone `voce_code`, `unit`, `voce_quantity`, `rate` e `side`.
 
-`CompetenceYearResult` and `TaxYearResult` sum the runs (`annual_gross`,
-`annual_net`, `annual_employer_cost`), keep every `PeriodResult` in
-`period_results` and expose the combined `assurance` (and `is_payable`,
-`blockers`, `rulesets`), the `issues` and `decisions` of their runs, the
-`closing_state` of the last run, the payments that settled a conguaglio
-(`conguagli`) and the `next_opening_state`. `TaxYearResult` also lists the
-`payments` of the tax year and its `conguaglio`. See [Trust: Assurance](../trust/reading-a-result.md) for how the assurance is
-derived.
+`progressives` mostra, alla chiusura del cedolino, lordo, imponibile, contributi INPS del lavoratore, IRPEF e addizionali dell'anno fiscale; imponibile INPS dell'anno di competenza; TFR maturato presso il datore di lavoro (`tfr_accrued`); e, per cedolino ordinario o cessazione, ratei maturati di ogni mensilità aggiuntiva alla fine del mese (`extra_months`). Ogni `ExtraMonthProgress` indica i mesi della finestra corrente e la quota di stipendio mensile maturata. Sono i ratei della finestra lasciata nello stato finale, contati prima che il pagamento o la cessazione li rimuova. Le assenze che fermano la maturazione contano se sono nel cedolino, nei cedolini precedenti conservati nello stato o, nel piano annuale, negli altri cedolini.
 
-## Guides
+`CompetenceYearResult` e `TaxYearResult` sommano i cedolini in `annual_gross`, `annual_net` e `annual_employer_cost`. Conservano tutti i `PeriodResult` in `period_results` ed espongono `assurance` complessiva, `is_payable`, `blockers`, `rulesets`, `issues`, `decisions`, `closing_state` dell'ultimo cedolino, pagamenti di conguaglio (`conguagli`) e `next_opening_state`. `TaxYearResult` elenca anche i `payments` dell'anno fiscale e il suo `conguaglio`. Leggi [come si determina l'affidabilità](../trust/reading-a-result.md).
 
-| Page | Contents |
+## Guide { #guides }
+
+| Pagina | Contenuto |
 |---|---|
-| [Employment period](employment-period.md) | Runs of the year, months covered in part |
-| [Pay components](pay-components.md) | Part-time, seniority and TFR |
-| [Employer funds](pay-components-funds.md) | Contribution exemptions and contractual funds |
-| [Second level](second-level.md) | Second-level agreements: elements declared by the caller |
-| [Home work](home-work.md) | Workers paid by piecework tariffs, with the percentages of the CCNL |
-| [Fiscal](fiscal.md) | IRPEF flow and withholding |
-| [Fiscal adjustments](fiscal-adjustments.md) | Family and Art. 15 deductions, contribution bases |
-| [Surtax](surtax.md) | Regional and municipal surcharges, their tables and decisions |
-| [Tax credits](tax-credits.md) | Ulteriore detrazione and trattamento integrativo decisions |
-| [Domestic work](domestic-work.md) | Flat per-hour contributions, non-withholding employer |
-| [Work rules](work-rules.md) | Overtime, absence, leave and sickness |
-| [Other events](work-rules-events.md) | Maternity, injury, termination, INAIL, unpaid absences |
-| [Hours of absence](work-rules-absence-hours.md) | The price of an hour, its limit at the day, and a change of the weekly hours in the month |
-| [Leaves of a public employee](work-rules-public-leaves.md) | Maternity, parental leave, marriage, permits and violence leave paid by the administration |
-| [Events with their own tax](work-rules-taxed-events.md) | Fringe benefits, substitute taxes, renewal arrears |
-| [Next-year state](payroll-state-next-year.md) | Carryovers, garnishments and ledger |
+| [Durata del rapporto](employment-period.md) | Cedolini dell'anno e mesi lavorati in parte |
+| [Componenti della paga](pay-components.md) | Part time, scatti e TFR |
+| [Fondi del datore](pay-components-funds.md) | Esoneri contributivi e fondi contrattuali |
+| [Secondo livello](second-level.md) | Elementi degli accordi dichiarati da chi chiama |
+| [Lavoro a domicilio](home-work.md) | Retribuzione a cottimo e percentuali CCNL |
+| [Fisco](fiscal.md) | IRPEF e trattenute |
+| [Rettifiche fiscali](fiscal-adjustments.md) | Detrazioni per familiari e art. 15, imponibili contributivi |
+| [Addizionali](surtax.md) | Addizionali regionali e comunali, tabelle e decisioni |
+| [Crediti d'imposta](tax-credits.md) | Decisioni su ulteriore detrazione e trattamento integrativo |
+| [Lavoro domestico](domestic-work.md) | Contributi fissi orari, datore che non trattiene le imposte |
+| [Regole del lavoro](work-rules.md) | Straordinari, assenze, congedi, malattia |
+| [Altri eventi](work-rules-events.md) | Maternità, infortuni, cessazione, INAIL, assenze non retribuite |
+| [Ore di assenza](work-rules-absence-hours.md) | Valore di un'ora, limite giornaliero e cambio di ore settimanali nel mese |
+| [Congedi dei dipendenti pubblici](work-rules-public-leaves.md) | Maternità, congedo parentale, matrimonio, permessi e congedo per violenza pagati dall'amministrazione |
+| [Eventi con imposta propria](work-rules-taxed-events.md) | Fringe benefit, imposte sostitutive e arretrati da rinnovo |
+| [Stato dell'anno successivo](payroll-state-next-year.md) | Riporti, pignoramenti e registrazioni |

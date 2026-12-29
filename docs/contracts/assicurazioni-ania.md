@@ -110,8 +110,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Inquadramento e apprendistato: 16 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Categoria di inquadramento | Allegato 18 ch. 3 art. 5 | non ancora calcolata |
     | Categoria di inquadramento | Allegato 18, cap. 3 art. 5 | non ancora calcolata |
-    | Categoria di inquadramento | Annex 18 ch. 3 art. 5 | non ancora calcolata |
     | Categoria di inquadramento | Art. 120 | non ancora calcolata |
     | Categoria di inquadramento | Art. 121 | non ancora calcolata |
     | Categoria di inquadramento | Art. 127 | non ancora calcolata |
@@ -162,7 +162,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Domeniche e festività: 4 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Domeniche e festività | Annex 7 art. 1 | non ancora calcolata |
+    | Domeniche e festività | Allegato 7 art. 1 | non ancora calcolata |
     | Domeniche e festività | Art. 111 | calcolata |
     | Domeniche e festività | Art. 112 | calcolata |
     | Domeniche e festività | art. 29 | non ancora calcolata |
@@ -177,17 +177,17 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Ferie | art. 15 | non ancora calcolata |
     | Ferie (2 clausole) | art. 33 | calcolata, lettura da confermare |
     | Ferie | art. 36 | non ancora calcolata |
-    | Permessi retribuiti | Annex 12 art. 2 | non ancora calcolata |
-    | Permessi retribuiti | Annex 12 arts. 4-5 | non ancora calcolata |
-    | Permessi retribuiti | Annex 12 congress | non ancora calcolata |
-    | Permessi retribuiti | Annex 12 sec. I art. 6 | non ancora calcolata |
-    | Permessi retribuiti | Annex 12 sec. I arts. 13-15 | non ancora calcolata |
-    | Permessi retribuiti | Annex 12 sec. I arts. 7-9 | non ancora calcolata |
-    | Permessi retribuiti | Annex 12 sec. II arts. 1-2 | non ancora calcolata |
-    | Permessi retribuiti | Annex 12 sec. II arts. 3-6 | non ancora calcolata |
-    | Permessi retribuiti | Annex 12 sec. III A-B art. 1 | non ancora calcolata |
-    | Permessi retribuiti | Annex 14 E | non ancora calcolata |
-    | Permessi retribuiti | Annex 7 arts. 2-4 | non ancora calcolata |
+    | Permessi retribuiti | Allegato 12 art. 2 | non ancora calcolata |
+    | Permessi retribuiti | Allegato 12 arts. 4-5 | non ancora calcolata |
+    | Permessi retribuiti | Allegato 12 congress | non ancora calcolata |
+    | Permessi retribuiti | Allegato 12 sec. I art. 6 | non ancora calcolata |
+    | Permessi retribuiti | Allegato 12 sec. I arts. 13-15 | non ancora calcolata |
+    | Permessi retribuiti | Allegato 12 sec. I arts. 7-9 | non ancora calcolata |
+    | Permessi retribuiti | Allegato 12 sec. II arts. 1-2 | non ancora calcolata |
+    | Permessi retribuiti | Allegato 12 sec. II arts. 3-6 | non ancora calcolata |
+    | Permessi retribuiti | Allegato 12 sec. III A-B art. 1 | non ancora calcolata |
+    | Permessi retribuiti | Allegato 14 E | non ancora calcolata |
+    | Permessi retribuiti | Allegato 7 arts. 2-4 | non ancora calcolata |
     | Permessi retribuiti | Art. 144 | non ancora calcolata |
     | Permessi retribuiti | Art. 177 | non ancora calcolata |
     | Permessi retribuiti | Art. 39 | non ancora calcolata |
@@ -240,7 +240,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità fissa contrattuale | Art. 164 | non ancora calcolata |
     | Indennità fissa contrattuale | art. 92 | non ancora calcolata |
     | Rimborso spese | Allegato 12, sez. terza (E) | non ancora calcolata |
-    | Rimborso spese di trasferta | Annex 12 III D-E | non ancora calcolata |
+    | Rimborso spese di trasferta | Allegato 12 III D-E | non ancora calcolata |
     | Rimborso spese di trasferta | Art. 134 | non ancora calcolata |
     | Rimborso spese di trasferta | Art. 155 | non ancora calcolata |
     | Rimborso spese di trasferta | Art. 61 | non ancora calcolata |
@@ -259,13 +259,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Buoni pasto | Art. 102 | non ancora calcolata |
     | Buoni pasto | Art. 170 | non ancora calcolata |
     | Buoni pasto | Art. 95 | non ancora calcolata |
-    | Contributo al fondo di solidarietà | Annex 10 art. 7 | calcolata |
-    | Contributo al fondo di solidarietà | Annex 10 art. 7 | non ancora calcolata |
+    | Contributo al fondo di solidarietà | Allegato 10 art. 7 | calcolata |
+    | Contributo al fondo di solidarietà | Allegato 10 art. 7 | non ancora calcolata |
     | Copertura non autosufficienza | Art. 88 | non ancora calcolata |
     | Credito welfare | Parte economica e Allegato 1a | non ancora calcolata |
     | Credito welfare (4 clausole) | allegato 1a | non ancora calcolata |
-    | Fondo pensione | Annex 13 regulation § 6 | non ancora calcolata |
-    | Fondo pensione | Annex 13 regulation § 7 | non ancora calcolata |
+    | Fondo pensione | Allegato 13 regulation § 6 | non ancora calcolata |
+    | Fondo pensione | Allegato 13 regulation § 7 | non ancora calcolata |
     | Previdenza complementare | Allegato 13, regolamento punti 6–7 | non ancora calcolata |
     | Previdenza complementare | Allegato 13, regolamento punto 6 | non ancora calcolata |
     | Previdenza complementare | Art. 86 | non ancora calcolata |
@@ -281,8 +281,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Fine del rapporto e TFR: 18 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Preavviso | Annex 10 art. 12 | non ancora calcolata |
-    | Preavviso | Annex 18 ch. 3 arts. 7-8 | non ancora calcolata |
+    | Preavviso | Allegato 10 art. 12 | non ancora calcolata |
+    | Preavviso | Allegato 18 ch. 3 arts. 7-8 | non ancora calcolata |
     | Preavviso | Art. 140 | calcolata |
     | Preavviso (3 clausole) | Art. 71 | calcolata |
     | Preavviso | Art. 80 | non ancora calcolata |

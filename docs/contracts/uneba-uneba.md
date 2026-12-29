@@ -107,7 +107,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Apprendistato (9 clausole) | All. 4 percorso formativo | calcolata |
-    | Apprendistato (2 clausole) | All. 4 profile 1 and 4 | calcolata |
+    | Apprendistato (2 clausole) | All. 4 profile 1 e 4 | calcolata |
     | Apprendistato | All. 4 profile 20 | calcolata |
     | Apprendistato | All. 4 profiles 11-12 | calcolata |
     | Apprendistato | All. 4 profiles 13-14 | calcolata |

@@ -1,31 +1,21 @@
-# Reading a result
+# Leggere un risultato { #reading-a-result }
 
-Start with the [trust overview](index.md) for links to the evidence pages.
+Usa questa pagina prima di pagare o riportare un totale. Parti dalla [panoramica](index.md), poi controlla `result.is_payable` e `result.blockers`: il motore li ricava da `result.assurance` (`ResultAssurance`), non li decide chi chiama.
 
-A payroll result answers one question for an integration: can this amount be
-paid as it is? The answer is `result.is_payable`, and `result.blockers` says
-why not. Both come from `result.assurance`, a `ResultAssurance` derived from
-the run; neither is set by the caller.
+Il controllo è prudente: ogni capacità necessaria deve usare fatti dichiarati o essere esclusa da una decisione dell'esecuzione. Un default non equivale al fatto che rappresenta.
 
-The answer is fail-closed. A run is payable only when every capability it
-requires is computed on facts the caller supplied, or ruled out by a
-decision of the run. A default never decides a capability: a fact left to
-its default is not the fact it stands for.
+| Campo | Cosa indica | Quando serve |
+|---|---|---|
+| `result.is_payable` | Se puoi pagare gli importi calcolati | Prima del pagamento |
+| `result.blockers` | Un `ResultBlocker` per causa | Per correggere gli impedimenti |
+| `result.assurance` | Calcolo, copertura, prove, ruleset, modalità, limiti | Per valutare il risultato |
+| `result.rulesets` | `RulesetAssurance` per CCNL, imposte, INPS, retribuzione variabile e addizionali, con identità, hash, tipo e stato di verifica | Per verificare le regole lette |
 
-| Field | Answers |
-|---|---|
-| `result.is_payable` | Can the amounts of this result be paid as computed? |
-| `result.blockers` | What stops them, one `ResultBlocker` per reason |
-| `result.assurance` | The axes the answer is derived from: calculation, coverage, evidence, rulesets, mode, limitations |
-| `result.rulesets` | Which rulesets (CCNL, tax, INPS, variable pay, surtax) the run read, each a `RulesetAssurance` with identity, hash, kind and readiness |
+`CompetenceYearResult` espone gli stessi quattro campi per l'anno: ogni asse prende lo stato peggiore delle esecuzioni; ruleset, blocchi e limiti compaiono una volta sola. L'anno è pagabile solo se lo sono tutte le esecuzioni.
 
-`CompetenceYearResult` exposes the same four fields for the whole year: each axis is the
-worst of its runs, rulesets, blockers and limitations are listed once each, and the year is
-payable only when every run is.
+## Segnali del risultato { #result-signals }
 
-## Result signals
-
-Every result carries its own assurance:
+Ogni risultato espone questi segnali:
 
 ```
 PeriodResult
@@ -39,320 +29,140 @@ PeriodResult
  └── bundle_version       knowledge-base version of the calculation
 ```
 
-`CompetenceYearResult` exposes the same assurance for the whole year (each axis the
-worst of its runs, rulesets and blockers listed once, payable only when every
-run is), the issues of its runs (each once) and their decisions in payment
-order.
+`CompetenceYearResult` raccoglie i problemi senza duplicati e le decisioni nell'ordine dei pagamenti.
 
-### 1. Payability
+### 1. Pagabilità { #1-payability }
 
-`result.is_payable` answers "can these amounts be relied upon as they are?".
-A result is payable only when nothing blocks it; each `ResultBlocker` has a
-stable `code`, the `feature` it concerns, a machine-readable `detail`, a
-`remediation` and the `totals` it leaves unreliable. Each total has its own
-answer: `result.is_net_pay_payable` for the net pay of the worker and
-`result.is_employer_cost_complete` for `period_employer_cost`. An amount the
-CCNL owes for every worker and the engine does not compute (the mètaSalute
-health fund of the Metalmeccanico CCNL) leaves the employer cost short: the
-net pay can be paid, the cost cannot be reported as complete. So does an INAIL
-rate the employer does not state (`EmployerProfile.inail_rate`), unless it
-states `InailCoverage.NOT_APPLICABLE` or the sector sets the rate.
+`result.is_payable` è vero solo senza blocchi. Ogni blocco ha `code`, `feature`, `detail`, `remediation` e i `totals` inattendibili. Controlla separatamente `result.is_net_pay_payable` per il netto e `result.is_employer_cost_complete` per `period_employer_cost`. Per esempio, il fondo sanitario mètaSalute del CCNL Metalmeccanico è dovuto a ogni lavoratore ma non calcolato: il netto può essere pagabile, il costo del datore di lavoro è incompleto. Lo stesso vale se manca `EmployerProfile.inail_rate`, salvo `InailCoverage.NOT_APPLICABLE` o aliquota fissata dal settore.
 
-See the complete [assurance example](#reading-the-assurance) for code that inspects blockers.
+Controlla anche `result.assurance.limitations`: un limite aperto che può cambiare un importo produce `open_limitation` (vedi [Limiti del modello](reading-a-result.md#model-limitations)). Un fatto normativo ignoto impedisce il pagamento: la regola non si applica e un problema ne indica il motivo. Per il codice vedi [l'esempio](#reading-the-assurance) e le [regole di garanzia](reading-a-result.md).
 
-Known simplifications of the model are part of the answer:
-`result.assurance.limitations` lists the model limitations that apply to the
-run, and an open one that can move an amount is an `open_limitation` blocker
-(see [Model limitations](reading-a-result.md#model-limitations)).
+### 2. Decisioni { #2-decisions }
 
-An unknown normative fact never yields a payable result: the rule it drives
-is not applied and an issue says why. See [Assurance](reading-a-result.md) for the
-payability rules, the axes and what the bundle gives today.
+`result.decisions` registra `reason_code`, `inputs` normalizzati, regola, versione, fonte normativa e importo per ogni capacità. Registra anche uno zero quando nulla è dovuto. Ogni importo contabilizzato ha almeno una decisione: catena retributiva, INPS, TFR e IRPEF ne hanno una ciascuna. Un'aliquota o importo fornito al posto di una regola ha origine `caller_supplied`. Vedi [Decisioni e versioni](decisions.md#decisions-and-attribution).
 
-### 2. Decisions
+### 3. Rapporto sulle capacità { #3-capability-report }
 
-`result.decisions` records every decision a capability took: its
-`reason_code`, the normalized `inputs` it read, the rule and rule version
-applied, the normative source and the amount. A capability that ran and found
-nothing due still records a decision with amount 0.
-Every posted amount rests on at least one decision: the base stages (pay
-chain, INPS, TFR, IRPEF) record one each, and a rate or amount the caller
-supplies in place of a rule is recorded with origin `caller_supplied`. See
-[Decisions and versioning](decisions.md#decisions-and-attribution).
+`result.capability_report` confronta l'esecuzione con il registro dell'anno fiscale, fonte unica della copertura ([matrice delle capacità](../contracts/capability-matrix.md)). `scope` distingue `applicable`, `not_applicable` e `outside_input`, quando la richiesta non ha un campo per il fatto. Solo `applicable` può lasciare una lacuna `unsupported`, `unresolved`, `partial_result` o `partial_implementation`. Ogni lacuna blocca. `status` determina la copertura; `rule_sources` indica la provenienza più debole delle regole lette. Vedi [Assi di garanzia](reading-a-result.md).
 
-### 3. Capability report
+## Pagamento prudente { #fail-closed-payability }
 
-`result.capability_report` compares what the run executed with the capability
-registry of the tax year, the single source of coverage (see the
-[capability matrix](../contracts/capability-matrix.md)). `scope` says, for
-every capability, whether it is `applicable` to the run, `not_applicable` or
-`outside_input` (the request has no field for the fact that would make it
-apply). Only an applicable capability can leave a gap: `unsupported` (the
-engine does not compute it), `unresolved`, `partial_result` or
-`partial_implementation`. Each gap blocks payability. Its `status` is the
-coverage axis of the assurance, and `rule_sources` gives the weakest
-provenance status of the rules each executed capability read; see
-[Assurance](reading-a-result.md).
+Il registro `knowledge/capability/registry/<year>.json` e l'esecuzione determinano cosa devi coprire. Una capacità applicabile, come una fase di base, un evento dichiarato o la chiusura del rapporto, va calcolata per intero. Ogni capacità con `applicability_facts` è richiesta in ogni esecuzione: servono fatti dichiarati oppure una decisione che la escluda. Altrimenti ogni fatto lasciato al default diventa `UnresolvedRequirement` in `result.capability_report.unresolved` e blocco `requirement_unresolved`. Una decisione basata su altri fatti non basta: una rata dell'addizionale dell'anno scorso non decide quella di quest'anno.
 
-
-## Fail-closed payability
-
-What a run must cover comes from the capability registry of the fiscal year
-(`knowledge/capability/registry/<year>.json`) and from the run itself:
-
-- every capability that applies to the run (its predicate holds: a core
-  stage, an event the request declares, the run that closes the employment)
-  must be computed in full; otherwise it is a coverage gap;
-- every capability whose registry entry declares `applicability_facts` is
-  required in every run. It must be ruled out by a decision of the run, or
-  decided on the supplied facts. When no decision rules it out and one of
-  those facts is left to its default, each such fact is an
-  `UnresolvedRequirement` in `result.capability_report.unresolved` and a
-  `requirement_unresolved` blocker. A decision the capability took on other
-  facts does not resolve it: posting an installment of last year's surtax
-  does not decide this year's.
-
-The required capabilities and their applicability facts today:
-
-| Capability | Applicability fact | Ruled out by |
+| Capacità | Fatto necessario | Esclusa da |
 |---|---|---|
-| `addizionale_regionale` | `facts.regione` | a supplied region, or an employer that is not a withholding agent |
-| `addizionale_comunale` | `facts.comune_belfiore` | a supplied municipality, or an employer that is not a withholding agent |
-| `family_deductions` | `facts.family_composition` | a supplied composition (`FamilyComposition()` states that there is no dependant), or an employer that is not a withholding agent |
+| `addizionale_regionale` | `facts.regione` | Regione dichiarata o datore non sostituto d'imposta |
+| `addizionale_comunale` | `facts.comune_belfiore` | Comune dichiarato o datore non sostituto d'imposta |
+| `family_deductions` | `facts.family_composition` | Composizione dichiarata (`FamilyComposition()` indica nessun familiare a carico) o datore non sostituto d'imposta |
 
-A household employer is not a withholding agent (art. 23 c. 1 DPR
-600/1973): its run decides that no surtax and no deduction is due, so it
-needs neither fact. A resident owes both surtaxes when net IRPEF is due
-(D.Lgs. 446/1997 art. 50 c. 2, D.Lgs. 360/1998 art. 1 c. 4), so an unknown
-residence cannot stand for "no surtax". The run also records a
-`residence_unknown` decision on each surtax whose code is missing
-(incomplete, amount `None`, `inputs["fact"]` naming the fact), so its
-calculation is `incomplete` too; see
-[Surtax decisions](../engine/surtax.md#surtax-decisions).
+Il datore domestico non è sostituto d'imposta (art. 23 c. 1 DPR 600/1973): l'esecuzione esclude addizionali e detrazioni senza richiedere questi fatti. Il residente deve le due addizionali se deve IRPEF netta (art. 50 c. 2 D.Lgs. 446/1997, art. 1 c. 4 D.Lgs. 360/1998). Residenza ignota non significa esenzione: per ogni codice mancante l'esecuzione registra `residence_unknown`, importo `None`, stato `incomplete` e `inputs["fact"]` con il fatto ([decisioni sulle addizionali](../engine/surtax.md#surtax-decisions)). Il registro rifiuta un fatto che la capacità non legge, che appartiene a una capacità non `decided` o che la richiesta non può leggere.
 
-The registry rejects an applicability fact that is not one of the facts the
-capability reads, one on a capability that is not `decided`, and one the
-request has no reader for.
+## Regole di pagabilità { #payability-rules }
 
-## Payability rules
+Senza blocchi il risultato è pagabile. Il motore segnala ogni causa una volta: se mancano fatti o requisiti non aggiunge anche la lacuna; lo stesso vale per un problema o una decisione non definitiva.
 
-A result is payable only when it has no blocker. Each of the following adds
-one, once per cause: a capability with a missing fact or an unresolved
-requirement reports only those, and one with an issue or a non-final decision
-does not report its gap as well.
-
-| `BlockerCode` | `feature` | `detail` | Raised when |
-|---|---|---|---|
-| `calculation_issue` | capability (`None` for the whole run) | issue code | The run raised an issue whose cause is a condition (`IssueCause.CONDITION`: an assumption, a caller figure that differs from the rule, an unrecovered shortfall) |
-| `missing_rule` | capability (`None` for the whole run) | issue code | The run raised an issue whose cause is a rule or data the bundle or the engine lacks (`IssueCause.RULE`): supplying facts does not resolve it |
-| `calculation_issue` | capability | decision reason | A decision is not `final`; a decision of a capability an issue names a missing fact of is `provisional`, its reason kept, until the fact is supplied (`missing_fact` stays the one blocker of that capability) |
-| `missing_fact` | capability (`None` for the whole run, e.g. `opening_state`) | fact name, a key of `ccnl_engine.results.PUBLIC_FACTS` | An issue names a fact the calculation needs and the request did not supply; the remediation names the public field (`Employment.seniority`) |
-| `requirement_unresolved` | capability | fact path | No decision ruled out a required capability and its applicability fact (e.g. `facts.regione`) was left to its default |
-| `capability_not_computed` | capability | gap kind | A capability that applies to the run is unsupported, unresolved or partial |
-| `rule_source_weak` | capability | `assumed` or `missing` | An executed capability read a rule weaker than the evidence its registry entry accepts (`derived` for every capability today), or no rule of the run carries a record |
-| `caller_supplied_rule` | capability | field names | The caller supplied a rate or multiplier in place of a bundled rule |
-| `open_limitation` | capability | limitation id | An open [model limitation](#model-limitations) with monetary impact `yes` or `unknown` applies to the run |
-| `run_not_computed` | rule name (`base_salary`) | run id | Competence or tax year only: a run was left out because the bundle holds no base salary of its level on its competence date; see `ContractSummary.validity` |
-| `ruleset_conflict` | `None` | `id@version` | Competence or tax year only: two runs read the same ruleset version with a different hash, kind, readiness or review date (a custom repository whose data changed between runs); both contents stay in `rulesets` |
-| `ruleset_not_verified` | `None` | ruleset id | `operational` mode only: a ruleset that tracks readiness (today, the CCNL) is a `draft`, or its `verification.review_due` is before the payment date of the run (see [Readiness](reading-a-result.md#review-date-at-run-time)); `no_ruleset_tracks_readiness` when the CCNL has no ruleset identity |
-
-A `derived` rule (taken from a cited document location, with no recorded
-human check) lowers the evidence axis but does not block on its own. Only
-<!-- trust:rules-verified -->11100<!-- /trust:rules-verified --> payable rules of
-the bundle are `verified`, so requiring `verified` would block almost every
-result; the evidence axis keeps the difference visible instead.
-
-Each blocker also carries a `remediation` sentence for a human reader. Branch
-on `code`, `feature` and `detail`, not on the sentence.
-
-### What the bundle gives
-
-A result is payable when every fact it reads is stated and every rule it
-executes is at least `derived`. In operational mode, draft readiness blocks
-payment; simulation reports it without enforcing it. An employer whose
-INAIL rate is required must state it for employer cost to be payable.
-
-Stating only the common facts is not enough. For any run, inspect its
-blockers for the facts and rules that apply:
-
-- a fact the engine does not assume is still missing: the opening state of
-  the year, the other employers and the income of the current year, the TFR
-  destination of a company under the Tesoreria rule, and the INAIL rate of
-  the employer's position (on the employer cost only) unless the sector
-  sets one;
-- a rule the run executes is `assumed`, such as a municipal surtax row that
-  still needs a final applicable delibera; inspect the rule's provenance.
-  The bundle has <!-- trust:extra-months-assumed -->0 su 137<!-- /trust:extra-months-assumed -->
-  CCNLs without a cited clause for their number of monthly payments;
-- an `open_limitation` that applies to the selected contract and scenario,
-  such as a proxy source for a salary table.
-
-Without the residence or the family, each run also carries a
-`requirement_unresolved` blocker per unknown fact. None has a coverage gap:
-the capabilities the engine does not compute (health funds, maternity,
-...) do not apply to an ordinary month or are outside the request (see the
-[capability matrix](../contracts/capability-matrix.md)). The bundle holds
-<!-- trust:rules-missing -->0<!-- /trust:rules-missing --> `missing` rules
-(see [Provenance](provenance.md#current-counts)); a run that reads one also
-raises a `rule_source_missing` issue and is `incomplete`.
-
-Use an amount for payment only when its result says `is_payable`. In
-`operational` mode every run also carries a `ruleset_not_verified` blocker
-unless its CCNL is verified and its review is not overdue on the payment
-date (see
-[Readiness](reading-a-result.md#simulation-and-operational-modes)).
-
-## Defaults of the public inputs
-
-Every field with a default in the public input types (the request and plan
-types of `ccnl_engine`, the facts of `ccnl_engine.inputs`, the events of
-`ccnl_engine.events`) is classified in
-`ccnl_engine.default.policies`, and
-`tests/integration/ccnl_engine/default/test_policies.py`
-fails on a defaulted field
-without a classification, or on a classification without its field:
-
-- `absence_is_fact`: the default is the fact. No event happened, the
-  employment has not ended, the worker waived no regime, declared no
-  certified disability and no sole-parent condition, and exercised no
-  contributory option.
-- `requires_fact`: the default stands for a fact the caller has not stated.
-  Each entry names the capability the fact feeds and how a run honours it:
-  - `requirement`: an applicability fact of the registry (residence,
-    family composition), so a `requirement_unresolved` blocker;
-  - `reported`: the run reports the fact as missing when the capability
-    needs it, with a `missing_fact` blocker or an input error (seniority,
-    category, contribution history, sector, employer activity, prior-year
-    income, current-year income with a dependant, signing date of a
-    renewal, reference period of renewal arrears, contributable hours of a
-    domestic CCNL, a child's birth date, the own income, residency,
-    cohabitation and share of a dependant that may qualify for an art. 12
-    TUIR deduction,
-    the apprenticeship track among several, the additional 1% IVS other
-    employers withheld when their base is imported and a run settles the
-    1%, the INAIL rate of the employer's position where the sector sets
-    none, on the employer cost only, the opening state of a run that is not the first of an employment
-    whose start is stated, the INPS base of other employments when the INPS
-    rules carry a massimale or a 1% threshold, the TFR fund at 31 December
-    of the year before on a December run, the Fondo Tesoreria destination
-    of the TFR, the revaluations and the advances of the TFR fund and the
-    TFR quotas of imported balances when the engine settles the TFR at the
-    termination, the first day of the imported sickness history and the
-    exemption of a short absence when a CCNL counting several sickness
-    episodes needs them, the income beyond the employment when a somma
-    esente is due, the full time of an employment whose weekly hours are
-    stated, the roles of a worker on a level with an allowance restricted
-    to a role, the enrolment in a pension fund of every CCNL but domestic
-    work, the
-    suspension of accrual of an absence that could change a rateo, the
-    renewals and the NASpI exclusion of a fixed-term contract);
-  - `pending`: not honoured yet. The default still selects a branch without
-    a blocker. Treat these fields as required and state them.
-
-The `pending` fields:
-
-| Field | What the default does today |
-|---|---|
-| `Employment.employment_period` | A full month and full ratei, even for a hire or a termination within the month (a run after the first still needs its opening state) |
-| `Employment.weekly_hours` | Full time (a domestic CCNL raises without it) |
-
-A `pending` field becomes `requirement` or `reported` when its default can
-be told apart from a stated value (a field that defaults to `True` or `0`
-cannot) and the run blocks on it, or leaves the registry when its default
-is removed. For every `requires_fact` field, the run that states the fact
-has at most the blockers of the run that leaves it to its default
-(`tests/integration/ccnl_engine/api/test_default_facts.py`, on the request pairs
-of `tests/integration/ccnl_engine/default/builders.py`): a false default is never the one
-path that looks payable. `Dependent.dependent_from` and `dependent_until` have no
-default: `None` states an open end. `OpeningBalances.inps_bases`, `surtax_obligations` and
-`recoveries` have no default: an import states what the previous provider
-determined, `()` when there is nothing, and a closed run of a competence
-year without its INPS base is an input error. The opening state is judged
-on its content, not on the default: `PeriodState.zero()` passed
-explicitly after the start of the employment blocks as the default does,
-and so does every run that descends from it (`PeriodState.history_known`
-is `False` on its closing state). A run a year left out without pay rules
-blocks the runs after it and the conguaglio of its year
-(`PeriodState.uncomputed_runs`). See
-[Opening state and imported balances](../engine/opening-state.md).
-
-## Model limitations
-
-An applicable open limitation with a monetary impact blocks payability. Inspect `result.assurance.limitations` and `result.blockers` for the run, then read the [contract page](../contracts/index.md) for its CCNL-specific coverage notes. Engine-wide limitations are reported separately from contract notes.
-
-The current registry has <!-- trust:limitations-total -->202<!-- /trust:limitations-total --> limitations, including <!-- trust:limitations-engine -->36<!-- /trust:limitations-engine --> engine-wide entries. <!-- trust:limitations-owed -->5<!-- /trust:limitations-owed --> concern amounts owed in every applicable run; <!-- trust:limitations-outside-input -->82<!-- /trust:limitations-outside-input --> concern facts the request cannot express. The bundle records <!-- trust:simplification-notes -->212<!-- /trust:simplification-notes --> simplification notes: <!-- trust:simplification-yes -->110<!-- /trust:simplification-yes --> with monetary impact, <!-- trust:simplification-unknown -->56<!-- /trust:simplification-unknown --> with unknown impact and <!-- trust:simplification-no -->46<!-- /trust:simplification-no --> without monetary impact. For a specific run, use its blockers rather than these totals.
-
-## Assurance axes
-
-| Axis | Type | Derived from |
+| `BlockerCode` | `feature` e `detail` | Quando compare |
 |---|---|---|
-| `calculation` | `CalculationStatus` | Worst status of `result.issues` and `result.decisions`; `final` when there are none |
-| `coverage` | `CoverageStatus` | `result.capability_report.status`: gaps and unresolved requirements |
-| `evidence` | `EvidenceStatus` | Weakest provenance of the payable rules the run read (`verified`, `derived`, `assumed`, `missing`); `missing` when none carries a record |
-| `rulesets` | `tuple[RulesetAssurance, ...]` | Identity, version, hash, kind and readiness of the CCNL ruleset and of each ruleset a payable rule was read from |
-| `mode` | `EngineMode` | `simulation` (default) or `operational`, from the engine |
-| `payability` | `Payability` | `payable` exactly when `blockers` is empty; `is_net_pay_payable` and `is_employer_cost_complete` read the `totals` of each blocker |
-| `limitations` | `tuple[ModelLimitation, ...]` | The model limitations that apply to the run, open or resolved, whatever their impact |
+| `calculation_issue` | Capacità (o `None`), codice del problema | `IssueCause.CONDITION`: ipotesi, cifra del chiamante diversa dalla regola, trattenuta non recuperata |
+| `missing_rule` | Capacità (o `None`), codice del problema | `IssueCause.RULE`: mancano dati o regole nel bundle o motore; dichiarare fatti non basta |
+| `calculation_issue` | Capacità, motivo della decisione | Decisione non `final`; se manca un fatto la decisione resta `provisional` con il suo motivo, ma blocca solo `missing_fact` |
+| `missing_fact` | Capacità (o `None`, per esempio `opening_state`), chiave di `ccnl_engine.results.PUBLIC_FACTS` | Il problema richiede un fatto non dichiarato; `remediation` indica il campo pubblico, per esempio `Employment.seniority` |
+| `requirement_unresolved` | Capacità, percorso del fatto | Nessuna decisione esclude la capacità e il fatto, per esempio `facts.regione`, è al default |
+| `capability_not_computed` | Capacità, tipo di lacuna | Capacità applicabile non supportata, irrisolta o parziale |
+| `rule_source_weak` | Capacità, `assumed` o `missing` | Fonte sotto la soglia del registro (oggi `derived` per tutte), oppure nessuna regola dell'esecuzione ha una registrazione |
+| `caller_supplied_rule` | Capacità, nomi dei campi | Aliquota o moltiplicatore del chiamante sostituisce una regola del bundle |
+| `open_limitation` | Capacità, id del limite | Limite [aperto](#model-limitations) con impatto monetario `yes` o `unknown` |
+| `run_not_computed` | Nome regola (`base_salary`), id esecuzione | Anno di competenza o fiscale: manca la paga base del livello alla data dell'esecuzione; vedi `ContractSummary.validity` |
+| `ruleset_conflict` | `None`, `id@version` | Anno di competenza o fiscale: due esecuzioni leggono la stessa versione con hash, tipo, stato di verifica o data di revisione diversi (repository personalizzato cambiato); entrambi restano in `rulesets` |
+| `ruleset_not_verified` | `None`, id ruleset | Solo `operational`: CCNL `draft`, `verification.review_due` prima del pagamento ([data di revisione](reading-a-result.md#review-date-at-run-time)) o CCNL senza identità (`no_ruleset_tracks_readiness`) |
 
-### Calculation
+Una regola `derived` deriva da una posizione citata senza controllo umano registrato: abbassa l'asse delle prove, ma non blocca da sola. Solo <!-- trust:rules-verified -->11100<!-- /trust:rules-verified --> regole pagabili del bundle sono `verified`; richiederlo bloccherebbe quasi tutti i risultati. Leggi `remediation` come testo per persone; nel codice usa `code`, `feature` e `detail`.
 
-| Status | Meaning |
+### Cosa offre il bundle { #what-the-bundle-gives }
+
+Puoi pagare se tutti i fatti letti sono dichiarati e tutte le regole eseguite sono almeno `derived`. In `operational` blocca anche lo stato di verifica `draft`; in simulazione viene solo mostrata. Se serve l'aliquota INAIL, dichiarala per completare il costo del datore.
+
+Controlla i blocchi di ciascuna esecuzione, anche con fatti comuni dichiarati:
+
+- Mancano eventualmente stato iniziale dell'anno, altri datori e redditi dell'anno, destinazione TFR per la Tesoreria e aliquota INAIL della posizione (solo costo), salvo aliquota settoriale.
+- Una regola può essere `assumed`, per esempio un'addizionale comunale in attesa della delibera finale: leggi la provenienza. Il bundle ha <!-- trust:extra-months-assumed -->0 su 137<!-- /trust:extra-months-assumed --> CCNL senza clausola citata sul numero di mensilità.
+- Un `open_limitation` può riguardare il contratto e il caso, per esempio una fonte sostitutiva per una tabella retributiva.
+
+Senza residenza o famiglia c'è un `requirement_unresolved` per ogni fatto ignoto. Non c'è lacuna di copertura: fondi sanitari, maternità e altre capacità non calcolate non si applicano al mese ordinario oppure sono `outside_input` ([matrice](../contracts/capability-matrix.md)). Il bundle contiene <!-- trust:rules-missing -->0<!-- /trust:rules-missing --> regole `missing` ([provenienza](provenance.md#current-counts)); leggerne una produce anche `rule_source_missing` e stato `incomplete`. Usa un importo solo se `is_payable`. In `operational` occorre inoltre CCNL verificato e revisione non scaduta alla data di pagamento ([stato di verifica](reading-a-result.md#simulation-and-operational-modes)).
+
+## Default degli input pubblici { #defaults-of-the-public-inputs }
+
+I default di richieste e piani `ccnl_engine`, fatti `ccnl_engine.inputs` ed eventi `ccnl_engine.events` sono classificati in `ccnl_engine.default.policies`. `tests/integration/ccnl_engine/default/test_policies.py` segnala campi senza classe o classi senza campo.
+
+- `absence_is_fact`: il default è un fatto. Nessun evento o cessazione, nessuna rinuncia a un regime, disabilità certificata o condizione di genitore unico dichiarata, nessuna opzione contributiva esercitata.
+- `requires_fact`: il default rappresenta un fatto non dichiarato. Ogni voce indica capacità e trattamento.
+  - `requirement`: fatto di applicabilità nel registro (residenza, famiglia), blocco `requirement_unresolved`.
+  - `reported`: se serve, il motore segnala `missing_fact` o errore di input. Riguarda anzianità, categoria, storia contributiva, settore, attività del datore, reddito dell'anno prima e reddito dell'anno corrente con familiari a carico; data di firma del rinnovo e periodo di riferimento degli arretrati; ore soggette a contribuzione nel lavoro domestico; nascita del figlio, reddito proprio, residenza, convivenza e quota del familiare che può ottenere la detrazione dell'art. 12 TUIR; percorso di apprendistato tra più opzioni; ulteriore 1% IVS trattenuto da altri datori quando se ne importa l'imponibile e l'esecuzione regola l'1%; aliquota INAIL della posizione senza aliquota settoriale (solo costo); stato iniziale dopo la prima esecuzione di un rapporto con inizio dichiarato; imponibile INPS di altri rapporti con massimale o soglia dell'1%; fondo TFR al 31 dicembre dell'anno prima nell'esecuzione di dicembre; destinazione del TFR al Fondo Tesoreria; rivalutazioni, acconti del fondo e quote TFR importate quando il motore liquida il TFR alla cessazione; primo giorno della storia di malattia importata ed esenzione delle assenze brevi quando il CCNL conta più episodi; redditi oltre il rapporto se spetta la somma esente; tempo pieno se sono indicate ore settimanali; mansioni del livello con indennità riservata; adesione al fondo pensione salvo lavoro domestico; sospensione dei ratei per assenza; rinnovi ed esclusione NASpI del contratto a termine.
+  - `pending`: il default sceglie ancora un ramo senza blocco. Dichiara questi campi come obbligatori.
+
+| Campo `pending` | Effetto del default |
 |---|---|
-| `final` | Every capability decided from known rules and facts. |
-| `provisional` | Computed, but a decision rests on an assumption that may change the amounts. |
-| `incomplete` | At least one amount could not be determined. |
-| `rejected` | The inputs cannot produce a meaningful result. |
+| `Employment.employment_period` | Mese intero e ratei pieni anche con assunzione o cessazione inframensile; dopo la prima esecuzione serve lo stato iniziale |
+| `Employment.weekly_hours` | Tempo pieno; il CCNL domestico genera errore senza questo valore |
 
-`result.decisions` records what each capability decided and on which rule, so
-a result can be explained line by line whatever its status.
+Un `pending` diventa `requirement` o `reported` se il default si distingue dal valore dichiarato (non con `True` o `0`) e l'esecuzione blocca; esce dal registro se si elimina il default. Dichiarare un fatto `requires_fact` non può aumentare i blocchi rispetto al default: lo verificano `tests/integration/ccnl_engine/api/test_default_facts.py` e le coppie di richieste in `tests/integration/ccnl_engine/default/builders.py`. `Dependent.dependent_from` e `dependent_until` non hanno default: `None` indica un estremo aperto. `OpeningBalances.inps_bases`, `surtax_obligations` e `recoveries` non hanno default: l'importazione dichiara quanto stabilito dal precedente fornitore, `()` se nulla; senza imponibile INPS di un'esecuzione chiusa nell'anno di competenza c'è errore di input. Conta il contenuto dello stato iniziale: `PeriodState.zero()` dichiarato dopo l'avvio blocca come il default, e così tutte le esecuzioni che ne derivano (`PeriodState.history_known` è `False` alla chiusura). Un'esecuzione omessa in un anno per mancanza di regole retributive blocca le successive e il conguaglio dell'anno (`PeriodState.uncomputed_runs`). Vedi [stato iniziale e saldi importati](../engine/opening-state.md).
 
-Issues that lower the calculation axis include:
+## Limiti del modello { #model-limitations }
 
-| Code | Status | When |
+Leggi `result.assurance.limitations` e `result.blockers`, poi le note del [contratto](../contracts/index.md). Un limite aperto applicabile con impatto monetario blocca; i limiti generali del motore sono separati dalle note del CCNL.
+
+Il registro contiene <!-- trust:limitations-total -->202<!-- /trust:limitations-total --> limiti, di cui <!-- trust:limitations-engine -->36<!-- /trust:limitations-engine --> generali. <!-- trust:limitations-owed -->5<!-- /trust:limitations-owed --> riguardano importi dovuti in ogni esecuzione applicabile; <!-- trust:limitations-outside-input -->82<!-- /trust:limitations-outside-input --> fatti che la richiesta non può esprimere. Il bundle registra <!-- trust:simplification-notes -->212<!-- /trust:simplification-notes --> semplificazioni: <!-- trust:simplification-yes -->110<!-- /trust:simplification-yes --> con impatto monetario, <!-- trust:simplification-unknown -->56<!-- /trust:simplification-unknown --> incerto, <!-- trust:simplification-no -->46<!-- /trust:simplification-no --> senza impatto. Per un'esecuzione usa i suoi blocchi, non questi totali.
+
+## Assi di garanzia { #assurance-axes }
+
+| Asse | Tipo | Origine |
 |---|---|---|
-| `rule_source_missing` | `incomplete` | An executed capability read a payable rule whose provenance status is `missing` |
-| `pay_category_unknown` | `incomplete` | The CCNL pays the operai by the hour and the impiegati by the month (construction), the level fixes no category and none was declared: the amounts are those of a worker paid by the month. It stands for every other issue that asks for the category |
-| `premium_category_unknown` | `incomplete` | The CCNL sets the premium of some work of the run by worker category, the level fixes no category and none was declared: the hours are paid without the premium. A run without that work has no such issue |
-| `seniority_category_unknown` | `incomplete` | The CCNL sets the seniority increments of the level by worker category (Servizi postali, Multiservizi, Cooperative e consorzi agricoli), the seniority is stated, the level fixes no category and none was declared: the increments are left out of the pay. When operai and impiegati have the same amount it is paid and there is no such issue |
-| `frozen_increments_unknown` | `incomplete` | The worker was in service when the CCNL froze the increments already matured and set a maximum of its own for that staff (Aziende termali art. 36: 31 December 1979), and `SeniorityFact.earned` is not stated: the amount shown is the one of the later staff. The message names the category too when it is not known |
-| `seniority_kept_from_higher_level` | `final` | The CCNL keeps the matured increments at the amounts of the level left (Turismo, Commercio, Multiservizi) and the last change recorded left a higher level: the increments are paid at its amounts. Right for a move down for good; on a return to the level of the contract state the first day of the higher duties as `SeniorityFact.promotion` |
-| `absence_holiday_category_unknown` | `incomplete` | The CCNL tops up a holiday in a sickness or a maternity leave for some categories only (Aziende termali art. 30: the operai, on the patron saint's day), the day falls in the absence, is not paid in full otherwise, and the category is not known: it is paid without the top-up |
-| `employer_rate_category_assumed` | `provisional` | The sector sets INPS employer rates by worker category (artigianato: impiegati and quadri 24.71%), the level fixes no category and none was declared, so the general rate (26.93%, the operai rate) applied |
-| `somma_esente_band_assumed` | `provisional` | The worker has employment income from other employers this tax year; the percentage of the somma esente is taken on the income of this employer alone |
-| `withholding_shortfall_unrecovered` | `provisional` | The pay of the run cannot cover the tax due; the worker must be told the amount |
-| `personal_withholding_residual` | `provisional` | A garnishment or salary assignment is still due at the end of the employment; the engine does not withhold it on the TFR the run settles |
+| `calculation` | `CalculationStatus` | Peggiore stato di `result.issues` e `result.decisions`; `final` se vuoti |
+| `coverage` | `CoverageStatus` | `result.capability_report.status`: lacune e requisiti irrisolti |
+| `evidence` | `EvidenceStatus` | Provenienza più debole delle regole pagabili lette (`verified`, `derived`, `assumed`, `missing`); `missing` se nessuna ha una registrazione |
+| `rulesets` | `tuple[RulesetAssurance, ...]` | Identità, versione, hash, tipo e stato di verifica del CCNL e dei ruleset delle regole pagabili lette |
+| `mode` | `EngineMode` | `simulation` (default) o `operational`, scelto dal motore |
+| `payability` | `Payability` | `payable` solo senza `blockers`; `is_net_pay_payable` e `is_employer_cost_complete` leggono i `totals` dei blocchi |
+| `limitations` | `tuple[ModelLimitation, ...]` | Limiti applicabili, aperti o risolti, con qualsiasi impatto |
 
-### Coverage
+### Calcolo { #calculation }
 
-`result.capability_report` compares the capability registry of the fiscal
-year with what the calculation observed. The registry is the single source
-of coverage: the same entries drive the contracts index and the
-[capability matrix](../contracts/capability-matrix.md). Each entry declares
-its implementation (`native`, `caller_supplied`, `partial`, `unsupported`),
-an applicability predicate, the handler that decides and traces it, the
-facts it reads and the weakest evidence its rules may have.
-`capability_report.scope` gives each capability as `applicable`,
-`not_applicable` or `outside_input` for the run. Only an applicable
-capability can leave a `CapabilityGap`, and each gap is a
-`capability_not_computed` blocker. `capability_report.unresolved` lists the
-required capabilities left undecided by a default (see
-[Fail-closed payability](#fail-closed-payability)).
-
-| `status` | When |
+| Stato | Significato |
 |---|---|
-| `complete` | No gaps and no unresolved requirement |
-| `partial` | Every gap is a `partial_result` (a capability implemented in full came out partial) or a `partial_implementation` (sickness, foreign tax credit, ... executed) |
-| `incomplete` | An unresolved requirement, or any other gap: an applicable capability is `unsupported` (residual leave on the run that closes the employment) or `unresolved` |
+| `final` | Capacità decise con fatti e regole noti |
+| `provisional` | Calcolo basato su ipotesi che può cambiare gli importi |
+| `incomplete` | Almeno un importo indeterminato |
+| `rejected` | Input inadatti a un risultato significativo |
 
-`rule_sources` maps each executed capability that reads bundled rules to the
-weakest provenance status among them. Capabilities computed only from
-caller-declared amounts do not appear.
-`caller_supplied` maps each capability that used a rate or an amount the
-caller supplied in place of a rule (an overtime hourly rate or explicit
-multiplier, a sickness integration rate) to the event fields it took; see
-[Decisions](decisions.md#caller-supplied-values).
+`result.decisions` permette di spiegare ogni riga anche se il risultato non è definitivo. Ecco i problemi che incidono sul calcolo:
 
-## Reading the assurance
+| Codice | Stato | Quando |
+|---|---|---|
+| `rule_source_missing` | `incomplete` | Regola pagabile eseguita con provenienza `missing` |
+| `pay_category_unknown` | `incomplete` | Edilizia: paga oraria agli operai e mensile agli impiegati, ma livello e input non indicano la categoria; importi mensili. Rappresenta anche gli altri problemi che chiedono la categoria |
+| `premium_category_unknown` | `incomplete` | Premio per lavoro svolto dipendente dalla categoria ignota: ore senza premio; senza quel lavoro non compare |
+| `seniority_category_unknown` | `incomplete` | Scatti diversi per categoria nei Servizi postali, Multiservizi, Cooperative e consorzi agricoli: anzianità nota, categoria ignota nel livello e negli input, scatti esclusi; se operai e impiegati hanno stesso importo, vengono pagati senza problema |
+| `frozen_increments_unknown` | `incomplete` | Aziende termali art. 36, personale in servizio al congelamento del 31 dicembre 1979 con massimo specifico: senza `SeniorityFact.earned` appare l'importo del personale assunto successivamente; il messaggio cita anche la categoria ignota |
+| `seniority_kept_from_higher_level` | `final` | Turismo, Commercio, Multiservizi: ultimo passaggio da livello superiore, scatti maturati pagati agli importi del livello lasciato. Va bene per retrocessione definitiva; al ritorno al livello contrattuale indica il primo giorno delle mansioni superiori in `SeniorityFact.promotion` |
+| `absence_holiday_category_unknown` | `incomplete` | Aziende termali art. 30: integrazione della festività durante malattia o maternità solo per operai nel giorno del patrono; categoria ignota e festività non già pagata per intero: niente integrazione |
+| `employer_rate_category_assumed` | `provisional` | Artigianato: INPS datore per impiegati e quadri 24,71%; categoria non indicata né dal livello né negli input: applicata aliquota generale 26,93% degli operai |
+| `somma_esente_band_assumed` | `provisional` | Redditi di lavoro presso altri datori nello stesso anno fiscale: percentuale della somma esente calcolata solo sul reddito di questo datore |
+| `withholding_shortfall_unrecovered` | `provisional` | Retribuzione insufficiente per trattenere l'imposta dovuta: comunica l'importo al lavoratore |
+| `personal_withholding_residual` | `provisional` | Pignoramento o cessione ancora dovuti alla cessazione: il motore non li trattiene sul TFR liquidato |
+
+### Copertura { #coverage }
+
+Il registro dell'anno fiscale guida sia `result.capability_report` sia l'indice contratti e la [matrice](../contracts/capability-matrix.md). Ogni voce specifica implementazione (`native`, `caller_supplied`, `partial`, `unsupported`), condizione di applicabilità, handler, fatti letti e prova minima. `capability_report.scope` usa `applicable`, `not_applicable`, `outside_input`. Solo una capacità applicabile può produrre `CapabilityGap` e blocco `capability_not_computed`. `capability_report.unresolved` elenca i requisiti non decisi per default (vedi [pagamento prudente](#fail-closed-payability)).
+
+| `status` | Quando |
+|---|---|
+| `complete` | Nessuna lacuna o requisito irrisolto |
+| `partial` | Solo `partial_result` (implementazione completa, risultato parziale) o `partial_implementation` eseguita (malattia, credito d'imposta estero, ...) |
+| `incomplete` | Requisito irrisolto o altra lacuna: capacità `unsupported` applicabile (ferie residue alla cessazione) o `unresolved` |
+
+`rule_sources` collega le capacità alle provenienze più deboli delle regole del bundle lette; non include capacità calcolate solo da cifre dichiarate. `caller_supplied` collega capacità e campi evento usati al posto di regole, come aliquota oraria dello straordinario, moltiplicatore esplicito o aliquota d'integrazione malattia ([decisioni](decisions.md#caller-supplied-values)).
+
+## Leggere la garanzia { #reading-the-assurance }
 
 ```python
 from datetime import date
@@ -399,39 +209,19 @@ for ruleset in result.rulesets:
     print(ruleset.id, ruleset.kind, ruleset.readiness, ruleset.source_hash[:12])
 ```
 
-## Simulation and operational modes
+## Modalità simulazione e operativa { #simulation-and-operational-modes }
 
-`PayrollEngine.bundled(mode=...)` chooses how readiness acts on payability.
-Both modes compute the same amounts.
+`PayrollEngine.bundled(mode=...)` cambia il controllo dello stato di verifica, non gli importi.
 
-| Mode | Readiness |
+| Modalità | Effetto |
 |---|---|
-| `simulation` (default) | Reported in `result.rulesets`, not enforced. A result can be payable while its CCNL is a `draft`: payability says every rule the run needed was known, sourced and applied, not that anyone checked the values again. |
-| `operational` | Enforced: each ruleset that tracks a level and is not `is_verified` adds a `ruleset_not_verified` blocker naming its id. So does a verified ruleset whose `verification.review_due` falls before the payment date of the run (see [Review date](#review-date-at-run-time)). A run whose CCNL has no ruleset identity fails closed. |
+| `simulation` (default) | Stato di verifica in `result.rulesets`, senza blocco: può essere pagabile anche un CCNL `draft` se le regole necessarie sono note, documentate e applicate; non significa che qualcuno ne abbia ricontrollato i valori |
+| `operational` | Ogni ruleset che traccia un livello e non è `is_verified`, o con `verification.review_due` prima del pagamento ([revisione](#review-date-at-run-time)), produce `ruleset_not_verified` con il suo id. Senza identità del CCNL l'esecuzione si blocca |
 
-An operational engine returns the result with its blockers instead of
-refusing before the calculation, so the amounts and every other blocker stay
-inspectable. The <!-- trust:readiness-ai -->38<!-- /trust:readiness-ai --> CCNLs
-verified by AI and the <!-- trust:readiness-human -->0<!-- /trust:readiness-human -->
-verified by a person are payable in operational mode; a draft is not (see
-[the three levels](what-is-verified.md#the-three-levels)).
+Il motore operativo restituisce comunque importi e tutti i blocchi. I <!-- trust:readiness-ai -->38<!-- /trust:readiness-ai --> CCNL verificati con AI e i <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> verificati da persone sono pagabili in questa modalità; i `draft` no ([tre livelli](what-is-verified.md#the-three-levels)).
 
-### Review date at run time
+### Data di revisione durante l'esecuzione { #review-date-at-run-time }
 
-A verified level holds until the next review is due. Each CCNL records
-that day in `verification.review_due`, and `RulesetAssurance.review_due`
-carries it into every run. In `operational` mode a run whose payment date is
-later than `review_due` does not count the CCNL as verified: it gets the
-same `ruleset_not_verified` blocker (detail: the ruleset id), with a
-remediation that names the review date and the payment date. The due day
-itself is still in time. An installed wheel therefore stops paying a CCNL
-whose review lapsed, even though the deadline gate of CI and of the
-release (`scripts/provenance/check.py --deadlines`) no longer runs against
-it.
+Ogni CCNL verificato conserva la prossima data in `verification.review_due`; `RulesetAssurance.review_due` la espone. In `operational`, se il pagamento è dopo quella data, l'esecuzione ottiene `ruleset_not_verified` con id del ruleset e `remediation` che indica entrambe le date. Il giorno della scadenza è ancora valido. Anche una wheel installata smette così di pagare un CCNL scaduto, senza eseguire il controllo CI o di release `scripts/provenance/check.py --deadlines`.
 
-`RulesetAssurance.is_verified` stays a property of the file, so
-`inspect_ruleset` reports the level before any run; use
-`RulesetAssurance.review_overdue(day)` to check a date yourself. `simulation`
-mode ignores the review date, as it ignores the level.
-
-For line-level attribution and reproducibility, see [Decisions and versioning](decisions.md).
+`RulesetAssurance.is_verified` resta proprietà del file: `inspect_ruleset` mostra il livello prima dell'esecuzione; usa `RulesetAssurance.review_overdue(day)` per una data specifica. `simulation` ignora livello e data. Per attribuzione delle righe e riproducibilità vedi [Decisioni e versioni](decisions.md).

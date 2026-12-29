@@ -279,19 +279,19 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! note "ortofrutticoli-agrumari/quas_contribution · contractual_funds · impact yes · resolved"
+!!! note "ortofrutticoli-agrumari/quas_contribution · contractual_funds · effetto sugli importi: yes · resolved"
     QUADRI (art. 30): the quadri join QuAS 'come previsto dall'art. 2 del Regolamento della Cassa'; the contribution of the QuAS rules (370 + 56 in 2025, 390 + 56 from 2026) is parameters.health_funds quas.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Remediation:** Resolved: QuAS rules 2025 and 2026 read on 2026-11-15.
+    **Come si risolve:** Resolved: QuAS rules 2025 and 2026 read on 2026-11-15.
 
-!!! note "ortofrutticoli-agrumari/apprenticeship_other_durations · base_salary · impact yes · resolved"
+!!! note "ortofrutticoli-agrumari/apprenticeship_other_durations · base_salary · effetto sugli importi: yes · resolved"
     APPRENTICESHIP DURATION: levels 5 and 4 are paid two levels below for the first half of the stated duration (6 months to 3 years) and one level below for the second half (Art. 42): Apprentice.programme_months.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Remediation:** Resolved on 2026-11-28: track professionalizzante_meta pays the first and second half of Apprentice.programme_months.
+    **Come si risolve:** Resolved on 2026-11-28: track professionalizzante_meta pays the first and second half of Apprentice.programme_months.
 
 ### Di tutto il motore
 

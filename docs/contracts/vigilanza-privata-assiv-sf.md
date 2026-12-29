@@ -57,14 +57,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Elemento perequativo | General art. 8; SF art. 31 | non ancora calcolata |
     | Elemento perequativo | SF art. 32 | non ancora calcolata |
-    | Minimo tabellare | GPG pay table [↗](https://uiltucs.it/wp-content/uploads/2024/07/Tabelle-CCNL-16.2.2024_firmato-2023-2026.pdf) | non cambia la busta paga |
+    | Minimo tabellare | GPG pay tabella [↗](https://uiltucs.it/wp-content/uploads/2024/07/Tabelle-CCNL-16.2.2024_firmato-2023-2026.pdf) | non cambia la busta paga |
     | Minimo tabellare (2 clausole) | SF art. 10 | calcolata |
     | Minimo tabellare | SF art. 10 | calcolata, lettura da confermare |
     | Minimo tabellare | SF arts. 23-24 | calcolata, lettura da confermare |
-    | Minimo tabellare (3 clausole) | SF signed pay table | calcolata, lettura da confermare |
-    | Minimo tabellare | SF signed pay tables | calcolata, lettura da confermare |
-    | Minimo tabellare | SF table A | calcolata, lettura da confermare |
-    | Minimo tabellare | SF table C | calcolata, lettura da confermare |
+    | Minimo tabellare (3 clausole) | SF signed pay tabella | calcolata, lettura da confermare |
+    | Minimo tabellare | SF signed pay tabelle | calcolata, lettura da confermare |
+    | Minimo tabellare | SF tabella A | calcolata, lettura da confermare |
+    | Minimo tabellare | SF tabella C | calcolata, lettura da confermare |
     | Minimo tabellare | arts. 111-113 | calcolata, lettura da confermare |
     | Superminimo aziendale | arts. 8-10 | non ancora calcolata |
 
@@ -79,10 +79,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Categoria di inquadramento | 2023 agreement, Servizi di Sicurezza | calcolata, lettura da confermare |
-    | Categoria di inquadramento | General title VI, apprenticeship annex reference | calcolata, lettura da confermare |
+    | Categoria di inquadramento | General title VI, apprenticeship Allegato reference | calcolata, lettura da confermare |
     | Categoria di inquadramento | SF art. 6 | calcolata, lettura da confermare |
     | Categoria di inquadramento | SF art. 6 | non ancora calcolata |
-    | Categoria di inquadramento | SF art. 6 (2013); renewed 2024 table | calcolata, lettura da confermare |
+    | Categoria di inquadramento | SF art. 6 (2013); renewed 2024 tabella | calcolata, lettura da confermare |
     | Categoria di inquadramento | SF renewed level E | calcolata, lettura da confermare |
 
 ??? note "Tredicesima, quattordicesima e premi: 4 clausole, 2 calcolate"
@@ -162,7 +162,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Part-time | General art. 59 | non ancora calcolata |
     | Part-time | General art. 61 | non ancora calcolata |
-    | Part-time | SF part time table | calcolata |
+    | Part-time | SF part time tabella | calcolata |
     | Part-time | arts. 35-55 | non ancora calcolata |
     | Part-time | arts. 55-56 | non ancora calcolata |
     | Part-time | arts. 59-61 | non ancora calcolata |

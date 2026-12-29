@@ -161,19 +161,19 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! note "attivita-minerarie-assorisorse/additional_months_unconfirmed · base_salary · impact unknown · resolved"
+!!! note "attivita-minerarie-assorisorse/additional_months_unconfirmed · base_salary · effetto sugli importi: unknown · resolved"
     ADDITIONAL MONTHS: 13. The CCNL text of 20 December 2000 (CNEL 4575) pays one gratifica natalizia to the operai ('La gratifica natalizia è corrisposta nella misura di 1 mensilità', art. 11) and a 13a mensilità to the impiegati (art. 8); the renewals of 2017, 2022 and 2025 add no national fourteenth (the 2017 one mentions 'aziende che erogano la XIV' only as a company practice).
 
-    **Applies when:** `base_salary` applies.
+    **Quando:** si applica `base_salary`.
 
-    **Remediation:** Resolved: 13 months, art. 11 (operai) and art. 8 (impiegati) of the 2000 text, no national fourteenth in the renewals; read on 2026-11-06.
+    **Come si risolve:** Resolved: 13 months, art. 11 (operai) and art. 8 (impiegati) of the 2000 text, no national fourteenth in the renewals; read on 2026-11-06.
 
-!!! note "attivita-minerarie-assorisorse/ocr_salary_values · base_salary · impact unknown · resolved"
+!!! note "attivita-minerarie-assorisorse/ocr_salary_values · base_salary · effetto sugli importi: unknown · resolved"
     SIMPLIFICATION: Source PDF is scanned (image-based, CCITT compression). Salary values extracted via OCR (Ghostscript + Tesseract). Amounts verified by cross-checking parametrale ratios and incremental consistency.
 
-    **Applies when:** `base_salary` applies.
+    **Quando:** si applica `base_salary`.
 
-    **Remediation:** Resolved: the 36 minimi were checked on the page image of Art. 17 (review 2026-10-17-ai-minimi); level 8 at 1-1-2022 was corrected to 1.557,23.
+    **Come si risolve:** Resolved: the 36 minimi were checked on the page image of Art. 17 (review 2026-10-17-ai-minimi); level 8 at 1-1-2022 was corrected to 1.557,23.
 
 ### Senza effetto sugli importi
 

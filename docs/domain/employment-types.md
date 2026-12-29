@@ -1,156 +1,74 @@
-# Employment types
+# Tipi di rapporto di lavoro
 
-Italian labor law recognises three categories of subordinate employment that differ
-in their legal duration, INPS contribution rules, and salary computation. Each maps
-to a concrete type in `ccnl_engine.inputs` passed as `Employment.contract_type`.
-The field has no default: the contract type selects the NASpI surcharge and the
-art. 13 TUIR deduction minimum, so it is always stated.
+Scegli un tipo di `ccnl_engine.inputs` e passalo come `Employment.contract_type`. Non ha un default: determina la maggiorazione NASpI e il minimo della detrazione dell'art. 13 TUIR. I tre rapporti subordinati differiscono per durata, contributi INPS e calcolo retributivo. Per il quadro giuridico, vedi [tempo determinato](components.md#8-fixed-term-tempo-determinato) e [apprendistato](components.md#6-apprenticeship-apprendistato-professionalizzante).
 
-See [CCNL Components](components.md#8-fixed-term-tempo-determinato) for the
-legal background on fixed-term and
-[Apprenticeship](components.md#6-apprenticeship-apprendistato-professionalizzante)
-for how the apprendistato professionalizzante contract works under Italian law.
+## Tempo indeterminato { #permanent-tempo-indeterminato }
 
-## Permanent (*tempo indeterminato*)
-
-The standard open-ended employment contract under Art. 2094 c.c. No duration
-limit; full INPS rates apply. This is the baseline from which all other types
-deviate.
+È il rapporto ordinario senza limite di durata, previsto dall'art. 2094 c.c. Si applicano le aliquote INPS piene. Gli altri tipi si confrontano con questo.
 
 ```python
 --8<-- "docs/examples/period/example.py"
 ```
 
-## Fixed-term (*tempo determinato*)
+## Tempo determinato { #fixed-term-tempo-determinato }
 
-Governed by D.Lgs. 81/2015. Duration is capped (36 months, with acausale
-extensions). Gross and net pay are unchanged relative to a permanent worker at
-the same level; the employer owes the NASpI surcharge on the INPS side, as a
-disincentive to systematic precarious use.
+Lo disciplina il D.Lgs. 81/2015. Ha durata limitata a 36 mesi, con proroghe senza causale. A parità di livello, lordo e netto sono uguali a quelli del tempo indeterminato. Il datore di lavoro paga però una maggiorazione INPS per la NASpI, contro l'uso sistematico di rapporti precari.
 
-### NASpI surcharge
+### Maggiorazione NASpI { #naspi-surcharge }
 
-L. 92/2012 art. 2 (Normattiva, text in force on 7 October 2026):
+La L. 92/2012 art. 2 (testo Normattiva vigente il 7 ottobre 2026) prevede:
 
-- **c. 28**: a contribution of 1.4% of the INPS base, charged to the
-  employer on every non-permanent employment, "aumentato di 0,5 punti
-  percentuali in occasione di ciascun rinnovo del contratto a tempo
-  determinato, anche in regime di somministrazione" (period added by D.L.
-  87/2018 art. 3 c. 2). Each renewal adds 0.5 points to the rate of the
-  previous contract: 1.4%, 1.9%, 2.4%, 2.9% (INPS circ. 121/2019 par. 2.3).
-  A prorogation is not a renewal, and renewals signed before 14 July 2018
-  are not counted (same circular, par. 2.2 and 2.3). The increase does not
-  apply to domestic work.
-- **c. 29**: not charged for workers hired to replace absent workers (lett.
-  a), for the seasonal activities of DPR 1525/1963 and of the Bolzano CCNLs
-  of lett. b-bis (lett. b), for apprentices (lett. c), for the public
-  administrations of art. 1 c. 2 D.Lgs. 165/2001 (lett. d) and for the
-  services of at most three days in tourism and public establishments of
-  D.Lgs. 81/2015 art. 29 c. 2 lett. b (lett. d-bis).
-- **c. 3**: the whole article does not apply to the operai agricoli a tempo
-  determinato o indeterminato.
-- D.L. 87/2018 art. 1 c. 3: research and teaching contracts of private
-  universities and research bodies keep the 1.4% but not the renewal
-  increase.
+- **c. 28**: 1,4% dell'imponibile INPS a carico del datore di lavoro per ogni rapporto non a tempo indeterminato. Ogni rinnovo, anche in somministrazione, aggiunge 0,5 punti percentuali all'aliquota precedente: 1,4%, 1,9%, 2,4%, 2,9% (periodo aggiunto dal D.L. 87/2018 art. 3 c. 2; circ. INPS 121/2019 par. 2.3). Una proroga non è un rinnovo. Non contare i rinnovi firmati prima del 14 luglio 2018 (stessa circolare, par. 2.2 e 2.3). L'aumento non vale per il lavoro domestico.
+- **c. 29**: niente maggiorazione per chi sostituisce assenti (lett. a), attività stagionali del DPR 1525/1963 e dei CCNL di Bolzano della lett. b-bis (lett. b), apprendisti (lett. c), pubbliche amministrazioni dell'art. 1 c. 2 D.Lgs. 165/2001 (lett. d), prestazioni fino a tre giorni nel turismo e nei pubblici esercizi del D.Lgs. 81/2015 art. 29 c. 2 lett. b (lett. d-bis).
+- **c. 3**: l'intero articolo non si applica agli operai agricoli, sia a tempo determinato sia indeterminato.
+- **D.L. 87/2018 art. 1 c. 3**: i contratti di ricerca e docenza di università private ed enti di ricerca pagano l'1,4%, senza aumento per i rinnovi.
 
-`FixedTerm` carries the two facts of the contract:
+Passa a `FixedTerm` questi fatti:
 
-| Field | Meaning | `None` |
+| Campo | Cosa indica | Se è `None` |
 |---|---|---|
-| `renewals` | Renewals with the same employer counted from 14 July 2018, this contract being the last | Unknown: a run that owes the increase has a `missing_fact renewals` blocker |
-| `naspi_exclusion` | `NaspiExclusion.NONE`, `REPLACEMENT`, `SEASONAL`, `PUBLIC_ADMINISTRATION`, `SHORT_SERVICE` or `RESEARCH` (1.4% without the increase) | Unknown: a run whose sector charges the surcharge has a `missing_fact naspi_exclusion` blocker |
+| `renewals` | Rinnovi con lo stesso datore dal 14 luglio 2018, compreso il contratto attuale come ultimo | Se è dovuto l'aumento, blocco `missing_fact renewals` |
+| `naspi_exclusion` | `NaspiExclusion.NONE`, `REPLACEMENT`, `SEASONAL`, `PUBLIC_ADMINISTRATION`, `SHORT_SERVICE` o `RESEARCH` (1,4% senza aumento) | Se il settore applica la maggiorazione, blocco `missing_fact naspi_exclusion` |
 
-Apprentices are not an exclusion of `FixedTerm`: an apprenticeship is an
-`Apprentice` contract, which never pays the surcharge. The operai agricoli
-are not either: the agricoltura ruleset exempts the category `operaio`, so a
-level that leaves the category open has a `missing_fact category` blocker.
-While a fact is missing, the amounts charge the surcharge as for a contract
-with no exclusion and no renewal, and the `inps_employer` decision has no
-amount. The decision records `naspi_surcharge` (`charged`, `excluded`,
-`exempt_category`), `naspi_surcharge_rate` and `naspi_renewals`.
+Gli apprendisti usano `Apprentice`, non un'esclusione di `FixedTerm`: non pagano la maggiorazione. Nemmeno gli operai agricoli sono un'esclusione di `FixedTerm`: l'insieme di regole agricoltura esenta la categoria `operaio`. Se il livello non determina la categoria, compare il blocco `missing_fact category`.
 
-Not modelled: the refund of the surcharge on a conversion to a permanent
-contract or a permanent hire within six months (c. 30), and the reading of
-the seasonal exclusion for activities that only a CCNL calls seasonal (INPS
-messages 269/2025 and 483/2025): the caller states the exclusion.
+Finché manca un fatto, gli importi applicano la maggiorazione senza esclusione né rinnovi e la decisione `inps_employer` non ha importo. La decisione registra `naspi_surcharge` (`charged`, `excluded`, `exempt_category`), `naspi_surcharge_rate` e `naspi_renewals`.
+
+Il motore non modella il rimborso della maggiorazione dopo trasformazione a tempo indeterminato o assunzione stabile entro sei mesi (c. 30). Non interpreta neppure l'esclusione stagionale per attività definite stagionali solo dal CCNL (messaggi INPS 269/2025 e 483/2025): passa tu l'esclusione.
 
 ```python
 --8<-- "docs/examples/fixed_term/example.py"
 ```
 
-## Apprenticeship (*apprendistato*)
+## Apprendistato { #apprenticeship-apprendistato }
 
-The *apprendistato professionalizzante* (Art. 44 D.Lgs. 81/2015) is a
-dual-purpose contract: the employer trains the worker toward a target
-qualification (*qualifica*) while benefiting from reduced INPS rates and a
-below-minimum starting salary. Duration and pay progression are set by the CCNL,
-not by statute.
+L'*apprendistato professionalizzante* (art. 44 D.Lgs. 81/2015) forma il lavoratore per una qualifica. Il datore di lavoro beneficia di aliquote INPS ridotte e di una retribuzione iniziale inferiore al minimo del livello di arrivo. Durata e progressione retributiva dipendono dal CCNL, non dalla legge.
 
-The `Apprentice` type covers both salary tracks used by Italian CCNLs:
+`Apprentice` gestisce due percorsi:
 
-- **Percentage track**: pay = % of destination level minimum, stepped by elapsed
-  months. Used by most industrial CCNLs (Metalmeccanico, Chimica, Edilizia).
-- **Under-classification track**: the apprentice is placed at a lower level for each
-  phase. Used by most tertiary CCNLs (Commercio, Turismo).
+- **Percentuale**: paga pari a una percentuale del minimo del livello di destinazione, che cambia con i mesi trascorsi. Usato da molti CCNL industriali, come Metalmeccanico, Chimica ed Edilizia.
+- **Sottoinquadramento**: un livello inferiore per ogni fase. Usato da molti CCNL del terziario, come Commercio e Turismo.
 
-The engine picks the track of the destination level. When the CCNL has several
-tracks for that level (the longer profiles of Commercio Art. 68 Tabella B, of
-Edilizia or of FIPE), `Apprentice.track` names the one of the worker's profile;
-without it the run raises an input error.
+Il motore sceglie il percorso del livello di destinazione. Se il CCNL ne prevede più di uno per quel livello, indica il profilo del lavoratore in `Apprentice.track`, altrimenti ottieni un errore d'ingresso. Accade per i profili più lunghi di Commercio art. 68 Tabella B, Edilizia e FIPE.
 
 ```python
 --8<-- "docs/examples/apprenticeship/example.py"
 ```
 
-At the end of a dated training (a track with `training_months`, or
-`Apprentice.training_ends_on`), the days after it pay the level attained: a
-month the training ends inside is paid by stretches, as a promotion inside the
-month (the days up to the end as an apprentice, the rest at the level).
-The contributions keep the apprentice rates, for the employer and the worker,
-for twelve months from the end (D.Lgs. 81/2015 art. 47 c. 7; INPS circ.
-108/2018 par. 3.2-3.3), unless the apprentice was hired from mobility or an
-unemployment benefit under art. 47 c. 4:
-`Apprentice.hired_on_unemployment_benefit=True`. Left unstated, those twelve
-months keep the apprentice rates and the result names the missing fact.
+Quando la formazione ha una fine datata (`training_months` nel percorso o `Apprentice.training_ends_on`), i giorni successivi sono pagati al livello raggiunto. Il mese in cui termina è diviso come per una promozione: fino alla fine della formazione paga da apprendista, poi al nuovo livello. Datore di lavoro e lavoratore mantengono le aliquote dell'apprendistato per dodici mesi dalla fine (D.Lgs. 81/2015 art. 47 c. 7; circ. INPS 108/2018 par. 3.2-3.3). Fa eccezione chi è stato assunto dalla mobilità o tra i beneficiari di un'indennità di disoccupazione ai sensi dell'art. 47 c. 4: indica `Apprentice.hired_on_unemployment_benefit=True`. Se non lo indichi, le aliquote restano quelle dell'apprendistato per dodici mesi e il risultato segnala il fatto mancante.
 
-A CCNL may end the first period earlier for the apprentice found fit
-(Lavanderie industriali art. 45, to A2: 12 months in place of 20):
-`Apprentice.valuation_passed` states the outcome. Left unstated, the run pays
-the whole first period, and in the months the outcome changes the pay a notice
-gives both amounts; it does not block the payslip. The periods follow the
-day of the hire: who was hired before the renewal keeps the earlier ones.
+Un CCNL può anticipare la fine del primo periodo se l'apprendista è valutato idoneo (Lavanderie industriali art. 45, livello A2: 12 mesi invece di 20). Indica l'esito con `Apprentice.valuation_passed`. Senza esito, il motore paga l'intero primo periodo. Nei mesi in cui l'esito cambierebbe la paga, mostra entrambi gli importi in un avviso, senza bloccare il cedolino. I periodi dipendono dal giorno dell'assunzione: chi è stato assunto prima del rinnovo mantiene quelli precedenti.
 
-## Part time (*tempo parziale*)
+## Tempo parziale { #part-time-tempo-parziale }
 
-Part time is not a contract type: any of the three above can be part time
-(Art. 4-12 D.Lgs. 81/2015). The contract states the reduced hours and how
-they are spread over the week, the month and the year (art. 5 c. 2), and the
-worker is paid in proportion to the work done (art. 7 c. 1).
+Il tempo parziale non è un tipo di contratto: si applica a tutti e tre i rapporti (art. 4-12 D.Lgs. 81/2015). Il contratto indica le ore ridotte e la loro distribuzione nella settimana, nel mese e nell'anno (art. 5 c. 2). La retribuzione è proporzionale al lavoro svolto (art. 7 c. 1).
 
-- **Horizontal** (*orizzontale*): fewer hours every working day. State
-  `Employment.weekly_hours` below `full_time_weekly_hours`, as a `Decimal`
-  with up to two places (`WeeklyHours(Decimal("37.5"))`): every month pays
-  `weekly_hours / full_time_weekly_hours` of the full-time pay.
-- **Vertical** (*verticale*): full days on some days of the week, or some
-  months of the year. State `Employment.work_pattern`, a `WorkPattern`: the
-  hours of the seven days of the week (Monday first, summing to
-  `weekly_hours`) and/or the `months` worked.
-- **Mixed** (*misto*): both, e.g. 8 hours Monday to Wednesday from January
-  to June.
+- **Orizzontale**: meno ore ogni giorno lavorato. Imposta `Employment.weekly_hours` sotto `full_time_weekly_hours`, come `Decimal` con al massimo due decimali (`WeeklyHours(Decimal("37.5"))`). Ogni mese paga la frazione `weekly_hours / full_time_weekly_hours` della paga a tempo pieno.
+- **Verticale**: giornate intere solo in alcuni giorni della settimana oppure solo in alcuni mesi. Imposta `Employment.work_pattern` con un `WorkPattern`: ore dei sette giorni, da lunedì, la cui somma è `weekly_hours`, e/o i `months` lavorati.
+- **Misto**: unisce i due schemi, per esempio 8 ore da lunedì a mercoledì da gennaio a giugno.
 
-A month outside `WorkPattern.months` pays no monthly pay, has no INPS
-minimum (the hourly minimum of art. 11 c. 1 has no hour to count) and
-accrues no tredicesima or quattordicesima rateo, no ferie and no permits; a
-month worked pays the
-weekly-hours ratio. The weekday hours are validated against
-`weekly_hours`, which alone sets the ratio. See
-[Pay components](../engine/pay-components.md#part-time) for what the
-engine does and does not model.
+Fuori da `WorkPattern.months` non c'è paga mensile né minimale INPS, perché il minimale orario dell'art. 11 c. 1 non ha ore da contare. Non maturano ratei di tredicesima o quattordicesima, ferie e permessi. Nei mesi lavorati si applica la proporzione delle ore settimanali. Le ore dei singoli giorni sono validate rispetto a `weekly_hours`, che da solo determina la proporzione. Vedi [Componenti della paga](../engine/pay-components.md#part-time) per i limiti del modello.
 
-**API reference:** [`Permanent`](../api/inputs.md), [`FixedTerm`](../api/inputs.md),
-[`Apprentice`](../api/inputs.md), [`WeeklyHours`](../api/inputs.md),
-[`WorkPattern`](../api/inputs.md)
+**Riferimento API:** [`Permanent`](../api/inputs.md), [`FixedTerm`](../api/inputs.md), [`Apprentice`](../api/inputs.md), [`WeeklyHours`](../api/inputs.md), [`WorkPattern`](../api/inputs.md)
 
----
-
-[Engine: Pay components →](../engine/pay-components.md)
+[Motore: componenti della paga](../engine/pay-components.md)
