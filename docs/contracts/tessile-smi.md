@@ -10,7 +10,7 @@
 | **Workers** | 157,917 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 📝 Draft |
-| **Clauses modelled** | 200 of 228 |
+| **Clauses modelled** | 203 of 228 |
 
 [← Contracts index](index.md)
 
@@ -49,7 +49,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-11-11 |
-| **Last review** | 2026-12-28 |
+| **Last review** | 2026-12-29 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -230,6 +230,10 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-28 | gpt-6-sol (ai) | confirmed |
 | 2026-12-28 | gpt-6-sol (ai) | confirmed |
 | 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | flagged |
 
 ??? note "Review 2026-11-07: claude-opus-5-5"
     **Scope:** The monthly values of the levels against the primary tables (text layer).
@@ -1123,6 +1127,26 @@ Derived from the capability registry. The scenario features and the ones outside
     **Scope:** 2026-12-28T23:32:08+01:00 Art. 97, 2022 PDF p. 100, intermediate employer-ordered non-CIG downtime
 
     - Art. 97 p. 100 retains full monthly pay during non-CIG employer-ordered suspension of intermedi through 2024. Renewal p. 27 abrogates chapter III from 1 January 2025. December 2024 level 3 ERN is EUR 1,798.45 (renewal p. 37): eight hours out of 176 retain EUR 81.75.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Signed 2022 PDF p. 215, 2026-12-29T03:55:42+01:00: pre_1989_worker_tranches
+
+    - Annex F ends its operative worker accrual tranches on 31 December 1988. The 2025 fund is the employer-certified prior service balance; illustrative EUR 513.95 is paid with January 2026 accrual, not recomputed in 1988.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Signed 2022 PDF p. 171, 2026-12-29T03:55:42+01:00: cotton_spinning_assistants_1982
+
+    - The cotton assistant first four service years from June 1982 take 11.10/30 (EUR 685.67 per illustrative year); subsequent tranches follow Annex F until 1988. The employer states historical accrual in the fund.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Signed 2022 PDF p. 172, 2026-12-29T03:55:42+01:00: silk_finishing_superspecialists
+
+    - Silk 18/30 for the first 18 years (EUR 1,111.90 illustrative year) conflicts with Annex F p. 215, 30/30 for all operai from January 1989. Worker-favourable 30/30 thereafter is EUR 741.27 more on EUR 1,853.17; prior tranches belong in the opening fund.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Signed 2022 PDF p. 88, 2026-12-29T03:55:42+01:00: death_five_year_min
+
+    - Art. 79 p. 88 grants deemed five-year TFR and notice exclusively to spouse or dependent cohabiting minor children of a permanent worker past probation dying before five years. Four missing years at illustrative monthly EUR 1,853.17 with 13 payments imply EUR 1,853.17 x 13 / 13.5 x 4 = EUR 7,138.14 gross before the statutory deduction, EUR 594.84 per month of twelve; this and five-year notice are not computed without survivor eligibility and deemed service.
 
 ## Salary table
 

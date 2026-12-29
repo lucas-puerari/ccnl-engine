@@ -2572,9 +2572,11 @@
       "discriminant": "cotton_spinning_assistants_1982",
       "rule": "ccnl/tessile-smi:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "EUR 57.14/month historical share at level 3: TFR needs cotton-assistant service tranches after 1 June 1982; no historical tranche calculator."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_textile_smi_historical_tfr_text.py::test_historical_tranche_in_employer_fund_is_paid_once[termination_tfr_cotton_spinning_assistants_1982]"
+      ],
+      "remediation": "Chapter VIII p. 171: 11.10/30 from June 1982 for service years 1-4; then Annex F rates through 1988. Employer states old accrued TFR in its opening fund: EUR 685.67 illustrative year is included in the termination payment."
     },
     {
       "id": "termination_tfr_death_five_year_min",
@@ -2589,7 +2591,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 79 p. 88: EUR 594.84 a month at level 3 for four extra deemed years; engine lacks dependent eligibility and deemed service on death."
+      "remediation": "Art. 79 p. 88: four deemed years at level 3 imply EUR 7,138.14 before statutory deduction, plus five-year notice; no survivor eligibility or deemed-service rule."
     },
     {
       "id": "termination_tfr_general",
@@ -2636,9 +2638,11 @@
       "discriminant": "pre_1989_worker_tranches",
       "rule": "ccnl/tessile-smi:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Annex F p. 215: EUR 513.95 at level 3 per year at 8.32/30; engine cannot accrue historical worker tranches in 1982-1988."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_textile_smi_historical_tfr_text.py::test_historical_tranche_in_employer_fund_is_paid_once[termination_tfr_pre_1989_worker_tranches]"
+      ],
+      "remediation": "Annex F p. 215: 8.32/30, 12.49/30, 16.65/30 and 30/30 to 31 December 1988; employer states the old accrued TFR in its 2025 opening fund. EUR 513.95 historical sample plus 2026 quota and revaluation is paid."
     },
     {
       "id": "termination_tfr_silk_finishing_superspecialists",
@@ -2651,9 +2655,11 @@
       "discriminant": "silk_finishing_superspecialists",
       "rule": "ccnl/tessile-smi:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Chapter VIII p. 172: EUR 1,111.90 at level 3 per year at 18/30; historical TFR service tranches and role-specific accrual not computed."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_textile_smi_historical_tfr_text.py::test_historical_tranche_in_employer_fund_is_paid_once[termination_tfr_silk_finishing_superspecialists]"
+      ],
+      "remediation": "Chapter VIII p. 172: 18/30 up to 18 years conflicts with Annex F p. 215, 30/30 for all operai from 1 January 1989. Read 30/30 thereafter in favour of the worker; employer states old EUR 1,111.90 illustrative tranche in the opening fund."
     },
     {
       "id": "thirteenth_month_impiegati",

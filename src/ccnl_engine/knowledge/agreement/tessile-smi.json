@@ -10319,7 +10319,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "d41942670f6256eb21c73917a1ae708e33f6d6f340f81d78856364d26e143a1b",
+    "source_hash": "76d395292ee8f079e37379d5b71e8d4b8d562cca3cc5411749d0f372045996cb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -19342,6 +19342,90 @@
           "work_rules.absence_rules",
           "census.working_time_intermedi_interruption_full"
         ]
+      },
+      {
+        "id": "2026-12-29T03:55:42+01:00-ai-textile-pre_1989_worker_tranches",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Signed 2022 PDF p. 215, 2026-12-29T03:55:42+01:00: pre_1989_worker_tranches",
+        "independence": "same_process",
+        "checked": [
+          "census.termination_tfr_pre_1989_worker_tranches"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Annex F ends its operative worker accrual tranches on 31 December 1988. The 2025 fund is the employer-certified prior service balance; illustrative EUR 513.95 is paid with January 2026 accrual, not recomputed in 1988."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-29T03:55:42+01:00-ai-textile-cotton_spinning_assistants_1982",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Signed 2022 PDF p. 171, 2026-12-29T03:55:42+01:00: cotton_spinning_assistants_1982",
+        "independence": "same_process",
+        "checked": [
+          "census.termination_tfr_cotton_spinning_assistants_1982"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The cotton assistant first four service years from June 1982 take 11.10/30 (EUR 685.67 per illustrative year); subsequent tranches follow Annex F until 1988. The employer states historical accrual in the fund."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-29T03:55:42+01:00-ai-textile-silk_finishing_superspecialists",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Signed 2022 PDF p. 172, 2026-12-29T03:55:42+01:00: silk_finishing_superspecialists",
+        "independence": "same_process",
+        "checked": [
+          "census.termination_tfr_silk_finishing_superspecialists"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Silk 18/30 for the first 18 years (EUR 1,111.90 illustrative year) conflicts with Annex F p. 215, 30/30 for all operai from January 1989. Worker-favourable 30/30 thereafter is EUR 741.27 more on EUR 1,853.17; prior tranches belong in the opening fund."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-29T03:55:42+01:00-ai-textile-death_five_year_min",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Signed 2022 PDF p. 88, 2026-12-29T03:55:42+01:00: death_five_year_min",
+        "independence": "same_process",
+        "checked": [
+          "census.termination_tfr_death_five_year_min"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Art. 79 p. 88 grants deemed five-year TFR and notice exclusively to spouse or dependent cohabiting minor children of a permanent worker past probation dying before five years. Four missing years at illustrative monthly EUR 1,853.17 with 13 payments imply EUR 1,853.17 x 13 / 13.5 x 4 = EUR 7,138.14 gross before the statutory deduction, EUR 594.84 per month of twelve; this and five-year notice are not computed without survivor eligibility and deemed service."
+        ],
+        "outcome": "flagged"
       }
     ]
   },
