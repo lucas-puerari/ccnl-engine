@@ -759,9 +759,11 @@
       "discriminant": "funzionari",
       "rule": "Position allowance 1033-7000 annual gross, one third conditional on positive results; local maximum up to 12000.",
       "calculation": "organizational_position",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model organizational_position_funzionari in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_universita_overtime_text.py::test_position_award_paid_on_thirteen_monthly_instalments"
+      ],
+      "remediation": "2019-2021 art. 87(2-4), p. 103: local assignment is paid as an individual monthly element; the positive-results third is an awarded event."
     },
     {
       "id": "overtime_agile_excluded",
@@ -774,9 +776,9 @@
       "discriminant": "agile_excluded",
       "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.time_supplements.overtime_bands — Nelle giornate in cui la prestazione lavorativa viene svolta in modalità agile non è possibile effettuare lavoro straordinario",
       "calculation": "overtime",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check whether this bundle field actually covers overtime_agile_excluded (generic base rates alone do not prove this exception); collect a universita-aran clause-specific test."
+      "remediation": "2019-2021 art. 14(3), p. 23: \"non è possibile effettuare lavoro straordinario\" on agile days; nothing is owed by payroll."
     },
     {
       "id": "overtime_areas",
@@ -789,9 +791,11 @@
       "discriminant": "areas",
       "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.time_supplements.overtime_bands — Le nuove misure orarie dei compensi per lavoro straordinario sono stabilite",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check whether this bundle field actually covers overtime_areas (generic base rates alone do not prove this exception); collect a universita-aran clause-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_universita_overtime_text.py::test_areas_and_driver_overtime[functionary-day]"
+      ],
+      "remediation": "2025-2027 art. 11 and table B4, pp. 8, 21: fixed area hourly rates from 1 January 2026 are paid per recorded overtime hour."
     },
     {
       "id": "overtime_compensatory_bank",
@@ -804,9 +808,9 @@
       "discriminant": "compensatory_bank",
       "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.time_supplements.overtime_bands — le ore di lavoro straordinario saranno retribuite.",
       "calculation": "overtime",
-      "state": "unverified",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Check whether this bundle field actually covers overtime_compensatory_bank (generic base rates alone do not prove this exception); collect a universita-aran clause-specific test."
+      "remediation": "2006-2009 art. 27(1-3), pp. 22-23: up to EUR 19.04 per banked hour/month lacks conditional April cashout after rest is denied."
     },
     {
       "id": "overtime_drivers",
@@ -819,9 +823,11 @@
       "discriminant": "drivers",
       "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.time_supplements.overtime_bands — ha diritto al pagamento delle ore di straordinario eccedenti",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check whether this bundle field actually covers overtime_drivers (generic base rates alone do not prove this exception); collect a universita-aran clause-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_universita_overtime_text.py::test_areas_and_driver_overtime[driver-holiday]"
+      ],
+      "remediation": "2006-2009 art. 25(3)(f), p. 21: recorded driving hours beyond service are paid at the 2025-2027 table B4 rate, p. 21."
     },
     {
       "id": "overtime_part_time_vertical",
@@ -834,9 +840,9 @@
       "discriminant": "part_time_vertical",
       "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.time_supplements.overtime_bands — Le ore di lavoro supplementare sono retribuite in misura pari a quella stabilita per le ore di lavoro straordinario.",
       "calculation": "overtime",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check whether this bundle field actually covers overtime_part_time_vertical (generic base rates alone do not prove this exception); collect a universita-aran clause-specific test."
+      "remediation": "2006-2009 art. 21(14), p. 18: superseded by 2019-2021 art. 109(14), p. 132, effective 18 January 2024; no old rate owed."
     },
     {
       "id": "overtime_sunday_rest_on_another_day",
@@ -866,9 +872,11 @@
       "discriminant": "supplemental_part_time_15",
       "rule": "maggiorata di una\n   percentuale pari al 15%.",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model overtime_supplemental_part_time_15 in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_universita_overtime_text.py::test_authorized_part_time_supplement_when_threshold_is_stated[within-monthly-limit]"
+      ],
+      "remediation": "2019-2021 art. 109(5), p. 131: caller identifies authorized supplemental hours; explicit hourly rate and 1.15 multiplier pay the table B4 hour."
     },
     {
       "id": "overtime_supplemental_part_time_25",
@@ -881,9 +889,11 @@
       "discriminant": "supplemental_part_time_25",
       "rule": "è elevata al\n   25%.",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model overtime_supplemental_part_time_25 in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_universita_overtime_text.py::test_authorized_part_time_supplement_when_threshold_is_stated[above-monthly-limit]"
+      ],
+      "remediation": "2019-2021 art. 109(6), p. 131: caller identifies hours beyond the monthly 25% threshold; explicit hourly rate and 1.25 multiplier pay them."
     },
     {
       "id": "overtime_university_2024",
@@ -896,9 +906,9 @@
       "discriminant": "university_2024",
       "rule": "ccnl/universita-aran:overtime",
       "calculation": "overtime",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 22."
+      "remediation": "2022-2024 art. 22, p. 31, concerns an EP local fund, not overtime; its amount is left to a company agreement. 2025-2027 table B4 p. 21 replaces the earlier hourly table on 1 January 2026."
     },
     {
       "id": "paid_assembly_all",
@@ -911,9 +921,9 @@
       "discriminant": "all",
       "rule": "per n. 12 ore annue pro capite senza decurtazione della retribuzione.",
       "calculation": "paid_assembly",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model paid_assembly_all in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "2006-2009 art. 16(1), p. 14: \"senza decurtazione della retribuzione\" for 12 assembly hours; monthly salary stays paid, nothing additional is owed by payroll."
     },
     {
       "id": "paid_leave_family_events",
