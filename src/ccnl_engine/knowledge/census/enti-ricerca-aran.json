@@ -782,9 +782,11 @@
       "discriminant": "vertical_part_time",
       "rule": "ccnl/enti-ricerca-aran:overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Allow eligible vertical part-time overtime; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_ricerca_hourly_and_overtime_text.py::test_vertical_part_time_overtime_uses_employer_rate"
+      ],
+      "remediation": "Collection p. 61, art. 19(14): \"sono consentite prestazioni di lavoro straordinario\". Two hours beyond normal time pay EUR 40 at the employer rate."
     },
     {
       "id": "paid_leave_bereavement_three_days",
@@ -797,9 +799,9 @@
       "discriminant": "bereavement_three_days",
       "rule": "ccnl/enti-ricerca-aran:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement three paid bereavement days per death within 7 working days; test."
+      "remediation": "Art. 127(1)(b),(4), PDF pp. 153-154: \"giorni tre per evento\" and \"intera retribuzione\". The monthly pay is unchanged; no further payroll amount is owed."
     },
     {
       "id": "paid_leave_birth_three_days",
@@ -812,9 +814,9 @@
       "discriminant": "birth_three_days",
       "rule": "ccnl/enti-ricerca-aran:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check supersession of 3 days for birth/personal grounds by Art. 128 18 hours; test applicable branch."
+      "remediation": "Art. 128(5), PDF p. 154: \"abrogato l’art. 8, comma 1, quarto alinea\". The old three-day birth leave ended 19 January 2024; art. 128 provides 18 paid hours instead."
     },
     {
       "id": "paid_leave_disability_18_hours_month",
@@ -845,9 +847,9 @@
       "discriminant": "exams_eight_days",
       "rule": "ccnl/enti-ricerca-aran:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement eight paid exam/competition days annually; test."
+      "remediation": "Art. 127(1)(a),(4), PDF pp. 153-154: \"giorni otto all’anno\" with \"intera retribuzione\". The monthly salary is unchanged; no further payroll amount is owed."
     },
     {
       "id": "paid_leave_fixed_term_six_months",
@@ -860,9 +862,9 @@
       "discriminant": "fixed_term_six_months",
       "rule": "ccnl/enti-ricerca-aran:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Prorate eligible paid leave for >=6 month term contracts, round >=0.5 upwards; test."
+      "remediation": "Art. 142(1)(e-f), PDF pp. 169-170: \"durata non inferiore a sei mesi continuativi\" prorates paid absence time, not monthly salary; no additional payroll amount is owed."
     },
     {
       "id": "paid_leave_grave_illness_three_days",
@@ -875,9 +877,9 @@
       "discriminant": "grave_illness_three_days",
       "rule": "ccnl/enti-ricerca-aran:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Grant three paid days per year for documented serious family illness; test."
+      "remediation": "Collection p. 64: \"documentata grave infermità\" for three paid days; art. 129(4),(7), PDF p. 155, preserves statutory leave. Monthly pay is unchanged; no additional payroll amount is owed."
     },
     {
       "id": "paid_leave_marriage_fifteen_days",
@@ -910,7 +912,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement 18 annual medical visit hours pro rata part time, daily/hourly modes; test."
+      "remediation": "EUR 0 fixed monthly; employer accessory pay varies. No 18-hour art. 130 visit event differentiates daily accessory deduction from protected hourly leave."
     },
     {
       "id": "paid_leave_personal_18_hours",
@@ -923,9 +925,9 @@
       "discriminant": "personal_18_hours",
       "rule": "ccnl/enti-ricerca-aran:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 18 annual paid personal/family leave hours prorated for part time, excluding overtime; test."
+      "remediation": "Art. 128(1),(3-4), PDF p. 154: \"18 ore di permesso retribuito\" and \"intera retribuzione\". Monthly pay is unchanged; no additional payroll amount is owed."
     },
     {
       "id": "paid_leave_study_150_hours",
@@ -938,9 +940,9 @@
       "discriminant": "study_150_hours",
       "rule": "ccnl/enti-ricerca-aran:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Track 150 paid study hours per worker and eligibility; test."
+      "remediation": "Collection p. 69, art. 16(1): \"permessi straordinari retribuiti\" for up to 150 hours; monthly salary is unchanged and no additional payroll amount is owed."
     },
     {
       "id": "parental_leave_child_sickness_thirty_days",
@@ -989,9 +991,12 @@
       "discriminant": "hourly_six_hours",
       "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.parental_hourly; engine: src/ccnl_engine/absence/insured/parental/hourly/handlers.py",
       "calculation": "parental_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Six hours and part-time scaling are recorded; add exact research-CCNL parental-hour tests including minimum one hour and leave accrual."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_ricerca_hourly_and_overtime_text.py::test_parental_six_hours_keep_first_month_whole",
+        "tests/knowledge/ccnl_engine/absence/test_ricerca_hourly_and_overtime_text.py::test_parental_part_time_scales_day_to_three_hours"
+      ],
+      "remediation": "Art. 132(8), PDF p. 159: \"6 ore di congedo parentale\" equal one day, scaled for part time; six paid-whole hours keep EUR 2,170.13 gross, three keep EUR 1,085.07."
     },
     {
       "id": "parental_leave_maternity_full_pay",
