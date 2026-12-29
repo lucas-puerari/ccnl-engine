@@ -1,5 +1,5 @@
 <!-- auto-generated -- run: uv run python scripts/documentation/coverage_matrix/generate.py -->
-<!-- generated: 2026-12-28 -->
+<!-- generated: 2026-12-29 -->
 
 # CCNL Coverage
 
@@ -159,13 +159,13 @@ draft whose values nobody checked again.
 | 26 | F012 | [CCNL Edilizia — Industria (ANCE), operai](edilizia-ance.md) | edilizia | 366,342 | 2025 | ⚠️ | inps_employer | 60 / 10 / 0 / 0 | 302 of 302 | 🤖 |
 | 27 | F012 | [CCNL Edilizia — Industria (ANCE), impiegati e quadri](edilizia-ance-impiegati.md) | edilizia | 366,342 | — | ✅ | — | 103 / 22 / 0 / 0 | 89 of 89 | 🤖 |
 | 28 | H442 | [CCNL per i dipendenti degli studi e delle attività professionali (Confprofessioni)](studi-professionali-confprofessioni.md) | terziario | 317,554 | — | ✅ | — | 60 / 35 / 0 / 0 | 151 of 151 | 🤖 |
-| 29 | J241 | [CCNL per i lavoratori dipendenti dalle aziende di credito (ABI)](bancari-abi.md) | credito | 291,295 | 2023 | ⚠️ | base_salary, sunday_holiday | 401 / 2 / 0 / 0 | 130 of 233 | 📝 |
+| 29 | J241 | [CCNL per i lavoratori dipendenti dalle aziende di credito (ABI)](bancari-abi.md) | credito | 291,295 | 2023 | ⚠️ | base_salary, sunday_holiday | 414 / 2 / 0 / 0 | 233 of 233 | 📝 |
 | 30 | B011 | [CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)](chimica-farmaceutica-federchimica.md) | chimica | 215,950 | — | ⚠️ | base_salary | 429 / 3 / 0 / 0 | 157 of 157 | 🤖 |
 | 31 | E012 | [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | industria | 210,296 | — | ✅ | — | 290 / 10 / 0 / 0 | 40 of 331 | 📝 |
 | 32 | H008 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | terziario | 195,873 | — | ⚠️ | base_salary | 110 / 11 / 0 / 0 | 153 of 153 | 🤖 |
 | 33 | S005 | [CCNL Comparto Funzioni Centrali — Triennio 2022-2024](funzioni-centrali-aran.md) | Pubblica Amministrazione — Comparto Funzioni Centrali | 192,966 | 2026 | ✅ | — | 52 / 5 / 0 / 0 | 14 of 166 | 📝 |
 | 34 | F015 | [CCNL Edilizia e Affini Artigianato](edilizia-artigianato-cna.md) | edilizia | 178,173 | — | ⚠️ | base_salary | 117 / 17 / 0 / 0 | 208 of 208 | 🤖 |
-| 35 | B371 | [CCNL Gomma e Plastica Industria (Federazione Gomma Plastica)](gomma-plastica-federazione-gomma-plastica.md) | gomma-plastica | 161,320 | — | ✅ | — | 133 / 0 / 0 / 0 | 106 of 106 | 📝 |
+| 35 | B371 | [CCNL Gomma e Plastica Industria (Federazione Gomma Plastica)](gomma-plastica-federazione-gomma-plastica.md) | gomma-plastica | 161,320 | — | ✅ | — | 134 / 0 / 0 / 0 | 155 of 155 | 📝 |
 | 36 | D014 | [CCNL per i lavoratori dell'industria tessile, abbigliamento, moda (SMI)](tessile-smi.md) | industria | 157,917 | — | ✅ | — | 221 / 1 / 0 / 0 | 200 of 228 | 📝 |
 | 37 | T011 | [CCNL Case di Cura Private - Personale Non Medico (AIOP/ARIS)](sanita-privata-aiop-aris.md) | Sanità privata | 146,397 | 2020 | ✅ | — | 73 / 2 / 0 / 0 | 28 of 185 | 📝 |
 | 38 | V751 | [CCNL Area Tessile-Moda e Chimica-Ceramica — Artigianato](tessile-moda-artigianato-confartigianato.md) | tessile moda chimica ceramica artigianato | 143,396 | 2024 | ✅ | — | 89 / 8 / 0 / 0 | not surveyed | 📝 |
@@ -183,7 +183,7 @@ draft whose values nobody checked again.
 | 50 | K521 | [CCNL per i dipendenti delle imprese artigiane esercenti servizi di pulizia, disinfezione, disinfestazione, derattizzazione e sanificazione](pulizia-artigianato-confartigianato.md) | pulizia artigianato | 94,732 | 2025 | ✅ | — | 141 / 0 / 0 / 0 | 127 of 127 | 🤖 |
 | 51 | F016 | [CCNL Edilizia — Cooperative (ANCPL/Legacoop/Confcooperative/AGCI)](edilizia-cooperative-ancpl.md) | Edilizia | ~90,000 | 2025 | ✅ | — | 121 / 4 / 0 / 0 | 111 of 111 | 🤖 |
 | 52 | A021 | [CCNL Impiegati e Tecnici Agricoli — Confagricoltura/CIA/Coldiretti](impiegati-tecnici-agricoli.md) | agricoltura | ~80,000 | 2024 | ✅ | — | 32 / 19 / 0 / 0 | 74 of 74 | 🤖 |
-| 53 | F060 | [CCNL Area Legno-Lapidei — Artigianato](legno-lapidei-artigianato-confartigianato.md) | legno arredamento lapidei artigianato | 75,633 | 2024 | ✅ | — | 164 / 1 / 0 / 0 | 134 of 134 | 📝 |
+| 53 | F060 | [CCNL Area Legno-Lapidei — Artigianato](legno-lapidei-artigianato-confartigianato.md) | legno arredamento lapidei artigianato | 75,633 | 2024 | ✅ | — | 167 / 1 / 0 / 0 | 203 of 203 | 📝 |
 | 54 | H121 | [CCNL Dipendenti delle Farmacie Private](farmacie-private-h121.md) | Farmacie private | 75,221 | 2021 | ✅ | — | 18 / 39 / 0 / 0 | 14 of 90 | 📝 |
 | 55 | H121 | [CCNL Dipendenti delle Farmacie Private - Farmacie rurali sussidiate](farmacie-rurali-sussidiate-h121.md) | Farmacie private | 75,221 | 2021 | ✅ | — | 18 / 39 / 0 / 0 | 12 of 70 | 📝 |
 | 56 | H016 | [CCNL Distribuzione Cooperativa (ANCC-Coop / Confcooperative Consumo)](distribuzione-cooperativa-ancc.md) | distribuzione-cooperativa | 72,740 | — | ✅ | — | 27 / 48 / 0 / 0 | 4 of 73 | 📝 |

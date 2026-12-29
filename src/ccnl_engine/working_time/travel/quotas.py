@@ -133,18 +133,44 @@ def share_amount(
     short = share_rules.short_trip(event, share, monthly)
     if short is not None or share.overnight_pays_none:
         return short or _ZERO
-    if share.no_overnight_deduction is not None:
-        _require(event, "overnight", "whether the day has an overnight stay away")
-        monthly -= 0 if event.overnight else share.no_overnight_deduction
-    rate = _rate(event, share)
-    daily = rate * monthly / share.divisor
+    monthly = _deduct_lodging(event, share, monthly)
+    daily = _rate(event, share) * monthly / share.divisor
     if share.mission_quotas is not None:
         daily *= share_rules.mission_quotas(event, share.mission_quotas)
     if share.no_overnight_discount:
         _require(event, "overnight", "whether the day has an overnight stay away")
         if not event.overnight:
             daily *= Decimal(1) - share.no_overnight_discount
-    return money(daily)
+    return money(daily + _second_day_amount(event, share, monthly))
+
+
+def _deduct_lodging(
+    event: TravelAllowanceEvent, share: TravelDailyShare, monthly: Decimal
+) -> Decimal:
+    if share.no_overnight_deduction is None:
+        return monthly
+    _require(event, "overnight", "whether the day has an overnight stay away")
+    return monthly if event.overnight else monthly - share.no_overnight_deduction
+
+
+def _second_day_amount(
+    event: TravelAllowanceEvent, share: TravelDailyShare, monthly: Decimal
+) -> Decimal:
+    if not (
+        share.second_day_hour_rate is not None
+        and event.overnight
+        and event.mission_days == 2
+        and event.mission_day == 2
+    ):
+        return _ZERO
+    _require(event, "worked_hours", "the hours worked on the second day")
+    assert share.day_trip_hour_divisor is not None
+    return (
+        share.second_day_hour_rate
+        * monthly
+        * (event.worked_hours or _ZERO)
+        / share.day_trip_hour_divisor
+    )
 
 
 def _rate(event: TravelAllowanceEvent, share: TravelDailyShare) -> Decimal:

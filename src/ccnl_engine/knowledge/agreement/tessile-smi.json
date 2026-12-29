@@ -694,8 +694,9 @@
     ],
     "home_work": {
       "role": "lavorante_a_domicilio",
-      "night_code": "TESS_NOTTE",
-      "holiday_code": "TESS_FESTIVO",
+      "night_share": "0.44",
+      "holiday_share": "0.38",
+      "night_holiday_share": "0.54",
       "minimum_gain": null,
       "indirect_share": "0.22",
       "tfr_share": "0.074",
@@ -10318,7 +10319,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "c8cf4250277d86866674aeefbad5e6f678dd6c1f2ddfb58c0ba4390a163ea3df",
+    "source_hash": "d41942670f6256eb21c73917a1ae708e33f6d6f340f81d78856364d26e143a1b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -91,6 +91,9 @@ class SolidarityFund(BaseModel):
             c. 4: "un ulteriore contributo in cifra fissa di euro 10 mensili
             per dodici mensilità per ciascun dipendente a tempo
             indeterminato non in prova"); ``None`` for none.
+        additional_rate: Employer-only rate on lost wages under a qualifying
+            fund suspension, supplied as a bilateral-fund event (ABI art. 6).
+        additional_provenance: Signed source of that separate rate.
         wage_integration_permanent_only: Whether a fund in place of the FIS
             charges only the permanent workers and apprentices, not the
             fixed terms nor the executives, who then lose the FIS and CIGS
@@ -114,6 +117,8 @@ class SolidarityFund(BaseModel):
     requires_employer_coverage: bool = False
     covers_executives: bool = True
     permanent_monthly: Decimal | None = Field(default=None, gt=0)
+    additional_rate: PercentageRate | None = None
+    additional_provenance: RuleProvenance | None = None
     wage_integration_permanent_only: bool = False
     sectors: frozenset[TaxSector] | None = None
     valid_from: date | None = None

@@ -27,7 +27,10 @@ from ccnl_engine.personal_withholding.services import post_personal_withholdings
 if TYPE_CHECKING:
     from ccnl_engine.ledger.models import LedgerEntry
     from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.personal_withholding.damage.models import DamageCharge
+    from ccnl_engine.personal_withholding.damage.models import (
+        DamageCharge,
+        DamageInstalments,
+    )
     from ccnl_engine.personal_withholding.inputs import PersonalWithholding
     from ccnl_engine.personal_withholding.services import PersonalWithholdingPostings
 
@@ -51,7 +54,7 @@ def _notice(code: str, message: str) -> CalculationIssue:
     )
 
 
-def _rule(ctx: RunContext) -> tuple[DamageCharge | None, Decimal]:
+def _rule(ctx: RunContext) -> tuple[DamageCharge | None, DamageInstalments | Decimal]:
     rules = ctx.contract.ccnl.work_rules
     rule = None if rules is None else rules.damage_charge
     instalments = None if rules is None else rules.damage_instalments
@@ -64,7 +67,7 @@ def _rule(ctx: RunContext) -> tuple[DamageCharge | None, Decimal]:
             remediation="State the sum charged as total_due, without damage.",
         )
     if instalments is not None:
-        return rule, instalments.monthly_share
+        return rule, instalments
     assert rule is not None
     return rule, rule.monthly_share
 
@@ -94,7 +97,9 @@ def _measured(
 
 
 def _within_the_month(
-    ctx: RunContext, share: Decimal, damages: list[PersonalWithholding]
+    ctx: RunContext,
+    share: DamageInstalments | Decimal,
+    damages: list[PersonalWithholding],
 ) -> list[PersonalWithholding]:
     """Bound the instalments of the damages of the month together.
 
@@ -102,7 +107,16 @@ def _within_the_month(
         The damages, the oldest first, each with the instalment the share of
         the base salary leaves it; one without room starts after the run.
     """
-    room = money(ctx.regular_chain.base * share)
+    if isinstance(share, Decimal):
+        room = money(ctx.regular_chain.base * share)
+    else:
+        chain = ctx.regular_chain
+        basis = (
+            chain.base + chain.seniority + chain.allowances_total
+            if share.normal_pay
+            else chain.base
+        )
+        room = money(basis * share.monthly_share)
     carried = {
         w.withholding_id: w.withheld
         for w in ctx.opening.cash.obligations.personal_withholdings

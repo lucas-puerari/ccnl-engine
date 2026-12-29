@@ -80,6 +80,54 @@ def test_manual_sickness_waiting_and_late_days(
     assert _treatment(subsector, category, 190, 181)[1:] == (Decimal(late), False, True)
 
 
+def test_manual_second_illness_keeps_its_own_waiting_boundary() -> None:
+    """Art. 49 pp. 48-49: two spells do not pool to unlock carenza.
+
+    At EUR 100 net/day, a six-day wood spell then a seven-day spell
+    gives EUR 0 for each spell's first day; an eight-day second spell
+    gives EUR 100. Stone uses five, six and seven days respectively.
+    """
+    for sector, first_length, boundary in (("legno", 6, 7), ("lapidei", 5, 6)):
+        ccnl = load_ccnl(_ID)
+        assert ccnl.work_rules is not None
+        sector_rules = ccnl.work_rules.subsector_rules[sector]
+        rules = (
+            sector_rules.sickness_rules_by_category.get(WorkerCategory.OPERAIO)
+            or ccnl.work_rules.sickness_rules_by_category[WorkerCategory.OPERAIO]
+        )
+        first = SicknessEpisode(
+            "first", _START, _START + timedelta(days=first_length - 1)
+        )
+        start = date(2026, 2, 1)
+        history = SicknessHistory((first,))
+        calculator = SickPayRules(load_sick_pay_rates(), True, rules)
+        for duration, expected in (
+            (boundary, Decimal(0)),
+            (boundary + 1, Decimal(100)),
+        ):
+            second = SicknessEpisode(
+                "second", start, start + timedelta(days=duration - 1)
+            )
+            paid = calculator.treatment(second, history)(1, start).carenza_rate * 100
+            assert paid == expected
+
+
+@pytest.mark.parametrize(
+    ("subsector", "late"), [("legno", "0.34"), ("lapidei", "0.45")]
+)
+def test_office_sickness_late_indemnity_ends_after_90_days(
+    subsector: str, late: str
+) -> None:
+    """2014 art. 49 pp. 48-49: net share on day 270, none on day 271.
+
+    At EUR 100 net per day that is EUR 34 in wood or EUR 45 in stone,
+    falling to EUR 0 after the ninetieth late day.
+    """
+    category = WorkerCategory.IMPIEGATO
+    assert _treatment(subsector, category, 271, 270)[1] == Decimal(late)
+    assert _treatment(subsector, category, 271, 271)[1] == Decimal(0)
+
+
 @pytest.mark.parametrize("subsector", ["legno", "lapidei"])
 def test_insurers_christmas_rateo_counts_now_but_thirteenth_stays_whole(
     subsector: str,

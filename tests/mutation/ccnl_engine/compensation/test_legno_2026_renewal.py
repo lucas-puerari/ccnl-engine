@@ -78,6 +78,7 @@ def test_the_una_tantum_of_december_2026(
             una_tantum_reduced_months=None,
             roles=frozenset(),
             employer=SimpleNamespace(subsector=None),
+            una_tantum_advance=None,
         ),
     )
     events, met = una_tantum_events(request, _LEGNO, RunKind.REGULAR)

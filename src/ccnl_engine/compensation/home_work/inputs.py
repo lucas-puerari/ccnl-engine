@@ -27,8 +27,9 @@ class HomeWorkFacts:
         tariff_minutes: Measured minutes not already included in tariff_pay.
         piecework_share: Agreed piecework percentage for tariff_minutes.
         daily_ancillary: Daily ancillary amount applied to tariff_minutes / 480.
-        night_hours: Indispensable night hours not also in holiday_hours.
-        holiday_hours: Indispensable holiday hours not also in night_hours.
+        night_hours: Indispensable hours between 22 and 6 on an overnight job.
+        holiday_hours: Indispensable hours on a holiday job, outside night hours.
+        night_holiday_hours: Indispensable hours both at night and on a holiday.
 
     Raises:
         InvalidInputError: When a field is not a ``Decimal`` of at least zero.
@@ -39,8 +40,9 @@ class HomeWorkFacts:
     tariff_minutes: Decimal | None = None
     piecework_share: Decimal | None = None
     daily_ancillary: Decimal | None = None
-    night_hours: Decimal | None = None
-    holiday_hours: Decimal | None = None
+    night_hours: Decimal = Decimal(0)
+    holiday_hours: Decimal = Decimal(0)
+    night_holiday_hours: Decimal = Decimal(0)
 
     def __post_init__(self) -> None:  # noqa: D105
         for name, optional in (
@@ -49,8 +51,9 @@ class HomeWorkFacts:
             ("tariff_minutes", True),
             ("piecework_share", self.tariff_minutes is None),
             ("daily_ancillary", True),
-            ("night_hours", True),
-            ("holiday_hours", True),
+            ("night_hours", False),
+            ("holiday_hours", False),
+            ("night_holiday_hours", False),
         ):
             require_decimal(
                 getattr(self, name),

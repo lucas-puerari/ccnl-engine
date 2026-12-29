@@ -55,6 +55,8 @@ class NoticeIndemnityEvent:
             without the notice worked, whether the employer withholds the
             indemnity the worker owes (art. 2118 c.c.) from the final pay;
             ``None`` when not stated.
+        protected_resignation_certified: Whether the medical certificate for
+            ABI art. 88 c. 3 was presented with the protected resignation.
         maternity_leave_ended_on: Last day of the compulsory maternity leave
             of a worker dismissed after it, for a CCNL that lengthens the
             notice then (Lavoro domestico art. 40 c. 2); ``None`` for none.
@@ -87,6 +89,7 @@ class NoticeIndemnityEvent:
     received_on: date
     withheld_from_worker: bool | None = None
     maternity_leave_ended_on: date | None = None
+    protected_resignation_certified: bool = False
     conventional_seniority_months: int | None = None
     ended_by_employer: bool | None = None
     hours_worked_last_year: Decimal | None = None
@@ -95,6 +98,11 @@ class NoticeIndemnityEvent:
     def __post_init__(self) -> None:  # noqa: D105
         require_date(
             self.received_on, "NoticeIndemnityEvent.received_on", feature=_NOTICE
+        )
+        require_bool(
+            self.protected_resignation_certified,
+            "NoticeIndemnityEvent.protected_resignation_certified",
+            feature=_NOTICE,
         )
         if self.withheld_from_worker is not None:
             require_bool(

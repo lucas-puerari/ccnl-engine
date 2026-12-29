@@ -36,3 +36,17 @@ def test_fine_stops_at_three_hours_of_base_salary(
         employment_period=EmploymentPeriod(date(2026, 1, 1)),
     )
     assert amounts(result, "disciplinary_fine") == [Decimal(cap)]
+
+
+def test_stone_fine_below_three_hour_ceiling_takes_proposed_amount() -> None:
+    """Art. 97 p. 73: EUR 20 below 3 x 1718.71 / 174 stays EUR 20."""
+    result = commercio_run(
+        DisciplinaryFineEvent(date(2026, 1, 15), Decimal(20)),
+        month=1,
+        employer=EmployerProfile(headcount=Headcount(20), subsector="lapidei"),
+        ccnl_id="legno-lapidei-artigianato-confartigianato",
+        level_code="5",
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    assert amounts(result, "disciplinary_fine") == [Decimal("20.00")]

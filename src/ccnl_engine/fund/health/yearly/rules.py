@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.period.causes import TerminationCause
+from ccnl_engine.run.types import RunKind
 from ccnl_engine.types import present
 
 if TYPE_CHECKING:
@@ -69,25 +70,38 @@ def yearly_share(fund: ContractualFund, ctx: RunContext) -> Decimal | None:
     charged = fund.charged_on(day)
     if charged is None:
         return None
+    if fund.charged_on_thirteenth and charged:
+        charged = ctx.run_kind is RunKind.THIRTEENTH
     given = fund.late_entry_whole and fund.code in (
         ctx.request.funds_paid_this_year or ()
     )
-    parts = fund.yearly_parts
-    share = Decimal(1) / parts if charged and not given else Decimal(0)
+    share = Decimal(1) / fund.yearly_parts if charged and not given else Decimal(0)
     period = ctx.request.employment_period
     if period is None or given:
         return share
-    start, end = period.started_on, period.ended_on
     if not fund.enrolment_twelfths:
         return _staff_share(fund, ctx, period, share)
+    return _enrolment_share(fund, period, day, share)
+
+
+def _enrolment_share(
+    fund: ContractualFund, period: EmploymentPeriod, day: date, share: Decimal
+) -> Decimal:
+    """Return the yearly charge settled at enrolment or dismissal.
+
+    Returns:
+        Remaining twelfths on late enrolment, remaining instalments on
+        dismissal, or the ordinary ``share``.
+    """
+    start, end = period.started_on, period.ended_on
     if start.year == day.year and start > date(day.year, 1, _ENROLMENT_DAY):
         months_left = Decimal(12 - start.month)
         return months_left / 12 if day.month == start.month else Decimal(0)
     dismissed = period.ended_by is TerminationCause.DISMISSAL
-    if end is not None and dismissed and (end.year, end.month) == (day.year, day.month):
-        later = sum(1 for month in fund.charged_in_months if month > day.month)
-        return share + Decimal(later) / parts
-    return share
+    if end is None or not dismissed or (end.year, end.month) != (day.year, day.month):
+        return share
+    later = sum(1 for month in fund.charged_in_months if month > day.month)
+    return share + Decimal(later) / fund.yearly_parts
 
 
 def _staff_share(

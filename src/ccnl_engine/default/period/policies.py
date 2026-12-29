@@ -54,6 +54,9 @@ PERIOD_DEFAULTS: Mapping[str, FieldDefault] = {
     "NoticeIndemnityEvent.maternity_leave_ended_on": absence_is_fact(
         "no maternity leave ended shortly before the dismissal"
     ),
+    "NoticeIndemnityEvent.protected_resignation_certified": absence_is_fact(
+        "no medical certificate came with the resignation (ABI art. 88 c. 3)"
+    ),
     "NoticeIndemnityEvent.conventional_seniority_months": absence_is_fact(
         "no conventional seniority: the worker documented no title"
     ),

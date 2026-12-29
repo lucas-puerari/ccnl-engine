@@ -85,7 +85,7 @@ def with_role_week(
     )
     if week is None:
         week = role_week_of(ccnl)
-    if week is None or week.role not in roles:
+    if week is None or not ({week.role, week.resident_role} & set(roles)):
         return ccnl
     share = None if full_time is None else week.share(full_time.value)
     if full_time is None or share is None:

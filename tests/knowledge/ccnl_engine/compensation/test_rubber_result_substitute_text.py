@@ -32,6 +32,9 @@ def test_annex_one_all_ten_monthly_amounts() -> None:
             for a in ccnl.level_by_code(code).fixed_allowances
             if a.code == "GP_PDR_SOSTITUTIVO"
         )
+        # Art. 24 c. 6 starts on 1 January 2022 (base text, p. 99).
+        assert allowance.monthly.periods[0].valid_from == date(2022, 1, 1)
+        assert allowance.monthly.value_at(date(2022, 1, 1)) == amount
         assert allowance.monthly.value_at(date(2026, 1, 1)) == amount
         assert allowance.replaced_by == "second_level_premium"
         assert allowance.paid_when_unstated

@@ -10,7 +10,7 @@
 | **Workers** | 291,295 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 📝 Draft |
-| **Clauses modelled** | 130 of 233 |
+| **Clauses modelled** | 233 of 233 |
 
 [← Contracts index](index.md)
 
@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | Axis | Value | What it says |
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 401 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 414 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
 
 ## Freshness
@@ -172,6 +172,98 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-28 | gpt-6-sol (ai) | confirmed |
 | 2026-12-28 | gpt-6-sol (ai) | confirmed |
 | 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | demoted |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
 | 2026-12-28 | gpt-6-sol (ai) | confirmed |
 | 2026-12-28 | gpt-6-sol (ai) | confirmed |
 | 2026-12-28 | gpt-6-sol (ai) | confirmed |
@@ -789,6 +881,490 @@ Derived from the capability registry. The scenario features and the ones outside
 
     - Foreign per diem starts only past day five of the calendar month. Caller counts qualifying days and supplies the actual rate: 3A1 small-city floor EUR 39.70 per eligible day.
 
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed coordinated art. 90 pp. 219-220 and annex 2 p. 296 on 2026-12-28T15:40:16+01:00.
+
+    - Art. 90 p. 220: 'trova applicazione sino al 30 giugno 2023'; art. 90 p. 219: 'Per i quadri direttivi: - stipendio; - tutti gli emolumenti costitutivi del trattamento economico aventi carattere continuativo'. March 2026 3A1 TFR accrual EUR 189.43; QD3 EUR 303.70. Expense reimbursement entered as an IndividualElement with tfr_relevant=False incorrectly reduces TFR by EUR 0.30 at EUR 60, so area expense exclusion stays open.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed coordinated arts. 7-8 pp. 18, 20 on 2026-12-28T15:45:26+01:00.
+
+    - Forecast inflation and art. 7(5) procedural compliance are not given by signed texts. Conditional earliest payment July 2026; EUR 8.23 monthly at 3A1 per one percentage point of employer-verified forecast; amount remains uncomputable without it.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed coordinated arts. 87, 90, 94 pp. 216, 219-220, 228 on 2026-12-28T15:45:26+01:00.
+
+    - Older agreements of 1994, 1995 and 2005 are referenced but not reproduced in either signed supplied text. Grandfathered claims remain payable; their amount and eligibility must be verified by employer, not assumed zero or replaced by ordinary 2026 tables.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed coordinated art. 118 p. 279 and annex 2 p. 297 on 2026-12-28T15:54:49+01:00.
+
+    - Art. 118 preserves 1994 ABI/ACRI automatic entitlements but does not print their historical amounts: IndividualElement.monthly must be certified by the employer. Annex 2 p. 297 prints annual EUR 154.10, 149.70, 61.64, 70.44 and ex-mensa EUR 9.92, paid once by an employer-stated BonusEvent. No automatic 1994 entitlement or qualifying cohort is inferred.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed coordinated art. 35(28), PDF p. 77 on 2026-12-28T15:56:30+01:00.
+
+    - The signed text says "tramite il datore di lavoro" and "un importo pari al 25% della retribuzione persa". For an employer-approved 3A1 half-time arrangement this is EUR 342.79 in June; employer submits BonusEvent.amount. The engine does not enforce the 36-month or pension cutoff.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed coordinated art. 64(6), PDF p. 168 on 2026-12-28T15:57:59+01:00.
+
+    - 15 consecutive calendar days are paid and do not consume ferie. Credit-sector impiegati do not receive the industrial INPS marriage allowance. March 3A1 salary remains EUR 2742.34.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed coordinated arts. 59(4) and 114(15), PDF pp. 152, 271 on 2026-12-28T16:00:51+01:00.
+
+    - 25 April 2027 on Sunday pays EUR 99.03 extra at 3A1 unless employer and worker agree to an alternative paid day. Prior on_rest_day=false with hourly-based daily method paid zero. The signed list is only 25 April, 1 May and 2 June.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed coordinated arts. 97(3), 119(5-7) and annex 7, PDF pp. 233, 280-281, 306 on 2026-12-28T16:05:46+01:00.
+
+    - 3A1 alone 3 x EUR 79.40 = EUR 238.20; with one moving child fifteen days x EUR 79.40 x 1.6 = EUR 1905.60. Employer states eligible days and non-child family members via TravelAllowanceEvent.daily_amount. QD1 ten unserved notice days at the printed EUR 147.03 town rate pay EUR 1470.30 through BonusEvent.amount. First-year documented rent EUR 1500 minus EUR 1200 pays EUR 300 through BonusEvent.amount. Limits and residence documentation remain employer-certified.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared annex 7 PDF p. 306 three-decimal QD rate on 2026-12-28T16:08:53+01:00.
+
+    - The signed table prints EUR 133.665, not EUR 133.66. It does not specify cents rounding. DECLARED READING: half-up at a half-cent yields EUR 133.67, EUR 0.01/day more than half-even and favourable to the worker.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 90(2), PDF p. 219, compared at 2026-12-28T16:15:43+01:00
+
+    - Stipendio belongs to the area TFR base; 3A1 March 2026: EUR 2,742.34 / 13.5 less EUR 13.71 = EUR 189.43. Expense-exclusion input still lowers the accrual by EUR 0.30 erroneously.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 87(6), PDF p. 216, compared at 2026-12-28T16:15:43+01:00
+
+    - The surviving ACRI notice applies only to workers in service on 1 November 1999; its 1994 and 1995 tables are not contained in either provided signed text. Employer must supply preserved terms.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 80(3)(b), PDF p. 201, compared at 2026-12-28T16:15:43+01:00
+
+    - Thirteen of 26 additional annual training hours are paid in scheduled work; approved three hours keep EUR 2,742.34 rather than losing EUR 40.15. Firm verifies the annual cap.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared art. 36(5), signed PDF p. 86, on 2026-12-28T16:18:19+01:00.
+
+    - 30 regular months and half of a 36-month completed apprenticeship reach 48 months; the 3A1 step is EUR 49.54/month. Without the new half-credit, the same run paid EUR 49.54 too little.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared the full-day standby of art. 44(2), signed PDF p. 116 at 2026-12-28T16:25:25+01:00.
+
+    - One complete 24-hour standby owes EUR 30.68 outside ordinary salary. The EUR 13.95 short-duration floor and intervention minimum EUR 18.42 are not modelled.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared quadro daily and family relocation allowances, art. 97(4), signed pp. 233-234 and annex 7 p. 306 at 2026-12-28T16:26:36+01:00.
+
+    - QD1 ten settlement days pay EUR 1,336.70, a moving-child day EUR 213.87; 60/120-day limits still employer-certified.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared preserved personal pay on promotion, art. 107(5), signed PDF p. 254 at 2026-12-28T16:27:35+01:00.
+
+    - The employer-stated IndividualElement retains EUR 60.44/month at promoted 3A4; it pays EUR 3,402.34, the same as EUR 2,742.34 plus the pre-existing EUR 660. Further absorption by seniority steps remains open.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared contingent expiry allowance and non-cash employer assistance/fund designation with signed pp. 18, 20, 58, 185 at 2026-12-28T16:30:38+01:00.
+
+    - The signed texts give no forecast inflation rate: for illustrative 1% forecast, 3A1 would be owed EUR 8.23/month only after the procedural condition, not zero by default.
+    - Art. 71 sets EUR 361.52 annual employer assistance expenditure, not cash salary; the Previbank declaration sets no pension contribution rate.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Checked art. 66(3, 12), signed pp. 172, 174, at 2026-12-28T16:37:58+01:00 against the existing last-episode and unpaid-absence mechanisms.
+
+    - The last illness retains 30 full-pay days and 60 half-pay days under ten years after an elected rolling comporto, EUR 100 and EUR 50 at an illustrative EUR 100/day.
+    - An employer-certified month after comporto withholds EUR 2742.34 at 3A1. The employer must certify the eight-month and five-year limits.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared appendix 1 signed p. 334 to the employer-stated original hire date and four-year seniority step at 2026-12-28T16:40:51+01:00.
+
+    - Appendix 1 counts service from original hire in full; the supplied March 2022 hire earns EUR 49.54 in March 2026, versus a January 2025 hire.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed art. 92(3), p. 225, with a QD2 substitution at the QD3 rate at 2026-12-28T16:41:57+01:00.
+
+    - The already tested seven weekdays of QD3 duty add EUR 137.26 to the QD2 April table; art. 92(3), not art. 106(3), supplies this rule.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed art. 97(9-10), pp. 235-236, against four employer-stated transfer amounts at 2026-12-28T16:46:49+01:00.
+
+    - QD1 stipendio EUR 3743.21 at 85.09% times 1.5 or 2 pays EUR 4777.65 or EUR 6370.19; QD3 EUR 4396.88 at 89% times 4 or 5 pays EUR 15652.89 or EUR 19566.12. Employer must certify destination and next-month pay.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed art. 88(4), p. 217, to employer-stated additional four/six months at 2026-12-28T16:47:54+01:00.
+
+    - Four times EUR 2742.34 is EUR 10969.36; six times is EUR 16454.04; signed text also owes the separate employer substitute notice.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed art. 44(2), p. 116, to weekday on-call intervention and standby at 2026-12-28T16:49:04+01:00.
+
+    - Two 3A1 weekday intervention hours add EUR 33.46 to EUR 30.68 for a full standby; the EUR 18.42 floor on brief calls remains unimplemented.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed annex 10 art. 10(12-14), pp. 330-331, to employer-stated foregone notice and fund total at 2026-12-28T16:51:33+01:00.
+
+    - A EUR 6000 foregone notice exceeds EUR 4500 total extraordinary fund allowances by EUR 1500 payable by the employer only after a formal waiver.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared the TFR quota and separate IVS deduction against signed art. 90 pp. 219-220 and Annex 2 p. 296 at 2026-12-28T16:59:21+01:00.
+
+    - The EUR 60 excluded element does not enter the art. 90 quota; its EUR 0.30 effect arises solely from the separate 0.50% IVS deduction on contributory wages. Do not silently exempt it from IVS.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared the six-month full-pay apprentice sickness to the signed clause; eight-month aggregate remains open. Checked at 2026-12-28T17:03:47+01:00.
+
+    - Six 30-day months of one apprentice illness pay full wages after probation; the eight-month aggregate is not yet modelled.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared the semifestive part-time scheduling rule with signed art. 37(2)(a), p. 94 at 2026-12-28T17:08:56+01:00.
+
+    - The clause shortens the shift in proportion to full-time staff and caps attendance at five hours; it grants no additional pay. The schedule remains the employer's responsibility.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared the four-by-nine schedule and exclusion of extra allowance to signed art. 108(5-6), p. 255 at 2026-12-28T17:10:53+01:00.
+
+    - The signed 36-hour full-time schedule is employer-stated. One weekday extra hour is EUR 16.73 above the EUR 2,742.34 stipendio; no schedule-specific allowance is due.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared Saturday consultancy amount and non-cumulation to signed art. 108(8) and annex 3, pp. 256 and 298 at 2026-12-28T17:15:30+01:00.
+
+    - A qualifying Saturday adds EUR 18.42 for a 3A1 worker; the employer certifies the assignment and must not submit an overlapping shift event.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared the 15% discount, 31st-day and written-notice restrictions to signed art. 78(6-7), p. 196 at 2026-12-28T17:20:00+01:00.
+
+    - Certified extended missions pay EUR 67.49 rather than EUR 79.40 at 3A1 and EUR 113.62 rather than EUR 133.67 at QD1; the caller must certify dates and written notice.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed art. 40 p. 110 and art. 54 p. 134 at 2026-12-28T17:22:58+01:00.
+
+    - The contract awards a EUR 4 meal voucher on qualifying days and to remote workers at another company hub, not EUR 4 of cash salary. Issuance is outside the wage ledger; employer must deliver the voucher.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed art. 43(4) p. 115 at 2026-12-28T17:22:58+01:00.
+
+    - Art. 43 obliges reimbursement of a verified deficit on a deadline set by the firm after hearing the worker; it does not prescribe a wage deduction or a rate.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared the national invitation to company funds to signed Appendix 2 p. 336 at 2026-12-28T17:29:40+01:00.
+
+    - The signed text only invites enterprise fund sources to provide 1% more, subject to comparisons with older members and a 3% ceiling. A national mandatory 1% would overpay EUR 27.42 per month at 3A1.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared the special guardian rest day and semiholiday hourly premiums to signed coordinated arts. 117(12) and 115(6) at 2026-12-28T17:35:37+01:00.
+
+    - An area-unified worker with one EUR 34.66 step has EUR 2,514.11 monthly wage: the guardian rest-day 30% for eight hours pays EUR 29.44; two semiholiday hours after five pay EUR 31.90. Employer must certify role, semiholiday, and compensatory rest.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared survivor notice by area, tenure and improved pension with coordinated arts. 87(5) and annex 6(4) at 2026-12-28T17:50:56+01:00.
+
+    - Death needs a distinct band; without improved company pension QD notice grows by half a month per completed year after six, capped at ten months.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared retirement notice by area, tenure and company pension with signed annex 6(2) at 2026-12-28T17:53:57+01:00.
+
+    - Retirement under art. 86(b) has its own table, distinct from justified-reason dismissal; improved pension is a certified role, not inferred from fund enrolment.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared incapacity notice, three company pension states and service caps with annex 6(1) at 2026-12-28T17:55:10+01:00.
+
+    - Incapacity has three pension columns and distinct service fractions. Fractional service years not specified; the data counts completed years.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 108 c. 7 annual paid day, signed coordinated PDF p. 256. Checked at 2026-12-28T18:02:15+01:00.
+
+    - One annual paid day is 7.4 hours at the common daily hours; fraction of a used day cannot be under one hour.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 117 cc. 13-16, p. 277; annex 3, p. 298. Checked at 2026-12-28T18:09:47+01:00.
+
+    - Temporary substitute duties select the signed EUR 18.42, 24.52 or 14.71 per-night amounts through NightShiftEvent.service. The employer certifies substitution; eight-and-a-half-hour limit and next-day rest are not checked.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 3 c. 2, signed PDF pp. 11-12. Checked at 2026-12-28T18:14:00+01:00.
+
+    - The engine pays 80% of 3A1 tabular salary when the employer certifies post-19-January-2012 complementary hire through Permanent.entry_pay. It does not check the hire date or activity; EUR 548.47/month difference.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 117 c. 1, signed coordinated PDF p. 276; annex 3 p. 298. Checked at 2026-12-28T18:18:58+01:00.
+
+    - The current signed text refers to 2015 occupations but prints only per-duty night amounts in annex 3, not an additional monthly amount under the unavailable 2015 agreement. Any historical personal amount is stated by the employer.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Appendix 13, signed coordinated PDF p. 410; checked at 2026-12-28T18:25:07+01:00.
+
+    - The signed maximum is three months, not four; art. 63 p. 161 is a declaration. The existing three-month statutory entitlement and its accrual remain open.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Appendix 4 art. 5, signed coordinated PDF pp. 358-359; checked at 2026-12-28T18:25:07+01:00.
+
+    - The national agreement invites firms to evaluate requests; if the employer grants DSA leave, hourly use is allowed up to five days. It does not award a national wage amount.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 61 cc. 1-5, coordinated signed PDF pp. 156-157; checked at 2026-12-28T18:30:46+01:00.
+
+    - Four ex-holiday dates in 2026 each yield a paid 7.4-hour day for an area employee on a five-day week. Unused days settle by the following February at 1/360 of the annual pay. Quadri reduction and the December valuation after a pay rise are still open.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Appendix 13, signed coordinated PDF pp. 409-411; checked at 2026-12-28T18:39:46+01:00.
+
+    - A half-day of 3.7 hours yields EUR 49.03 from the signed statutory indemnity reference and February pay. Five days retain ferie and thirteenth accrual, but TFR is EUR 2.47 higher than the unprotected month; both accrual rows remain open.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 38(12-13) signed PDF p. 97 and annex 5 p. 300; checked at 2026-12-28T18:48:20+0100.
+
+    - Half-time continuing cash assignment pays EUR 63.31 of EUR 126.62; two-fifths daily short-assignment minimum is untested.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Checked the post-19 January 2012 complementary assignment and exclusion from the reduced table, signed art. 3(2), PDF pp. 11-12. Checked at 2026-12-28T19:16:15+01:00.
+
+    - The prior entry_pay flag alone did not check the assignment or hire cutoff; the engine now requires the certified role and rejects earlier hires.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared the annual reduction minimum to signed art. 108(7), PDF p. 256. Checked at 2026-12-28T19:19:14+01:00.
+
+    - One hour is the smallest usable fraction; a half-hour worth EUR 6.69 at 3A1 is now refused.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared the short on-call turn floor with signed art. 44(2), PDF p. 116. Checked at 2026-12-28T19:25:10+01:00.
+
+    - A ten-hour turn pays EUR 13.95 instead of prorated EUR 12.78, an increase of EUR 1.17; twelve hours pay EUR 15.34.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared the guard shift limit with signed art. 117(11,15), PDF p. 277. Checked at 2026-12-28T19:31:00+01:00.
+
+    - A nine-hour guard shift is not eligible for the EUR 18.42 overnight or EUR 49.04 Saturday turn allowance; eight and a half hours is eligible.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared ex-holiday eligibility and quadro reduction with signed art. 61(1,5), PDF pp. 156-157. Checked at 2026-12-28T19:31:56+01:00.
+
+    - Demoted the credit: quadri still receive a fourth day through 2026, EUR 99.03 too much at the illustrative 3A1 daily base; unpaid or nonworking former holidays also earn credit incorrectly.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared appendix 13 p. 411 TFR accrual with the five-day March scenario at 2026-12-28T19:37:08+01:00.
+
+    - The full EUR 2742.34 remuneration remains the TFR base. Five INPS-funded protected days reduce actual employer IVS from EUR 2742 to EUR 2247, so the statutory deduction is EUR 11.24 rather than EUR 13.71. EUR 191.90 is correct; no EUR 2.47 excess.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed art. 61(1),(5) pp. 156-157 with the QD3 and worker-schedule scenarios at 2026-12-28T19:41:49+01:00.
+
+    - A quadro's first qualifying day in 2026 is consumed without credit; later dates accrue 7.4 hours. Unpaid and unscheduled abolished dates accrue nothing. The quadro category had no ex-holiday permit configuration and now carries the signed rule.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Checked arts. 44(2) p. 116 and 114(15) p. 271 against on-site intervention minimum and rates at 2026-12-28T19:54:37+01:00.
+
+    - A 3A1 weekday one-hour on-site call pays EUR 18.42, not EUR 16.73. The worker states each intervention and time tier; QD receives no separate compensation.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared annex 6 pp. 302-304 with notice ground and pension conditions at 2026-12-28T20:05:17+0100.
+
+    - Third-area six-year justified reason: 4 monthly pays with no role fact. Maximum improved pension incapacity: 2 months. Retirement without improved pension: 3 months. The role question must depend on the dismissal ground.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared art. 115(3) p. 273 and art. 117(12) p. 277 with ordinary and guarding bands at 2026-12-28T20:05:17+0100.
+
+    - Ordinary rest day: hourly pay plus 25%; daytime guard duty: 30% of hourly pay with compensatory rest. An eight-hour 3A1 ordinary shift differs by EUR 5.35 when the 30% band is wrongly treated as general.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 68 cc. 1-2, signed PDF p. 178, compared 2026-12-28T20:18:57+01:00.
+
+    - non risolvono il rapporto di lavoro, ma lo sospendono
+    - Art. 68(1-2), p. 178: a caller-stated unpaid recall suspends wages while the unchanged service date continues seniority.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 60 c. 13, signed PDF p. 155, compared 2026-12-28T20:18:57+01:00.
+
+    - la riduzione non si applica per i primi sei mesi, salvo che l’assenza duri l’intero anno
+    - Art. 60(13), p. 155: six protected months then 20/12 days per full month at 3A1 (EUR 165.05); full-year sickness reverses protection. No annual sick-month counter.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 36 c. 8, signed PDF p. 90, compared 2026-12-28T20:18:57+01:00.
+
+    - un preavviso di un mese, da riconoscersi tramite la corrispondente indennità sostitutiva
+    - Art. 36(8), p. 90: employer withdrawal at training end pays one month instead of worked notice.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 88 c. 3, signed PDF p. 218, compared 2026-12-28T20:18:57+01:00.
+
+    - spetta - previa presentazione di idonea certificazione medica - il trattamento economico fino al termine del mese in corso
+    - Art. 88(3), p. 218: certified protected resignation pays the salary remaining to the calendar month end.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Appendice n. 5, signed PDF p. 362, compared 2026-12-28T20:18:57+01:00.
+
+    - escludere dalla base di calcolo del TFR i contributi versati dalle imprese
+    - Appendix 5, p. 362: EUR 100 employer pension funding adds EUR 7.41/month incorrectly if paid as wages; no company fund rate or input for pension-only amount.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 61 c. 3, signed PDF p. 156, compared 2026-12-28T20:18:57+01:00.
+
+    - sulla base dell'ultima mensilità percepita nell'anno di competenza
+    - Art. 61(3), p. 156: unused day paid in February at last December monthly salary times 13/360.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 60 cc. 2-3, signed PDF p. 153, compared 2026-12-28T20:18:57+01:00.
+
+    - non può comunque essere inferiore a 6 giorni se l’assunzione è avvenuta nel secondo semestre ed a 12 giorni se la stessa è avvenuta nel primo
+    - Art. 60(2-3), pp. 153-154: first-year disabled role ensures area 12/6 or quadro 20/12 days by hire semester.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 113 c. 8, signed PDF p. 268, compared 2026-12-28T20:18:57+01:00.
+
+    - un compenso pari alla paga oraria per il numero delle ore eccedenti
+    - Art. 113(8), p. 268: caller-stated excess hours at transfer or exit are paid at one times the hourly rate.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Appendice n. 13, signed PDF p. 411, compared 2026-12-28T20:18:57+01:00.
+
+    - ai fini della maturazione delle ferie, della tredicesima mensilità, del trattamento di fine rapporto e del premio aziendale
+    - Appendix 13, p. 411: statutory protected days keep leave, seniority and TFR accrual; employer supplies company award amount.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 31 declaration, p. 65, annual guarantee compared with the signed text. Compared at 2026-12-28T20:32:57+01:00.
+
+    - in 258,00 euro annui la misura dell'elemento di garanzia retributiva, a favore delle lavoratrici/lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti economici collettivi oltre a quanto spettante per contratto collettivo nazionale di categoria.
+    - EUR 258 / 12 = EUR 21.50. The signed declaration gives no month of payment; monthly instalments are a declared reading. Employer must certify no other collective pay.
+    - Art. 90, signed pp. 219-220: the professional-area TFR list does not name this guarantee; QD includes continuous economic elements. The monthly distribution remains a declared reading.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Signed coordinated clauses compared at 2026-12-28T20:35:10+01:00; unresolved calculation explicitly recorded in census.
+
+    - Art. 35(5), p. 70 ends employee FOC contributions on 31 March 2026; no renewal is signed. Art. 108(9), p. 256 calls 2012-2026 transitional years, a discrepancy requiring a signed clarification for historical 2026 leave.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Signed coordinated clauses compared at 2026-12-28T20:35:10+01:00; unresolved calculation explicitly recorded in census.
+
+    - Art. 65, pp. 170-171 says no monetisation, but recipients take paid leave; employer/group agreements govern priority and limits, not the national right to paid permits.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Signed coordinated clauses compared at 2026-12-28T20:35:10+01:00; unresolved calculation explicitly recorded in census.
+
+    - Art. 38(13), p. 97 grants at least 2/5 of daily cash risk for a short duty; no daily divisor stated in that clause.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Signed coordinated clauses compared at 2026-12-28T20:35:10+01:00; unresolved calculation explicitly recorded in census.
+
+    - Art. 114(2-5), p. 269 first 50 hours are normally mandatory rest, next 50 optional, final 50 cash; the existing overtime bank does not enforce these bands.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Signed coordinated clauses compared at 2026-12-28T20:35:10+01:00; unresolved calculation explicitly recorded in census.
+
+    - Art. 94(3), p. 227 guarantees EUR 3000 per year for post-2007 promotion to QD3 and an absorbable shortfall; both census rows cite the same signed clause.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Signed coordinated clauses compared at 2026-12-28T20:35:10+01:00; unresolved calculation explicitly recorded in census.
+
+    - Art. 107(1-5), pp. 253-254 preserves count in listed promotions, else nearest total amount in the new grade, with excess preserved as an absorbable personal amount.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Renewal art. 22 cc. 2-3, signed PDF p. 46, compared 2026-12-28T20:51:39+01:00.
+
+    - il contributo dei dipendenti è fissato nella misura di 10 (dieci) euro annui da trattenere sull’importo della tredicesima mensilità
+    - Renewal art. 22(2-3), p. 46: EUR 10 withheld in the December payroll paying the thirteenth; EUR 10 employer match, with explicit worker opt-out.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Renewal art. 6 c. 1(b), signed PDF p. 14, compared 2026-12-28T20:51:39+01:00.
+
+    - un contributo addizionale, a carico del datore di lavoro, in caso di fruizione delle prestazioni di cui all’art. 5, comma 1, lettera a) punto 2 nella misura non inferiore all’1,5%, calcolato in rapporto alle retribuzioni perse
+    - Renewal art. 6(1)(b), p. 14: a certified qualifying suspension supplies lost wages; the employer pays 1.5%, EUR 15 per EUR 1,000 lost.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 51 c. 4, signed PDF p. 129, compared 2026-12-28T20:51:39+01:00.
+
+    - gli eventuali compensi percentuali saranno computati sulla media degli ultimi dodici mesi; mentre le diarie forfettizzate in via mensile o per periodi maggiori saranno computate nella misura del 40%
+    - Art. 51(4), p. 129: certified 1999 ACRI cohort takes the December-to-November percentage average plus 40% of flat monthly missions in the thirteenth.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 114 c. 10, signed PDF p. 270, compared 2026-12-28T20:51:39+01:00.
+
+    - Tale compenso viene riconosciuto, altresì, nei casi di cessazione del rapporto, per le prestazioni aggiuntive non recuperate
+    - Art. 114(10), p. 270: EUR 33.46 for two unspent 3A1 weekday hours; tracked bank lacks exit and elective long-absence cashout.
+    - The bank now records the hours, but no termination or prolonged-absence payment uses the balance.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 38 c. 16(e), signed PDF p. 99, compared 2026-12-28T20:51:39+01:00.
+
+    - In alternativa al compenso per lavoro supplementare la lavoratrice/lavoratore può optare per fruire di permessi a recupero secondo il meccanismo della banca delle ore
+    - Art. 38(16)(e), pp. 99-100: two supplementary hours elected for rest bank two hours and pay EUR 0 instead of EUR 26.76.
+    - Art. 114(8-10), pp. 269-270: the bank records two hours of individual compensatory rest without an artificial year-end cashout.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 100 norma di raccordo cc. 1, 5, signed PDF p. 243, compared 2026-12-28T20:51:39+01:00.
+
+    - a far tempo dal 1°gennaio 2020, di unificare la 1a e la 2a area professionale; già inquadrati al 31 dicembre 2019 nel 3° livello retributivo della 2a area professionale
+    - Art. 100(1,5), pp. 243-244: "a far tempo dal 1°gennaio 2020, di unificare la 1a e la 2a area professionale"; first-area classification last possible 31 December 2019. Only former 2a area level 3 retains old annex 7.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 3 c. 2, signed PDF p. 11, compared 2026-12-28T20:51:39+01:00.
+
+    - 39 ore e 30 minuti a far tempo dal 1° luglio 2024; riduzione dell’orario di lavoro di 2 ore e 30 minuti per il numero delle settimane effettivamente lavorate nell’anno
+    - Art. 3(2), pp. 11-12: 39h30 works; EUR 133.82 per four worked weeks at 3A1 lacks 2h30 per-week leave credit for reassigned staff.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 60(13), p. 155, full-month sick-absence protection. Compared 2026-12-28T21:15:39+01:00.
+
+    - Six months keep leave; over six full sick months cut accrual after the sixth, except full-year absence. No annual counter supports this; 20/12 days at 3A1 cost EUR 165.05 per month.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 65(3-10), pp. 170-171, company-controlled donated leave. Compared 2026-12-28T21:15:39+01:00.
+
+    - The pool is a paid permit, cannot be monetised; individual limits are "definiti negli accordi aziendali e di gruppo". No nationally fixed pool entitlement or payout can be calculated.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 38(12-13), p. 97, part-time cash-duty floor. Compared 2026-12-28T21:15:39+01:00.
+
+    - The monthly allowance is already prorated, but a short duty owes at least 2/5 of its daily value. Neither a per-duty-day input nor a sourced daily divisor is available; up to EUR 126.62 monthly.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Appendix 5, p. 362, pension-only employer contributions excluded from TFR. Compared 2026-12-28T21:15:39+01:00.
+
+    - EUR 100 company pension funding, passed as an employer-only fund event, leaves the 3A1 TFR at EUR 189.43; adding EUR 7.41 would contradict "escludere dalla base di calcolo del TFR i contributi versati dalle imprese". Company rate not inferred.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 114, signed pp. 269; compared 2026-12-28T21:22:56+01:00.
+
+    - Art. 114(2-5), p. 269: first 50 weekday hours take obligatory rest; 51-100 can be banked or paid; 101-150 paid only. The caller supplies earlier annual hours. At 3A1, 50 banked hours defer EUR 669.12, and 50 paid weekday hours earn EUR 836.41.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 94, signed pp. 227; compared 2026-12-28T21:22:56+01:00.
+
+    - Art. 94(3), p. 227: after 31 December 2007 a promotion to QD3 guarantees an annual increase of EUR 3,000, not EUR 250 in each of thirteen months. Previous pay and the absorbable differential are not modelled.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared the signed clause at 2026-12-28T21:29:23+01:00.
+
+    - Art. 107(1-5), pp. 253-254: listed promotions retain count; other promotions select nearest scatti plus ex ristrutturazione and preserve excess as absorbable pay. No nearest selection exists.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared the signed clause at 2026-12-28T21:29:23+01:00.
+
+    - Art. 114(10), p. 270: prolonged absence permits election of overtime pay; exit requires overtime pay of unused hours. Event tier is stored with each banked hour.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared the signed clause at 2026-12-28T21:29:23+01:00.
+
+    - Art. 3(2), pp. 11-12: reassigned staff receive 2h30 reduction per week actually worked; the full-time 39h30 schedule alone does not credit these hours.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed arts. 94(3), 107(1-5), PDF pp. 227, 253-254 at 2026-12-28T21:49:18+01:00 with the complete changed note, three census rows, test file and three refactored source files.
+
+    - Employer states prior pay, the promotion scatti and the absorbable balance. The QD3 step absorbs only the difference from the QD2 step.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed Art. 3 c. 2, PDF pp. 11-12 and the complete changed paths at 2026-12-28T21:55:37+01:00.
+
+    - A certified reassignment earns 2.5 hours for each week actually worked; ordinary annual ROL remains separate.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared the whole Art. 60 c. 13 on signed page 155 at 2026-12-28T22:06:28+01:00.
+
+    - il periodo di ferie spettante viene ridotto di tanti dodicesimi quanti sono i mesi interi di assenza. Nel caso di assenza per malattia, la riduzione di cui sopra non si applica se l'assenza non supera i sei mesi; in caso di assenza superiore la riduzione non si applica per i primi sei mesi, salvo che l'assenza duri l'intero anno
+    - Six whole sick months retain 20/12 days each at 3A1; the seventh loses 20/12 days, EUR 165.05 at 3A1; twelve full months yield zero days after the December clawback.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared complete changed paths with signed Art. 38 c. 13 p. 97 and Art. 60 c. 12 p. 155 at 2026-12-28T22:47:03+01:00.
+
+    - la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa.
+    - 1/360 della retribuzione annua per ogni giornata. EUR 126.62 / 30 = EUR 4.220666...; floor EUR 1.69; four of 7.5 hours EUR 2.25.
+
 ## Salary table
 
 Latest effective values per level (monthly gross, EUR).
@@ -863,9 +1439,25 @@ Inspect the [result](../trust/reading-a-result.md#model-limitations) for applica
     
     Seniority: first scatto after 48 months, then every 36 months; maximum 8 scatti for the Aree Professionali and 7 for QD3/QD4 (maximum_count_by_level).
     
-    APPRENTICE SENIORITY (Art. 36 - Apprendistato professionalizzante, punto 5 Anzianità, p. 54): no increment during the apprenticeship; half of it counts for the increments when the employment continues, which the caller states in Employment.seniority.
+    APPRENTICE SENIORITY (signed art. 36(5), PDF p. 86, CNEL 221747, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76): 'limitatamente alla metà, per la maturazione degli scatti di anzianità e degli automatismi'. Count half of the employer-stated SeniorityFact.apprenticeship_months after confirmation via seniority_increments.apprenticeship_credit_share 0.5; pay no steps during apprenticeship.
     
     Importo ex ristrutturazione tabellare (artt. 93, 102; Allegato 2 p. 165): owed for each scatto matured, 14.30 (QD3, QD4), 7.99 (QD1, QD2, 3a Area), 5.59 (Area Unificata) a month on 13 payments, in the TFR base (art. 90), frozen with the scatti from 1 January 2013 to 31 July 2014 (art. 103): it is part of the amount of each scatto (parameters.seniority_increments). Art. 68 c. 7 (PDF p. 104) leaves it out in the case of that article ('con l'esclusione pertanto dell'importo ex ristrutturazione tabellare'). The staff in service on 19 December 1994 keep up to 12 scatti (art. 103 c. 2) and the former 1a and 2a areas keep the 'Integrazione stipendio ex ccnl 2019' (art. 100): see the limitations on the scatti.
+    
+    WARNING, DECLARED READING: Signed coordinated arts. 7(5) and 8(1-2), PDF pp. 18, 20, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'Al rispetto dei tempi e delle procedure definite è condizionata l'applicazione del meccanismo di cui all'art. 8 che segue'; 'dopo 3 mesi dalla data di scadenza del contratto verrà corrisposto ... un apposito elemento della retribuzione pari al 30% del tasso di inflazione previsto applicato alla voce stipendio'. Transformation: expiry is 31 March 2026; if the art. 7 condition is met, the earliest payable month is July 2026, ending on renewal's effective date. The signed texts supply neither the projected inflation rate nor confirmation of art. 7 compliance. No euro amount is determinable from the supplied texts (at 3A1, each 1% of forecast rate would mean 2742.34 x 0.30 x 0.01 = EUR 8.23 a month). Do not assume a zero statutory entitlement: the conditional bridge remains a manual payroll input until a verified forecast and eligibility are supplied.
+    
+    WARNING, preserved legacy claims are not zero: signed coordinated art. 87(6) p. 216, art. 90(5) pp. 219-220 and art. 94 transitory rule p. 228, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'continueranno a trovare applicazione, limitatamente alle lavoratrici/lavoratori in servizio alla data del 1° novembre 1999, i corrispondenti trattamenti previsti dagli artt. 132 e 89'; 'continua ad applicarsi, in luogo del presente articolo, l'art. 45 del predetto ccnl'; 'Per i passaggi dal 2° al 3° livello ... avvenuti fino al 31 dicembre 2007, resta in vigore la previsione relativa all’assegno ex intesa 11 luglio 1999'. Transformation: these cohorts' old notice, TFR basis and vested promotion amount must be stated and settled by the employer under the predecessor agreement; the signed current text does not print their amounts or the old TFR component list. The ordinary 2026 notice/TFR calculation is not a substitute for this legacy settlement.
+    
+    Signed coordinated art. 97(3) PDF p. 233 and art. 119(6-7) p. 281, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: "il quadro direttivo beneficerà di un’erogazione commisurata a tante diarie per quanti sono i residui giorni di preavviso non fruito"; "Alla lavoratrice/lavoratore trasferito spetta inoltre un contributo pari alla differenza tra l’ultimo canone di locazione ... ed il primo canone di locazione ... che l’interessato pagherà in quella nuova". Transformation: employer states QD short-notice payable BonusEvent.amount after determining missing calendar days and the destination rate; first-year positive rent difference is another BonusEvent.amount after checking documented leases. For 10 missing days at EUR 147.03 QD daily the payment is EUR 1470.30; EUR 1500 minus EUR 1200 rent pays EUR 300 in an eligible first-year month. Neither five-year expiry/third-year prorating nor residence and housing eligibility is mechanically enforced.
+    
+    WARNING: Signed coordinated art. 71 cc. 1, 3-4, PDF p. 185, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: "€ 361,52 per ciascun interessato in servizio"; "non sono, ovviamente, computabili ai fini". Transformation: EUR 361.52 is annual employer expenditure on assistance for eligible QD3/QD4, not cash paid to the employee; equivalent company benefits offset it. Do not invent a monthly wage or a TFR component.
+    
+    WARNING: Signed coordinated renewal declaration Previdenza complementare, PDF p. 58, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: "Le Parti firmatarie individuano Previbank quale Fondo di previdenza complementare residuale di settore cui possano aderire le lavoratrici/lavoratori privi di forme di previdenza complementare aziendale." Transformation: this designates an optional fund, but prints no employer or employee contribution rate or joining fee. Employer must supply plan terms and actual enrolment; no salary deduction or contribution is inferred from this declaration.
+    
+    Appendix 13, signed coordinated PDF pp. 409-411, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: "il congedo in parola può essere fruito, sia dal personale a tempo pieno sia dal personale a tempo parziale, su base oraria o giornaliera"; "durante il periodo di congedo la lavoratrice ha diritto all’indennità prevista dalla legge". Transformation: GenderViolenceLeaveEvent.hours applies the statutory daily indemnity in proportion to the 7.4-hour common day (art. 114 c. 15). The statutory three-month maximum applies to both forms. The employer certifies the protection path. Appendix 13 p. 411: 'tale periodo è computato ... ai fini ... del trattamento di fine rapporto'. Transformation: five protected days preserve the 3A1 monthly TFR base of EUR 2742.34 (quota EUR 203.14). Actual employer IVS base is EUR 2247 rather than EUR 2742; the 0.5% deduction is EUR 11.24 rather than EUR 13.71. The correct TFR is EUR 191.90, EUR 2.47 above an ordinary March. The separate annual company-award accrual is not tested.
+    
+    Signed coordinated art. 38 cc. 12-13, PDF p. 97, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa.' Transformation: half of the EUR 126.62 monthly cash allowance is EUR 63.31 for an 18.5/37-hour worker with a certified continuing cash role. DECLARED READING: Art. 60 c. 12, p. 155 states 1/360 of annual pay per day; twelve monthly allowances give 1/30 of monthly cash risk per day, with a 2/5 minimum when the employer certifies positive desk hours.
+    
+    Signed coordinated CCNL, CNEL 221747, PDF p. 227, art. 94 c. 3: 'Qualora in caso di passaggio al 3° livello della categoria dei quadri direttivi, che avvenga successivamente al 31 dicembre 2007, emerga che l'interessato viene a beneficiare di un incremento annuo inferiore a € 3.000, l'impresa provvede a erogare la differenza necessaria a garantire comunque detto incremento minimo sotto forma di “assegno ex intesa 8 dicembre 2007”.' 'L'assegno in parola è riassorbibile per effetto di futuri incrementi retributivi.' 'L'assorbimento per effetto degli scatti di anzianità avviene in ragione della differenza tra la misura dello scatto prevista per il 3° livello retributivo e quella prevista per il 2° livello retributivo.' Art. 107 c. 1, PDF p. 253: 'lo stesso numero di scatti di anzianità e di importi ex ristrutturazione tabellare maturati all'atto del passaggio, nelle misure previste per il nuovo inquadramento.' C. 2: 'un numero di scatti di anzianità e di importi ex ristrutturazione tabellare - nelle misure previste per il nuovo inquadramento - per un importo che risulti complessivamente il più vicino alla cifra che l'interessato ha maturato globalmente allo stesso titolo nell'inquadramento precedente.' C. 5, PDF p. 254: 'L'eventuale maggiore retribuzione già percepita dalla lavoratrice/lavoratore, rispetto al trattamento determinato secondo le norme di cui ai comma precedenti, viene mantenuta come assegno “ad personam” assorbibile con successivi scatti di anzianità e/o passaggi di livello retributivo.' Employer states the prior pay, the post-promotion scatti via SeniorityFact and any absorbable IndividualElement; there is no inference of prior pay. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76).
     
     Signed coordinated CCNL, art. 36 c. 1, PDF p. 85, CNEL 221747, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'trascorsi i primi 18 mesi viene attribuito il trattamento economico tabellare, da riconoscere con assegno temporaneo, corrispondente, al netto'. The initial lower level and later net parity temporary allowance are distinct stages; the allowance is not the higher-level gross table. No additional amount is inferred from this note.
     
@@ -894,6 +1486,8 @@ Inspect the [result](../trust/reading-a-result.md#model-limitations) for applica
     Renewal art. 20, signed PDF p. 41, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/173022, sha256 144b070a9c43abad31923ad7932a6cf39dd5c1cd591138546b15b87059e096d2: '32 Area 1° Livello 966,60'; 'spetta alle lavoratrici/lavoratori in servizio alla data di sottoscrizione del presente Accordo'; 'è computato, pro quota, in relazione all’eventuale minor servizio retribuito'; 'è sterilizzato ai fini degli istituti contrattuali, tranne che per il trattamento di fine rapporto'. Transformation: caller supplies the one-off EUR 966.60 (or actual proportional amount) as ArrearsEvent at the employer's settlement date; the signed text does not specify a payment month. This pays once and enters TFR; it does not change the recurring monthly minimum.
     
     Art. 78(8), signed coordinated PDF p. 197, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: "AI personale inviato in missione all’estero, spetta, nel caso di superamento dei 5 giorni di missione nel mese [...] una diaria non inferiore alla metà di quella prevista dal presente contratto." Annex 7 signed PDF p. 306: "200.000 133,665 79,40 62,75". Transformation: after five foreign mission days in a calendar month, caller submits only eligible days in TravelAllowanceEvent.days, sets abroad=True and daily_amount no lower than half the eligible domestic rate. At 3A1 in a small city, EUR 79.40 / 2 = EUR 39.70 on the sixth day. The employer determines eligible day count, reimbursed costs and any higher contractual rate. No allowance is automatically due for the first five days.
+    
+    Art. 90, signed coordinated PDF pp. 219-220, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'Per i quadri direttivi: - stipendio; - tutti gli emolumenti costitutivi del trattamento economico aventi carattere continuativo'; 'La base di calcolo di cui all'art. 86, comma 6, del ccnl 19 dicembre 2019 trova applicazione sino al 30 giugno 2023.' Annex 2 p. 296: 'QD 3° Livello 4.396,88'; '3a Area 1° Livello 2.742,34'. Transformation: use full March 2026 monthly stipendio for ordinary TFR, 1/13.5 less 0.5 percent statutory contribution; QD3 accrues EUR 303.70, 3A1 EUR 189.43. Employer-stated continuous pay is additionally TFR-relevant. An excluded EUR 60 individual element does not enter the TFR quota, but raises the separate statutory 0.50% IVS deduction by EUR 0.30; this is not an art. 90 base error. Employer pension contributions remain to be tested.
     
 
 ## Raw data

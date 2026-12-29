@@ -75,7 +75,11 @@ def by_role(rules: NoticeRules, terms: NoticeTerms, cause: TerminationCause) -> 
     """
     trained = cause is TerminationCause.RESIGNATION and bool(terms.training_hours)
     return any(
-        b.roles and terms.level in b.levels and cause in b.causes for b in rules.bands
+        b.roles
+        and terms.level in b.levels
+        and cause in b.causes
+        and (not b.grounds or terms.ground in b.grounds)
+        for b in rules.bands
     ) or (
         trained
         and any(e.roles and terms.level in e.levels for e in rules.training_extensions)

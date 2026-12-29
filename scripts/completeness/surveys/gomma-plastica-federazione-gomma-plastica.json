@@ -189,6 +189,17 @@
     },
     {
       "id": "base_salary",
+      "variant": "child_illness_extra_day",
+      "clause": "Art. 34 B c. 5-ter",
+      "text": 1,
+      "page": 17,
+      "quote": "una ulteriore giornata di permesso non retribuito all'anno per le malattie del figlio di età compresa fra i tre e i dieci anni.",
+      "requirement_ids": [
+        "base_salary_child_illness_extra_day"
+      ]
+    },
+    {
+      "id": "base_salary",
       "variant": "unpaid_absence",
       "clause": "Art. 50 c. 2",
       "text": 0,
@@ -310,6 +321,17 @@
     },
     {
       "id": "healthcare_contribution",
+      "variant": "violence_leave",
+      "clause": "Titolo I E, contributo FasG&P",
+      "text": 4,
+      "page": 10,
+      "quote": "il mantenimento della contribuzione mensile a carico dell’azienda al FasG&P per le lavoratrici iscritte durante il periodo di congedo di cui al comma 4 dell’art. 24 del D.Lgs. n. 80/2015, per un massimo di quattro trimestri successivi alla concessione dello stesso;",
+      "requirement_ids": [
+        "healthcare_contribution_violence_leave"
+      ]
+    },
+    {
+      "id": "healthcare_contribution",
       "variant": "company_scheme",
       "clause": "Titolo IV par. C cc. 6-8",
       "text": 1,
@@ -376,6 +398,17 @@
     },
     {
       "id": "maternity_leave",
+      "variant": "contractual_accrual",
+      "clause": "Art. 40 c. 4",
+      "text": 3,
+      "page": 68,
+      "quote": "Le assenze dal lavoro per gravidanza e puerperio, fermo restando quanto disposto dal 4° comma dell'articolo 9, sono computate agli effetti di tutti gli istituti contrattuali entro il limite massimo di mesi 10.",
+      "requirement_ids": [
+        "maternity_leave_contractual_accrual"
+      ]
+    },
+    {
+      "id": "maternity_leave",
       "variant": "thirteenth_integration",
       "clause": "Art. 40 Chiarimento a verbale",
       "text": 0,
@@ -402,7 +435,7 @@
       "clause": "Art. 12 cc. 2, 4",
       "text": 0,
       "page": 25,
-      "quote": "lavoratori di cui al Gruppo 3) dell'art. 4",
+      "quote": "lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50%",
       "requirement_ids": [
         "night_work_categories"
       ]
@@ -642,9 +675,9 @@
       "id": "part_time",
       "variant": "elastic_10_20",
       "clause": "Art. 10 cc. 5-6",
-      "text": 0,
-      "page": 22,
-      "quote": "Per le ore prestate in orari diversi da quello iniziale, il lavoratore avrà diritto ad una maggiorazione del 10%",
+      "text": 4,
+      "page": 30,
+      "quote": "Per le ore prestate in orari diversi da quello iniziale, il lavoratore avrà diritto ad una maggiorazione del 10%. La variazione in aumento della durata della prestazione (clausola elastica), è possibile entro un tetto massimo del 30% della durata dell’orario di lavoro a tempo parziale riferita all’anno ed è retribuita con la maggiorazione del 16% sulla retribuzione di cui all’art. 19, comma 2, comprensiva dell’incidenza degli istituti retributivi contrattuali e legali, indiretti e differiti.",
       "requirement_ids": [
         "part_time_elastic_10_20"
       ]
@@ -664,11 +697,88 @@
       "id": "pension_contribution",
       "variant": "aderenti",
       "clause": "Titolo III, Contribuzioni, comma 4",
-      "text": 0,
-      "page": 8,
-      "quote": "- a carico dell'azienda, l'1,56 % della retribuzione annua utile per il T.F.R.;",
+      "text": 4,
+      "page": 12,
+      "quote": "a carico del lavoratore/della lavoratrice, l'1,56% della retribuzione annua",
       "requirement_ids": [
         "pension_contribution_aderenti"
+      ]
+    },
+    {
+      "id": "pension_contribution",
+      "variant": "employer_new_rates",
+      "clause": "Titolo III Contribuzioni, nuove aliquote",
+      "text": 4,
+      "page": 12,
+      "quote": "Fermo restando il contributo a carico del lavoratore/della lavoratrice pari all’1,56% della retribuzione annua utile per il TFR, il contributo a carico azienda è stabilito come segue: - con decorrenza dal 1° gennaio 2027 al 1,78%; - con decorrenza dal 1° gennaio 2028 al 2,00%.",
+      "requirement_ids": [
+        "pension_contribution_employer_new_rates"
+      ]
+    },
+    {
+      "id": "pension_contribution",
+      "variant": "enrolment_fee",
+      "clause": "Titolo III Contribuzioni c. 8",
+      "text": 3,
+      "page": 13,
+      "quote": "€ 3,62 per ciascun dipendente in forza a carico delle aziende che applichino",
+      "requirement_ids": [
+        "pension_contribution_enrolment_fee"
+      ]
+    },
+    {
+      "id": "pension_contribution",
+      "variant": "worker_enrolment_fee",
+      "clause": "Titolo III Contribuzioni c. 8",
+      "text": 3,
+      "page": 13,
+      "quote": "€3,62a carico di ciascun lavoratore che aderisca al Fondo, da versare al",
+      "requirement_ids": [
+        "pension_contribution_worker_enrolment_fee"
+      ]
+    },
+    {
+      "id": "pension_contribution",
+      "variant": "first_employment_tfr_share",
+      "clause": "Titolo III Contribuzioni c. 4",
+      "text": 4,
+      "page": 12,
+      "quote": "perillavoratore di prima occupazione successiva al 28.4.1993, il 100% della",
+      "requirement_ids": [
+        "pension_contribution_first_employment_tfr_share"
+      ]
+    },
+    {
+      "id": "pension_contribution",
+      "variant": "worker_tfr_share_and_start",
+      "clause": "Titolo III Contribuzioni c. 4",
+      "text": 4,
+      "page": 12,
+      "quote": "per tutti gli altri lavoratori/lavoratrici, il 33%, 50%, 75% o 100% della quota",
+      "requirement_ids": [
+        "pension_contribution_worker_tfr_share_and_start"
+      ]
+    },
+    {
+      "id": "pension_contribution",
+      "variant": "effective_date",
+      "clause": "Titolo III Contribuzioni c. 6",
+      "text": 3,
+      "page": 13,
+      "quote": "dal primo giorno del mese successivo alla consegna della",
+      "requirement_ids": [
+        "pension_contribution_effective_date"
+      ]
+    },
+    {
+      "id": "pension_contribution",
+      "variant": "partial_year",
+      "clause": "Titolo III Contribuzioni c. 6",
+      "text": 3,
+      "page": 13,
+      "quote": "d'anno, i contributi verranno versati in misura proporzionale.",
+      "requirement_ids": [
+        "pension_contribution_partial_year"
       ]
     },
     {
@@ -724,6 +834,17 @@
       "quote": "Per ogni biennio di servizio maturato presso la stessa azienda o gruppo",
       "requirement_ids": [
         "seniority_biennial_levels"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "probation_service",
+      "clause": "Art. 2 A c. 3",
+      "text": 4,
+      "page": 21,
+      "quote": "Il periodo di prova verrà computato sia agli effetti della durata dell’apprendi-",
+      "requirement_ids": [
+        "seniority_probation_service"
       ]
     },
     {
@@ -827,6 +948,17 @@
     },
     {
       "id": "sickness",
+      "variant": "four_month_restart",
+      "clause": "Art. 39 c. 10",
+      "text": 3,
+      "page": 66,
+      "quote": "Il trattamento economico di cui al precedente comma ricomincia ex novo in caso di malattia intervenuta dopo un periodo di 4 mesi senza alcuna assenza per malattia.",
+      "requirement_ids": [
+        "sickness_four_month_restart"
+      ]
+    },
+    {
+      "id": "sickness",
       "variant": "fixed_term_comporto",
       "clause": "Art. 2 c. 26",
       "text": 0,
@@ -834,6 +966,17 @@
       "quote": "è pari a un quarto della durata del contratto, fino a un massimo di 6 mesi di",
       "requirement_ids": [
         "sickness_fixed_term_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "notice_period",
+      "clause": "Art. 39 c. 12",
+      "text": 3,
+      "page": 66,
+      "quote": "Il lavoratore posto in preavviso di licenziamento usufruirà del trattamento sopra indicato fino alla scadenza del preavviso stesso.",
+      "requirement_ids": [
+        "sickness_notice_period"
       ]
     },
     {
@@ -849,6 +992,17 @@
     },
     {
       "id": "sickness",
+      "variant": "contractual_accrual",
+      "clause": "Art. 39 c. 15",
+      "text": 3,
+      "page": 66,
+      "quote": "Le assenze dal lavoro per malattia od infortunio, fermo restando quanto disposto dal 4° comma dell'articolo 9, sono computate agli effetti di tutti gli istituti contrattuali entro i limiti della conservazione del posto contrattualmente previsti.",
+      "requirement_ids": [
+        "sickness_contractual_accrual"
+      ]
+    },
+    {
+      "id": "sickness",
       "variant": "operai",
       "clause": "Art. 39 c. 9",
       "text": 3,
@@ -856,6 +1010,17 @@
       "quote": "qualora la corresponsione delle indennità a carico degli istituti di cui sopra venisse a cessare esclusivamente per il superamento dei limiti temporali",
       "requirement_ids": [
         "sickness_operai"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "maternity_interruption",
+      "clause": "Art. 40 c. 5",
+      "text": 3,
+      "page": 68,
+      "quote": "Ove durante il periodo di interruzione del servizio per gravidanza o per puerperio intervenga una malattia, si applicheranno le disposizioni di cui all'art. 39 del presente contratto a partire dal giorno in cui si manifesta la malattia stessa e sempre che dette disposizioni risultino più favorevoli alla lavoratrice.",
+      "requirement_ids": [
+        "sickness_maternity_interruption"
       ]
     },
     {
@@ -878,6 +1043,17 @@
       "quote": "non saranno tenuti in considerazione i giorni di assenza per malattia.per terapie salvavita",
       "requirement_ids": [
         "sickness_serious_lifesaving"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "serious_unpaid_leave",
+      "clause": "Art. 39 c. 16",
+      "text": 3,
+      "page": 66,
+      "quote": "durante il quale non decorrerà retribuzione né si avrà decorrenza di anzianità a nessun effetto.",
+      "requirement_ids": [
+        "sickness_serious_unpaid_leave"
       ]
     },
     {
@@ -1070,10 +1246,10 @@
     {
       "id": "worker_category",
       "variant": "apprentice",
-      "clause": "Art. 2 cc. 8-9",
-      "text": 0,
-      "page": 13,
-      "quote": "Durante il rapporto di apprendistato, la retribuzione spettante è composta dal minimo contrattuale del livello",
+      "clause": "Art. 2 A cc. 8-9",
+      "text": 4,
+      "page": 19,
+      "quote": "L'inquadramento dell'apprendista non potrà essere inferiore per più di due livelli a quello spettante in base alla qualificazione da conseguire al termine del periodo di apprendistato.",
       "requirement_ids": [
         "worker_category_apprentice"
       ]
@@ -1176,9 +1352,402 @@
       "requirement_ids": [
         "safety_day_rlssa_extra_permit_2026_2028"
       ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_duties_permanent_grade",
+      "clause": "Art. 6 c. 3",
+      "text": 3,
+      "page": 29,
+      "quote": "Il lavoratore che, per almeno 30 giorni consecutivi, disimpegni mansioni superiori",
+      "requirement_ids": [
+        "base_salary_higher_duties_permanent_grade"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "mixed_duties_grade",
+      "clause": "Art. 5",
+      "text": 3,
+      "page": 29,
+      "quote": "al quale vengono affidate mansioni pertinenti a diversi livelli",
+      "requirement_ids": [
+        "base_salary_mixed_duties_grade"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "abolished_holidays_proration",
+      "clause": "Art. 9 c. 3",
+      "text": 3,
+      "page": 35,
+      "quote": "I riposi di cui al comma 1 del presente articolo saranno riproporzionati",
+      "requirement_ids": [
+        "paid_leave_abolished_holidays_proration"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "company_reductions_absorption",
+      "clause": "Art. 9 c. 5",
+      "text": 3,
+      "page": 35,
+      "quote": "riposi e riduzioni di orario di lavoro assorbono sino a concorrenza",
+      "requirement_ids": [
+        "paid_leave_company_reductions_absorption"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "apprentice_initial_level",
+      "clause": "Art. 2 A c. 15",
+      "text": 4,
+      "page": 23,
+      "quote": "termini saranno quelli corrispondenti al livello di inquadramento iniziale del rapporto di apprendistato",
+      "requirement_ids": [
+        "termination_notice_apprentice_initial_level"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "normal_40_five_days",
+      "clause": "Art. 8 A c. 1",
+      "text": 3,
+      "page": 30,
+      "quote": "durata settimanale dell’orario normale del singolo lavoratore è fissata in 40 ore, normalmente distribuite su 5 giorni",
+      "requirement_ids": [
+        "working_hours_normal_40_five_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "holiday_interruption",
+      "clause": "Art. 16 c. 3",
+      "text": 0,
+      "page": 28,
+      "quote": "le festività previste dalle lettere b) e c) — Paragrafo A del 1° comma dell'art. 15 che cadono in tale periodo (con esclusione delle festività che coincidono con i giorni di sosta derivanti dalla concentrazione dell'orario contrattuale di lavoro in 5 giorni) non sono computabili, agli effetti delle ferie, e pertanto si farà luogo ad un corrispondente prolungamento delle ferie stesse, ovvero, d'accordo con la RSU, al pagamento per le giornate di ferie non godute.",
+      "requirement_ids": [
+        "annual_leave_holiday_interruption"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "split_week",
+      "clause": "Art. 16 c. 2",
+      "text": 0,
+      "page": 28,
+      "quote": "In caso di ferie frazionate, 5 giorni lavorativi fruiti come ferie equivalgono a una settimana, salvo il caso in cui non sia stata effettuata la concentrazione dell'orario settimanale in 5 giorni.",
+      "requirement_ids": [
+        "annual_leave_split_week"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "discontinuous_schedule",
+      "clause": "Art. 11 c. 5",
+      "text": 0,
+      "page": 23,
+      "quote": "Ai fini del trattamento economico per festività, ferie e tredicesima mensilità sarà tenuto conto della normale retribuzione percepita dal discontinuo in relazione al proprio orario.",
+      "requirement_ids": [
+        "base_salary_discontinuous_schedule"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "festive_sunday",
+      "clause": "Art. 12 c. 4 n. 3",
+      "text": 0,
+      "page": 24,
+      "quote": "lavoro straordinario festivo e domenicale",
+      "requirement_ids": [
+        "overtime_festive_sunday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "holiday_threshold_credit",
+      "clause": "Art. 12 Chiarimenti a verbale",
+      "text": 0,
+      "page": 26,
+      "quote": "le ore non lavorate in dipendenza di festività sono da computare come prestate ai fini del raggiungimento dell’orario contrattuale.",
+      "requirement_ids": [
+        "overtime_holiday_threshold_credit"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "two_day_turns",
+      "clause": "Art. 12 Chiarimenti a verbale",
+      "text": 0,
+      "page": 26,
+      "quote": "La percentuale del 4% prevista per il lavoro effettuato in turni diurni verrà corrisposta anche ai lavoratori che si avvicendano nei due soli turni diurni.",
+      "requirement_ids": [
+        "shift_work_two_day_turns"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "late_rest_notice",
+      "clause": "Art. 12 c. 3",
+      "text": 0,
+      "page": 24,
+      "quote": "lo spostamento del giorno destinato al riposo settimanale deve essere preavvertito non più tardi del 4° giorno antecedente a quello predeterminato per il riposo stesso; in caso contrario, il lavoro disposto in tale giorno darà luogo al trattamento stabilito per lavoro festivo e straordinario festivo.",
+      "requirement_ids": [
+        "sunday_holiday_late_rest_notice"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "certified_illness",
+      "clause": "Art. 16 c. 4",
+      "text": 3,
+      "page": 42,
+      "quote": "La malattia sopravvenuta durante il periodo feriale, regolarmente comunicata e certificata secondo le vigenti disposizioni di legge e di contratto, interrompe il decorso delle ferie stesse nei seguenti casi: a) malattia che comporta il ricovero ospedaliero, per la durata dello stesso; b) malattia la cui prognosi sia superiore a 8 giorni consecutivi.",
+      "requirement_ids": [
+        "annual_leave_certified_illness"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "justified_cash",
+      "clause": "Art. 16 c. 8",
+      "text": 3,
+      "page": 42,
+      "quote": "Non è ammessa la rinuncia o la non concessione delle ferie e, in caso di giustificato impedimento, il mancato godimento delle giornate eccedenti le quattro settimane di ferie deve essere compensato con una indennità sostitutiva corrispondente alla retribuzione dovuta per le giornate di ferie non godute, calcolata con riferimento agli elementi ed alle modalità di cui all’art. 19, comma 2, nella misura in atto al momento della liquidazione.",
+      "requirement_ids": [
+        "annual_leave_justified_cash"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "safety_delegate_paid_discussion",
+      "clause": "Art. 41 par. B c. 16",
+      "text": 3,
+      "page": 72,
+      "quote": "delegati dei lavoratori del gruppo direttamente esposto alle specifiche condizioni ambientali in esame e da esso designati di volta in volta nel proprio ambito, in numero proporzionale alla consistenza del gruppo stesso e comunque non superiore a sei, partecipano alla discussione in uno con la RSU, con il riconoscimento della retribuzione di fatto, in quanto la discussione medesima si svolga in orario di lavoro;",
+      "requirement_ids": [
+        "safety_delegate_paid_discussion"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "delegate_paid_discussion",
+      "clause": "Art. 22 cc. 13-14",
+      "text": 3,
+      "page": 48,
+      "quote": "Essi svolgeranno i loro compiti durante l’orario di lavoro, con il riconoscimento della retribuzione di fatto. Identiche condizioni verranno adottate per i lavoratori di cui al 2° comma, limitatamente al periodo di discussione delle loro tabelle.",
+      "requirement_ids": [
+        "piecework_delegate_paid_discussion"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "long_job_and_same_work",
+      "clause": "Art. 22 cc. 27-29",
+      "text": 3,
+      "page": 50,
+      "quote": "Per i cottimi di lunga durata il conteggio del guadagno deve essere fatto a cottimo ultimato ed al lavoratore devono essere corrisposti, allo scadere dei singoli periodi di paga, acconti di circa il 90% del presumibile guadagno. Il lavoratore cottimista che lascia il lavoro per dimissioni o licenziamento quando il cottimo è ancora in corso, ha diritto alla liquidazione dell’eventuale guadagno di cottimo spettantegli fino al momento in cui lascia il lavoro. Nel caso in cui la liquidazione avvenga solo quando il cottimo sia ultimato, il lavoratore avrà diritto ad un acconto sulla base della presumibile liquidazione. Quando il lavoratore passa da lavoro a cottimo a quello ad economia, nella medesima lavorazione, ha diritto alla conservazione dell’utile di cottimo, sempre che rimangano inalterate le condizioni di lavoro e la produzione individuale.",
+      "requirement_ids": [
+        "piecework_long_job_and_same_work"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "tariff_separation_interruptions",
+      "clause": "Art. 22 cc. 25-26",
+      "text": 3,
+      "page": 49,
+      "quote": "Agli effetti del conteggio del guadagno di cottimo saranno escluse le ore di interruzione dovute a causa non dipendente dalla volontà del lavoratore. Non è ammessa la compensazione tra i risultati di tabelle di cottimo (o tariffe) assestate e quelle in corso di assestamento. Per queste ultime, ove i loro risultati siano in parte eccedenti ed in parte inferiori al minimo di cottimo, l’eccedenza rispetto a detto minimo non potrà essere utilizzata per l’integrazione prevista dal 4° comma.",
+      "requirement_ids": [
+        "piecework_tariff_separation_interruptions"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "transient_tariff_shortfall",
+      "clause": "Art. 22 c. 20",
+      "text": 3,
+      "page": 49,
+      "quote": "In caso affermativo verranno corrisposti bonifici in proporzione al grado di variazione riscontrato dal momento della segnalazione dei delegati della RSU di cui al 10° comma all’azienda e per la successiva durata delle variazioni, tali che il lavoratore non subisca perdite per cause a lui non imputabili.",
+      "requirement_ids": [
+        "piecework_transient_tariff_shortfall"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "merit_non_absorption",
+      "clause": "Art. 23 c. 6",
+      "text": 3,
+      "page": 51,
+      "quote": "Gli scatti di anzianità non potranno essere assorbiti da eventuali aumenti di merito, né questi potranno essere assorbiti dagli scatti di anzianità maturati o da maturare.",
+      "requirement_ids": [
+        "seniority_merit_non_absorption"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "ferie_recall",
+      "clause": "Art. 16 c. 10",
+      "text": 3,
+      "page": 42,
+      "quote": "Qualora il lavoratore venga richiamato in servizio durante il periodo di ferie, l’azienda è tenuta ad usargli, sia per il rientro in sede che per il ritorno nella località ove trascorreva le ferie, il trattamento di trasferta previsto dall’art. 30 del presente contratto.",
+      "requirement_ids": [
+        "travel_allowance_ferie_recall"
+      ]
+    },
+    {
+      "id": "local_conditions",
+      "variant": "destination_replaces_origin",
+      "clause": "Art. 31 c. 2",
+      "text": 3,
+      "page": 60,
+      "quote": "Il lavoratore trasferito, quando il trasferimento porti come conseguenza l'effettivo cambio di stabile dimora, conserva il trattamento goduto precedentemente, escluse quelle indennità e competenze che siano inerenti alle condizioni locali o alle particolari prestazioni presso lo stabilimento di origine e che non ricorrono nella nuova destinazione. Presso le località di nuova destinazione il lavoratore acquisisce invece quelle indennità e competenze che siano in atto per la generalità dei lavoratori e inerenti alle sue specifiche prestazioni.",
+      "requirement_ids": [
+        "local_conditions_transfer"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "transfer_refusal_dismissal",
+      "clause": "Art. 31 c. 3",
+      "text": 3,
+      "page": 60,
+      "quote": "Il lavoratore licenziato per la mancata accettazione del trasferimento ha diritto alla indennità di preavviso.",
+      "requirement_ids": [
+        "notice_transfer_refusal"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "suspension_over_fifteen_days_exit",
+      "clause": "Art. 33 c. 2",
+      "text": 3,
+      "page": 61,
+      "quote": "Rimane ferma, per il lavoratore, la facoltà di richiedere, in caso di sospensione di lavoro che oltrepassi i 15 giorni, salvo eventuale accordo tra le Organizzazioni sindacali periferiche di categoria, per il prolungamento di tale termine, la risoluzione del rapporto di lavoro con diritto a tutte le indennità compreso il preavviso.",
+      "requirement_ids": [
+        "suspension_exit_notice"
+      ]
+    },
+    {
+      "id": "workplace_rescue",
+      "variant": "retained_after_normal_hours",
+      "clause": "Art. 38 c. 6",
+      "text": 3,
+      "page": 64,
+      "quote": "I lavoratori, trattenuti oltre il normale orario per prestare la loro opera di assistenza o soccorso, nel caso di infortunio di altri lavoratori, devono essere retribuiti per il tempo trascorso a tale fine nello stabilimento.",
+      "requirement_ids": [
+        "workplace_rescue_hours"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "missed_medical_check_and_late_notice",
+      "clause": "Art. 39 cc. 6-7",
+      "text": 3,
+      "page": 65,
+      "quote": "Nel caso di mancato rispetto dei termini indicati al 1° e 2° comma del presente articolo, l'assenza, salvo il caso di giustificato impedimento, sarà considerata ingiustificata ai fini economici e disciplinari. Nel caso di inosservanza degli obblighi di cui al 5° comma del presente articolo il lavoratore decadrà dall'intero trattamento economico per l'intero periodo sino a 10 giorni e nella misura della metà per l'ulteriore periodo, esclusi quelli di ricovero ospedaliero o già accertati da precedente visita di controllo e ferma restando l’azione disciplinare.",
+      "requirement_ids": [
+        "sickness_followup_control"
+      ]
+    },
+    {
+      "id": "property_recovery",
+      "variant": "negligent_loss",
+      "clause": "Art. 48 c. 5; Art. 29 c. 2",
+      "text": 3,
+      "page": 81,
+      "quote": "Il lavoratore risponderà delle perdite e degli eventuali danni agli oggetti in questione che siano imputabili a sua colpa e negligenza; il relativo ammontare verrà trattenuto sulla retribuzione con le norme di cui all'art. 29.",
+      "requirement_ids": [
+        "property_negligent_loss"
+      ]
+    },
+    {
+      "id": "property_recovery",
+      "variant": "unreturned_at_exit",
+      "clause": "Art. 48 c. 2",
+      "text": 3,
+      "page": 81,
+      "quote": "Qualora non vi provvedesse può essergli addebitato, sulla liquidazione, l'importo relativo alle cose non consegnate.",
+      "requirement_ids": [
+        "property_unreturned_tools"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "second_advance_large_firm",
+      "clause": "Art. 57 c. 5",
+      "text": 3,
+      "page": 87,
+      "quote": "Nelle aziende con oltre 50 dipendenti il lavoratore in costanza di rapporto di lavoro può chiedere per una seconda volta un'anticipazione sul TFR maturato per le causali previste dalla legge e fermo restando il limite del 70% di cui all'art. 2120 codice civile della posizione individuale giacente in azienda all'atto della richiesta.",
+      "requirement_ids": [
+        "termination_tfr_second_advance"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "levels_2028",
+      "clause": "Art. 17 c. 3 and minimum table",
+      "text": 2,
+      "page": 1,
+      "quote": "F 2.021,12 2.081,12 2.141,12 2.156,12",
+      "requirement_ids": [
+        "base_salary_levels_2028"
+      ]
+    },
+    {
+      "id": "classification",
+      "variant": "new_positions_dates",
+      "clause": "Art. 4 C",
+      "text": 4,
+      "page": 26,
+      "quote": "Salvo i casi di nuove assunzioni, le nuove posizioni professionali individuate trovano applicazione a decorrere dal 1° gennaio 2027, fermo fino a tale data un eventuale diverso inquadramento attualmente in essere. Per le aziende con un numero di addetti/e fino a 30, le nuove posizioni professionali avranno effetto a decorrere dal 1° giugno 2028.",
+      "requirement_ids": [
+        "classification_new_positions_dates"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "tranches_2028",
+      "clause": "Art. 17 c. 3",
+      "text": 4,
+      "page": 31,
+      "quote": "€ 60 dal 1/01/2026 € 60 dal 1/04/2027 € 60 dal 1/04/2028 € 15 dal 1/12/2028",
+      "requirement_ids": [
+        "base_salary_tranches_2028"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "adolescent_under_16_all_categories",
+      "clause": "Art. 16 c. 5",
+      "text": 3,
+      "page": 42,
+      "quote": "Per gli adolescenti che non hanno compiuto i 16 anni, il periodo di cui al 1°",
+      "requirement_ids": [
+        "annual_leave_adolescent_under_16"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "paced_by_pieceworkers",
+      "clause": "Art. 22 cc. 30-31",
+      "text": 3,
+      "page": 50,
+      "quote": "Quando i lavoratori siano vincolati nel loro lavoro al ritmo di altri lavora-",
+      "requirement_ids": [
+        "piecework_paced_by_pieceworkers"
+      ]
     }
   ],
   "exclusions": [
+    {
+      "institute": "rlssa_training_program",
+      "clause": "Art. 41 par. A cc. 13-14",
+      "text": 3,
+      "page": 71,
+      "quote": "avranno la durata di 8 ore annue.",
+      "reason": "Training curriculum and annual instruction duration are employer and union duties, not a payroll amount or an additional paid-hours allowance."
+    },
     {
       "institute": "relazioni_industriali",
       "clause": "Titolo I, Osservatorio nazionale",
@@ -1201,7 +1770,7 @@
       "text": 0,
       "page": 10,
       "quote": "La Commissione Paritetica Contrattuale Nazionale Salute Sicurezza e Ambiente procederà a un esame congiunto",
-      "reason": "Safety monitoring, not payroll."
+      "reason": "Safety monitoring, not payroll. The extra permit of the 2025 renewal for the national safety day is its own census row."
     },
     {
       "institute": "classification_examples",
@@ -1218,8 +1787,160 @@
       "page": 70,
       "quote": "ogni atto o comportamento che si configuri come molestie o violenza nei luoghi di lavoro",
       "reason": "Prevention and grievance procedure, no payroll formula."
+    },
+    {
+      "institute": "protective_equipment_supply",
+      "clause": "Art. 42 lett. d, safety equipment",
+      "text": 3,
+      "page": 73,
+      "quote": "è tenuta a dotare i lavoratori dei mezzi di difesa necessari contro l’azione di agenti che, per la loro specifica natura possono riuscire nocivi alla salute del lavoratore nell'esercizio delle sue mansioni.",
+      "reason": "Physical safety equipment is supplied by the employer, not valued or paid through payroll. Its purchase cost is outside a payroll run."
+    },
+    {
+      "institute": "protective_equipment_supply",
+      "clause": "Art. 42 lett. d, personal protective equipment",
+      "text": 3,
+      "page": 73,
+      "quote": "Tali mezzi protettivi di uso personale, come: zoccoli, maschere, guanti, occhiali, stivali di gomma, ecc., sono forniti a cura e carico dell'azienda, sono assegnati in dotazione per tutta la durata del lavoro",
+      "reason": "Physical provision and maintenance, not a payroll entitlement; no price is specified. The last OCR word cannot be read."
+    },
+    {
+      "institute": "work_clothing_supply",
+      "clause": "Art. 44 c. 1",
+      "text": 3,
+      "page": 78,
+      "quote": "Ai lavoratori di nuova assunzione di cui ai Gruppi 2) e 3) dell'art. 4 le aziende forniranno gratuitamente, in uso, un abito da lavoro all'atto della conferma in servizio, provvedendo pure gratuitamente di anno in anno alla sostituzione dello stesso.",
+      "reason": "Employer supplies clothing in kind; no cash payment or payroll valuation is stipulated."
+    },
+    {
+      "institute": "work_clothing_supply",
+      "clause": "Art. 44 c. 2",
+      "text": 3,
+      "page": 78,
+      "quote": "Per quanto concerne i lavoratori di cui al Gruppo 0) dell'art. 4 l'abito da lavoro verrà fornito ai soli tecnici di stabilimento o laboratorio.",
+      "reason": "Eligibility for in-kind work clothing, not payroll."
+    },
+    {
+      "institute": "work_clothing_supply",
+      "clause": "Art. 44 c. 3",
+      "text": 3,
+      "page": 78,
+      "quote": "Per i lavoratori addetti a lavorazioni che arrechino facile deterioramento al vestiario, o che ne richiedano uno speciale, l'azienda provvederà a quanto sopra fornendo uno o più abiti all'anno nella misura resa necessaria dal grado di usura determinato dalle lavorazioni stesse, tenendo presente anche la necessità di assicurare l'efficienza degli abiti agli effetti della sicurezza e dell'igiene sul lavoro.",
+      "reason": "In-kind clothing quantity depends on wear; no payroll cash amount is given."
+    },
+    {
+      "institute": "work_clothing_supply",
+      "clause": "Art. 44 c. 5",
+      "text": 3,
+      "page": 79,
+      "quote": "Ai lavoratori addetti ai servizi ausiliari, e che per le mansioni loro attribuite si trovino saltuariamente nelle condizioni suaccennate, dovrà pure essere fornito gratuitamente l'abito da lavoro, tenendo conto, agli effetti del numero di ricambi, del grado di esposizione agli agenti deterioranti.",
+      "reason": "In-kind work clothing, not a payroll amount."
+    },
+    {
+      "institute": "work_clothing_supply",
+      "clause": "Art. 44 c. 6",
+      "text": 3,
+      "page": 79,
+      "quote": "Ai lavoratori che esplicano continuamente la loro attività in condizioni del tutto particolari od esposti alle intemperie, dovranno essere singolarmente forniti quegli indumenti speciali che saranno più appropriati alle specifiche condizioni di lavoro.",
+      "reason": "In-kind special clothing, not a payroll amount."
+    },
+    {
+      "institute": "work_clothing_supply",
+      "clause": "Art. 44 c. 9",
+      "text": 3,
+      "page": 79,
+      "quote": "Qualora l'azienda richieda che taluni lavoratori (ad es. uscieri, portieri, guardiani, autisti, ecc.) indossino abiti speciali o divise, dovrà provvedere a proprie spese alla loro fornitura.",
+      "reason": "Employer buys uniforms in kind; no payroll payment is specified."
+    },
+    {
+      "institute": "healthcare_historical_rate",
+      "clause": "Titolo IV par. C c. 6",
+      "text": 3,
+      "page": 15,
+      "quote": "€ 8,00 mensili a carico del lavoratore aderente;",
+      "reason": "The later 2023 renewal replaces this EUR 8 per party membership rate with the mandatory EUR 14 employer scheme from January 2024; no current EUR 8 payroll charge. In 2023 the old rate still ran for the members; the agreement file has it for that year."
+    },
+    {
+      "institute": "healthcare_foundation_fee",
+      "clause": "Titolo IV par. C c. 8",
+      "text": 3,
+      "page": 15,
+      "quote": "€2,50 per ciascun dipendente in forza a carico delle aziende che applichino il",
+      "reason": "The note on the same page dates the employer's foundation charge to workers in force on 1 January 2014; the worker's once-only joining charge belongs to that historical optional scheme, superseded in January 2024. No recurring payroll amount. A worker who joined during 2023 owed EUR 2.50 once, before the period this survey covers."
+    },
+    {
+      "institute": "healthcare_extra_assembly",
+      "clause": "Titolo IV dopo par. C c. 2",
+      "text": 1,
+      "page": 7,
+      "quote": "stabiliscono 1 ora di assemblea aggiuntiva retribuita una tantum, da effettuarsi nell'arco della vigenza contrattuale 1° gennaio 2023 - 31 dicembre 2025",
+      "reason": "The later renewal's 2023-2025 campaign has expired by the 2026 payroll run. The older 2019-2022 dates are struck-through OCR residue; neither period creates a current entitlement."
+    },
+    {
+      "institute": "mission_documented_expenses",
+      "clause": "Art. 30 c. 1 lett. a-c",
+      "text": 3,
+      "page": 59,
+      "quote": "il rimborso delle spese effettive di viaggio, corrispondenti ai normali mezzi di trasporto; il rimborso delle spese di vitto ed alloggio — nei limiti della normalità — quando la durata del servizio obblighi il lavoratore ad incontrare tali spese; il rimborso delle altre eventuali spese vive necessarie per l'espletamento della missione",
+      "reason": "Analytic refunds of employer-approved documented outlays are expense settlements, not earnings computed from hours or contractual pay; TravelAllowanceEvent expressly excludes analytic refunds. The 30% mission allowance is separately computed."
+    },
+    {
+      "institute": "transfer_documented_expenses",
+      "clause": "Art. 31 c. 4",
+      "text": 3,
+      "page": 60,
+      "quote": "Al lavoratore trasferito deve essere corrisposto il rimborso delle spese di viaggio, di vitto ed eventuale alloggio per sé e per le persone di famiglia che lo seguono nel trasferimento (coniuge, figli, parenti entro il terzo grado ed affini entro il secondo), nonché il rimborso delle spese di trasporto (per gli effetti familiari, mobilia, bagaglio, ecc.) il tutto nei limiti della normalità e previ opportuni accordi da prendersi con l'azienda.",
+      "reason": "Approved family travel, subsistence and shipping invoices are expense settlements, not contractual pay. The separately calculated half/full-month transfer award does not settle these invoices."
+    },
+    {
+      "institute": "transfer_lease_break_refund",
+      "clause": "Art. 31 c. 5",
+      "text": 3,
+      "page": 60,
+      "quote": "precedentemente alla comunicazione del trasferimento, ha diritto al rimborso",
+      "reason": "Refund of the documented indemnity the transferred worker pays to end the lease early: a stated outlay, no pay and no contribution base; the employer posts it with the other approved transfer expenses."
+    },
+    {
+      "institute": "requested_transfer_documented_expenses",
+      "clause": "Art. 31 c. 6",
+      "text": 3,
+      "page": 60,
+      "quote": "Al lavoratore che venga trasferito a sua domanda compete solo il rimborso delle spese di viaggio e di trasporto.",
+      "reason": "Worker-requested transfer has no salary allowance; only approved travel and transport invoices are reimbursed outside earnings computation. The transfer allowance rule excludes this event."
+    },
+    {
+      "institute": "union_officer_nominations",
+      "clause": "Art. 63 c. 4",
+      "text": 3,
+      "page": 92,
+      "quote": "Pertanto ciascuna OO.SS. potrà nominare un numero massimo di componenti degli organi direttivi la cui determinazione è operata mediante il seguente calcolo matematico “numero degli iscritti” x “percentuale da applicare” con riferimento alla fascia di appartenenza.",
+      "reason": "Union nomination capacity depends on association records held by the employer; nomination is an organizational act, not a payroll payment. Approved officer leave is separately recognized in the existing paid leave line."
+    },
+    {
+      "institute": "union_officer_nomination_rounding",
+      "clause": "Art. 63 c. 5",
+      "text": 3,
+      "page": 93,
+      "quote": "Qualora il numero di nomine risultanti dal suddetto calcolo sia superiore al numero minimo di garanzia, di cui al comma 6 che segue, e non sia un numero intero si procederà all'arrotondamento all'unità superiore se la parte decimale è maggiore a 0,5; nel caso la parte decimale fosse minore o uguale allo 0,5 l'arrotondamento sarà effettuato all'unità inferiore.",
+      "reason": "Rounding the count of eligible union appointments is an organizational nomination procedure, not a pay rate or a payroll cash amount."
+    },
+    {
+      "institute": "union_officer_guaranteed_nominations",
+      "clause": "Art. 63 cc. 6-7",
+      "text": 3,
+      "page": 93,
+      "quote": "Sarà garantito un numero minimo di nomine con un monte ore globale annuo di permessi retribuiti ad esso dedicato.",
+      "reason": "The collective annual pool is an allocation of approved paid union leave, not extra wages. The employer identifies the approved officer and hours; the existing Art. 63 cc. 1-3 line covers the pay of that leave. The guaranteed officers share one yearly pool, 56 hours up to 500 employees and 112 above: the employer states only the hours within it."
+    },
+    {
+      "institute": "contract_copy_distribution",
+      "clause": "Art. 69 c. 1",
+      "text": 3,
+      "page": 96,
+      "quote": "Le aziende distribuiranno gratuitamente ai lavoratori in servizio una copia del presente contratto di lavoro.",
+      "reason": "Distribution of a free contract copy is an employer duty in kind, not cash paid to the worker in a payroll run."
     }
   ],
-  "perimeter_verified": false,
-  "perimeter_reason": "all 207 pages of the four available PDFs are read, but the full signed 2025 renewal and the 2014 text it amends are not among the sources: the one-page 2025 minimum table cannot establish the 2026-2027 perimeter"
+  "perimeter_verified": true,
+  "perimeter_reason": "The signed base text of 12 April 2021, the renewals of 26 January 2023 and 10 December 2025 and the 2026-2028 minimum table were read in six blocks against this list on 28 December 2026 by gpt-6-sol, on the machine-read text: 78 clauses had no line of their own and each now has a row or a reasoned exclusion. The 2025 renewal prints the replaced words struck out, which the machine-read text does not show: pp. 10, 12, 13, 17, 21-23, 26 and 30 were looked at again on their images by claude-opus-5-6, and one premium read from a struck figure was put right. Words the scan leaves unreadable: single words on pp. 71-73 of the base, p. 41 of the 2023 renewal and a date and three hour figures on its pp. 7, 18 and 19, none of them a sum of pay. Two texts the base refers to are not among the sources: the agreement of 2014, whose rules in force the base restates, and the 2016 accord on the apprenticeships other than professionalising."
 }

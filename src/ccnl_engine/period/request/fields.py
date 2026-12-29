@@ -119,4 +119,5 @@ def period_field_specs(request: PeriodCalculationRequest) -> tuple[FieldSpec, ..
             Decimal,
             True,
         ),
+        ("una_tantum_advance", request.una_tantum_advance, Decimal, True),
     )

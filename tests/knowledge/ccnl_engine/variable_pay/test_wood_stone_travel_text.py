@@ -41,9 +41,29 @@ def test_wood_day_trip_worked_hours() -> None:
     assert _daily("D", overnight=False, worked_hours=Decimal(8)) == Decimal("11.31")
 
 
+def test_wood_installation_firm_has_no_day_trip_work_premium() -> None:
+    """Art. 48(A) p. 46: caller excludes external-installation work hours.
+
+    At EUR 1,639.71 / 174 x 15% for eight hours an ordinary firm
+    pays EUR 11.31; an installation firm supplies zero eligible hours.
+    """
+    assert _daily("D", overnight=False, worked_hours=Decimal(8)) == Decimal("11.31")
+    assert _daily(
+        "D", overnight=False, worked_hours=Decimal(0), travel_hours=Decimal(0)
+    ) == Decimal(0)
+
+
 def test_stone_overnight_daily_allowance() -> None:
     """Art. 48 bis: after 24 hours, 1,718.71 / 26 x 20%."""
     assert _daily("5", mission_hours=Decimal(25)) == Decimal("13.22")
+
+
+def test_stone_exactly_24_hours_has_no_discomfort_allowance() -> None:
+    """Art. 48 bis p. 47: only a mission exceeding 24 hours pays the 20%."""
+    assert _daily("5", mission_hours=Decimal(24), travel_hours=Decimal(0)) == Decimal(0)
+    assert _daily("5", mission_hours=Decimal(25), travel_hours=Decimal(0)) == Decimal(
+        "13.22"
+    )
 
 
 def test_stone_travel_hours_are_tfr_pay_but_the_daily_allowance_is_not() -> None:

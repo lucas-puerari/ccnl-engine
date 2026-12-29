@@ -34,11 +34,16 @@ _FACTS = AccrualFacts(
     employment=MonthService(served=30, days=30, working=26),
     paid=MonthService(served=24, days=30, working=13),
     paid_no_parental=MonthService(served=11, days=30, working=6),
+    worked=MonthService(served=8, days=30, working=3),
 )
 
 
 def _permit(
-    *, by_day: bool = False, parental: bool = False, unserved: bool = False
+    *,
+    by_day: bool = False,
+    parental: bool = False,
+    unserved: bool = False,
+    worked: bool = False,
 ) -> PermitRules:
     return PermitRules(
         bucket=LeaveBucket.ROL,
@@ -47,6 +52,7 @@ def _permit(
         absences_by_day=by_day,
         parental_leave_unserved=parental,
         unpaid_days_unserved=unserved,
+        worked_days_only=worked,
     )
 
 
@@ -65,11 +71,19 @@ def _hours(facts: AccrualFacts, permit: PermitRules) -> Decimal:
         (_permit(unserved=True, parental=True), "2.3077"),
         (_permit(by_day=True), "7.5000"),
         (_permit(by_day=True, parental=True), "2.5000"),
+        (_permit(worked=True), "1.1538"),
     ],
-    ids=["month-rule", "unserved", "unserved-parental", "by-day", "by-day-parental"],
+    ids=[
+        "month-rule",
+        "unserved",
+        "unserved-parental",
+        "by-day",
+        "by-day-parental",
+        "worked",
+    ],
 )
 def test_each_measure_reads_its_own_days(permit: PermitRules, hours: str) -> None:
-    """10 hours x 25/26, x 13/26, x 6/26, x 3/4 and x 1/4."""
+    """10 hours x 25/26, x 13/26, x 6/26, x 3/4, x 1/4 and x 3/26."""
     assert _hours(_FACTS, permit) == Decimal(hours)
 
 
@@ -81,6 +95,17 @@ def test_each_measure_reads_its_own_days(permit: PermitRules, hours: str) -> Non
 def test_the_unserved_days_fall_back_on_the_service(facts: AccrualFacts) -> None:
     """Facts that count no paid days keep the days served."""
     assert _hours(facts, _permit(unserved=True)) == Decimal("9.6154")
+
+
+@pytest.mark.parametrize("name", ["worked", "employment"])
+def test_the_worked_days_fall_back_on_the_service(name: str) -> None:
+    """Facts that count no days of work keep the days served."""
+    facts = (
+        replace(_FACTS, worked=None)
+        if name == "worked"
+        else replace(_FACTS, employment=None)
+    )
+    assert _hours(facts, _permit(worked=True)) == Decimal("9.6154")
 
 
 def _april(served: int, working: int, *, known: bool = True) -> MonthService:
@@ -132,10 +157,18 @@ def test_an_unknown_absence_leaves_the_credit_inexact() -> None:
     assert not paid_month_credit(MonthCredit.TWENTY_SIXTHS, _april(30, 26), paid, 0)[1]
 
 
-def test_the_two_measures_do_not_mix() -> None:
+@pytest.mark.parametrize(
+    ("by_day", "unserved", "worked"),
+    [(True, True, False), (True, False, True), (False, True, True)],
+)
+def test_the_measures_do_not_mix(by_day: bool, unserved: bool, worked: bool) -> None:
     """One measure for a bucket."""
-    with pytest.raises(ValidationError, match="two measures: state one"):
-        _permit(by_day=True, unserved=True)
+    message = (
+        "absences_by_day, unpaid_days_unserved and worked_days_only are "
+        "different measures: state one"
+    )
+    with pytest.raises(ValidationError, match=message):
+        _permit(by_day=by_day, unserved=unserved, worked=worked)
 
 
 def test_the_parental_leave_needs_a_measure() -> None:

@@ -38,6 +38,7 @@ class EntryPay(BaseModel):
             order; the last ends when the entry pay ends.  A ``percentage``
             pays that share of the minimo alone.
         excluded_levels: Levels the entry pay is not applicable to.
+        required_role: Assignment the employer must explicitly certify.
         suspended_from: First hire day the clause was suspended for (Logistica,
             craft section Art. 5: "per i contratti stipulati a far data dal 1°
             agosto 2023"); ``None`` when it never was.
@@ -55,6 +56,7 @@ class EntryPay(BaseModel):
 
     periods: tuple[UnderClassificationPeriod, ...] = Field(min_length=1)
     excluded_levels: tuple[str, ...] = ()
+    required_role: str | None = None
     suspended_from: date | None = None
     suspended_until: date | None = None
     clause: str | None = Field(default=None, min_length=1)

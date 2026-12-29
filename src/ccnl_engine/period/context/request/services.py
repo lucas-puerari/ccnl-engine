@@ -259,6 +259,8 @@ def build_context(
             ferie_days_taken(request.events),
             tabellare=full_time.base,
             week_days=request.full_time_week_days,
+            duty_days=request.cash_duty_days,
+            level=contract.level.code,
         )
     return with_outcomes(
         _remember_completion(

@@ -53,3 +53,25 @@ def test_disciplinary_suspension_withholds_only_the_authorised_days(
         employment_period=EmploymentPeriod(date(2026, 1, 1)),
     )
     assert result.unpaid_absence_deduction == Decimal(deduction)
+
+
+@pytest.mark.parametrize(
+    ("sector", "level", "category"),
+    [
+        ("lapidei", "5", WorkerCategory.OPERAIO),
+        ("legno", "D", WorkerCategory.IMPIEGATO),
+    ],
+)
+def test_no_declared_disciplinary_suspension_withholds_nothing(
+    sector: str, level: str, category: WorkerCategory
+) -> None:
+    """Arts. 97 and 85: absent an authorised event pay stays intact."""
+    result = commercio_run(
+        month=1,
+        employer=EmployerProfile(headcount=Headcount(20), subsector=sector),
+        ccnl_id="legno-lapidei-artigianato-confartigianato",
+        level_code=level,
+        category=category,
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    assert result.unpaid_absence_deduction == Decimal(0)

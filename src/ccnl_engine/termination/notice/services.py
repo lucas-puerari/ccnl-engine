@@ -224,6 +224,26 @@ def _training_end(ctx: RunContext) -> date | None:
     return training_end(ctx.contract.ccnl, ctx.contract.level, apprentice, hired_on)
 
 
+def _notice_level(ctx: RunContext, rules: NoticeRules | None) -> str:
+    """Return the level whose notice band the worker is in.
+
+    Returns:
+        The first level of a resigning apprentice, when the CCNL asks for it,
+        the hire is within its date and the level is stated; else the level of
+        the run.
+    """
+    contract, period = ctx.request.contract_type, ctx.request.employment_period
+    level = ctx.contract.level.code
+    if rules is None or not rules.apprentice_resignation_initial_level:
+        return level
+    if period is None or period.ended_by is not TerminationCause.RESIGNATION:
+        return level
+    until = rules.apprentice_initial_level_until
+    if until is not None and period.started_on > until:
+        return level
+    return (isinstance(contract, Apprentice) and contract.initial_level) or level
+
+
 def notice_terms(ctx: RunContext) -> NoticeTerms:
     """Return the notice terms of the run.
 
@@ -253,7 +273,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
     return NoticeTerms(
         **period_terms(period),
         rules=rules if resigned is None else resigned,
-        level=ctx.contract.level.code,
+        level=_notice_level(ctx, rules),
         seniority=request.seniority,
         permanent=isinstance(request.contract_type, Permanent)
         or resigned is not None

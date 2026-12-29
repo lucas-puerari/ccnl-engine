@@ -29,7 +29,9 @@ class Allowance(BaseModel):
     """A named fixed monthly allowance attached to a CCNL level.
 
     ``role`` restricts the allowance to workers holding that role (``None`` means every
-    worker at the level); ``also_roles`` to those holding every one of them too,
+    worker at the level); ``eligible_categories`` optionally restricts it to the
+    stated worker categories (empty means any category); ``also_roles`` requires
+    holding every one of the additional roles too,
     ``excluded_roles`` to those holding none of them (Area Sanità art. 14: the posizione
     of an incarico, 65% when the rapporto is not exclusive). ``months_per_year``
     overrides the contract-wide ``additional_months`` for this allowance only, and
@@ -98,6 +100,8 @@ class Allowance(BaseModel):
     ``uncommon_role`` marks a role few workers of the level hold: without the
     roles a run leaves it out with a notice, and is not blocked for the others.
 
+    ``apprentices=False`` leaves the allowance out of an apprenticeship entirely,
+    unlike ``apprenticeship_pct_relevant`` which only controls percentage scaling.
     ``permanent_only`` leaves the allowance out of a fixed-term contract
     (Servizi postali art. 34 c. 3: "ai lavoratori a tempo indeterminato").
     ``part_time_proportionable=False`` marks allowances paid at their full
@@ -182,9 +186,11 @@ class Allowance(BaseModel):
     tfr_relevant: bool = True
     tfr_relevant_from: date | None = None
     tfr_excluded_categories: tuple[WorkerCategory, ...] = ()
+    eligible_categories: tuple[WorkerCategory, ...] = ()
     extra_months_in_tfr: bool = False
     contribution_relevant: bool = True
     apprenticeship_pct_relevant: bool = True
+    apprentices: bool = True
     absence_relevant: bool = True
     owed_without_pay: bool = False
     indemnity_relevant: bool = True

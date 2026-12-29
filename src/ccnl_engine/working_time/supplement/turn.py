@@ -14,6 +14,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.working_time.hourly.validators import Unstated, reject_underived
 
@@ -67,6 +68,9 @@ def shift_pay(
         for a band with a divisor, rounded to cents; and the turns.  The
         event is rejected when it states no turns, or the base salary of the
         worker is not known.
+
+    Raises:
+        InvalidInputError: When the stated hours exceed the maximum per turn.
     """
     field, feature = where
     day = event.event_date
@@ -76,6 +80,16 @@ def shift_pay(
         why = f"the CCNL band {band.code} pays the turn and {name} is not stated"
         reject_underived(field, feature, day, Unstated(name, why))
     turns = Decimal(shifts)
+    limit = band.maximum_shift_hours
+    if limit is not None and (event.hours is None or event.hours > turns * limit):
+        name = f"{type(event).__name__}.hours"
+        why = f"the CCNL band {band.code} allows at most {limit} hours per turn"
+        raise InvalidInputError(
+            why,
+            field=name,
+            feature=feature,
+            remediation="State eligible hours per turn",
+        )
     divisor = band.shift_divisor
     if divisor is None:
         return money(rate * turns), turns

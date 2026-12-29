@@ -7,6 +7,7 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import NightShiftEvent, ShiftWorkEvent
 from ccnl_engine.working_time.inputs import ShiftKind
 from tests.knowledge.ccnl_engine.employment.builders import commercio_run
@@ -40,6 +41,23 @@ def test_the_unified_area_overnight_duties(service: str, amount: str) -> None:
 
 
 @pytest.mark.parametrize(
+    "service", ["abi_overnight", "abi_watch_extra", "abi_watch_normal"]
+)
+def test_a_night_longer_than_eight_and_a_half_hours_is_not_a_guard_turn(
+    service: str,
+) -> None:
+    """Art. 117(15), p. 277: nine hours cannot earn an eight-and-half-hour turn."""
+    with pytest.raises(InvalidInputError, match=r"at most 8\.5 hours per turn"):
+        commercio_run(
+            NightShiftEvent(
+                date(2026, 3, 10), hours=Decimal(9), shifts=1, service=service
+            ),
+            ccnl_id="bancari-abi",
+            level_code="1e2A",
+        )
+
+
+@pytest.mark.parametrize(
     ("level", "service", "amount"),
     [
         ("1e2A", "abi_day_shift", "4.30"),
@@ -70,3 +88,19 @@ def test_the_daytime_duty_allowances(level: str, service: str, amount: str) -> N
     assert [
         item.amount for item in result.pay_items if item.item_id.endswith("_evt0")
     ] == [Decimal(amount)]
+
+
+def test_a_long_saturday_guard_turn_is_refused() -> None:
+    """Art. 117(11), p. 277: nine hours exceed the 8.5-hour guard limit."""
+    with pytest.raises(InvalidInputError, match=r"at most 8\.5 hours per turn"):
+        commercio_run(
+            ShiftWorkEvent(
+                date(2026, 3, 14),
+                hours=Decimal(9),
+                shifts=1,
+                kind=ShiftKind.DAY,
+                service="abi_saturday_guard",
+            ),
+            ccnl_id="bancari-abi",
+            level_code="1e2A",
+        )

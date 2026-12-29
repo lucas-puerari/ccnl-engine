@@ -11,13 +11,14 @@ moves hours into it; retaining 16h rather than settling changes January cash
 by EUR 153.80 at wood D with the stated seniority.
 """
 
+from datetime import date
 from decimal import Decimal
 
 import pytest
 
 from ccnl_engine import EmployerProfile, Headcount
 from ccnl_engine.events import LeaveBucket
-from ccnl_engine.inputs import LeaveBalance, WorkerCategory
+from ccnl_engine.inputs import EmploymentPeriod, LeaveBalance, WorkerCategory
 from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
 from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
 
@@ -36,6 +37,60 @@ def test_annual_permit_hours_in_each_sector(sector: str, level: str) -> None:
     annual = {str(b.bucket): round(b.accrued * 12) for b in result.leave_balances}
     assert annual["rol"] == 16
     assert annual["ex_festivita"] == 32
+
+
+@pytest.mark.parametrize(
+    ("start", "end", "hours"),
+    [
+        (16, 31, Decimal(32) / 12),
+        (17, 31, Decimal(0)),
+        (1, 15, Decimal(0)),
+        (1, 16, Decimal(32) / 12),
+    ],
+)
+def test_abolished_holiday_permits_partial_month(
+    start: int, end: int, hours: Decimal
+) -> None:
+    """Art. 36 p. 36: 32 hours in twelfths on hire or departure.
+
+    Art. 41 p. 37 counts a fraction exceeding fifteen days as one month.
+    """
+    result = commercio_run(
+        ccnl_id="legno-lapidei-artigianato-confartigianato",
+        level_code="D",
+        category=WorkerCategory.OPERAIO,
+        month=1,
+        employer=EmployerProfile(headcount=Headcount(10), subsector="legno"),
+        employment_period=EmploymentPeriod(date(2026, 1, start), date(2026, 1, end)),
+    )
+    accrued = next(
+        balance.accrued
+        for balance in result.leave_balances
+        if str(balance.bucket) == "ex_festivita"
+    )
+    assert abs(accrued - hours) < Decimal("0.00001")
+
+
+@pytest.mark.parametrize(("sector", "level"), [("legno", "D"), ("lapidei", "5")])
+@pytest.mark.parametrize(
+    ("last_day", "expected"), [(15, Decimal(0)), (16, Decimal(16) / 12)]
+)
+def test_rol_twelfth_requires_sixteen_service_days(
+    sector: str, level: str, last_day: int, expected: Decimal
+) -> None:
+    """Arts. 27 bis and 37 pp. 31, 36: a fraction over 15 days earns 16/12 hours."""
+    result = commercio_run(
+        ccnl_id="legno-lapidei-artigianato-confartigianato",
+        level_code=level,
+        category=WorkerCategory.OPERAIO,
+        month=1,
+        employer=EmployerProfile(headcount=Headcount(10), subsector=sector),
+        employment_period=EmploymentPeriod(date(2026, 1, 1), date(2026, 1, last_day)),
+    )
+    accrued = next(
+        b.accrued for b in result.leave_balances if b.bucket is LeaveBucket.ROL
+    )
+    assert abs(accrued - expected) < Decimal("0.00001")
 
 
 def test_wood_rol_january_settlement_default() -> None:

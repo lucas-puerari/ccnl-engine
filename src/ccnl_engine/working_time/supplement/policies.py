@@ -31,6 +31,7 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.facade import (
     HolidayWorkEvent,
     NightShiftEvent,
@@ -159,6 +160,7 @@ def resolve_supplement(event: SupplementEvent, terms: HourlyTerms) -> Supplement
 
     Returns:
         The supplement and what it is computed from.
+
     """
     feature = _FEATURES[type(event)]
     field = f"{type(event).__name__}.supplement_amount"
@@ -171,19 +173,8 @@ def resolve_supplement(event: SupplementEvent, terms: HourlyTerms) -> Supplement
     if isinstance(found, str | Unstated):
         reject_underived(field, feature, day, found)
     band, rate = found[0], _day_rate(*found, day)
-    if band.excludes_periodic_shift and isinstance(event, HolidayWorkEvent):
-        if event.in_periodic_shift is None:
-            reject_underived(
-                field,
-                feature,
-                day,
-                Unstated(
-                    "HolidayWorkEvent.in_periodic_shift",
-                    "whether the worker is a turnista is not stated",
-                ),
-            )
-        if event.in_periodic_shift:
-            rate = band.periodic_shift_rate or Decimal(0)
+    _check_max_hours(event, band, feature)
+    rate = _periodic_rate(event, band, rate, field, feature)
     if band.per_shift:
         amount, turns = shift_pay(event, band, rate, terms, (field, feature))
         return SupplementPay(amount, band, rate, turns, None)
@@ -201,6 +192,44 @@ def resolve_supplement(event: SupplementEvent, terms: HourlyTerms) -> Supplement
         hours,
         base,
     )
+
+
+def _check_max_hours(
+    event: SupplementEvent, band: SupplementBand, feature: str
+) -> None:
+    if band.max_hours is None or event.hours is None or event.hours <= band.max_hours:
+        return
+    msg = f"{event.hours} ordinary hours exceed the band limit of {band.max_hours}"
+    raise InvalidInputError(
+        msg,
+        field=f"{type(event).__name__}.hours",
+        feature=feature,
+        remediation=(
+            "State eligible ordinary hours and excess hours as separate events."
+        ),
+    )
+
+
+def _periodic_rate(
+    event: SupplementEvent,
+    band: SupplementBand,
+    rate: Decimal,
+    field: str,
+    feature: str,
+) -> Decimal:
+    if not band.excludes_periodic_shift or not isinstance(event, HolidayWorkEvent):
+        return rate
+    if event.in_periodic_shift is None:
+        reject_underived(
+            field,
+            feature,
+            event.event_date,
+            Unstated(
+                "HolidayWorkEvent.in_periodic_shift",
+                "whether the worker is a turnista is not stated",
+            ),
+        )
+    return (band.periodic_shift_rate or Decimal(0)) if event.in_periodic_shift else rate
 
 
 def supplement_decision(

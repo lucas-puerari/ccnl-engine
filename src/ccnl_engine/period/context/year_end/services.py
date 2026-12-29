@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from ccnl_engine.period.context.agreement.services import RunContract
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["bank_pay_change"]
+__all__ = ["bank_pay_change", "year_end_pay_change"]
 
 
 def _monthly(ctx: RunContext, contract: RunContract) -> Decimal:
@@ -26,6 +26,18 @@ def _monthly(ctx: RunContext, contract: RunContract) -> Decimal:
     """
     chain, _ = base_chain(ctx.request, contract, ctx.worker_category)
     return chain.base + chain.seniority + indemnity_allowances(chain)
+
+
+def year_end_pay_change(ctx: RunContext, year: int) -> Decimal:
+    """Return the December pay difference for a carried balance of ``year``.
+
+    Returns:
+        The change in contractual pay and seniority from that December to
+        the run, retaining the employee's currently stated individual facts.
+    """
+    contract = ctx.contract
+    then = replace(contract.tctx, competence=date(year, 12, 31))
+    return _monthly(ctx, replace(contract, tctx=then)) - _monthly(ctx, contract)
 
 
 def bank_pay_change(ctx: RunContext) -> Decimal:
@@ -53,5 +65,4 @@ def bank_pay_change(ctx: RunContext) -> Decimal:
     )
     if bank is None or not bank.year_end_pay or not carried:
         return Decimal(0)
-    then = replace(contract.tctx, competence=date(year - 1, 12, 31))
-    return _monthly(ctx, replace(contract, tctx=then)) - _monthly(ctx, contract)
+    return year_end_pay_change(ctx, year - 1)

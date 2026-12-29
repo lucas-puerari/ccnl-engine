@@ -152,6 +152,17 @@
     },
     {
       "id": "base_salary",
+      "variant": "stone_early_tranches",
+      "clause": "Nuovo art. 44, imprese artigiane lapidei, seconda tranche",
+      "text": 2,
+      "page": 5,
+      "quote": "Retribuzione Seconda tranche di |Retribuzione\n\nLivello Tabellare al incremento dal tabellare dal\n31/12/2024 01/01/2025 01/01/2025\n\n1 2210,41 67,86 2278,27",
+      "requirement_ids": [
+        "base_salary_stone_early_tranches"
+      ]
+    },
+    {
+      "id": "base_salary",
       "variant": "stone_level_five_2026",
       "clause": "Art. 44, terza e quarta tranche lapidei",
       "text": 2,
@@ -174,6 +185,17 @@
     },
     {
       "id": "base_salary",
+      "variant": "stone_pmi_early_tranches",
+      "clause": "Nuovo art. 44, PMI lapidei, seconda tranche",
+      "text": 2,
+      "page": 10,
+      "quote": "Retribuzione Seconda tranche di |Retribuzione\n\nLivello Tabellare al incremento dal tabellare dal\n31/12/2024 01/01/2025 01/01/2025\n\n1 2225,34 67,86 2293,20",
+      "requirement_ids": [
+        "base_salary_stone_pmi_2024_2025"
+      ]
+    },
+    {
+      "id": "base_salary",
       "variant": "stone_pmi_2026",
       "clause": "Art. 44, PMI lapidei",
       "text": 2,
@@ -181,6 +203,17 @@
       "quote": "5 1689,71 40 1729,71",
       "requirement_ids": [
         "base_salary_stone_pmi_2026"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "wood_artisan_second_tranche_2025",
+      "clause": "Nuovo art. 44, artigiane legno",
+      "text": 2,
+      "page": 3,
+      "quote": "D 1549,71 50 1599,71",
+      "requirement_ids": [
+        "base_salary_wood_artisan_second_tranche_2025"
       ]
     },
     {
@@ -214,6 +247,17 @@
       "quote": "A 2028,59 50,72 2079,31",
       "requirement_ids": [
         "base_salary_wood_other_levels_2026"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "wood_pmi_early_tranches",
+      "clause": "Nuovo art. 44, PMI legno, seconda tranche",
+      "text": 2,
+      "page": 8,
+      "quote": "Retribuzione Seconda tranche di |Retribuzione\n\nLivello Tabellare al incremento dal tabellare dal\n31/12/2024 01/01/2025 01/01/2025\n\nAS 2123,33 68,02 2191,35",
+      "requirement_ids": [
+        "base_salary_wood_pmi_2024_2025"
       ]
     },
     {
@@ -255,7 +299,7 @@
       "clause": "Art. 17 comma 4",
       "text": 0,
       "page": 17,
-      "quote": "le imprese non aderenti alla bilateralità e che non versano il relativo contributo dovranno erogare a ciascun lavoratore un importo forfetario pari a € 25 lordi mensili per tredici mensilità.",
+      "quote": "Tale importo, non è assorbibile e rappresenta un elemento aggiuntivo della retribuzione (E.A.R.) che incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, escluso il TFR.",
       "requirement_ids": [
         "bilateral_alternative_full_time"
       ]
@@ -269,6 +313,17 @@
       "quote": "In caso di lavoratori assunti con contratto part-time, tale importo è corrisposto proporzionalmente all’orario di lavoro e, in tal caso, il frazionamento si ottiene utilizzando il divisore previsto dal CCNL.",
       "requirement_ids": [
         "bilateral_alternative_part_time"
+      ]
+    },
+    {
+      "id": "bilateral_direct_welfare",
+      "variant": "employer_stated_benefit",
+      "clause": "Art. 17 comma 2",
+      "text": 6,
+      "page": 21,
+      "quote": "le prestazioni presenti nei sistemi di bilateralità nazionale e regionale rappresentano un diritto contrattuale di ogni singolo lavoratore il quale matura, esclusivamente nei confronti delle imprese non aderenti e non versanti al sistema bilaterale, il diritto alla erogazione diretta da parte dell'impresa datrice di lavoro di prestazioni equivalenti a quelle erogate dagli Enti bilaterali nazionale, regionali e delle province autonome di Trento e Bolzano;",
+      "requirement_ids": [
+        "bilateral_direct_welfare"
       ]
     },
     {
@@ -316,6 +371,17 @@
       ]
     },
     {
+      "id": "entry_pay",
+      "variant": "wood_f_language_certificate_2018",
+      "clause": "Art. 24 categoria F",
+      "text": 6,
+      "page": 19,
+      "quote": "laddove i 6 mesi siano già trascorsi alla data della consegna dell'attestato di cui prima il passaggio automatico nella categoria \"E\" avverrà con decorrenza dal mese successivo a quello in cui è avvenuta la consegna della copia dell'attestato. Lo stesso trattamento si applica ai lavoratori italiani che imparino, con le stesse modalità di cui sopra, una lingua straniera.",
+      "requirement_ids": [
+        "entry_pay_wood_f_language_certificate_2018"
+      ]
+    },
+    {
       "id": "flexibility",
       "variant": "stone_88_hours",
       "clause": "Art. 30 bis",
@@ -328,13 +394,13 @@
     },
     {
       "id": "flexibility",
-      "variant": "wood_61_to_96_hours",
+      "variant": "wood_81_to_104_hours",
       "clause": "Art. 30",
-      "text": 0,
-      "page": 33,
-      "quote": "per le ore di flessibilità eccedenti le sessanta e fino al massimo delle novantasei ore, verrà riconosciuta una maggiorazione del 15%.",
+      "text": 6,
+      "page": 11,
+      "quote": "per le ore di flessibilità eccedenti le novantasei e fino ad un massimo di centoquattro, verrà riconosciuta una maggiorazione del 18%. Tale maggiorazione non è cumulabile con quanto previsto all'art.27",
       "requirement_ids": [
-        "flexibility_wood_61_to_96_hours"
+        "flexibility_wood_81_to_104_hours"
       ]
     },
     {
@@ -368,6 +434,17 @@
       "quote": "Con pari decorrenza è attivato un contributo a carico dell’azienda pari a 10,42 euro mensili per 12 mensilità.",
       "requirement_ids": [
         "health_fund_sanarti_employer"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "sanarti_initial_term_eligibility",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 18,
+      "quote": "A partire dal 1° marzo 2014 sono iscritti al Fondo anche i lavoratori a tempo determinato il cui rapporto ha una durata iniziale almeno pari a 12 mesi. Le iscrizioni non sono dovute nei casi di contratti a termine instaurati per durate inferiori, e successivamente prorogati o rinnovati fino a superare la soglia dei 12 mesi.",
+      "requirement_ids": [
+        "health_fund_sanarti_initial_term_eligibility"
       ]
     },
     {
@@ -412,6 +489,17 @@
       "quote": "Nel periodo di congedo di maternità (cinque mesi) alla lavoratrice sarà corrisposta una integrazione del trattamento corrisposto dall'Istituto assicuratore fino a garantire il 100% della retribuzione di fatto netta.",
       "requirement_ids": [
         "maternity_supplement_100_net"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "seniority_accrual_2024",
+      "clause": "Art. 51, added paragraph",
+      "text": 1,
+      "page": 4,
+      "quote": "I periodi di congedo di cui al presente articolo sono utili agli effetti dell’anzianità di servizio utile ai fini dell’applicazione degli istituti contrattuali disciplinati dal presente CCNL.",
+      "requirement_ids": [
+        "maternity_seniority_accrual_2024"
       ]
     },
     {
@@ -684,9 +772,20 @@
       "clause": "Art. 49, comporto grave infermità",
       "text": 0,
       "page": 50,
-      "quote": "I lavoratori affetti da patologie oncologiche certificate da parte delle strutture ospedaliere e/o delle AA.SS.LL. hanno diritto ad un prolungamento del periodo di comporto per ulteriori 12 mesi in un periodo di 24 mesi consecutivi.",
+      "quote": "I lavoratori affetti da patologie oncologiche certificate da parte delle strutture ospedaliere e/o delle AA.SS.LL. hanno diritto ad un prolungamento del periodo di comporto per ulteriori 12 mesi in un periodo di 24 mesi consecutivi. Per questi lavoratori l'indennità sostitutiva della retribuzione netta di fatto prevista dal presente articolo per un periodo massimo di 90 giorni, nei casi di malattia superiore a 180 giorni, è elevata al 50%.",
       "requirement_ids": [
         "sickness_serious_illness"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "stone_comporto_exit",
+      "clause": "Art. 49, lapidei",
+      "text": 0,
+      "page": 48,
+      "quote": "Superati i termini massimi sopra indicati qualora il lavoratore non possa riprendere il lavoro per il perdurare della malattia o suoi postumi, il datore di lavoro potrà risolvere il rapporto di lavoro corrispondendo al lavoratore la liquidazione del trattamento di fine rapporto e della indennità di preavviso.",
+      "requirement_ids": [
+        "sickness_stone_comporto_exit"
       ]
     },
     {
@@ -709,6 +808,17 @@
       "quote": "- il 100% della retribuzione netta per i primi 3 giorni in caso di malattia superiore a 6 giorni;",
       "requirement_ids": [
         "sickness_stone_operai"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "wood_comporto_exit",
+      "clause": "Art. 49, legno",
+      "text": 0,
+      "page": 47,
+      "quote": "Superati i termini massimi sopra indicati qualora il lavoratore non possa riprendere il lavoro per il perdurare della malattia o suoi postumi, il datore di lavoro potrà risolvere il rapporto di lavoro corrispondendo al lavoratore la liquidazione del trattamento di fine rapporto e della indennità di preavviso.",
+      "requirement_ids": [
+        "sickness_wood_comporto_exit"
       ]
     },
     {
@@ -812,6 +922,17 @@
     },
     {
       "id": "termination_notice",
+      "variant": "stone_just_cause",
+      "clause": "Art. 98(1)",
+      "text": 0,
+      "page": 73,
+      "quote": "Il licenziamento con immediata risoluzione del rapporto di lavoro può essere inflitto, con la perdita dell'indennità di preavviso",
+      "requirement_ids": [
+        "termination_notice_stone_just_cause"
+      ]
+    },
+    {
+      "id": "termination_notice",
       "variant": "wood_impiegati",
       "clause": "Art. 86",
       "text": 0,
@@ -819,6 +940,28 @@
       "quote": "Fino a 5 anni          1 mese e mezzo          1 mese",
       "requirement_ids": [
         "termination_notice_wood_impiegati"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "wood_manual_just_cause",
+      "clause": "Art. 90(1)",
+      "text": 0,
+      "page": 70,
+      "quote": "Il licenziamento con immediata risoluzione del rapporto di lavoro può essere inflitto, con la perdita dell'indennità di preavviso",
+      "requirement_ids": [
+        "termination_notice_wood_manual_just_cause"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "wood_office_recipient_waiver",
+      "clause": "Art. 86(3)",
+      "text": 0,
+      "page": 69,
+      "quote": "E' in facoltà della parte che riceve la disdetta ai sensi del 1° comma di troncare il rapporto, sia all'inizio o sia nel corso del preavviso senza che da ciò derivi alcun obbligo di indennizzo per il periodo di preavviso non compiuto.",
+      "requirement_ids": [
+        "termination_notice_wood_office_recipient_waiver"
       ]
     },
     {
@@ -856,6 +999,28 @@
     },
     {
       "id": "termination_tfr",
+      "variant": "wood_office_earned_pay",
+      "clause": "Art. 87(3)-(4)",
+      "text": 0,
+      "page": 69,
+      "quote": "Le provvigioni saranno computate sugli affari andati a buon fine, conclusi prima della risoluzione del rapporto, anche se debbano avere esecuzione posteriormente. 1 premi di produzione si intendono riferiti alla produzione già effettuata e le compartecipazioni agli utili a quelli degli esercizi già chiusi al momento della risoluzione del rapporto.",
+      "requirement_ids": [
+        "termination_tfr_wood_office_earned_pay"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "wood_office_paid_notice",
+      "clause": "Art. 86(6)",
+      "text": 0,
+      "page": 69,
+      "quote": "Il periodo di preavviso se sostituito dalla corrispondente indennità, non è comp tabile nell'anzianità agli effetti del trattamento di fine rapporto.",
+      "requirement_ids": [
+        "termination_tfr_wood_office_paid_notice"
+      ]
+    },
+    {
+      "id": "termination_tfr",
       "variant": "wood_operai",
       "clause": "Art. 92",
       "text": 0,
@@ -863,6 +1028,17 @@
       "quote": "La quota annua, ottenuta dividendo per 13,5 gli elementi retributivi a carattere continuativo corrisposti nell'anno al lavoratore, sarà computata sulla base dei trentesimi indicati nella seguente tabella.",
       "requirement_ids": [
         "termination_tfr_wood_operai"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "stone_paid_notice",
+      "clause": "Art. 99, TFR",
+      "text": 1,
+      "page": 6,
+      "quote": "Il periodo di preavviso, se sostituito dalla corrispondente indennità, non è computabile nell'anzianità agli effetti del trattamento di fine rapporto.",
+      "requirement_ids": [
+        "termination_tfr_stone_paid_notice"
       ]
     },
     {
@@ -970,7 +1146,7 @@
       "clause": "Nuovo articolo, congedi donne vittime di violenza",
       "text": 1,
       "page": 3,
-      "quote": "Durante questi 2 mesi la lavoratrice ha diritto ad una indennità erogata dall'azienda, pari al 30% della retribuzione tabellare.",
+      "quote": "L'indennità di cui al periodo precedente non ha effetti sugli istituti indiretti e differiti.",
       "requirement_ids": [
         "violence_leave_additional_two_months"
       ]
@@ -1355,7 +1531,7 @@
       "clause": "Art. 44",
       "text": 7,
       "page": 7,
-      "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150 euro.",
+      "quote": "L'importo “una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di luglio 2022, la seconda con la retribuzione del mese di ottobre 2022. Agli apprendisti in forza alla data di sottoscrizione del presente accordo sarà erogato a titolo di \"una tantum\" l'importo di cui sopra nella misura del 70% con le medesime decorrenze sopra stabilite. L'importo di \"una tantum\" sarà inoltre ridotto proporzionalmente per | casi di servizio militare, assenza facoltativa \"post-partum\", part-time, sospensioni per mancanza dilavoro concordate. L'una tantum è esclusa dalla base di calcolo del t.f.r. Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza. L'importo di una tantum verrà riconosciuto al lavoratore anche in caso di dimissioni o licenziamento.",
       "requirement_ids": [
         "una_tantum_2022"
       ]
@@ -1366,9 +1542,42 @@
       "clause": "Nuovo art. 44",
       "text": 1,
       "page": 7,
-      "quote": "interessato, pari a 130 euro.",
+      "quote": "L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024. Agli apprendisti in forza alla data di sottoscrizione del presente accordo sarà erogato a titolo di \"una tantum\" l'importo di cui sopra nella misura del 70% con le medesime decorrenze sopra stabilite. L'importo di \"una tantum\" sarà inoltre ridotto proporzionalmente per i casi di servizio militare, part-time, sospensioni per mancanza di lavoro concordate.",
       "requirement_ids": [
         "una_tantum_2024"
+      ]
+    },
+    {
+      "id": "una_tantum",
+      "variant": "year_2024_tfr_exclusion",
+      "clause": "Nuovo art. 44",
+      "text": 2,
+      "page": 2,
+      "quote": "L'una tantum\" è esclusa dalla base di calcolo del thin.",
+      "requirement_ids": [
+        "una_tantum_2024_tfr_exclusion"
+      ]
+    },
+    {
+      "id": "una_tantum",
+      "variant": "year_2024_advance",
+      "clause": "Nuovo art. 44",
+      "text": 2,
+      "page": 2,
+      "quote": "Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza. In considerazione di quanto sopra tali importi cessano di essere corrisposti con la retribuzione relativa al mese marzo 2024.",
+      "requirement_ids": [
+        "una_tantum_2024_advance"
+      ]
+    },
+    {
+      "id": "una_tantum",
+      "variant": "year_2024_exit",
+      "clause": "Nuovo art. 44",
+      "text": 2,
+      "page": 2,
+      "quote": "L'importo di una tantum verrà riconosciuto al lavoratore anche în caso di dimissioni o licenziamento.",
+      "requirement_ids": [
+        "una_tantum_2024_exit"
       ]
     },
     {
@@ -1476,7 +1685,7 @@
       "clause": "Art. 56(5)",
       "text": 6,
       "page": 5,
-      "quote": "Il periodo di apprendistato professionalizzante iniziato presso altri datori di lavoro deve essere computato per intero nella nuova azienda, sempre che riguardi le stesse mansioni e l'interruzione tra i due periodi non sia superiore ai 12 mesi.",
+      "quote": "La retribuzione iniziale dell'apprendista che abbia già prestato altri periodi di tirocinio presso altre imprese è quella relativa al semestre nel quale il precedente periodo è stato interrotto.",
       "requirement_ids": [
         "prior_service_2018"
       ]
@@ -1515,6 +1724,17 @@
       ]
     },
     {
+      "id": "reinsertion_other_pay",
+      "variant": "attested_reinsertion",
+      "clause": "New reinsertion article",
+      "text": 6,
+      "page": 20,
+      "quote": "L'applicazione dello specifico trattamento economico e normativo di cui al precedente comma, non può comportare l'esclusione dei lavoratori dall’utilizzazione dei servizi aziendali, quali mensa e trasporti, ovvero dal godimento delle relative indennità sostitutive eventualmente corrisposte al personale con rapporto di lavoro subordinato, nonché di tutte le maggiorazioni connesse alle specifiche caratteristiche dell'effettiva prestazione lavorativa previste dal presente contratto collettivo (lavoro straordinario, notturno, festivo, ecc.).",
+      "requirement_ids": [
+        "reinsertion_other_pay_2018"
+      ]
+    },
+    {
       "id": "reinsertion_sickness",
       "variant": "year_70_days_2018",
       "clause": "New reinsertion article",
@@ -1523,6 +1743,545 @@
       "quote": "E’ previsto per il lavoratore assunto con tale contratto un periodo di conservazione del posto di lavoro pari\na giorni 70, da computarsi per sommatoria nel caso di più periodi di malattia. Nell'ambito di detto periodo\nl'azienda erogherà un trattamento economico eguale a quello spettante per i dipendenti di eguale qualifica\n(operai e impiegati).",
       "requirement_ids": [
         "reinsertion_sickness_70_days_2018"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "administrative_office",
+      "clause": "Art. 56(6)",
+      "text": 6,
+      "page": 5,
+      "quote": "Per gli impiegati amministrativi la durata del periodo di apprendistato è fissata in 3 anni.",
+      "requirement_ids": [
+        "apprenticeship_office_duration_2018"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "group_maximum",
+      "clause": "Art. 56(6)",
+      "text": 6,
+      "page": 5,
+      "quote": "La durata massima del contratto professionalizzante è fissata sulla base delle seguenti misure in relazione al settore e alla qualificazione da raggiungere: durata: 5 anni; durata: 2 anni e 6 mesi.",
+      "requirement_ids": [
+        "apprenticeship_group_duration_2018"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "net_ceiling",
+      "clause": "Art. 56(8)",
+      "text": 6,
+      "page": 6,
+      "quote": "La retribuzione dell'apprendista non potrà superare — per effetto delle minori trattenute contributive - là retribuzione netta del lavoratore non apprendista di analogo livello; la stessa regola si applica al lavoratore ex apprendista che continui a godere del più favorevole regime contributivo per il periodo successivo qualificazione.",
+      "requirement_ids": [
+        "apprenticeship_net_ceiling_2018"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "pmi_maximum",
+      "clause": "Art. 56(6)",
+      "text": 6,
+      "page": 5,
+      "quote": "Per le piccole e medie imprese la durata massima dell’apprendistato è ridotta a 3 anni a tutti gli effetti contrattuali, ivi compresi quelli retributivi.",
+      "requirement_ids": [
+        "apprenticeship_pmi_duration_2018"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "prior_qualification_maximum",
+      "clause": "Art. 56(8)",
+      "text": 6,
+      "page": 7,
+      "quote": "Resta inteso che qualora la durata dell’apprendistato per la qualifica o il diploma professionale sia pari alla durata del contratto di apprendistato professionalizzante, l'apprendista dovrà comunque svolgere ulteriore periodo di apprendistato professionalizzante. In questo caso la durata massima è di 1 anno.",
+      "requirement_ids": [
+        "apprenticeship_extra_year_2018"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "relevant_title",
+      "clause": "Art. 56(6)",
+      "text": 6,
+      "page": 5,
+      "quote": "Agli apprendisti in possesso di titolo di studio post-obbligo, o di attestato di qualifica professionale, attinenti le mansioni per le quali viene assunto con contratto di apprendistato, la durata è ridotta di sei mesi.",
+      "requirement_ids": [
+        "apprenticeship_qualification_reduction_2018"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "qualification_progression_2018",
+      "clause": "Art. 56(8)",
+      "text": 6,
+      "page": 7,
+      "quote": "Il periodo di apprendistato per la qualifica o il diploma professionale è ritenuto utile ai fini délla determinazione della progressione retributiva dell’apprendista.",
+      "requirement_ids": [
+        "apprenticeship_qualification_progression_2018"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "apprentice_partial_2018",
+      "clause": "Art. 56(15)",
+      "text": 6,
+      "page": 9,
+      "quote": "Nel caso di inizio o cessazione del rapporto di lavoro durante il corso dell'anno, l'apprendista ha diritto a tanti dodicesimi della gratifica natalizia per quanti mesi di servizio prestati presso l'impresa.",
+      "requirement_ids": [
+        "thirteenth_month_apprentice_partial_2018"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "apprentice_2018",
+      "clause": "Art. 56(16)",
+      "text": 6,
+      "page": 9,
+      "quote": "Durante il periodo di preavviso continua a trovare applicazione la disciplina del contratto di apprendistato; in caso di malattia insorta durante il periodo di preavviso, il rapporto prosegue fino al termine del preavviso stesso.",
+      "requirement_ids": [
+        "termination_notice_apprentice_2018"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "stone_office_start",
+      "clause": "Art. 99, impiegati",
+      "text": 1,
+      "page": 6,
+      "quote": "Per gli impiegati i termini di disdetta decorrono dalla metà o dalla fine di ciascun mese.",
+      "requirement_ids": [
+        "termination_notice_stone_office_start"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "confirmed_apprentice_service_2018",
+      "clause": "Art. 56(20)",
+      "text": 6,
+      "page": 10,
+      "quote": "Al lavoratore che venga confermato in servizio, il periodo di apprendistato verrà computato nell'anzianità di servizio, oltre che ai fini degli istituti previsti dalla legge, anche da quelli introdotti e disciplinati dal presente c.c.n.l., ad esclusione degli aumenti periodici di anzianità.",
+      "requirement_ids": [
+        "seniority_confirmed_apprentice_service_2018"
+      ]
+    },
+    {
+      "id": "flexibility",
+      "variant": "wood_constant_base_2018",
+      "clause": "Art. 30",
+      "text": 6,
+      "page": 11,
+      "quote": "| lavoratori interessati percepiranno la retribuzione relativa all'orario contrattuale settimanale sia nei periodi di superamento che in quelli di corrispondente riduzione dell'orario contrattuale.",
+      "requirement_ids": [
+        "flexibility_wood_constant_base_2018"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "stone_weekday_holiday_threshold",
+      "clause": "Art. 27 bis",
+      "text": 0,
+      "page": 31,
+      "quote": "Le ore non lavorate in dipendenza di festività nazionali e infrasettimanali, cadenti in giorno lavorativo, saranno computate al fine del raggiungimento dell'orario di lavoro contrattuale.",
+      "requirement_ids": [
+        "overtime_stone_weekday_holiday_threshold"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "wood_combined",
+      "clause": "Art. 29",
+      "text": 0,
+      "page": 32,
+      "quote": "- lavoro straordinario notturno 50%; - lavoro straordinario festivo 50%; - lavoro straordinario festivo notturno 60%.",
+      "requirement_ids": [
+        "overtime_wood_combined"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "stone_rol_january_settlement",
+      "clause": "Art. 27 bis",
+      "text": 0,
+      "page": 31,
+      "quote": "Tali permessi dovranno essere utilizzati nel corso dell'anno. La parte eventualmente non utilizzata sarà direttamente retribuita al lavoratore entro il 31 gennaio dell'anno successivo.",
+      "requirement_ids": [
+        "paid_leave_stone_rol_january_settlement"
+      ]
+    },
+    {
+      "id": "probation_exit",
+      "variant": "legno_impiegato_early_service",
+      "clause": "Art. 25",
+      "text": 0,
+      "page": 30,
+      "quote": "Per quanto concerne il compenso afferente al periodo di prova interrotto o non seguito da conferma, l'azienda è tenuta a retribuire il solo periodo di servizio prestato qualora la risoluzione sia avvenuta per dimissioni o qualora essa sia avvenuta per licenziamento durante i primi due mesi nel caso dell'impiegato di Gruppo A o durante il primo mese nel caso dell'impiegato di Gruppo B o C.",
+      "requirement_ids": [
+        "probation_exit_legno_impiegato_early_service"
+      ]
+    },
+    {
+      "id": "flexibility",
+      "variant": "stone_constant_base",
+      "clause": "Art. 30 bis",
+      "text": 0,
+      "page": 33,
+      "quote": "I lavoratori interessati percepiranno la retribuzione relativa all'orario contrattuale settimanale sia nei periodi di superamento che in quelli di corrispondente riduzione dell'orario contrattuale.",
+      "requirement_ids": [
+        "flexibility_stone_constant_base"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "stone_combined",
+      "clause": "Art. 29 bis",
+      "text": 0,
+      "page": 32,
+      "quote": "Per il lavoro straordinario, notturno e festivo sono corrisposte le seguenti maggiorazioni percentuali da calcolarsi sulla retribuzione oraria normale di fatto: - lavoro straordinario: 28% - lavoro notturno in turni avvicendati: 18% - lavoro notturno non compreso in turni avvicendati: 50% - lavoro festivo: 50% - lavoro festivo con riposo compensativo: 12% - lavoro straordinario festivo: 50% - lavoro straordinario notturno: 50% - lavoro straordinario effettuato nel sesto giorno: prime due ore : 28% ore successive: 50%.",
+      "requirement_ids": [
+        "overtime_stone_combined"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "stone_daily_six_day_threshold",
+      "clause": "Art. 29 bis",
+      "text": 0,
+      "page": 32,
+      "quote": "E' considerato straordinario, ai soli fini contrattuali, il lavoro eseguito oltre le 8 ore giornaliere (6 ore e 40 minuti se il lavoro è svolto nell'arco di 6 giorni nella settimana) o le 40 ore settimanali.",
+      "requirement_ids": [
+        "overtime_stone_daily_six_day_threshold"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "stone_premiums_non_cumulative",
+      "clause": "Art. 29 bis",
+      "text": 0,
+      "page": 32,
+      "quote": "Le percentuali di cui sopra non sono cumulabili, intendendosi che la maggiore assorbe la minore.",
+      "requirement_ids": [
+        "overtime_stone_premiums_non_cumulative"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "factual_pay",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 37,
+      "quote": "Le ferie sono retribuite con la retribuzione di fatto.",
+      "requirement_ids": [
+        "annual_leave_factual_pay"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "eight_hour_day",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 37,
+      "quote": "Le singole giornate di ferie si intendono ragguagliate ad otto ore e la retribuzione relativa sarà possibilmente corrisposta all'inizio del godimento delle ferie stesse, assicurando comunque al lavoratore un congruo acconto.",
+      "requirement_ids": [
+        "annual_leave_eight_hour_day"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "stone_frozen_1995",
+      "clause": "Art. 45 bis",
+      "text": 0,
+      "page": 44,
+      "quote": "Ai lavoratori che al 1° ottobre 1995 avessero maturato, in seguito all'applicazione di qualsiasi normativa, importi a titolo di aumenti periodici di anzianità, tali cifre verranno congelate \"ad personam\" e concorreranno al raggiungimento dell'importo massimo previsto dal c.c.n.l. per il livello nel quale sono inquadrati.",
+      "requirement_ids": [
+        "seniority_stone_frozen_1995"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "stone_promotion_reprice",
+      "clause": "Art. 45 bis",
+      "text": 0,
+      "page": 44,
+      "quote": "In caso di passaggio del lavoratore a categoria superiore il valore degli scatti maturati sarà rivalutato secondo la cifra indicata in tabella e corrispondente al nuovo livello.",
+      "requirement_ids": [
+        "seniority_stone_promotion_reprice"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "wood_f_excluded",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 42,
+      "quote": "Per quanto riguarda la categoria F non sono previsti scatti in quanto la stessa è transitoria.",
+      "requirement_ids": [
+        "seniority_wood_f_excluded"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "wood_next_month",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 42,
+      "quote": "Gli aumenti periodici decorreranno dal primo mese immediatamente successivo a quello in cui si compie il biennio di anzianità.",
+      "requirement_ids": [
+        "seniority_wood_next_month"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "wood_office_1980",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 43,
+      "quote": "Gli impiegati in forza al 31 agosto 1980 manterranno in cifra gli importi degli aumenti periodici di anzianità già maturati alla stessa data ed avranno diritto alia maturazione dei rimanenti aumenti periodici biennali d'anzianità secondo gli importi previsti dalla nuova disciplina, fino ad un massimo complessivo di 12.",
+      "requirement_ids": [
+        "seniority_wood_office_1980"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "wood_operaio_office",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 44,
+      "quote": "Nel caso di passaggio di qualifica da operaio ad impiegato il numero degli aumenti periodici di anzianità maturabili è di 5.",
+      "requirement_ids": [
+        "seniority_wood_operaio_office"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "wood_justified_absences",
+      "clause": "Art. 47",
+      "text": 0,
+      "page": 45,
+      "quote": "Agli effetti della liquidazione della gratifica natalizia verranno computate le sospensioni delle prestazioni di lavoro dovute a congedo matrimoniale, assenze giustificate, nonché dovute a malattia, infortunio, nell'ambito dei periodi previsti di conservazione del posto, i periodi di assenza per gravidanza e puerperio, ad integrazione delle quote erogate dagli Istituti preposti.",
+      "requirement_ids": [
+        "thirteenth_month_wood_justified_absences"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "wood_partial_year",
+      "clause": "Art. 47",
+      "text": 0,
+      "page": 45,
+      "quote": "Nel caso di inizio o di cessazione del rapporto di lavoro durante il corso dell'anno, il lavoratore non in prova ha diritto a tanti dodicesimi dell'ammontare della 13% mensilità quanti sono i mesi di servizio prestati presso l'azienda.",
+      "requirement_ids": [
+        "thirteenth_month_wood_partial_year"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "stone_justified_absences",
+      "clause": "Art. 47 bis",
+      "text": 0,
+      "page": 45,
+      "quote": "Agli effetti della liquidazione della gratifica natalizia verranno computate le sospensioni delle prestazioni di lavoro dovute a congedo matrimoniale, assenze giustificate, nonché dovute a malattia, infortunio, nell'ambito dei previsti periodi di assenza, per gravidanza e puerperio, in applicazione delle specifiche disposizioni di legge, ad integrazione delle quote erogate dagli Istituti preposti.",
+      "requirement_ids": [
+        "thirteenth_month_stone_justified_absences"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "stone_partial_year",
+      "clause": "Art. 47 bis",
+      "text": 0,
+      "page": 45,
+      "quote": "Nel caso di inizio 0 di cessazione del rapporto di lavoro durante il corso dell'anno, il lavoratore non in prova ha diritto a tanti dodicesimi dell'ammontare della tredicesima mensilità quanti sono i mesi di servizio prestati presso l'azienda.",
+      "requirement_ids": [
+        "thirteenth_month_stone_partial_year"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "stone_offshift_journey",
+      "clause": "Art. 48 bis",
+      "text": 0,
+      "page": 46,
+      "quote": "Le ore di viaggio effettuate per motivi di lavoro al di fuori del normale orario di stabilimento vengono retribuite nella misura del 100% della paga globale di fatto.",
+      "requirement_ids": [
+        "travel_allowance_stone_offshift_journey"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "wood_day_journey",
+      "clause": "Art. 48 A",
+      "text": 0,
+      "page": 46,
+      "quote": "una indennità pari al 100% della retribuzione normale (minimo tabellare più contingenza, più eventuale terzo elemento) per le ore di viaggio effettivamente compiute dal lavoratore per recarsi sul luogo del lavoro, detratto il tempo che sarebbe stato necessario per accedere allo stabilimento, analogo trattamento sarà riservato al lavoratore per il tempo impiegato nel viaggio di ritorno alla sua abitazione;",
+      "requirement_ids": [
+        "travel_allowance_wood_day_journey"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "wood_home_visit",
+      "clause": "Art. 48 B",
+      "text": 0,
+      "page": 46,
+      "quote": "Quando la permanenza in trasferta del lavoratore avrà durata superiore a tre mesi, il lavoratore trascorsi i tre mesi, potrà richiedere un permesso retribuito di tre giorni con il rimborso delle relative spese di trasporto.",
+      "requirement_ids": [
+        "travel_allowance_wood_home_visit"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "first_year_twelfths",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 37,
+      "quote": "Al lavoratore che all'epoca delle ferie non ha maturato il diritto all'intero periodo di ferie per non avere ancora un'anzianità di servizio di almeno dodici mesi consecutivi presso l'impresa, spetterà un dodicesimo di ferie per ogni mese di servizio prestato.",
+      "requirement_ids": [
+        "annual_leave_first_year"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "base_and_normal",
+      "clause": "Art. 43",
+      "text": 0,
+      "page": 38,
+      "quote": "per retribuzione base si intende il minimo tabellare più la contingenza e per retribuzione normale si intende la retribuzione globale di fatto.",
+      "requirement_ids": [
+        "base_salary_wood_definitions"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "discontinuous_50_or_resident_60_hour_week",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 36,
+      "quote": "Le ore di lavoro prestate oltre l'orario settimanale suindicato sono considerate straordinarie e retribuite con una maggiorazione del 28% sulla retribuzione globale di fatto.",
+      "requirement_ids": [
+        "overtime_wood_discontinuous"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "home_full_tariff",
+      "clause": "Art. 56 comma 4",
+      "text": 0,
+      "page": 60,
+      "quote": "Il trattamento di cui sopra si concreterà in una tariffa di cottimo pieno costituita dai medesimi elementi che compongono ia retribuzione di fatto degli operai interni.",
+      "requirement_ids": [
+        "piecework_home_full_tariff"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "contractual_calendar",
+      "clause": "Art. 35",
+      "text": 0,
+      "page": 35,
+      "quote": "Sono considerati giorni festivi: a) le domeniche oppure i giorni di riposo compensativo; b) le due festività nazionali del 25 aprile, del 1° maggio; c) Capodanno (1° gennaio), Epifania (6 gennaio), Festa della Repubblica (2 giugno) Assunzione (15 agosto), Ognissanti (1° novembre), Immacolata Concezione (8 dicembre), Natale (25 dicembre), S. Stefano (26 dicembre), lunedì di Pasqua; d) la ricorrenza del Santo Patrono della località dove ha sede l'impresa (o un altro giorno, sostitutivo da concordare fra le parti, nel caso di coincidenza del Santo Patrono con la domenica o altro giorno festivo).",
+      "requirement_ids": [
+        "holiday_schedule_patron"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "two_day_second_day_work",
+      "clause": "Art. 48 B",
+      "text": 0,
+      "page": 46,
+      "quote": "Quando particolari condizioni ambientali caratterizzate da eccessiva distanza dai normale luogo di lavoro a quello in cui si deve svolgere l'attività lavorativa che comporta obiettivamente il protrarsi della trasferta oltre il primo giorno, la maggiorazione dovuta per il lavoro prestato nel secondo giorno è del 15%, salvo nel caso in cui la trasferta non si esaurisca nei due giorni.",
+      "requirement_ids": [
+        "travel_wood_two_day_work"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "home_worker_night_holiday",
+      "clause": "Art. 56(6)",
+      "text": 0,
+      "page": 61,
+      "quote": "I lavori consegnati al lavoratore a domicilio la sera di una vigilia e di una festività e da riconsegnarsi al mattino susseguente la festività stessa, nonché i lavori consegnati alla sera e da riconsegnarsi al mattino successivo e che impegnano l'attività del lavorante a domicilio anche nelle ore comprese fra le 22 e le 6 o in un giorno festivo, saranno retribuiti, limitatamente alle ore per cui si renda indispensabile una prestazione in periodi notturni e festivi, con le corrispondenti maggiorazioni previste per i lavoranti interni.",
+      "requirement_ids": [
+        "home_worker_night_holiday"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "manual_to_office_transfer",
+      "clause": "Art. 76(1)",
+      "text": 0,
+      "page": 66,
+      "quote": "In caso di passaggio dell'operaio alla categoria impiegatizia nella stessa azienda, l'operaio avrà diritto al trattamento che come tale gli sarebbe spettato in caso di licenziamento e si considererà assunto ex novo con la nuova qualifica.",
+      "requirement_ids": [
+        "wood_office_transfer_settlement"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "prior_manual_half",
+      "clause": "Art. 76(2)",
+      "text": 0,
+      "page": 66,
+      "quote": "Agli effetti del preavviso l'anzianità di servizio maturata come operaio sarà computata per il 50%.",
+      "requirement_ids": [
+        "wood_office_transfer_notice_seniority"
+      ]
+    },
+    {
+      "id": "personal_withholdings",
+      "variant": "unreturned_employer_property",
+      "clause": "Art. 79(5)",
+      "text": 0,
+      "page": 67,
+      "quote": "in caso di cessazione del rapporto di lavoro il lavoratore prima di lasciare il luogo di lavoro dovrà riconsegnare tutto ciò che gli era stato affidato: qualora non lo restituisse in tutto od in parte, l'azienda tratterrà l'importo corrispondente al valore degli oggetti non riconsegnati sui compensi e sulle indennità spettanti al lavoratore a qualsiasi titolo.",
+      "requirement_ids": [
+        "wood_unreturned_equipment_settlement"
+      ]
+    },
+    {
+      "id": "personal_withholdings",
+      "variant": "damage_ten_percent_normal",
+      "clause": "Art. 79(8)",
+      "text": 0,
+      "page": 67,
+      "quote": "L'importo del risarcimento, in relazione alle entità del danno arrecato, sarà ratealmente trattenuto nella misura massima del 10% della retribuzione normale per ogni periodo di paga, salvo il caso di risoluzione del rapporto nella quale ipotesi il saldo eventuale sarà ritenuto su tutti i compensi ed indennità dovute al lavoratore a qualsiasi titolo.",
+      "requirement_ids": [
+        "wood_damage_ten_percent_normal_pay"
+      ]
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "office_three_hours_normal",
+      "clause": "Art. 85(c)",
+      "text": 0,
+      "page": 68,
+      "quote": "c) multa non superiore all'importo di tre ore di retribuzione;",
+      "requirement_ids": [
+        "wood_office_fine_normal_three_hours"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "home_expenses_and_tfr",
+      "clause": "Art. 56(5)",
+      "text": 0,
+      "page": 61,
+      "quote": "Con le stesse modalità sarà corrisposta al lavoratore a domicilio in conformità con la legge, un'indennità sostitutiva della indennità di anzianità nella misura del 4% (quattro per cento) dell'ammontare complessivo della retribuzione globale complessiva. Inoltre con le stesse modalità sarà retribuita al lavoratore a domicilio una indennità a titolo di rimborso spese per uso macchine, locali ed energia pari ad un minimo del 2% (due per cento) dell'ammontare della retribuzione globale retribuita. Dal 1° gennaio 1989, in applicazione della legge 29 maggio 1982, n. 297, l'indennità sostitutiva del t.f.r. viene determinata mensilmente sull'imponibile complessivo della retribuzione percepita nella misura del 7,4%. L'importo così determinato verrà accantonato e corrisposto alla risoluzione del rapporto di lavoro con ie rivalutazioni previste dalla legge",
+      "requirement_ids": [
+        "home_worker_indemnities"
+      ]
+    },
+    {
+      "id": "overtime_recovery",
+      "variant": "wood_unpaid_rest",
+      "clause": "Art. 29, last paragraph",
+      "text": 0,
+      "page": 32,
+      "quote": "Le ore straordinarie effettuate, comprese quelle di lavoro supplementare verranno recuperate, nella misura di 1/3, con riposi compensativi di 8 ore non retribuite, computate semestralmente, con godimento nel semestre successivo.",
+      "requirement_ids": [
+        "overtime_recovery_wood_unpaid_rest"
       ]
     }
   ],
@@ -1692,8 +2451,32 @@
       "clause": "Art. 93",
       "text": 0,
       "page": 72,
-      "quote": "concessa in dotazione individuale, annualmente, dalle rispettive aziende, una tuta da lavoro.",
-      "reason": "In-kind issue of work clothing, not a payroll-computed wage or cash allowance."
+      "quote": "A tutti i lavoratori, salvo quelli che usufruiscono di calzature concesse individualmente e annualmente dall'azienda a qualsiasi titolo, sarà annualmente somministrato gratuitamente un paio di scarpe da lavoro. | lavoratori sono tenuti a presentarsi al lavoro provvisti delle calzature. Inoltre a tutti i lavoratori, salvo quelli che già usufruiscono di analoga concessione aziendale, verrà concessa in dotazione individuale, annualmente, dalle rispettive aziende, una tuta da lavoro. Il presente articolo non trova applicazione nei confronti del personale che svolge normalmente lavoro di ufficio.",
+      "reason": "Employer supplies shoes and overalls annually in kind, except where equivalent equipment is already supplied; office staff are exempt. The employer's procurement expense is not a payslip cash allowance."
+    },
+    {
+      "institute": "wood_office_1982_seniority",
+      "clause": "Art. 87(5)",
+      "text": 0,
+      "page": 69,
+      "quote": "L'indennità di anzianità al 31 maggio 1982 sarà calcolata sulla retribuzione di fatto con l'esclusione della contingenza maturata dal 1° febbraio 1977.",
+      "reason": "Closed pre-June 1982 accrual, not a formula for a current payroll period; any surviving historic balance is supplied by the employer."
+    },
+    {
+      "institute": "wood_office_tfr_month_fraction",
+      "clause": "Art. 87(6)",
+      "text": 0,
+      "page": 69,
+      "quote": "Le frazioni di anno verranno conteggiate per dodicesimi, la frazione di mese pari o superiore ai 15 giorni sarà considerata mese intero.",
+      "reason": "The fifteen-day monthly service threshold and twelfths restate the mandatory post-1982 TFR rule of Civil Code art. 2120, not a distinct contractual payroll amount."
+    },
+    {
+      "institute": "wood_manual_1982_seniority",
+      "clause": "Art. 92, final paragraphs",
+      "text": 0,
+      "page": 72,
+      "quote": "L'indennità di anzianità al 31 maggio 1982 sarà calcolata sulla retribuzione di fatto con l'esclusione della contingenza maturata dal 1° febbraio 1977. La frazione di mese superiore ai 15 giorni sarà considerata come mese intero.",
+      "reason": "The old seniority indemnity ceased accruing in May 1982; its balance is employer-supplied. The strict greater-than-fifteen threshold cannot displace the mandatory post-1982 Civil Code art. 2120 threshold of at least fifteen days."
     },
     {
       "institute": "discipline_stone",
@@ -1702,6 +2485,14 @@
       "page": 73,
       "quote": "Art. 97 Provvedimenti disciplinari",
       "reason": "Sanctions and disciplinary procedure, not remuneration owed."
+    },
+    {
+      "institute": "stone_notice_recipient_waiver_superseded",
+      "clause": "Art. 99(3)",
+      "text": 0,
+      "page": 74,
+      "quote": "E' in facoltà della parte che riceve la disdetta di troncare il rapporto, sia all'inizio che nel corso del preavviso, senza che da ciò derivi alcun obbligo di indennizzo per il periodo di preavviso non compiuto.",
+      "reason": "The later signed 2024 art. 99 p. 6 replaces stone notice without this waiver. The 2014 sentence grants no separate indemnity under the later notice terms."
     },
     {
       "institute": "y2014_old_notice_stone",
@@ -1766,6 +2557,174 @@
       "page": 25,
       "quote": "le aziende effettueranno una ritenuta di Euro 25 sulla retribuzione del mese di giugno 2018",
       "reason": "One-time June 2018 payroll deduction, not due in current payroll; union members and workers who opted out were exempt."
+    },
+    {
+      "institute": "apprenticeship_training_hours",
+      "clause": "Art. 56(11)",
+      "text": 6,
+      "page": 8,
+      "quote": "Per garantire un’idonea formazione tecnico-professionale all’apprendista, le parti concordano che l'impresa dovrà erogare, durante il periodo di apprendistato, 80 ore medie annue di formazione, ivi compresa la formazione in sicurezza prevista dall’Accordo Stato-Regioni del 21 dicembre 2011.",
+      "reason": "Employer training delivery obligation: eighty annual hours include safety training; the annual average does not itself specify a distinct payslip amount."
+    },
+    {
+      "institute": "flexibility",
+      "clause": "Art. 30 weekly and annual ceiling",
+      "text": 6,
+      "page": 11,
+      "quote": "Per far fronte alle variazioni di intensità dell'attività lavorativa dell'azienda o di parti di essa, l'azienda potrà realizzare diversi regimi di orario in particolari periodi, con il superamento dell'orario contrattuale sino al limite delle 48 ore settimanali, per un massimo di 104 ore nell'anno.",
+      "reason": "Employer scheduling limit, not a separately payable wage; employer attests the weekly and annual programme position when reporting flexible hours."
+    },
+    {
+      "institute": "flexibility",
+      "clause": "Art. 30 compensatory rest",
+      "text": 6,
+      "page": 11,
+      "quote": "A fronte del superamento dell'orario contrattuale corrisponderà, di norma entro un periodo di dodici mesi ed in periodi di minore intensità produttiva, una pari entità di riposi compensativi.",
+      "reason": "Employer schedules and tracks equivalent recovery within twelve months; recovery has no separate cash payment, and ordinary salary remains payable."
+    },
+    {
+      "institute": "reinsertion_training_2018",
+      "clause": "New reinsertion article",
+      "text": 6,
+      "page": 20,
+      "quote": "AI fine di favorire l'inserimento nel contesto aziendale del lavoratore, il datore di lavoro è tenuto ad impartire apposita formazione per un periodo non inferiore a 24 ore, comprensive della formazione in sicurezza relativa al rischio specifico prevista per legge.",
+      "reason": "The employer delivers at least twenty-four hours of training including safety; this is a duty of instruction, not a separately specified payslip amount."
+    },
+    {
+      "institute": "bilateral_2018_half_employer_quota",
+      "clause": "Art. 17 comma 6",
+      "text": 6,
+      "page": 22,
+      "quote": "Per i lavoratori part-time con orario di lavoro fino alle 20 ore settimanali la quota è ridotta del 50%.",
+      "reason": "The historical EUR 125 employer contribution is replaced by the 2021 interconfederal accord incorporated by the 2022 renewal p. 2; the current EUR 11.65 monthly contribution is owed in full even for part-time workers. Neither amount is employee gross pay."
+    },
+    {
+      "institute": "bilateral_safety_refund_2018",
+      "clause": "Art. 17 comma 6",
+      "text": 6,
+      "page": 22,
+      "quote": "In caso di elezione del rappresentante interno alla sicurezza, a fronte di formale richiesta da parte dell'azienda e di invio all’Ebna della necessaria documentazione, l'importo relativo sarà riaccreditato all'azienda avente diritto.",
+      "reason": "A conditional credit from EBNA to the employer after its application and supporting documents; no employee payslip payment or deduction."
+    },
+    {
+      "institute": "fsba_2018_rate",
+      "clause": "Art. 17 comma 8 lettera f",
+      "text": 6,
+      "page": 22,
+      "quote": "FSBA0,45%+0,15% della retribuzione imponibile previdenziale.",
+      "reason": "Historical rates replaced from January 2023 by FSBA regulation art. 3: 0.60% up to 15 employees and 1.00% above, split three quarters employer and one quarter worker. Current payroll uses the later rates."
+    },
+    {
+      "institute": "fsba_2018_start_dates",
+      "clause": "Art. 17 comma 9",
+      "text": 6,
+      "page": 23,
+      "quote": "La contribuzione dello 0,45% della retribuzione imponibile previdenziale a carico dei datori di lavoro decorre dal 1° gennaio 2016, mentre l'incremento dello 0,15% della retribuzione imponibile previdenziale a carico dei lavoratori decorre dal 1° luglio 2016 o dall’effettiva operatività del Fondo, qualora questa fosse antecedente a tale data.",
+      "reason": "Historical start dates for rates superseded from January 2023 by FSBA regulation art. 3; no current-payroll rate change."
+    },
+    {
+      "institute": "fsba_2018_fixed_and_variable",
+      "clause": "Art. 17 comma 10",
+      "text": 6,
+      "page": 23,
+      "quote": "i versamenti richiamati al punto 8) saranno composti dalla somma di una cifra fissa destinata a EBNA pari a 7,65 € al mese per 12 mensilità e di una percentuale destinata a FSBA calcolata sulla retribuzione imponibile previdenziale pari allo 0,45% a carico dei datori di lavoro.",
+      "reason": "Historical EUR 7.65 employer EBNA quota superseded by the 2021 accord incorporated in the 2022 renewal p. 2 (EUR 11.65); FSBA percentages superseded from January 2023 by its regulation art. 3. No current-payroll charge at these historical rates."
+    },
+    {
+      "institute": "bilateral_2018_full_fixed_quota",
+      "clause": "Art. 17 comma 11",
+      "text": 6,
+      "page": 23,
+      "quote": "La quota di contribuzione in cifra fissa è dovuta per intero anche per i lavoratori con contratto part-time e con contratto di apprendistato.",
+      "reason": "The EUR 7.65 historical employer quota was superseded by the 2021 accord incorporated in the 2022 renewal p. 2; full EUR 11.65 is now due. Employer fund contribution is not employee gross pay."
+    },
+    {
+      "institute": "bilateral_territorial_safety_refund_2018",
+      "clause": "Art. 17 comma 12",
+      "text": 6,
+      "page": 23,
+      "quote": "In caso di elezione del rappresentante interno alla sicurezza, a fronte di formale richiesta da parte dell'azienda e di invio all'Ente Bilaterale Territorialmente competente della necessaria documentazione, l'importo relativo sarà riaccreditato all'azienda avente diritto.",
+      "reason": "Conditional credit to the employer from the territorial entity following its application; it never changes the employee payslip."
+    },
+    {
+      "institute": "sanarti_lost_benefits_liability",
+      "clause": "Art. 18",
+      "text": 6,
+      "page": 24,
+      "quote": "Pertanto l'azienda che ometta il versamento della contribuzione a SAN.ARTI. è altresì responsabile verso i lavoratori non iscritti della perdita delle relative prestazioni sanitarie, fatto salvo il risarcimento del maggior danno subito.",
+      "reason": "Liability depends on actual lost health benefits and damages, neither a fixed payslip amount nor a payroll-run event. The separate EUR 25 non-enrolment wage element remains payable."
+    },
+    {
+      "institute": "historical_2022_tranches_opening",
+      "clause": "Nuovo art. 44",
+      "text": 7,
+      "page": 7,
+      "quote": "Le parti hanno convenuto gli incrementi retributivi parametrati sui livelli di seguito indicati a partire dal 1° maggio 2022, 1° settembre 2022, così come da tabelle che seguono.",
+      "reason": "The 2022 tranches are superseded for current payroll by the signed 2024 replacement minima; this opening introduces the tables, not an additional wage item."
+    },
+    {
+      "institute": "historical_2022_tranches_tables",
+      "clause": "Nuovo art. 44",
+      "text": 7,
+      "page": 8,
+      "quote": "D 45€ 30€ 75 €",
+      "reason": "These 2022 historical increments were replaced by the signed 2024 minima for current payroll; they are not added to the later tabular pay."
+    },
+    {
+      "institute": "una_tantum_inclusive_reflections",
+      "clause": "Nuovo art. 44",
+      "text": 7,
+      "page": 8,
+      "quote": "L'importo dell''una tantum\" è stato quantificato considerando in esso anche i riflessi sugli istituti di retribuzione diretta ed indiretta, di origine legale o contrattuale, ed è quindi comprensivo degli stessi.",
+      "reason": "The one-off already includes derivative direct and indirect remuneration; the clause grants no separate additional item for this run."
+    },
+    {
+      "institute": "una_tantum_advance_cessation",
+      "clause": "Nuovo art. 44",
+      "text": 7,
+      "page": 8,
+      "quote": "In considerazione di quanto sopra tali importi cessano di essere corrisposti con la retribuzione relativa al mese di maggio 2022.",
+      "reason": "Employer-specific historical advances ended in May 2022; no additional payment is due in a current run. An employer-confirmed advance is offset against the 2022 installment."
+    },
+    {
+      "institute": "historical_2022_stone_pmi_tranche",
+      "clause": "Nuovo art. 44, PMI lapidei",
+      "text": 7,
+      "page": 9,
+      "quote": "5 50€ 30€ 80€",
+      "reason": "The May and September 2022 stone PMI increments were superseded by the later 2024 stone minima. They add EUR 0 to a current payroll run, rather than another EUR 80 to the applicable table."
+    },
+    {
+      "institute": "probation_tfr_wood_waiver",
+      "clause": "Art. 25",
+      "text": 0,
+      "page": 29,
+      "quote": "Nel corso del periodo di prova ia risoluzione del rapporto di impiego può aver luogo in qualsiasi momento ad iniziativa di ciascuna delle due parti e non fa corre il reciproco obbligo di preavviso nè l'obbligo del trattamento di fine rapporto.",
+      "reason": "The purported probation TFR waiver is superseded by mandatory Civil Code art. 2120, which grants accrued TFR on every termination; it cannot reduce the payable TFR to zero. The notice waiver is priced separately."
+    },
+    {
+      "institute": "annual_leave_advance_timing",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 37,
+      "quote": "la retribuzione relativa sarà possibilmente corrisposta all'inizio del godimento delle ferie stesse, assicurando comunque al lavoratore un congruo acconto.",
+      "reason": "An advance on pay already owed is an employer payment-timing obligation, not a second earning on the payslip; eight-hour daily valuation is covered by the leave settlement rule."
+    },
+    {
+      "institute": "historical_ear_table",
+      "clause": "Art. 44, tabelle legno e lapidei",
+      "text": 0,
+      "page": 40,
+      "quote": "D € 25",
+      "reason": "The 2014 EAR column repeats the then EUR 25 bilateral substitute in art. 17(4); the later 2022 craft bilateral terms replace it with EUR 30 for a non-contributing employer. The separate current EUR 30 EAR is covered by bilateral_alternative_full_time, not added to the tabular wage a second time; stone p. 42 likewise prints EUR 25."
+    },
+    {
+      "institute": "travel_allowance",
+      "clause": "Art. 48 B",
+      "text": 0,
+      "page": 46,
+      "quote": "Nel caso di gravi e riconosciute necessità familiari la ditta dovrà su richiesta del lavoratore in trasferta, concedere al lavoratore stesso, un permesso con solo rimborso delle spese occorrenti per il trasporto con mezzi ordinari.",
+      "reason": "The employer approves the family request and reimburses actual ordinary transport costs against receipts. This is not a wage or a nationally determined payroll amount; no paid day is granted by this sentence."
     }
   ],
   "perimeter_verified": false,

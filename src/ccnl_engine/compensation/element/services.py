@@ -208,6 +208,7 @@ def _resolve_chain(
             chain = replace(chain, seniority=stated)
     chain = chain.for_hire_date(hired_on).for_weekly_hours(weekly_hours)
     chain = chain.for_fixed_term(isinstance(contract_type, FixedTerm))
+    chain = chain.for_apprentice(isinstance(contract_type, Apprentice))
     return _part_time(ccnl, chain, weekly_hours, full_time_weekly_hours), scaling
 
 
@@ -282,7 +283,7 @@ def _contract_chain(
         clause = None if permanent is None else permanent.entry_pay_clause
         chain = _level_chain(
             ccnl,
-            entry_level(ccnl, level, chosen, hired_on, as_of, clause),
+            entry_level(ccnl, level, chosen, hired_on, as_of, clause, roles),
             count,
             roles,
             as_of,

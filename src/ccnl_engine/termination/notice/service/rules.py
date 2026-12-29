@@ -20,6 +20,7 @@ from datetime import date
 from fractions import Fraction
 from typing import TYPE_CHECKING
 
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.seniority.inputs import SeniorityFact
@@ -153,6 +154,13 @@ def service_band(
     assert seniority is not None
     own = own_service(rules, seniority, terms.hired_on, day)
     months, part = counted_service(rules, own, day)
+    if (
+        terms.category is WorkerCategory.IMPIEGATO
+        and rules.prior_operaio_share is not None
+        and seniority.operaio_months is not None
+    ):
+        previous = min(months, seniority.operaio_months)
+        months -= previous - int(previous * rules.prior_operaio_share)
     months += conventional_months(rules, conventional)
     band = rules.band(
         terms.level,

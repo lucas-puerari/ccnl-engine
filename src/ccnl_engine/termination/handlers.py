@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.facade import (
     BilateralFundEvent,
     TerminationTFREvent,
@@ -37,7 +38,26 @@ def _handle_bilateral_fund(
         portion out of it in full (L. 153/1969 art. 12 c. 6 on the sums
         paid to a Cassa Edile), unless the event is out of the share; the
         employer portion in the IRPEF base when the event says so.
+
+    Raises:
+        InvalidInputError: When a lost-wage base has no matching fund rate.
     """
+    employer_amount = event.employer_amount
+    if event.lost_wages is not None:
+        ccnl = ctx.hourly.ccnl
+        fund = None if ccnl is None else ccnl.parameters.solidarity_fund
+        if (
+            fund is None
+            or fund.additional_rate is None
+            or event.fund != f"{fund.code.lower()}_additional"
+        ):
+            msg = "No additional solidarity-fund rate is recorded for these lost wages"
+            raise InvalidInputError(
+                msg,
+                field="BilateralFundEvent.fund",
+                feature="bilateral_fund",
+            )
+        employer_amount = money(event.lost_wages * fund.additional_rate)
     emp_id = f"{ctx.evt_id}_emp"
     er_id = f"{ctx.evt_id}_er"
     emp_resolution = _require_resolution(
@@ -58,11 +78,11 @@ def _handle_bilateral_fund(
         competence_period=ctx.cp,
         payment_date=ctx.payment_date,
         quantity=Decimal(1),
-        amount=event.employer_amount,
+        amount=employer_amount,
     )
-    income = event.employer_amount if event.employer_amount_taxable else Decimal(0)
+    income = employer_amount if event.employer_amount_taxable else Decimal(0)
     share = ctx.cassa_edile_share if event.in_cassa_edile_share else Decimal(0)
-    inps = cassa_edile_inps_delta(event.employer_amount, event.employee_amount, share)
+    inps = cassa_edile_inps_delta(employer_amount, event.employee_amount, share)
     return EventEffect(
         items=[emp_item, er_item],
         inps_delta=money(inps),
@@ -81,7 +101,7 @@ def _handle_bilateral_fund(
                 source_item_id=er_id,
                 pay_item_kind="employer_contribution_item",
                 account=AccountKind.BILATERAL_FUND_EMPLOYER,
-                amount=event.employer_amount,
+                amount=employer_amount,
                 policy_decision_id=er_resolution.policy_id,
             ),
         ],

@@ -22,6 +22,7 @@ __all__ = [
     "PermitRules",
     "SeniorityHours",
     "WeekAbsorption",
+    "WorkedWeekHours",
 ]
 
 _ZERO = Decimal(0)
@@ -50,6 +51,22 @@ class PermitHours(BaseModel):
     hours: Decimal = Field(ge=_ZERO)
     headcount_above: int | None = Field(default=None, ge=1)
     subsectors: tuple[str, ...] = ()
+
+
+class WorkedWeekHours(BaseModel):
+    """Extra permit hours per worked week for a stated assignment.
+
+    Attributes:
+        role: Employer-stated assignment required for the weekly credit.
+        hours: Permit hours earned for each week with at least one worked day.
+        provenance: Signed source of the weekly credit.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    role: str = Field(min_length=1)
+    hours: Decimal = Field(gt=_ZERO)
+    provenance: RuleProvenance | None = None
 
 
 class PermitRules(BaseModel):
@@ -103,6 +120,10 @@ class PermitRules(BaseModel):
         abolished_festivities: Whether a quarter of the yearly hours accrues
             on the day of each of the four festivities L. 54/1977 abolished
             (Terme art. 32), instead of a twelfth a month.
+        abolished_scheduled_only: Credit an abolished holiday only when the
+            worker's ordinary weekly schedule includes its weekday.
+        abolished_quadro_reduction_through: Last year in which a quadro loses
+            the first eligible abolished-holiday day (ABI art. 61 c. 5).
         absences_by_day: Whether an absence without pay takes off its share
             of the working days of the month, the month rule holding for the
             hires and the exits alone (Terme art. 18 4) III: "I riposi di cui
@@ -123,9 +144,17 @@ class PermitRules(BaseModel):
             retribuite (assenze facoltative post-partum, aspettativa, ecc.)";
             art. 34 c. 5 D.Lgs. 151/2001 keeps them in "salvo quanto
             diversamente previsto dalla contrattazione collettiva").
+        worked_days_only: Whether only the days of work mature the hours, with
+            those the text counts as such: the days without pay, of a parental
+            leave and of an ordinary sickness are not served (Gomma Plastica
+            art. 9 c. 4: "in proporzione diretta con l'effettiva attività
+            lavorativa prestata").
+        minimum_taken_hours: Smallest permitted request from this hourly bucket.
         excluded_roles: Roles (``Employment.roles``) whose holders accrue
             none of the hours (Chimica art. 13 A: the reductions go to the
             "lavoratori giornalieri e turnisti non a ciclo continuo").
+        worked_week_hours: Additional hours per worked week for a role
+            certified by the employer, independent of the annual credit.
         provenance: Source of the hours.
     """
 
@@ -140,33 +169,95 @@ class PermitRules(BaseModel):
     apprentice_shares: tuple[_Share, _Share] | None = None
     first_level_hours: Decimal | None = Field(default=None, gt=_ZERO)
     day_hours: Decimal | None = Field(default=None, gt=_ZERO)
+    minimum_taken_hours: Decimal | None = Field(default=None, gt=_ZERO)
     week_absorption: tuple[WeekAbsorption, ...] = ()
     extra_hours: tuple[PermitExtraHours, ...] = ()
     seniority_hours: tuple[SeniorityHours, ...] = ()
     raises: tuple[PermitRaise, ...] = ()
     patron_day: bool = False
     abolished_festivities: bool = False
+    abolished_scheduled_only: bool = False
+    abolished_quadro_reduction_through: int | None = Field(default=None, ge=1900)
     absences_by_day: bool = False
     unpaid_days_unserved: bool = False
     parental_leave_unserved: bool = False
+    worked_days_only: bool = False
     excluded_roles: tuple[str, ...] = ()
+    worked_week_hours: WorkedWeekHours | None = None
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
     def _consistent(self) -> Self:
+        """Validate the bucket, absence measure, and yearly-hour tiers.
+
+        Returns:
+            This validated permit clause.
+
+        Raises:
+            ValueError: When a clause combines incompatible options or tiers.
+        """
+        self._check_bucket_options()
+        self._check_absence_measure()
+        self._check_hour_tiers()
+        if self.entry_ramp:
+            check_steps(self.entry_ramp)
+        if () not in {h.subsectors for h in self.annual_hours}:
+            msg = "annual_hours needs the tiers of the employers of no sub-sector"
+            raise ValueError(msg)
+        return self
+
+    def _check_bucket_options(self) -> bool:
+        """Validate the permit bucket and abolished-holiday options.
+
+        Returns:
+            True for compatible options.
+
+        Raises:
+            ValueError: For an invalid bucket or holiday configuration.
+        """
         if self.bucket is LeaveBucket.FERIE:
             msg = "ferie are not a permit bucket: state them in LeaveRules"
             raise ValueError(msg)
         if self.includes_ex_festivita and self.bucket is not LeaveBucket.ROL:
             msg = "only the rol bucket can include the ex festività hours"
             raise ValueError(msg)
-        if self.absences_by_day and self.unpaid_days_unserved:
-            msg = "absences_by_day and unpaid_days_unserved are two measures: state one"
+        if (
+            self.abolished_scheduled_only or self.abolished_quadro_reduction_through
+        ) and not self.abolished_festivities:
+            msg = "abolished-holiday eligibility needs abolished_festivities"
+            raise ValueError(msg)
+        return True
+
+    def _check_absence_measure(self) -> bool:
+        """Validate that parental absences use exactly one stated measure.
+
+        Returns:
+            True for a compatible absence measure.
+
+        Raises:
+            ValueError: For conflicting or missing absence measures.
+        """
+        if self.absences_by_day + self.unpaid_days_unserved + self.worked_days_only > 1:
+            msg = (
+                "absences_by_day, unpaid_days_unserved and worked_days_only are "
+                "different measures: state one"
+            )
             raise ValueError(msg)
         measured = self.absences_by_day or self.unpaid_days_unserved
         if self.parental_leave_unserved and not measured:
             msg = "parental_leave_unserved needs a measure of the absences"
             raise ValueError(msg)
+        return True
+
+    def _check_hour_tiers(self) -> bool:
+        """Validate unique yearly-hour tiers for every sub-sector group.
+
+        Returns:
+            True for valid tiers.
+
+        Raises:
+            ValueError: For duplicate sizes or a missing default tier.
+        """
         for group in {h.subsectors for h in self.annual_hours}:
             sizes = [
                 h.headcount_above for h in self.annual_hours if h.subsectors == group
@@ -177,12 +268,7 @@ class PermitRules(BaseModel):
                     f"without headcount_above and distinct sizes; got {sizes}"
                 )
                 raise ValueError(msg)
-        if self.entry_ramp:
-            check_steps(self.entry_ramp)
-        if () not in {h.subsectors for h in self.annual_hours}:
-            msg = "annual_hours needs the tiers of the employers of no sub-sector"
-            raise ValueError(msg)
-        return self
+        return True
 
     def hours_for(
         self,

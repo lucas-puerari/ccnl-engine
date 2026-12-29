@@ -45,3 +45,19 @@ def test_cash_handling_is_six_percent_for_eligible_clerk(
     )
     assert amounts(paid, "allowance_maneggio_denaro") == [Decimal(amount)]
     assert amounts(ordinary, "allowance_maneggio_denaro") == []
+
+
+@pytest.mark.parametrize(("level", "sector"), [("D", "legno"), ("5", "lapidei")])
+def test_cash_role_does_not_make_an_operaio_an_eligible_impiegato(
+    level: str, sector: str
+) -> None:
+    """Arts. 83/101 pp. 68/74 reserve the 6% to a qualified clerk."""
+    result = commercio_run(
+        ccnl_id="legno-lapidei-artigianato-confartigianato",
+        level_code=level,
+        category=WorkerCategory.OPERAIO,
+        month=11,
+        employer=EmployerProfile(headcount=Headcount(10), subsector=sector),
+        roles=frozenset({"maneggio_denaro"}),
+    )
+    assert amounts(result, "allowance_maneggio_denaro") == []

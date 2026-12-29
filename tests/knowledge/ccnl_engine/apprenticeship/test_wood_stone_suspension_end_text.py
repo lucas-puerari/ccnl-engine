@@ -55,5 +55,7 @@ def test_sixty_qualifying_days_extend_training_not_salary_steps() -> None:
     assert end((16, 44)) == date(2026, 4, 29)
     assert end((15, 45)) == date(2026, 2, 28)
     assert end((59,)) == date(2026, 2, 28)
-    assert _base((16, 44)) == Decimal("1639.71")
-    assert _base((15, 45)) == Decimal("1639.71")
+    assert _base((16, 44)) == Decimal("1590.05")  # Full final band reaches the cap.
+    assert _base((15, 45)) == Decimal(
+        "1579.87"
+    )  # Qualified, still on reduced contributions.

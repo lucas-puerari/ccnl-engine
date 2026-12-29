@@ -1,5 +1,7 @@
 """The CCNL supplement bands of night, holiday and shift work and the hourly base."""
 
+from __future__ import annotations
+
 from decimal import Decimal
 from enum import StrEnum
 from typing import Self
@@ -133,6 +135,8 @@ class SupplementBand(BaseModel):
         rate: Share of the hourly base, or an amount if ``fixed_per_hour``.
         fixed_per_hour: Whether the rate is an absolute EUR amount per hour.
         per_shift: Whether the rate is an EUR amount per turn of the event.
+        maximum_shift_hours: Maximum hours of one eligible turn, if specified.
+        hours_limit_provenance: Signed source of that limit.
         half_day_hours: With ``shift_divisor``, the hours of half a day: an event is
             one turn, half when shorter (Chimica art. 21 c. 9: "1/50 o [...] 1/25").
         shift_divisor: With ``per_shift``, the rate is a share of the monthly
@@ -174,6 +178,8 @@ class SupplementBand(BaseModel):
         levels: Level codes the band is reserved to; empty for every level.
         subsectors: Sub-sectors (``EmployerProfile.subsector``) the band is
             reserved to, as an overtime band (Alimentari art. 31 tables).
+        max_hours: Maximum ordinary hours in one event eligible for this band;
+            excess hours need their own classification by the caller.
         categories: Worker categories the band is reserved to.
         excludes_periodic_shift: Whether this band excludes rotating-shift hours.
         periodic_shift_rate: Rate of the rotating-shift hours the band
@@ -212,6 +218,8 @@ class SupplementBand(BaseModel):
     rate: TimeSeries
     fixed_per_hour: bool = False
     per_shift: bool = False
+    maximum_shift_hours: Decimal | None = Field(default=None, gt=0)
+    hours_limit_provenance: RuleProvenance | None = None
     shift_divisor: int | None = Field(default=None, ge=1)
     half_day_hours: Decimal | None = Field(default=None, gt=0)
     per_day: bool = False
@@ -224,6 +232,7 @@ class SupplementBand(BaseModel):
     role: str | None = None
     levels: tuple[str, ...] = ()
     subsectors: tuple[str, ...] = ()
+    max_hours: Decimal | None = Field(default=None, gt=0)
     categories: tuple[WorkerCategory, ...] = ()
     excludes_periodic_shift: bool = False
     periodic_shift_rate: Decimal | None = Field(default=None, ge=0, le=1)

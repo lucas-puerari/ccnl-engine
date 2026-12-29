@@ -117,6 +117,8 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
         fund_opt_ins: Funds whose optional worker share the worker pays, or
             it joins; ``Employment`` documents the other ``funds_*`` fields.
         presence_days: Days at work, ``site_presence_days`` on site; ``None`` unknown.
+        cash_duty_days: Certified (desk hours, scheduled day hours) pairs;
+            ``None`` means unknown and empty means no cash-desk assignment.
         meal_benefit_days: Days of electronic meal vouchers; ``None`` is unknown.
         hourly_pay_elements: Additional hourly remuneration elements; ``None`` unknown.
         commission: Averages of commissions; as ``agreed_diaria_*``, ``home_work``,
@@ -155,6 +157,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
         tfr_fund: TFR fund on 31 December before; ``tfr_treasury_fund``: to Tesoreria.
         holiday_company_offset: Former-worker holiday pay already paid; zero none.
         una_tantum_reduced_months: Full-time months of an una tantum period lost.
+        una_tantum_advance: Employer-confirmed advance to offset in this run.
         elastic_clause_allowance: Yearly allowance in place of clause premiums.
         prior_extra_month_amount: Extra monthly pay at entry; ``Employment``.
         erc_amount: Annual ERC of the CCNL grafici editoriali, if known;
@@ -213,6 +216,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
     paid_into_fund_before: bool | None = None
     presence_days: int | None = None
     site_presence_days: int | None = None
+    cash_duty_days: tuple[tuple[Decimal, Decimal], ...] | None = None
     holidays_as_permit: tuple[str, ...] = ()
     meal_benefit_days: int | None = None
     individual_elements: tuple[IndividualElement, ...] = ()
@@ -234,6 +238,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
     prior_extra_month_amount: Decimal | None = None
     holiday_company_offset: Decimal | None = None
     una_tantum_reduced_months: Decimal | None = None
+    una_tantum_advance: Decimal | None = None
     elastic_clause_allowance: Decimal | None = None
     public_end_of_service: PublicEndOfService | None = None
     contribution_exemption: ContributionExemption | None = None
@@ -259,6 +264,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
             "solidarity_lost_tfr_pay",
             "holiday_company_offset",
             "una_tantum_reduced_months",
+            "una_tantum_advance",
             "elastic_clause_allowance",
             "union_dues_amount",
         ):

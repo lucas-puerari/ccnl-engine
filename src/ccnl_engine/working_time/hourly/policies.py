@@ -69,6 +69,7 @@ if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.compensation.models import Level
+    from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.employment.fact.inputs import WorkPattern
     from ccnl_engine.provenance.source.models import SourceLocation
     from ccnl_engine.working_time.category.models import CategoryPremiums
@@ -95,6 +96,7 @@ class HourlyTerms:
         month_chain: The same of a whole month, however many days are employed.
         level_code: Level of the worker, selecting the bands of a level.
         roles: Roles of the worker; ``None`` when not stated.
+        category: Worker category for a category-specific fine ceiling.
         full_time_weekly_hours: Full-time week, when stated.
         tfs: Whether the worker is under the TFS, without a TFR.
         part_time, apprentice: Whether the employment is one.
@@ -121,6 +123,7 @@ class HourlyTerms:
     month_chain: MonthlyPayChain | None = None
     level_code: str | None = None
     roles: frozenset[str] | None = None
+    category: WorkerCategory | None = None
     full_time_weekly_hours: Decimal | None = None
     part_time: bool = False
     vertical: bool = False
