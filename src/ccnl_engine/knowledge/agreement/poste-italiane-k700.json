@@ -2701,7 +2701,7 @@
     "version": "2026.2",
     "effective_from": "2024-07-23",
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-    "source_hash": "623da073fb8ae093a8d31b808f1fa24b53a17622066bd06d4606dfb1cca46192",
+    "source_hash": "ce3620b0cf1e8d3e09dc73c11c4fa98be106c83e2eeec58d9d0e7c8c712b44e8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3862,7 +3862,7 @@
             "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
           },
           "page": "2",
-          "section": "par. 2.1",
+          "section": "par. 1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "Art. 43 cc. VI-VII (p. 118) allows the leave 'in forma oraria in coerenza con le disposizioni di legge vigenti', with a notice of 2 days. It does not say how many hours make a day of leave, so the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf, sha256 84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437)."

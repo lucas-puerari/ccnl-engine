@@ -2166,7 +2166,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=13",
     "published_at": "2026-09-11",
-    "source_hash": "09ee4ec0fd245826aea11b629c4435fafa6aec62dd3355d7dc4ec7bf7f9bcf10",
+    "source_hash": "0e847bf5c8dd6faf98b420d74d65b8735547994d27a2178ea82512bba49479ef",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -3063,7 +3063,7 @@
             "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
           },
           "page": "2",
-          "section": "par. 2.1",
+          "section": "par. 1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf, sha256 aa156c97c7ab6cb27632cec71025d6bedb6fb7bc015799881379c1c9abff4bca; https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/179003, sha256 a8e5ef705707cd9c6716ab7af876241967a464d01b80bcb895e4ac81b7424809)."
