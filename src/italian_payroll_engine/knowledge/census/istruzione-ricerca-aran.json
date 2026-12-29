@@ -2586,9 +2586,11 @@
       "discriminant": "criminal_case",
       "rule": "ccnl/istruzione-ricerca-aran:suspension_allowance",
       "calculation": "suspension_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 27 c. 7, p. 40: EUR 757.30/month at ATA collaborator 2026 base EUR 1,514.59; no 50% tabellare suspension pay rule or conguaglio."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_criminal_suspension_text.py::test_suspended_month[istruzione-ricerca-aran-COLLABORATORE_SCOLASTICO-operaio-36-1514.59]"
+      ],
+      "remediation": "2024 art. 27 cc. 7-9, pp. 39-40: verified half-table indemnity and full known seniority, EUR 757.30; dated suspension and caller-stated arrears tested. RIA and family allowance require caller facts and issue notices when unknown; law/reading of accrual is notified."
     },
     {
       "id": "suspension_allowance_school_precautionary_50_percent",

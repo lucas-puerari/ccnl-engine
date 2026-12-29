@@ -1009,9 +1009,11 @@
       "discriminant": "criminal_pending",
       "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules (criminal suspension indemnity missing)",
       "calculation": "suspension_indemnity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 27(7)-(9), pp. 39-40: EUR 849.26/month of assistant tabellare is at stake; 50% tabellare-only indemnity and reconciliation are missing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_criminal_suspension_text.py::test_suspended_month[afam-aran-OPERATORE-impiegato-36-1523.83]"
+      ],
+      "remediation": "2024 art. 27 cc. 7-9, pp. 39-40: verified half-table indemnity and full known seniority, EUR 790.95 including EUR 29.03 seniority; dated suspension and caller-stated arrears tested. RIA and family allowance require caller facts and issue notices when unknown; law/reading of accrual is notified."
     },
     {
       "id": "teacher_allowance_afam",

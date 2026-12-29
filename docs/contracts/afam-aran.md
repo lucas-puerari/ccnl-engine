@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 65 su 70 |
+| **Clausole con risposta** | 66 su 70 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -32,11 +32,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 15 clausole, 5 calcolate"
+??? note "Paga base: 15 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assegno ad personam | Art. 176(2) | calcolata |
-    | Indennità per sospensione cautelare | Art. 27(7)-(9) | non ancora calcolata |
+    | Indennità per sospensione cautelare | Art. 27(7)-(9) | calcolata |
     | Minimo tabellare | Art. 16, Tabella D2 | calcolata |
     | Minimo tabellare | Art. 162 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Minimo tabellare | Art. 163 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |

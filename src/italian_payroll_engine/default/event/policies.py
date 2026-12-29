@@ -44,6 +44,9 @@ _SUPPLEMENT_HOURS = (
 EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
     **OVERTIME_DEFAULTS,
     "AbsenceEvent.end_date": absence_is_fact("a one-day absence"),
+    "AbsenceEvent.ria_monthly": absence_is_fact(
+        "individual seniority pay is not stated; the named suspension issues a notice"
+    ),
     "AbsenceEvent.hourly_rate": absence_is_fact(FROM_CCNL),
     "AbsenceEvent.working_days": absence_is_fact(
         "an absence of hours; a CCNL that deducts whole days then needs the "

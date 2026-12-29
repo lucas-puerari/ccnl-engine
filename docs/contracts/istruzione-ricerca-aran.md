@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Scadenza** | 31 dicembre 2027 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 165 su 171 |
+| **Clausole con risposta** | 166 su 171 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -166,7 +166,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi legge 104 | Art. 15 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Permessi legge 104 | Art. 68 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 45 clausole, 32 calcolate"
+??? note "Indennità, trasferte e rimborsi: 45 clausole, 33 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità ATA | Art. 73 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
@@ -198,7 +198,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità per incarichi particolari | Art. 106 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Indennità per incarichi particolari | Art. 82 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Indennità per incarichi particolari | tabella [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | non cambia la busta paga |
-    | Indennità per sospensione cautelare | Art. 27 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non ancora calcolata |
+    | Indennità per sospensione cautelare | Art. 27 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Indennità per sospensione cautelare | Art. 97 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | non cambia la busta paga |
     | Rimborso spese | Art. 10 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Rimborso spese | Art. 13 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | non cambia la busta paga |

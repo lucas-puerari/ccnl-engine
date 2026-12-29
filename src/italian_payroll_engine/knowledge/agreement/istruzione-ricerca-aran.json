@@ -13400,7 +13400,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "de49a39473bffdaec6f252cc131ce34e8ab6ab7e5765e9c9d9e3f4f9360ea14f",
+    "source_hash": "bc7550268f0806ec7e9363cb7c74c3ccc1912515ed864fbcb0d7a1b8a513b2c6",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -15081,7 +15081,37 @@
           "transformation": "The fine is capped at four hours of hourly pay; Art. 24 supersedes Art. 93 of the school agreement."
         }
       }
-    ]
+    ],
+    "criminal_suspension": {
+      "table_share": "0.5",
+      "seniority_whole": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-ir-2019-2021",
+            "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+            "published_on": "2024-01-18",
+            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+          },
+          "page": "40",
+          "section": "Art. 27 c. 7",
+          "quote": "Al dipendente sospeso, ai sensi del presente articolo, sono corrisposti un'indennità pari al 50% dello stipendio tabellare, nonché gli assegni del nucleo familiare e la retribuzione individuale di anzianità, ove spettanti."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-10-12T18:31:24Z",
+          "effective_from": "2022-01-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-10-12T18:31:24Z",
+          "review_id": "2026-10-12-ai-2022"
+        }
+      }
+    }
   },
   "verification": {
     "readiness": "draft",

@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 131 su 140 |
+| **Clausole con risposta** | 132 su 140 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -31,7 +31,7 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 22 clausole, 11 calcolate"
+??? note "Paga base: 22 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assegno di perequazione AOU | Art. 64 cc. 1-3 | calcolata |
@@ -54,7 +54,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Tabella B2 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | non cambia la busta paga |
     | Minimo tabellare | Tabella C2 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Retribuzione durante la sospensione | Art. 26 c. 1 | non cambia la busta paga |
-    | Retribuzione durante la sospensione | Art. 27 cc. 7-9 | non ancora calcolata |
+    | Retribuzione durante la sospensione | Art. 27 cc. 7-9 | calcolata |
 
 ??? note "Scatti e premi di anzianità: 12 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
