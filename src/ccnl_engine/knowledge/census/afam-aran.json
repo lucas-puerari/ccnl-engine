@@ -11,11 +11,13 @@
         "section": "Art. 164"
       },
       "discriminant": "afam_accompanists",
-      "rule": "ccnl/afam-aran:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 164."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_afam_leave_and_pay_text.py::test_five_day_leave_for_every_afam_profile[accompagnatore-FUNZIONARIO-26]"
+      ],
+      "remediation": "Art. 164 p. 194, \"Le ferie, proporzionali all’orario di lavoro\": accompanists receive the functionary leave and paid monthly wage."
     },
     {
       "id": "annual_leave_afam_lab_technicians",
@@ -26,11 +28,13 @@
         "section": "Art. 163"
       },
       "discriminant": "afam_lab_technicians",
-      "rule": "ccnl/afam-aran:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 163."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_afam_leave_and_pay_text.py::test_five_day_leave_for_every_afam_profile[tecnico_laboratorio-FUNZIONARIO-26]"
+      ],
+      "remediation": "Art. 163 p. 193, \"Le ferie, proporzionali all’orario di lavoro\": lab technicians receive functionary leave and paid monthly wage."
     },
     {
       "id": "annual_leave_afam_life_models",
@@ -41,11 +45,13 @@
         "section": "Art. 162"
       },
       "discriminant": "afam_life_models",
-      "rule": "ccnl/afam-aran:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 162."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_afam_leave_and_pay_text.py::test_five_day_leave_for_every_afam_profile[modello_vivente-ASSISTENTE-26]"
+      ],
+      "remediation": "Art. 162 p. 192, \"I giorni di ferie, proporzionali all’orario di lavoro\": life models receive assistant leave and paid monthly wage."
     },
     {
       "id": "annual_leave_five_day_teaching_26_28",
@@ -56,11 +62,14 @@
         "section": "Art. 9(5)"
       },
       "discriminant": "five_day_teaching_26_28",
-      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules (26/28 missing)",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Bundle has only 30/32; add AFAM teaching five-day 26/28 by service/profile and a collected AFAM test; verify the 2010 replacement."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_afam_leave_and_pay_text.py::test_five_day_leave_for_every_afam_profile[docente-DOCENTE_PRIMA_FASCIA-26]",
+        "tests/knowledge/ccnl_engine/leave/test_afam_leave_and_pay_text.py::test_seniority_and_workweek_set_five_or_six_day_leave[started2-5-28]"
+      ],
+      "remediation": "2005 Art. 9(5) p. 8, \"28 e 26\", as amended by 2010 Art. 6 p. 5: five-day staff receive 26/28 by service."
     },
     {
       "id": "annual_leave_five_day_technical_admin_30_32",
@@ -71,11 +80,11 @@
         "section": "Art. 9(2)-(5)"
       },
       "discriminant": "five_day_technical_admin_30_32",
-      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules.entitlement_tiers",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules.week_days_annual_days",
       "calculation": "annual_leave",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "30/32 matches the technical/administrative exception numerically, but no profile selector exists; add collected AFAM five-day technical/admin test and verify the 2010 replacement."
+      "remediation": "2005 Art. 9(5) p. 8, \"tranne che per il personale tecnico e amministrativo\", was replaced by 2010 Art. 6 p. 5 (\"il sabato è considerato non lavorativo\") on 4 August 2010; last possible day 3 August 2010."
     },
     {
       "id": "annual_leave_four_additional_rest_days",
@@ -86,11 +95,13 @@
         "section": "Art. 9(6)"
       },
       "discriminant": "four_additional_rest_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules (four separate days missing)",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add a separate annual bank of four additional rest days and a collected AFAM test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_afam_leave_and_pay_text.py::test_taken_ferie_and_separate_rest_keep_normal_monthly_pay"
+      ],
+      "remediation": "2005 Art. 9(6) p. 8, \"4 giornate di riposo\": four separate paid day-valued rest days accrue apart from ferie."
     },
     {
       "id": "annual_leave_normal_pay_and_pro_rata",
@@ -101,11 +112,14 @@
         "section": "Art. 9"
       },
       "discriminant": "normal_pay_and_pro_rata",
-      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules.entitlement_tiers",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Leave accrual uses these tiers and salary from levels, but the normal-pay/pro-rata rule needs a collected AFAM partial-year paid-leave test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_afam_leave_and_pay_text.py::test_taken_ferie_and_separate_rest_keep_normal_monthly_pay",
+        "tests/knowledge/ccnl_engine/leave/test_afam_leave_and_pay_text.py::test_fifteen_days_do_not_accrue_but_sixteen_do"
+      ],
+      "remediation": "2005 Art. 9(1),(6) p. 8, \"normale retribuzione\" and \"proporzione dei dodicesimi\": leave keeps normal monthly salary; fractions over 15 days accrue."
     },
     {
       "id": "ata_allowance_afam",
@@ -116,11 +130,13 @@
         "section": "Art. 173"
       },
       "discriminant": "afam",
-      "rule": "ccnl/afam-aran:ata_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#levels[*].fixed_allowances",
       "calculation": "ata_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 173."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_afam_leave_and_pay_text.py::test_assistant_cia_and_half_time_pay"
+      ],
+      "remediation": "2019-2021 Art. 173(1)(c) p. 202, \"compenso individuale accessorio\": monthly CIA follows the assistant amount and part-time share."
     },
     {
       "id": "base_salary_administrative_2024",
@@ -148,9 +164,9 @@
       "discriminant": "afam_2024_2025_baseline",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#levels[*].base_salary.periods; parameters.seniority_increments.tiers",
       "calculation": "base_salary",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "2024/2025 baseline is encoded as monthly first-band salary and step differences; reconcile every AFAM D2 band and add collected AFAM baseline/date tests."
+      "remediation": "2022-2024 Tabella D2 pp. 61-62, \"Dal 1.1.2024\", was replaced by the 2025-2027 Tabella D2 p. 29 (\"Dal 1.1.2025\", then \"Dal 1.1.2026\"); no 2024/2025 public-sector month is computable, replaced 1 January 2026."
     },
     {
       "id": "base_salary_afam_accompanists",
@@ -161,11 +177,13 @@
         "section": "Art. 164"
       },
       "discriminant": "afam_accompanists",
-      "rule": "ccnl/afam-aran:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 164."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_afam_leave_and_pay_text.py::test_afam_specialists_receive_the_corresponding_technical_salary[accompagnatore-FUNZIONARIO-1959.58]"
+      ],
+      "remediation": "Art. 164(3) p. 193, \"lo stesso trattamento giuridico ed economico\": accompanists receive the functionary D2 salary."
     },
     {
       "id": "base_salary_afam_all_levels_2025_2027",
@@ -178,9 +196,11 @@
       "discriminant": "afam_all_levels_2025_2027",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#levels[*].base_salary.periods; parameters.seniority_increments.tiers",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "2025-2027 D2 values are encoded monthly plus seniority differences; reconcile each annual amount (including rounding) and add collected AFAM 2026/2027 level/band tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_base_salary_text.py::test_d2_first_and_last_bands[0-2026-OPERATORE-18285.99-18620.19-23601.35-24032.63]"
+      ],
+      "remediation": "Art. 16 p. 11 and D2 pp. 29-30, \"Nuova retribuzione tabellare annua\": pays the twelve-month salary and service-band difference."
     },
     {
       "id": "base_salary_afam_lab_technicians",
@@ -193,9 +213,11 @@
       "discriminant": "afam_lab_technicians",
       "rule": "ccnl/afam-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 163."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_base_salary_text.py::test_specialists_receive_the_corresponding_staff_salary[tecnico_laboratorio-FUNZIONARIO-23515.01]"
+      ],
+      "remediation": "Art. 163(1,3) p. 193, \"Area dei Funzionari\" and \"stesso trattamento ... economico\": pays functionary tabellare."
     },
     {
       "id": "base_salary_afam_life_models",
@@ -208,9 +230,11 @@
       "discriminant": "afam_life_models",
       "rule": "ccnl/afam-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 162."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_base_salary_text.py::test_specialists_receive_the_corresponding_staff_salary[modello_vivente-ASSISTENTE-20382.19]"
+      ],
+      "remediation": "Art. 162(1,2) p. 192, \"Area degli Assistenti\" and \"stesso trattamento ... economico\": pays assistant tabellare."
     },
     {
       "id": "base_salary_afam_staff_2021",
@@ -223,9 +247,9 @@
       "discriminant": "afam_staff_2021",
       "rule": "ccnl/afam-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Tabella B4."
+      "remediation": "Tabella B4 pp. 241-242, \"Nuova retribuzione tabellare annua\": replaced by 2025-2027 D2 effective 1 January 2025; no computed month uses the historical table."
     },
     {
       "id": "base_salary_afam_staff_equalisation_embedded",
@@ -238,9 +262,9 @@
       "discriminant": "afam_staff_equalisation_embedded",
       "rule": "ccnl/afam-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Tabella C4."
+      "remediation": "Tabella C4 pp. 247-248, \"Conglobamento dell'Elemento perequativo nello stipendio tabellare\": replaced by 2025-2027 D2 effective 1 January 2025; no computed month uses the historical table."
     },
     {
       "id": "base_salary_afam_staff_historical",
@@ -253,9 +277,9 @@
       "discriminant": "afam_staff_historical",
       "rule": "ccnl/afam-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Tabella A4."
+      "remediation": "Tabella A4 pp. 234-235, \"Incrementi mensili della retribuzione tabellare\": replaced by 2025-2027 D2 effective 1 January 2025; no computed month uses the historical table."
     },
     {
       "id": "base_salary_afam_teachers_2021",
@@ -268,9 +292,9 @@
       "discriminant": "afam_teachers_2021",
       "rule": "ccnl/afam-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Tabella B4."
+      "remediation": "Tabella B4 pp. 241-242, \"Nuova retribuzione tabellare annua\": replaced by 2025-2027 D2 effective 1 January 2025; no computed month uses the historical table."
     },
     {
       "id": "base_salary_afam_teachers_equalisation_embedded",
@@ -283,9 +307,9 @@
       "discriminant": "afam_teachers_equalisation_embedded",
       "rule": "ccnl/afam-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Tabella C4."
+      "remediation": "Tabella C4 pp. 247-248, \"Conglobamento dell'Elemento perequativo nello stipendio tabellare\": replaced by 2025-2027 D2 effective 1 January 2025; no computed month uses the historical table."
     },
     {
       "id": "base_salary_afam_teachers_historical",
@@ -298,9 +322,9 @@
       "discriminant": "afam_teachers_historical",
       "rule": "ccnl/afam-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Tabella A4."
+      "remediation": "Tabella A4 pp. 234-235, \"Incrementi mensili della retribuzione tabellare\": replaced by 2025-2027 D2 effective 1 January 2025; no computed month uses the historical table."
     },
     {
       "id": "base_salary_researcher_2024",
@@ -328,9 +352,11 @@
       "discriminant": "afam_local",
       "rule": "ccnl/afam-aran:bonus",
       "calculation": "bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 149."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_base_salary_text.py::test_institutional_accessory_compensation_is_a_caller_fact"
+      ],
+      "remediation": "Art. 149(3)(b1-b2) p. 176, \"fondo d’istituto\" and \"compensi accessori\": pays the institutional amount supplied as an individual element."
     },
     {
       "id": "child_sickness_leave_thirty_days_each_age_year",
@@ -381,7 +407,7 @@
       "calculation": "disciplinary_fine",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add a teacher-specific fine capped at four hourly wages, distinct from suspension, and a collected AFAM test."
+      "remediation": "Art. 101(3) 2018 p. 128: up to EUR 64.70/month for a 2026 first-band teacher at 156 hours; no verified AFAM hourly fine base, so a EUR 100 fine stays uncapped."
     },
     {
       "id": "fixed_allowance_afam_rpr_position_2025",
@@ -394,9 +420,12 @@
       "discriminant": "afam_rpr_position_2025",
       "rule": "ccnl/afam-aran:fixed_allowance",
       "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Tabella D4."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_open_clauses_text.py::test_2025_allowances_in_2026[RICERCATORE-0-3-RPR_0-147.72]",
+        "tests/knowledge/ccnl_engine/compensation/test_afam_open_clauses_text.py::test_2027_allowances"
+      ],
+      "remediation": "D4 2022-2024 p. 63, \"Valori rideterminati dal 1.1.2025\": monthly RPR EUR 147.72 in 2026; D4 2025-2027 p. 30 pays EUR 156.32 in 2027."
     },
     {
       "id": "individual_allowance_admin_2022",
@@ -441,9 +470,14 @@
       "discriminant": "technical_administrative",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#levels[OPERATORE|ASSISTENTE|FUNZIONARIO].fixed_allowances[CIA].monthly.periods",
       "calculation": "individual_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "CIA values are encoded for the three technical/admin levels (2026 assistant €126.98 already tested); collect AFAM tests for other grades, dates and complete D6 eligibility."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_open_clauses_text.py::test_2025_allowances_in_2026[OPERATORE-0-3-CIA-115.90]",
+        "tests/knowledge/ccnl_engine/compensation/test_afam_open_clauses_text.py::test_2025_allowances_in_2026[ASSISTENTE-0-3-CIA-126.98]",
+        "tests/knowledge/ccnl_engine/compensation/test_afam_open_clauses_text.py::test_2025_allowances_in_2026[FUNZIONARIO-0-3-CIA-126.98]",
+        "tests/knowledge/ccnl_engine/compensation/test_afam_open_clauses_text.py::test_2027_allowances"
+      ],
+      "remediation": "Art. 18(1)(d), D6 p. 31, \"Valori in Euro mensili\": operator EUR 115.90 in 2026 and 123.40 in 2027; assistant and functionary EUR 126.98 in 2026."
     },
     {
       "id": "individual_allowance_temporary_eligibility_and_daily_proration",
@@ -456,9 +490,9 @@
       "discriminant": "temporary_eligibility_and_daily_proration",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#levels[*].fixed_allowances[CIA].monthly.periods; work_rules.absence_rules.daily_divisor_method",
       "calculation": "individual_allowance",
-      "state": "unverified",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "CIA amounts are read by compensation/allowance and the general absence divisor is by_30 (working_time/supplement/daily.py); neither establishes temporary-staff eligibility or CIA-specific 1/30 proration. Add those rules and a collected AFAM temporary-staff/day-boundary test before marking implemented."
+      "remediation": "Art. 69 pp. 54-55: EUR 126.98/month CIA for a 2026 assistant; 1/30 proration works but fixed-term eligibility and the didactic ten-month limit are absent."
     },
     {
       "id": "maternity_leave_full_fixed_pay",
@@ -489,9 +523,11 @@
       "discriminant": "afam_staff_treatment",
       "rule": "ccnl/afam-aran:medical_leave",
       "calculation": "medical_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 170."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_open_clauses_text.py::test_medical_incapacity_uses_sickness_treatment"
+      ],
+      "remediation": "Art. 170(11-12) pp. 199-200, \"relativa assenza è imputata alla malattia\": incapacity uses sickness pay; day one excludes EUR 4.23 of CIA under art. 71."
     },
     {
       "id": "medical_visit_leave_admin_2018_hourly_daily",
@@ -504,9 +540,9 @@
       "discriminant": "admin_2018_hourly_daily",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules (medical-visit 18-hour bank missing)",
       "calculation": "medical_visit_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 2018 AFAM admin 18-hour bank and hourly vs daily accessory-pay/comporto handling; collect AFAM test."
+      "remediation": "Art. 170(16) p. 200, \"Il presente articolo abroga l’art.104 del CCNL 19/04/2018\": superseded on 18 January 2024; no 2018-only visit pay is owed."
     },
     {
       "id": "medical_visit_leave_hourly_vs_daily_deduction",
@@ -521,7 +557,7 @@
       "calculation": "medical_visit_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement medical-visit hourly/daily accessory deduction and comporto distinction under 2024 art. 170; collect AFAM test."
+      "remediation": "Art. 170 pp. 199-200: EUR 4.23 CIA/day for a 2026 assistant is at stake; no AFAM visit rules distinguish hourly protection from daily accessory cuts and comporto."
     },
     {
       "id": "notice_period_seniority_2_3_4_months",
@@ -534,9 +570,11 @@
       "discriminant": "seniority_2_3_4_months",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.notice.bands",
       "calculation": "notice_period",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "2/3/4 month bands match Art. 16; collected AFAM nodes cover 2 and 4 months, not the 3-month boundary: collect AFAM 61–120 months test and verify start/indemnity."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_open_clauses_text.py::test_notice_middle_boundary"
+      ],
+      "remediation": "Art. 16 2005 p. 16, \"3 mesi per dipendenti con anzianità di servizio fino a 10 anni\": the 61-120 month band selects three months between two and four."
     },
     {
       "id": "overtime_authorized_work_or_compensatory_rest",
@@ -549,9 +587,11 @@
       "discriminant": "authorized_work_or_compensatory_rest",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.capability_basis.overtime; work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Overtime delegates its amount to local bargaining and engine can read caller-provided variable pay; collect AFAM authorized-hours vs compensatory-rest test and prove no double payment."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_open_clauses_text.py::test_authorized_overtime_or_rest_is_a_caller_fact"
+      ],
+      "remediation": "Art. 37 2005 p. 28, \"in luogo della retribuzione, il recupero\": authorized local EUR 60 is a caller element; compensatory rest adds no pay."
     },
     {
       "id": "paid_personal_family_leave_admin_18_hours",
@@ -564,9 +604,9 @@
       "discriminant": "admin_18_hours",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules (18-hour personal leave bank missing)",
       "calculation": "paid_personal_family_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Coverage notes acknowledge it but no executable 18-hour personal/family permit bank or pay conditions; implement and collect AFAM test."
+      "remediation": "Art. 168(3) p. 197, \"spetta l’intera retribuzione\": no extra pay is owed by the monthly payroll for the paid 18-hour permit; the usage bank is not tracked."
     },
     {
       "id": "paid_personal_family_leave_admin_2018_18_hours",
@@ -577,11 +617,11 @@
         "section": "Art. 102(1),(3)-(4)"
       },
       "discriminant": "admin_2018_18_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules (2018 18-hour personal leave bank missing)",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules (superseded by Art. 168)",
       "calculation": "paid_personal_family_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 2018 AFAM admin 18-hour academic-year bank, part-time prorating and attendance-only pay exclusions; collect AFAM test."
+      "remediation": "Art. 168(5) p. 197, \"abroga l’art. 102\": the 2018 bank ended 17 January 2024; Art. 168(3), \"intera retribuzione\": no extra pay is owed."
     },
     {
       "id": "paid_sabbatical_teacher_ten_unused_periods",
@@ -592,11 +632,11 @@
         "section": "Art. 29"
       },
       "discriminant": "teacher_ten_unused_periods",
-      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules (teacher sabbatical missing)",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#levels[*].base_salary (monthly pay continues)",
       "calculation": "paid_sabbatical",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement teacher paid sabbatical conditional on ten unused periods and one-calendar-year duration; collect AFAM test."
+      "remediation": "Art. 29 p. 23, \"congedo retribuito per la durata di un intero anno solare\": no extra pay is owed by the monthly payroll during paid sabbatical."
     },
     {
       "id": "paid_special_leave_marriage_and_bereavement",
@@ -607,11 +647,11 @@
         "section": "Art. 10"
       },
       "discriminant": "marriage_and_bereavement",
-      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules (marriage/bereavement permits missing)",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.insured_absence.employer_paid; levels[*].base_salary",
       "calculation": "paid_special_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 10 (PDF p. 10). The fifteen days of marriage are paid by work_rules.insured_absence.employer_paid. Missing: the days of bereavement and their limit."
+      "remediation": "Art. 10(1),(3),(5) pp. 9-10, \"spetta l’intera retribuzione\": no extra pay is owed for paid marriage or bereavement leave by the monthly payroll."
     },
     {
       "id": "parental_leave_first_thirty_days",
@@ -642,9 +682,11 @@
       "discriminant": "proportional_pay_and_leave",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules; levels[*].base_salary.periods",
       "calculation": "part_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Salary and leave tiers are available, but part-time proportional pay and leave need AFAM-specific schedule/proration test; confirm rate and accrual."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_position_professional_text.py::test_horizontal_part_time_pay_and_paid_leave"
+      ],
+      "remediation": "Art. 42(10-11) pp. 30-31, \"proporzionale alla prestazione lavorativa\": half-time salary and CIA halve, horizontal leave stays 26 days."
     },
     {
       "id": "personal_allowance_former_ep2_13_months",
@@ -655,11 +697,14 @@
         "section": "Art. 176(2)"
       },
       "discriminant": "former_ep2_13_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#levels[ELEVATA_QUALIFICAZIONE].fixed_allowances (EP2 personal allowance missing)",
+      "rule": "src/ccnl_engine/compensation/individual/inputs.py#IndividualElement (Employment.individual_elements)",
       "calculation": "personal_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Position fixed pay is not the non-absorbable former EP2 personal allowance across 13 instalments; implement eligibility and amount, collect AFAM test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_position_professional_text.py::test_former_ep2_and_locally_assigned_position_as_employee_facts",
+        "tests/knowledge/ccnl_engine/compensation/test_afam_position_professional_text.py::test_former_ep2_personal_difference_in_thirteenth"
+      ],
+      "remediation": "Art. 176(2) p. 203, \"assegno personale non riassorbibile ... per 13 mensilità\": caller states the EP2 difference as a non-absorbable individual element."
     },
     {
       "id": "position_allowance_eq_fixed",
@@ -672,9 +717,12 @@
       "discriminant": "eq_fixed",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#levels[ELEVATA_QUALIFICAZIONE].fixed_allowances[RET_POSIZIONE].monthly.periods",
       "calculation": "position_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Fixed EQ position amount encoded from May 2024; reconcile D5 rates and collect AFAM EQ position pay tests for both 2026 and 2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_position_professional_text.py::test_national_position_and_professional_rates[ELEVATA_QUALIFICAZIONE-0-2026-RET_POSIZIONE-430.17]",
+        "tests/knowledge/ccnl_engine/compensation/test_afam_position_professional_text.py::test_national_position_and_professional_rates[ELEVATA_QUALIFICAZIONE-0-2027-RET_POSIZIONE-447.38]"
+      ],
+      "remediation": "D5 p. 31, \"5.368,53\": fixed position is paid monthly at 2026 and 2027 annual rates divided by twelve."
     },
     {
       "id": "position_allowance_eq_variable_5000_15000",
@@ -685,11 +733,13 @@
         "section": "Art. 159(6)"
       },
       "discriminant": "eq_variable_5000_15000",
-      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#levels[ELEVATA_QUALIFICAZIONE].fixed_allowances (variable portion missing)",
+      "rule": "src/ccnl_engine/compensation/individual/inputs.py#IndividualElement (Employment.individual_elements)",
       "calculation": "position_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement locally set EQ position variable €5,000–€15,000 and eligibility; collect AFAM minimum/maximum tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_position_professional_text.py::test_former_ep2_and_locally_assigned_position_as_employee_facts"
+      ],
+      "remediation": "Art. 159(6) p. 190, \"definiscono un valore annuale\": the school states the variable annual position share as a monthly individual element."
     },
     {
       "id": "professional_allowance_accompanist_lab_technician",
@@ -700,11 +750,13 @@
         "section": "Art. 177, Tabella E3.2"
       },
       "discriminant": "accompanist_lab_technician",
-      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#levels[*].fixed_allowances (no accompanist/lab-technician E3.2 value or dedicated level)",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#levels[FUNZIONARIO].fixed_allowances[PROF_ACCOMP|PROF_LAB]",
       "calculation": "professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No €214.24 E3.2 allowance or accompanist/lab-technician profile is encoded. Establish whether the historical entitlement survives the later classification, then add its applicable value, profile/eligibility and a collected AFAM test; do not assume the rate was repealed."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_position_professional_text.py::test_lab_and_accompanist_professional_indemnity"
+      ],
+      "remediation": "Art. 177 p. 204 and E3.2 p. 260, \"214,24\": twelve monthly payments gated on accompanist or laboratory technician role."
     },
     {
       "id": "professional_allowance_researchers",
@@ -717,9 +769,16 @@
       "discriminant": "researchers",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#levels[RICERCATORE].fixed_allowances[RPR_0|RPR_15|RPR_28].monthly.periods",
       "calculation": "professional_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Researcher professional allowance is encoded by seniority, but no collected AFAM RPR node covers its values and profile; add 2026/2027 tests for all three bands."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_position_professional_text.py::test_national_position_and_professional_rates[RICERCATORE-0-2026-RPR_0-147.72]",
+        "tests/knowledge/ccnl_engine/compensation/test_afam_position_professional_text.py::test_national_position_and_professional_rates[RICERCATORE-15-2026-RPR_15-172.28]",
+        "tests/knowledge/ccnl_engine/compensation/test_afam_position_professional_text.py::test_national_position_and_professional_rates[RICERCATORE-28-2026-RPR_28-213.69]",
+        "tests/knowledge/ccnl_engine/compensation/test_afam_position_professional_text.py::test_national_position_and_professional_rates[RICERCATORE-0-2027-RPR_0-156.32]",
+        "tests/knowledge/ccnl_engine/compensation/test_afam_position_professional_text.py::test_national_position_and_professional_rates[RICERCATORE-15-2027-RPR_15-182.78]",
+        "tests/knowledge/ccnl_engine/compensation/test_afam_position_professional_text.py::test_national_position_and_professional_rates[RICERCATORE-28-2027-RPR_28-226.69]"
+      ],
+      "remediation": "D4 p. 31, \"156,32 ... 182,78 ... 226,69\": RPR pays the matching seniority band in 2026 and 2027."
     },
     {
       "id": "professional_allowance_researchers_2024",
@@ -747,9 +806,16 @@
       "discriminant": "teachers",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#levels[DOCENTE_PRIMA_FASCIA].fixed_allowances[RPD_0|RPD_15|RPD_28].monthly.periods",
       "calculation": "professional_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "RPD is encoded and 2026 band tests exist, but this general Art. 18 variant also requires reconciling all rates/dates and collected 2027 AFAM tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_position_professional_text.py::test_national_position_and_professional_rates[DOCENTE_PRIMA_FASCIA-0-2026-RPD_0-231.28]",
+        "tests/knowledge/ccnl_engine/compensation/test_afam_position_professional_text.py::test_national_position_and_professional_rates[DOCENTE_PRIMA_FASCIA-15-2026-RPD_15-283.91]",
+        "tests/knowledge/ccnl_engine/compensation/test_afam_position_professional_text.py::test_national_position_and_professional_rates[DOCENTE_PRIMA_FASCIA-28-2026-RPD_28-351.92]",
+        "tests/knowledge/ccnl_engine/compensation/test_afam_position_professional_text.py::test_national_position_and_professional_rates[DOCENTE_PRIMA_FASCIA-0-2027-RPD_0-239.88]",
+        "tests/knowledge/ccnl_engine/compensation/test_afam_position_professional_text.py::test_national_position_and_professional_rates[DOCENTE_PRIMA_FASCIA-15-2027-RPD_15-294.41]",
+        "tests/knowledge/ccnl_engine/compensation/test_afam_position_professional_text.py::test_national_position_and_professional_rates[DOCENTE_PRIMA_FASCIA-28-2027-RPD_28-364.92]"
+      ],
+      "remediation": "D3 p. 30, \"239,88 ... 294,41 ... 364,92\": RPD pays the matching seniority band in 2026 and 2027."
     },
     {
       "id": "professional_allowance_teachers_2022",
@@ -794,9 +860,11 @@
       "discriminant": "afam",
       "rule": "ccnl/afam-aran:responsibility_allowance",
       "calculation": "responsibility_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 149."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_seven_clauses_text.py::test_local_responsibility[OPERATORE]"
+      ],
+      "remediation": "Art. 149(3)(b8), p. 177: “gli importi dell’indennità di specifiche responsabilità” are locally agreed; the caller supplies the amount as an individual element."
     },
     {
       "id": "responsibility_allowance_local_technical_staff",
@@ -807,11 +875,13 @@
         "section": "Art. 161"
       },
       "discriminant": "local_technical_staff",
-      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules (responsibility allowance missing)",
+      "rule": "Employment.individual_elements",
       "calculation": "responsibility_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement local technical-staff responsibility allowance with locally supplied amount and eligibility; collect AFAM test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_seven_clauses_text.py::test_local_responsibility[ASSISTENTE]"
+      ],
+      "remediation": "Art. 161(1-2), pp. 191-192: “il valore è definito in sede di contrattazione integrativa”; an assigned assistant receives the caller-supplied amount."
     },
     {
       "id": "role_allowance_afam_admin",
@@ -824,9 +894,9 @@
       "discriminant": "afam_admin",
       "rule": "ccnl/afam-aran:role_allowance",
       "calculation": "role_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 173."
+      "remediation": "Art. 173(1)(b), p. 202: “indennità di amministrazione”; 2022-2024 Tabella D5, p. 63: “previgente voce retributiva denominata indennità di amministrazione” last applies 30 April 2024."
     },
     {
       "id": "salary_step_administrative_seniority_and_suspension",
@@ -839,9 +909,9 @@
       "discriminant": "administrative_seniority_and_suspension",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#parameters.seniority_increments.tiers; levels[*].base_salary.periods",
       "calculation": "salary_step",
-      "state": "unverified",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Seniority step amounts/cadence computed, but administrative suspension exclusions are not represented; collect AFAM step tests and implement/test suspension effects before promotion."
+      "remediation": "Art. 157(3), p. 189: a suspension delays the assistant step by 1 or 2 years; EUR 36.96/month lacks a sanction-dependent eligibility date."
     },
     {
       "id": "salary_step_teacher_suspension_two_year_delay",
@@ -856,7 +926,7 @@
       "calculation": "salary_step",
       "state": "absent",
       "scenarios": [],
-      "remediation": "General steps do not encode two-year delay after 11-day–six-month teacher suspension; implement delayed eligibility and excluded seniority days, collect AFAM test."
+      "remediation": "Art. 101(8), p. 131: a teacher suspension defers progression two years; EUR 90.56/month lacks a sanction-dependent eligibility date."
     },
     {
       "id": "sickness_afam_probation",
@@ -869,9 +939,11 @@
       "discriminant": "afam_probation",
       "rule": "ccnl/afam-aran:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 167."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_afam_sickness_text.py::test_permanent_tiers_and_probation[361-50]"
+      ],
+      "remediation": "Art. 167(4), p. 196: \"stesso trattamento economico previsto per i dipendenti non in prova\"; the 9/3/6 rates run during probation."
     },
     {
       "id": "sickness_fixed_term_first_month_full_next_two_half",
@@ -886,7 +958,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Permanent 9/3/6 rates do not encode fixed-term first month 100%, next two 50%; add contract-specific rates and AFAM test."
+      "remediation": "Art. 13(3)-(4), pp. 12-13: EUR 849.26/month at 50% is at stake; sick pay must restart each academic year, unlike rolling term bands."
     },
     {
       "id": "sickness_permanent_9_3_6_month_tiers",
@@ -899,9 +971,11 @@
       "discriminant": "permanent_9_3_6_month_tiers",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.sickness_rules.cumulation.bands[0]",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "270 full, next 90 at .9, then 180 at .5 and 540 comporto encoded; reconcile exact boundaries and 3-year window and collect AFAM 9/3/6 tier tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_afam_sickness_text.py::test_permanent_tiers_and_probation[270-100]"
+      ],
+      "remediation": "Art. 11(8), p. 11: \"primi nove mesi\", \"successivi 3 mesi\", \"ulteriori 6 mesi\"; 270/90/180 days are settled over three years."
     },
     {
       "id": "sickness_serious_pathology_full_pay",
@@ -914,9 +988,11 @@
       "discriminant": "serious_pathology_full_pay",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.sickness_rules.cumulation (serious pathology exclusions missing)",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Engine supports serious_illness/excluded_comporto_days, but bundle supplies no exclusion cap or full-pay pathology override; add both and collected AFAM pathology test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_afam_sickness_text.py::test_certified_therapy_keeps_full_pay"
+      ],
+      "remediation": "Art. 11(9), p. 11: \"spetta l'intera retribuzione\"; caller-stated certified therapy days are paid in full outside both counts."
     },
     {
       "id": "suspension_indemnity_criminal_pending",
@@ -931,7 +1007,7 @@
       "calculation": "suspension_indemnity",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add 50% tabellare plus eligible family/seniority allowances during criminal suspension and post-acquittal reconciliation; collect AFAM test."
+      "remediation": "Art. 27(7)-(9), pp. 39-40: EUR 849.26/month of assistant tabellare is at stake; 50% tabellare-only indemnity and reconciliation are missing."
     },
     {
       "id": "teacher_allowance_afam",
@@ -944,9 +1020,11 @@
       "discriminant": "afam",
       "rule": "ccnl/afam-aran:teacher_allowance",
       "calculation": "teacher_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 173."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_seven_clauses_text.py::test_teacher_allowance"
+      ],
+      "remediation": "Art. 173(1)(a), p. 202: “retribuzione professionale docenti” is paid for twelve months at the updated national rate."
     },
     {
       "id": "termination_tfr_afam",
@@ -959,9 +1037,11 @@
       "discriminant": "afam",
       "rule": "ccnl/afam-aran:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 16."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_afam_tfr_text.py::test_cessation_uses_only_the_salary_matured_at_that_date"
+      ],
+      "remediation": "Art. 16, p. 11: \"con le decorrenze ivi stabilite\"; the 2026-27 tabellare is in the TFR wage already accrued by the engine."
     },
     {
       "id": "termination_tfr_afam_2024",
@@ -974,9 +1054,9 @@
       "discriminant": "afam_2024",
       "rule": "ccnl/afam-aran:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 31."
+      "remediation": "Art. 31, p. 43: \"con decorrenza dall’1/1/2024\"; Tabella D2 2025-2027, p. 32: \"Dal 1.1.2025\" replaces it on 1 January 2025. No computed month uses the older table."
     },
     {
       "id": "termination_tfr_salary_increase_at_cessation",
@@ -989,9 +1069,11 @@
       "discriminant": "salary_increase_at_cessation",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#levels[*].base_salary.periods; work_rules.notice.tfr_base (null)",
       "calculation": "termination_tfr",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Termination-date tabellare periods exist and severance engine calculates end-of-service pay, but Art. 17(2) selection needs a collected AFAM cessation-before/after-increase test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_afam_tfr_text.py::test_cessation_uses_only_the_salary_matured_at_that_date"
+      ],
+      "remediation": "Art. 17(2), p. 11: \"solo gli aumenti maturati alla data di cessazione\" enter the TFR wage; no second grant is added."
     },
     {
       "id": "thirteenth_month_afam_probation_exit",
@@ -1004,9 +1086,11 @@
       "discriminant": "afam_probation_exit",
       "rule": "ccnl/afam-aran:thirteenth_month",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 167."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_seven_clauses_text.py::test_probation_exit"
+      ],
+      "remediation": "Art. 167(8), p. 196: “compresi i ratei della tredicesima mensilità ove maturati”; exit pays the earned twelfths."
     },
     {
       "id": "thirteenth_month_monthly_proration",
@@ -1019,9 +1103,12 @@
       "discriminant": "monthly_proration",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#parameters.additional_months; parameters.accrual_rule",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "13 months and >15-day accrual threshold encoded; collect AFAM 1/12 per month, partial month and 2026/2027 thirteenth tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_seven_clauses_text.py::test_monthly_proration[15-507.94]",
+        "tests/knowledge/ccnl_engine/compensation/test_afam_seven_clauses_text.py::test_monthly_proration[16-380.96]"
+      ],
+      "remediation": "Art. 67(4), p. 54: “un dodicesimo per ogni mese ... o frazione di mese superiore a 15 giorni”; December pays the earned twelfths."
     },
     {
       "id": "travel_allowance_historic_domestic_daily_and_meals",
@@ -1065,11 +1152,13 @@
         "section": "Art. 15"
       },
       "discriminant": "full_salary_until_recovery",
-      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules (work injury full-pay rule missing)",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.insured_absence.injury",
       "calculation": "work_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add injury-specific full salary through recovery, distinct from ordinary sickness tiers; collect AFAM test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_seven_clauses_text.py::test_injury"
+      ],
+      "remediation": "Art. 15(1), p. 15: “fino ... a completa guarigione clinica ... intera retribuzione”; injury retains fixed salary through recovery."
     }
   ]
 }

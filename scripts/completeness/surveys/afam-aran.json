@@ -104,8 +104,8 @@
       "variant": "afam_all_levels_2025_2027",
       "clause": "Art. 16, Tabella D2",
       "text": 0,
-      "page": 14,
-      "quote": "Gli importi annui lordi degli stipendi tabellari, risultanti dall’applicazione del\ncomma 1, sono rideterminati nelle misure ed alle decorrenze stabilite dall’allegata\nTabella D2.",
+      "page": 29,
+      "quote": "Nuova retribuzione tabellare annua\nValori in Euro per 12 mensilità cui aggiungere la 13^ mensilità",
       "requirement_ids": [
         "base_salary_afam_all_levels_2025_2027"
       ]
@@ -267,10 +267,10 @@
     {
       "id": "paid_personal_family_leave",
       "variant": "admin_2018_18_hours",
-      "clause": "Art. 102(1),(3)-(4)",
-      "text": 4,
-      "page": 133,
-      "quote": "18 ore di permesso retribuito nell'anno accademico",
+      "clause": "Art. 168(5) replaces Art. 102",
+      "text": 2,
+      "page": 199,
+      "quote": "Il presente articolo abroga l’art. 102 del CCNL 19/04/2018.",
       "requirement_ids": [
         "paid_personal_family_leave_admin_2018_18_hours"
       ]
@@ -512,7 +512,7 @@
       "clause": "Art. 67",
       "text": 3,
       "page": 54,
-      "quote": "un dodicesimo per ogni mese di servizio prestato",
+      "quote": "un dodicesimo per ogni mese di servizio prestato o frazione di mese superiore a 15 giorni.",
       "requirement_ids": [
         "thirteenth_month_monthly_proration"
       ]
@@ -545,7 +545,7 @@
       "clause": "Art. 15",
       "text": 3,
       "page": 15,
-      "quote": "al dipendente spetta l'intera retribuzione",
+      "quote": "In tale periodo al dipendente spetta l'intera retribuzione di cui all’art. 11, comma 8, lett. a).",
       "requirement_ids": [
         "work_injury_full_salary_until_recovery"
       ]
@@ -709,8 +709,8 @@
       "variant": "afam_rpr_position_2025",
       "clause": "Tabella D4",
       "text": 1,
-      "page": 65,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "page": 63,
+      "quote": "147,72",
       "requirement_ids": [
         "fixed_allowance_afam_rpr_position_2025"
       ]
@@ -776,7 +776,7 @@
       "clause": "Art. 16",
       "text": 0,
       "page": 14,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "quote": "Gli stipendi tabellari, come rideterminati dalla tabella D2 del CCNL 23/12/2025, sono incrementati degli importi mensili lordi",
       "requirement_ids": [
         "termination_tfr_afam"
       ]
@@ -787,7 +787,7 @@
       "clause": "Art. 31",
       "text": 1,
       "page": 45,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "quote": "con decorrenza dall’1/1/2024: degli importi mensili lordi, per tredici mensilità",
       "requirement_ids": [
         "termination_tfr_afam_2024"
       ]
@@ -868,6 +868,14 @@
       "page": 179,
       "quote": "Le parti si impegnano a prevedere una fase istruttoria",
       "reason": "Promise to investigate future professional valuation; no enacted payment."
+    },
+    {
+      "institute": "five_day_technical_admin_30_32_2005_exception",
+      "clause": "Art. 9(5), p. 8, superseded by Art. 6 of CCNL AFAM 4 August 2010, p. 5",
+      "text": 3,
+      "page": 8,
+      "quote": "tranne che per il personale tecnico e amministrativo",
+      "reason": "The signed 2010 Art. 6 replaces paragraph 5 without the technical/administrative exception, effective 4 August 2010 (2010 Art. 1(4), p. 3). Five-day staff now receive 26/28 days."
     }
   ],
   "perimeter_verified": false,
