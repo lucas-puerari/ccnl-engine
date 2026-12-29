@@ -1309,7 +1309,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-convivente-orario-ridotto",
       "ruleset_version": "2026.3",
-      "source_hash": "35f01847245d4a7cc4d3659eeea78bb086314a7080ae5d358f38375fd976208d",
+      "source_hash": "ce67ab05d44adf029e3efb97cfb2005fb874531802c79ed5a1957361dbcd231b",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-convivente-orario-ridotto.json.gz"
@@ -1326,7 +1326,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-convivente",
       "ruleset_version": "2026.3",
-      "source_hash": "742a5379cf48df476a692bf98271e681320358205108519dfba0b071fb658d72",
+      "source_hash": "967ba369b759596650fd21bea5edf5e2edf24610726e46f9a93acb17f1a7b8b0",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-convivente.json.gz"

@@ -3,7 +3,7 @@
 | Lavoratori | 804.464 |
 |---|---|
 | **Codice CNEL** | H501 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 28 ottobre 2025 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 69 su 69 |
 | **Ultimo controllo** | 26 dicembre 2026 |

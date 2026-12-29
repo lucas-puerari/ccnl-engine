@@ -20,6 +20,7 @@
       "UILTUCS-UIL",
       "FEDERCOLF"
     ],
+    "agreement_date": "2025-10-28",
     "sources": [
       {
         "document_id": "lavorodomestico-assindatcolf-it-wp-content-uploads-2026-04-ccnl-pdf",
@@ -1198,7 +1199,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
-    "source_hash": "35f01847245d4a7cc4d3659eeea78bb086314a7080ae5d358f38375fd976208d",
+    "source_hash": "ce67ab05d44adf029e3efb97cfb2005fb874531802c79ed5a1957361dbcd231b",
     "published_at": "2026-10-08",
     "source_type": "commercial_secondary"
   },
