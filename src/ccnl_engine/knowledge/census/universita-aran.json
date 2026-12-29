@@ -812,9 +812,11 @@
       "discriminant": "compensatory_bank",
       "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.time_supplements.overtime_bands — le ore di lavoro straordinario saranno retribuite.",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2006-2009 art. 27(1-3), pp. 22-23: up to EUR 19.04 per banked hour/month lacks conditional April cashout after rest is denied."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_universita_selected_clauses_text.py::test_denied_banked_rest_is_paid_when_authorized_hours_are_reported"
+      ],
+      "remediation": "2008 art. 27(1-3), pp. 22-23: denied banked rest pays authorized hours reported for April at the 2026 table B4 rate, p. 21."
     },
     {
       "id": "overtime_drivers",
@@ -940,9 +942,9 @@
       "discriminant": "family_events",
       "rule": "lutti per decesso del coniuge o di un parente entro il secondo grado",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model paid_leave_family_events in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "2024 art. 97(1,4), pp. 114-115: \"permessi retribuiti\" for mourning preserve \"l’intera retribuzione\"; nothing extra is owed by monthly payroll."
     },
     {
       "id": "paid_leave_fixed_term",
@@ -955,9 +957,9 @@
       "discriminant": "fixed_term",
       "rule": "permessi retribuiti per motivi personali o familiari",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model paid_leave_fixed_term in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "2024 art. 105(1)(e), p. 125: \"permessi retribuiti per motivi personali o familiari\" preserve monthly pay; nothing extra is owed by payroll."
     },
     {
       "id": "paid_leave_personal_hours",
@@ -970,9 +972,9 @@
       "discriminant": "personal_hours",
       "rule": "18 paid hours yearly, pro-rated for part-time; includes position pay but not actual-service allowances.",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model paid_leave_personal_hours in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "2024 art. 98(1,3-4), p. 115: \"18 ore di permesso retribuito\" give \"l’intera retribuzione\"; nothing extra is owed by monthly payroll."
     },
     {
       "id": "paid_training_ep_36_hours",
@@ -985,9 +987,9 @@
       "discriminant": "ep_36_hours",
       "rule": "Fino ad un massimo di 36 ore annue retribuite",
       "calculation": "paid_training",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model paid_training_ep_36_hours in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "2008 art. 73(2), p. 51: \"massimo di 36 ore annue retribuite\" leaves monthly pay unchanged; nothing extra is owed by payroll."
     },
     {
       "id": "parental_leave_first_thirty_days",
@@ -1018,9 +1020,9 @@
       "discriminant": "hourly",
       "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.parental_hourly.day_hours — 6 hours/full-time day; part-time scaled (repo/src/ccnl_engine/absence/insured/parental/hourly/handlers.py)",
       "calculation": "parental_leave",
-      "state": "unverified",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Collect a universita-aran hourly-parental-leave test asserting the six-hour conversion and part-time proration; check the engine limitation for hourly CCNL rules."
+      "remediation": "2024 art. 102(2), p. 120: EUR 12.50/hour at 1,949.99/156; missing verified hourly deduction base, so even six-hour leave posts no INPS pay."
     },
     {
       "id": "part_time_all",
@@ -1033,9 +1035,11 @@
       "discriminant": "all",
       "rule": "Il rapporto di lavoro a tempo parziale può essere costituito relativamente a tutte le categorie",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model part_time_all in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_universita_selected_clauses_text.py::test_part_time_is_available_at_each_area"
+      ],
+      "remediation": "2008 art. 21(1), p. 17: all four areas accept a stated 18-hour part-time employment with positive monthly pay."
     },
     {
       "id": "part_time_fixed_pay_proration",
@@ -1048,9 +1052,11 @@
       "discriminant": "fixed_pay_proration",
       "rule": "Il trattamento economico del personale con rapporto di lavoro a tempo parziale è",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model part_time_fixed_pay_proration in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_universita_selected_clauses_text.py::test_part_time_halves_collaborator_fixed_monthly_pay"
+      ],
+      "remediation": "2024 art. 109(10), p. 132: stated 18/36 hours halve fixed Collaboratori pay from 2026 table B2, p. 22."
     },
     {
       "id": "pension_fund_perseo_sirio",
@@ -1080,9 +1086,9 @@
       "discriminant": "ep_fund_minimum",
       "rule": "At least 15% of eligible EP fund allocated to result pay; not individual fixed award.",
       "calculation": "performance_bonus",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model performance_bonus_ep_fund_minimum in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "2024 art. 88(9), p. 105: \"almeno il 15% delle risorse del fondo\" is reserved for the fund; nothing is owed to an individual by payroll."
     },
     {
       "id": "performance_bonus_ep_results",
@@ -1095,9 +1101,11 @@
       "discriminant": "ep_results",
       "rule": "L'importo della retribuzione di risultato eventualmente spettante è compreso tra il 10 % e",
       "calculation": "performance_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model performance_bonus_ep_results in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_universita_selected_clauses_text.py::test_ep_result_award_is_paid_at_the_locally_assessed_amount"
+      ],
+      "remediation": "2008 art. 76(4), p. 53, retained by 2024 art. 88(11), p. 105: a locally assessed 10% EP result is paid as a bonus event."
     },
     {
       "id": "performance_bonus_local_results",
