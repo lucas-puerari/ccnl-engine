@@ -117,6 +117,8 @@ def _codes(result: PeriodResult) -> set[str]:
 def _run(month: int = 1, **kwargs: Any) -> PeriodResult:  # noqa: ANN401
     """Compute the run of ``month`` 2026 of a Federmeccanica C3 worker.
 
+    ``repo`` replaces the bundled data.
+
     Returns:
         The result of the run, a termination run unless ``run`` is given.
     """
@@ -128,6 +130,7 @@ def _run(month: int = 1, **kwargs: Any) -> PeriodResult:  # noqa: ANN401
     kwargs.setdefault(
         "run", PayrollRun(run_kind=RunKind.TERMINATION, month=month, year=2026)
     )
+    repo = kwargs.pop("repo", None) or bundled_repository()
     year = kwargs.pop("year", 2026)
     payment_date = kwargs.pop("payment_date", date(year, month, 27))
     kwargs.setdefault("ccnl_id", "metalmeccanico-federmeccanica")
@@ -140,7 +143,7 @@ def _run(month: int = 1, **kwargs: Any) -> PeriodResult:  # noqa: ANN401
             seniority=new_hire(2020),
             **kwargs,
         ),
-        repo=bundled_repository(),
+        repo=repo,
         resolver=bundled_policies(),
     )
 
