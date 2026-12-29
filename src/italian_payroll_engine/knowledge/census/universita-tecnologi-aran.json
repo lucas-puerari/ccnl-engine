@@ -1081,9 +1081,11 @@
       "discriminant": "leave_vertical_proportion",
       "rule": "verticale hanno diritto ad un numero di giorni di ferie proporzionato",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 109 c. 9, PDF p. 133, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_vertical_text.py::test_vertical_week_prorates_leave_days"
+      ],
+      "remediation": "2024 art. 109(9), PDF pp. 133-134: annual leave prorates by actual working days in a vertical week. 2024 art. 95(5), PDF p. 113 gives 28 days after three years on five days; 28/12 x 3/5 = 1.4 days monthly. The six-day entitlement also remains available."
     },
     {
       "id": "part_time_notice_actual_periods",
