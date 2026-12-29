@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 2 su 104 |
+| **Clausole con risposta** | 26 su 128 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -27,12 +27,14 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 14 clausole, 0 calcolate"
+??? note "Paga base: 38 clausole, 24 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assegno ad personam | Art. 7 c. 1 | non ancora calcolata |
     | Assegno ad personam | Art. 7 c. 2 | non ancora calcolata |
     | Minimo tabellare (6 clausole) | Tabella A | non ancora calcolata |
+    | Minimo tabellare (12 clausole) | Tabella B1 - Tecnologi a tempo indeterminato | calcolata |
+    | Minimo tabellare (12 clausole) | Tabella B2 - Tecnologi a tempo indeterminato | calcolata |
     | Retribuzione durante la sospensione | Art. 26 c. 1 | non ancora calcolata |
     | Retribuzione durante la sospensione | Art. 26 c. 2 | non ancora calcolata |
     | Retribuzione durante la sospensione | Art. 27 c. 1 | non ancora calcolata |

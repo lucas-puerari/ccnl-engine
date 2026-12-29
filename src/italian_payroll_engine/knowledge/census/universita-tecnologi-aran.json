@@ -243,6 +243,414 @@
       "remediation": "Use signed Table A: 36.940,00 annual for twelve monthly payments, plus a thirteenth; effective 25 February 2026, not March 2026."
     },
     {
+      "id": "base_salary_technologists_b1_0_a_5_2026_03_01",
+      "institute": "base_salary",
+      "variant": "technologists_b1_0_a_5_2026_03_01",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Tabella B1 - Tecnologi a tempo indeterminato"
+      },
+      "discriminant": "technologists_b1_0_a_5_2026_03_01",
+      "rule": "128,15",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[0_a_5]"
+      ],
+      "remediation": "2025-2027 table B1, PDF p. 21: band 0 a 5, 2026-03-01, 128,15. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
+    },
+    {
+      "id": "base_salary_technologists_b1_0_a_5_2027_01_01",
+      "institute": "base_salary",
+      "variant": "technologists_b1_0_a_5_2027_01_01",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Tabella B1 - Tecnologi a tempo indeterminato"
+      },
+      "discriminant": "technologists_b1_0_a_5_2027_01_01",
+      "rule": "326,87",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[0_a_5]"
+      ],
+      "remediation": "2025-2027 table B1, PDF p. 21: band 0 a 5, 2027-01-01, 326,87. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
+    },
+    {
+      "id": "base_salary_technologists_b1_12_a_17_2026_03_01",
+      "institute": "base_salary",
+      "variant": "technologists_b1_12_a_17_2026_03_01",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Tabella B1 - Tecnologi a tempo indeterminato"
+      },
+      "discriminant": "technologists_b1_12_a_17_2026_03_01",
+      "rule": "158,75",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[12_a_17]"
+      ],
+      "remediation": "2025-2027 table B1, PDF p. 21: band 12 a 17, 2026-03-01, 158,75. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
+    },
+    {
+      "id": "base_salary_technologists_b1_12_a_17_2027_01_01",
+      "institute": "base_salary",
+      "variant": "technologists_b1_12_a_17_2027_01_01",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Tabella B1 - Tecnologi a tempo indeterminato"
+      },
+      "discriminant": "technologists_b1_12_a_17_2027_01_01",
+      "rule": "404,92",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[12_a_17]"
+      ],
+      "remediation": "2025-2027 table B1, PDF p. 21: band 12 a 17, 2027-01-01, 404,92. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
+    },
+    {
+      "id": "base_salary_technologists_b1_18_a_23_2026_03_01",
+      "institute": "base_salary",
+      "variant": "technologists_b1_18_a_23_2026_03_01",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Tabella B1 - Tecnologi a tempo indeterminato"
+      },
+      "discriminant": "technologists_b1_18_a_23_2026_03_01",
+      "rule": "174,05",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[18_a_23]"
+      ],
+      "remediation": "2025-2027 table B1, PDF p. 21: band 18 a 23, 2026-03-01, 174,05. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
+    },
+    {
+      "id": "base_salary_technologists_b1_18_a_23_2027_01_01",
+      "institute": "base_salary",
+      "variant": "technologists_b1_18_a_23_2027_01_01",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Tabella B1 - Tecnologi a tempo indeterminato"
+      },
+      "discriminant": "technologists_b1_18_a_23_2027_01_01",
+      "rule": "443,94",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[18_a_23]"
+      ],
+      "remediation": "2025-2027 table B1, PDF p. 21: band 18 a 23, 2027-01-01, 443,94. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
+    },
+    {
+      "id": "base_salary_technologists_b1_24_a_30_2026_03_01",
+      "institute": "base_salary",
+      "variant": "technologists_b1_24_a_30_2026_03_01",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Tabella B1 - Tecnologi a tempo indeterminato"
+      },
+      "discriminant": "technologists_b1_24_a_30_2026_03_01",
+      "rule": "189,35",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[24_a_30]"
+      ],
+      "remediation": "2025-2027 table B1, PDF p. 21: band 24 a 30, 2026-03-01, 189,35. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
+    },
+    {
+      "id": "base_salary_technologists_b1_24_a_30_2027_01_01",
+      "institute": "base_salary",
+      "variant": "technologists_b1_24_a_30_2027_01_01",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Tabella B1 - Tecnologi a tempo indeterminato"
+      },
+      "discriminant": "technologists_b1_24_a_30_2027_01_01",
+      "rule": "482,97",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[24_a_30]"
+      ],
+      "remediation": "2025-2027 table B1, PDF p. 21: band 24 a 30, 2027-01-01, 482,97. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
+    },
+    {
+      "id": "base_salary_technologists_b1_31_in_poi_2026_03_01",
+      "institute": "base_salary",
+      "variant": "technologists_b1_31_in_poi_2026_03_01",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Tabella B1 - Tecnologi a tempo indeterminato"
+      },
+      "discriminant": "technologists_b1_31_in_poi_2026_03_01",
+      "rule": "204,65",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[31_in_poi]"
+      ],
+      "remediation": "2025-2027 table B1, PDF p. 21: band 31 in poi, 2026-03-01, 204,65. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
+    },
+    {
+      "id": "base_salary_technologists_b1_31_in_poi_2027_01_01",
+      "institute": "base_salary",
+      "variant": "technologists_b1_31_in_poi_2027_01_01",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Tabella B1 - Tecnologi a tempo indeterminato"
+      },
+      "discriminant": "technologists_b1_31_in_poi_2027_01_01",
+      "rule": "522,00",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[31_in_poi]"
+      ],
+      "remediation": "2025-2027 table B1, PDF p. 21: band 31 in poi, 2027-01-01, 522,00. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
+    },
+    {
+      "id": "base_salary_technologists_b1_6_a_11_2026_03_01",
+      "institute": "base_salary",
+      "variant": "technologists_b1_6_a_11_2026_03_01",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Tabella B1 - Tecnologi a tempo indeterminato"
+      },
+      "discriminant": "technologists_b1_6_a_11_2026_03_01",
+      "rule": "143,45",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[6_a_11]"
+      ],
+      "remediation": "2025-2027 table B1, PDF p. 21: band 6 a 11, 2026-03-01, 143,45. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
+    },
+    {
+      "id": "base_salary_technologists_b1_6_a_11_2027_01_01",
+      "institute": "base_salary",
+      "variant": "technologists_b1_6_a_11_2027_01_01",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Tabella B1 - Tecnologi a tempo indeterminato"
+      },
+      "discriminant": "technologists_b1_6_a_11_2027_01_01",
+      "rule": "365,89",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[6_a_11]"
+      ],
+      "remediation": "2025-2027 table B1, PDF p. 21: band 6 a 11, 2027-01-01, 365,89. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
+    },
+    {
+      "id": "base_salary_technologists_b2_0_a_5_2026_03_01",
+      "institute": "base_salary",
+      "variant": "technologists_b2_0_a_5_2026_03_01",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Tabella B2 - Tecnologi a tempo indeterminato"
+      },
+      "discriminant": "technologists_b2_0_a_5_2026_03_01",
+      "rule": "34.537,80",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[0_a_5]"
+      ],
+      "remediation": "2025-2027 table B2, PDF p. 22: band 0 a 5, 2026-03-01, 34.537,80. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
+    },
+    {
+      "id": "base_salary_technologists_b2_0_a_5_2027_01_01",
+      "institute": "base_salary",
+      "variant": "technologists_b2_0_a_5_2027_01_01",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Tabella B2 - Tecnologi a tempo indeterminato"
+      },
+      "discriminant": "technologists_b2_0_a_5_2027_01_01",
+      "rule": "36.922,44",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[0_a_5]"
+      ],
+      "remediation": "2025-2027 table B2, PDF p. 22: band 0 a 5, 2027-01-01, 36.922,44. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
+    },
+    {
+      "id": "base_salary_technologists_b2_12_a_17_2026_03_01",
+      "institute": "base_salary",
+      "variant": "technologists_b2_12_a_17_2026_03_01",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Tabella B2 - Tecnologi a tempo indeterminato"
+      },
+      "discriminant": "technologists_b2_12_a_17_2026_03_01",
+      "rule": "42.785,00",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[12_a_17]"
+      ],
+      "remediation": "2025-2027 table B2, PDF p. 22: band 12 a 17, 2026-03-01, 42.785,00. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
+    },
+    {
+      "id": "base_salary_technologists_b2_12_a_17_2027_01_01",
+      "institute": "base_salary",
+      "variant": "technologists_b2_12_a_17_2027_01_01",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Tabella B2 - Tecnologi a tempo indeterminato"
+      },
+      "discriminant": "technologists_b2_12_a_17_2027_01_01",
+      "rule": "45.739,04",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[12_a_17]"
+      ],
+      "remediation": "2025-2027 table B2, PDF p. 22: band 12 a 17, 2027-01-01, 45.739,04. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
+    },
+    {
+      "id": "base_salary_technologists_b2_18_a_23_2026_03_01",
+      "institute": "base_salary",
+      "variant": "technologists_b2_18_a_23_2026_03_01",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Tabella B2 - Tecnologi a tempo indeterminato"
+      },
+      "discriminant": "technologists_b2_18_a_23_2026_03_01",
+      "rule": "46.908,60",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[18_a_23]"
+      ],
+      "remediation": "2025-2027 table B2, PDF p. 22: band 18 a 23, 2026-03-01, 46.908,60. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
+    },
+    {
+      "id": "base_salary_technologists_b2_18_a_23_2027_01_01",
+      "institute": "base_salary",
+      "variant": "technologists_b2_18_a_23_2027_01_01",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Tabella B2 - Tecnologi a tempo indeterminato"
+      },
+      "discriminant": "technologists_b2_18_a_23_2027_01_01",
+      "rule": "50.147,28",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[18_a_23]"
+      ],
+      "remediation": "2025-2027 table B2, PDF p. 22: band 18 a 23, 2027-01-01, 50.147,28. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
+    },
+    {
+      "id": "base_salary_technologists_b2_24_a_30_2026_03_01",
+      "institute": "base_salary",
+      "variant": "technologists_b2_24_a_30_2026_03_01",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Tabella B2 - Tecnologi a tempo indeterminato"
+      },
+      "discriminant": "technologists_b2_24_a_30_2026_03_01",
+      "rule": "51.032,20",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[24_a_30]"
+      ],
+      "remediation": "2025-2027 table B2, PDF p. 22: band 24 a 30, 2026-03-01, 51.032,20. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
+    },
+    {
+      "id": "base_salary_technologists_b2_24_a_30_2027_01_01",
+      "institute": "base_salary",
+      "variant": "technologists_b2_24_a_30_2027_01_01",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Tabella B2 - Tecnologi a tempo indeterminato"
+      },
+      "discriminant": "technologists_b2_24_a_30_2027_01_01",
+      "rule": "54.555,64",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[24_a_30]"
+      ],
+      "remediation": "2025-2027 table B2, PDF p. 22: band 24 a 30, 2027-01-01, 54.555,64. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
+    },
+    {
+      "id": "base_salary_technologists_b2_31_in_poi_2026_03_01",
+      "institute": "base_salary",
+      "variant": "technologists_b2_31_in_poi_2026_03_01",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Tabella B2 - Tecnologi a tempo indeterminato"
+      },
+      "discriminant": "technologists_b2_31_in_poi_2026_03_01",
+      "rule": "55.155,80",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[31_in_poi]"
+      ],
+      "remediation": "2025-2027 table B2, PDF p. 22: band 31 in poi, 2026-03-01, 55.155,80. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
+    },
+    {
+      "id": "base_salary_technologists_b2_31_in_poi_2027_01_01",
+      "institute": "base_salary",
+      "variant": "technologists_b2_31_in_poi_2027_01_01",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Tabella B2 - Tecnologi a tempo indeterminato"
+      },
+      "discriminant": "technologists_b2_31_in_poi_2027_01_01",
+      "rule": "58.964,00",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[31_in_poi]"
+      ],
+      "remediation": "2025-2027 table B2, PDF p. 22: band 31 in poi, 2027-01-01, 58.964,00. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
+    },
+    {
+      "id": "base_salary_technologists_b2_6_a_11_2026_03_01",
+      "institute": "base_salary",
+      "variant": "technologists_b2_6_a_11_2026_03_01",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Tabella B2 - Tecnologi a tempo indeterminato"
+      },
+      "discriminant": "technologists_b2_6_a_11_2026_03_01",
+      "rule": "38.661,40",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[6_a_11]"
+      ],
+      "remediation": "2025-2027 table B2, PDF p. 22: band 6 a 11, 2026-03-01, 38.661,40. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
+    },
+    {
+      "id": "base_salary_technologists_b2_6_a_11_2027_01_01",
+      "institute": "base_salary",
+      "variant": "technologists_b2_6_a_11_2027_01_01",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Tabella B2 - Tecnologi a tempo indeterminato"
+      },
+      "discriminant": "technologists_b2_6_a_11_2027_01_01",
+      "rule": "41.330,68",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_2025_2027_tables_text.py::test_technologist_tables_b1_and_b2[6_a_11]"
+      ],
+      "remediation": "2025-2027 table B2, PDF p. 22: band 6 a 11, 2027-01-01, 41.330,68. Test adds cumulative B1 to the sequence table A and checks the resulting B2 monthly tabular salary."
+    },
+    {
       "id": "child_sickness_under_three",
       "institute": "child_sickness",
       "variant": "under_three",

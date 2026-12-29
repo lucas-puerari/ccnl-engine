@@ -45,6 +45,28 @@
       ]
     },
     {
+      "id": "ad_personam",
+      "variant": "offset_by_future_increases",
+      "clause": "Art. 7 c. 2",
+      "text": 0,
+      "page": 7,
+      "quote": "è riassorbito con i successivi incrementi\nstipendiali, inclusi quelli conseguenti al passaggio alle posizioni stipendiali",
+      "requirement_ids": [
+        "salary_protection_offset_by_future_increases"
+      ]
+    },
+    {
+      "id": "ad_personam",
+      "variant": "reserved_competition_personal_allowance",
+      "clause": "Art. 7 c. 1",
+      "text": 0,
+      "page": 7,
+      "quote": "mantiene, a titolo di assegno ad personam riassorbibile, la differenza tra lo",
+      "requirement_ids": [
+        "salary_protection_reserved_competition_personal_allowance"
+      ]
+    },
+    {
       "id": "annual_leave",
       "variant": "cashout_exception",
       "clause": "Art. 95 c. 15 e dichiarazione n. 7",
@@ -207,6 +229,270 @@
       "quote": "36.940,00",
       "requirement_ids": [
         "base_salary_6_a_11_2026_02_25"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_0_a_5_2026_03_01",
+      "clause": "Tabella B1 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 21,
+      "quote": "da 0 a 5 128,15 326,87",
+      "requirement_ids": [
+        "base_salary_technologists_b1_0_a_5_2026_03_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_0_a_5_2027_01_01",
+      "clause": "Tabella B1 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 21,
+      "quote": "da 0 a 5 128,15 326,87",
+      "requirement_ids": [
+        "base_salary_technologists_b1_0_a_5_2027_01_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_12_a_17_2026_03_01",
+      "clause": "Tabella B1 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 21,
+      "quote": "da 12 a 17 158,75 404,92",
+      "requirement_ids": [
+        "base_salary_technologists_b1_12_a_17_2026_03_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_12_a_17_2027_01_01",
+      "clause": "Tabella B1 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 21,
+      "quote": "da 12 a 17 158,75 404,92",
+      "requirement_ids": [
+        "base_salary_technologists_b1_12_a_17_2027_01_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_18_a_23_2026_03_01",
+      "clause": "Tabella B1 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 21,
+      "quote": "da 18 a 23 174,05 443,94",
+      "requirement_ids": [
+        "base_salary_technologists_b1_18_a_23_2026_03_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_18_a_23_2027_01_01",
+      "clause": "Tabella B1 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 21,
+      "quote": "da 18 a 23 174,05 443,94",
+      "requirement_ids": [
+        "base_salary_technologists_b1_18_a_23_2027_01_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_24_a_30_2026_03_01",
+      "clause": "Tabella B1 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 21,
+      "quote": "da 24 a 30 189,35 482,97",
+      "requirement_ids": [
+        "base_salary_technologists_b1_24_a_30_2026_03_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_24_a_30_2027_01_01",
+      "clause": "Tabella B1 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 21,
+      "quote": "da 24 a 30 189,35 482,97",
+      "requirement_ids": [
+        "base_salary_technologists_b1_24_a_30_2027_01_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_31_in_poi_2026_03_01",
+      "clause": "Tabella B1 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 21,
+      "quote": "31 in poi 204,65 522,00",
+      "requirement_ids": [
+        "base_salary_technologists_b1_31_in_poi_2026_03_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_31_in_poi_2027_01_01",
+      "clause": "Tabella B1 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 21,
+      "quote": "31 in poi 204,65 522,00",
+      "requirement_ids": [
+        "base_salary_technologists_b1_31_in_poi_2027_01_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_6_a_11_2026_03_01",
+      "clause": "Tabella B1 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 21,
+      "quote": "da 6 a 11 143,45 365,89",
+      "requirement_ids": [
+        "base_salary_technologists_b1_6_a_11_2026_03_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_6_a_11_2027_01_01",
+      "clause": "Tabella B1 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 21,
+      "quote": "da 6 a 11 143,45 365,89",
+      "requirement_ids": [
+        "base_salary_technologists_b1_6_a_11_2027_01_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b2_0_a_5_2026_03_01",
+      "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 22,
+      "quote": "da 0 a 5 34.537,80 36.922,44",
+      "requirement_ids": [
+        "base_salary_technologists_b2_0_a_5_2026_03_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b2_0_a_5_2027_01_01",
+      "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 22,
+      "quote": "da 0 a 5 34.537,80 36.922,44",
+      "requirement_ids": [
+        "base_salary_technologists_b2_0_a_5_2027_01_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b2_12_a_17_2026_03_01",
+      "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 22,
+      "quote": "da 12 a 17 42.785,00 45.739,04",
+      "requirement_ids": [
+        "base_salary_technologists_b2_12_a_17_2026_03_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b2_12_a_17_2027_01_01",
+      "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 22,
+      "quote": "da 12 a 17 42.785,00 45.739,04",
+      "requirement_ids": [
+        "base_salary_technologists_b2_12_a_17_2027_01_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b2_18_a_23_2026_03_01",
+      "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 22,
+      "quote": "da 18 a 23 46.908,60 50.147,28",
+      "requirement_ids": [
+        "base_salary_technologists_b2_18_a_23_2026_03_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b2_18_a_23_2027_01_01",
+      "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 22,
+      "quote": "da 18 a 23 46.908,60 50.147,28",
+      "requirement_ids": [
+        "base_salary_technologists_b2_18_a_23_2027_01_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b2_24_a_30_2026_03_01",
+      "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 22,
+      "quote": "da 24 a 30 51.032,20 54.555,64",
+      "requirement_ids": [
+        "base_salary_technologists_b2_24_a_30_2026_03_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b2_24_a_30_2027_01_01",
+      "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 22,
+      "quote": "da 24 a 30 51.032,20 54.555,64",
+      "requirement_ids": [
+        "base_salary_technologists_b2_24_a_30_2027_01_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b2_31_in_poi_2026_03_01",
+      "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 22,
+      "quote": "31 in poi 55.155,80 58.964,00",
+      "requirement_ids": [
+        "base_salary_technologists_b2_31_in_poi_2026_03_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b2_31_in_poi_2027_01_01",
+      "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 22,
+      "quote": "31 in poi 55.155,80 58.964,00",
+      "requirement_ids": [
+        "base_salary_technologists_b2_31_in_poi_2027_01_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b2_6_a_11_2026_03_01",
+      "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 22,
+      "quote": "da 6 a 11 38.661,40 41.330,68",
+      "requirement_ids": [
+        "base_salary_technologists_b2_6_a_11_2026_03_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b2_6_a_11_2027_01_01",
+      "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 22,
+      "quote": "da 6 a 11 38.661,40 41.330,68",
+      "requirement_ids": [
+        "base_salary_technologists_b2_6_a_11_2027_01_01"
       ]
     },
     {
@@ -584,17 +870,6 @@
       ]
     },
     {
-      "id": "work_hours",
-      "variant": "outside_hours_cap",
-      "clause": "Art. 3 c. 2 c",
-      "text": 0,
-      "page": 5,
-      "quote": "il personale può impiegare fino a 160 ore annue al di fuori dell’orario di lavoro",
-      "requirement_ids": [
-        "professional_enrichment_outside_hours_cap"
-      ]
-    },
-    {
       "id": "protected_leave",
       "variant": "law_104",
       "clause": "Art. 99 c. 1",
@@ -636,28 +911,6 @@
       "quote": "Il\n   dipendente riammesso ha diritto a tutti gli assegni che sarebbero stati corrisposti nel\n   periodo di licenziamento",
       "requirement_ids": [
         "reinstatement_backpay_acquittal"
-      ]
-    },
-    {
-      "id": "ad_personam",
-      "variant": "offset_by_future_increases",
-      "clause": "Art. 7 c. 2",
-      "text": 0,
-      "page": 7,
-      "quote": "è riassorbito con i successivi incrementi\nstipendiali, inclusi quelli conseguenti al passaggio alle posizioni stipendiali",
-      "requirement_ids": [
-        "salary_protection_offset_by_future_increases"
-      ]
-    },
-    {
-      "id": "ad_personam",
-      "variant": "reserved_competition_personal_allowance",
-      "clause": "Art. 7 c. 1",
-      "text": 0,
-      "page": 7,
-      "quote": "mantiene, a titolo di assegno ad personam riassorbibile, la differenza tra lo",
-      "requirement_ids": [
-        "salary_protection_reserved_competition_personal_allowance"
       ]
     },
     {
@@ -903,17 +1156,6 @@
       ]
     },
     {
-      "id": "termination_pay",
-      "variant": "accrued_salary",
-      "clause": "Art. 1 c. 3",
-      "text": 0,
-      "page": 4,
-      "quote": "Gli effetti della presente sequenza contrattuale decorrono dal giorno successivo alla",
-      "requirement_ids": [
-        "termination_leaver_accrued_salary"
-      ]
-    },
-    {
       "id": "termination_notice",
       "variant": "death",
       "clause": "Art. 42 c. 3",
@@ -999,6 +1241,17 @@
       "quote": "I termini di preavviso decorrono dal primo giorno o dal giorno 16 di ciascun mese.",
       "requirement_ids": [
         "termination_notice_start_dates"
+      ]
+    },
+    {
+      "id": "termination_pay",
+      "variant": "accrued_salary",
+      "clause": "Art. 1 c. 3",
+      "text": 0,
+      "page": 4,
+      "quote": "Gli effetti della presente sequenza contrattuale decorrono dal giorno successivo alla",
+      "requirement_ids": [
+        "termination_leaver_accrued_salary"
       ]
     },
     {
@@ -1131,6 +1384,17 @@
       "quote": "l’orario di lavoro di cui al comma 1 è rilevato come media del quadrimestre",
       "requirement_ids": [
         "work_hours_four_month_average"
+      ]
+    },
+    {
+      "id": "work_hours",
+      "variant": "outside_hours_cap",
+      "clause": "Art. 3 c. 2 c",
+      "text": 0,
+      "page": 5,
+      "quote": "il personale può impiegare fino a 160 ore annue al di fuori dell’orario di lavoro",
+      "requirement_ids": [
+        "professional_enrichment_outside_hours_cap"
       ]
     },
     {
