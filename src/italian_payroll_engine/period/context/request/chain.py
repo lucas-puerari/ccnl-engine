@@ -28,6 +28,7 @@ from italian_payroll_engine.seniority.freeze.rules import (
     months_in_cohort,
     months_without_freeze,
 )
+from italian_payroll_engine.seniority.maturation import next_january_months
 from italian_payroll_engine.seniority.promotion.rules import before_promotion
 from italian_payroll_engine.seniority.services import seniority_months_at
 from italian_payroll_engine.working_time.flat_pay.rules import job_shared
@@ -142,6 +143,15 @@ def _category_chain(
     if increment_months is not None and request.seniority is not None:
         increment_months = max(
             0, increment_months + request.seniority.step_months_adjustment
+        )
+    if (
+        increment_months is not None
+        and request.seniority is not None
+        and contract.ccnl.parameters.seniority_increments.effective_from
+        == "next_january"
+    ):
+        increment_months = next_january_months(
+            request.seniority, contract.tctx.pay, increment_months
         )
     chain, scaling = _resolve_chain(
         contract.ccnl,

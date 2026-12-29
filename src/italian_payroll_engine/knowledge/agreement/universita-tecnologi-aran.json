@@ -110,16 +110,15 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-ir-2025-2027",
-            "title": "CCNL sui principali aspetti del trattamento economico, Comparto Istruzione e Ricerca 2025-2027, 1 luglio 2026",
+            "document_id": "sequenza-tecnologi-2026-02-24",
+            "title": "Sequenza contrattuale per i tecnologi a tempo indeterminato delle Università, 24 febbraio 2026",
             "kind": "amministrazione",
-            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-            "published_on": "2026-07-01",
-            "sha256": "8bced4eb922070bfc30ee5ec9aaa3f4644a6b251b1b48da492843be2a4758904"
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026_02_24_CIR-TECNOLOGI-SEQ.pdf",
+            "sha256": "9d464fcfabd7c254ab6d9249a4900c3d1b0ed2543752e061b7c34771bad1275c"
           },
-          "page": "22",
-          "section": "Tabella B2 - UNIVERSITÀ, personale Aree e CEL",
-          "quote": "Nuova retribuzione tabellare annua"
+          "page": "6",
+          "section": "Art. 6, Posizioni stipendiali all’interno del profilo",
+          "quote": "La valutazione avviene nel mese di dicembre dell’anno di riferimento ed il passaggio alla posizione stipendiale superiore decorre dal 1° gennaio dell’anno immediatamente successivo."
         },
         "extraction": {
           "method": "ai",
@@ -128,7 +127,7 @@
           "effective_from": "2024-01-01",
           "verification_status": "unverified"
         },
-        "transformation": "One tabellare per area, without seniority steps (the differenziali economici are individual, paid by the caller). The tecnologi a tempo indeterminato (from 1.3.2026) have six posizioni stipendiali (0-5, 6-11, 12-17, 18-23, 24-30, 31 and more years) as five steps after 6, 12, 18, 24 and 31 years (72, 72, 72, 72, 84 months)."
+        "transformation": "Five steps take effect in January after the year each period of service completes. A negative evaluation or disciplinary suspension is a caller-stated step_months_adjustment."
       },
       "tiers": [
         {
@@ -576,7 +575,8 @@
             }
           }
         }
-      ]
+      ],
+      "effective_from": "next_january"
     },
     "employer_funds": [
       {
@@ -844,6 +844,10 @@
         "kind": "info",
         "capability": "termination_notice",
         "text": "TERMINATION NOTICE (art. 43 of the University CCNL of 2008, applied by the sequence of 24 February 2026): 2, 3, 4 months up to 5, 10, over 10 years; resignation at half; from the next 1st or 16th."
+      },
+      {
+        "kind": "info",
+        "text": "Salary-step eligibility assumes a positive December evaluation unless the caller states a negative review (12 months) or disciplinary suspension (12 or 24 months) through SeniorityFact.step_months_adjustment. A step earned in a year is first paid the following January (sequence art. 6, PDF p. 6)."
       }
     ]
   },
@@ -853,7 +857,7 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "7e7781907eda4a0d6317690433104060def31583646bf34c279cc0c8d3ee0357",
+    "source_hash": "d8d1ced6767b86c69b143837d38d51911dce43625815c80f813277da10fc3ccf",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

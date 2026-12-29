@@ -6,6 +6,8 @@ Per il compenso accessorio dei supplenti tecnici, indica in `Employment.roles` l
 
 Indica in `EmploymentPeriod.started_on` la data di assunzione affinché l'ultimo mese utile del compenso accessorio sia liquidato per i giorni spettanti, ciascuno pari a un trentesimo.
 
+Per i tecnologi universitari, `seniority_increments.effective_from: "next_january"` rinvia ogni posizione stipendiale al 1 gennaio successivo all'anno in cui si completa il servizio richiesto. `SeniorityFact.step_months_adjustment` applica prima gli eventuali ritardi comunicati dall'Ateneo: -12 mesi per valutazione negativa o sospensione fino a cinque giorni, -24 per sospensione più lunga. Senza comunicazione si presume valutazione positiva; gli altri contratti non cambiano.
+
 ## Part time { #part-time }
 
 Passa `weekly_hours` e `full_time_weekly_hours` in `Employment`. Sono `WeeklyHours`: un `Decimal` maggiore di zero, non oltre 168, con al massimo due decimali (`Decimal("37.5")` significa 37 ore e 30 minuti; un `int` viene rifiutato). `weekly_hours` non può superare `full_time_weekly_hours`. Il motore ricava il rapporto tra i due e riduce la retribuzione contrattuale: 20 ore su 40 dimezzano il minimo mensile.

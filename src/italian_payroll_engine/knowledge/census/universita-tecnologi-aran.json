@@ -1320,9 +1320,11 @@
       "discriminant": "conditional_positive_evaluation",
       "rule": "sulla base dell’accertata valutazione positiva dell’attività effettivamente svolta.",
       "calculation": "salary_step",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 6 cc. 1-2, PDF p. 6, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/seniority/test_tecnologi_steps_text.py::test_steps_after_december_evaluation[start1-0-2027-1-367.35]"
+      ],
+      "remediation": "Sequence art. 6, PDF pp. 6-7: the five tier thresholds are paid only from January following the year earned. Positive evaluation is assumed unless the caller states negative evaluation or disciplinary suspension through step_months_adjustment (-12 or -24)."
     },
     {
       "id": "salary_step_january_after_december_evaluation",
@@ -1335,9 +1337,11 @@
       "discriminant": "january_after_december_evaluation",
       "rule": "posizione stipendiale superiore decorre dal 1° gennaio dell’anno",
       "calculation": "salary_step",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 6 c. 3, PDF p. 6, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/seniority/test_tecnologi_steps_text.py::test_steps_after_december_evaluation[start1-0-2027-1-367.35]"
+      ],
+      "remediation": "Sequence art. 6, PDF pp. 6-7: the five tier thresholds are paid only from January following the year earned. Positive evaluation is assumed unless the caller states negative evaluation or disciplinary suspension through step_months_adjustment (-12 or -24)."
     },
     {
       "id": "salary_step_negative_review_one_year",
@@ -1350,9 +1354,11 @@
       "discriminant": "negative_review_one_year",
       "rule": "alla maturazione di un ulteriore anno di attività.",
       "calculation": "salary_step",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 6 c. 4, PDF p. 7, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/seniority/test_tecnologi_steps_text.py::test_steps_after_december_evaluation[start7--12-2027-1-367.35]"
+      ],
+      "remediation": "Sequence art. 6, PDF pp. 6-7: the five tier thresholds are paid only from January following the year earned. Positive evaluation is assumed unless the caller states negative evaluation or disciplinary suspension through step_months_adjustment (-12 or -24)."
     },
     {
       "id": "salary_step_six_bands_five_steps",
@@ -1365,9 +1371,11 @@
       "discriminant": "six_bands_five_steps",
       "rule": "Il passaggio tra una posizione stipendiale e l’altra potrà essere acquisito",
       "calculation": "salary_step",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Six band thresholds are 0, 6, 12, 18, 24 and 31 years; apply only on positive December evaluation, effective the following January."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/seniority/test_tecnologi_steps_text.py::test_steps_after_december_evaluation[start11-0-2027-1-1836.80]"
+      ],
+      "remediation": "Sequence art. 6, PDF pp. 6-7: the five tier thresholds are paid only from January following the year earned. Positive evaluation is assumed unless the caller states negative evaluation or disciplinary suspension through step_months_adjustment (-12 or -24)."
     },
     {
       "id": "salary_step_suspension_over_five_days",
@@ -1380,9 +1388,11 @@
       "discriminant": "suspension_over_five_days",
       "rule": "di due anni di ritardo in caso di sanzione disciplinare di sospensione dal servizio",
       "calculation": "salary_step",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 6 c. 5 a, PDF p. 7, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/seniority/test_tecnologi_steps_text.py::test_steps_after_december_evaluation[start9--24-2027-1-367.35]"
+      ],
+      "remediation": "Sequence art. 6, PDF pp. 6-7: the five tier thresholds are paid only from January following the year earned. Positive evaluation is assumed unless the caller states negative evaluation or disciplinary suspension through step_months_adjustment (-12 or -24)."
     },
     {
       "id": "salary_step_suspension_up_to_five_days",
@@ -1395,9 +1405,11 @@
       "discriminant": "suspension_up_to_five_days",
       "rule": "un anno di ritardo in caso di sanzione disciplinare di sospensione dal servizio",
       "calculation": "salary_step",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 6 c. 5 b, PDF p. 7, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/seniority/test_tecnologi_steps_text.py::test_steps_after_december_evaluation[start7--12-2027-1-367.35]"
+      ],
+      "remediation": "Sequence art. 6, PDF pp. 6-7: the five tier thresholds are paid only from January following the year earned. Positive evaluation is assumed unless the caller states negative evaluation or disciplinary suspension through step_months_adjustment (-12 or -24)."
     },
     {
       "id": "short_leave_unrecovered",

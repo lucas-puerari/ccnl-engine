@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 44 su 132 |
+| **Clausole con risposta** | 50 su 132 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -43,15 +43,15 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Retribuzione durante la sospensione | Art. 27 cc. 7-9 | non ancora calcolata |
     | Voci della retribuzione | Art. 4 | calcolata |
 
-??? note "Scatti e premi di anzianità: 6 clausole, 0 calcolate"
+??? note "Scatti e premi di anzianità: 6 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Scatti di anzianità | Art. 6 c. 2 / Tabella A | non ancora calcolata |
-    | Scatti di anzianità | Art. 6 c. 3 | non ancora calcolata |
-    | Scatti di anzianità | Art. 6 c. 4 | non ancora calcolata |
-    | Scatti di anzianità | Art. 6 c. 5 a | non ancora calcolata |
-    | Scatti di anzianità | Art. 6 c. 5 b | non ancora calcolata |
-    | Scatti di anzianità | Art. 6 cc. 1-2 | non ancora calcolata |
+    | Scatti di anzianità | Art. 6 c. 2 / Tabella A | calcolata |
+    | Scatti di anzianità | Art. 6 c. 3 | calcolata |
+    | Scatti di anzianità | Art. 6 c. 4 | calcolata |
+    | Scatti di anzianità | Art. 6 c. 5 a | calcolata |
+    | Scatti di anzianità | Art. 6 c. 5 b | calcolata |
+    | Scatti di anzianità | Art. 6 cc. 1-2 | calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |

@@ -10,7 +10,7 @@
 | **Lavoratori** | 1.254.737 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 44 su 132 |
+| **Clausole con risposta** | 50 su 132 |
 
 [← Scheda del contratto](../universita-tecnologi-aran.md)
 
@@ -146,6 +146,8 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     For public employees hired before 2001 who opt into TFR and join Perseo Sirio, 28.94% of the TFR accrual is allocated notionally by INPS or the public employer (for staff not enrolled with INPS for end-of-service benefits). For those enrolled with INPS for TFS, the additional 1.5% of the TFS contribution base is also accrued notionally by INPS. Neither is a monthly cash fund contribution or extra employer payroll cost. The run posts the ordinary TFR base and accrual, not these outside-run notional allocations; transfer to the fund occurs on termination subject to the continuity condition. Fund information note, public employee schedule p. 3, note (1): 'Le quote di TFR dei dipendenti pubblici non sono versate al fondo ma sono accantonate figurativamente presso:'.
     
     TERMINATION NOTICE (art. 43 of the University CCNL of 2008, applied by the sequence of 24 February 2026): 2, 3, 4 months up to 5, 10, over 10 years; resignation at half; from the next 1st or 16th.
+    
+    Salary-step eligibility assumes a positive December evaluation unless the caller states a negative review (12 months) or disciplinary suspension (12 or 24 months) through SeniorityFact.step_months_adjustment. A step earned in a year is first paid the following January (sequence art. 6, PDF p. 6).
     
 
 ## Dati
