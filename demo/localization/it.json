@@ -320,7 +320,7 @@
   "trust.no_comparison": "Per questo CCNL nessun totale è stato ancora confrontato con un'altra fonte.",
   "trust.none": "nessuno",
   "trust.not_payable": "È una stima, non una busta paga da pagare. Il motore non conosce:",
-  "trust.payable": "Il motore ha tutti i dati che gli servono per questo calcolo.",
+  "trust.payable": "Il motore ha tutti i dati che gli servono per questo calcolo. Resta una stima, non una busta paga da pagare.",
   "trust.readiness": "Regole del CCNL: {tier}.",
   "trust.tier.ai_verified": "verificate da AI",
   "trust.tier.draft": "bozza, importi non ancora ricontrollati",
