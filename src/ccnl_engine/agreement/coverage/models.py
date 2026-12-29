@@ -20,7 +20,7 @@ from ccnl_engine.agreement.coverage.basis import CapabilityBasis
 from ccnl_engine.agreement.types import NoteKind
 from ccnl_engine.compensation.board.live_in.models import LiveInBoardShares
 from ccnl_engine.compensation.board.price.models import BoardPrices
-from ccnl_engine.compensation.duties.models import HigherDutiesPay
+from ccnl_engine.compensation.duties.models import HigherDutiesPay, ReplacementRetention
 from ccnl_engine.compensation.legacy_holiday.models import LegacyHolidayPayment
 from ccnl_engine.compensation.part_time.models import PartTimePay
 from ccnl_engine.compensation.probation_exit.models import ProbationExitPay
@@ -281,6 +281,7 @@ class CCNLWorkRules(BaseModel):
     thirteenth_presence_allowances: RuleProvenance | None = None
     shift_premiums_on_leave: RuleProvenance | None = None
     higher_duties: HigherDutiesPay | None = None
+    replacement_retention: ReplacementRetention | None = None
     shift_averages: tuple[ShiftAverage, ...] = ()
 
 

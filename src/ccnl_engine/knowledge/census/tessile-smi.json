@@ -3002,9 +3002,12 @@
       "discriminant": "cotton_weaving_18_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "EUR 93.15/month at level 3: level 2 weaving machine duty needs automatic level 3 after 18 months; passage notices do not price it."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_cotton_weaving_text.py::test_cotton_weaving_after_eighteen_months",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_cotton_weaving_text.py::test_cotton_weaving_before_eighteen_months"
+      ],
+      "remediation": ""
     },
     {
       "id": "worker_category_cutter_18_month",
@@ -3155,7 +3158,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "2022 p. 144: EUR 290.34/month level 1-to-2 spread; table-note wage not legible in supplied texts; no priced hunting entry wage."
+      "remediation": "EUR 290.34/month level 1-to-2 spread in 2026; p. 144 requires a first-hire wage from an unprinted salary-table note. Entry amount is unreadable."
     },
     {
       "id": "worker_category_inkjet_training_3_to_12",
@@ -3424,7 +3427,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "EUR 1,516.28/month level 2 in April 2023: missing photogravure-specific ERN and two-year graduate classification."
+      "remediation": "EUR 1,760.02/month level 2 in 2026 general table; p. 166 limits the level to two years without naming the destination. Cannot price the promotion."
     },
     {
       "id": "worker_category_photogravure_first_hire_12_month",
@@ -3439,7 +3442,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "PDF p. 166: level 1 up to 12 months; photogravure-specific ERN has no selected table. EUR 1,469.68/month ordinary level 1 at stake; need sector ERN."
+      "remediation": "EUR 1,469.68/month level 1 in 2026 general table; p. 166 sets a 12-month ceiling but no destination level. Cannot price the subsequent level."
     },
     {
       "id": "worker_category_professional_apprentice_levels",
@@ -3488,9 +3491,17 @@
       "discriminant": "replacement_half_difference",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2022 p. 70: EUR 42.89/month for level 3 replacing level 4, then returning; no retained 50% difference after six months event."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_replacement_retention_text.py::test_retained_half_after_six_month_replacement",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_replacement_retention_text.py::test_no_retention_before_six_months",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_replacement_retention_text.py::test_no_retention_without_absent_worker",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_replacement_retention_text.py::test_retention_refuses_invalid_higher_level",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_replacement_retention_text.py::test_retention_uses_level_difference_not_seniority",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_replacement_retention_text.py::test_retention_refuses_lower_level",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_replacement_retention_text.py::test_no_retention_when_replacement_ends_this_month"
+      ],
+      "remediation": "Collective company element differences must be stated by the employer separately; base-level ERN retention is computed from the level table."
     },
     {
       "id": "worker_category_retail_store_roles",

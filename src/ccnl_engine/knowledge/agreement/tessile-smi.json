@@ -3305,6 +3305,37 @@
               "review_id": "2026-12-28-ai-textile-six-rows"
             }
           }
+        },
+        {
+          "role": "cotton_weaving_machine",
+          "to": "3",
+          "from_day": "2022-01-31",
+          "after_months": 18,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "135, 137",
+              "section": "Capitolo VII, Cotone, livelli 3 e 2",
+              "quote": "Addetto alle macchine di tessitura (per i primi 18 mesi); (dopo 18 mesi di permanenza al secondo livello)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:13:29+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T04:13:29+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-cotton-weaving"
+            }
+          }
         }
       ]
     },
@@ -10319,7 +10350,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "ed21c46d30650d163b32fcd3ae98cf17fd874a6865cf96eaf44c1c4d25ae506d",
+    "source_hash": "d56f43cece5f693d210460ecd5c4036df76e39e193997867dc8866fa5883b9ae",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -15390,6 +15421,67 @@
         ],
         "advanced_to_recovery": true
       }
+    },
+    "replacement_retention": {
+      "after_months": 6,
+      "fraction": "0.5",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "tessile-smi-testo-coordinato-2022",
+            "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          "page": "70",
+          "section": "Art. 51, cambiamento di mansioni",
+          "quote": "Il lavoratore che ritorna alle precedenti mansioni dopo aver sostituito per almeno sei mesi un assente con diritto alla conservazione del posto, ha diritto a conservare il 50% della differenza fra le due retribuzioni (elemento retributivo nazionale più elementi collettivi aziendali)."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-29T04:16:34+01:00",
+          "effective_from": "2022-01-31",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-29T04:16:34+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-29-gpt-6-sol-replacement-retention"
+        }
+      }
+    },
+    "higher_duties": {
+      "passage_months": 3,
+      "split_passage": {
+        "above_months": 3,
+        "within_months": 24
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "tessile-smi-testo-coordinato-2022",
+            "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          "page": "69-70",
+          "section": "Art. 51, cambiamento di mansioni",
+          "quote": "Il lavoratore che venga temporaneamente adibito, per comprovate esigenze di ordine tecnico, a mansioni che comportino maggiore retribuzione, ha diritto, oltre alla propria retribuzione, alla differenza tra la retribuzione (elemento retributivo nazionale più elementi collettivi aziendali) di competenza del proprio livello e quella prevista per le mansioni di livello superiore, per il tempo in cui vi è adibito."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-29T04:22:15+01:00",
+          "effective_from": "2022-01-31",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-29T04:22:15+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-29-gpt-6-sol-replacement-active-duties"
+        }
+      }
     }
   },
   "verification": {
@@ -19493,6 +19585,136 @@
         "independence": "same_process",
         "checked": [
           "census.union_leave_previmoda_assembly_day"
+        ]
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-cotton-weaving",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Cotton weaving machine classification, signed 2022 PDF pp. 135 and 137. Checked at 04:13:29+01:00.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Level 2 for the first 18 months, level 3 after 18 complete months at level 2. Renewal PDF p. 37 level 2 EUR 1,760.02 and level 3 EUR 1,853.17 in 2026: EUR 93.15 monthly increase."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "levels.base_salary",
+          "census.worker_category_cotton_weaving_18_month"
+        ]
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-replacement-retention",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Art. 51 signed PDF p. 70: retention after return from six months of replacing a worker with job protection. Checked at 04:16:34+01:00.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Half of the difference between level 4 and 3 ERN in 2026 is (EUR 1,938.95 - EUR 1,853.17) / 2 = EUR 42.89 per month. Collective company elements, if applicable, also belong in the difference and require employer facts."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.replacement_retention",
+          "levels.base_salary",
+          "census.worker_category_replacement_half_difference"
+        ]
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-hunting-12-month",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "hunting_12_month classification, signed 2022 PDF p. 144 and ERN p. 175, renewal p. 37. Checked at 04:18:01+01:00.",
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Hunting first hire: level 2 after 12 months; the contract points to a table note for entry wage, but no amount is printed. EUR 290.34/month level 1-to-2 spread."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "census.worker_category_hunting_12_month"
+        ]
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-photogravure-cad-2-years",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "photogravure_cad_2_years classification, signed 2022 PDF p. 166 and ERN p. 175, renewal p. 37. Checked at 04:18:01+01:00.",
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "CAD-qualified operators stay at level 2 for two years; no destination level is named. The 2022 special ERN table p. 175 ends 31 March 2024; renewal p. 37 prints only general ERN."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "census.worker_category_photogravure_cad_2_years"
+        ]
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-photogravure-first-hire-12-month",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "photogravure_first_hire_12_month classification, signed 2022 PDF p. 166 and ERN p. 175, renewal p. 37. Checked at 04:18:01+01:00.",
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "First-hire simple-work operators belong at level 1 no longer than 12 months; no automatic destination is identified. Special ERN table p. 175 ended March 2024; renewal p. 37 gives general ERN."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "census.worker_category_photogravure_first_hire_12_month"
+        ]
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-replacement-active-duties",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Active higher-duty replacement pay prerequisite for retained difference, signed art. 51 pp. 69-70. Checked at 04:22:15+01:00.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "During the replacement pay the higher-level difference; six-month replacements of a protected absent worker do not promote before the absent worker loses job protection. The experimental five-month passage ended with the old contract, so the ordinary three-month passage applies to nonreplacement duties."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.higher_duties",
+          "work_rules.replacement_retention"
         ]
       }
     ]

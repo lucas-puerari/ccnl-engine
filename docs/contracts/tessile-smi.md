@@ -10,7 +10,7 @@
 | **Workers** | 157,917 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 📝 Draft |
-| **Clauses modelled** | 206 of 228 |
+| **Clauses modelled** | 208 of 228 |
 
 [← Contracts index](index.md)
 
@@ -235,6 +235,12 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
 | 2026-12-29 | gpt-6-sol (ai) | flagged |
 | 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | flagged |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | flagged |
+| 2026-12-29 | gpt-6-sol (ai) | flagged |
 | 2026-12-29 | gpt-6-sol (ai) | flagged |
 | 2026-12-29 | gpt-6-sol (ai) | confirmed |
 
@@ -1165,6 +1171,36 @@ Derived from the capability registry. The scenario features and the ones outside
     **Scope:** Elected assembly delegate, PDF p. 219. Checked at 04:04:17+01:00. Renewal PDF p. 26 restates this day.
 
     - One paid day for an ordinary or extraordinary meeting during the elected mandate; level 3 keeps EUR 71.28 (1,853.17 / 26) of ordinary pay for the day.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Cotton weaving machine classification, signed 2022 PDF pp. 135 and 137. Checked at 04:13:29+01:00.
+
+    - Level 2 for the first 18 months, level 3 after 18 complete months at level 2. Renewal PDF p. 37 level 2 EUR 1,760.02 and level 3 EUR 1,853.17 in 2026: EUR 93.15 monthly increase.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Art. 51 signed PDF p. 70: retention after return from six months of replacing a worker with job protection. Checked at 04:16:34+01:00.
+
+    - Half of the difference between level 4 and 3 ERN in 2026 is (EUR 1,938.95 - EUR 1,853.17) / 2 = EUR 42.89 per month. Collective company elements, if applicable, also belong in the difference and require employer facts.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** hunting_12_month classification, signed 2022 PDF p. 144 and ERN p. 175, renewal p. 37. Checked at 04:18:01+01:00.
+
+    - Hunting first hire: level 2 after 12 months; the contract points to a table note for entry wage, but no amount is printed. EUR 290.34/month level 1-to-2 spread.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** photogravure_cad_2_years classification, signed 2022 PDF p. 166 and ERN p. 175, renewal p. 37. Checked at 04:18:01+01:00.
+
+    - CAD-qualified operators stay at level 2 for two years; no destination level is named. The 2022 special ERN table p. 175 ends 31 March 2024; renewal p. 37 prints only general ERN.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** photogravure_first_hire_12_month classification, signed 2022 PDF p. 166 and ERN p. 175, renewal p. 37. Checked at 04:18:01+01:00.
+
+    - First-hire simple-work operators belong at level 1 no longer than 12 months; no automatic destination is identified. Special ERN table p. 175 ended March 2024; renewal p. 37 gives general ERN.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Active higher-duty replacement pay prerequisite for retained difference, signed art. 51 pp. 69-70. Checked at 04:22:15+01:00.
+
+    - During the replacement pay the higher-level difference; six-month replacements of a protected absent worker do not promote before the absent worker loses job protection. The experimental five-month passage ended with the old contract, so the ordinary three-month passage applies to nonreplacement duties.
 
 ## Salary table
 

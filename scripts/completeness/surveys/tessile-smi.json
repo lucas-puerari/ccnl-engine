@@ -1902,7 +1902,7 @@
       "clause": "Capitolo VII, Cotone, livello 3",
       "text": 0,
       "page": 135,
-      "quote": "dopo 18 mesi di permanenza al secondo livello",
+      "quote": "Addetto alle macchine di tessitura (per i primi 18 mesi); (dopo 18 mesi di permanenza al secondo livello)",
       "requirement_ids": [
         "worker_category_cotton_weaving_18_month"
       ]
@@ -2221,7 +2221,7 @@
       "clause": "Art. 51",
       "text": 0,
       "page": 70,
-      "quote": "ha diritto a conservare il 50% della differenza",
+      "quote": "Il lavoratore che ritorna alle precedenti mansioni dopo aver sostituito per almeno sei mesi un assente con diritto alla conservazione del posto, ha diritto a conservare il 50% della differenza fra le due retribuzioni (elemento retributivo nazionale più elementi collettivi aziendali).",
       "requirement_ids": [
         "worker_category_replacement_half_difference"
       ]

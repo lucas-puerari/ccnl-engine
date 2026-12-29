@@ -2,11 +2,23 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
+
 from pydantic import BaseModel, ConfigDict, Field
 
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
-__all__ = ["HigherDutiesPay", "SplitPassage"]
+__all__ = ["HigherDutiesPay", "ReplacementRetention", "SplitPassage"]
+
+
+class ReplacementRetention(BaseModel):
+    """Share of the level difference kept after replacing an absent worker."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    after_months: int = Field(ge=1)
+    fraction: Decimal = Field(gt=0, le=1)
+    provenance: RuleProvenance
 
 
 class SplitPassage(BaseModel):
