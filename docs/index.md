@@ -19,4 +19,6 @@ Cerca il nome del CCNL nella tua busta paga. Poi cercalo nell'[elenco dei contra
 
 Una coincidenza tra importi non dimostra che tutte le voci siano giuste. Leggi [quanto fidarti del risultato](start/how-far-to-trust-it.md). Prima di prendere decisioni sul tuo stipendio, chiedi a un consulente di controllare gli importi.
 
+Un importo del contratto ti sembra sbagliato? [Segnalalo](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml): bastano pochi campi, senza dati personali.
+
 Se vuoi capire le voci, segui [il percorso dal lordo al netto](payslip/index.md). Se sviluppi software, vai alla [guida per sviluppatori](getting-started/index.md).

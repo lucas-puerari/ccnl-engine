@@ -81,7 +81,7 @@ def test_every_local_asset_a_page_names_is_served(
     assert f"./wheels/abc123/{_WHEEL}" in named
     for name in named - {"./"}:
         assert (out / name).is_file(), name
-    assert {p.name for p in (out / "i18n").iterdir()} == {"it.json", "en.json"}
+    assert {p.name for p in (out / "i18n").iterdir()} == {"it.json"}
 
 
 def test_the_lists_of_the_forms_are_those_of_the_bundle(

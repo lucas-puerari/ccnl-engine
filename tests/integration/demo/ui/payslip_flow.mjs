@@ -108,16 +108,6 @@ const shown = page => !page.element("ps-compare").hidden;
   results.new_file = { shown: shown(page), status: page.element("ps-status").textContent };
 }
 
-// Another language redraws the texts: the fields and the comparison stay.
-{
-  const page = scenario();
-  await compare(page, "1");
-  const fields = page.element("ps-fields");
-  fields.innerHTML = "corrected";
-  vm.runInContext("redrawPayslip();", page.context);
-  results.language = { fields_kept: fields.innerHTML === "corrected", shown: shown(page) };
-}
-
 // A reading that finishes after a later file was chosen changes nothing:
 // the fields and the comparison stay those of B.
 for (const outcome of ["success", "error", "scan"]) {

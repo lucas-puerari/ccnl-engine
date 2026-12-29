@@ -108,10 +108,10 @@ def test_snippet_prints_the_figures_of_the_demo(
         exec(compile(code, "<snippet>", "exec"), {})
 
     lines = dict(line.split(": ") for line in printed.getvalue().splitlines())
-    assert float(lines["Gross"]) == pytest.approx(shown["annual_gross"])
-    assert float(lines["Net"]) == pytest.approx(shown["annual_net"])
-    assert float(lines["Employer cost"]) == pytest.approx(shown["annual_employer_cost"])
-    assert lines["Payable"] == str(shown["payability"] == "payable")
+    assert float(lines["Lordo"]) == pytest.approx(shown["annual_gross"])
+    assert float(lines["Netto"]) == pytest.approx(shown["annual_net"])
+    assert float(lines["Costo datore"]) == pytest.approx(shown["annual_employer_cost"])
+    assert lines["Pagabile"] == str(shown["payability"] == "payable")
 
 
 @pytest.mark.parametrize("params", _SCENARIOS[3:5])
@@ -126,9 +126,9 @@ def test_shared_plan_reproduces_three_totals(
     with contextlib.redirect_stdout(output):
         exec(compile(code, "<snippet>", "exec"), {})
     totals = dict(line.split(": ") for line in output.getvalue().splitlines())
-    assert float(totals["Gross"]) == pytest.approx(result["annual_gross"])
-    assert float(totals["Net"]) == pytest.approx(result["annual_net"])
-    assert float(totals["Employer cost"]) == pytest.approx(
+    assert float(totals["Lordo"]) == pytest.approx(result["annual_gross"])
+    assert float(totals["Netto"]) == pytest.approx(result["annual_net"])
+    assert float(totals["Costo datore"]) == pytest.approx(
         result["annual_employer_cost"]
     )
     if params.get("subsector"):

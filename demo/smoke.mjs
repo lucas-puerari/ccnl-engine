@@ -41,6 +41,9 @@ const again = JSON.parse(pyodide.runPython(`compute_salary(${JSON.stringify(para
 if (again.error || again.annual_net !== result.annual_net) {
   throw new Error(`the simulator changed after the reader: ${again.error ?? again.annual_net}`);
 }
-const snippet = pyodide.runPython(`scenario_snippet(${JSON.stringify(params)})`);
+const snippet = JSON.parse(pyodide.runPython(`scenario_snippet(${JSON.stringify(params)})`)).code;
 if (!snippet.includes("PayrollEngine")) throw new Error("no snippet");
+if (!snippet.includes('print("Lordo:"') || !snippet.includes('print("Costo datore:"')) {
+  throw new Error("snippet labels are not Italian");
+}
 console.log(`demo ok: ${contracts.length} CCNLs, net ${result.annual_net}, reader and simulator together`);

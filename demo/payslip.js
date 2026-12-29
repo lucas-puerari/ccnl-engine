@@ -17,10 +17,6 @@ const LOAD_PAYSLIP = [
 
 let _payslipReady = false;
 let _reading = null;
-// The last comparison shown, to redraw it in another language.
-let _compared = null;
-// The last message of the reader: { key, vars }.
-let _status = null;
 // Each file chosen gets the next number; a reading that finishes after a
 // later one started is discarded, its fields, errors and scans alike.
 let _readId = 0;
@@ -36,14 +32,12 @@ async function payslipModule() {
 
 // Clear the comparison on the page.
 function clearComparison() {
-  _compared = null;
   document.getElementById("ps-compare-failed").textContent = "";
   document.getElementById("ps-compare-assumptions").innerHTML = "";
   show("ps-compare", false);
 }
 
 function setStatus(key, vars) {
-  _status = { key, vars };
   document.getElementById("ps-status").textContent = t(key, vars);
 }
 
@@ -197,12 +191,11 @@ function comparePayslip() {
     const fields = confirmedFields();
     const facts = py("_payslip.typed_facts_json", JSON.stringify(fields), JSON.stringify(closedLists(fields)));
     result = py("_payslip.compare_payslip", JSON.stringify(facts));
-    linkReport(fields.ccnl, fields.level, fields.competence);
+    linkReport({ ccnl: fields.ccnl, level: fields.level, period: fields.competence, details: ["payslip comparison"] });
   } catch (err) {
     document.getElementById("ps-compare-failed").textContent = t("payslip.compare.failed", { detail: String(err) });
     return;
   }
-  _compared = result;
   renderComparison(result);
   show("ps-compare", true);
   document.getElementById("ps-compare").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -250,13 +243,6 @@ async function readPayslip(file) {
   } catch (err) {
     if (current()) setStatus("payslip.failed", { detail: String(err) });
   }
-}
-
-// Redraw what this script wrote; the fields keep what the visitor corrected.
-function redrawPayslip() {
-  if (_status) setStatus(_status.key, _status.vars);
-  if (_reading) renderReadingNotes();
-  if (_compared) renderComparison(_compared);
 }
 
 function wirePayslip() {
