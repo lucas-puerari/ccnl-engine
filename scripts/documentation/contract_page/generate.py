@@ -39,6 +39,7 @@ from ccnl_engine.agreement.facade import CCNL
 from ccnl_engine.capability.loaders import (
     load_capability_catalog,
 )
+from scripts.documentation.contract_page.labels import validate_census_labels
 from scripts.documentation.coverage.loaders import (
     IMPLEMENTATION_LEGEND,
     CoverageCells,
@@ -630,6 +631,7 @@ def generate_page(json_path: Path, root: Path = ROOT) -> str:
     """
     data = json.loads(json_path.read_text(encoding="utf-8"))
     ccnl_id = json_path.stem
+    validate_census_labels(ccnl_id)
 
     lines: list[str] = []
     lines.extend(_header_section(data, ccnl_id))
