@@ -8,6 +8,7 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
+from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.events import (
     DisciplinaryFineEvent,
     NoticeIndemnityEvent,
@@ -133,6 +134,27 @@ def test_damage_instalments_use_normal_pay_and_settle_at_exit(
         for d in result.decisions
         if d.capability == "personal_withholdings" and d.reason_code == "withheld"
     ] == [Decimal(expected)]
+
+
+def test_stone_has_no_wood_damage_instalment_ceiling() -> None:
+    """Art. 79 p. 67 is under wood norms; stone has no such 10% cap."""
+    damage = PersonalWithholding(
+        "stone_damage",
+        PersonalWithholdingKind.EMPLOYER_ADVANCE,
+        date(2026, 3, 1),
+        date(2026, 3, 1),
+        Decimal(400),
+        damage=DamageClaim(),
+        whole_at_end=True,
+    )
+    with pytest.raises(MissingRuleError, match="no sourced measure"):
+        commercio_run(
+            employer=EmployerProfile(headcount=Headcount(20), subsector="lapidei"),
+            ccnl_id=_ID,
+            level_code="5",
+            category=WorkerCategory.OPERAIO,
+            personal_withholdings=(damage,),
+        )
 
 
 def test_office_fine_uses_three_hours_of_normal_pay() -> None:

@@ -10423,7 +10423,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "fe8e6a8cdae0daac0133406ac787592fbbe6f51dd1a2bb18c7629fa8703c8c15",
+    "source_hash": "a760a292bd74e8d6031a3c841fe98c313f5b89c957a89538b3af972a64bcc7de",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -18377,6 +18377,10 @@
     "damage_instalments": {
       "monthly_share": "0.10",
       "normal_pay": true,
+      "subsectors": [
+        "legno",
+        "legno_pmi"
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -18391,7 +18395,7 @@
           "section": "Art. 79(8) - Risarcimento",
           "quote": "L'importo del risarcimento, in relazione alle entità del danno arrecato, sarà ratealmente trattenuto nella misura massima del 10% della retribuzione normale per ogni periodo di paga, salvo il caso di risoluzione del rapporto nella quale ipotesi il saldo eventuale sarà ritenuto su tutti i compensi ed indennità dovute al lavoratore a qualsiasi titolo."
         },
-        "transformation": "The employer states the documented damage amount. Recover at most ten percent of normal pay per period, with the remaining balance at cessation.",
+        "transformation": "Wood including PMI only, under the special wood norms: the employer states the documented damage amount. Recover at most ten percent of normal pay per period, with the remaining balance at cessation. Stone has no contractual 10% cap under this article.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
