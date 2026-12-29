@@ -298,9 +298,11 @@
       "discriminant": "fines_and_suspension",
       "rule": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 24 c. 1 c, Art. 25 cc. 3-5, PDF p. 34, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_discipline_text.py::test_four_hour_fine_ceiling_and_caller_imposed_suspension"
+      ],
+      "remediation": "Sequence art. 2 PDF p. 4 adopts university legal sanctions, not university pay. 2024 arts. 24-25 PDF pp. 34-37: a caller-imposed fine of four tabellare hours is EUR 73.80 at 2,878.15 / 156; two unpaid days are EUR 191.88 at 2,878.15 / 30. The sanction is a caller fact; do not pay an area allowance."
     },
     {
       "id": "exam_leave_university",

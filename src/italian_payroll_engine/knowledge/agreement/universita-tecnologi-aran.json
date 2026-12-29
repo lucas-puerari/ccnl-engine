@@ -840,7 +840,7 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "31c8b64ac7a32450d8947a8bc8b470653910cc2cb0d37c6f02ccc35df25aefa2",
+    "source_hash": "b5eec61855eea1c8b7c5c4899be3977f7dfe44d6c4f2e5a4e9411701cc2a53b5",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -1447,7 +1447,33 @@
           }
         }
       ]
-    }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "TECNOLOGO"
+        ],
+        "hours": "4",
+        "of_minimum": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ir-2019-2021",
+              "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "published_on": "2024-01-18",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            },
+            "page": "34-35",
+            "section": "Art. 24 c. 1 lett. c), d)-e); Art. 25 cc. 3-4",
+            "quote": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;"
+          },
+          "transformation": "The sequence art. 2 (PDF p. 4) adopts the university legal treatment, while all pay comes from its own tabellare. A fine is capped at four tabellare hours, at the existing 156-hour divisor (36 x 52 / 12). A disciplinary unpaid suspension is recorded as a caller-imposed absence; no university-area allowances are included."
+        }
+      }
+    ]
   },
   "verification": {
     "readiness": "draft",
