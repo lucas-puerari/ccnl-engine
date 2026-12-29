@@ -13,6 +13,7 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.run.types import PeriodId
@@ -35,6 +36,7 @@ class ReinstatementTerms:
 
     ccnl: CCNL
     level: Level
+    part_time_ratio: Decimal = Decimal(1)
 
 
 def _months(first: date, last: date) -> list[tuple[date, int]]:
@@ -85,6 +87,7 @@ def _priced_parts(
     """
     parts: list[tuple[date, Decimal]] = []
     issues: list[CalculationIssue] = []
+    cumulative = _ZERO
     for first, covered in _months(event.first_day, event.last_day):
         period = terms.level.base_salary.period_at(first)
         if period is None or period.value is None:
@@ -111,7 +114,10 @@ def _priced_parts(
                     continue
                 fixed += allowance_period.value
         days = monthrange(first.year, first.month)[1]
-        parts.append((first, money(fixed * Decimal(covered) / Decimal(days))))
+        amount = fixed * terms.part_time_ratio * Decimal(covered) / Decimal(days)
+        rounded = money(cumulative + amount) - money(cumulative)
+        cumulative += amount
+        parts.append((first, rounded))
     return parts, issues
 
 
@@ -135,7 +141,16 @@ def _handle_reinstatement(
 
     Returns:
         Arrears effects and notices for months that could not be priced.
+
+    Raises:
+        InvalidInputError: When the span extends beyond the payment month.
     """
+    if (event.last_day.year, event.last_day.month) > (
+        ctx.payment_date.year,
+        ctx.payment_date.month,
+    ):
+        msg = "last_day is after the payment month"
+        raise InvalidInputError(msg, field="last_day")
     terms = ctx.backpay
     if (
         terms is None
@@ -196,9 +211,18 @@ def _handle_reinstatement(
             amount=net,
             reference_period=PeriodId(first.year, first.month),
             separate_tax_rate=event.separate_tax_rate,
-            unused_deductions=event.unused_deductions,
+            unused_deductions=(None if event.unused_deductions is None else _ZERO),
         )
         month_ctx = replace(ctx, evt_id=f"{ctx.evt_id}_{first:%Y%m}")
         part = _handle_arrears(arrears, month_ctx)
+        if event.unused_deductions is not None:
+            part.apart_arrears = tuple(
+                replace(
+                    a,
+                    deduction_group=ctx.evt_id,
+                    unused_deductions=event.unused_deductions,
+                )
+                for a in part.apart_arrears
+            )
         _add_arrears(effect, part)
     return effect

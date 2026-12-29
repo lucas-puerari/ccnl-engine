@@ -28,6 +28,7 @@ from italian_payroll_engine.contribution.occupational_fund.services import (
     occupational_terms,
 )
 from italian_payroll_engine.contribution.special_fund.services import uplift_excluded
+from italian_payroll_engine.employment.full_time.rules import part_time_ratio
 from italian_payroll_engine.employment.spell.models import (
     spell_days,
     unpaid_days_between,
@@ -134,7 +135,11 @@ def variable_events(
         cassa_edile_share=event_cassa_share(ctx),
         substitute_room=ctx.substitute_room,
         stretched=stretch_terms(ctx),
-        backpay=ReinstatementTerms(ctx.contract.ccnl, ctx.contract.level),
+        backpay=ReinstatementTerms(
+            ctx.contract.ccnl,
+            ctx.contract.level,
+            part_time_ratio(ctx.request) or Decimal(1),
+        ),
     )
 
 

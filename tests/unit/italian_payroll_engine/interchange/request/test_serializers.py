@@ -112,6 +112,7 @@ from italian_payroll_engine.employment.sharing.inputs import SharedWeeklyHours
 from italian_payroll_engine.employment.spell.models import EmploymentSpell
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.facade import WorkEvent
+from italian_payroll_engine.events import ReinstatementBackpayEvent
 from italian_payroll_engine.extra_month.monthly.inputs import MonthlyRateiEvent
 from italian_payroll_engine.extra_month.schedule.models import (
     ExtraMonthKind,
@@ -241,6 +242,9 @@ _EVENTS: dict[type, WorkEvent] = {
         AbsenceEvent(_DAY, Decimal(8), Decimal("12.40"), end_date=date(2026, 3, 11)),
         ArrearsEvent(
             _DAY, _AMOUNT, Decimal("0.23"), reference_period=PeriodId(2025, 6)
+        ),
+        ReinstatementBackpayEvent(
+            _DAY, date(2026, 1, 1), date(2026, 1, 31), Decimal(0)
         ),
         BilateralFundEvent(_DAY, Decimal("10.00"), Decimal("20.00")),
         BonusEvent(

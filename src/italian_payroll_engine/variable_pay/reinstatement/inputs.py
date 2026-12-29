@@ -7,7 +7,7 @@ from datetime import date
 from decimal import Decimal
 
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.validators import require_decimal
+from italian_payroll_engine.validators import require_date, require_decimal
 
 
 @dataclass(frozen=True)
@@ -31,6 +31,8 @@ class ReinstatementBackpayEvent:
         Raises:
             InvalidInputError: When the span or an amount is invalid.
         """
+        for field in ("event_date", "first_day", "last_day"):
+            require_date(getattr(self, field), field, feature="reinstatement_backpay")
         if self.last_day < self.first_day:
             msg = "last_day precedes first_day"
             raise InvalidInputError(msg, field="last_day")

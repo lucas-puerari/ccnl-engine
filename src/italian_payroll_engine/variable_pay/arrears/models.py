@@ -35,6 +35,7 @@ class ApartArrears:
     unused_deductions: Decimal | None
     policy_id: str
     decision: CalculationDecision
+    deduction_group: str | None = None
 
     def at_rate(
         self,
