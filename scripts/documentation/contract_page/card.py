@@ -23,21 +23,18 @@ __all__ = ["card_page"]
 
 
 def _notice(readiness: str) -> list[str]:
-    reviewed = "" if readiness == "human_verified" else ", non rivisto da una persona"
-    lines = [
-        (
-            f"*Testo scritto con l'aiuto dell'intelligenza artificiale{reviewed}."
-            " Può contenere errori: verifica sulla fonte indicata.*"
-        ),
+    """Return the warning of a draft.
+
+    Returns:
+        Markdown lines; none for a contract that passed a second check.
+    """
+    if readiness != "draft":
+        return []
+    return [
+        '!!! warning "Bozza"',
+        "    Gli importi non hanno ancora superato un secondo controllo.",
         "",
     ]
-    if readiness == "draft":
-        lines.extend([
-            '!!! warning "Bozza"',
-            "    Gli importi non hanno ancora superato un secondo controllo.",
-            "",
-        ])
-    return lines
 
 
 def _facts(data: dict[str, Any], ccnl_id: str) -> list[str]:

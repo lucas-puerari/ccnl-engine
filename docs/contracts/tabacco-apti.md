@@ -1,7 +1,5 @@
 # CCNL per i dipendenti dalle aziende di lavorazione della foglia di tabacco secco allo stato sciolto
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 !!! warning "Bozza"
     Gli importi non hanno ancora superato un secondo controllo.
 

@@ -1,7 +1,5 @@
 # CCNL Area Comunicazione — Artigianato
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | 28.659 |
 |---|---|
 | **Codice CNEL** | G016 |

@@ -1,7 +1,5 @@
 # CCNL Istituzioni Socio-Assistenziali — UNEBA
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | 134.985 |
 |---|---|
 | **Codice CNEL** | T141 |

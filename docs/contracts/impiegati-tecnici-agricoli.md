@@ -1,7 +1,5 @@
 # CCNL Impiegati e Tecnici Agricoli — Confagricoltura/CIA/Coldiretti
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | circa 80.000 |
 |---|---|
 | **Codice CNEL** | A021 |

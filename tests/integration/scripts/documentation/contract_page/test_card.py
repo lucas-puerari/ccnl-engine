@@ -80,7 +80,6 @@ def test_commercio_minimums_are_those_of_the_signed_table() -> None:
     assert "| Livello | Dal 1° novembre 2026 | Dal 1° febbraio 2027 |" in page
     assert "| **4** | 1.292,46 € | 1.332,46 € | +40,00 € | 524,22 € | [Segnala]" in page
     assert "La paga base del mese è il minimo più contingenza ed EDR." in page
-    assert "non rivisto da una persona" in page
     assert '!!! warning "Bozza"' not in page
 
 

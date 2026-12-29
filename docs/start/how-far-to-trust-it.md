@@ -14,7 +14,7 @@ Trova il CCNL nell'[elenco dei contratti](../contracts/index.md) e leggi lo stat
 
 Se il nome del CCNL è abbreviato sulla busta paga, chiedi all'ufficio paghe quello esatto. Controlla anche le note nella pagina del contratto.
 
-Oggi nessun contratto è stato verificato da una persona. Anche i testi di questo sito sono scritti con l'aiuto dell'intelligenza artificiale: se una frase e la fonte non coincidono, vale la fonte.
+Oggi nessun contratto è stato verificato da una persona. Se una frase di questo sito e la fonte non coincidono, vale la fonte.
 
 ## Cosa non viene calcolato da solo
 

@@ -1,7 +1,5 @@
 # CCNL Edilizia PMI CONFAPI ANIEM
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | 69.707 |
 |---|---|
 | **Codice CNEL** | F018 |

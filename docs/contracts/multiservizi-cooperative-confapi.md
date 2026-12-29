@@ -1,7 +1,5 @@
 # CCNL Servizi di Pulizia e Servizi Integrati/Multiservizi (Legacoop, Confcooperative, AGCI, Unionservizi Confapi)
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | 368.373 |
 |---|---|
 | **Codice CNEL** | K511 |

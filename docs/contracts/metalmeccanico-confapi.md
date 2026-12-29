@@ -1,7 +1,5 @@
 # CCNL Metalmeccanici Piccola Industria (Unionmeccanica-Confapi)
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | 383.068 |
 |---|---|
 | **Codice CNEL** | C018 |

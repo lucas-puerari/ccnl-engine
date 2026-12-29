@@ -1,7 +1,5 @@
 # CCNL Operai Agricoli e Florovivaisti — Coldiretti/Confagricoltura/CIA
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | circa 600.000 |
 |---|---|
 | **Codice CNEL** | A011 |

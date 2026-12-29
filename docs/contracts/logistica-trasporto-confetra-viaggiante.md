@@ -1,7 +1,5 @@
 # CCNL Logistica, Trasporto Merci e Spedizione (Confetra) - Personale viaggiante
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | 531.762 |
 |---|---|
 | **Codice CNEL** | I100 |

@@ -1,7 +1,5 @@
 # CCNL Terziario Distribuzione e Servizi — Confesercenti
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | 65.227 |
 |---|---|
 | **Codice CNEL** | H012 |

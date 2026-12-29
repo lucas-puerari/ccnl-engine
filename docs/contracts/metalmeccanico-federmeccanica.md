@@ -1,7 +1,5 @@
 # CCNL Metalmeccanici e Installatori di Impianti (Federmeccanica-Assistal)
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | 1.584.560 |
 |---|---|
 | **Codice CNEL** | C011 |

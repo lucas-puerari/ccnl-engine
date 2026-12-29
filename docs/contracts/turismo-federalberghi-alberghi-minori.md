@@ -1,7 +1,5 @@
 # CCNL Turismo — Federalberghi/Faita - Alberghi a una e due stelle e campeggi minori
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | 562.729 |
 |---|---|
 | **Codice CNEL** | H052 |

@@ -1,7 +1,5 @@
 # CCNL Scuole Materne — FISM
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | 39.233 |
 |---|---|
 | **Codice CNEL** | T271 |

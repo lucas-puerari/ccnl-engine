@@ -1,7 +1,5 @@
 # CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari — ASSIV/ANIVP/UNIV (Servizi fiduciari)
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 !!! warning "Bozza"
     Gli importi non hanno ancora superato un secondo controllo.
 

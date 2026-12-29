@@ -1,7 +1,5 @@
 # CCNL Edilizia e Affini Artigianato
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | 178.173 |
 |---|---|
 | **Codice CNEL** | F015 |

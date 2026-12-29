@@ -1,7 +1,5 @@
 # CCNL Area Dirigenza Funzioni Centrali 2022-2024 — ARAN
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 !!! warning "Bozza"
     Gli importi non hanno ancora superato un secondo controllo.
 

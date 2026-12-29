@@ -1,7 +1,5 @@
 # CCNL Chimica e Affini PMI — Unionchimica Confapi
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | 50.006 |
 |---|---|
 | **Codice CNEL** | B018 |

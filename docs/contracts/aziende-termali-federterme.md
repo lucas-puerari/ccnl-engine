@@ -1,7 +1,5 @@
 # CCNL per i lavoratori dipendenti delle aziende termali
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | 3.950 |
 |---|---|
 | **Codice CNEL** | K461 |

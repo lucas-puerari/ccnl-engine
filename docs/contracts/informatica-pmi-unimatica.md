@@ -1,7 +1,5 @@
 # CCNL Comunicazione, Informatica e Servizi Innovativi PMI — Settore Informatico
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | 21.147 |
 |---|---|
 | **Codice CNEL** | G029 |

@@ -1,7 +1,5 @@
 # CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | 215.950 |
 |---|---|
 | **Codice CNEL** | B011 |

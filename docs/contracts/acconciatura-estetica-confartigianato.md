@@ -1,7 +1,5 @@
 # CCNL Acconciatura ed Estetica — Confartigianato/CNA
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | 129.883 |
 |---|---|
 | **Codice CNEL** | H515 |

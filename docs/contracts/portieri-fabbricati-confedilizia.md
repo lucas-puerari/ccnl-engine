@@ -1,7 +1,5 @@
 # CCNL Dipendenti da Proprietari di Fabbricati (Confedilizia)
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | 38.063 |
 |---|---|
 | **Codice CNEL** | H401 |

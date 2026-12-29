@@ -1,7 +1,5 @@
 # CCNL Istituzioni e Servizi Socio-Assistenziali (ANASTE)
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | 10.962 |
 |---|---|
 | **Codice CNEL** | T131 |

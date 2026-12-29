@@ -1,7 +1,5 @@
 # CCNL Edilizia — Cooperative (ANCPL/Legacoop/Confcooperative/AGCI)
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | circa 90.000 |
 |---|---|
 | **Codice CNEL** | F016 |

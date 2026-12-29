@@ -1,7 +1,5 @@
 # CCNL Metalmeccanica e Installazione di Impianti — Artigianato
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | 513.858 |
 |---|---|
 | **Codice CNEL** | C030 |

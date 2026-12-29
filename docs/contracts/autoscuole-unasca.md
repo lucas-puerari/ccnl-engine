@@ -1,7 +1,5 @@
 # CCNL per i dipendenti da autoscuole, scuole nautiche e studi di consulenza automobilistica
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | 8.548 |
 |---|---|
 | **Codice CNEL** | IC91 |

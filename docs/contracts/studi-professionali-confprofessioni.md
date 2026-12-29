@@ -1,7 +1,5 @@
 # CCNL per i dipendenti degli studi e delle attività professionali (Confprofessioni)
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | 317.554 |
 |---|---|
 | **Codice CNEL** | H442 |

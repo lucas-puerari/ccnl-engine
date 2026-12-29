@@ -1,7 +1,5 @@
 # CCNL Edilizia — Industria (ANCE), operai
 
-*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
-
 | Lavoratori | 366.342 |
 |---|---|
 | **Codice CNEL** | F012 |
