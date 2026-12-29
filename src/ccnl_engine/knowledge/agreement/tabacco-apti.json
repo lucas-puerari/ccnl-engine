@@ -3237,7 +3237,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf",
     "source_type": "contracting_party",
-    "source_hash": "9a0c1db1a26d7d552d481d27c328ff63721d7f37072924bee9867c1bbcca0bec"
+    "source_hash": "975353efde4dbb996394660eaef09ed4f0746f39773de0508bcbe84a77c42c65"
   },
   "work_rules": {
     "sunday_holidays": {
@@ -3517,7 +3517,7 @@
             "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
           },
           "page": "2",
-          "section": "par. 2.1",
+          "section": "par. 1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.flai.it/wp-content/uploads/2018/11/CCNL_Tabacco_2025-2028.pdf, sha256 b52fa670e61e93229a3c30db2bc8682df454f80493e5d7a3a904612ad77eb650; https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf, sha256 8e1bf94e59348560f8e0fbd4974a5287b78cf019d0a66bcda3de636f9c8df1d3)."

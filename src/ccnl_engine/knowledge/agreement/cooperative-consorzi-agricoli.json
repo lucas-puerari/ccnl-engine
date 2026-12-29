@@ -2071,7 +2071,7 @@
     "effective_from": "2024-04-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf",
-    "source_hash": "1cd5755364f43c2e9f7d9202f65613d5203cda81a92f5ecce5337afaf16945fc",
+    "source_hash": "d354bb1f322d1a9f06f0087ec51130bb5aa10a3ba89ba1e9a64619f14dfbb621",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3099,7 +3099,7 @@
             "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
           },
           "page": "2",
-          "section": "par. 2.1",
+          "section": "par. 1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf, sha256 67f866fda39e80945ddd67ba6a59c1489f419fce02f0ba2c771a237ade68a616; https://www.uila.eu/web/wp-content/uploads/2022/04/03_08_2022-STESURA-CCNL-COOPERATIVE-AGRICOLE-2019-2023.pdf, sha256 586ec86c279b9cf2484217d15e0e663985d32c3ed31a4e649e1574a1f594004b)."

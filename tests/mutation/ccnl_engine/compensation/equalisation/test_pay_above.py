@@ -16,6 +16,7 @@ import pytest
 
 from ccnl_engine import Employment
 from ccnl_engine.compensation.equalisation.rules import equalisation_outcome
+from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.employer.headcount import Headcount
 from ccnl_engine.employer.inputs import EmployerProfile
 from ccnl_engine.inputs import EmploymentPeriod, Permanent, PriorYearTaxFacts
@@ -137,3 +138,42 @@ def test_an_element_excluded_by_any_pay_above() -> None:
         request = _stated(above)
         events = equalisation_outcome(request, ccnl, RunKind.REGULAR).events
         assert [e.amount for e in events] == paid
+
+
+@pytest.mark.parametrize(
+    ("month", "premium", "raised"),
+    [(6, False, True), (6, True, False), (3, False, False)],
+)
+def test_an_unstated_service_is_a_missing_fact(
+    month: int, premium: bool, raised: bool
+) -> None:
+    """Without the dates of the job June pays no element, and says it."""
+    result = regular_period(
+        employment=Employment(
+            ccnl_id="metalmeccanico-federmeccanica",
+            level_code="C3",
+            seniority=new_hire(2020),
+            contract_type=Permanent(),
+        ),
+        month=month,
+        employer=EmployerProfile(
+            provincial_pay_element=False,
+            headcount=Headcount(50),
+            second_level_premium=premium,
+        ),
+        current_year=employment_only(),
+    )
+    found = [i for i in result.issues if i.code == "equalisation_service_unknown"]
+    assert [(i.cause, i.capability, i.status, i.message) for i in found] == [
+        (
+            IssueCause.CONDITION,
+            "base_salary",
+            CalculationStatus.INCOMPLETE,
+            (
+                "the element (elemento_perequativo) falls due in this run for the "
+                "months of service of its year, which the request does not state: "
+                "nothing is paid for it; state Employment.employment_period"
+            ),
+        )
+    ][: int(raised)]
+    assert "pay_above_ccnl_unknown" not in _codes(result)

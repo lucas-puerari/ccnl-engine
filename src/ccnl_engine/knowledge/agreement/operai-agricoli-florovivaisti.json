@@ -2017,7 +2017,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://ebta.it/documenti/CCNL_operai_agricoli_e_florovivaisti_2022-2025.pdf",
-    "source_hash": "b0ddd580508e4fb3658cb4da5a35b25553bacc6f5613c80abe0b8a0cb56b894e",
+    "source_hash": "ae233965ae7fc3a6781001cf4a878f6008d328cfd0893d33e954b2fea4cd994a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3798,7 +3798,7 @@
             "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
           },
           "page": "2",
-          "section": "par. 2.1",
+          "section": "par. 1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.confagricolturaragusa.it/rinnovo-del-ccnl-per-gli-operai-agricoli-e-florovivaisti-2026-2029/verbale-di-accordo-ccnl-operai-agricoli-e-florovivaisti-28-maggio-2026/, sha256 487f3412d7fdb68c80b4d7e5cff223888c34ce51fc109b6a9ebdecda689dd6fa; https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf, sha256 49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c; https://ebta.it/documenti/CCNL_operai_agricoli_e_florovivaisti_2022-2025.pdf, sha256 2ef94afdbbd314e024be7131dd583db59cae60409fd8edfa3b96cbd57c80e6cd)."

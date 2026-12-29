@@ -2412,7 +2412,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
-    "source_hash": "3d3fad9be99bc12f1e215cc7670e46219a729595c8822dcbdb9ed6c4b11d1f41",
+    "source_hash": "fce6ec5759886739c9cc5d7fd32b270349b248c830e338671d6a17d377117c6d",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3235,7 +3235,7 @@
             "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
           },
           "page": "2",
-          "section": "par. 2.1",
+          "section": "par. 1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.aia.it/download/ccnl/?wpdmdl=1787, sha256 0d98962630c8e46ecb1c07a8e7f727c2d145e653d9430c1e78960cf914fdc528)."
