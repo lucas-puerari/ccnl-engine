@@ -151,6 +151,18 @@ def _frozen_shares(shares: object) -> FrozenDict[str, Decimal]:
     return FrozenDict(shares)
 
 
+def _validate_bank_fields(profile: EmployerProfile) -> None:
+    """Check optional non-negative hours and overtime amounts."""
+    for name in ("bank_service_lapsed_hours", "bank_overtime_hourly_amount"):
+        require_decimal(
+            getattr(profile, name),
+            f"EmployerProfile.{name}",
+            feature=_FEATURE,
+            minimum=Decimal(0),
+            optional=True,
+        )
+
+
 def normalised_fields(profile: EmployerProfile) -> dict[str, object]:
     """Check the fields of ``profile`` and return the normalised ones.
 
@@ -227,6 +239,7 @@ def normalised_fields(profile: EmployerProfile) -> dict[str, object]:
         maximum=12,
         optional=True,
     )
+    _validate_bank_fields(profile)
     require_decimal(
         profile.seasonal_rate,
         "EmployerProfile.seasonal_rate",

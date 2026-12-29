@@ -58,6 +58,14 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "no sign that the worker is paid by commission; a month with "
         "commissions or an operatore di vendita is checked field by field"
     ),
+    "PeriodFacts.thirteenth_reduced_ratei": requires_fact(
+        "base_salary",
+        "facts.thirteenth_reduced_ratei",
+        _PERIOD_REPORTED,
+        "earlier months' reduced-pay ratei are not known to a standalone "
+        "thirteenth run; pay the days stated and report the missing history "
+        "without blocking the certain amount",
+    ),
     "PeriodFacts.thirteenth_shift_months": requires_fact(
         "base_salary",
         "facts.thirteenth_shift_months",
@@ -307,6 +315,38 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "no holiday taken as a permit: each is paid"
     ),
     "PeriodFacts.events": absence_is_fact("no work event in the period"),
+    "PeriodFacts.foreign_service": absence_is_fact(
+        "worker is not serving abroad unless stated"
+    ),
+    "PeriodFacts.foreign_iis_monthly": requires_fact(
+        "personal_withholdings",
+        "facts.foreign_iis_monthly",
+        _PERIOD_REPORTED,
+        "the personal historic monthly amount is needed for an overseas worker "
+        "where the contract requires its deduction; unknown amount is noticed",
+    ),
+    "PeriodFacts.meal_voucher_count": absence_is_fact(
+        "no vouchers issued when the count is omitted"
+    ),
+    "PeriodFacts.meal_voucher_cost": requires_fact(
+        "personal_withholdings",
+        "facts.meal_voucher_cost",
+        _PERIOD_REPORTED,
+        "unit voucher cost is unknown for the worker contribution",
+    ),
+    "PeriodFacts.standard_meal_cost": requires_fact(
+        "personal_withholdings",
+        "facts.standard_meal_cost",
+        _PERIOD_REPORTED,
+        "cost of the standard meal is unknown for the worker contribution",
+    ),
+    "PeriodFacts.project_paid_ytd": requires_fact(
+        "base_salary",
+        "facts.project_paid_ytd",
+        _PERIOD_REPORTED,
+        "previously paid project bonuses of the year are unknown; designated "
+        "project bonuses are not paid until the annual cap can be checked",
+    ),
     "PeriodFacts.meal_benefit_days": requires_fact(
         "welfare",
         "facts.meal_benefit_days",

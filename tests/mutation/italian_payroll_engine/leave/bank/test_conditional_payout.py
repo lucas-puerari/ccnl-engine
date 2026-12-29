@@ -1,0 +1,60 @@
+"""Guard the sign, factor, deadline and bounds of conditional bank payouts."""
+
+from __future__ import annotations
+
+from decimal import Decimal
+
+import pytest
+from pydantic import ValidationError
+
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import LeaveBalance
+from italian_payroll_engine.leave.bank.models import OvertimeBank
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.leave.test_ricerca_bank_text import (
+    _bank,
+    _cash,
+    _run,
+)
+
+_BANK = LeaveBucket.BANCA_ORE
+_LEFT = LeaveBalance(_BANK, 2026, Decimal(36), Decimal(0))
+
+
+def test_two_of_three_hours_pay_exactly_twice_the_stated_hourly_amount() -> None:
+    """Two of three hours at EUR 17.50 pay EUR 35, leaving one to rest."""
+    result = _run(
+        2027,
+        3,
+        balance=_LEFT,
+        hours=Decimal(2),
+        hourly_amount=Decimal("17.50"),
+    )
+    assert _cash(result) == [Decimal(35)]
+    assert _bank(result).residual == Decimal(1)
+
+
+def test_deadline_is_not_december_and_facts_are_not_required_before_march() -> None:
+    """No premature EUR 35 payout or missing-fact notice in February."""
+    result = _run(2027, 2, balance=_LEFT)
+    assert _cash(result) == []
+    assert "bank_payout_fact_missing" not in {i.code for i in result.issues}
+
+
+def test_conditional_rule_requires_its_deadline() -> None:
+    """A bank without a calendar deadline cannot pay conditional hours."""
+    with pytest.raises(ValidationError, match="conditional bank payout"):
+        OvertimeBank(bucket=LeaveBucket.ROL, service_conditional_payout=True)
+
+
+def test_ineligible_hours_and_negative_employer_inputs_are_rejected() -> None:
+    """Four hours cannot be paid against three, and negative facts are invalid."""
+    with pytest.raises(InvalidInputError, match="exceed the bank hours"):
+        _run(2027, 3, balance=_LEFT, hours=Decimal(4), hourly_amount=Decimal(20))
+    with pytest.raises(InvalidInputError):
+        EmployerProfile(headcount=Headcount(10), bank_service_lapsed_hours=Decimal(-1))
+    with pytest.raises(InvalidInputError):
+        EmployerProfile(
+            headcount=Headcount(10), bank_overtime_hourly_amount=Decimal(-1)
+        )

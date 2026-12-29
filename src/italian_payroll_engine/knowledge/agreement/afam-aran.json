@@ -4539,6 +4539,25 @@
         }
       }
     ],
+    "thirteenth_reduced_pay": {
+      "enabled": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-afam-2002-2005",
+            "title": "CCNL AFAM 16 febbraio 2005",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
+            "published_on": "2005-02-16"
+          },
+          "page": "54",
+          "section": "Art. 67 c. 6",
+          "quote": "il rateo della tredicesima mensilità, relativo ai medesimi periodi, è ridotto nella stessa proporzione della riduzione del trattamento economico."
+        },
+        "note": "Reading in favour of the worker: each reduced-pay day scales only its own share of the monthly rateo; days paid in full remain whole."
+      }
+    },
     "accrual_rule": {
       "min_days": 15,
       "comparison": "more_than",
@@ -4746,7 +4765,32 @@
             },
             "transformation": "Monthly, 12 instalments. The 2024 amount is the 2025 value less its increment from 1.1.2025 plus that from 1.1.2024 (CCNL 2022-2024 Tabelle D3-D6, p. 62-63)."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "fixed_term_roles": [
+            "academic_year_vacant_appointment",
+            "didactic_term_appointment"
+          ],
+          "fixed_term_limit": {
+            "role": "didactic_term_appointment",
+            "months": 10,
+            "year_start_month": 11,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-afam-2002-2005",
+                  "title": "CCNL AFAM 2002-2005, 16 febbraio 2005",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
+                  "sha256": "32676c0c9d16f2639a9dd8b6d4506cfa86f9cdf23775520387f71fa3ef3f8f59"
+                },
+                "page": "54-55",
+                "section": "Art. 69(3), (5)-(6)",
+                "quote": "per un massimo di dieci mesi per ciascun anno accademico"
+              },
+              "note": "The academic year begins in November as established by the agreement. An incomplete final month is paid at one thirtieth per eligible day."
+            }
+          }
         }
       ],
       "provenance": {
@@ -4959,7 +5003,32 @@
             },
             "transformation": "Monthly, 12 instalments. The 2024 amount is the 2025 value less its increment from 1.1.2025 plus that from 1.1.2024 (CCNL 2022-2024 Tabelle D3-D6, p. 62-63)."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "fixed_term_roles": [
+            "academic_year_vacant_appointment",
+            "didactic_term_appointment"
+          ],
+          "fixed_term_limit": {
+            "role": "didactic_term_appointment",
+            "months": 10,
+            "year_start_month": 11,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-afam-2002-2005",
+                  "title": "CCNL AFAM 2002-2005, 16 febbraio 2005",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
+                  "sha256": "32676c0c9d16f2639a9dd8b6d4506cfa86f9cdf23775520387f71fa3ef3f8f59"
+                },
+                "page": "54-55",
+                "section": "Art. 69(3), (5)-(6)",
+                "quote": "per un massimo di dieci mesi per ciascun anno accademico"
+              },
+              "note": "The academic year begins in November as established by the agreement. An incomplete final month is paid at one thirtieth per eligible day."
+            }
+          }
         }
       ],
       "provenance": {
@@ -5172,7 +5241,32 @@
             },
             "transformation": "Monthly, 12 instalments. The 2024 amount is the 2025 value less its increment from 1.1.2025 plus that from 1.1.2024 (CCNL 2022-2024 Tabelle D3-D6, p. 62-63)."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "fixed_term_roles": [
+            "academic_year_vacant_appointment",
+            "didactic_term_appointment"
+          ],
+          "fixed_term_limit": {
+            "role": "didactic_term_appointment",
+            "months": 10,
+            "year_start_month": 11,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-afam-2002-2005",
+                  "title": "CCNL AFAM 2002-2005, 16 febbraio 2005",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
+                  "sha256": "32676c0c9d16f2639a9dd8b6d4506cfa86f9cdf23775520387f71fa3ef3f8f59"
+                },
+                "page": "54-55",
+                "section": "Art. 69(3), (5)-(6)",
+                "quote": "per un massimo di dieci mesi per ciascun anno accademico"
+              },
+              "note": "The academic year begins in November as established by the agreement. An incomplete final month is paid at one thirtieth per eligible day."
+            }
+          }
         },
         {
           "code": "PROF_ACCOMP",
@@ -6149,7 +6243,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "8f9e86b26c933e4a11a0884f9f463d604b2b94fa5640c4ee2d37307a2b64a7e5",
+    "source_hash": "41ca2e25e8026eac9d2416f859ef04cbd6e93cb85ba6ce5e4628cc80d176c91e",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -6413,6 +6507,71 @@
           "quote": "se l'assenza è dovuta a malattia riconosciuta dipendente da causa di servizio, al lavoratore spetta l'intera retribuzione"
         },
         "transformation": "The caller identifies a recognized service cause on the sickness episode; full pay within the protected period."
+      },
+      "medical_visit_hours_limit": "18",
+      "medical_visit_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "inps-circolare-152-2015",
+            "title": "INPS Circolare n. 152 del 18 agosto 2015",
+            "kind": "inps_circolare",
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20152%20del%2018-08-2015.pdf",
+            "published_on": "2015-08-18",
+            "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
+          },
+          "page": "199-200",
+          "section": "Art. 170 cc. 1, 3(b), 6",
+          "quote": "Al personale tecnico e amministrativo dell’AFAM sono riconosciuti specifici permessi per l’espletamento di visite, terapie, prestazioni specialistiche od esami diagnostici, fruibili su base sia giornaliera che oraria, nella misura massima di 18 ore nell’anno accademico"
+        },
+        "transformation": "The leave bank is 18 hours per applicable leave year. Hourly visits retain accessory pay; a whole-day visit loses the first-ten-day accessory share. Previous hours and the scheduled hours of a full day are employer facts. The year boundary is administered by the employer, not assumed by the payroll run."
+      },
+      "medical_visit_level_codes": [
+        "OPERATORE",
+        "ASSISTENTE",
+        "FUNZIONARIO",
+        "ELEVATA_QUALIFICAZIONE"
+      ]
+    },
+    "sickness_rules_by_role": {
+      "academic_year_or_didactic_appointment": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "cumulation": {
+          "window_years": 3,
+          "reduced_integration_rate": "0",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 30,
+              "comporto_days": 270,
+              "steps": [
+                {
+                  "day_from": 31,
+                  "day_until": 91,
+                  "integration_rate": "0.5"
+                }
+              ],
+              "pay_year_start_month": 11
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-afam-2002-2005",
+              "title": "CCNL AFAM 2002-2005, 16 febbraio 2005",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
+              "sha256": "32676c0c9d16f2639a9dd8b6d4506cfa86f9cdf23775520387f71fa3ef3f8f59"
+            },
+            "page": "12-13",
+            "section": "Art. 13 cc. 3-4",
+            "quote": "in ciascun anno accademico la retribuzione spettante al personale di cui al comma precedente è corrisposta per intero durante il primo mese di assenza, nella misura del 50% nel secondo e terzo mese"
+          },
+          "transformation": "Thirty-day pay months: first 30 days full, next 60 days half, then none. Protection lasts 270 days over three academic years. For the pay-year boundary, the November to October academic cycle of art. 10 c. 8 (p. 10) is used; where ambiguous, restarting the paid period favours the worker. The caller identifies the eligible fixed-term appointment by role."
+        }
       }
     },
     "notice": {
@@ -6914,6 +7073,61 @@
             "rate": "1"
           }
         ]
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "DOCENTE_PRIMA_FASCIA"
+        ],
+        "hours": "4",
+        "derived_annual_hours": "324",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ir-2016-2018",
+              "title": "CCNL Istruzione e Ricerca 2016-2018",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/02/CCNL-Istruzione-e-Ricerca-del-19_4_2018-firmato-SNALS-il-06_9_2018.pdf",
+              "sha256": "01412bd8eb7ce17d029392c4aee131609c8379b9cbe50c1ffe53d9c3e4846cfc"
+            },
+            "page": "128",
+            "section": "Art. 101 c. 3",
+            "quote": "multa di importo pari a quattro ore di retribuzione"
+          },
+          "transformation": "For the fine only, divide monthly pay by 324 annual teaching hours / 12, pursuant to CCNL AFAM 4 August 2010 art. 12 p. 8. This does not set an hourly divisor for other pay."
+        }
+      }
+    ],
+    "criminal_suspension": {
+      "table_share": "0.5",
+      "seniority_whole": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-ir-2019-2021",
+            "title": "CCNL Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+            "published_on": "2024-01-18",
+            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+          },
+          "page": "40",
+          "section": "Art. 27 c. 7",
+          "quote": "Al dipendente sospeso, ai sensi del presente articolo, sono corrisposti un'indennità pari al 50% dello stipendio tabellare, nonché gli assegni del nucleo familiare e la retribuzione individuale di anzianità, ove spettanti."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T21:00:51Z",
+          "verification_status": "verified",
+          "effective_from": "2024-01-19",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T21:00:51Z",
+          "review_id": "2026-12-24-ai-afam-aran-employer-paid-leaves"
+        }
       }
     }
   },

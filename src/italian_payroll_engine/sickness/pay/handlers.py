@@ -39,6 +39,7 @@ from italian_payroll_engine.sickness.pay.insurer.rules import inps_share, ratei_
 from italian_payroll_engine.sickness.pay.month.rules import month_quota, within_month
 from italian_payroll_engine.sickness.pay.reduced import reduced_integration
 from italian_payroll_engine.sickness.pay.share.rules import share_integration
+from italian_payroll_engine.sickness.pay.site_allowance.rules import site_allowance_pay
 
 if TYPE_CHECKING:
     from datetime import date
@@ -408,6 +409,7 @@ def episode_pay(
         )
         paid = with_daily_share(paid, segment, episode, terms, excluded=excluded)
         paid = _without_accessory(paid, segment, episode, rules, quota, chain, unit)
+        paid = site_allowance_pay(paid, segment, chain, rules.ccnl, quota.divisor)
         unpaid += unit if paid == (_ZERO, _ZERO, _ZERO) else _ZERO
         ratei += ratei_of(segment, inps_base, terms, paid[1], ratei_part)
         inps, integration, carenza = (

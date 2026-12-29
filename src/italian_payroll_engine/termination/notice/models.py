@@ -32,6 +32,9 @@ from italian_payroll_engine.termination.notice.fixed_term.models import (
     FixedTermEnd,
     FixedTermResignation,
 )
+from italian_payroll_engine.termination.notice.fixed_term.ratio.models import (
+    ContractNoticeRatio,
+)
 from italian_payroll_engine.termination.notice.intermittent.models import (
     IntermittentNotice,
 )
@@ -180,6 +183,7 @@ class NoticeRules(BaseModel):
     apprentice_end_by_level: bool = False
     fixed_term_end: FixedTermEnd | None = None
     fixed_term_resignation: FixedTermResignation | None = None
+    fixed_term_contract_notice: ContractNoticeRatio | None = None
     protected_resignation_is_reading: bool = False
     protected_resignation_month_end: bool = False
     doubled_after_maternity_days: int | None = Field(default=None, ge=1)

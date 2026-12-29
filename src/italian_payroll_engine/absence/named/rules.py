@@ -15,6 +15,7 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.absence.criminal.rules import REASON
 from italian_payroll_engine.absence.inputs import AbsenceEvent
 from italian_payroll_engine.absence.paid import paid_share
 from italian_payroll_engine.absence.policies import (
@@ -93,6 +94,22 @@ def with_named_leaves(events: Iterable[WorkEvent], ccnl: CCNL) -> tuple[WorkEven
     """
     named: list[WorkEvent] = []
     for event in events:
+        if (
+            isinstance(event, AbsenceEvent)
+            and event.reason == REASON
+            and ccnl.work_rules is not None
+            and ccnl.work_rules.criminal_suspension is not None
+        ):
+            named.append(
+                replace(
+                    event,
+                    suspends_accrual=False
+                    if event.suspends_accrual is None
+                    else event.suspends_accrual,
+                    no_pay_due=False if event.no_pay_due is None else event.no_pay_due,
+                )
+            )
+            continue
         if suspending_leave(ccnl, event) is None or not isinstance(event, AbsenceEvent):
             named.append(event)
             continue

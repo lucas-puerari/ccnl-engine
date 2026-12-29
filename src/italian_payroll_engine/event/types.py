@@ -38,6 +38,7 @@ from italian_payroll_engine.personal_withholding.fine.inputs import (
     DisciplinaryFineEvent,
 )
 from italian_payroll_engine.severance.advance.inputs import TfrAdvanceEvent
+from italian_payroll_engine.sickness.medical.inputs import MedicalVisitEvent
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.termination.inputs import TerminationTFREvent
 from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
@@ -50,6 +51,9 @@ from italian_payroll_engine.variable_pay.inputs import (
     WelfareEvent,
 )
 from italian_payroll_engine.variable_pay.piecework.inputs import PieceworkEvent
+from italian_payroll_engine.variable_pay.reinstatement.inputs import (
+    ReinstatementBackpayEvent,
+)
 from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from italian_payroll_engine.working_time.availability.inputs import (
     IntermittentAvailabilityEvent,
@@ -79,6 +83,7 @@ WorkEvent = (
     | AbsenceEvent
     | SickLeaveEvent
     | SicknessEpisode
+    | MedicalVisitEvent
     | MaternityLeaveEvent
     | PaternityLeaveEvent
     | GenderViolenceLeaveEvent
@@ -96,6 +101,7 @@ WorkEvent = (
     | TravelAllowanceEvent
     | WelfareEvent
     | ArrearsEvent
+    | ReinstatementBackpayEvent
     | BilateralFundEvent
     | TerminationTFREvent
     | TfrAdvanceEvent
@@ -128,6 +134,7 @@ WORK_EVENT_TYPES: tuple[type[WorkEvent], ...] = (
     AbsenceEvent,
     SickLeaveEvent,
     SicknessEpisode,
+    MedicalVisitEvent,
     MaternityLeaveEvent,
     PaternityLeaveEvent,
     GenderViolenceLeaveEvent,
@@ -145,6 +152,7 @@ WORK_EVENT_TYPES: tuple[type[WorkEvent], ...] = (
     TravelAllowanceEvent,
     WelfareEvent,
     ArrearsEvent,
+    ReinstatementBackpayEvent,
     BilateralFundEvent,
     TerminationTFREvent,
     TfrAdvanceEvent,

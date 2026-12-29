@@ -6,6 +6,10 @@ Passa gli eventi di lavoro in `PeriodFacts.events` quando calcoli una busta paga
 
 ::: italian_payroll_engine.events.ArrearsEvent
 
+Per il reintegro, questo evento liquida le mensilità documentate, al netto delle somme già versate.
+
+::: italian_payroll_engine.events.ReinstatementBackpayEvent
+
 ::: italian_payroll_engine.events.BilateralFundEvent
 
 ::: italian_payroll_engine.events.BonusEvent
@@ -92,6 +96,10 @@ Passa gli eventi di lavoro in `PeriodFacts.events` quando calcoli una busta paga
 ::: italian_payroll_engine.events.ShiftWorkEvent
 
 ::: italian_payroll_engine.events.SickLeaveEvent
+
+::: italian_payroll_engine.events.MedicalVisitEvent
+
+La visita medica retribuita si indica con la data e, se fruita a ore, con le ore di permesso.
 
 ::: italian_payroll_engine.events.SicknessEpisode
 

@@ -11,6 +11,7 @@ import pytest
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.inputs import Employment, Permanent
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import ReinstatementBackpayEvent
 from italian_payroll_engine.period.inputs import PeriodFacts
 from italian_payroll_engine.run.models import PayrollRun
 from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
@@ -113,6 +114,23 @@ def test_a_copied_plan_keeps_its_runs() -> None:
         assert twin == plan
         assert twin.payment_for(PayrollRun.regular(2026, 12)) == plan.payment_for(
             PayrollRun.regular(2026, 12)
+        )
+
+
+def test_reinstatement_cannot_be_paid_twice_across_runs() -> None:
+    """Two different run facts must not book the same restored days twice."""
+    first = ReinstatementBackpayEvent(
+        date(2026, 3, 10), date(2026, 1, 1), date(2026, 2, 28)
+    )
+    second = ReinstatementBackpayEvent(
+        date(2026, 4, 10), date(2026, 2, 28), date(2026, 3, 31)
+    )
+    with pytest.raises(InvalidInputError, match="overlaps"):
+        CompetenceYearPlan(
+            year=2026,
+            employment=_EMPLOYMENT,
+            employer=_EMPLOYER,
+            periods={3: PeriodFacts(events=(first,)), 4: PeriodFacts(events=(second,))},
         )
 
 

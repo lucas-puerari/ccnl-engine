@@ -11,6 +11,7 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from italian_payroll_engine.absence.criminal.models import CriminalSuspensionRule
 from italian_payroll_engine.absence.insured.injury_models import InjuryRules
 from italian_payroll_engine.absence.insured.models import InsuredAbsenceRules
 from italian_payroll_engine.absence.insured.parental.hourly.models import (
@@ -225,6 +226,7 @@ class CCNLWorkRules(BaseModel):
 
     time_supplements: TimeSupplements | None = None
     absence_rules: AbsenceRules | None = None
+    criminal_suspension: CriminalSuspensionRule | None = None
     absence_rules_by_category: Mapping[WorkerCategory, AbsenceRules] = Field(
         default_factory=dict
     )

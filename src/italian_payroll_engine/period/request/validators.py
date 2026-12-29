@@ -139,3 +139,9 @@ def check_day_counts(request: PeriodCalculationRequest) -> None:
     validate_meal_days(
         request.meal_benefit_days, request.period_id.year, request.period_id.month
     )
+    validate_meal_days(
+        request.meal_voucher_count,
+        request.period_id.year,
+        request.period_id.month,
+        "meal_voucher_count",
+    )
