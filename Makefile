@@ -82,8 +82,12 @@ docs: generate
 demo:
 	rm -rf $(SITE) $(PACKAGES)
 	uv build --wheel --out-dir $(PACKAGES) --quiet
-	npm install --no-save --prefix demo/release pdfjs-dist@4.10.38 daisyui@5.7.50 \
+	npm install --no-save --prefix demo/release pyodide@0.27.0 \
+		pdfjs-dist@4.10.38 daisyui@5.7.50 \
 		@fontsource-variable/ibm-plex-sans@6.0.1 @fontsource/ibm-plex-mono@6.0.1
-	uv run python scripts/distribution/site/build.py --wheels $(PACKAGES) \
+	cp demo/smoke.mjs demo/release/smoke.mjs
+	node demo/release/smoke.mjs $(PACKAGES)/*.whl demo/app.py demo/payslip.py \
+		demo/payslip.js tests/integration/demo/payslip/fixtures/zucchetti_commercio.txt
+	uv run python -m scripts.distribution.site.build --wheels $(PACKAGES) \
 		--modules demo/release/node_modules --build local --out $(SITE)
 	python3 -m http.server 8080 --directory $(SITE) --bind 127.0.0.1

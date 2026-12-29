@@ -16,6 +16,7 @@ import pytest
 from ccnl_engine.catalog import supported_tax_years
 from ccnl_engine.catalog.loaders import list_contracts
 from scripts.distribution.site.build import DEMO, SiteError, assemble, main
+from tests.integration.scripts.distribution.site.test_runtime import write_runtime
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -49,6 +50,7 @@ def inputs(tmp_path: Path) -> tuple[Path, Path]:
     modules = tmp_path / "node_modules"
     wheels.mkdir()
     (wheels / _WHEEL).write_bytes(b"wheel")
+    write_runtime(modules / "pyodide")
     for name in _PACKAGED:
         (modules / name).parent.mkdir(parents=True, exist_ok=True)
         (modules / name).write_text(name, encoding="utf-8")
@@ -76,7 +78,8 @@ def test_every_local_asset_a_page_names_is_served(
     fonts = set(re.findall(r'url\("([^"]+)"\)', style))
     assert len(fonts) == 4
     named = {re.sub(r"[?#].*", "", name) for name in named | fonts}
-    assert "vendor/daisyui/daisyui.css" in named
+    assert {"vendor/daisyui/daisyui.css", "vendor/pyodide/pyodide.js"} <= named
+    assert (out / "vendor/pyodide/pydantic_core.whl").is_file()
     assert {"style.css", "./app.py", "./lists.json"} <= named
     assert f"./wheels/abc123/{_WHEEL}" in named
     for name in named - {"./"}:
@@ -146,4 +149,7 @@ def test_a_missing_package_and_an_unsafe_build_name_are_refused(
             *("--wheels", str(wheels), "--modules", str(modules)),
             *("--build", "local", "--out", str(out)),
         ])
+    (modules / "pyodide" / "pyodide-lock.json").unlink()
+    with pytest.raises(SiteError, match=r"pyodide-lock\.json: missing"):
+        assemble(wheels, modules, "local", out)
     assert not out.exists()
