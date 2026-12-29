@@ -11128,7 +11128,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "2c59801f3ba59823067fd8f7ba23b7b36ff73abd0dd2b086797407f71866dbb2",
+    "source_hash": "6065effc02f7de9e70df023dfc010a171d68a80f105b152706d0fe67cc58a835",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -15195,7 +15195,8 @@
           "verification_status": "verified",
           "review_id": "2026-12-28-ai-textile-sales-g5-120"
         }
-      }
+      },
+      "death_minimum_service_years": 5
     },
     "study_permits": {
       "right_to_study": {
@@ -21210,6 +21211,28 @@
         ],
         "findings": [
           "Art. 91, 2022 p. 95: first two weeks of CIG suspension, employer covers difference between INPS payment and normal holiday treatment at 100% of net normal pay. Holidays 25 April and 1 May remain eligible beyond week two. Employer knows actual net INPS payment and states gross equivalent; sample EUR 71.28 net target less EUR 20 net INPS means EUR 51.28 net difference, with illustrative employer-stated gross EUR 51.28, not an automatic gross-up."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-death-five-years",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 79 death indemnities, signed 2022 PDF p. 88, compared at 2026-12-29T05:42:00+01:00",
+        "checked": [
+          "work_rules.notice",
+          "census.termination_tfr_death_five_year_min"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "An indefinite worker past probation dying before five calendar years has TFR and notice computed at five conventional years, only for the surviving spouse or minor children already living with and dependent on the worker. Level 3 at EUR 1853.17 with 13 monthly payments adds EUR 7138.14 for four deemed years before any statutory deduction. Other recipients keep ordinary entitlement."
         ],
         "outcome": "confirmed"
       }

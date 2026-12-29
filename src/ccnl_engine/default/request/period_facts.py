@@ -11,6 +11,16 @@ _PERIOD_REPORTED = FactEnforcement.REPORTED
 _PERIOD_REQUIREMENT = FactEnforcement.REQUIREMENT
 
 PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
+    "TerminationTFREvent.eligible_death_survivor": requires_fact(
+        "termination_tfr",
+        "events.eligible_death_survivor",
+        _PERIOD_REPORTED,
+        "unknown recipient eligibility on a death before the contractual "
+        "minimum service: pay ordinary TFR and notice, with a provisional "
+        "nonblocking notice; false pays ordinary amounts; true pays the "
+        "conventional minimum to the surviving spouse or dependent minor "
+        "child already living with the worker; other agreements ignore it",
+    ),
     "PeriodFacts.ordinary_hours_worked": requires_fact(
         "pension_fund_contribution",
         "facts.ordinary_hours_worked",

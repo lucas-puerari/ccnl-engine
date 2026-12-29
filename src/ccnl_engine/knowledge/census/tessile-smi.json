@@ -2615,9 +2615,14 @@
       "discriminant": "death_five_year_min",
       "rule": "ccnl/tessile-smi:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 79 p. 88: four deemed years at level 3 imply EUR 7,138.14 before statutory deduction, plus five-year notice; no survivor eligibility or deemed-service rule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_textile_smi_death_text.py::test_eligible_recipient_receives_conventional_service",
+        "tests/knowledge/ccnl_engine/termination/test_textile_smi_death_text.py::test_unknown_and_false_pay_ordinary_and_only_unknown_notifies",
+        "tests/knowledge/ccnl_engine/termination/test_textile_smi_death_text.py::test_fixed_term_keeps_ordinary_service",
+        "tests/knowledge/ccnl_engine/termination/test_textile_smi_death_text.py::test_notice_boundary_is_five_year_anniversary",
+        "tests/knowledge/ccnl_engine/termination/test_textile_smi_death_text.py::test_past_probation_receives_conventional_service"
+      ]
     },
     {
       "id": "termination_tfr_general",

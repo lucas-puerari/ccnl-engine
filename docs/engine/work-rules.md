@@ -181,6 +181,14 @@ A CCNL or a date without rates rejects the event (`MissingRuleError`)
 
 #### TerminationTFREvent
 
+For a death covered by a CCNL minimum-service clause, set
+`eligible_death_survivor=True` only for the surviving spouse or a minor child
+already cohabiting with and dependent on the worker. `False` pays ordinary
+TFR and notice; omitted eligibility pays ordinary amounts with a provisional
+notice. The fact is recorded on the TFR event and also selects the death
+notice band when both events are in the same run. A worker still on probation,
+a fixed-term worker, and a worker already past the minimum keep ordinary service.
+
 `amount`, `separate_tax_rate` (both optional).
 
 TFR settlement at cessazione (art. 19 TUIR); see [TFR settlement](pay-components.md#settlement-at-the-termination)

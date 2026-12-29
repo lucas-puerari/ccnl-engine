@@ -11,6 +11,7 @@ from ccnl_engine.decision.models import (
 )
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.event.handlers import EventEffect
+from ccnl_engine.termination.death.rules import death_service_shortfall
 from ccnl_engine.termination.notice.apprentice.rules import apprentice_end_period
 from ccnl_engine.termination.notice.deferral.rules import deferred
 from ccnl_engine.termination.notice.fixed_term.rules import held_to_term
@@ -209,12 +210,26 @@ def _band(
         return missing
     assert terms.rules is not None
     own = any(cause in b.causes and terms.level in b.levels for b in terms.rules.bands)
+    minimum = terms.rules.death_minimum_service_years
+    eligible = (
+        cause is TerminationCause.DEATH
+        and terms.hired_on is not None
+        and death_service_shortfall(
+            minimum,
+            terms.hired_on,
+            event.received_on,
+            permanent=terms.permanent,
+            probation_until=terms.probation_until,
+        )
+        and terms.eligible_death_survivor is True
+    )
     band, months = service_band(
         terms,
         cause if own else TerminationCause.DISMISSAL,
         event.received_on,
         terms.ground,
         event.conventional_seniority_months,
+        minimum_months=minimum * 12 if eligible and minimum is not None else None,
     )
     if band is None and terms.ground is None and terms.rules.grounded:
         return _issue(
