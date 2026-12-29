@@ -342,6 +342,9 @@ Alla cessazione, paga i residui in `leave_settlement_item`, soggetti a IRPEF ord
 
 `OvertimeEvent.banked` accredita il saldo in `leave_rules.banked_overtime`: `rol` come altri permessi (Confapi) oppure `banca_ore`, pagata con dicembre del suo anno (`year_end`, Autoscuole art. 16 c. 14). Ogni elaborazione prende solo eventi del proprio mese: se lo straordinario arriva dopo il cedolino di dicembre, ricalcola dicembre dallo stesso stato iniziale. Le ore di un anno precedente ancora aperte in `OpeningBalances` sono pagate alla prima elaborazione, con `banked_overtime_paid_late`.
 
+`EmployerProfile.bank_service_lapsed_hours` indica le ore non riposate entro la scadenza per esigenze di servizio (zero se nessuna).
+`EmployerProfile.bank_overtime_hourly_amount` indica l'importo straordinario complessivo per ora dovuto sulle ore non riposate.
+
 Se il CCNL ammette il recupero delle ferie eccedenti (`leave_rules.termination.excess_recovery`, Autoscuole art. 22 c. 7), dichiara `EmploymentPeriod.recover_excess_ferie`: `True` trattiene i giorni alla stessa quota giornaliera, riducendo imponibili INPS, IRPEF e TFR; `False` li lascia al lavoratore. Senza scelta, il saldo esce dalla liquidazione con blocco `missing_fact recover_excess_ferie`. Se la trattenuta supera la paga dell'elaborazione, `OutOfScopeError` (`negative_net`).
 
 | CCNL | Ferie | Permessi | Residui alla cessazione |

@@ -735,11 +735,15 @@
         "section": "Art. 49, commi 1-3"
       },
       "discriminant": "compensatory_bank",
-      "rule": "ccnl/enti-ricerca-aran:overtime",
-      "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 49(1)-(3) p. 47: EUR 60/month for three hours at EUR 20; missing requested bank and conditional payout when rest is prevented by next quarter."
+      "rule": "ccnl/enti-ricerca-aran:work_rules.leave_rules.banked_overtime",
+      "calculation": "banked overtime hours, ordinary paid rest and conditional service-prevented payout",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_bank_text.py::test_two_hours_banked_then_rested_stay_in_ordinary_pay",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_bank_text.py::test_service_prevented_hour_paid_only_after_next_quarter",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_bank_text.py::test_missing_employer_facts_withhold_only_uncertain_amount"
+      ],
+      "remediation": "Signed 2002 art. 49(1-3) p. 47, 2017 collection p. 34: bank authorized overtime on request; rest remains ordinary paid time. The hours the employer says service prevented from being rested after the following quarter are paid at the caller-stated full overtime hourly amount (no rate or divisor in supplied research texts). EUR 20 for one hour at EUR 20; unknown hours or rate leave cash unpaid with a notice."
     },
     {
       "id": "overtime_individual_200_hour_ceiling",

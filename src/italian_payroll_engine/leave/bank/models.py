@@ -44,6 +44,9 @@ class OvertimeBank(BaseModel):
             of the CCNL does; ``None`` follows the policy of the pay item.
         tier_bonus: When present, credit each hour at its paid overtime tier
             times (1 + tier_bonus), instead of the flat kind credit.
+        service_conditional_payout: At the bank's deadline, pay only hours the
+            caller states could not be rested for service reasons; the rest
+            remain available, rather than automatically paying the balance.
         hours_credited: Hours one banked hour adds to the account, by kind of
             overtime, for a CCNL that turns the premium into rest too (Pulizia
             artigianato art. 28: "la traduzione in termini di quantità oraria
@@ -71,6 +74,7 @@ class OvertimeBank(BaseModel):
     )
     unused_extra: Decimal = Field(default=Decimal(0), ge=0)
     cashout_overtime: bool = False
+    service_conditional_payout: bool = False
     cashout_role: str | None = None
     max_hours_per_year: Decimal | None = Field(default=None, gt=0)
 
@@ -83,6 +87,9 @@ class OvertimeBank(BaseModel):
             raise ValueError(msg)
         if self.individual_deadline and self.year_end is not None:
             msg = "an individual deadline has no fixed year-end payout"
+            raise ValueError(msg)
+        if self.service_conditional_payout and self.year_end is None:
+            msg = "conditional bank payout needs a calendar deadline"
             raise ValueError(msg)
         if self.year_end_pay and not self.carry_years:
             msg = "year_end_pay is of hours carried into the next year"

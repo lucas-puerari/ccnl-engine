@@ -376,4 +376,11 @@ def _bank_payout(
         return None
     now = _settlement_terms(ctx, terms)
     then = replace(now, monthly_pay=money(now.monthly_pay + change))
-    return bank_payout(account, then, ctx.request.period_id)
+    employer = ctx.request.employer
+    return bank_payout(
+        account,
+        then,
+        ctx.request.period_id,
+        employer.bank_service_lapsed_hours,
+        employer.bank_overtime_hourly_amount,
+    )

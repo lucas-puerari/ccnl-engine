@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 129 su 139 |
+| **Clausole con risposta** | 130 su 139 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -78,7 +78,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Tredicesima | Art. 129, comma 1 | calcolata |
     | Tredicesima | Art. 17, comma 4 | calcolata |
 
-??? note "Orario, straordinari e turni: 16 clausole, 9 calcolate"
+??? note "Orario, straordinari e turni: 16 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Maggiorazione per lavoro notturno | Art. 25 | non cambia la busta paga |
@@ -94,7 +94,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 19, comma 14 | calcolata |
     | Straordinario | Art. 19, comma 15 | calcolata |
     | Straordinario | Art. 34, comma 3(o) | calcolata |
-    | Straordinario | Art. 49, commi 1-3 | non ancora calcolata |
+    | Straordinario | Art. 49, commi 1-3 | calcolata |
 
 ??? note "Ferie, permessi e congedi: 32 clausole, 19 calcolate"
     | Argomento | Articolo | Nel calcolo |

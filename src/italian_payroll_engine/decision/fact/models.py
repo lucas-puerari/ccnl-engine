@@ -54,6 +54,8 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "provincial_pay_element": "EmployerProfile.provincial_pay_element",
     "second_level_premium": "EmployerProfile.second_level_premium",
     "permit_carryover": "EmployerProfile.permit_carryover",
+    "bank_service_lapsed_hours": "EmployerProfile.bank_service_lapsed_hours",
+    "bank_overtime_hourly_amount": "EmployerProfile.bank_overtime_hourly_amount",
     "subsector": "EmployerProfile.subsector",
     "options": "EmployerProfile.options",
     "patron_saint_day": "EmployerProfile.patron_saint_day",

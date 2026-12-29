@@ -48,6 +48,14 @@ _CATALOG = load_capability_catalog(2026)
 
 #: ``requires_fact`` fields without a case, and why.
 _NOT_EXERCISED: dict[str, str] = {
+    "EmployerProfile.bank_service_lapsed_hours": (
+        "read only after the conditional bank deadline; "
+        "test_ricerca_bank_text.py tests the missing and stated fact"
+    ),
+    "EmployerProfile.bank_overtime_hourly_amount": (
+        "read only for a service-prevented bank hour after its deadline; "
+        "test_ricerca_bank_text.py tests the missing and stated fact"
+    ),
     "HomeWorkFacts.ern_tariff_pay": (
         "pension fund cohort needs ERN tariff; textile pension tests check "
         "the missing-tariff error"

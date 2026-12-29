@@ -4457,7 +4457,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "3a96f3ac081b19b0e1254f40e208c4019be5697fa003223f327e3ee34ec6c88b",
+    "source_hash": "72c377c20ef2c5b73bc9aa0d6e3238d2ab41ff7c7a0c71e36063a9378a98f3d3",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -4483,6 +4483,23 @@
           },
           "transformation": "Notice when the employee exceeds 200 annual overtime hours; the locally negotiated exceptional derogation remains an employer fact. Hours actually worked are paid."
         }
+      },
+      "overtime_bank_share": "0",
+      "overtime_bank_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-ricerca-1998-2001",
+            "title": "CCNL Enti pubblici di ricerca 1998-2001, 21 febbraio 2002",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/20020221_L_CCNL.pdf",
+            "sha256": "862e64ba15c4e7287602ba271d4c504d31426b5019232818e0cef0b28a3c275a"
+          },
+          "page": "47",
+          "section": "Art. 49, commi 1-3",
+          "quote": "Qualora il dipendente ne faccia richiesta, le ore di lavoro straordinario autorizzate secondo gli ordinamenti degli enti possono essere accantonate in un conto ore individuale per essere fruite a gruppi di ore equivalenti alla durata della giornata lavorativa sotto forma di riposi compensativi pari alle corrispondenti giornate lavorative o frazioni di esse, tenuto conto delle esigenze lavorative. Al 31 dicembre di ciascun anno i riposi compensativi non fruiti vengono conteggiati e devono essere fruiti entro il trimestre successivo. Ove sussistano improrogabili esigenze organizzative che non consentano la fruizione di detti riposi entro il periodo suddetto, le ore di lavoro straordinario saranno retribuite."
+        },
+        "transformation": "On request bank authorized overtime at one hour per hour. Rest is included in ordinary monthly pay. After March of the next year, pay only the hours the caller states service prevented from being rested; the caller provides the full overtime hourly amount where no rate is sourced."
       }
     },
     "absence_rules": {
@@ -4620,7 +4637,29 @@
           "transformation": "Monthly proportional accrual for fixed-term staff under 2024 art. 142 c. 1(a), with earlier public service counted for the three-year ceiling."
         }
       },
-      "vertical_week_prorated": true
+      "vertical_week_prorated": true,
+      "banked_overtime": {
+        "bucket": "banca_ore",
+        "year_end": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ricerca-1998-2001",
+              "title": "CCNL Enti pubblici di ricerca 1998-2001, 21 febbraio 2002",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/20020221_L_CCNL.pdf",
+              "sha256": "862e64ba15c4e7287602ba271d4c504d31426b5019232818e0cef0b28a3c275a"
+            },
+            "page": "47",
+            "section": "Art. 49, commi 1-3",
+            "quote": "Qualora il dipendente ne faccia richiesta, le ore di lavoro straordinario autorizzate secondo gli ordinamenti degli enti possono essere accantonate in un conto ore individuale per essere fruite a gruppi di ore equivalenti alla durata della giornata lavorativa sotto forma di riposi compensativi pari alle corrispondenti giornate lavorative o frazioni di esse, tenuto conto delle esigenze lavorative. Al 31 dicembre di ciascun anno i riposi compensativi non fruiti vengono conteggiati e devono essere fruiti entro il trimestre successivo. Ove sussistano improrogabili esigenze organizzative che non consentano la fruizione di detti riposi entro il periodo suddetto, le ore di lavoro straordinario saranno retribuite."
+          },
+          "transformation": "On request bank authorized overtime at one hour per hour. Rest is included in ordinary monthly pay. After March of the next year, pay only the hours the caller states service prevented from being rested; the caller provides the full overtime hourly amount where no rate is sourced."
+        },
+        "pay_month": 3,
+        "carry_years": 1,
+        "service_conditional_payout": true
+      }
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",
