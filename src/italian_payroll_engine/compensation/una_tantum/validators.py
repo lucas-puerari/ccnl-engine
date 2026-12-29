@@ -70,7 +70,14 @@ def _role_issue(ctx: RunContext) -> CalculationIssue | None:
         (una.code, installment.required_role)
         for una in ccnl.parameters.una_tantum
         if una.covers_subsector(request.employer.subsector)
-        for installment in due_installments(request, una, ctx.run_kind)
+        for installment in (
+            *due_installments(request, una, ctx.run_kind),
+            *(
+                i
+                for i in una.installments
+                if i.paid_in is None and request.roles is None
+            ),
+        )
         if installment.required_role is not None
         and installment.required_role not in (request.roles or ())
         and level_amount(request, installment, installment_level(request, ccnl, una))

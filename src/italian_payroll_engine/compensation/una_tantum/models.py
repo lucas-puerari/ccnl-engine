@@ -40,7 +40,10 @@ class UnaTantumInstallment(BaseModel):
     """One payment of an una tantum: its month and its amount by level.
 
     Attributes:
-        paid_in: First day of the month whose regular run pays it.
+        paid_in: First day of the month whose regular run pays it; ``None``
+            when the agreement gives no payment month. In that case the caller
+            requests payment by stating the installment's required role in
+            this run only.
         amounts: Gross amount by level code, for a full-time worker who
             meets the condition in full.
         subsector_amounts: Those amounts by sub-sector
@@ -51,15 +54,18 @@ class UnaTantumInstallment(BaseModel):
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    paid_in: date
+    paid_in: date | None = None
     amounts: dict[str, Decimal] = Field(default_factory=dict)
     subsector_amounts: dict[str, dict[str, Decimal]] = Field(default_factory=dict)
     required_role: str | None = Field(default=None, min_length=1)
 
     @model_validator(mode="after")
     def _check(self) -> Self:
-        if self.paid_in.day != 1:
+        if self.paid_in is not None and self.paid_in.day != 1:
             msg = "an installment is paid in a month: paid_in is its first day"
+            raise ValueError(msg)
+        if self.paid_in is None and self.required_role is None:
+            msg = "a monthless installment needs a caller-requested role"
             raise ValueError(msg)
         if bool(self.amounts) == bool(self.subsector_amounts):
             msg = "an installment has one table, or one for each sub-sector"
@@ -228,8 +234,12 @@ class UnaTantum(BaseModel):
         if self.apprentice_share is not None and self.apprentice_pay_level:
             msg = "an apprentice is owed a share or the amount of a lower level"
             raise ValueError(msg)
-        days = [i.paid_in for i in self.installments]
-        if days != sorted(set(days)) or days[0] <= self.covers_from:
+        roles = [i.required_role for i in self.installments if i.paid_in is None]
+        if len(roles) != len(set(roles)):
+            msg = "a monthless role may request only one installment"
+            raise ValueError(msg)
+        days = [i.paid_in for i in self.installments if i.paid_in is not None]
+        if days != sorted(set(days)) or any(day <= self.covers_from for day in days):
             msg = (
                 "installments are paid in order, once a month, after the vacancy starts"
             )

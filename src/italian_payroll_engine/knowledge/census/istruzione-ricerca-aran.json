@@ -888,9 +888,11 @@
       "discriminant": "school_2024_cohort",
       "rule": "ccnl/istruzione-ricerca-aran:bonus_lump_sum",
       "calculation": "bonus_lump_sum",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 16 p. 24: EUR 111.70/270.70 once; no payment month is stated and no historical 2023-24 service/completion eligibility is modeled."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_2024_lump_sum_text.py::test_past_service_role_sets_amount_without_a_payment_month[teacher-111.70]"
+      ],
+      "remediation": "Art. 16 cc. 1-3 p. 24: EUR 111.70 teacher or 270.70 other school staff. The caller requests the installment in this run with the past-service eligibility role, including fixed-term start by 31 December 2023 without premature cessation. The text states no payment month. Part time is proportional; omitted roles receive a notice."
     },
     {
       "id": "bonus_lump_sum_school_ata_2027",
