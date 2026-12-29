@@ -37,6 +37,7 @@ from ccnl_engine.variable_pay.inputs import BilateralFundEvent
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.models import CCNL
+    from ccnl_engine.fund.health.services import FundOutcome
     from ccnl_engine.period.context.services import RunContext
 
 DAY = date(2026, 6, 27)
@@ -149,117 +150,107 @@ def _context(
     return build_context(request, repo, bundled_policies())
 
 
-def test_paid_and_element_post_every_field() -> None:
-    """The fund clause charges 10 + 1 solidarity + 2 withheld, or pays 16.
+def _check_records(
+    ctx: RunContext, outcome: FundOutcome, source: str, reason: str, total: Decimal
+) -> None:
+    """Compare what every item, entry and the decision of one outcome record."""
+    settlement = outcome.settlement
+    assert not outcome.issues
+    assert isinstance(outcome.elements, Decimal)
+    assert isinstance(settlement.tfr_base, Decimal)
+    assert isinstance(settlement.irpef_base, Decimal)
+    for item, entry in zip(settlement.items, settlement.entries, strict=True):
+        assert (item.quantity, item.source, item.payment_date) == (
+            Decimal(1),
+            source,
+            DAY,
+        )
+        assert (entry.pay_item_id, entry.amount, entry.payment_date) == (
+            item.item_id,
+            item.amount,
+            DAY,
+        )
+    (decision,) = outcome.decisions
+    assert ctx.contract.ccnl.ruleset is None
+    assert (
+        decision.capability,
+        decision.status,
+        decision.reason_code,
+        decision.inputs,
+        decision.source,
+        decision.amount,
+        decision.rule,
+        decision.rule_version,
+    ) == (
+        "contractual_funds",
+        CalculationStatus.FINAL,
+        reason,
+        {"fund": BASE.code},
+        SOURCE,
+        total,
+        "ccnl/turismo-federalberghi",
+        "2026",
+    )
 
-    The worker's 2 EUR reduces taxable income; the alternative 16 EUR is
-    taxable and in the INPS base, but not TFR unless the clause says so.
+
+def test_paid_fund_posts_every_field() -> None:
+    """The fund clause charges 10 + 1 solidarity and withholds 2, 13 in all.
+
+    The worker's 2 EUR reduces taxable income.
     """
-    for paid, expected, bases, elements, reason, total in (
-        (
-            True,
-            ("er", "solidarity", "emp"),
-            (Decimal(0), Decimal(0), Decimal(-2)),
-            Decimal(0),
-            "fund_paid",
-            Decimal(13),
-        ),
-        (
-            False,
-            ("element",),
-            (Decimal(16), Decimal(0), Decimal(16)),
-            Decimal(16),
-            "alternative_element_paid",
-            Decimal(16),
-        ),
-    ):
-        ctx = _context(stated=frozenset({BASE.code}) if paid else frozenset())
-        outcome = contractual_funds(ctx)
-        settlement = outcome.settlement
-        assert outcome.elements == elements
-        assert isinstance(outcome.elements, Decimal)
-        assert (
-            settlement.inps_base,
-            settlement.tfr_base,
-            settlement.irpef_base,
-        ) == bases
-        assert not outcome.issues
-        assert isinstance(settlement.tfr_base, Decimal)
-        assert isinstance(settlement.irpef_base, Decimal)
-        assert [i.item_id for i in settlement.items] == (
-            [f"health_test_{ctx.run_id}_{suffix}" for suffix in expected]
-            if paid
-            else [f"health_test_element_{ctx.run_id}"]
-        )
-        assert [i.amount for i in settlement.items] == (
-            [Decimal(10), Decimal(1), Decimal(2)] if paid else [Decimal(16)]
-        )
-        assert [type(i) for i in settlement.items] == (
-            [
-                EmployerContributionItem,
-                EmployerContributionItem,
-                EmployeeWithholdingItem,
-            ]
-            if paid
-            else [FixedAllowanceEarning]
-        )
-        for item, entry in zip(settlement.items, settlement.entries, strict=True):
-            assert (item.quantity, item.source, item.payment_date) == (
-                Decimal(1),
-                BASE.description
-                if paid
-                else "elemento distinto in place of Health contribution",
-                DAY,
-            )
-            assert (entry.pay_item_id, entry.amount, entry.payment_date) == (
-                item.item_id,
-                item.amount,
-                DAY,
-            )
-        assert [e.pay_item_kind for e in settlement.entries] == (
-            [
-                "employer_contribution_item",
-                "employer_contribution_item",
-                "employee_withholding_item",
-            ]
-            if paid
-            else ["fixed_allowance_earning"]
-        )
-        assert [e.account for e in settlement.entries] == (
-            [
-                AccountKind.BILATERAL_FUND_EMPLOYER,
-                AccountKind.EMPLOYER_CONTRIBUTIONS,
-                AccountKind.BILATERAL_FUND_EMPLOYEE,
-            ]
-            if paid
-            else [AccountKind.CASH_EARNINGS]
-        )
-        if not paid:
-            element_item = settlement.items[0]
-            assert isinstance(element_item, FixedAllowanceEarning)
-            assert element_item.allowance_code == "health_test_element"
-        (decision,) = outcome.decisions
-        ruleset = ctx.contract.ccnl.ruleset
-        assert (
-            decision.capability,
-            decision.status,
-            decision.reason_code,
-            decision.inputs,
-            decision.source,
-            decision.amount,
-        ) == (
-            "contractual_funds",
-            CalculationStatus.FINAL,
-            reason,
-            {"fund": BASE.code},
-            SOURCE,
-            total,
-        )
-        assert (decision.rule, decision.rule_version) == (
-            (ruleset.id, ruleset.version)
-            if ruleset is not None
-            else ("ccnl/turismo-federalberghi", "2026")
-        )
+    ctx = _context(stated=frozenset({BASE.code}))
+    outcome = contractual_funds(ctx)
+    settlement = outcome.settlement
+    assert outcome.elements == Decimal(0)
+    assert (settlement.inps_base, settlement.tfr_base, settlement.irpef_base) == (
+        Decimal(0),
+        Decimal(0),
+        Decimal(-2),
+    )
+    assert [(type(i), i.item_id, i.amount) for i in settlement.items] == [
+        (EmployerContributionItem, f"health_test_{ctx.run_id}_er", Decimal(10)),
+        (EmployerContributionItem, f"health_test_{ctx.run_id}_solidarity", Decimal(1)),
+        (EmployeeWithholdingItem, f"health_test_{ctx.run_id}_emp", Decimal(2)),
+    ]
+    assert [(e.pay_item_kind, e.account) for e in settlement.entries] == [
+        ("employer_contribution_item", AccountKind.BILATERAL_FUND_EMPLOYER),
+        ("employer_contribution_item", AccountKind.EMPLOYER_CONTRIBUTIONS),
+        ("employee_withholding_item", AccountKind.BILATERAL_FUND_EMPLOYEE),
+    ]
+    _check_records(ctx, outcome, BASE.description, "fund_paid", Decimal(13))
+
+
+def test_alternative_element_posts_every_field() -> None:
+    """Without the fund 16 EUR are paid, taxable and in the INPS base.
+
+    They are not in the TFR base unless the clause says so.
+    """
+    ctx = _context(stated=frozenset())
+    outcome = contractual_funds(ctx)
+    settlement = outcome.settlement
+    assert outcome.elements == Decimal(16)
+    assert (settlement.inps_base, settlement.tfr_base, settlement.irpef_base) == (
+        Decimal(16),
+        Decimal(0),
+        Decimal(16),
+    )
+    (item,) = settlement.items
+    assert isinstance(item, FixedAllowanceEarning)
+    assert (item.item_id, item.amount, item.allowance_code) == (
+        f"health_test_element_{ctx.run_id}",
+        Decimal(16),
+        "health_test_element",
+    )
+    assert [(e.pay_item_kind, e.account) for e in settlement.entries] == [
+        ("fixed_allowance_earning", AccountKind.CASH_EARNINGS)
+    ]
+    _check_records(
+        ctx,
+        outcome,
+        "elemento distinto in place of Health contribution",
+        "alternative_element_paid",
+        Decimal(16),
+    )
 
 
 def test_absent_ruleset_and_mixed_annual_monthly_share() -> None:
