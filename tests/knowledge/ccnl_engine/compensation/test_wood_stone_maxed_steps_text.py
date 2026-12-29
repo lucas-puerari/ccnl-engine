@@ -34,7 +34,7 @@ def test_fifth_step_cutoff(
     hired: date,
     maxed: bool,
 ) -> None:
-    """Five × old step, plus 5 only for the fifth completed by 31 December."""
+    """Five x old step, plus 5 only for the fifth completed by 31 December."""
     result = commercio_run(
         month=1,
         employer=EmployerProfile(headcount=Headcount(20), subsector=subsector),
@@ -44,7 +44,7 @@ def test_fifth_step_cutoff(
         employment_period=EmploymentPeriod(hired),
     )
     # Fifth step first payable in January/February 2025 uses the new
-    # rate: 4 × old + (old + 5), plus 5 only if maxed at the cutoff.
+    # rate: 4 x old + (old + 5), plus 5 only if maxed at the cutoff.
     assert amounts(result, "seniority_") == [
         (
             old_step * 4 + old_step + Decimal(5) + (Decimal(5) if maxed else Decimal(0))

@@ -108,7 +108,7 @@ def test_operaio_to_impiegato_has_five_not_twelve_increments() -> None:
             operaio_months=60,
         ),
     )
-    # Five × 9.296 = 46.48, plus the 2025 maxed-step EUR 5.
+    # Five x 9.296 = 46.48, plus the 2025 maxed-step EUR 5.
     assert amounts(result, "seniority_") == [Decimal("51.48")]
 
 

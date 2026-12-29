@@ -213,12 +213,15 @@ def _resolve_chain(
             and eligible_for_seniority
             and seniority is not None
             and chain.seniority > 0
-            and (seniority.earned is None or seniority.earned.count >= 5)
-            and (seniority.service_months_on(bonus.cutoff) or 0)
-            >= ccnl.parameters.seniority_increments.cadence_months
-            * ccnl.parameters.seniority_increments.maximum_count
         ):
-            chain = replace(chain, seniority=chain.seniority + bonus.amount)
+            enough_steps = seniority.earned is None or seniority.earned.count >= 5
+            cutoff_months = seniority.service_months_on(bonus.cutoff) or 0
+            maximum_months = (
+                ccnl.parameters.seniority_increments.cadence_months
+                * ccnl.parameters.seniority_increments.maximum_count
+            )
+            if enough_steps and cutoff_months >= maximum_months:
+                chain = replace(chain, seniority=chain.seniority + bonus.amount)
     chain = chain.for_hire_date(hired_on).for_weekly_hours(weekly_hours)
     chain = chain.for_fixed_term(isinstance(contract_type, FixedTerm))
     chain = chain.for_apprentice(isinstance(contract_type, Apprentice))

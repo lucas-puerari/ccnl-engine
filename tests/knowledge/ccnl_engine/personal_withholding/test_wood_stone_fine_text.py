@@ -39,7 +39,7 @@ def test_fine_stops_at_three_hours_of_base_salary(
 
 
 def test_pmi_office_fine_uses_three_hours_of_full_pay() -> None:
-    """Art. 85(c) p. 68: (1650.71 + 46.48 + 5) / 174 × 3 = 29.35."""
+    """Art. 85(c) p. 68: (1650.71 + 46.48 + 5) / 174 x 3 = 29.35."""
     result = commercio_run(
         DisciplinaryFineEvent(date(2026, 1, 15), Decimal(50)),
         month=1,

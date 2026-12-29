@@ -58,7 +58,7 @@ def test_indispensable_night_and_holiday_hours_on_home_tariffs() -> None:
 def test_ordinary_home_work_premiums_in_both_wood_sectors(
     subsector: str, hours: dict[str, Decimal], expected: Decimal
 ) -> None:
-    """D: 2 × (1639.71 / 174) × 35% or 40%, rounded to cents."""
+    """D: 2 x (1639.71 / 174) x 35% or 40%, rounded to cents."""
     result = commercio_run(
         month=1,
         employer=EmployerProfile(headcount=Headcount(20), subsector=subsector),
@@ -71,7 +71,7 @@ def test_ordinary_home_work_premiums_in_both_wood_sectors(
             home_work=HomeWorkFacts(Decimal(1000), **hours), presence_days=15
         ),
     )
-    # PMI D is 1650.71: 2 × 1650.71 / 174 × 35% = 6.64;
+    # PMI D is 1650.71: 2 x 1650.71 / 174 x 35% = 6.64;
     # at 40% the same two hours are 7.59.
     if subsector == "legno_pmi":
         expected = Decimal("6.64") if expected == Decimal("6.60") else Decimal("7.59")

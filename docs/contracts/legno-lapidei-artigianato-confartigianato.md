@@ -182,6 +182,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
 | 2026-12-29 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
 
 ??? note "Review 2026-10-18: claude-opus-5-5"
     **Scope:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
@@ -879,6 +880,18 @@ Derived from the capability registry. The scenario features and the ones outside
 
     - Who is hired on 1 January 2024 completes the two years on 31 December 2025: the month after is January 2026. The entry 2026-12-28-ai-wood-stone-seniority-christmas deferred the step to February, EUR 14.30 less at wood level D; its rule pay_after_completion_month is removed.
 
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Signed 2014 CCNL, 2018 and 2022 renewals, 2024 renewal and tables: wood/stone payroll settlement points A–H.
+
+    - A: ordinary home-work nights 35%, holidays 40%, overlapping hours 40% for wood including PMI, not overtime rates.
+    - B: pay EUR 5 automatically from January 2025 on five biennia completed by 31 December 2024, unless employer-attested earned count is lower; wood D five old steps total EUR 51.48.
+    - C: art. 85(c) caps wood PMI office fines at three hours of normal pay (EUR 29.35 on D with five old steps).
+    - D: art. 79 caps wood and wood PMI damage instalments at 10%; stone has no sourced contractual cap.
+    - E: extra year requires prior qualification of full vocational duration; Apprentice.months_elapsed includes prior months, and 71 months yields EUR 1590.05, not a 70% restart.
+    - F: corrected citations, conditions and January 2026 examples in the coverage note; no computation changed.
+    - G: recorded open probation, serious-illness and continuing-employment notice readings and both monetary alternatives.
+    - H: reinsertion 70-day sickness limit is a documented coverage gap, not computed; employer states its end.
+
 ## Salary table
 
 Latest effective values per level (monthly gross, EUR).
@@ -1139,7 +1152,7 @@ Inspect the [result](../trust/reading-a-result.md#model-limitations) for applica
     
     GROUP CROSS-CHECK (2014 arts. 26 p. 30, 38 p. 36, 48 pp. 46–47, 55(8) p. 56, 65–66 p. 64, 76 p. 66; 2018 art. 24 pp. 14–19 and art. 56 pp. 4–9): notes 6, 8, 12–16 and 19 now distinguish the wood and stone scales, 2014 versus 2018 rule dates, single versus mixed-category levels, FSBA versus CIGO, 3-decimal steps and the F six-month language-certificate route. Temporary higher duties (art. 26) pay the higher category for their actual duration, not a permanent promotion. Wood art. 65 gives THREE PAID WORKING DAYS for documented grave illness or death within the stated family circle; stone art. 66 p. 64 gives three paid working days PER YEAR and requires registry certification for a cohabitant. Do not copy stone's annual wording into wood or infer unlimited wood leave: caller supplies the qualifying documented dates; no separate statutory leave event is inferred from this note. At wood D January 2026 EUR 1,639.71 monthly, three days on a /26 illustrative daily share preserve EUR 189.20 of salary (not EUR 0 unpaid leave); the clause does not specify /26. Apprentice art. 55(8) caps net apprentice pay at net qualified pay when reduced contributions would make it higher; the engine caps the contribution-net pay against the qualified worker, including the former apprentice while reduced contributions last; IRPEF remains outside the comparison. Art. 48(B) grants 15% for eligible second-day worked hours only under its distance and two-day conditions (see travel rule). Art. 76 requires paying the former operaio's termination treatment on promotion to impiegato and using half of prior operaio service for the new notice band. Premiums of arts. 27–30, 46, 53 and 80 have separate work rules and signed-word tests; absence of a clause from the old notes is not evidence that the premium was absent from the agreement.
     
-    DECLARED READING for stone art. 34 bis p. 35: 'maggiorazioni spettanti secondo le modalità di cui all'articolo 30 bis' names the flexibility article with a 10% premium, but the garbled sentence also says 'ore di straordinario'; applying the worker-favourable overtime premium of art. 29 bis credits 1.3312 rather than 1.144 bank hours for one 28% weekday hour (EUR 1.75 more at stone level 5, EUR 1,628.71 / 174 in January 2026), and 1.56 rather than 1.144 for a 50% sixth-day hour (EUR 3.89 more).
+    DECLARED READING for stone art. 34 bis p. 35: 'maggiorazioni spettanti secondo le modalità di cui all'articolo 30 bis' names the flexibility article with a 10% premium, but the garbled sentence also says 'ore di straordinario'; applying the worker-favourable overtime premium of art. 29 bis credits 1.3312 rather than 1.144 bank hours for one 28% weekday hour (EUR 1.85 more at stone level 5, EUR 1,718.71 / 174 in January 2026), and 1.56 rather than 1.144 for a 50% sixth-day hour (EUR 4.11 more).
     
     INPS RATES: the employer and worker rates of the artigianato come from the INPS tables of 2007 (circ. 136/2007, allegato 2) and 2014 (circ. 194/2014, allegato 1, Tabella 4.1), with the Fondo di garanzia TFR at the 0.20% of circ. 70/2023. No INPS table of the sector later than 2014 was found: that the same rates hold in 2026 is a maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). The base contributions of every run rest on them. INPS circ. 76/2022 p. 7 charges CIGO at 3.30% for stone operai (1.70%/2.00% for stone impiegati/quadri at up to/over 50 workers) when the employer attests covered CIGO activity; FSBA is then excluded. Its p. 23 expressly directs apprentices of ANY type in lapidei to art. 13(1)(d), the 3.30% operaio rate, even where an apprentice's duties are clerical: on EUR 1,203.10 stone 5 first-semester pay that adds EUR 39.70 to employer contributions compared with no CIGO, against EUR 20.45 at 1.70% (+EUR 19.25). The circular alone does not establish whether an individual firm satisfies art. 10(o): caller attests actual CIGO eligibility and headcount separately.
     
