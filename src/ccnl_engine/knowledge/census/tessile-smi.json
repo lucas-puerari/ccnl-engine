@@ -2235,7 +2235,7 @@
       "variant": "holiday_transfer_15_aug",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 33"
+        "section": "p. 50, Art. 33"
       },
       "discriminant": "holiday_transfer_15_aug",
       "rule": "ccnl/tessile-smi:sunday_holiday",
@@ -2244,7 +2244,9 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_last_rows_text.py::test_transferred_holiday[8-retail_distribution-0]",
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_last_rows_text.py::test_transferred_holiday[8-abbigliamento-71.28]",
-        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_last_rows_text.py::test_november_fourth_has_no_separate_quota"
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_last_rows_text.py::test_november_fourth_has_no_separate_quota",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_holiday_in_ferie_text.py::test_august_holiday_in_leave_follows_reduction_hours[abbigliamento-71.28]",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_holiday_in_ferie_text.py::test_august_holiday_in_leave_follows_reduction_hours[retail_distribution-0]"
       ],
       "remediation": "Art. 33 p. 50 and art. 91 p. 95: the 1/26 of 15 August (on a Saturday, a Sunday or in the leave) is inside the pay of the hours of working-time reduction and is not paid apart; abbigliamento, magliecalze, cappello, berretto, cappello di paglia, copertoni and tende keep it in August: EUR 71.28 at level 3. The same holds for 4 November in every sector. Sub-sector not stated: 15 August is paid."
     },
@@ -2281,6 +2283,25 @@
         "tests/knowledge/ccnl_engine/leave/test_textile_smi_christmas_and_holidays_text.py::test_all_saints_on_sunday_adds_a_twenty_sixth[impiegato]"
       ],
       "remediation": "Renewal p. 31 replaces 2022 art. 107 from 2025; November 2026 Sunday 1 November adds EUR 71.28; patron and coincident holidays remain untested."
+    },
+    {
+      "id": "sunday_holiday_in_ferie_1_26",
+      "institute": "sunday_holiday",
+      "variant": "in_ferie_1_26",
+      "source": {
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 33, holiday during ferie"
+      },
+      "discriminant": "in_ferie_1_26",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.sunday_holidays.paid_in_ferie",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_holiday_in_ferie_text.py::test_holiday_paid_in_leave_without_extending_it[operaio-roles0]",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_holiday_in_ferie_text.py::test_holiday_paid_in_leave_without_extending_it[impiegato-roles1]",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_holiday_in_ferie_text.py::test_holiday_paid_in_leave_without_extending_it[impiegato-roles2]"
+      ],
+      "remediation": "Renewal p. 33 pays a holiday crossed by ferie as an extra 1/26 without lengthening the leave: 7-8 December costs two days and adds EUR 71.28 at level 3 for each worker category; one day ending 7 December adds EUR 0."
     },
     {
       "id": "sunday_holiday_intermedi_overlap_1_26",
@@ -2322,16 +2343,19 @@
       "variant": "operai_cig",
       "source": {
         "document_id": "tessile-smi-rinnovo-2024",
-        "section": "p. 31, common replacement of 2022 art. 91 (renewal p. 26)"
+        "section": "p. 32, holidays during CIG"
       },
       "discriminant": "operai_cig",
       "rule": "ccnl/tessile-smi:sunday_holiday",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_last_five_text.py::test_cig_holiday_employer_stated_inps_difference"
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_last_five_text.py::test_cig_holiday_employer_stated_inps_difference[day0]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_last_five_text.py::test_cig_holiday_employer_stated_inps_difference[day1]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_last_five_text.py::test_cig_holiday_employer_stated_inps_difference[day2]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_last_five_text.py::test_cig_ordinary_holiday_first_fortnight_requires_declared_top_up"
       ],
-      "remediation": "Renewal p. 31 replaces 2022 art. 91 from 2025; 2022 p. 95 art. 91: employer states gross top-up to 100% net less INPS for first two suspension weeks, and for 25 April and 1 May beyond week two; illustrative EUR 51.28 stated gross."
+      "remediation": "Renewal p. 32: the employer owes the difference to 100% normal net holiday pay during the first two CIG weeks, and beyond them for 25 April, 1 May and 2 June. Declared reading: the caller states the separately grossed-up difference; illustrative EUR 71.28 normal net less EUR 20 INPS net = EUR 51.28 net, stated as EUR 51.28 gross in the tests; without CIG start and INPS net facts the engine cannot determine eligibility or compute net-to-gross."
     },
     {
       "id": "sunday_holiday_operai_overlap_1_26",

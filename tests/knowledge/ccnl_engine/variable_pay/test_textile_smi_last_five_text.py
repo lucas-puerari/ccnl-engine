@@ -18,14 +18,16 @@ if TYPE_CHECKING:
 pytestmark = pytest.mark.census("tessile-smi")
 
 
-def _run(amount: str | None = None, *, tfr: bool = True) -> PeriodResult:
+def _run(
+    amount: str | None = None, *, tfr: bool = True, day: date = date(2026, 4, 25)
+) -> PeriodResult:
     events = (
-        (BonusEvent(date(2026, 4, 25), Decimal(amount), tfr_relevant=tfr),)
+        (BonusEvent(day, Decimal(amount), tfr_relevant=tfr),)
         if amount is not None
         else ()
     )
     return regular_period(
-        ccnl_id="tessile-smi", level_code="3", year=2026, month=4, events=events
+        ccnl_id="tessile-smi", level_code="3", year=2026, month=day.month, events=events
     )
 
 
@@ -54,13 +56,30 @@ def test_repealed_sixth_month_is_not_automatic() -> None:
     assert not [item for item in _run().pay_items if "cohort" in item.item_id]
 
 
-def test_cig_holiday_employer_stated_inps_difference() -> None:
-    """2022 art. 91 p. 95: 25 April after week two remains topped up.
+@pytest.mark.parametrize("day", [date(2026, 4, 25), date(2026, 5, 1), date(2026, 6, 2)])
+def test_cig_holiday_employer_stated_inps_difference(day: date) -> None:
+    """a6 R 32: beyond week two, 25 April, 1 May AND 2 June qualify.
 
-    Illustrative net normal holiday EUR 71.28; INPS pays EUR 20 net:
-    EUR 51.28 net difference. The employer states the separately calculated
-    gross equivalent as a one-off; this example states EUR 51.28 gross.
-    Other holidays after week two get no top-up. A gross one-off must not be
-    confused with a computed net-to-gross conversion.
+    Illustrative normal net holiday EUR 71.28 less EUR 20 INPS net =
+    EUR 51.28 net owed. In this example the caller separately states EUR
+    51.28 gross equivalent; the engine does not convert net into gross.
     """
-    assert _run("51.28").period_gross - _run().period_gross == Decimal("51.28")
+    baseline = _run(day=day)
+    settled = _run("51.28", day=day)
+    assert settled.period_gross - baseline.period_gross == Decimal("51.28")
+
+
+def test_cig_ordinary_holiday_first_fortnight_requires_declared_top_up() -> None:
+    """a6 R 32: 8 December in week two qualifies; in week three it does not.
+
+    At level 3, 1853.17 / 26 = EUR 71.28 gross holiday quota. Illustrative
+    normal net EUR 71.28 - EUR 20 INPS = EUR 51.28 employer net; the caller
+    separately states EUR 51.28 gross. For a CIG begun before 24 November
+    the 8th is outside the first fortnight: no bonus event means EUR 0 extra.
+    The engine cannot infer CIG start or net INPS from this run.
+    """
+    day = date(2026, 12, 8)
+    assert _run("51.28", day=day).period_gross - _run(day=day).period_gross == Decimal(
+        "51.28"
+    )
+    assert not [item for item in _run(day=day).pay_items if "_evt" in item.item_id]

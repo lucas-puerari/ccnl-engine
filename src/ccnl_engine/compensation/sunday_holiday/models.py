@@ -147,6 +147,8 @@ class SundayHolidayPay(BaseModel):
             further daily quota beside the pay of the sickness (art. 79 c. 4).
         paid_in_ferie: Whether a listed weekday holiday inside a span of ferie
             pays an extra daily quota (Vigilanza art. 85).
+        ferie_holidays_consume_days: A holiday in ferie counts toward the stated
+            length of leave rather than extending its calendar span.
         permit_on_request: Day codes whose further day the worker may take as a
             paid permit instead (:mod:`~.permit.rules`; FISM art. 65).
         subsector_only_holidays: Holiday codes paid only for listed employer
@@ -192,6 +194,7 @@ class SundayHolidayPay(BaseModel):
     former_days_by_hour: tuple[str, ...] = ()
     paid_in_sickness: bool = False
     paid_in_ferie: bool = False
+    ferie_holidays_consume_days: bool = False
     permit_on_request: tuple[str, ...] = ()
     statutory_only_roles: tuple[str, ...] = ()
     subsector_only_holidays: dict[str, tuple[str, ...]] = Field(default_factory=dict)

@@ -11740,7 +11740,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "ef2a3a072509996d1f05e01e1463698309e24608a363594da8558575b0e6ef8c",
+    "source_hash": "83cc314d4ca8a0958ca7021d6173f38f40c81510c42f85e2587f1254734ba5e5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14831,6 +14831,8 @@
       "on_rest_day": false,
       "on_saturday": true,
       "on_coincident_holiday": true,
+      "paid_in_ferie": true,
+      "ferie_holidays_consume_days": true,
       "exclude_compensatory_rest_day": false,
       "fourth_november_on_sunday": false,
       "provenance": {
@@ -14847,7 +14849,7 @@
           "section": "Festività",
           "quote": "in caso di festività coincidente con la domenica o con il sabato o con il periodo feriale, verrà corrisposto un trattamento economico corrispondente a 1/26 della retribuzione mensile;"
         },
-        "transformation": "Le festività sono quelle elencate nell'art. 91 del CCNL 2022 (PDF p. 95), riprese nel rinnovo 2024 (p. 31); includono 25 aprile, 1 maggio e 2 giugno. L'art. 91, lett. c, prevede 1/26 per domenica e sabato; l'art. 98 (e la previsione parallela dell'art. 107) prevede anche la coincidenza con altro giorno festivo per intermedi e impiegati. Il 4 novembre non è nell'elenco: il compenso contrattuale di 1/26 è assorbito nella retribuzione delle riduzioni d'orario, non erogato come ulteriore quota per festività domenicale né come pagamento autonomo in un mese fisso. Citazione verbatim, art. 33, § 1.1, PDF p. 50, sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1: «I compensi pari a 1/26 della retribuzione lorda mensile previsti dal presente contratto per la coincidenza della festività del 15 agosto (Assunzione) con la domenica o con il sabato o con il periodo feriale e per la festività nazionale del 4 novembre, anziché essere corrisposti nei periodi di paga di agosto e di novembre, saranno corrisposti in occasione del godimento delle predette riduzioni di orario. Resta a carico dell’azienda la differenza tra detti compensi e la retribuzione corrispondente alle riduzioni predette.» Per i settori specificati nello stesso articolo si applica analogo assorbimento del solo 4 novembre. Art. 33 p. 50: for a stated non-listed subsector the August quota is absorbed by the pay of the ROL hours; a missing subsector retains the quota, requiring an employer determination. For the listed subsectors only the November quota is absorbed. The employer states a substituted holiday with PeriodFacts.holidays_as_permit; continuous-cycle company rules must be declared separately.",
+        "transformation": "Rinnovo p. 33: a holiday inside ferie adds 1/26 (EUR 71.28 at level 3), without lengthening the leave. The 2022 art. 33 p. 50 moves the August 15 quota into reduction-hours pay in the applicable subsectors. Le festività sono quelle elencate nell'art. 91 del CCNL 2022 (PDF p. 95), riprese nel rinnovo 2024 (p. 31); includono 25 aprile, 1 maggio e 2 giugno. L'art. 91, lett. c, prevede 1/26 per domenica e sabato; l'art. 98 (e la previsione parallela dell'art. 107) prevede anche la coincidenza con altro giorno festivo per intermedi e impiegati. Il 4 novembre non è nell'elenco: il compenso contrattuale di 1/26 è assorbito nella retribuzione delle riduzioni d'orario, non erogato come ulteriore quota per festività domenicale né come pagamento autonomo in un mese fisso. Citazione verbatim, art. 33, § 1.1, PDF p. 50, sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1: «I compensi pari a 1/26 della retribuzione lorda mensile previsti dal presente contratto per la coincidenza della festività del 15 agosto (Assunzione) con la domenica o con il sabato o con il periodo feriale e per la festività nazionale del 4 novembre, anziché essere corrisposti nei periodi di paga di agosto e di novembre, saranno corrisposti in occasione del godimento delle predette riduzioni di orario. Resta a carico dell’azienda la differenza tra detti compensi e la retribuzione corrispondente alle riduzioni predette.» Per i settori specificati nello stesso articolo si applica analogo assorbimento del solo 4 novembre. Art. 33 p. 50: for a stated non-listed subsector the August quota is absorbed by the pay of the ROL hours; a missing subsector retains the quota, requiring an employer determination. For the listed subsectors only the November quota is absorbed. The employer states a substituted holiday with PeriodFacts.holidays_as_permit; continuous-cycle company rules must be declared separately.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -22158,6 +22160,36 @@
         "findings": [
           "The first 40 hours, not the struck 32, enter the bank, including supplementary hours of a part-time worker.",
           "The 456-day comporto applies to the certified serious illness as well as disability under L. 68/1999."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-a6-a7",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "a6-a7: renewal pp. 32-33 and 2022 p. 50; maintainer-confirmed page-image reading.",
+        "checked": [
+          "work_rules.sunday_holidays.paid_in_ferie",
+          "work_rules.sunday_holidays.ferie_holidays_consume_days",
+          "census.sunday_holiday_in_ferie_1_26",
+          "census.sunday_holiday_holiday_transfer_15_aug",
+          "census.sunday_holiday_operai_cig"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Renewal p. 32 extends post-fortnight CIG holiday top-up to 2 June as well as 25 April and 1 May; the net insurer amount remains caller-declared.",
+          "Renewal p. 33 adds 1/26 for a holiday during ferie without prolonging it; 2022 p. 50 transfers 15 August into reduction hours where applicable."
         ],
         "outcome": "corrected"
       }
