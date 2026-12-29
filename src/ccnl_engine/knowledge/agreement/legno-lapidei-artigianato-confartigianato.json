@@ -10423,7 +10423,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "a760a292bd74e8d6031a3c841fe98c313f5b89c957a89538b3af972a64bcc7de",
+    "source_hash": "b79a9d486f40d3abd4bc94bbfca0acc499471c4b46a5df0f8a585b4344cea976",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17968,7 +17968,7 @@
             "section": "Art. 49, Trattamento di malattia ed infortunio, B) Trattamento economico (Legno, arredamento e mobili; Lapidei)",
             "quote": "In caso di malattia professionale o di infortunio, le imprese garantiranno ai lavoratori assenti una integrazione della indennità percepita dall'istituto assicuratore, fino al 100% della retribuzione netta dal 1º giorno e sino a guarigione clinica."
           },
-          "transformation": "The whole net pay from the first day to the recovery, operai and impiegati, in the legno and in the lapidei (p. 49, same words), waiting days included. Nota 1 says the employer directly pays the integration, but does not assign advance payment of the INAIL share; caller supplies the insurer payment and reconciles its actual payor. Occupational injury or occupational disease only: the same article treats non-work injury under the sickness rules. On EUR 100 net/day with no insurer share, the first day of a four-day non-work illness pays EUR 0 employer carenza for an operaio in either sector (rather than the occupational EUR 100); an impiegato instead receives full gross pay from day one for the first six months. Nota 2: for the operai the ratei of the gratifica natalizia INAIL pays count in the 100%, and the gratifica is then paid whole: the whole INAIL indemnity is set against the top-up and the thirteenth accrues in full. The probation is suspended and does not take the top-up away. The 2022 text omits this paragraph; no signed 2025 renewal is supplied here, so no 2025 continuation is established by these pages.",
+          "transformation": "The whole net pay from the first day to the recovery, operai and impiegati, in the legno and in the lapidei (p. 49, same words), waiting days included. Nota 1 says the employer directly pays the integration, but does not assign advance payment of the INAIL share; caller supplies the insurer payment and reconciles its actual payor. Occupational injury or occupational disease only: the same article treats non-work injury under the sickness rules. On EUR 100 net/day with no insurer share, the first day of a four-day non-work illness pays EUR 0 employer carenza for an operaio in either sector (rather than the occupational EUR 100); an impiegato instead receives full gross pay from day one for the first six months. Nota 2: for the operai the ratei of the gratifica natalizia INAIL pays count in the 100%, and the gratifica is then paid whole: the whole INAIL indemnity is set against the top-up and the thirteenth accrues in full. The probation is suspended and does not take the top-up away. The 2022 renewal prints 'omissis' for art. 49, not a repeal: the 2014 Nota 2 remains in force.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
