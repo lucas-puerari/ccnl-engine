@@ -2844,9 +2844,10 @@
       "discriminant": "home_worker_16_hours",
       "rule": "ccnl/tessile-smi:union_leave",
       "calculation": "union_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "PDF p. 201: EUR 171.39 ERN portion for 16 hours at level 3; missing local qualified-worker piece-rate minimum and its leave calculation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_four_clauses_text.py::test_home_worker_union_leave_minimum"
+      ]
     },
     {
       "id": "union_leave_previmoda_assembly_day",
@@ -3172,9 +3173,10 @@
       "discriminant": "hunting_12_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "EUR 290.34/month level 1-to-2 spread in 2026; p. 144 requires a first-hire wage from an unprinted salary-table note. Entry amount is unreadable."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_four_clauses_text.py::test_hunting_first_hire_level_two"
+      ]
     },
     {
       "id": "worker_category_inkjet_training_3_to_12",
@@ -3441,9 +3443,10 @@
       "discriminant": "photogravure_cad_2_years",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "EUR 1,760.02/month level 2 in 2026 general table; p. 166 limits the level to two years without naming the destination. Cannot price the promotion."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_four_clauses_text.py::test_photo_cad_transition"
+      ]
     },
     {
       "id": "worker_category_photogravure_first_hire_12_month",
@@ -3456,9 +3459,10 @@
       "discriminant": "photogravure_first_hire_12_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "EUR 1,469.68/month level 1 in 2026 general table; p. 166 sets a 12-month ceiling but no destination level. Cannot price the subsequent level."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_four_clauses_text.py::test_photo_first_hire_transition"
+      ]
     },
     {
       "id": "worker_category_professional_apprentice_levels",

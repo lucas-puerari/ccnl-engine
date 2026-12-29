@@ -1792,7 +1792,7 @@
       "clause": "Allegati A–C",
       "text": 0,
       "page": 201,
-      "quote": "saranno riconosciute 16 ore annue",
+      "quote": "che verranno retribuite convenzionalmente sulla base dell’elemento retributivo nazionale e del minimo di cottimo dell’operaio qualificato.",
       "requirement_ids": [
         "union_leave_home_worker_16_hours"
       ]
@@ -2001,7 +2001,7 @@
       "clause": "Capitolo VII Articoli da caccia L2",
       "text": 0,
       "page": 144,
-      "quote": "fino a una anzianità di 12 mesi",
+      "quote": "fino a una anzianità di 12 mesi sarà retribuito con la paga mensile contrattuale di cui alla corrispettiva Nota inserita nella tabella salariale",
       "requirement_ids": [
         "worker_category_hunting_12_month"
       ]
@@ -2188,7 +2188,7 @@
       "clause": "Capitolo VII Fotoincisione L2",
       "text": 0,
       "page": 166,
-      "quote": "OPERAI QUALIFICATI LUCIDISTI ed ELABORATORI A CAD in possesso di diploma di Scuola Superiore di indirizzo artistico o tecnico; La permanenza in questo livello è di due anni.",
+      "quote": "La permanenza in questo livello è di due anni.",
       "requirement_ids": [
         "worker_category_photogravure_cad_2_years"
       ]
@@ -2199,7 +2199,7 @@
       "clause": "Capitolo VII fotoincisione, livello 1",
       "text": 0,
       "page": 166,
-      "quote": "per un periodo non superiore a 12 mesi",
+      "quote": "per un periodo non superiore a 12 mesi, gli operai di prima assunzione nel settore, addetti a lavori semplici",
       "requirement_ids": [
         "worker_category_photogravure_first_hire_12_month"
       ]

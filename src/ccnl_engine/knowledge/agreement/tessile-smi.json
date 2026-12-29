@@ -2366,6 +2366,35 @@
               "review_id": "2026-12-28-ai-textile-six-rows"
             }
           }
+        },
+        {
+          "role": "photo_first_hire_simple",
+          "to": "2",
+          "from_day": "2022-01-31",
+          "after_months": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "166",
+              "section": "Capitolo VII Fotoincisione, classificazione",
+              "quote": "per un periodo non superiore a 12 mesi, gli operai di prima assunzione nel settore, addetti a lavori semplici"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T05:22:11.773862+01:00",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T05:22:11.773862+01:00",
+              "verification_status": "verified"
+            }
+          }
         }
       ]
     },
@@ -3704,6 +3733,35 @@
               "verified_at": "2026-12-29T04:13:29+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-cotton-weaving"
+            }
+          }
+        },
+        {
+          "role": "photo_cad_qualified",
+          "to": "3",
+          "from_day": "2022-01-31",
+          "after_months": 24,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "166",
+              "section": "Capitolo VII Fotoincisione, classificazione",
+              "quote": "La permanenza in questo livello è di due anni."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T05:22:11.773862+01:00",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T05:22:11.773862+01:00",
+              "verification_status": "verified"
             }
           }
         }
@@ -11070,7 +11128,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "ad35a04b418756457437e11ef6476ec1e4c988a0d27f4997d4056f5ea07bed55",
+    "source_hash": "9f6e80782050707edfb8a273676e0fb5ab2bcb13632313e0c8c1eded4deb914f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20973,6 +21031,110 @@
           "Correction: the earlier holiday-transfer review mistakenly called the November 2026 EUR 71.28 an error. It pays 1 November 2026 (All Saints on Sunday), not 4 November; art. 91 p. 95 owes that quota. November 4 adds EUR 0. August 15 adds EUR 0 for a stated non-exception subsector and EUR 71.28 for the exception or an unstated subsector."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-last-photo-cad",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Four-row final classification and home-worker leave: photo-cad, signed pages checked at 2026-12-29T05:22:11.773862+01:00",
+        "checked": [
+          "levels.base_salary",
+          "census.worker_category_photogravure_cad_2_years"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "2022 p. 166 level 2 CAD qualification lasts two years; next photogravure grade is 3. Renewal p. 37 general 2026 ERN: 1760.02 to 1853.17, gain EUR 93.15."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-last-photo-first-hire",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Four-row final classification and home-worker leave: photo-first-hire, signed pages checked at 2026-12-29T05:22:11.773862+01:00",
+        "checked": [
+          "levels.base_salary",
+          "census.worker_category_photogravure_first_hire_12_month"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "2022 p. 166 level 1 first hires on simple duties limited to 12 months, next grade 2. Renewal p. 37 2026 ERN EUR 1469.68 to 1760.02, gain EUR 290.34."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-last-hunting-first-hire",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Four-row final classification and home-worker leave: hunting-first-hire, signed pages checked at 2026-12-29T05:22:11.773862+01:00",
+        "checked": [
+          "levels.base_salary",
+          "census.worker_category_hunting_12_month"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "2022 p. 144 level 2 first hires reference an unprinted salary note; in the absence of that amount use full level 2 from day one, EUR 1760.02 rather than EUR 1469.68 in 2026. This is a declared worker-favourable reading, not a reconstruction of the missing note."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-last-home-union",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Four-row final classification and home-worker leave: home-union, signed pages checked at 2026-12-29T05:22:11.773862+01:00",
+        "checked": [
+          "parameters.home_work",
+          "census.union_leave_home_worker_16_hours"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "2022 p. 201 grants 16 hours per designated home worker, pooling allowed, at qualified-worker ERN and minimum piecework. Art. 88(b) p. 93 says 4.13%; level 3 is the assumed qualified-worker grade for the general scale (the photogravure-specific qualified CAD role appears at level 2 on p. 166). With level 3 2026 ERN EUR 1853.17, 16 * 1853.17 / 173 * 1.0413 = EUR 178.47. Supply 960 tariff_minutes and 0.0413 piecework_share; the existing 22% substitute then adds EUR 39.26. The level is a declared reading, not an explicit general-grade assignment in this clause."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
