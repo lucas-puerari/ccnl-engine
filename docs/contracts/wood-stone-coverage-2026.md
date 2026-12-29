@@ -1,5 +1,7 @@
 # Wood and stone: checked coverage readings (29 December 2026)
 
+Coverage gap (2018 renewal p. 20): the reinsertion contract keeps the job for 70 cumulative sickness days and pays sickness only within them; the engine does not compute this limit, so the employer must state the end.
+
 Source pages below refer to the signed 2014 CCNL, the 2018 and 2022 renewals, and the 2024 tables. These notes change no pay rule.
 
 - 5-rules 1 (2014 arts. 83/101, pp. 68/74): the office cash allowance requires **prevailing** money-handling for collections/payments **with liability for errors, including financial errors**; an incidental handling duty is insufficient. The 6% rate is unchanged.
