@@ -12830,7 +12830,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "264d854f68f33c02bf55535ce145a26f91c20d26e7347b4e2b86b89cb16df9bd",
+    "source_hash": "8086863cb7496ac6db4f7a3290daf00da2aa5527d1b71d388b87de5f644cb296",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -13600,7 +13600,10 @@
               }
             ]
           }
-        ]
+        ],
+        "serious_illness": {
+          "outside_comporto": true
+        }
       },
       "provenance": {
         "status": "derived",
@@ -13614,8 +13617,8 @@
             "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
           },
           "page": "27-28",
-          "section": "Art. 17 cc. 1, 8 (assenze per malattia)",
-          "quote": "b) 90% della retribuzione di cui alla lett. a) per i successivi 3 mesi di assenza;"
+          "section": "Art. 17 cc. 1, 8-9 (assenze per malattia)",
+          "quote": "b) 90% della retribuzione di cui alla lett. a) per i successivi 3 mesi di assenza; Pertanto per i giorni anzidetti di assenza spetta l’intera retribuzione."
         },
         "extraction": {
           "method": "ai",
@@ -13624,8 +13627,15 @@
           "verification_status": "unverified",
           "effective_from": "2007-11-29"
         },
-        "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. The cut of the accessory pay of the first 10 days (D.L. 112/2008 art. 71 c. 1) is not modelled."
-      }
+        "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. The cut of the accessory pay of the first 10 days (D.L. 112/2008 art. 71 c. 1) is not modelled. Certified therapy absences of Art. 17 c. 9, when supplied as distinct serious-illness episodes, retain full pay and are excluded from the count."
+      },
+      "excluded_treatment_days": true,
+      "serious_day_bands": [
+        {
+          "day_from": 1,
+          "integration_rate": "1"
+        }
+      ]
     },
     "parental_hourly": {
       "day_hours": "6",
@@ -13986,6 +13996,91 @@
           }
         }
       ]
+    },
+    "sickness_rules_by_role": {
+      "school_annual_or_june_appointment": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "cumulation": {
+          "window_years": 3,
+          "reduced_integration_rate": "0",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 30,
+              "comporto_days": 270,
+              "steps": [
+                {
+                  "day_from": 31,
+                  "day_until": 91,
+                  "integration_rate": "0.5"
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-2019-2021-istruzione-ricerca-aran",
+              "title": "Contratto Collettivo Nazionale di Lavoro del personale del comparto Istruzione e ricerca, periodo 2019-2021 (testo estratto)",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            },
+            "page": "56 (PDF; printed p. 54)",
+            "section": "Art. 35 cc. 3-6",
+            "quote": "nel primo mese di assenza, nella misura del 50% nel secondo e terzo mese"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-10-12T08:24:13Z",
+            "verification_status": "unverified",
+            "effective_from": "2007-11-29"
+          },
+          "note": "Annual and June school appointments: first 30 days full, next 60 days half, up to 270 days job retention without further pay. Short appointments: 30 days at half pay within the contract. The caller states the actual type of school appointment as a role."
+        }
+      },
+      "school_short_appointment": {
+        "carenza_integration_rate": "0.5",
+        "full_pay_integration_rate": "0.5",
+        "cumulation": {
+          "window_years": 1,
+          "reduced_integration_rate": "0",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 30,
+              "comporto_days": 30
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-2019-2021-istruzione-ricerca-aran",
+              "title": "Contratto Collettivo Nazionale di Lavoro del personale del comparto Istruzione e ricerca, periodo 2019-2021 (testo estratto)",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            },
+            "page": "56 (PDF; printed p. 54)",
+            "section": "Art. 35 c. 6",
+            "quote": "30 giorni annuali per ciascun anno scolastico, retribuiti al 50%"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-10-12T08:24:13Z",
+            "verification_status": "unverified",
+            "effective_from": "2007-11-29"
+          },
+          "note": "Annual and June school appointments: first 30 days full, next 60 days half, up to 270 days job retention without further pay. Short appointments: 30 days at half pay within the contract. The caller states the actual type of school appointment as a role."
+        }
+      }
     }
   },
   "verification": {

@@ -343,9 +343,9 @@
       "discriminant": "precautionary_suspension",
       "rule": "ccnl/istruzione-ricerca-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_precautionary_suspension established in the school-only bundle/engine. Implement Art. 26 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 26 c. 1, p. 38: con conservazione della retribuzione; paid monthly tabellare is unchanged during precautionary removal, for which no payroll event exists."
     },
     {
       "id": "base_salary_remote_equal_pay",
@@ -2180,9 +2180,12 @@
       "discriminant": "fixed_term_long",
       "rule": "ccnl/istruzione-ricerca-aran:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for sickness_fixed_term_long established in the school-only bundle/engine. Implement Art. 35 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_istruzione_school_sickness_text.py::test_annual_school_appointment_first_month_full",
+        "tests/knowledge/ccnl_engine/sickness/test_istruzione_school_sickness_text.py::test_annual_school_appointment_second_and_fourth_months"
+      ],
+      "remediation": "Art. 35 cc. 3-4, p. 54: per intero nel primo mese; annual/June appointment role pays full fixed salary."
     },
     {
       "id": "sickness_fixed_term_short",
@@ -2195,9 +2198,12 @@
       "discriminant": "fixed_term_short",
       "rule": "ccnl/istruzione-ricerca-aran:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for sickness_fixed_term_short established in the school-only bundle/engine. Implement Art. 35 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_istruzione_school_sickness_text.py::test_short_school_appointment_first_month_half",
+        "tests/knowledge/ccnl_engine/sickness/test_istruzione_school_sickness_text.py::test_short_school_appointment_after_thirty_paid_days"
+      ],
+      "remediation": "Art. 35 c. 6, p. 54: retribuiti al 50%; short appointment role pays half fixed salary."
     },
     {
       "id": "sickness_overseas_site_allowance_45_days",
@@ -2212,7 +2218,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for sickness_overseas_site_allowance_45_days established in the school-only bundle/engine. Implement Art. 119 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 119 p. 103: EUR equal to the variable monthly assegno di sede at stake; no 45-day sickness cutoff on the caller-supplied overseas allowance."
     },
     {
       "id": "sickness_probation",
@@ -2225,9 +2231,11 @@
       "discriminant": "probation",
       "rule": "ccnl/istruzione-ricerca-aran:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for sickness_probation established in the school-only bundle/engine. Implement Art. 62 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_istruzione_school_sickness_text.py::test_ordinary_illness_in_ata_probation_keeps_full_fixed_pay"
+      ],
+      "remediation": "Art. 62 c. 5, p. 79: stesso trattamento economico; ATA probation receives ordinary sickness pay."
     },
     {
       "id": "sickness_school_ata_probation",
@@ -2240,9 +2248,11 @@
       "discriminant": "school_ata_probation",
       "rule": "ccnl/istruzione-ricerca-aran:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for sickness_school_ata_probation established in the school-only bundle/engine. Implement Art. 45 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_istruzione_school_sickness_text.py::test_ordinary_illness_in_ata_probation_keeps_full_fixed_pay"
+      ],
+      "remediation": "Art. 45 c. 4, p. 48: stesso trattamento economico previsto per i dipendenti non in prova; Art. 62 c. 5 p. 79 retains it."
     },
     {
       "id": "sickness_school_nine_three_six",
@@ -2255,9 +2265,11 @@
       "discriminant": "school_nine_three_six",
       "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.sickness_rules.cumulation encodes 270 full-pay days, 90% to day 360, 50% to day 540; engine reads this field. Verify every applicable cell against Art. 17, confirm 2026–27 scope, and add/collect an exact CCNL-specific value-and-eligibility payroll pytest node for sickness_school_nine_three_six; none established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_istruzione_school_sickness_text.py::test_ordinary_tenth_to_twelfth_and_thirteenth_to_eighteenth_month"
+      ],
+      "remediation": "Art. 17 c. 8, p. 27: intera retribuzione for nine months, 90% for three, 50% for six; dated sick pay bands applied."
     },
     {
       "id": "sickness_school_severe_pathology",
@@ -2270,9 +2282,11 @@
       "discriminant": "school_severe_pathology",
       "rule": "ccnl/istruzione-ricerca-aran:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for sickness_school_severe_pathology established in the school-only bundle/engine. Implement Art. 17 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_istruzione_school_sickness_text.py::test_certified_severe_therapy_keeps_full_pay_outside_ordinary_count"
+      ],
+      "remediation": "Art. 17 c. 9, p. 27: per i giorni anzidetti spetta l’intera retribuzione; documented therapy episode is paid in full outside the ordinary count."
     },
     {
       "id": "sickness_service_cause",
@@ -2332,7 +2346,7 @@
       "calculation": "suspension_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for suspension_allowance_criminal_case established in the school-only bundle/engine. Implement Art. 27 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 27 c. 7, p. 40: EUR 757.30/month at ATA collaborator 2026 base EUR 1,514.59; no 50% tabellare suspension pay rule or conguaglio."
     },
     {
       "id": "suspension_allowance_school_precautionary_50_percent",
@@ -2345,9 +2359,9 @@
       "discriminant": "school_precautionary_50_percent",
       "rule": "ccnl/istruzione-ricerca-aran:suspension_allowance",
       "calculation": "suspension_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for suspension_allowance_school_precautionary_50_percent established in the school-only bundle/engine. Implement Art. 97 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 97 c. 7, p. 89: 50% della retribuzione fondamentale is replaced by Art. 27 c. 7, 2019-2021 p. 40: pari al 50% dello stipendio tabellare."
     },
     {
       "id": "teacher_allowance_school",
