@@ -130,7 +130,7 @@ def test_sickness_exemptions_and_missing_band() -> None:
 
 
 def test_parental_fallback_and_missing_clause() -> None:
-    """School 2007 art. 34, p. 43: 80% of EUR 100 is EUR 80."""
+    """The parental days of the school ruleset paid at 80%: EUR 80 of EUR 100."""
     ccnl = load_ccnl("istruzione-ricerca-aran")
     leave = ParentalLeaveEvent(
         _DAY,
