@@ -1606,9 +1606,11 @@
       "discriminant": "fixed_term",
       "rule": "ccnl/enti-ricerca-aran:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 142 c. 4 p. 169: up to EUR 2,350.97/month at stake; fixed-term notice needs dynamic one day per 15 contract days, capped at 30."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_public_fixed_term_notice_text.py::test_contract_notice[enti-ricerca-aran-VI-dismissal-3-235.10]"
+      ],
+      "remediation": "2024 art. 105(4) pp. 125-126 or art. 142(4) p. 169: derived from EmploymentPeriod.hired_on and FixedTerm.term_ends_on, at most 30 days; resignation halves with upward rounding. The employer pays a partial block in the worker's favour; the worker owes only complete blocks."
     },
     {
       "id": "termination_notice_fixed_term_expiry",

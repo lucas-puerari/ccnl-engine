@@ -254,6 +254,19 @@ def _notice_level(ctx: RunContext, rules: NoticeRules | None) -> str:
     return (isinstance(contract, Apprentice) and contract.initial_level) or level
 
 
+def _source(rules: NoticeRules | None, fixed_term: bool) -> SourceLocation | None:
+    """Return the provenance of the contract rule when it applies.
+
+    Returns:
+        The fixed-term ratio source, ordinary notice source, or none.
+    """
+    if rules is None:
+        return None
+    if fixed_term and rules.fixed_term_contract_notice is not None:
+        return rules.fixed_term_contract_notice.provenance.location
+    return rules.provenance.location
+
+
 def notice_terms(ctx: RunContext) -> NoticeTerms:
     """Return the notice terms of the run.
 
@@ -316,7 +329,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         + shift_average_outside_tfr(ccnl, request) * payments / 12,
         rule=f"{name}:work_rules.notice",
         rule_version=str(day.year) if ccnl.ruleset is None else ccnl.ruleset.version,
-        source=None if rules is None else rules.provenance.location,
+        source=_source(rules, isinstance(request.contract_type, FixedTerm)),
         category=ctx.worker_category,
         week_days=request.full_time_week_days,
         holidays=ctx.repo.load_national_holidays(),

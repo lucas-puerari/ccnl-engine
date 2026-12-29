@@ -1266,7 +1266,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "b52e03b55485dc4ca620e5cdd134d123fb28de096a6853f34061eb2e6af53cad",
+    "source_hash": "bebd611b8b9e60370e59730e9b83b2e9a36a5cee7dab639786adedb8698f176f",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -2187,6 +2187,27 @@
           "verified_at": "2026-11-01T12:51:22Z",
           "verification_status": "verified",
           "review_id": "2026-11-01-ai-notice"
+        }
+      },
+      "fixed_term_contract_notice": {
+        "contract_days": 15,
+        "maximum_days": 30,
+        "resignation_divisor": 2,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ir-2019-2021",
+              "title": "CCNL Comparto Istruzione e Ricerca, 18 January 2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            },
+            "page": "125-126",
+            "section": "Art. 105 c. 4",
+            "quote": "il termine di preavviso è fissato in un giorno per ogni periodo di lavoro di 15 giorni contrattualmente stabilito e, comunque, non può superare i 30 giorni"
+          },
+          "note": "Incomplete blocks on an employer debt count in favour of the worker; on a resignation only complete blocks count."
         }
       }
     },

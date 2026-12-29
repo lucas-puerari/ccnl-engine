@@ -16,6 +16,9 @@ from italian_payroll_engine.termination.notice.apprentice.rules import (
     apprentice_end_period,
 )
 from italian_payroll_engine.termination.notice.deferral.rules import deferred
+from italian_payroll_engine.termination.notice.fixed_term.ratio.rules import (
+    contract_band,
+)
 from italian_payroll_engine.termination.notice.fixed_term.rules import held_to_term
 from italian_payroll_engine.termination.notice.ownership.rules import (
     after_ownership_change,
@@ -88,6 +91,27 @@ def _unstated(
             f"the CCNL ({terms.rule}) states no notice: the indemnity is not computed",
         )
     rules = terms.rules
+    if rules.fixed_term_contract_notice is not None and terms.fixed_term is not None:
+        if terms.hired_on is None:
+            return _issue(
+                "notice_contract_start_unknown",
+                "the start of the fixed-term contract "
+                "(EmploymentPeriod.hired_on) is not stated",
+                fact="hired_on",
+            )
+        if terms.fixed_term.term_ends_on is None:
+            return _issue(
+                "notice_contract_end_unknown",
+                "the agreed end of the fixed-term contract "
+                "(FixedTerm.term_ends_on) is not stated",
+                fact="term_ends_on",
+            )
+        if terms.fixed_term.term_ends_on < terms.hired_on:
+            return _issue(
+                "notice_contract_dates_invalid",
+                "the agreed end of the fixed-term contract precedes its start",
+                fact="term_ends_on",
+            )
     questions = (
         (
             terms.regime_unknown,
@@ -283,6 +307,18 @@ def _employer_period(
     if isinstance(found, EventEffect):
         return found
     band, months = found
+    rule = present(terms.rules).fixed_term_contract_notice
+    if rule is not None and terms.fixed_term is not None:
+        band = (
+            contract_band(
+                band,
+                rule,
+                present(terms.hired_on),
+                present(terms.fixed_term.term_ends_on),
+                cause,
+            )
+            or band
+        )
     band = after_ownership_change(after_maternity(band, event, terms), event, terms)
     starts = present(terms.rules).start_of(band, event.received_on)
     period = deferred(
