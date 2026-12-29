@@ -1,5 +1,7 @@
 # Malattia: base INPS ed episodi { #sickness-inps-base-and-episodes }
 
+Per l'assegno di sede dichiarato come elemento individuale `overseas_site`, la malattia conserva l'importo nei primi 45 giorni dell'episodio e ne sottrae un trentesimo per ogni giorno dal 46° al 60°.
+
 Usa questa pagina per controllare la base giornaliera INPS, calcolata dalla paga del mese precedente, e il conteggio di più malattie. Per eventi, fasce e integrazione del datore leggi [Regole di lavoro](work-rules.md#sickness).
 
 ## Giorni e riposo settimanale { #days-and-weekly-rest }

@@ -13420,7 +13420,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "415b1f58f6ff9c619b710a02c9ac722ec6aafcd187e4c59eeb51f655c1028cec",
+    "source_hash": "e6f022b93eb5f8f8577ba92d7d01fd4104bbe8be8f4af8bba17ea775bc010afc",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -14515,7 +14515,34 @@
         },
         "transformation": "The caller states the recognized service cause on the episode; pay each sick day at 100% within the ordinary comporto, without extending job protection."
       },
-      "first_days_without_accessory_pay": 10
+      "first_days_without_accessory_pay": 10,
+      "site_allowance_code": "overseas_site",
+      "site_allowance_paid_days": 45,
+      "site_allowance_unpaid_until": 60,
+      "site_allowance_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-scuola-2006-2009-aran",
+            "title": "CCNL Comparto Scuola 2006-2009, 29 novembre 2007",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
+            "published_on": "2007-11-29",
+            "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
+          },
+          "page": "103",
+          "section": "Art. 119 c. 1",
+          "quote": "l’intero assegno di sede per i primi 45 giorni; l'assegno stesso non è corrisposto per i restanti 15 giorni"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-10-12T08:24:13Z",
+          "verification_status": "unverified",
+          "effective_from": "2007-11-29"
+        },
+        "note": "Caller-stated monthly site allowance retains its entire amount for the first 45 episode days. Days 46-60 lose one thirtieth each. The clause does not specify the allowance amount; the employer supplies it. No cut beyond day 60 is inferred: an illness longer than 60 days requires return to domestic roles."
+      }
     },
     "parental_hourly": {
       "day_hours": "6",
