@@ -103,14 +103,16 @@ def test_employer_stated_transient_tariff_shortfall_is_paid() -> None:
 def test_interruptions_and_unsettled_tariffs_do_not_offset_guarantees() -> None:
     """Art. 22 cc. 25-26: two interrupted hours excluded, tariffs separated.
 
-    Each of two 40-hour settling tariffs has a EUR 29.99 minimum. An
-    excess EUR 20 on one cannot consume the other tariff's EUR 29.99 floor.
+    Art. 17 p. 44 and Art. 22 pp. 47, 50: I's final share is
+    0.08 x (1419.80 - 25.57 + 6.50) / (1444.57 + 6.50)
+    = 0.077224668693. One 40-hour floor is 1621.23 x that share
+    x 40/173 = 28.95. The EUR 50 cannot consume the second's 28.95.
     """
     events = (
         PieceworkEvent(DAY, Decimal(40), Decimal(50), "settling", Decimal("0.50")),
         PieceworkEvent(DAY, Decimal(40), Decimal(0), "settling", Decimal("0.50")),
     )
-    assert paid(run(*events), "_piecework_minimum") == Decimal("29.99")
+    assert paid(run(*events), "_piecework_minimum") == Decimal("28.95")
 
 
 def test_long_job_advance_and_exit_settlement_do_not_double_pay() -> None:

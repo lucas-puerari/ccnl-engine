@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 2025-12-10 |
 | **Lavoratori** | 161.320 |
 | **Versione delle regole** | `2026.2` |
-| **Verifica** | 📝 Bozza |
+| **Verifica** | 🤖 AI |
 | **Clausole con risposta** | 155 su 155 |
 
 [← Scheda del contratto](../gomma-plastica-federazione-gomma-plastica.md)
@@ -43,14 +43,14 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
 | **Provenienza delle regole** | 134 verified / 0 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
-| **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
+| **Verifica** | 🤖 AI | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
 
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2025-12-10 |
-| **Ultimo controllo** | 2026-12-28 |
+| **Ultimo controllo** | 2026-12-29 |
 | **Ultimo aumento noto** | 2028-12-01 |
 
 ## Storia dei controlli
@@ -171,7 +171,6 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-28 | gpt-6-sol (ai) | corrected |
 | 2026-12-28 | gpt-6-sol (ai) | corrected |
 | 2026-12-28 | gpt-6-sol (ai) | corrected |
-| 2026-12-28 | gpt-6-sol (ai) | corrected |
 | 2026-12-28 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-28 | gpt-6-sol (ai) | corrected |
 | 2026-12-28 | gpt-6-sol (ai) | confirmed |
@@ -188,6 +187,9 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-28 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-28 | claude-sonnet-5-6 (ai) | corrected |
 | 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | claude-opus-5-6 (ai) | corrected |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The TEM minimi of the ten levels against the minimi tables of the renewals of 26 January 2023 (2023-2025) and 10 December 2025 (2026-2028), both published by FILCTEM-CGIL.
@@ -782,11 +784,6 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
     - The general three-year substitute begins January 2022, not September 2020. Before then Art. 24 c. 5 still pays eligible small firms; the current allowance cannot distinguish that cohort, and apprentice exclusion is also unresolved.
     - The declared readings for expired banked hours and the monthly damage cap now state opposing interpretations and amounts.
 
-??? note "Controllo 2026-12-28: gpt-6-sol"
-    **Ambito:** 2026-12-28T20:25:41+0100: compared selected declared readings and their alternatives with the signed clauses and conditional arithmetic.
-
-    - Recorded worker-favourable election and base readings with the competing interpretation and conditional euro amount; no new payroll event inferred.
-
 ??? note "Controllo 2026-12-28: claude-opus-5-6"
     **Ambito:** Renewal 2025 Art. 2 p. 19, base text 2020 Art. 3 c. 3 p. 24, Art. 4 par. C p. 27, Art. 12 pp. 37-39, Art. 22 norme transitorie c. 1.
 
@@ -910,6 +907,25 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
     - LAST GROUP, 9 statements corrected by claude-opus-5-6 after the last reading: none contradicted. INCOMPLETE: the sums printed are of level I with no other element; EUR 74.67 for a day of leave is of the minimum alone, EUR 76.06 with the result substitute of art. 19 c. 2.
     - LAST GROUP, CHOICE: from 2026 'livello di inquadramento del rapporto di apprendistato' is read as the level of the run; the hire date stands for 'in forza' on 1 January 2026.
 
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Reading of 2026-12-29T23:04:46+01:00 of the ten declared readings against the signed base of 2021 (PDF pp. 24, 36, 40, 52, 58-59, 65-68, 99) and the renewals of 2023 (pp. 17-18) and 2025 (pp. 10, 13). It takes the place of the entry 2026-12-28-ai-rubber-choice-amounts of 28 December 2026, which named no text read.
+
+    - The texts state each entitlement and are silent on the choice between the two readings; none contradicts the declared one.
+    - The OCR hides the first percentage of base p. 36; it was not read by this reader.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** The minimum piecework profit of ten levels re-proportioned at the increases of January 2021 and 2022: signed base Art. 17 p. 44, Art. 22 c. 2 p. 47 and Norma transitoria 1 p. 50; the renewals of 2023 and 2025 have no such clause.
+
+    - The single share of 8% paid EUR 129.70 a month at level I in 2026 instead of EUR 125.20.
+
+??? note "Controllo 2026-12-29: claude-opus-5-6"
+    **Ambito:** The values of the two entries of the same day compared with the same texts between 23:36 and 23:38, the page image of base p. 36 included; the twenty shares recomputed from the minima and increases of p. 44.
+
+    - CONFIRMED: the twenty shares to the twelfth decimal; the 173-hour profit is the same to the cent before and after both increases at every level.
+    - CONFIRMED on the page image: 16% and 50% of base Art. 10 c. 11, p. 36. The EUR 6.08 of the example counts the result substitute too.
+    - CORRECTED: the census quoted words of Art. 24 c. 6 that are not on p. 52; the signed words now stand there.
+    - CHOICE, the readings stay declared: function allowance and merit element, substitute without bargaining facts, cash allowance out of the TFR, 3+2+3 months of protection leave, gross maternity target, no second TFR on the part-time premium, paid safety permit, 21.625 and 173 as divisors of the shift average, sick pay past the fixed-term retention, first day of the neutral leave.
+
 ## Minimi con descrizione
 
 Ultimo minimo noto di ogni livello, lordo e mensile.
@@ -987,9 +1003,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     Every firm applying this contract owes EUR 3.62 once for each employee in force unless it has already paid, whether or not the employee joins the fund. This is a one-off employer cost, not worker pay, deliberately not computed by the enrolment mechanism.
     
-    DECLARED READING: Art. 22 Norme transitorie c. 1 says "sarà riproporzionato senza oneri né vantaggi rispetto alla situazione precedente" at 1 January 2021 and 2022. Retain the printed c. 2 minimum of 8% of the current level minimum plus EUR 0.52 monthly, the worker-favourable reading; at I the other reading would remove 8% of the EUR 25.57 and EUR 24.77 increases, EUR 4.03 monthly (EUR 129.70 to EUR 125.67 in 2026). Later renewals do not repeat the transitory clause.
+    Signed base Art. 22 Norma transitoria 1, PDF p. 50 re-proportions the entire minimum piecework profit without cost or gain at the January 2021 and 2022 pay increases of Art. 17, PDF p. 44. The initial EUR 0.52 addition is included: at I, 0.08 x (1,394.23 + 6.50) / (1,444.57 + 6.50) = 0.077224668693 from 2022 onward, and the 2026 173-hour floor is EUR 125.20. Later renewals do not repeat the transitory clause.
     
     Art. 4 par. C, base PDF p. 27: 'Qualifica impiegatizia: area amministrazione: A1-B1-C1-F1', and A1 in every other area: level A belongs to the impiegati. The quadri are level Q alone, with the function allowance of Art. 28 c. 5.
+    
+    PIECEWORK: signed base Art. 17 PDF p. 44 prints 2021 and 2022 minima and 2021 increases. Art. 22 c. 2 PDF p. 47 starts from 8% of the level minimum plus EUR 0.52 monthly; Norma transitoria 1 PDF p. 50 re-proportions the minimum profit at both January 2021 and January 2022 increases without cost or gain. Each final share is 0.08 times (the pre-2021 minimum + EUR 6.50) divided by (the 2022 minimum + EUR 6.50), held constant thereafter; neither renewal repeats this instruction. The existing negative EUR 6.50 base deduction scales the EUR 0.52 along with the share: I in 2026 is 0.077224668693 x (1614.73 + 6.50) = EUR 125.20, not EUR 129.70.
     
     HOURLY DIVISOR: signed base Art. 18, PDF p. 45: 'Per tutti i lavoratori la retribuzione oraria si ottiene dividendo la retribuzione mensile per 173.' The divisor is contractual, not a rounded weekly-hours estimate.
     
