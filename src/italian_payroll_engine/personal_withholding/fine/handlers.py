@@ -28,6 +28,9 @@ from italian_payroll_engine.decision.models import (
 from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
 from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
 from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.personal_withholding.fine.derived.rules import (
+    derived_fine_cap,
+)
 from italian_payroll_engine.personal_withholding.fine.inputs import FEATURE
 from italian_payroll_engine.personal_withholding.fine.rules import (
     cap_amount,
@@ -95,6 +98,22 @@ def _limit(event: DisciplinaryFineEvent, ctx: _EventHandlerCtx) -> _Limit:
     try:
         base = ctx.hourly.base(event.event_date, _FIELD, FEATURE)
     except (InvalidInputError, MissingRuleError):
+        derived = derived_fine_cap(event, ctx.hourly)
+        if derived is not None:
+            cap, divisor, source, reading = derived
+            issue = _notice(
+                "disciplinary_fine_derived_hour",
+                f"fine-only derived hour: monthly pay / ({reading}) = monthly pay / "
+                f"{divisor} ({source.section}); this is not an overtime "
+                "or premium hourly base",
+            )
+            return _Limit(
+                cap,
+                f"four hours of derived pay, {cap} ({source.section})",
+                {"cap_hours": CAP_HOURS, "cap": cap, "derived_divisor": divisor},
+                (issue,),
+                source,
+            )
         issue = _notice(
             "disciplinary_fine_cap_unchecked",
             f"the CCNL hourly base cannot be derived on {event.event_date}: "

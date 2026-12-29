@@ -446,9 +446,11 @@
       "discriminant": "fine_four_hours",
       "rule": "ccnl/enti-ricerca-aran:disciplinary_deduction",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Up to EUR 55.64 per fine/month for VI in 2026; no verified research-body hourly base, so the four-hour cap is not checked."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_public_derived_fine_text.py::test_derived_hour_caps_a_fine[enti-ricerca-aran-VI-55.64]"
+      ],
+      "remediation": "2024 art. 24(1)(c) p. 32: fine-only cap uses monthly remuneration / (36 weekly hours x 52 / 12). Test verifies the four-hour ceiling and notice; no contractual overtime divisor is inferred."
     },
     {
       "id": "disciplinary_deduction_four_hour_ceiling",
@@ -461,9 +463,11 @@
       "discriminant": "four_hour_ceiling",
       "rule": "ccnl/enti-ricerca-aran:disciplinary_deduction",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Up to EUR 55.64 per fine/month for VI in 2026; the later art. 24(1)(c) p. 32 retains four hours but lacks a verified hourly base."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_public_derived_fine_text.py::test_derived_hour_caps_a_fine[enti-ricerca-aran-VI-55.64]"
+      ],
+      "remediation": "2024 art. 24(1)(c) p. 32: fine-only cap uses monthly remuneration / (36 weekly hours x 52 / 12). Test verifies the four-hour ceiling and notice; no contractual overtime divisor is inferred."
     },
     {
       "id": "disciplinary_suspension_unpaid",
@@ -2263,9 +2267,9 @@
       "discriminant": "researcher_quarter_average",
       "rule": "ccnl/enti-ricerca-aran:working_time",
       "calculation": "working_time",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "EUR 0 fixed monthly; 36-hour researcher presence average over four months (2024 art. 139 c. 3 p. 163 replaces the quarter of 2002 art. 58 c. 1, 2017 collection p. 35) needs cross-month worked-hours tracking."
+      "remediation": "2024 art. 139(3) p. 163 replaces \"nel trimestre\" with \"nel quadrimestre\" in 2002 art. 58(1): four-month averaging of 36 weekly presence hours is an attendance scheduling constraint, not a payroll entitlement or deduction; EUR 0 in a monthly payslip. Attendance compliance remains the employer responsibility."
     },
     {
       "id": "working_time_shift_35_hours",

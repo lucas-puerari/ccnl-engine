@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 123 su 139 |
+| **Clausole con risposta** | 126 su 139 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -87,7 +87,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Orario di lavoro | Art. 136 | calcolata |
     | Orario di lavoro | Art. 48, comma 1 | calcolata |
     | Orario di lavoro | Art. 48, comma 5 | calcolata |
-    | Orario di lavoro | Art. 58, comma 1 | non ancora calcolata |
+    | Orario di lavoro | Art. 58, comma 1 | non cambia la busta paga |
     | Orario di lavoro (2 clausole) | Art. 58, comma 5 | non cambia la busta paga |
     | Riposo settimanale | Art. 7, comma 3 | non cambia la busta paga |
     | Straordinario | Art. 14 | non cambia la busta paga |
@@ -187,15 +187,15 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Servizio mensa | Art. 5, comma 3 | non cambia la busta paga |
     | Welfare aziendale | Art. 144 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 7 clausole, 3 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 7 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Retribuzione in distacco sindacale | Art. 40 | non cambia la busta paga |
     | Sospensione cautelare | Art. 26, comma 1 | non cambia la busta paga |
     | Sospensione disciplinare | Art. 24, comma 1(d-e) | calcolata |
     | Sospensione disciplinare | Art. 24, comma 1(d-e) (supersedes Art. 27) | calcolata |
-    | Trattenuta disciplinare | Art. 24, comma 1(c) | non ancora calcolata |
-    | Trattenuta disciplinare | Art. 27, comma 1(c) | non ancora calcolata |
+    | Trattenuta disciplinare | Art. 24, comma 1(c) | calcolata |
+    | Trattenuta disciplinare | Art. 27, comma 1(c) | calcolata |
     | Trattenute sindacali | Art. 44, commi 1-4 | calcolata |
 
 ??? note "Fine del rapporto e TFR: 13 clausole, 8 calcolate"

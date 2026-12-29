@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Scadenza** | 31 dicembre 2027 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 165 su 171 |
+| **Clausole con risposta** | 166 su 171 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -208,12 +208,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Rimborso spese | Art. 95 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Vitto e alloggio (2 clausole) | Art. 21 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | non cambia la busta paga |
 
-??? note "Trattenute, sindacato e sanzioni: 3 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 3 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assemblea sindacale retribuita | Art. 31 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Permessi sindacali retribuiti | Art. 73 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | non cambia la busta paga |
-    | Trattenuta disciplinare | Art. 93 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | non ancora calcolata |
+    | Trattenuta disciplinare | Art. 93 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
 
 ??? note "Fine del rapporto e TFR: 7 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |

@@ -3884,7 +3884,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "e492b5e442e3e5a049b3fe8a7fae76e6981d167a93563e0bc396dd9008e20e37",
+    "source_hash": "7f0334a82fe4acb228a65b0bad91ac73f0ee089a175b119bbe7b5dbc0025428d",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -4685,8 +4685,9 @@
             "section": "Art. 24 comma 1(c)",
             "quote": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;"
           },
-          "transformation": "The sanctioned amount is withheld up to four hours of remuneration, calculated with the contractual hourly divisor."
-        }
+          "transformation": "For this fine cap only, derive an hour as monthly remuneration / (36 weekly hours x 52 / 12). No contractual hourly divisor is inferred for overtime or premiums."
+        },
+        "derived_weekly_hours": "36"
       }
     ],
     "union_dues": {

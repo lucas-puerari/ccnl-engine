@@ -13400,7 +13400,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "de49a39473bffdaec6f252cc131ce34e8ab6ab7e5765e9c9d9e3f4f9360ea14f",
+    "source_hash": "aacbeb2698133655e2503a6e43b83e9da9f70b35f247b2d00a9524cba1cd992b",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -15078,8 +15078,9 @@
             "section": "Art. 24 c. 1 lett. c)",
             "quote": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;"
           },
-          "transformation": "The fine is capped at four hours of hourly pay; Art. 24 supersedes Art. 93 of the school agreement."
-        }
+          "transformation": "For this fine cap only, derive an hour as monthly remuneration / (36 weekly hours x 52 / 12). No contractual hourly divisor is inferred for overtime or premiums."
+        },
+        "derived_weekly_hours": "36"
       }
     ]
   },
