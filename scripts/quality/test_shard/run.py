@@ -7,7 +7,9 @@ pytest of its own that loads its files alone.  As many run together as the
 machine has processors, and a free one takes the next part.
 
 With ``COVERAGE_FILE`` set, each part writes its measures to that name
-followed by its number, for ``coverage combine``.
+followed by its number, for ``coverage combine``.  ``coverage run`` measures
+them, not pytest-cov: that one also reports on the whole source at the end of
+every part, which takes longer than the tests.
 
 Usage, with the arguments of pytest after ``--``::
 
@@ -50,10 +52,12 @@ def run_part(files: Sequence[str], options: Sequence[str], number: int) -> int:
         The exit status of pytest.
     """
     env = dict(os.environ)
+    command = [sys.executable, "-m", "pytest", "--no-cov", *options, *files]
     if "COVERAGE_FILE" in env:
         env["COVERAGE_FILE"] += f"-{number}"
+        command[1:1] = ["-m", "coverage", "run"]
     done = subprocess.run(  # noqa: S603 - test files of the repository
-        [sys.executable, "-m", "pytest", *options, *files],
+        command,
         cwd=ROOT,
         env=env,
         stdout=subprocess.PIPE,

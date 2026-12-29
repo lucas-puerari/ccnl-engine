@@ -116,7 +116,7 @@ jobs:
           SHARD: ${{ matrix.shard }}/3
         run: |
           uv run python scripts/quality/test_shard/run.py --shard "$SHARD" -- \
-            --durations=5 --cov-report= --cov-fail-under=0
+            --durations=5
 
       - name: Upload the coverage of the group
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
@@ -208,7 +208,7 @@ jobs:
           SHARD: ${{ matrix.shard }}
         run: >-
           uv run --python 3.12 python scripts/quality/test_shard/run.py
-          --shard "$SHARD" -- --no-cov
+          --shard "$SHARD"
 
   # It runs whatever the groups did, so a failed group is a red check.
   minimum-python:
@@ -246,7 +246,7 @@ jobs:
       - name: Tests without coverage
         run: >-
           uv run --python 3.13 python scripts/quality/test_shard/run.py --shard 1/1
-          tests/integration/ccnl_engine/api tests/knowledge -- --no-cov
+          tests/integration/ccnl_engine/api tests/knowledge
 
   docs-build:
     name: Docs build

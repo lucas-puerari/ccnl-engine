@@ -22,12 +22,12 @@ def test_every_file_is_in_one_part_and_a_failure_is_kept(
     seen: dict[int, list[str]] = {}
 
     def part(files: Sequence[str], options: Sequence[str], number: int) -> int:
-        assert options == ["--no-cov"]
+        assert options == ["--durations=5"]
         seen[number] = list(files)
         return 1 if "test_3.py" in files else 0
 
     monkeypatch.setattr(run, "run_part", part)
-    failed = run.run_group(sizes, ["--no-cov"], 2)
+    failed = run.run_group(sizes, ["--durations=5"], 2)
 
     assert len(seen) == 8
     assert sorted(file for files in seen.values() for file in files) == sorted(sizes)
@@ -53,6 +53,7 @@ def test_a_part_runs_pytest_and_keeps_its_own_measures(
 
     assert run.run_part(["test_good.py", "test_name.py"], options, 3) == 0
     assert "2 passed" in capsys.readouterr().out
+    assert (tmp_path / "measures-3").is_file()
     monkeypatch.delenv("COVERAGE_FILE")
     assert run.run_part(["test_bad.py"], options, 1) == 1
     assert "ZeroDivisionError" in capsys.readouterr().out
@@ -73,12 +74,12 @@ def test_the_command_runs_the_group_with_the_arguments_after_the_dashes(
 
     monkeypatch.setattr(run, "run_group", group)
     folder = "tests/integration/scripts/quality/test_shard"
-    assert run.main(["--shard", "2/2", folder, "--", "--no-cov", "-q"]) == 0
+    assert run.main(["--shard", "2/2", folder, "--", "-x", "-q"]) == 0
     outcome[7] = 2
     assert run.main(["--shard", "1/2", folder]) == 1
 
     (second, options, processors), (first, none, _) = groups
-    assert (options, none, processors) == (["--no-cov", "-q"], [], os.cpu_count())
+    assert (options, none, processors) == (["-x", "-q"], [], os.cpu_count())
     assert sorted(first + second) == [
         f"{folder}/test_groups.py",
         f"{folder}/test_run.py",
