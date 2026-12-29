@@ -167,8 +167,8 @@ class CCNLMeta(BaseModel):
         inps_sectors: INPS sectors the employers applying the CCNL are
             classified in by the activity they carry out (art. 49 L.
             88/1989), when more than one; ``tax_sector`` is among them and
-            ``EmployerProfile.inps_sector`` chooses.  ``None``: every
-            employer is in ``tax_sector``.
+            ``EmployerProfile.inps_sector`` chooses.  ``None``: an
+            employer is in ``tax_sector`` unless it states otherwise.
         inps_sector_default: Whether an employer that states no sector takes
             ``tax_sector``, the core activity of the CCNL, with a notice that
             does not block the run (Igiene ambientale: the collection of
