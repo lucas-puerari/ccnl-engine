@@ -93,6 +93,10 @@ class PeriodFacts:
             serious illness in the family or for a marriage; not the days
             inside another absence.  ``None`` is unknown: a regular run with
             an average pays none, with a notice; zero states none.
+        supplementary_average: Average monthly plain pay of supplementary hours
+            settled later, over the twelve months of the institute (ASSIV art. 61).
+            None adds nothing; zero explicitly states none. Paid in both extra
+            months, paid ferie days and residual ferie, not in ordinary wages.
         shift_premium_average: Average monthly premium of the shifts that are
             not occasional (Unimatica arts. 114 and 115): for the tredicesima
             over the months of the year that mature it, for an absence over the
@@ -205,6 +209,7 @@ class PeriodFacts:
     agreed_diaria_average: Decimal | None = None
     agreed_diaria_days: Decimal | None = None
     shift_premium_average: Decimal | None = None
+    supplementary_average: Decimal | None = None
     thirteenth_presence_average: Decimal | None = None
     service_percentage_pay: Decimal | None = None
     home_work: HomeWorkFacts | None = None
@@ -271,6 +276,7 @@ class PeriodFacts:
             "agreed_diaria_average",
             "agreed_diaria_days",
             "shift_premium_average",
+            "supplementary_average",
             "thirteenth_presence_average",
             "service_percentage_pay",
             "piecework_hourly_average",

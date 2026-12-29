@@ -136,6 +136,14 @@ def tfr_share(
         keeps it out or the event is occasional.
     """
     rules = None if ccnl is None else ccnl.work_rules
+    if (
+        rules is not None
+        and rules.deferred_supplementary_work is not None
+        and isinstance(event, OvertimeEvent)
+        and event.kind in {OvertimeKind.SUPPLEMENTARY, OvertimeKind.SUPPLEMENTARY_NIGHT}
+        and event.multiplier == Decimal("1.00")
+    ):
+        return TfrShare(included=amount)
     rule = None if rules is None else rules.supplement_tfr
     found = own
     if found is None and rule is not None:
