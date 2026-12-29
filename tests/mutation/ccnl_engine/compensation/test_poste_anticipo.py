@@ -41,6 +41,7 @@ def _events(hired: date, contract: object) -> list[tuple[PeriodId | None, Decima
             full_time_weekly_hours=None,
             contract_type=contract,
             employer=SimpleNamespace(subsector=None),
+            una_tantum_advance=None,
         ),
     )
     events, _ = una_tantum_events(request, _POSTE, RunKind.REGULAR)

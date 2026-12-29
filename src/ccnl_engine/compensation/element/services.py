@@ -30,6 +30,7 @@ from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.seniority.cadence.rules import months_before_change
 from ccnl_engine.seniority.repricing.rules import (
     earned_seniority,
+    maxed_bonus,
     promoted_seniority,
 )
 from ccnl_engine.seniority.rules import term_excluded
@@ -206,6 +207,9 @@ def _resolve_chain(
                     months_at_change=at_change,
                 )
             chain = replace(chain, seniority=stated)
+        if eligible_for_seniority and chain.seniority > 0:
+            bonus = maxed_bonus(ccnl.parameters.seniority_increments, seniority, as_of)
+            chain = replace(chain, seniority=chain.seniority + bonus)
     chain = chain.for_hire_date(hired_on).for_weekly_hours(weekly_hours)
     chain = chain.for_fixed_term(isinstance(contract_type, FixedTerm))
     chain = chain.for_apprentice(isinstance(contract_type, Apprentice))

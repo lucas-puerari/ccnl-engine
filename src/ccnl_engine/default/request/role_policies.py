@@ -105,6 +105,9 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "una_tantum_reduced_months_missing, with a missing_fact blocker; zero "
         "states none",
     ),
+    "Employment.una_tantum_advance": absence_is_fact(
+        "no employer-confirmed advance to offset against this run's one-off"
+    ),
     "Employment.fund_opt_ins": requires_fact(
         "contractual_funds",
         "employment.fund_opt_ins",

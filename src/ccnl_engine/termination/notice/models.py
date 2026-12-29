@@ -179,6 +179,7 @@ class NoticeRules(BaseModel):
     early_end_categories: tuple[WorkerCategory, ...] = ()
     intermittent: IntermittentNotice | None = None
     service_from_hire: bool = False
+    prior_operaio_share: Decimal | None = Field(default=None, gt=0, le=1)
     hourly_elements: bool = False
     ownership_change: OwnershipChange | None = None
     ownership_doubling: OwnershipDoubling | None = None

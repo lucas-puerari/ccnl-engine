@@ -189,13 +189,30 @@ class HomeWorkBasis(HourlyBasis):
         if self.facts is None or self.nothing_due:
             return chain.scaled(_ZERO)
         pay = self._pay(self.facts, chain.base)
+        hours = (
+            (self.facts.night_hours, self.rules.night_share),
+            (self.facts.holiday_hours, self.rules.holiday_share),
+            (self.facts.night_holiday_hours, self.rules.night_holiday_share),
+        )
+        premium = money(
+            sum((count * (share or _ZERO) for count, share in hours), _ZERO)
+            * chain.base
+            / self.divisor
+        )
         elements = tuple(
             (a, amount)
             for a, amount in chain.allowances
             if a.code in self.fund_elements
         )
-        whole = pay + sum((amount for _, amount in elements), _ZERO)
+        whole = pay + premium + sum((amount for _, amount in elements), _ZERO)
         paid = replace(chain, base=pay, seniority=_ZERO, allowances=elements)
+        paid = with_commission(
+            paid,
+            premium,
+            "home_work_night_holiday",
+            "Indispensable home-work hours",
+            tfr=False,
+        )
         indirect = money(whole * self.rules.indirect_share)
         paid = with_commission(paid, indirect, INDIRECT, _INDIRECT_TEXT)
         expenses = money(whole * (self.rules.expenses_share or _ZERO))
@@ -240,6 +257,17 @@ def home_work_basis(
             )
         return None
     check_home_worker(request, category)
+    if facts is not None:
+        for name, share in (
+            ("night_hours", rules.night_share),
+            ("holiday_hours", rules.holiday_share),
+            ("night_holiday_hours", rules.night_holiday_share),
+        ):
+            if getattr(facts, name) and share is None:
+                reject_home_work(
+                    f"HomeWorkFacts.{name}",
+                    "the agreement has no premium for these home-work hours",
+                )
     return HomeWorkBasis(
         hours=None,
         divisor=ccnl.parameters.hourly_divisor.value_at(day),
@@ -262,4 +290,12 @@ def home_work_tfr(ctx: RunContext) -> Decimal:
     basis = ctx.proration.hourly
     if not isinstance(basis, HomeWorkBasis):
         return _ZERO
-    return money(ctx.chain.base * basis.rules.tfr_share)
+    premium = sum(
+        (
+            amount
+            for allowance, amount in ctx.chain.allowances
+            if allowance.code == "home_work_night_holiday"
+        ),
+        _ZERO,
+    )
+    return money((ctx.chain.base + premium) * basis.rules.tfr_share)

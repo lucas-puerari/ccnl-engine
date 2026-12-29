@@ -5,6 +5,8 @@ July and October 2022, at 70% for an apprentice; 2018 PDF pp. 26-27
 likewise grants EUR 150, paid April and July 2018. Both exclude TFR.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -41,6 +43,8 @@ def _paid(
     apprentice: bool = False,
     ended: date | None = None,
     kind: RunKind = RunKind.REGULAR,
+    reduced_months: Decimal = Decimal(0),
+    advance: Decimal | None = None,
 ) -> Decimal:
     request = cast(
         "PeriodCalculationRequest",
@@ -55,7 +59,8 @@ def _paid(
             contract_type=Apprentice(months_elapsed=6) if apprentice else Permanent(),
             category=None,
             prior_year=PriorYearTaxFacts(),
-            una_tantum_reduced_months=Decimal(0),
+            una_tantum_reduced_months=reduced_months,
+            una_tantum_advance=advance,
             employer=SimpleNamespace(subsector=sector),
         ),
     )
@@ -74,6 +79,31 @@ def test_2022_one_off_wood_and_stone() -> None:
         assert _paid(2022, 6, sector, level) == Decimal(0)
         assert _paid(2022, 7, sector, level, apprentice=True) == Decimal("52.50")
         assert _paid(2022, 7, sector, level, start=date(2022, 4, 30)) == Decimal("1.88")
+
+
+def test_2022_apprentice_both_installments() -> None:
+    """2022 renewal p. 7: EUR 150 / 2 x 70% = EUR 52.50 each."""
+    for sector, level in (("legno", "D"), ("lapidei", "5")):
+        assert _paid(2022, 7, sector, level, apprentice=True) == Decimal("52.50")
+        assert _paid(2022, 10, sector, level, apprentice=True) == Decimal("52.50")
+        assert _paid(2022, 9, sector, level, apprentice=True) == Decimal(0)
+
+
+def test_2022_reductions_and_employer_advance() -> None:
+    """Art. 44 pp. 7-8: reduce lost months and deduct confirmed advances."""
+    assert _paid(2022, 7, "legno", "D", reduced_months=Decimal(20)) == Decimal("37.50")
+    assert _paid(2022, 7, "legno", "D", advance=Decimal(25)) == Decimal(50)
+    assert _paid(2022, 7, "legno", "D", advance=Decimal(100)) == Decimal(0)
+    assert _paid(2022, 7, "legno", "D", advance=None) == Decimal(75)
+    assert _paid(
+        2022,
+        6,
+        "legno",
+        "D",
+        ended=date(2022, 6, 20),
+        kind=RunKind.TERMINATION,
+        advance=Decimal(25),
+    ) == Decimal(125)
 
 
 def test_2018_one_off_wood_and_stone() -> None:
@@ -98,6 +128,29 @@ def test_2024_one_off_wood_and_stone() -> None:
     assert _paid(
         2024, 4, "lapidei", "5", ended=date(2024, 4, 20), kind=RunKind.TERMINATION
     ) == Decimal(130)
+
+
+def test_2024_one_off_reductions_and_apprentice_dates() -> None:
+    """Art. 44 p. 7: two EUR 45.50 apprentice payments; reduce stated losses."""
+    assert _paid(2024, 4, "lapidei", "5", apprentice=True) == Decimal("45.50")
+    assert _paid(2024, 5, "lapidei", "5", apprentice=True) == Decimal("45.50")
+    assert _paid(2024, 4, "lapidei", "5", reduced_months=Decimal(7)) == Decimal("32.50")
+
+
+def test_2024_advance_offsets_one_off_and_exit_keeps_entitlement() -> None:
+    """The employer confirms EUR 25 paid early; dismissal retains the balance."""
+    assert _paid(2024, 4, "legno", "D", advance=None) == Decimal(65)
+    assert _paid(2024, 4, "legno", "D", advance=Decimal(25)) == Decimal(40)
+    assert _paid(2024, 3, "legno", "D", advance=Decimal(25)) == Decimal(0)
+    assert _paid(
+        2024,
+        4,
+        "legno",
+        "D",
+        ended=date(2024, 4, 20),
+        kind=RunKind.TERMINATION,
+        advance=Decimal(25),
+    ) == Decimal(105)
 
 
 def test_2018_and_2022_one_off_on_exit() -> None:

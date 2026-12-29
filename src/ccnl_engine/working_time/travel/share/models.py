@@ -144,6 +144,8 @@ class TravelDailyShare(BaseModel):
             "una indennità del 15% per le ore di lavoro effettivamente
             prestate"); ``None`` pays such a day as any other.
         day_trip_hour_divisor: Hourly divisor of that share (174).
+        second_day_hour_rate: Extra hourly share for work on the second and
+            final day of a two-day overnight mission; unset pays none.
         day_rates: The shares of the later days of a mission, by the day
             they start on, in place of :attr:`rate` (vetro impiegati: 25%
             from day 7, 20% from day 31); the event states the day of the
@@ -191,6 +193,9 @@ class TravelDailyShare(BaseModel):
         default=None, gt=Decimal(0), le=Decimal(1)
     )
     day_trip_hour_divisor: Decimal | None = Field(default=None, gt=Decimal(0))
+    second_day_hour_rate: Decimal | None = Field(
+        default=None, gt=Decimal(0), le=Decimal(1)
+    )
     overnight_pays_none: bool = False
     mission_from_hours: Decimal | None = Field(default=None, gt=Decimal(0))
     no_overnight_deduction: Decimal | None = Field(default=None, gt=Decimal(0))
@@ -207,6 +212,9 @@ class TravelDailyShare(BaseModel):
             raise ValueError(msg)
         if (self.day_trip_hour_rate is None) != (self.day_trip_hour_divisor is None):
             msg = "the hourly share of a day trip needs its rate and its divisor"
+            raise ValueError(msg)
+        if self.second_day_hour_rate is not None and self.day_trip_hour_divisor is None:
+            msg = "the second-day hourly share needs an hourly divisor"
             raise ValueError(msg)
         if self.base == "hourly" and {self.divisor, self.day_trip_hour_divisor} != {1}:
             msg = "a share of the hour of the premiums has no divisor of its own"

@@ -35,3 +35,23 @@ def test_heirs_receive_notice_indemnity(
     )
     result = terminate(worker, date(2026, 1, 10), TerminationCause.DEATH)
     assert decision(result, "notice_indemnity_due").amount == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("subsector", "level", "quota", "net"),
+    [("legno", "D", "42.41", "30.59"), ("lapidei", "5", "44.40", "32.02")],
+)
+def test_heirs_death_run_accrues_tfr_as_well_as_notice(
+    subsector: str, level: str, quota: str, net: str
+) -> None:
+    """Art. 81 p. 68 names notice and TFR; this is January's TFR only."""
+    worker = Leaver(
+        _ID, level, date(2024, 1, 1), WorkerCategory.OPERAIO, subsector=subsector
+    )
+    result = terminate(worker, date(2026, 1, 10), TerminationCause.DEATH)
+    tfr = next(item for item in result.decisions if item.capability == "tfr")
+    assert tfr.inputs["quota"] == Decimal(quota)
+    assert [
+        item.amount for item in result.pay_items if item.item_id.startswith("tfr_2026")
+    ] == [Decimal(net)]
+    assert decision(result, "notice_indemnity_due").amount is not None

@@ -47,6 +47,7 @@ def _context(
             request=SimpleNamespace(
                 period_id=PeriodId(paid.year, paid.month),
                 employer=SimpleNamespace(subsector=None),
+                una_tantum_advance=None,
                 payment_date=paid,
                 level_code=level,
                 employment_period=period,

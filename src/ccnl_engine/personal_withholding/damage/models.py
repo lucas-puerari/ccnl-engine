@@ -16,12 +16,17 @@ class DamageInstalments(BaseModel):
 
     Attributes:
         monthly_share: Maximum share of the monthly pay withheld.
+        normal_pay: Whether the ceiling uses all normal monthly pay rather than
+            the tabular base alone.
+        subsectors: Sectors to which the clause applies; empty means all.
         provenance: Signed source of the limit.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     monthly_share: Decimal = Field(gt=Decimal(0), le=Decimal(1))
+    normal_pay: bool = False
+    subsectors: tuple[str, ...] = ()
     provenance: RuleProvenance
 
 

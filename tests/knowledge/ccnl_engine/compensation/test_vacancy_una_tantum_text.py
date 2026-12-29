@@ -94,6 +94,7 @@ def _paid(
         prior_year=PriorYearTaxFacts(),
         una_tantum_reduced_months=lost,
         employer=SimpleNamespace(subsector=section),
+        una_tantum_advance=None,
     )
     events, _ = una_tantum_events(
         cast("PeriodCalculationRequest", request), load_ccnl(ccnl_id), RunKind.REGULAR

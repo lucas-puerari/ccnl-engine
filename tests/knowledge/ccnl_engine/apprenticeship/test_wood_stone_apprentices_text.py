@@ -49,6 +49,27 @@ def test_wood_impiegati_semesters() -> None:
     ) == Decimal("1475.18")
 
 
+def test_wood_office_group_one_final_year() -> None:
+    """2018 Art. 56(8), p. 7: wood office group 1 ends at 80% of B."""
+    assert _base(
+        "B", 24, "gruppo_1_legno_impiegati", WorkerCategory.IMPIEGATO
+    ) == Decimal("1520.52")  # 1900.65 * 0.80
+
+
+def test_wood_manual_group_three_all_five_bands() -> None:
+    """2018 Art. 56(8), p. 6: five six-month wood manual E bands."""
+    for month, expected in (
+        (0, "1086.97"),
+        (6, "1164.62"),
+        (12, "1242.26"),
+        (18, "1397.54"),
+        (24, "1475.18"),
+    ):
+        assert _base("E", month, "gruppo_3_legno", WorkerCategory.OPERAIO) == Decimal(
+            expected
+        )
+
+
 def test_qualified_or_pmi_completion_changes_pay_not_elapsed_semester() -> None:
     """2018 art. 56(5)-(8), pp. 5-7: earlier completion ends reduced pay."""
     # Relevant qualification: six months off the group-3 36-month term.
@@ -104,6 +125,24 @@ def test_stone_operai_semesters() -> None:
     assert _base("5", 0, "gruppo_2_lapidei", WorkerCategory.OPERAIO) == Decimal(
         "1203.10"
     )
+
+
+def test_stone_manual_group_two_final_two_semesters() -> None:
+    """2018 Art. 56(8), p. 6: stone manual 5 ends with two 95% semesters."""
+    for month in (48, 54):
+        assert _base("5", month, "gruppo_2_lapidei", WorkerCategory.OPERAIO) == Decimal(
+            "1632.77"
+        )  # 1718.71 * 0.95
+
+
+def test_stone_office_group_one_later_years() -> None:
+    """2018 Art. 56(8), p. 7: stone office 3 pays 73%, then 80%."""
+    assert _base(
+        "3", 12, "gruppo_1_lapidei_impiegati", WorkerCategory.IMPIEGATO
+    ) == Decimal("1390.22")  # 1904.41 * 0.73
+    assert _base(
+        "3", 24, "gruppo_1_lapidei_impiegati", WorkerCategory.IMPIEGATO
+    ) == Decimal("1523.53")  # 1904.41 * 0.80
 
 
 def test_stone_impiegati_semesters() -> None:

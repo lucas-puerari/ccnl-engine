@@ -24,6 +24,9 @@ class HomeWorkFacts:
             work, not the hours the worker took.  A CCNL with a minimum gain
             compares the tariffs with them; ``None`` is unknown: the run then
             has a ``missing_fact`` blocker, unless it pays no tariff.
+        night_hours: Indispensable hours between 22 and 6 on an overnight job.
+        holiday_hours: Indispensable hours on a holiday job, outside night hours.
+        night_holiday_hours: Indispensable hours both at night and on a holiday.
 
     Raises:
         InvalidInputError: When a field is not a ``Decimal`` of at least zero.
@@ -31,9 +34,18 @@ class HomeWorkFacts:
 
     tariff_pay: Decimal
     measured_hours: Decimal | None = None
+    night_hours: Decimal = Decimal(0)
+    holiday_hours: Decimal = Decimal(0)
+    night_holiday_hours: Decimal = Decimal(0)
 
     def __post_init__(self) -> None:  # noqa: D105
-        for name, optional in (("tariff_pay", False), ("measured_hours", True)):
+        for name, optional in (
+            ("tariff_pay", False),
+            ("measured_hours", True),
+            ("night_hours", False),
+            ("holiday_hours", False),
+            ("night_holiday_hours", False),
+        ):
             require_decimal(
                 getattr(self, name),
                 f"HomeWorkFacts.{name}",

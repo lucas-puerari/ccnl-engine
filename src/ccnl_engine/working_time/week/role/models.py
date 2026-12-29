@@ -46,6 +46,7 @@ class RoleWeek(BaseModel):
 
     Attributes:
         role: ``Employment.roles`` code of the workers.
+        resident_role: An optional second role eligible for the longer week.
         weekly_hours: Week of the other workers, which the monthly pay is of.
         up_to: Longest week paid this way.
         lower: The clause of the workers with a shorter limit, ``None`` without.
@@ -55,6 +56,7 @@ class RoleWeek(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     role: str = Field(min_length=1)
+    resident_role: str | None = None
     weekly_hours: Decimal = Field(gt=Decimal(0))
     up_to: Decimal
     lower: LowerWeek | None = None

@@ -243,7 +243,7 @@ def test_the_tfr_of_the_pay_of_the_tariffs(
     """7.4% of what the run pays, 1,000.40 here, to the cent."""
     run = SimpleNamespace(
         proration=SimpleNamespace(hourly=basis),
-        chain=SimpleNamespace(base=Decimal("1000.40")),
+        chain=SimpleNamespace(base=Decimal("1000.40"), allowances=()),
     )
 
     assert home_work_tfr(cast("RunContext", run)) == Decimal(quota)

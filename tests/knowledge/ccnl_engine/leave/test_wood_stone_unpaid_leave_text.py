@@ -25,7 +25,12 @@ _ID = "legno-lapidei-artigianato-confartigianato"
 
 @pytest.mark.parametrize(("sector", "level"), [("legno", "D"), ("lapidei", "5")])
 def test_rehabilitation_leave_does_not_accrue_ferie(sector: str, level: str) -> None:
-    """The caller's unpaid leave suspends the month's ferie twelfth."""
+    """Art. 62 p. 64: permanent worker's public-service-certified treatment.
+
+    The caller states a March 2026 treatment period, within the three-year
+    job-retention ceiling, and suspends the contractual accrual. An ordinary
+    month without a certified leave earns one twelfth instead.
+    """
     absence = AbsenceEvent(
         date(2026, 3, 1),
         Decimal(176),
@@ -152,9 +157,10 @@ def test_family_rehabilitation_leave_has_no_deferred_cost(
 def test_stone_personal_family_leave_excludes_ferie_and_tfr() -> None:
     """Art. 67 and 69 bis p. 65: no wage or TFR on a full unpaid month.
 
-    Stone level 5 is EUR 1,718.71 in March 2026; without the leave it
-    earns 160/12/8 = 1.6667 ferie days. The employer pays no wages for
-    the 22 working days away and has no TFR cost on those wages.
+    Stone level 5 is EUR 1,718.71 in March 2026; without the written,
+    documented, approved leave it earns 160/12/8 = 1.6667 ferie days.
+    The employer pays no wages for the 22 working days away and has no
+    TFR cost on those wages.
     """
     employer = EmployerProfile(headcount=Headcount(20), subsector="lapidei")
     period = EmploymentPeriod(date(2024, 1, 1))
@@ -166,6 +172,9 @@ def test_stone_personal_family_leave_excludes_ferie_and_tfr() -> None:
         no_pay_due=True,
         suspends_accrual=True,
     )
+    # The caller has a written request documenting grave personal or family
+    # need and employer approval under art. 67 p. 65. No such request is
+    # inferred from an ordinary month without the stated leave event.
     result = commercio_run(
         leave,
         month=3,
@@ -175,6 +184,16 @@ def test_stone_personal_family_leave_excludes_ferie_and_tfr() -> None:
         category=WorkerCategory.OPERAIO,
         employment_period=period,
     )
+    ordinary = commercio_run(
+        month=3,
+        employer=employer,
+        ccnl_id=_ID,
+        level_code="5",
+        category=WorkerCategory.OPERAIO,
+        employment_period=period,
+    )
+    (earned,) = [b for b in ordinary.leave_balances if b.bucket is LeaveBucket.FERIE]
+    assert Decimal(earned.accrued).quantize(Decimal("0.0001")) == Decimal("1.6667")
     (ferie,) = [b for b in result.leave_balances if b.bucket is LeaveBucket.FERIE]
     assert Decimal(ferie.accrued) == 0
     assert (

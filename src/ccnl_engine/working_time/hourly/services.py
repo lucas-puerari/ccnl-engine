@@ -70,6 +70,7 @@ def hourly_terms(ctx: RunContext) -> HourlyTerms:
         month_chain=ctx.regular_chain,
         level_code=request.level_code,
         roles=request.roles,
+        category=request.category,
         full_time_weekly_hours=full_time,
         part_time=weekly is not None and full_time is not None and weekly < full_time,
         day_share=part_time_ratio(request) or Decimal(1),

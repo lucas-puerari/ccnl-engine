@@ -157,6 +157,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
         tfr_fund: TFR fund on 31 December before; ``tfr_treasury_fund``: to Tesoreria.
         holiday_company_offset: Former-worker holiday pay already paid; zero none.
         una_tantum_reduced_months: Full-time months of an una tantum period lost.
+        una_tantum_advance: Employer-confirmed advance to offset in this run.
         elastic_clause_allowance: Yearly allowance in place of clause premiums.
         prior_extra_month_amount: Extra monthly pay at entry; ``Employment``.
         erc_amount: Annual ERC of the CCNL grafici editoriali, if known;
@@ -236,6 +237,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
     prior_extra_month_amount: Decimal | None = None
     holiday_company_offset: Decimal | None = None
     una_tantum_reduced_months: Decimal | None = None
+    una_tantum_advance: Decimal | None = None
     elastic_clause_allowance: Decimal | None = None
     public_end_of_service: PublicEndOfService | None = None
     contribution_exemption: ContributionExemption | None = None
@@ -260,6 +262,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
             "hourly_pay_elements",
             "holiday_company_offset",
             "una_tantum_reduced_months",
+            "una_tantum_advance",
             "elastic_clause_allowance",
             "union_dues_amount",
         ):

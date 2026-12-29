@@ -66,6 +66,7 @@ def _paid(
         prior_year=PriorYearTaxFacts(),
         una_tantum_reduced_months=Decimal(0),
         employer=SimpleNamespace(subsector=subsector),
+        una_tantum_advance=None,
     )
     events, _ = una_tantum_events(
         cast("PeriodCalculationRequest", request),

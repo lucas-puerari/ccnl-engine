@@ -26,6 +26,7 @@ class FineCap(BaseModel):
 
     Attributes:
         levels: Level codes the clause applies to.
+        category: Worker category when the clause distinguishes office workers.
         daily_share: Share of one day of pay the fine may reach, the monthly
             pay over the days of the CCNL absence rule; ``None`` with
             :attr:`hours`.
@@ -41,6 +42,7 @@ class FineCap(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     levels: tuple[str, ...] = Field(min_length=1)
+    category: str | None = None
     daily_share: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     hours: Decimal | None = Field(default=None, gt=Decimal(0))
     of_minimum: bool = False

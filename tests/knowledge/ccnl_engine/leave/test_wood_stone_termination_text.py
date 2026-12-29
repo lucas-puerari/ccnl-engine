@@ -62,3 +62,27 @@ def test_ferie_month_credit_requires_more_than_fifteen_days(
         Decimal(0),
     )
     assert ferie == Decimal(expected)
+
+
+@pytest.mark.parametrize(("last_day", "expected"), [(15, "0"), (16, "125.65")])
+def test_ferie_paid_on_dismissal_at_fifteen_day_boundary(
+    last_day: int, expected: str
+) -> None:
+    """Art. 41 p. 37: dismissal pays a twelfth after over fifteen days."""
+    paid = commercio_run(
+        month=1,
+        ccnl_id="legno-lapidei-artigianato-confartigianato",
+        level_code="D",
+        category=WorkerCategory.OPERAIO,
+        employer=EmployerProfile(headcount=Headcount(20), subsector="legno"),
+        employment_period=EmploymentPeriod(date(2026, 1, 1), date(2026, 1, last_day)),
+    )
+    ferie = sum(
+        (
+            item.amount
+            for item in paid.pay_items
+            if item.item_id.startswith("leave_ferie")
+        ),
+        Decimal(0),
+    )
+    assert ferie == Decimal(expected)

@@ -14,7 +14,7 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.errors import MissingRuleError
+from ccnl_engine.errors import InvalidInputError, MissingRuleError
 from ccnl_engine.events import (
     HolidayWorkEvent,
     HolidayWorkKind,
@@ -168,6 +168,47 @@ def test_ordinary_saturday_is_only_wood() -> None:
     assert _difference("5", stone) == Decimal(0)
 
 
+@pytest.mark.parametrize(("level", "premium"), [("D", "2.26"), ("5", "0")])
+def test_no_sixth_day_event_has_no_ordinary_saturday_premium(
+    level: str, premium: str
+) -> None:
+    """Arts. 27/27 bis pp. 30-31: the caller supplies the six-day work fact.
+
+    Without that event, neither sector earns the ordinary Saturday premium;
+    three wood hours at 1639.71 / 174 * .08 earn EUR 2.26.
+    """
+    employer = EmployerProfile(
+        headcount=Headcount(20), subsector="legno" if level == "D" else "lapidei"
+    )
+    baseline = commercio_run(
+        month=1,
+        employer=employer,
+        ccnl_id="legno-lapidei-artigianato-confartigianato",
+        level_code=level,
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    ).period_gross
+    assert baseline == (Decimal("1639.71") if level == "D" else Decimal("1718.71"))
+    if level == "D":
+        event = HolidayWorkEvent(
+            date(2026, 1, 17), hours=Decimal(3), kind=HolidayWorkKind.SATURDAY_SIXTH_DAY
+        )
+        assert _difference(level, event) == Decimal(premium)
+
+
+def test_wood_fifth_ordinary_saturday_hour_is_not_paid_as_ordinary() -> None:
+    """Art. 27 p. 31 caps ordinary Saturday at four hours in a six-day week.
+
+    Five hours wrongly earned EUR 3.77 at 8% before the cap was enforced;
+    the caller separates the excess hour by its actual overtime classification.
+    """
+    event = HolidayWorkEvent(
+        date(2026, 1, 17), hours=Decimal(5), kind=HolidayWorkKind.SATURDAY_SIXTH_DAY
+    )
+    with pytest.raises(InvalidInputError, match="exceed the band limit of 4"):
+        _difference("D", event)
+
+
 def test_stone_sixth_day_overtime() -> None:
     """Art. 29 bis: (1718.71 / 174) * (2 * 1.28 + 2 * 1.50).
 
@@ -180,6 +221,18 @@ def test_stone_sixth_day_overtime() -> None:
         daily_hours_before=Decimal(0),
     )
     assert _difference("5", event) == Decimal("54.92")
+
+
+def test_stone_night_holiday_overtime_uses_one_premium() -> None:
+    """Art. 29 bis: the higher 50% absorbs 28% overtime and 50% night.
+
+    One hour at EUR 1718.71 / 174 x 1.50 pays EUR 14.82, not
+    EUR 17.58 at the incorrectly combined 78% rate.
+    """
+    event = OvertimeEvent(
+        date(2026, 1, 6), hours=Decimal(1), kind=OvertimeKind.NIGHT_HOLIDAY
+    )
+    assert _difference("5", event) == Decimal("14.82")
 
 
 def test_wood_first_four_extra_weekday_hours() -> None:
@@ -210,15 +263,7 @@ def test_wood_night_holiday_overtime_sixty_percent() -> None:
         date(2026, 1, 6), hours=Decimal(1), kind=OvertimeKind.NIGHT_HOLIDAY
     )
     assert _difference("D", event) == Decimal("15.08")
-    with pytest.raises(MissingRuleError):
-        _difference("5", event)
-    stone = OvertimeEvent(
-        date(2026, 1, 6),
-        hours=Decimal(1),
-        kind=OvertimeKind.NIGHT_HOLIDAY,
-        multiplier=Decimal("1.50"),
-    )
-    assert _difference("5", stone) == Decimal("14.82")
+    assert _difference("5", event) == Decimal("14.82")
 
 
 def test_wood_night_hours_41_to_44_declared_reading() -> None:
@@ -236,6 +281,84 @@ def test_wood_night_hours_41_to_44_declared_reading() -> None:
         weekly_hours_before=Decimal(40),
     )
     assert _difference("D", event) == Decimal("14.14")
+
+
+def test_stone_sixth_day_two_hour_boundary() -> None:
+    """Art. 29 bis p. 32: two hours at 28%, third hour at 50%."""
+
+    def sixth(hours: int) -> Decimal:
+        return _difference(
+            "5",
+            OvertimeEvent(
+                date(2026, 1, 17),
+                hours=Decimal(hours),
+                kind=OvertimeKind.SATURDAY,
+                daily_hours_before=Decimal(0),
+            ),
+        )
+
+    assert sixth(2) == Decimal("25.29")
+    assert sixth(3) == Decimal("40.10")
+
+
+def test_wood_weekly_event_crosses_hour_forty_four() -> None:
+    """Arts. 27/29 pp. 31-32: hour 44 at 25%, hour 45 at 28%."""
+    assert _difference(
+        "D", OvertimeEvent(_DAY, hours=Decimal(2), weekly_hours_before=Decimal(43))
+    ) == Decimal("23.84")
+
+
+def test_stone_night_boundary_requires_caller_hours() -> None:
+    """Art. 29 bis p. 32: 21-23 has one night hour, 22-06 has eight.
+
+    Events carry a count rather than clock endpoints; the caller identifies
+    the 22-23 hour. Without a night event the monthly salary is unchanged.
+    """
+    assert _difference("5", NightShiftEvent(_DAY, hours=Decimal(1))) == Decimal("4.94")
+    assert _difference("5", NightShiftEvent(_DAY, hours=Decimal(8))) == Decimal("39.51")
+
+
+def test_rotating_shift_partial_night_requires_caller_hours() -> None:
+    """Arts. 29/29 bis p. 32: daytime hours have no night supplement.
+
+    For 18-02 the caller declares four hours after 22 rather than all eight.
+    No shift-night event means no night premium; daytime wages remain monthly.
+    """
+    assert _difference(
+        "D", ShiftWorkEvent(_DAY, hours=Decimal(4), kind=ShiftKind.NIGHT)
+    ) == Decimal("9.42")
+    assert _difference(
+        "5", ShiftWorkEvent(_DAY, hours=Decimal(4), kind=ShiftKind.NIGHT)
+    ) == Decimal("7.11")
+
+
+@pytest.mark.parametrize("level", ["D", "5"])
+def test_no_declared_night_hours_have_no_night_pay(level: str) -> None:
+    """Arts. 29/29 bis p. 32: no stated night hours, no night supplement."""
+    result = commercio_run(
+        month=1,
+        ccnl_id="legno-lapidei-artigianato-confartigianato",
+        level_code=level,
+        category=WorkerCategory.OPERAIO,
+        employer=EmployerProfile(
+            headcount=Headcount(20), subsector="legno" if level == "D" else "lapidei"
+        ),
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    assert not any(
+        item.kind in {"night_shift", "shift_work"} for item in result.pay_items
+    )
+
+
+def test_wood_sunday_rest_fact_changes_festive_pay() -> None:
+    """Art. 29 p. 32: Sunday with another rest day is ordinary, else 40%."""
+    sunday = date(2026, 1, 18)
+    assert _difference(
+        "D", HolidayWorkEvent(sunday, hours=Decimal(8), kind=HolidayWorkKind.SUNDAY)
+    ) == Decimal(0)
+    assert _difference("D", HolidayWorkEvent(sunday, hours=Decimal(8))) == Decimal(
+        "105.55"
+    )
 
 
 def test_wood_weekday_overtime() -> None:

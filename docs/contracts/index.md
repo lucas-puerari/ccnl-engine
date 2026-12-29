@@ -1,5 +1,5 @@
 <!-- auto-generated -- run: uv run python scripts/documentation/coverage_matrix/generate.py -->
-<!-- generated: 2026-12-28 -->
+<!-- generated: 2026-12-29 -->
 
 # CCNL Coverage
 
@@ -183,7 +183,7 @@ draft whose values nobody checked again.
 | 50 | K521 | [CCNL per i dipendenti delle imprese artigiane esercenti servizi di pulizia, disinfezione, disinfestazione, derattizzazione e sanificazione](pulizia-artigianato-confartigianato.md) | pulizia artigianato | 94,732 | 2025 | ✅ | — | 141 / 0 / 0 / 0 | 127 of 127 | 🤖 |
 | 51 | F016 | [CCNL Edilizia — Cooperative (ANCPL/Legacoop/Confcooperative/AGCI)](edilizia-cooperative-ancpl.md) | Edilizia | ~90,000 | 2025 | ✅ | — | 121 / 4 / 0 / 0 | 111 of 111 | 🤖 |
 | 52 | A021 | [CCNL Impiegati e Tecnici Agricoli — Confagricoltura/CIA/Coldiretti](impiegati-tecnici-agricoli.md) | agricoltura | ~80,000 | 2024 | ✅ | — | 32 / 19 / 0 / 0 | 74 of 74 | 🤖 |
-| 53 | F060 | [CCNL Area Legno-Lapidei — Artigianato](legno-lapidei-artigianato-confartigianato.md) | legno arredamento lapidei artigianato | 75,633 | 2024 | ✅ | — | 164 / 1 / 0 / 0 | 134 of 134 | 📝 |
+| 53 | F060 | [CCNL Area Legno-Lapidei — Artigianato](legno-lapidei-artigianato-confartigianato.md) | legno arredamento lapidei artigianato | 75,633 | 2024 | ✅ | — | 167 / 1 / 0 / 0 | 203 of 203 | 📝 |
 | 54 | H121 | [CCNL Dipendenti delle Farmacie Private](farmacie-private-h121.md) | Farmacie private | 75,221 | 2021 | ✅ | — | 18 / 39 / 0 / 0 | 14 of 90 | 📝 |
 | 55 | H121 | [CCNL Dipendenti delle Farmacie Private - Farmacie rurali sussidiate](farmacie-rurali-sussidiate-h121.md) | Farmacie private | 75,221 | 2021 | ✅ | — | 18 / 39 / 0 / 0 | 12 of 70 | 📝 |
 | 56 | H016 | [CCNL Distribuzione Cooperativa (ANCC-Coop / Confcooperative Consumo)](distribuzione-cooperativa-ancc.md) | distribuzione-cooperativa | 72,740 | — | ✅ | — | 27 / 48 / 0 / 0 | 4 of 73 | 📝 |

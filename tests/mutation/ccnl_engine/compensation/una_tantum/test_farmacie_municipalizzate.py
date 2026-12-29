@@ -38,6 +38,7 @@ def _paid(reduced: Decimal | None, hours: int = 38) -> Decimal | None:
         SimpleNamespace(
             period_id=PeriodId(year=2027, month=1),
             employer=SimpleNamespace(subsector=None),
+            una_tantum_advance=None,
             payment_date=date(2027, 1, 27),
             level_code="1",
             employment_period=EmploymentPeriod(date(2020, 1, 1)),
