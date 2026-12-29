@@ -1,0 +1,243 @@
+# Registro tecnico: CCNL Telecomunicazioni — Assotelecomunicazioni (Asstel)
+
+| | |
+|---|---|
+| **Codice CNEL** | `K411` |
+| **Settore** | telecomunicazioni |
+| **Famiglia** | `ict-telecomunicazioni` |
+| **Settore fiscale** | `industria` |
+| **Ultimo rinnovo** | 2025-11-11 |
+| **Lavoratori** | 132.714 |
+| **Versione delle regole** | `2026.2` |
+| **Verifica** | 📝 Bozza |
+| **Clausole con risposta** | 21 su 174 |
+
+[← Scheda del contratto](../telecomunicazioni-asstel.md)
+
+??? note "Firmatari"
+    - Assotelecomunicazioni-Asstel
+    - SLC-CGIL
+    - Fistel-CISL
+    - Uilcom-UIL
+
+## Copertura
+
+Dal registro delle capacità del motore. Le funzioni che dipendono da un evento e quelle fuori dai dati di ingresso sono uguali per tutti i contratti: vedi la [matrice](../capability-matrix.md).
+
+| | Calcolo di base di un contratto |
+|---|---|
+| ✅ | Ogni funzione di base si calcola dalle regole e dai dati della richiesta |
+| ⚠️ | I dati del contratto lasciano una funzione a metà: vedi **Limiti** |
+
+| | |
+|---|---|
+| **Calcolo di base** | ✅ |
+| **Limiti di questo contratto** | — |
+
+Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
+
+## Affidabilità
+
+| Aspetto | Valore | Cosa dice |
+|---|---|---|
+| **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
+| **Provenienza delle regole** | 29 verified / 40 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
+
+## Aggiornamento
+
+| | |
+|---|---|
+| **Ultimo rinnovo** | 2025-11-11 |
+| **Ultimo controllo** | 2026-12-23 |
+| **Ultimo aumento noto** | 2028-12-01 |
+
+## Storia dei controlli
+
+| Data | Chi ha controllato | Esito |
+|---|---|---|
+| 2026-10-18 | claude-opus-5-5 (ai) | confirmed |
+| 2026-10-31 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-06 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-07 | claude-opus-5-5 (ai) | confirmed |
+| 2026-11-07 | gpt-6-sol (ai) | confirmed |
+| 2026-11-08 | gpt-6-sol (ai) | confirmed |
+| 2026-11-14 | claude-opus-5-5 (ai) | confirmed |
+| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+
+??? note "Controllo 2026-10-18: claude-opus-5-5"
+    **Ambito:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
+
+    - Art. 42 - 13ª mensilità (p. 83): "Nel caso di inizio o di cessazione del rapporto di lavoro durante il corso dell'anno, il lavoratore non in prova ha diritto a tanti dodicesimi dell'ammontare della tredicesima mensilità quanti sono i mesi di anzianità di servizio presso l’azienda. La frazione di mese superiore a quindici giorni va considerata a questi effetti come mese intero.". Match: more_than 15.
+
+??? note "Controllo 2026-10-31: claude-opus-5-5"
+    **Ambito:** The comporto and the sick pay of the CCNL counted over several illnesses (work_rules.sickness_rules), read on the signed text.
+
+    - Art. 36 (pp. 73-75) of the CCNL 12.11.2020: 180 days at the whole pay and 185 at 50%, summed over the three years before each new episode. The file kept 180 days of one illness: corrected to a cumulation over three years. A 2025 carenza reduction by event was seen only in a non-primary transcription and is not stored.
+
+??? note "Controllo 2026-11-06: claude-opus-5-5"
+    **Ambito:** Apprentice seniority: artt. 20 and 41 of the CCNL of 12 November 2020 (pp. 32, 82).
+
+    - Art. 20: apprenticeship is 'un contratto a tempo indeterminato', the apprentice classified two then one level below; art. 41 c. 1: 'Il lavoratore ha diritto, per ogni biennio di servizio maturato [...] al riconoscimento di un importo in cifra fissa [...] per ciascun livello retributivo [...] a partire dalla data di assunzione': the increments of the level the apprentice is paid at.
+
+??? note "Controllo 2026-11-07: claude-opus-5-5"
+    **Ambito:** The monthly values of the levels against the primary tables (text layer).
+
+    - 11 values found verbatim on the cited pages and marked verified; 27 left as they were (derived or not on a text page).
+
+??? note "Controllo 2026-11-07: gpt-6-sol"
+    **Ambito:** Monthly values of tabella b, Allegato 1, read from the page by an independent session of another model without being told the expected value.
+
+    - 27 values equal to the printed minimum plus the Elemento retributivo di settore of the same row (the reader returned the minimum column; the file stores the conglobated amount).
+
+??? note "Controllo 2026-11-08: gpt-6-sol"
+    **Ambito:** CCNL top-ups of maternity and work injury, read from the signed text by a separate model session; every quote found on the PDF text layer.
+
+    - Added work_rules.insured_absence.maternity.
+    - Added work_rules.insured_absence.injury.
+
+??? note "Controllo 2026-11-14: claude-opus-5-5"
+    **Ambito:** Rows of the seniority table of art. 41 of the testo coordinato 2025, from the targeted research of a separate model session; text layer.
+
+    - C2 is in the 5° row (25.56) and D1 in the 7° (30.73); A1 passes to A2 after 18 months, before any biennio.
+
+??? note "Controllo 2026-11-15: claude-opus-5-5"
+    **Ambito:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
+
+    - Applied: hourly_base, bands[0:night_shift], bands[1:night], bands[2:holiday], bands[3:rest_day], bands[4:holiday_compensatory_rest], bands[5:sunday], bands[6:night_holiday_shift], bands[7:night_holiday], bands[8:night_holiday_shift_compensatory_rest], bands[9:night_holiday_compensatory_rest].
+    - Left out: bands[10:night]: quote skipped; travel: kind delegated applied by hand.
+
+??? note "Controllo 2026-11-16: claude-opus-5-5"
+    **Ambito:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
+
+    - Sourced: 13 monthly pays.
+
+??? note "Controllo 2026-11-16: claude-opus-5-5"
+    **Ambito:** Fondo TLC: D.I. 4 agosto 2023 art. 7 and 10, D.I. 1 settembre 2026 art. 1, INPS circ. 107/2023, read in the cited files by sha256.
+
+    - Applied: the Fondo TLC by INPS sector and date.
+    - The INPS sector is the employer's: industria or terziario.
+
+??? note "Controllo 2026-11-16: claude-opus-5-5"
+    **Ambito:** Art. 43 Trasferte (PDF p. 84) read in the cited file by sha256; the renewal of 11 November 2025 checked for changes.
+
+    - Applied: travel delegated to the company level.
+
+??? note "Controllo 2026-12-22: claude-opus-5-6"
+    **Ambito:** Art. 50 of the coordinated text of 29 October 2026 (PDF p. 116), with art. 20 c. 8 (p. 32), the 5S scale (pp. 46-47), the quadri (p. 53) and the table of confluence (p. 203).
+
+    - Art. 50 now prints two tables, by levels until 30 June 2026 and by areas from 1 July 2026; the table of confluence of the same text settles the mapping the earlier reading could not.
+    - Only the old level 5 changes (1 1/2, 2, 2 1/2 months before, 2, 3, 4 after); every other column keeps its terms.
+
+??? note "Controllo 2026-12-23: claude-opus-5-6"
+    **Ambito:** The holidays paid on a Sunday: Art. 28 - Giorni festivi, PDF p. 78-79.
+
+    - Art. 28 of the coordinated text lists San Francesco (4 ottobre) under letter B) and the Santo Patrono under C); point 4 pays 'una delle suddette festività' on a Sunday a 26th.
+
+??? note "Controllo 2026-12-23: claude-opus-5-6"
+    **Ambito:** Overtime of the levels 6 and 7, now C3, C4 and D1: art. 26, nota a verbale, PDF p. 74 (page image), and art. 30, p. 81 to 83.
+
+    - Levels C3, C4 and D1 were paid every overtime hour with its premium: the note to art. 26 gives them no pay past the normal hours.
+    - Not corrected here: the overtime rates of art. 30 c. 11 (p. 82) differ from the bands of the other levels: holiday 55% and not 50%, night on a holiday 75% (65% in shifts) and not 70%, daytime 30% after the first two hours, night 40% and 45% in shifts.
+
+??? note "Controllo 2026-12-23: claude-opus-5-6"
+    **Ambito:** Overtime table of art. 30 c. 11 with its definitions (cc. 1 to 10) and the time bank, PDF p. 81 to 83; art. 26 cc. 3, 6 and 12, p. 73 to 75; art. 29 c. 2, p. 80 (page images). Same table in the 2020 text, p. 62.
+
+    - The bands had 25% for every daytime hour, 50% on holidays, 70% at night on holidays and one rate at night: the table has 30% after two hours, 55%, 75% (65% on shifts), and 40% and 45% at night on shifts.
+    - The festive overtime with a compensatory rest had no band and took the weekday or the night rate: 35%, and 55% at night (50% on shifts).
+    - The festive overtime with rest of a worker on shifts is a reading of the table (derived): arts. 29 c. 2 and 30 c. 8 point to the weekday rates.
+    - Added: half of the premium on the hours put in the time bank (p. 83) and the 15% past 45 hours of a multi-week schedule (art. 26 c. 3, p. 73). The supplementary hours of c. 2 take the same table.
+    - Not encoded: the account of the banked hours, and the part-time supplementary hours of art. 18 c. 8.
+
+??? note "Controllo 2026-12-23: claude-opus-5-6"
+    **Ambito:** How long the maternity top-up lasts: Art. 38, comma 2, PDF p. 99 (page image).
+
+    - The file counted 150 days of leave, which the clause does not say: "Nei periodi di interdizione obbligatoria dal lavoro previsti dalla legge": every compulsory period of the law, so the days of early interdiction too.
+    - The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone.
+
+??? note "Controllo 2026-12-23: claude-opus-5-6"
+    **Ambito:** Arts. 36 c. 10 and 37, PDF pp. 96 and 98, on the page images: the pay of a work injury.
+
+    - Art. 37 c. 3 pays a work injury the whole pay for 180 days and half for 185, less what INAIL pays: the file held the waiting days alone, never topped up the INAIL indemnity, and gave the waiting days to the fixed-term workers and in the probation too, whom the clause leaves out.
+
+## Minimi con descrizione
+
+Ultimo minimo noto di ogni livello, lordo e mensile.
+
+| Livello | Descrizione | Minimo al mese | Dal |
+|---|---|---:|:---:|
+| `D1` | D1 — Quadri, maximum managerial and professional responsibility | € 2,814.86 | 2028-12-01 |
+| `C4` | C4 — Grade 7, managerial functions of high organisational complexity | € 2,814.86 | 2028-12-01 |
+| `C3` | C3 — Grade 6, high and consolidated professional and managerial expertise | € 2,559.28 | 2028-12-01 |
+| `C2` | C2 — Grade 5S, specialist profiles with a high degree of specialisation | € 2,263.82 | 2028-12-01 |
+| `C1` | C1 — Grade 5, advanced professional and managerial capabilities with high-level knowledge | € 2,186.73 | 2028-12-01 |
+| `B2` | B2 — Grade 4, qualified specialist knowledge | € 2,020.45 | 2028-12-01 |
+| `B1` | B1 — Grade 3, theoretical and practical knowledge of medium complexity | € 1,862.81 | 2028-12-01 |
+| `A2` | A2 — Grade 2, basic professional knowledge | € 1,701.25 | 2028-12-01 |
+| `A1` | A1 — Grade 1, predominantly manual tasks requiring no professional knowledge | € 1,518.96 | 2028-12-01 |
+
+## Semplificazioni note
+
+### Di questo contratto
+
+Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+
+!!! note "telecomunicazioni-asstel/seniority_adjacent_level_amounts · seniority · impact unknown · resolved"
+    SENIORITY biennale (24 months), max 7 scatti, Art. 41 of the testo coordinato of the accordo of 11 November 2025 (PDF p. 104, https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf, sha256 526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f): '7° (C4 e D1) 30,73; 6°(C3) 28,10; 5°(C1 e C2) 25,56; 4°(B2) 24,38; 3°(B1) 23,24; 2°(A2) 21,54'. C2 and D1 take the rows the table names. The 1° livello (A1) has no row: its workers pass to the 2° livello 'dopo 18 mesi di effettivo servizio' (capitolo D punto 1.a, PDF p. 54), before the first biennio, so the A1 amount (21.54, as A2) is not paid at that level.
+
+    **Applies when:** `seniority` applies; level in A1, C2, D1.
+
+    **Remediation:** Resolved: art. 41 and capitolo D of the testo coordinato 2025 read on 2026-11-14.
+
+### Senza effetto sugli importi
+
+!!! note ""
+    APPRENTICESHIP professionalizzante, under_classification (Art. 20 CCNL 12/11/2020): 36 months, first 18 months two levels below the destination, next 18 months one level below, then the destination. Track covers destinations B1, B2, C1, C2, C3; A1/A2 (no level two steps below), C4 and D1 (funzioni direttive/Quadri) are not destinations.
+
+### Di tutto il motore
+
+I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a-result.md#model-limitations).
+
+## Fonti
+
+| Documento | Tipo | Data | Collegamento |
+|---|---|---|---|
+| https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/ | altro | 2025-11-11 | [↗](https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/) |
+| https://www.asstel.it/wp-content/uploads/2023/05/CCNL-TLC-Slc-Cgil-Fistel-Cisl-Uilcom-Uil-12-novembre-2020-nuovo.pdf | altro | 2020-11-12 | [↗](https://www.asstel.it/wp-content/uploads/2023/05/CCNL-TLC-Slc-Cgil-Fistel-Cisl-Uilcom-Uil-12-novembre-2020-nuovo.pdf) |
+
+??? note "Note di copertura"
+    SALARY MODEL: conglobated (TEM = minimo tabellare + ex-contingenza + EDR + Elemento Retributivo di Settore), confirmed by footnote in rinnovo PDF (11/11/2025), tabelle retributive p.99-100. Back-calculation: C1(01/01/2026)=1988.73/173=11.50 EUR/h; A1=1399.68/173=8.09 EUR/h; C3=2317.44/173=13.39 EUR/h — all consistent with divisor 173. base_salary = TEM; fixed_allowances=[] for levels A1-C3.
+    
+    FIXED ALLOWANCES: C4 (7° livello) carries Elemento Retributivo di Settore EUR 59.39/month separate from TEM (rinnovo PDF p.97). D1 (Quadri) carries Indennità di Funzione EUR 98.13/month inclusive of the 59.39 ERS (rinnovo PDF + CCNL 12/11/2020 sezione Quadri). Both use TEM parametro=228, identical base_salary. The validator checks base_salary only so the equal values are valid.
+    
+    SALARY TRANCHES: four tranches from rinnovo 11/11/2025 — 01/01/2026, 01/12/2026, 01/07/2027, 01/12/2028. Pre-rinnovo salary tables (CCNL 12/11/2020) not modelled; engine scope starts from first 2026 tranche.
+    
+    NEW CLASSIFICATION SYSTEM: rinnovo 11/11/2025 Art. 23 introduces Professional Areas A-D (effective 01/07/2026). Old→new mapping: 1°→A1, 2°→A2, 3°→B1, 4°→B2, 5°→C1, 5°S→C2, 6°→C3, 7°→C4, Q→D1. TEM values are identical regardless of which code system is in use; engine uses new codes throughout.
+    
+    HOURLY DIVISOR: 173 (Art. 40, CCNL 12/11/2020: 'dividendo per 173'; 40h/week standard).
+    
+    ADDITIONAL MONTHS: 13 (tredicesima only). Source: Art. 42, CCNL 12/11/2020. Quattordicesima not provided by this CCNL.
+    
+    INPS SECTOR AND FONDO TLC: the employers of the filiera are in the CIGO and CIGS (industria) or were in the FIS and CIGS (terziario): INPS circ. 107/2023 (sha256 20865780…, p. 2) names both, so the CCNL does not settle it and EmployerProfile.inps_sector chooses (meta.inps_sectors). The Fondo di solidarietà bilaterale per la Filiera delle Telecomunicazioni (D.I. 4 agosto 2023) charges every employer 0.45% (0.75% from February 2027) and an employer outside the CIGO also 0.80% in place of the FIS and CIGS: parameters.solidarity_funds, by sector and date, on the permanent workers and apprentices, not the dirigenti.
+    
+    TERMINATION NOTICE, special cases not read: the 15 days of a dismissal and the 3 days of a resignation on a change of the CRM/BPO contractor (Parte speciale CRM/BPO, p. 136) and the absence of notice of the worker recalled to arms who ends the employment (art. 35 c. 3, p. 94). The run takes the table of art. 50 in those cases.
+    
+
+## Dati
+
+Il file da cui nasce questa pagina: [`agreement/telecomunicazioni-asstel.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json).
+
+## Esempio in Python
+
+```python
+--8<-- "docs/examples/agreement/telecomunicazioni-asstel/example.py"
+```

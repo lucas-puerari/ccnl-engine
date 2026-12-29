@@ -1,280 +1,187 @@
 # CCNL Energia e Petrolio (Confindustria Energia)
 
-| | |
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 36.172 |
 |---|---|
-| **CNEL code** | `B254` |
-| **Sector** | energia |
-| **Family** | `energia-utilities` |
-| **Tax sector** | `industria` |
-| **Last renewal** | 2025-04-16 |
-| **Workers** | 36,172 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 3 of 69 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - Confindustria Energia
-    - Filctem-CGIL
-    - Femca-CISL
-    - Uiltec-UIL
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
-
-1 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 154 verified / 34 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2025-04-16 |
-| **Last review** | 2026-12-23 |
-| **Latest salary tranche** | 2027-07-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-11-07 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-08 | gpt-6-sol (ai) | confirmed |
-| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-29 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-04 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-04 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-10 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | confirmed |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-
-??? note "Review 2026-11-07: claude-opus-5-5"
-    **Scope:** Values a primary-text verification found different from the printed tables (text layer).
-
-    - 161 values corrected to the amounts printed on the cited pages.
-
-??? note "Review 2026-11-08: gpt-6-sol"
-    **Scope:** CCNL top-ups of maternity and work injury, read from the signed text by a separate model session; every quote found on the PDF text layer.
-
-    - Added work_rules.insured_absence.maternity.
-    - Added work_rules.insured_absence.injury.
-
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: hourly_base, bands[2:holiday_compensatory_rest], bands[5:rest_day], bands[13:saturday_sixth_day].
-    - Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: more night bands the engine cannot tell apart; bands[3:holiday]: more holiday bands the engine cannot tell apart; bands[4:sunday]: more sunday bands the engine cannot tell apart; bands[6:day_shift]: more day_shift bands the engine cannot tell apart; bands[7:night_shift]: quote skipped; bands[8:sunday]: more sunday bands the engine cannot tell apart; bands[9:night_holiday_shift]: quote skipped; bands[10:day_shift]: more day_shift bands the engine cannot tell apart; bands[11:sunday]: more sunday bands the engine cannot tell apart; bands[12:holiday]: more holiday bands the engine cannot tell apart; travel: kind share applied by hand; none.shift_B: skipped.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
-
-    - Sourced: 14 monthly pays.
-
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Night work of the workers not on shifts and the shift premiums of types A and C.
-
-    - Art. 27 (CCNL 2017, PDF p. 59): type A 22% day, 55% night, 35% / 70% on Sundays and holidays by day / night; type C 17.3% day, 32% on Sundays and holidays; type B left to the company. Art. 28 (PDF p. 62): night of the workers not on shifts 35% when systematic, 50% otherwise.
-    - Not modelled: the Sunday and holiday day shift premiums (35% type A, 32% type C), with no work kind for a holiday day shift; the trasferta by indivisible quotas of the 2025 agreement.
-
-??? note "Review 2026-11-29: claude-opus-5-5"
-    **Scope:** Art. 30 (PDF p. 90), holidays falling on a Sunday.
-
-    - The CCNL gives a rest day for a holiday on Sunday; by the maintainer's decision of 2026-11-29 the rest day adds to the statutory quota, it does not replace it: the civil holidays of L. 260/1949 art. 5 (25 April, 1 May, 2 June) on a Sunday stay paid a daily quota (CCNL absence divisor) and the rest day is not pay.
-
-??? note "Review 2026-12-04: claude-opus-5-5"
-    **Scope:** Minimi and EDR of every level from July 2025 against the signed text (CNEL 239758), art. 34, pp. 95 and 97, text layer and page images.
-
-    - The file kept the January 2025 minimo and the March 2025 EDR after July 2025: each minimo was 7.63 to 13.80 too high and each EDR as much too low, the total unchanged.
-    - Minimi and EDR now follow the columns of art. 34 (01.07.2025, 01.12.2025, 01.01.2026, 01.07.2026, 01.07.2027).
-
-??? note "Review 2026-12-04: claude-opus-5-5"
-    **Scope:** Overtime coefficients of art. 28 c. 2 (CNEL 239758, p. 89, text layer).
-
-    - Was {'OT_DIURNO': 0.1, 'OT_DIURNO_EXTRA': 0.25, 'OT_NOTTURNO': 0.5, 'OT_FESTIVO': 0.5}; now weekday 10% (37h40'-39h) and 25% (from 39h), night 65%, holiday 60%, Sunday 55%, night holiday 85%.
-    - Sunday night overtime (75%) declared as a limitation.
-    - Sunday night overtime 75% on the night_sunday work kind (the limitation of #2046 removed).
-
-??? note "Review 2026-12-10: claude-opus-5-5"
-    **Scope:** The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text.
-
-    - Art. 28 c. 2 (p. 89): 'Diurno feriale (dalla 37h 40’ alla 39h settimanali) 1,10 Diurno feriale (dalla 39h settimanali) 1,25'. OT_DIURNO_EXTRA had threshold 8 where the engine reads total weekly hours: now 39.
-
-??? note "Review 2026-12-16: claude-opus-5-5"
-    **Scope:** The notice of art. 50 of the consolidated CCNL 2025-2027.
-
-    - Art. 50 (pp. 108-109): the notice was not encoded; a dismissal adds the days missing to the 15th or the month's end.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Art. 30, PDF pp. 90-91, on 4 October.
-
-    - 4 October: art. 30 adds to its list the holidays 'eventualmente riconosciute a norma di legge', so from 2026 (L. 151/2025) a 4 October on a Sunday gives the rest day, as the other holidays do, and no pay.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Overtime of the quadri: arts. 27 and 28 (PDF p. 88 and 89) and 55 (p. 114), page images.
-
-    - Level 1 took the 10% and 25% of weekday overtime with the hour: art. 28 absorbs it in the yearly pay of the quadri. Nights, Saturdays, Sundays and holidays stay paid.
-    - Arts. 28 and 55 differ on the quadri who work on shifts: they keep the weekday overtime, by the general criterion.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** How long the maternity top-up lasts: Art. 59 - Genitorialità, PDF p. 48 (page image).
-
-    - The file counted 150 days of leave, which the clause does not say: "Per i mesi di assenza obbligatoria": the compulsory leave, with no number of months.
-    - The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Arts. 45-47, PDF pp. 104-106, on the page images: the pay of a work injury.
-
-    - Art. 47 pays a work injury the whole pay for 4, 6 or 8 months and half for 3, 4 or 4: the file held the waiting days alone, in the probation too, and never topped up the INAIL indemnity.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `1-5` | Quadro Gruppo 1/5 — manager, fifth CREA tier (highest) | € 3,748.10 | 2027-07-01 |
-| `1-4` | Quadro Gruppo 1/4 — manager, fourth CREA tier | € 3,748.10 | 2027-07-01 |
-| `1-3` | Quadro Gruppo 1/3 — manager, third CREA tier | € 3,748.10 | 2027-07-01 |
-| `1-2` | Quadro Gruppo 1/2 — manager, second CREA tier | € 3,748.10 | 2027-07-01 |
-| `1-1` | Quadro Gruppo 1/1 — manager, first CREA tier | € 3,748.10 | 2027-07-01 |
-| `2-4` | Gruppo 2/4 — specialist workers, fourth function allowance tier | € 3,394.47 | 2027-07-01 |
-| `2-3` | Gruppo 2/3 — specialist workers, third function allowance tier | € 3,394.47 | 2027-07-01 |
-| `2-2` | Gruppo 2/2 — specialist workers, second function allowance tier | € 3,394.47 | 2027-07-01 |
-| `2-1` | Gruppo 2/1 — specialist workers, first function allowance tier | € 3,394.47 | 2027-07-01 |
-| `3-4` | Gruppo 3/4 — senior workers, fourth function allowance tier | € 3,074.11 | 2027-07-01 |
-| `3-3` | Gruppo 3/3 — senior workers, third function allowance tier | € 3,074.11 | 2027-07-01 |
-| `3-2` | Gruppo 3/2 — senior workers, second function allowance tier | € 3,074.11 | 2027-07-01 |
-| `3-1` | Gruppo 3/1 — senior workers, first function allowance tier | € 3,074.11 | 2027-07-01 |
-| `4-4` | Gruppo 4/4 — skilled workers, fourth function allowance tier | € 2,716.61 | 2027-07-01 |
-| `4-3` | Gruppo 4/3 — skilled workers, third function allowance tier | € 2,716.61 | 2027-07-01 |
-| `4-2` | Gruppo 4/2 — skilled workers, second function allowance tier | € 2,716.61 | 2027-07-01 |
-| `4-1` | Gruppo 4/1 — skilled workers, first function allowance tier | € 2,716.61 | 2027-07-01 |
-| `5-4` | Gruppo 5/4 — standard workers, fourth function allowance tier | € 2,382.32 | 2027-07-01 |
-| `5-3` | Gruppo 5/3 — standard workers, third function allowance tier | € 2,382.32 | 2027-07-01 |
-| `5-2` | Gruppo 5/2 — standard workers, second function allowance tier | € 2,382.32 | 2027-07-01 |
-| `5-1` | Gruppo 5/1 — standard workers, first function allowance tier | € 2,382.32 | 2027-07-01 |
-| `5-0` | Gruppo 5/0 — standard workers, base position (no function allowance) | € 2,382.32 | 2027-07-01 |
-| `6-0` | Gruppo 6/0 — entry-level workers, basic routine operations | € 2,072.49 | 2027-07-01 |
-
-## Seniority increments
-
-**Cadence:** every 24 months
-
-**Maximum:** 0 increments
-
-## Apprenticeship
-
-**livelli_2_3** (type: `percentage`)
-
-Destination levels: `2-1`, `2-2`, `2-3`, `2-4`, `3-1`, `3-2`, `3-3`, `3-4`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 12 | 0.90 | not applicable |
-| 12 | end of track | 0.95 | not applicable |
-
-**livello_4** (type: `percentage`)
-
-Destination levels: `4-1`, `4-2`, `4-3`, `4-4`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 12 | 0.90 | not applicable |
-| 12 | end of track | 0.95 | not applicable |
-
-**livello_5** (type: `percentage`)
-
-Destination levels: `5-0`, `5-1`, `5-2`, `5-3`, `5-4`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 12 | 0.80 | not applicable |
-| 12 | end of track | 0.90 | not applicable |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-### Without monetary impact
-
-!!! note ""
-    APPRENTICESHIP LEVEL 6: percentages not found in any consulted source (previdenza-professionisti.it lists only tracks for levels 2-3, 4, 5). Level 6-0 omitted from apprenticeship tracks.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| https://www.redigo.info/2025/08/06/tabelle-retributive-ccnl-energia-e-petrolio/ | tabella_retributiva | 2025-04-16 | [↗](https://www.redigo.info/2025/08/06/tabelle-retributive-ccnl-energia-e-petrolio/) |
-| https://www.previdenza-professionisti.it/diritto-del-lavoro/ccnl-energia-e-petrolio---scheda.html | altro | 2025-04-16 | [↗](https://www.previdenza-professionisti.it/diritto-del-lavoro/ccnl-energia-e-petrolio---scheda.html) |
-| https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=B254 | tabella_retributiva | 2026-07-01 | [↗](https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=B254) |
-
-??? note "Coverage notes"
-    SALARY MODEL: split. base_salary = paga_base (minimi tabellari) only. fixed_allowances per level include: (1) EDR_IPCA — Elemento Distinto della Retribuzione, group-specific TimeSeries from Jul 2025; (2) CREA — the livello di C.R.E.A. of art. 34, level-specific, every group with a C.R.E.A. step (renewal 2025 p. 36 table); (3) INDENNITA_FUNZIONE_QUADRI — art. 35, group 1 only (190, 200 from Jan 2027). Total paga tabellare = base_salary + CREA (+ the quadri allowance); verified against kitech at Jul 2026 (exact match 23/23 levels). The C.R.E.A. of groups 2-5 was recorded until 2026-11-29 as an 'indennità di funzione', which art. 35 gives only to the quadri.
-    
-    MODELLED TRANCHES: 2025-07-01 (first tranche, new CCNL 2025-2027), 2025-12-01 (second), 2026-01-01 (third), 2026-07-01 (fourth), 2027-07-01 (fifth and final). Jan-Jun 2025 retroactive tranche (ipotesi signed 2025-04-16) not modelled — belongs to the transition period of the previous CCNL.
-    
-    EDR IPCA: introduced 2025-03-01 (pre-modelled). First modelled period from 2025-07-01 at increased amounts: G1=60.71, G2=54.98, G3=49.79, G4=44.00, G5=38.59, G6=33.57. Second period from 2026-01-01: G1=70.37, G2=63.73, G3=57.71, G4=51.00, G5=44.73, G6=38.91. Open-ended (no further increase published). Source: redigo.info.
-    
-    FUNCTION ALLOWANCE GROUP 1 (indennità di funzione quadri): 190 EUR/month for all 14 mensilità, valid 2025-07-01 to 2026-12-31; increases to 200 EUR from 2027-01-01. Source: contratticcnl.it (CCNL 2025-2027). Constant for groups 2-5; absent for group 6.
-    
-    CREA (Compenso per Risultato ed Eccellenza Aziendale): only for group 1 (quadri). Amounts from kitech Jul 2026 back-calculation: 1-1=90.65, 1-2=181.31, 1-3=271.96, 1-4=362.61, 1-5=453.26. Constant throughout the contract (no source indicates time variation).
-    
-    CATEGORY: group 1 levels (1-1 through 1-5) are Quadri under L. 190/1985. Groups 2-6 are impiegati/operai; category omitted as the CCNL does not publish a clean impiegato/operaio split by level.
-    
-    SENIORITY INCREMENTS: abolished from 2016-01-01 by the 2016 CCNL renewal. Amounts accrued up to 2015 are crystallised as a personal supplement. Modelled as maximum_count=0, amount_by_level={}, cadence_months=24 (historical biennial cadence).
-    
-    HOURLY DIVISOR: 174.5 h/month (confirmed from previdenza-professionisti.it and lavoro-economia.it for CCNL B254). The CCNL states EDR is 'omnicomprensivo' with no impact on other contractual institutes. The engine derives no hourly rate for this CCNL (no verified work_rules.time_supplements.hourly_base_provenance: overtime takes the caller's rate); when derived, hourly_base_method=minimo_tabellare leaves the EDR out. All monthly and annual figures are unaffected (review of 2026-10-30)
-    
-    ADDITIONAL MONTHS: 14 (tredicesima December + quattordicesima June). Source: previdenza-professionisti.it.
-    
-    INPS: uses 2026-industria.json (standard industry sector). CNEL code: B254.
-    
-    APPRENTICESHIP: percentage type, 3 tracks (livelli_2_3, livello_4, livello_5). Source: previdenza-professionisti.it (2025-04-16 CCNL). Livelli 2-3 max 24 months (90% for first 12m, 95% thereafter). Livello 4 max 36 months (90% for first 12m, 95% thereafter). Livello 5 max 36 months (80% for first 12m, 90% thereafter). Reference retribution per CCNL Art.: 'il minimo del livello di inquadramento e del relativo CREA'.
-    
-    APPRENTICESHIP REFERENCE BASE: per CCNL, reference is 'minimo tabellare e relativo CREA'. CREA sets apprenticeship_pct_relevant=true in every group; INDENNITA_FUNZIONE_QUADRI and EDR set it false (paid at full value).
-    
-    C.R.E.A. GROUPS 2-5: amounts assumed constant throughout 2025-2027 CCNL. No published text or renewal announcement indicates a change to these amounts. Values from kitech Jul 2026. In the energia-petrolio sector, the C.R.E.A. is a fixed contractual element rarely changed mid-contract; constancy is consistent with historical pattern.
-    
-    CREA CONSTANCY: CREA amounts assumed constant throughout 2025-2027 (no source indicates time variation). Values from kitech Jul 2026. CREA is a fixed contractual element (Compenso per Risultato Aziendale Aggiuntivo) set at contract-level; constancy is standard for this type of element.
-    
-    TERMINATION NOTICE: art. 50 by table group and service, halved on resignation; a dismissal adds the days from the start of the notice to the 15th or the month's end, paid a thirtieth of the month each. The notice may not overlap the ferie (art. 50), which the engine does not move.
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/energia-petrolio-confindustria.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/energia-petrolio-confindustria/example.py"
-```
+| **Codice CNEL** | B254 |
+| **Ultimo rinnovo** | - |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 3 su 69 |
+| **Ultimo controllo** | 23 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 174,5.
+
+| Livello | Dal 1° luglio 2026 | Dal 1° luglio 2027 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---|
+| **1-5** | 3.658,42 € | 3.748,10 € | +89,68 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=1-5&shown=3658.42+from+2026-07-01%3B+3748.10+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **1-4** | 3.658,42 € | 3.748,10 € | +89,68 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=1-4&shown=3658.42+from+2026-07-01%3B+3748.10+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **1-3** | 3.658,42 € | 3.748,10 € | +89,68 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=1-3&shown=3658.42+from+2026-07-01%3B+3748.10+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **1-2** | 3.658,42 € | 3.748,10 € | +89,68 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=1-2&shown=3658.42+from+2026-07-01%3B+3748.10+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **1-1** | 3.658,42 € | 3.748,10 € | +89,68 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=1-1&shown=3658.42+from+2026-07-01%3B+3748.10+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **2-4** | 3.313,25 € | 3.394,47 € | +81,22 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=2-4&shown=3313.25+from+2026-07-01%3B+3394.47+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **2-3** | 3.313,25 € | 3.394,47 € | +81,22 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=2-3&shown=3313.25+from+2026-07-01%3B+3394.47+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **2-2** | 3.313,25 € | 3.394,47 € | +81,22 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=2-2&shown=3313.25+from+2026-07-01%3B+3394.47+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **2-1** | 3.313,25 € | 3.394,47 € | +81,22 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=2-1&shown=3313.25+from+2026-07-01%3B+3394.47+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **3-4** | 3.000,55 € | 3.074,11 € | +73,56 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=3-4&shown=3000.55+from+2026-07-01%3B+3074.11+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **3-3** | 3.000,55 € | 3.074,11 € | +73,56 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=3-3&shown=3000.55+from+2026-07-01%3B+3074.11+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **3-2** | 3.000,55 € | 3.074,11 € | +73,56 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=3-2&shown=3000.55+from+2026-07-01%3B+3074.11+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **3-1** | 3.000,55 € | 3.074,11 € | +73,56 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=3-1&shown=3000.55+from+2026-07-01%3B+3074.11+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **4-4** | 2.651,61 € | 2.716,61 € | +65,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=4-4&shown=2651.61+from+2026-07-01%3B+2716.61+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **4-3** | 2.651,61 € | 2.716,61 € | +65,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=4-3&shown=2651.61+from+2026-07-01%3B+2716.61+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **4-2** | 2.651,61 € | 2.716,61 € | +65,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=4-2&shown=2651.61+from+2026-07-01%3B+2716.61+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **4-1** | 2.651,61 € | 2.716,61 € | +65,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=4-1&shown=2651.61+from+2026-07-01%3B+2716.61+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **5-4** | 2.325,31 € | 2.382,32 € | +57,01 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=5-4&shown=2325.31+from+2026-07-01%3B+2382.32+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **5-3** | 2.325,31 € | 2.382,32 € | +57,01 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=5-3&shown=2325.31+from+2026-07-01%3B+2382.32+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **5-2** | 2.325,31 € | 2.382,32 € | +57,01 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=5-2&shown=2325.31+from+2026-07-01%3B+2382.32+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **5-1** | 2.325,31 € | 2.382,32 € | +57,01 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=5-1&shown=2325.31+from+2026-07-01%3B+2382.32+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **5-0** | 2.325,31 € | 2.382,32 € | +57,01 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=5-0&shown=2325.31+from+2026-07-01%3B+2382.32+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **6-0** | 2.022,90 € | 2.072,49 € | +49,59 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=6-0&shown=2022.90+from+2026-07-01%3B+2072.49+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+
+**Fonte dei minimi:** [CCNL Energia e Petrolio, testo definitivo 2025-2027 (CNEL accordo 239758)](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239758), p. 97.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per i livelli 2-1, 2-2, 2-3, 2-4, 3-1, 3-2, 3-3, 3-4: livelli 2 3"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 90% del livello finale |
+    | 12 | fine | 95% del livello finale |
+
+??? note "Per i livelli 4-1, 4-2, 4-3, 4-4: livello 4"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 90% del livello finale |
+    | 12 | fine | 95% del livello finale |
+
+??? note "Per i livelli 5-0, 5-1, 5-2, 5-3, 5-4: livello 5"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 80% del livello finale |
+    | 12 | fine | 90% del livello finale |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 13 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Elementi retributivi fissi | Art. 12 | non ancora calcolata |
+    | Elementi retributivi fissi | Art. 34, EDR IPCA | calcolata, lettura da confermare |
+    | Elementi retributivi fissi | Art. 35 | calcolata, lettura da confermare |
+    | Elementi retributivi fissi | Art. 40 | non ancora calcolata |
+    | Elementi retributivi fissi | Art. 9 | non ancora calcolata |
+    | Minimo tabellare | Art. 17 | non ancora calcolata |
+    | Minimo tabellare | Art. 3 | calcolata, lettura da confermare |
+    | Minimo tabellare (2 clausole) | Art. 32 | non ancora calcolata |
+    | Minimo tabellare | Art. 33 | calcolata, lettura da confermare |
+    | Minimo tabellare (2 clausole) | Art. 34 | non ancora calcolata |
+    | Minimo tabellare | Art. 34, trattamento economico minimo | calcolata, lettura da confermare |
+
+??? note "Scatti e premi di anzianità: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Art. 43 | non ancora calcolata |
+
+??? note "Inquadramento e apprendistato: 2 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Categoria di inquadramento | Art. 11 | non ancora calcolata |
+    | Categoria di inquadramento | Art. 7 | calcolata, lettura da confermare |
+
+??? note "Tredicesima, quattordicesima e premi: 2 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di risultato | Art. 37 | non ancora calcolata |
+    | Tredicesima | Art. 36 | calcolata, lettura da confermare |
+
+??? note "Orario, straordinari e turni: 22 clausole, 7 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di turno (2 clausole) | Art. 20 bis | non ancora calcolata |
+    | Indennità di turno | Art. 20bis | non ancora calcolata |
+    | Indennità di turno | Art. 24 | non ancora calcolata |
+    | Indennità di turno (2 clausole) | Art. 25 | calcolata, lettura da confermare |
+    | Indennità di turno (4 clausole) | Art. 25 | non ancora calcolata |
+    | Indennità di turno | Art. 26 | non ancora calcolata |
+    | Lavoro notturno (2 clausole) | Art. 28 | calcolata, lettura da confermare |
+    | Reperibilità | Art. 39 | non ancora calcolata |
+    | Straordinario | Art. 19 | calcolata, lettura da confermare |
+    | Straordinario | Art. 20 | non ancora calcolata |
+    | Straordinario | Art. 21 | non ancora calcolata |
+    | Straordinario | Art. 28 | calcolata, lettura da confermare |
+    | Straordinario (2 clausole) | Art. 30 | non ancora calcolata |
+    | Straordinario | Art. 55 | calcolata |
+    | Straordinario | Arts. 28-29 | non ancora calcolata |
+
+??? note "Domeniche e festività: 2 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Art. 28 | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 30 | calcolata, lettura da confermare |
+
+??? note "Ferie, permessi e congedi: 7 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Ferie | Art. 31 | calcolata, lettura da confermare |
+    | Ferie (4 clausole) | Art. 31 | non ancora calcolata |
+    | Permessi retribuiti | Art. 58 | non ancora calcolata |
+    | Permessi retribuiti | Art. 59 | non ancora calcolata |
+
+??? note "Malattia e infortunio: 4 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Art. 45 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 47 | calcolata |
+    | Malattia | Art. 47 | calcolata, lettura da confermare |
+    | Malattia | Art. 47 | non ancora calcolata |
+
+??? note "Maternità, paternità e famiglia: 2 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | Art. 59 | calcolata |
+    | Congedo matrimoniale | Art. 48 | non ancora calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 5 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di trasferimento (4 clausole) | Art. 41 | non ancora calcolata |
+    | Indennità di trasferta | Art. 42 | calcolata, lettura da confermare |
+
+??? note "Part-time e contratti a termine: 2 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Part-time | Art. 4 | calcolata, lettura da confermare |
+    | Part-time | Art. 4 | non ancora calcolata |
+
+??? note "Fondi, previdenza e welfare: 3 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Fondo sanitario | Parte IX | non ancora calcolata |
+    | Fondo sanitario | Parte IX, Linee di finanziamento | non ancora calcolata |
+    | Previdenza complementare | Parte X | non ancora calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Trattenute sindacali | Sezione A j | non ancora calcolata |
+
+??? note "Fine del rapporto e TFR: 3 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Art. 51 | calcolata, lettura da confermare |
+    | Trattamento di fine rapporto | Art. 42-bis | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 52 | non ancora calcolata |
+
+## Per saperne di più
+
+- [Registro tecnico](register/energia-petrolio-confindustria.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

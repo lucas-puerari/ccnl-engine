@@ -1,307 +1,231 @@
 # CCNL Lapidei — Industria (Confindustria Marmomacchine/ANEPLA)
 
-| | |
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 22.667 |
 |---|---|
-| **CNEL code** | `F041` |
-| **Sector** | industria lapidea e delle cave |
-| **Family** | `materiali-estrattive` |
-| **Tax sector** | `industria` |
-| **Last renewal** | 2022-11-24 |
-| **Workers** | 22,667 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 22 of 149 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - Confindustria Marmomacchine
-    - ANEPLA
-    - FENEAL-UIL
-    - FILCA-CISL
-    - FILLEA-CGIL
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
-
-2 documented simplification(s) and 1 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 65 verified / 25 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2022-11-24 |
-| **Last review** | 2026-12-23 |
-| **Latest salary tranche** | 2027-07-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-11-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-07 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-08 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-08 | gpt-6-sol (ai) | confirmed |
-| 2026-11-09 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-29 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-04 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-04 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-10 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-19 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-19 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-
-??? note "Review 2026-11-05: claude-opus-5-5"
-    **Scope:** The seniority increments of the apprentices, Apprendistato professionalizzante (accordo 15 marzo 2006), inquadramento e retribuzione (PDF p. 61), found by a separate research session and checked again on the page.
-
-    - No increment during the apprenticeship: seniority_increments.apprentice_amount 0.
-
-??? note "Review 2026-11-05: claude-opus-5-5"
-    **Scope:** Art. 18 (PDF p. 26) and art. 10 (PDF p. 21) of the 2008 complete text, text layer.
-
-    - Art. 18: a holiday of b), c) or d) on a Sunday or the compensatory rest day pays 1/25 of the monthly pay on top: work_rules.sunday_holidays with divisor 25 and on_rest_day.
-    - Art. 10: the hourly divisor is 174; no general daily divisor of the absences.
-
-??? note "Review 2026-11-07: claude-opus-5-5"
-    **Scope:** Values a primary-text verification found different from the printed tables (text layer).
-
-    - 4 values corrected to the amounts printed on the cited pages (text layer, or the page image for the scanned tables).
-
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** The monthly values of the levels against the primary tables (text layer).
-
-    - 43 values found verbatim on the cited pages and marked verified; 28 left as they were (derived or not on a text page).
-
-??? note "Review 2026-11-08: gpt-6-sol"
-    **Scope:** Monthly values on scanned pages, each read twice from the page image by two independent sessions of another model, the second without being told the expected value.
-
-    - 19 values read identically by both readings and equal to the file.
-
-??? note "Review 2026-11-09: claude-opus-5-5"
-    **Scope:** INPS circular 76/2022 p. 7 CIGO activity rates and apprentices.
-
-    - Stone-working operai owe 3.30% CIGO rather than the general industry share.
-
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Comporto of several illnesses, against the research of a separate model session; quote checked on the source.
-
-    - Added the comporto window of the CCNL; the pay bands across episodes stay under the engine limitation sickness_cumulation_window.
-
-??? note "Review 2026-11-29: claude-opus-5-5"
-    **Scope:** Arts. 77, 88 and 94 of the testo completo of 17 May 2008; renewals 2022 and 2025-2028 and the accordo interconfederale of 27 October 1946 checked.
-
-    - Art. 94: impiegati, a fraction over 15 days counts whole; recorded as accrual_rule_by_category[impiegato].
-    - Art. 77: operai, no fraction rule; declared residual accrual_fraction_silent.
-
-??? note "Review 2026-12-04: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: hourly_base, bands[0:night], bands[1:night_shift], bands[2:holiday], bands[4:rest_day], bands[5:holiday_compensatory_rest].
-    - Left out: travel: kind share applied by hand.
-    - Sunday band left out: art. 17 counts as festivo the Sunday or the compensatory rest day, and pays the festivo with compensatory rest at 12%; a Sunday worked by a worker whose rest falls on another day is not priced at 50% without a reading of the parties.
-    - hours_paid_apart set from art. 17 ('retribuzione oraria di fatto maggiorata'): night, night shift and festivo with compensatory rest only the maggiorazione; festività and rest day paid apart.
-
-??? note "Review 2026-12-04: claude-opus-5-5"
-    **Scope:** Sickness pay across episodes (artt. 72, 84, 95): quotes located in the 2008 full text by sha256 and page.
-
-    - The file paid 100% for 180 days of each episode and the comporto alone; arts. 72, 84 and 95 cap the pay at 180 + 180 days over 18 months with a 5-month restart.
-    - Comporto kept: [{'seniority_months_from': 0, 'window_months': 30, 'comporto_days': 426}].
-
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: accrual_fraction_silent.
-
-    - A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule).
-
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: hourly_base, bands[3:sunday].
-    - Left out: bands[0:night]: the bundle already has a night band; bands[1:night_shift]: the bundle already has a night_shift band; bands[2:holiday]: the bundle already has a holiday band; bands[4:rest_day]: the bundle already has a rest_day band; bands[5:holiday_compensatory_rest]: the bundle already has a holiday_compensatory_rest band; travel: kind share applied by hand.
-
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** The trasferta diaria against the signed text.
-
-    - The file had no travel allowance.
-
-??? note "Review 2026-12-07: claude-opus-5-5"
-    **Scope:** Artt. 10, 12, 18, 77, 88, 94 of the CCNL 2008 and the apprenticeship of the renewal of 3 May 2013 (page images), against the verbale of 24 November 2022 and the renewal 2025-2028.
-
-    - The apprenticeship is the under-classification of 2013 (18 months to D one level below; 36 months to C-AS two levels, one, then the destination for the last six months), not a 1.00 percentage; the apprentice net cap and the increments at the entry level.
-    - A day of absence is 8 hours at the hourly quota of 174, not 1/26.
-    - The tredicesima (artt. 77, 88, 94) is the only additional month.
-
-??? note "Review 2026-12-10: claude-opus-5-5"
-    **Scope:** Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed.
-
-    - Coverage note 11 called the cap across episodes unmodelled (limitation sickness_pay_cap_across_episodes), resolved on 2026-12-04 with SicknessCumulation.
-
-??? note "Review 2026-12-19: claude-opus-5-5"
-    **Scope:** The overtime maggiorazioni against art. 17 of the signed 2008 text (p. 26) and the renewals of 2013, 2022 and 2025, which do not amend it.
-
-    - The overtime bands held 35%, 50%, 60% and 70% from an unverified payroll-consultant page. Art. 17 c. 8: overtime 30%, holiday overtime 50%, night overtime 50%, and the rates are not cumulative. The bands now hold 30%, 50%, 50% and 50%. The 40% of overtime on the sixth day (n. 2) is not modelled. The 2016 and 2019 renewals were not read; secondary consolidated texts print the same 30/40/50/50.
-
-??? note "Review 2026-12-19: claude-opus-5-5"
-    **Scope:** The ferie of the impiegati, art. 93 of the signed 2008 text (p. 56).
-
-    - Every worker had 20 days. Art. 93 grants the impiegati four weeks up to 5 years of service, four weeks and 1 day to 15, four weeks and 4 days to 18, five weeks beyond. The impiegati and quadri now take 20, 21, 24 and 25 days. The intermedi tiers of art. 83 are not modelled: the engine has no intermedio category.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** The holidays paid on a Sunday or on the weekly rest day: Art. 18 - Giorni festivi, PDF p. 26.
-
-    - Art. 18 pays a 25th for 'una delle festività indicate alle lettere b), c) e d)' on a Sunday or on the compensatory rest day; letter d) is the S. Patrono.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.
-
-    - The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.
-    - The signed scan prints no date. The union letter closing the consultation, published by ilccnl.it with the consolidated text, says the agreement was signed on 10 July 2025 and completed on 14 July 2025; the same page dates a first accord 10 June 2025. Every one of them is inside the window, so the tax does not change.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** The Sunday of a worker who rests on another day: arts. 17 and 18 (PDF pp. 25-26), page images.
-
-    - The ordinary hours on the Sunday of who rests on another day were paid 50%, the rate of the festive work without a rest: row 7 pays 'Lavoro festivo con riposo compensativo: 12%'.
-    - The overtime of that Sunday was paid as on a weekday, 30%. Art. 17 counts the Sundays among the festive days and its row 3 pays 'lavoro straordinario festivi: 50%', with no lower row for a rest on another day: 50% by the general criterion, 30% declared as the other reading.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `AS` | Livello AS — A Super: lavoratori con responsabilita direttive di alto livello | € 2,562.43 | 2027-07-01 |
-| `A` | Livello A — Lavoratori con elevata autonomia e responsabilita gestionale | € 2,357.34 | 2027-07-01 |
-| `B` | Livello B — Lavoratori altamente specializzati con coordinamento operativo | € 1,921.76 | 2027-07-01 |
-| `CS` | Livello CS — C Super: lavoratori specializzati con responsabilita di processo | € 1,845.14 | 2027-07-01 |
-| `C` | Livello C — Livello di riferimento parametrico (lavoratori con qualifiche tecniche) | € 1,742.64 | 2027-07-01 |
-| `D` | Livello D — Lavoratori specializzati con autonomia operativa | € 1,642.89 | 2027-07-01 |
-| `E` | Livello E — Lavoratori qualificati con mansioni esecutive | € 1,514.52 | 2027-07-01 |
-| `F` | Livello F — Lavoratori addetti a mansioni semplici (+ superminimum collettivo 7.75 EUR) | € 1,290.23 | 2027-07-01 |
-
-## Seniority increments
-
-**Cadence:** every 24 months
-
-**Maximum:** 5 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `F` | € 6.65 |
-| `E` | € 7.69 |
-| `D` | € 8.31 |
-| `C` | € 8.82 |
-| `CS` | € 9.45 |
-| `B` | € 9.80 |
-| `A` | € 11.97 |
-| `AS` | € 13.01 |
-
-## Apprenticeship
-
-**professionalizzante_d** (type: `under_classification`)
-
-Destination levels: `D`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | end of track | not applicable | 1 |
-
-**professionalizzante_c_as** (type: `under_classification`)
-
-Destination levels: `C`, `CS`, `B`, `A`, `AS`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 18 | not applicable | 2 |
-| 18 | 30 | not applicable | 1 |
-| 30 | end of track | not applicable | 0 |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! note "lapidei-industria/sickness_pay_cap_across_episodes · sickness · impact yes · resolved"
-    SICKNESS PAY ACROSS EPISODES (artt. 72, 84, 95, text 2008 pp. 48, 53, 57): 100% for 180 days and 50% for 180 more, within 180 + 180 days over 18 months for several episodes, the count starting again after five months of work; modelled with SicknessCumulation (review of 2026-12-04).
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Resolved: SicknessCumulation with an 18-month pay window and a 152-day restart (review of 2026-12-04).
-
-### Without monetary impact
-
-!!! note ""
-    PRE-31/12/2022 HISTORY: the 2022-2025 CCNL is retroactively valid from 01/04/2022. Values for April 2022 through November 2022 are not modelled (data not retrieved from public sources). Engine history starts at 31/12/2022.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria | altro | 2022-11-24 | [↗](https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria) |
-| https://www.cdltorino.it/ccnl-lapidei-industria-con-ladeguamento-ipca-in-arrivo-nuovi-minimi/ | altro | 2025-07-15 | [↗](https://www.cdltorino.it/ccnl-lapidei-industria-con-ladeguamento-ipca-in-arrivo-nuovi-minimi/) |
-
-??? note "Coverage notes"
-    CCNL 2022-2025 signed 24/11/2022 (valid 01/04/2022-31/03/2025). CCNL 2025-2028 signed 15/07/2025 (valid 01/04/2025-31/03/2028). Signatories: Confindustria Marmomacchine+ANEPLA+FENEAL-UIL+FILCA-CISL+FILLEA-CGIL.
-    
-    SPLIT model: paga base + contingenza frozen Nov 1991 + EDR 10.33 EUR. Paga base changes at each tranche; contingenza and EDR modelled as fixed_allowances.
-    
-    2022-2025 paga base tranches: 31/12/2022 (base), 01/01/2023 (+40 EUR at C), 01/01/2024 (+39 EUR at C), 01/01/2025 (+44 EUR at C). Confirmed from consulenza.it per-level tables.
-    
-    2025-2028 totals confirmed from cdltorino.it: 01/07/2025, 01/07/2026, 01/07/2027 (+80 EUR per tranche at C reference). Paga base derived by subtracting frozen contingenza and EDR from confirmed totals.
-    
-    LEVEL F superminimum: +7.75 EUR/month collective superminimum treated as paga base for contractual purposes. Added to paga base values in this file.
-    
-    ADDITIONAL MONTHS: 13 (tredicesima only).
-    
-    SENIORITY: 5 biennali (24-month) scatti. Per-level EUR amounts: F=6.65, E=7.69, D=8.31, C=8.82, CS=9.45, B=9.80, A=11.97, AS=13.01. Confirmed from ilccnl.it.
-    
-    APPRENTICE SENIORITY (renewal of 3 May 2013, PDF pp. 34-35): the struck rule of 2006 paid the apprentice 'esclusi gli scatti di anzianità'; the 2013 text pays 'quello previsto dal vigente CCNL per il livello di ingresso' and drops the exclusion: the apprentice accrues the increments at the amounts of the level he is classified at (seniority_increments.apprentice_level_amount; maintainer decision of 2026-12-07, general criterion: worker-favourable reading). 'Al lavoratore che venga mantenuto in servizio, il periodo di apprendistato verrà computato nell'anzianità di servizio'.
-    
-    COMPORTO OF SEVERAL ILLNESSES (Artt. 72, 84, 95 - Malattia, PDF p. 10-12, https://www.filleacgil.net/images/cannata/LAPIDEI/CcnlLapideiIndustria_novembre2022.pdf, sha256 424d40daa56eb0a83a2fccac72d31a82afa3bf5bc2285d8edc57ccf3e0b9716f): 'In caso di più eventi morbosi, il periodo massimo di conservazione del posto viene fissato in complessivi 14 mesi e si intende riferito a un arco temporale pari a 30 mesi immediatamente precedenti l'evento.' Modelled as sickness_rules.comporto_windows: 426 days within 30 months before the day. The pay bands count within a cap across episodes (180 + 180 days in 18 months, reset after five months of work), modelled with SicknessCumulation (note SICKNESS PAY ACROSS EPISODES).
-    
-    DIVISORS (CCNL 2008, https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf, sha256 6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67): hourly 174 (art. 10 c. 1, p. 21). The 1/25 is the quota of a holiday on a Sunday or the compensatory rest day (art. 18, p. 26), in work_rules.sunday_holidays. The CCNL states no general daily divisor of the absences: a day is its 8 hours ('40 ore settimanali', 'normalmente distribuito su cinque giornate', art. 12, p. 21) at the hourly quota (work_rules.absence_rules by_hourly).
-    
-    APPRENTICESHIP (renewal of 3 May 2013, https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL-LAPIDEI-INDUSTRIA_2013_ACCORDO_DI_RINNOVO.pdf, sha256 c40652381e4aaeec05f96bccb01f76b8667d55ed4dca7da0dc5ec95d3e06dcb1, PDF pp. 33-35, scanned and read on the page images): 'La durata dell'apprendistato è pari a: 18 mesi per il conseguimento di qualifiche inquadrate al livello D; 36 mesi per il conseguimento di qualifiche inquadrate nei livelli superiori.' Entry one level below D, two below C to AS; 'punto b) del comma precedente: nella prima metà del periodo di apprendistato quello previsto dal vigente CCNL per il livello di ingresso; nella seconda metà, quello previsto per il livello inferiore rispetto a quello di destinazione a esclusione degli ultimi sei mesi in cui la retribuzione sarà quella della categoria di uscita.' (work.apprenticeship, two under-classification tracks). The renewal struck the rule of 15 March 2006 (two levels below for the first half, one for the second, 'esclusi gli scatti di anzianità'). The percentage table of an 'art. 3d' of 2022 is in neither the verbale of 24 November 2022 (19 pages) nor the renewal 2025-2028 (12 pages): the 2013 rule is the last signed one. 'Nel caso di erogazione del premio di risultato [...] il 90%': a company premium, which the caller states. The net cap of the same page is parameters.apprentice_net_cap.
-    
-    Fraction of a month of the extra-month ratei: art. 77 (PDF p. 50) of the operai gives 'tanti dodicesimi [...] per quanti sono i mesi di servizio prestati' without saying when a fraction of a month counts, and the accordo interconfederale of 27 October 1946 it descends from (art. 17) is silent too; the intermedi have a clause (art. 88, more than 15 days) but the engine has no intermedio category. For the operai, the intermedi and an undeclared category the engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable. A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule).
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/lapidei-industria.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/lapidei-industria.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/lapidei-industria/example.py"
-```
+| **Codice CNEL** | F041 |
+| **Ultimo rinnovo** | - |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 22 su 149 |
+| **Ultimo controllo** | 23 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 174.
+
+| Livello | Dal 1° luglio 2026 | Dal 1° luglio 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
+|---|---:|---:|---:|---:|---|
+| **AS** | 2.444,78 € | 2.562,43 € | +117,65 € | 541,68 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=AS&shown=2444.78+from+2026-07-01%3B+2562.43+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **A** | 2.249,10 € | 2.357,34 € | +108,24 € | 538,51 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=A&shown=2249.10+from+2026-07-01%3B+2357.34+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **B** | 1.833,52 € | 1.921,76 € | +88,24 € | 531,81 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=B&shown=1833.52+from+2026-07-01%3B+1921.76+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **CS** | 1.760,43 € | 1.845,14 € | +84,71 € | 530,46 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=CS&shown=1760.43+from+2026-07-01%3B+1845.14+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **C** | 1.662,64 € | 1.742,64 € | +80,00 € | 528,70 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=C&shown=1662.64+from+2026-07-01%3B+1742.64+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **D** | 1.567,60 € | 1.642,89 € | +75,29 € | 527,09 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=D&shown=1567.60+from+2026-07-01%3B+1642.89+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **E** | 1.445,11 € | 1.514,52 € | +69,41 € | 525,14 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=E&shown=1445.11+from+2026-07-01%3B+1514.52+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **F** | 1.231,41 € | 1.290,23 € | +58,82 € | 522,71 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=F&shown=1231.41+from+2026-07-01%3B+1290.23+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+
+La paga base del mese è il minimo più contingenza ed EDR.
+
+**Fonte dei minimi:** [lapidei-industria: renew2025.pdf](https://www.fenealuil.it/wp-content/uploads/2025/07/Rinnovo-CCNL-Lapidei-Industria-2025-2028.pdf), p. 2; [lapidei-industria](https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria).
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Scatti di anzianità
+
+Uno scatto ogni 24 mesi, al massimo 5.
+
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **F** | 6,65 € | 31 dicembre 2022 |
+| **E** | 7,69 € | 31 dicembre 2022 |
+| **D** | 8,31 € | 31 dicembre 2022 |
+| **C** | 8,82 € | 31 dicembre 2022 |
+| **CS** | 9,45 € | 31 dicembre 2022 |
+| **B** | 9,80 € | 31 dicembre 2022 |
+| **A** | 11,97 € | 31 dicembre 2022 |
+| **AS** | 13,01 € | 31 dicembre 2022 |
+
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per il livello D: professionalizzante d"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | un livello sotto |
+
+??? note "Per i livelli C, CS, B, A, AS: professionalizzante c as"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 18 | 2 livelli sotto |
+    | 18 | 30 | un livello sotto |
+    | 30 | fine | come il livello finale |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 21 clausole, 14 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Elementi retributivi fissi | Art. 8 | calcolata, lettura da confermare |
+    | Elementi retributivi fissi | Art. 9 | calcolata |
+    | Elemento perequativo | EGR | non ancora calcolata |
+    | Elemento perequativo | Procedura di rinnovo del CCNL | non ancora calcolata |
+    | Interessi per ritardo della paga | Art. 11 | non ancora calcolata |
+    | Minimo tabellare (5 clausole) | Apprendistato | calcolata |
+    | Minimo tabellare | Art. 10 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 5 | calcolata |
+    | Minimo tabellare | Art. 5 nota a verbale | non ancora calcolata |
+    | Minimo tabellare | Art. 60 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 61 | non ancora calcolata |
+    | Minimo tabellare (3 clausole) | Art. 8 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 81 | non ancora calcolata |
+    | Minimo tabellare | Minimi tabellari | calcolata, lettura da confermare |
+    | Retribuzione a cottimo | Art. 66 | non ancora calcolata |
+
+??? note "Scatti e premi di anzianità: 2 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Art. 22 | calcolata |
+    | Scatti di anzianità | Art. 22 | calcolata, lettura da confermare |
+
+??? note "Inquadramento e apprendistato: 7 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Categoria di inquadramento | Apprendistato | calcolata, lettura da confermare |
+    | Categoria di inquadramento (2 clausole) | Apprendistato | non ancora calcolata |
+    | Categoria di inquadramento (2 clausole) | Art. 5 | non ancora calcolata |
+    | Categoria di inquadramento | Art. 7 | non ancora calcolata |
+    | Categoria di inquadramento | Art. 91 | non ancora calcolata |
+
+??? note "Tredicesima, quattordicesima e premi: 8 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di risultato | Allegato 1 / Art. 24 | non ancora calcolata |
+    | Premio di risultato | Apprendistato | non ancora calcolata |
+    | Premio di risultato | Art. 14 | non ancora calcolata |
+    | Premio di risultato | Art. 15 | non ancora calcolata |
+    | Premio di risultato | Art. 24 | non ancora calcolata |
+    | Tredicesima | Art. 77 | calcolata, lettura da confermare |
+    | Tredicesima | Art. 88 | calcolata, lettura da confermare |
+    | Tredicesima | Art. 94 | calcolata, lettura da confermare |
+
+??? note "Orario, straordinari e turni: 12 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro discontinuo (3 clausole) | Art. 59 | non ancora calcolata |
+    | Lavoro notturno (2 clausole) | Art. 17 | calcolata, lettura da confermare |
+    | Lavoro notturno | Art. 17 | non ancora calcolata |
+    | Retribuzione per interruzione del lavoro | Art. 62 | non ancora calcolata |
+    | Retribuzione per interruzione del lavoro | Art. 82 | non ancora calcolata |
+    | Straordinario (2 clausole) | Art. 17 | calcolata |
+    | Straordinario | Art. 17 | non ancora calcolata |
+    | Straordinario | Art. 17 rows 3 and 7, PDF pp. 25-26 | calcolata |
+
+??? note "Domeniche e festività: 4 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività (2 clausole) | Art. 17 | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 18 | calcolata |
+    | Lavoro domenicale | Art. 17 row 7, PDF p. 26 | calcolata |
+
+??? note "Ferie, permessi e congedi: 33 clausole, 6 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Ferie | Art. 76 | calcolata |
+    | Ferie | Art. 83 | calcolata, lettura da confermare |
+    | Ferie (2 clausole) | Art. 83 | non ancora calcolata |
+    | Ferie (4 clausole) | Art. 93 | calcolata |
+    | Permessi retribuiti | Apprendistato | non ancora calcolata |
+    | Permessi retribuiti | Apprendistato, formazione | non ancora calcolata |
+    | Permessi retribuiti (5 clausole) | Art. 12 | non ancora calcolata |
+    | Permessi retribuiti (5 clausole) | Art. 20 A | non ancora calcolata |
+    | Permessi retribuiti | Art. 20 A | non cambia la busta paga |
+    | Permessi retribuiti | Art. 20 E | non ancora calcolata |
+    | Permessi retribuiti (4 clausole) | Art. 49 | non ancora calcolata |
+    | Permessi sindacali retribuiti (3 clausole) | Art. 27 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 50 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 51 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 52 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 53 | non ancora calcolata |
+
+??? note "Malattia e infortunio: 13 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Apprendistato | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 73 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 74 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 85 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 96 | non ancora calcolata |
+    | Malattia | Apprendistato | calcolata, lettura da confermare |
+    | Malattia | Art. 72 | calcolata, lettura da confermare |
+    | Malattia (2 clausole) | Art. 72 | non ancora calcolata |
+    | Malattia | Art. 84 | calcolata, lettura da confermare |
+    | Malattia | Art. 84 | non ancora calcolata |
+    | Malattia | Art. 95 | calcolata, lettura da confermare |
+    | Malattia | Art. 95 | non ancora calcolata |
+
+??? note "Maternità, paternità e famiglia: 3 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | Art. 4 | non ancora calcolata |
+    | Congedo matrimoniale (2 clausole) | Art. 32 | non ancora calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 11 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di cassa | Art. 92 | non ancora calcolata |
+    | Indennità di cava | Art. 67 | non ancora calcolata |
+    | Indennità di disagio (2 clausole) | Art. 25 | non ancora calcolata |
+    | Indennità di trasferimento (3 clausole) | Art. 38 | non ancora calcolata |
+    | Indennità di trasferta | Art. 39 | calcolata, lettura da confermare |
+    | Indennità di trasferta | Art. 39 | non ancora calcolata |
+    | Indennità per attrezzi propri | Art. 68 | non ancora calcolata |
+    | Indumenti da lavoro | Art. 28 | non ancora calcolata |
+
+??? note "Part-time e contratti a termine: 2 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Part-time (2 clausole) | Art. 13 | calcolata, lettura da confermare |
+
+??? note "Fondi, previdenza e welfare: 14 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Credito welfare (3 clausole) | Nota a verbale | non ancora calcolata |
+    | Fondo pensione (4 clausole) | Art. 24 ter A | non ancora calcolata |
+    | Fondo pensione | Art. 24 ter A | non cambia la busta paga |
+    | Fondo pensione | Fondo Arco | non cambia la busta paga |
+    | Fondo pensione (2 clausole) | Previdenza complementare | non ancora calcolata |
+    | Fondo sanitario (2 clausole) | Art. 24 ter B | non ancora calcolata |
+    | Fondo sanitario | Art. 24 ter B | non cambia la busta paga |
+
+??? note "Trattenute, sindacato e sanzioni: 2 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Trattenuta disciplinare | Art. 35 | non ancora calcolata |
+    | Trattenute sindacali | Art. 56 | non ancora calcolata |
+
+??? note "Fine del rapporto e TFR: 17 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Apprendistato | non ancora calcolata |
+    | Preavviso | Art. 2 | non ancora calcolata |
+    | Preavviso | Art. 37 | non ancora calcolata |
+    | Preavviso | Art. 62 | non ancora calcolata |
+    | Preavviso | Art. 72 | non ancora calcolata |
+    | Preavviso | Art. 78 | non ancora calcolata |
+    | Preavviso | Art. 84 | non ancora calcolata |
+    | Preavviso (3 clausole) | Art. 89 | non ancora calcolata |
+    | Preavviso | Art. 95 | non ancora calcolata |
+    | Preavviso (3 clausole) | Art. 98 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 79 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 90 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 99 | non ancora calcolata |
+
+## Per saperne di più
+
+- [Registro tecnico](register/lapidei-industria.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

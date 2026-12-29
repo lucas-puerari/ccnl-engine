@@ -138,12 +138,8 @@ and the schema gate reject it when:
 `derived` means, a value read from a cited location without a recorded
 check. A record that fails is `assumed`, keeping its location, quote and
 transformation, and its note says why.
-`scripts/provenance/demote.py` applies the rule to the whole bundle
-(every provenance record of every data file, payable or not, and the
-`source_status` of the substitute-tax regimes) and rehashes the files it
-changes; it only lowers labels. A record raised back to `derived` after
-its source is located must drop that note, which the gate reads as an
-estimate.
+A record raised back to `derived` after its source is located must drop that
+note, which the gate reads as an estimate.
 Nothing becomes `verified` without a named reviewer and a date. The
 reviewer is a person, named by role (`maintainer`), or an AI model, named by
 its identifier (e.g. `claude-opus-5-5`) in `verified_by`. In a CCNL file the

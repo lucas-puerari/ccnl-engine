@@ -1,271 +1,333 @@
 # CCNL Tessile-Abbigliamento-Moda PMI (Uniontessile-Confapi)
 
-| | |
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 53.767 |
 |---|---|
-| **CNEL code** | `D018` |
-| **Sector** | tessile abbigliamento moda PMI |
-| **Family** | `tessile-moda` |
-| **Tax sector** | `industria` |
-| **Last renewal** | 2025-02-18 |
-| **Workers** | 53,767 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 18 of 186 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - Uniontessile-Confapi
-    - Filctem-CGIL
-    - Femca-CISL
-    - Uiltec-UIL
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
-
-2 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🧑 Manual | How the values were read from the sources |
-| **Rule provenance** | 62 verified / 0 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2025-02-18 |
-| **Last review** | 2026-12-23 |
-| **Latest salary tranche** | 2027-01-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-09-17 | maintainer (human) | flagged |
-| 2026-10-17 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-07 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-07 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-08 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-10 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-29 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-11 | claude-opus-5-5 (ai) | confirmed |
-| 2026-12-11 | claude-opus-5-5 (ai) | confirmed |
-| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-
-??? note "Review 2026-09-17: maintainer"
-    **Scope:** Whole file. The values checked were not recorded.
-
-    - The review recorded no list of the documents it read.
-    - Confidence set to needs_review: values to re-check.
-
-??? note "Review 2026-10-17: claude-opus-5-5"
-    **Scope:** The minimi of the ten levels of the settore tessili e abbigliamento against the signed renewal of 18 February 2025.
-
-    - Settore tessili e abbigliamento (PDF p. 21 of the signed scan, checked on the page image): the 38 minimi of the file, from the minimi of 1/02/2022 to 1/01/2027, match and move from assumed to verified. Level 1 is a flat 1.558,00 from 2025 with no increment printed. The errata of 21/2/2025 (pp. 24-25) does not touch this table.
-    - The ruleset names this source, published by FILCTEM-CGIL, a signatory: source_type contracting_party instead of estimated.
-
-??? note "Review 2026-11-07: claude-opus-5-5"
-    **Scope:** Art. 46 calzature table of the renewal 2024-2027 (p. 21, page image).
-
-    - The calzature employers pay their own minimi (level 8 2,431.61 from 2025, not the tessile 2,421.56).
-
-??? note "Review 2026-11-07: claude-opus-5-5"
-    **Scope:** The giocattoli table of art. 46 (p. 22) and the occhiali and pelli e cuoio replacement tables of the verbale of 21 February 2025 (pp. 24-25), page images.
-
-    - Giocattoli (p. 22), occhiali (p. 24) and pelli e cuoio (p. 25): the 88 minimi, from the minimi of 1/02/2022 to 1/01/2027, read on the page images and added as the base_salary_by_subsector of levels 1-7 and the new sub-sector level 4s.
-    - The verbale moves the last occhiali tranche to 1/01/2027 (p. 22 printed 1/02/2027) and corrects the pelli e cuoio level 6; pelli e cuoio level 1 is printed 1.557,00 in 2025 and 1.558,00 from 2026, kept as printed.
-
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** Art. 12 bis and 12 ter of the renewal of 24 January 2020 (CNEL deposito 118136, PDF p. 12), the renewal of 18 February 2025 (deposito 216349) for amendments.
-
-    - Art. 12 bis: 240 EUR a year from 2017, with the June pay from 2021, to the worker in service on 1 January without company bargaining or individual treatment; twelfths of the year before, part-time proportional, all-inclusive including the TFR.
-    - The text is silent on a termination before June: limitation egr_termination_before_june.
-    - Art. 12 ter (110 EUR, firms without art. 12 C) left as limitation art_12_ter_element.
-    - The renewal of 18 February 2025 does not amend art. 12, 12 bis or 12 ter.
-    - An independent reading confirmed amount, months, part-time, exclusion and the termination limitation, and found that the text tests the company bargaining in the present ('aziende prive'), not in the year before: the element is closed by bargaining in force in the year of payment.
-
-??? note "Review 2026-11-10: claude-opus-5-5"
-    **Scope:** Art. 12 ter, CNEL deposito 118136, PDF page 12
-
-    - Art. 12 ter pays EUR 110 with June pay from 2020, for the payment year's service in twelfths, to workers in service in June; part-time is proportional. A smaller company payment requires an unmodelled top-up.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent).
-
-    - Applied: work_rules.sunday_holidays.
-
-??? note "Review 2026-11-29: claude-opus-5-5"
-    **Scope:** The tredicesima articles of operai, intermedi, impiegati and quadri (PDF pp. 117, 122-123, 127) of the testo coordinato of 7 October 2013, OCR; renewals 2020 and 2025 checked.
-
-    - Operai art. 13, intermedi art. 4, impiegati art. 5: a fraction of at least two weeks counts whole; recorded as accrual_rule.
-
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** Overtime, night, holiday, Sunday, rest-day and shift supplements against the signed text.
-
-    - The file had no supplement or overtime band.
-
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** The hourly base of the supplements against arts. 40, 43 and 48 of the signed text (CNEL 101877).
-
-    - The file had no hourly base method: the supplements are on the retribuzione di fatto over 173.
-
-??? note "Review 2026-12-07: claude-opus-5-5"
-    **Scope:** Art. 50 seniority of every sub-sector, art. 40 overtime, art. 11 quadri, art. 13 tredicesima, Fondapi, arts. 12 bis and 12 ter, the parental leave by the hour and the penne table of the verbale of 21 February 2025, read on the cited PDFs by sha256.
-
-    - The overtime bands were coded TEX_OT_*: the engine reads only OT_* codes, so no overtime event was priced. Renamed OT_TEX_*.
-    - The weekly overtime tier read 5 hours and a 10% delta: the threshold counts the hours of the week, 45, and the tier pays 45% in place of 35%.
-    - Seniority re-sourced on art. 50 (tessile at four decimals) with its own tables for calzature, pelli e cuoio, occhiali, penne and giocattoli, level 4S included; matured amounts kept on promotion.
-    - Added the penne, spazzole e pennarelli table of the verbale of 21 February 2025.
-    - Quadri allowance, tredicesima and Fondapi rates re-sourced on the signed texts; EGR settled at a termination before June; parental leave by the hour regulated by the 2020 accordo.
-    - Absences deducted at the monthly pay over the working hours of the month (art. 48); trasferta: no daily allowance (art. 52).
-
-??? note "Review 2026-12-11: claude-opus-5-5"
-    **Scope:** Art. 58 of the 2025 renewal, PDF p. 7.
-
-    - Read with pdftotext: one more day of compulsory paternity leave paid by the employer from 1 March 2025.
-
-??? note "Review 2026-12-11: claude-opus-5-5"
-    **Scope:** Art. 64 and art. 14 Parte Operai (2013 coordinated text, CNEL 101877) and art. 63 of the 2025 renewal, OCR.
-
-    - Operai pay 50/100/50 by day; comporto 13 months over 30 by sector, 15 for documented serious illness; hospital stays out of the count in footwear, pens, eyewear and toys.
-
-??? note "Review 2026-12-22: claude-opus-5-6"
-    **Scope:** Arts. 16 (operai), 8 (intermedi), 12 (impiegati and quadri), 30 (fixed term) and the sickness article of the renewal of 18 February 2025 (PDF pp. 5, 9, 15-17, 19-20, page images), with arts. 16-17 (p. 119) and 50 (pp. 75-83) of the CCNL of 7 October 2013 on the page images and art. 57 (p. 85) by OCR.
-
-    - The earlier note found no clause in the documents of the bundle: the renewal of 2025 is a scan without a text layer and prints the three articles again.
-    - The renewal adds one month to a resignation after a certified training paid by the company, for the operai of levels 3 to 5 only and for all the intermedi, impiegati and quadri.
-    - Levels 2 to 3 bis were closed to the impiegati and levels 4 and 5 to the operai: art. 50 of the text of 2013 (p. 75, page image) puts 'impiegati, operai' at 2 and 3 and 'impiegati, intermedi, operai' at 4 and 5. The level no longer fixes the category there; the caller states it.
-
-??? note "Review 2026-12-22: claude-opus-5-6"
-    **Scope:** Art. 12 impiegati and art. 8 intermedi (PDF pp. 17 and 20, page images): the row of exactly five years of service.
-
-    - The impiegati and quadri with exactly five years took the row 'fino a 5 anni' on either cause, while 'da 5 a 10 anni' names the day too. A dismissal on that day now takes the longer notice; a resignation keeps the shorter. The intermedi and the fixed terms, which only resign, do not change.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Art. 63 of the parte generale and art. 14 operai (PDF pp. 89 and 118, page images), on the daily quota of a sick or injured day.
-
-    - The sick day followed the hours of the month, which no clause gives it: it goes to 1/26, declared.
-    - Art. 63 and art. 14 operai are silent on the quota of a sick, injured, maternity or paternity day, so the reading is ours. The other one is the working hours of the month: at level 4 in 2026 the maternity leave of 10-31 March leaves 1,790.06 instead of 1,783.17, the injury of 4-13 March 1,451.24 instead of 1,500.86, and ten days of paternity at level 1 withhold 708.18 instead of 599.23.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Art. 38 A, settore tessile-abbigliamento-moda (PDF p. 36): the hours of the full-time day, for an absence of less than a day.
-
-    - The hours of the month were not countable without the day: 8 hours by the clause. An absence of hours was refused.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `8` | Livello 8 — quadro | € 2,548.78 | 2027-01-01 |
-| `7` | Livello 7 | € 2,403.51 | 2027-01-01 |
-| `6` | Livello 6 | € 2,257.77 | 2027-01-01 |
-| `5` | Livello 5 | € 2,116.84 | 2027-01-01 |
-| `4s` | Livello 4s (pelli e cuoio, occhiali, giocattoli only) | € 2,074.87 | 2027-01-01 |
-| `4` | Livello 4 | € 2,002.56 | 2027-01-01 |
-| `3bis` | Livello 3 bis | € 1,955.72 | 2027-01-01 |
-| `3` | Livello 3 | € 1,908.92 | 2027-01-01 |
-| `2bis` | Livello 2 bis | € 1,850.15 | 2027-01-01 |
-| `2` | Livello 2 | € 1,796.58 | 2027-01-01 |
-| `1` | Livello 1 — base | € 1,558.00 | 2025-01-01 |
-
-## Seniority increments
-
-**Cadence:** every 24 months
-
-**Maximum:** 4 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `8` | € 12.91 |
-| `7` | € 11.88 |
-| `6` | € 10.33 |
-| `5` | € 9.81 |
-| `4` | € 8.26 |
-| `3` | € 7.75 |
-| `2` | € 7.23 |
-| `1` | € 6.71 |
-| `2bis` | € 7.75 |
-| `3bis` | € 8.26 |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-### Without monetary impact
-
-!!! note ""
-    VV.PP. (Venditori Viaggiatori e Piazzisti) levels excluded; only Jan-2026 data available from primary sources, historical tranches not found.
-
-!!! note ""
-    APPRENTICESHIP: not modelled (set to []). Primary source for post-2024 apprenticeship rules not identified.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| Tabelle retributive CCNL Abbigliamento Moda Tessili PMI Uniontessile Confapi — KITech | tabella_retributiva | — | [↗](https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=501) |
-| CCNL Tessili PMI (Uniontessile - Confapi) — lavoro-economia.it | tabella_retributiva | — | [↗](https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=500) |
-| CCNL Uniontessile Confapi: rinnovo 2025 — farecontrattazione.adapt.it | rivista | — | [↗](https://farecontrattazione.adapt.it/ccnl-uniontessile-confapi-relazioni-industriali-e-sostegno-ai-dipendenti-al-centro-del-rinnovo-2025/) |
-| CCNL tessile PMI Confapi: tabelle retributive 2025-2027 — FISCOeTASSE | tabella_retributiva | — | [↗](https://www.fiscoetasse.com/approfondimenti/16754-ccnl-tessile-abbigliamento-moda-pmi-tabelle-retributive-2025-2027.html) |
-
-??? note "Coverage notes"
-    SUB-SECTORS (Art. 46 of the renewal 2024-2027 signed 18 February 2025, pp. 21-22; verbale of 21 February 2025, pp. 24-25): the calzature, giocattoli, occhiali, pelli e cuoio and penne, spazzole e pennarelli tables are base_salary_by_subsector calzature, giocattoli, occhiali, pelli_cuoio and penne (EmployerProfile.subsector), the occhiali, penne and pelli e cuoio ones from the replacement tables of the verbale; level 4s exists only in the last four. Each sub-sector has its own seniority of art. 50 (seniority_increments_by_subsector, CCNL 2013 PDF pp. 64-68): calzature four biennial increments and a fifth after four years, pelli e cuoio four, occhiali, penne and giocattoli five. A level a sub-sector table does not print (2bis, 3bis and 8; 7 also for occhiali and pelli e cuoio) does not exist in it: the employer classifies the worker at a printed level, and a request with such a level is paid the tessile table and seniority.
-    
-    SALARY MODEL: conglobated (single minimo mensile, no separate contingenza or EDR). Source: lavoro-economia.it explicitly divides monthly by 173 to derive hourly rate, no separate component columns.
-    
-    LEVEL 1: jumps to 1558.00 EUR/month at Jan 2025 (9.006 EUR/h, exceeds 9 EUR/h floor per CCNL art. 33bis). Frozen in Jan 2026 and Jan 2027 — excluded from standard tranche mechanism.
-    
-    LEVEL 8: the quadri (level 8, CCNL 2013 parte impiegati e quadri art. 11, PDF p. 130) take the indennità di funzione of EUR 51.6456, paid at 51.65 (51.64 in the calzature text, 51.65 by maintainer decision of 2026-12-07, general criterion: worker-favourable reading). Its absorption of the company amounts already paid acted when it was introduced; a company amount the worker still receives is an individual element.
-    
-    FONDAPI: the contributions are computed on the contractual minimum of the level; the Fondapi base also counts the EDR, not in the bundle pay.
-    
-    FONDAPI BASE: Fondapi reads its rate on the 'elemento retributivo nazionale' (minimo tabellare + EDR, scheda 'I destinatari e i contributi' 2026, p. 2). The CCNL conglobated minimum, contingenza and EDR confederale into the ERN from 1 January 1996 (CNEL archive, agreement 610: 'il conglobamento sotto la voce "elemento retributivo nazionale" [...] minimo contrattuale, indennità di contingenza, EDR confederale (L.20.000), che pertanto non saranno più presenti in busta paga'), and the renewal of 2025 (art. 46, scanned p. 20) defines the ERN by its tables, which are the base salaries of this file (level 4: 1.962,56 from January 2026, p. 21): the fund base is the base salary, with no EDR to add.
-    
-    LEVEL 4s (pelli e cuoio, occhiali, giocattoli, penne): its seniority is printed by art. 50 of the CCNL 2013 (PDF pp. 66-68): pelli e cuoio EUR 8.65 ('4° livello S (dal 1/9/93)'), occhiali, penne and giocattoli the amount of level 4 ('4° e 4° livello S', '4° S e 4° livello'). Its category is left to Employment.category.
-    
-    Art. 12 bis: the elemento di garanzia retributiva (EUR 240) is owed to the worker in service on 1 January, in twelfths of the year before, and paid with the June pay; a worker who leaves between January and June is paid it with the final settlement (settled_on_termination): maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the text setting no condition of service in June for it, unlike art. 12 ter.
-    
-    Art. 12 ter: the EUR 110 June element from 2020 is paid to the workers in service in June, in twelfths of the payment year and proportional to part-time hours, in a firm without a company agreement implementing art. 12 C (EmployerProfile.second_level_premium false; the employer states true only for an agreement implementing art. 12 C). A company agreement of art. 12 C paying less than EUR 110 owes 'l'integrazione sino a concorrenza dei 110 euro lorde': a rare case of at most EUR 110 a year, the employer states the difference as a BonusEvent of June.
-    
-    TERMINATION NOTICE, special cases not read: the ferie and the marriage leave a notice may not overlap (pp. 16, 17, 20); the dismissal for age limits during a sickness (p. 9), which the sickness does not suspend. Levels 4, 4s, 5 and 6 also hold intermedi: Employment.roles, with intermedio or empty, selects the table; level 6 holds them in calzature and penne only and the role is asked in every sector.
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/tessile-pmi-uniontessile.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/tessile-pmi-uniontessile/example.py"
-```
+| **Codice CNEL** | D018 |
+| **Ultimo rinnovo** | 18 febbraio 2025 |
+| **Scadenza** | 31 marzo 2027 |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 18 su 186 |
+| **Ultimo controllo** | 23 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173.
+
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---|
+| **8** | 2.497,90 € | 2.548,78 € | +50,88 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29&level=8&shown=2497.90+from+2026-01-01%3B+2548.78+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **7** | 2.355,95 € | 2.403,51 € | +47,56 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29&level=7&shown=2355.95+from+2026-01-01%3B+2403.51+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 2.212,66 € | 2.257,77 € | +45,11 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29&level=6&shown=2212.66+from+2026-01-01%3B+2257.77+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 2.074,40 € | 2.116,84 € | +42,44 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29&level=5&shown=2074.40+from+2026-01-01%3B+2116.84+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **4s** | 2.031,96 € | 2.074,87 € | +42,91 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29&level=4s&shown=2031.96+from+2026-01-01%3B+2074.87+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.962,56 € | 2.002,56 € | +40,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29&level=4&shown=1962.56+from+2026-01-01%3B+2002.56+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **3bis** | 1.916,84 € | 1.955,72 € | +38,88 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29&level=3bis&shown=1916.84+from+2026-01-01%3B+1955.72+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.871,14 € | 1.908,92 € | +37,78 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29&level=3&shown=1871.14+from+2026-01-01%3B+1908.92+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **2bis** | 1.813,93 € | 1.850,15 € | +36,22 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29&level=2bis&shown=1813.93+from+2026-01-01%3B+1850.15+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 1.762,14 € | 1.796,58 € | +34,44 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29&level=2&shown=1762.14+from+2026-01-01%3B+1796.58+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **1** | 1.558,00 € | 1.558,00 € | - | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29&level=1&shown=1558.00+from+2026-01-01%3B+1558.00+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+
+??? note "Minimi del settore: calzature"
+    | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+    |---|---:|---:|---:|---|
+    | **8** | 2.507,94 € | 2.558,83 € | +50,89 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+calzature&level=8&shown=2507.94+from+2026-01-01%3B+2558.83+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **7** | 2.332,33 € | 2.379,89 € | +47,56 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+calzature&level=7&shown=2332.33+from+2026-01-01%3B+2379.89+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **6** | 2.163,08 € | 2.208,19 € | +45,11 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+calzature&level=6&shown=2163.08+from+2026-01-01%3B+2208.19+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **5** | 2.052,24 € | 2.094,68 € | +42,44 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+calzature&level=5&shown=2052.24+from+2026-01-01%3B+2094.68+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **4** | 1.962,82 € | 2.002,82 € | +40,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+calzature&level=4&shown=1962.82+from+2026-01-01%3B+2002.82+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **3bis** | 1.916,84 € | 1.955,72 € | +38,88 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+calzature&level=3bis&shown=1916.84+from+2026-01-01%3B+1955.72+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **3** | 1.871,36 € | 1.909,14 € | +37,78 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+calzature&level=3&shown=1871.36+from+2026-01-01%3B+1909.14+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **2bis** | 1.813,99 € | 1.850,21 € | +36,22 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+calzature&level=2bis&shown=1813.99+from+2026-01-01%3B+1850.21+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **2** | 1.762,32 € | 1.796,77 € | +34,45 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+calzature&level=2&shown=1762.32+from+2026-01-01%3B+1796.77+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **1** | 1.558,00 € | 1.558,00 € | - | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+calzature&level=1&shown=1558.00+from+2026-01-01%3B+1558.00+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+
+??? note "Minimi del settore: giocattoli"
+    | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+    |---|---:|---:|---:|---|
+    | **7** | 2.460,07 € | 2.510,96 € | +50,89 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+giocattoli&level=7&shown=2460.07+from+2026-01-01%3B+2510.96+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **6** | 2.278,23 € | 2.325,78 € | +47,55 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+giocattoli&level=6&shown=2278.23+from+2026-01-01%3B+2325.78+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **5** | 2.164,09 € | 2.209,20 € | +45,11 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+giocattoli&level=5&shown=2164.09+from+2026-01-01%3B+2209.20+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **4s** | 2.042,84 € | 2.085,29 € | +42,45 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+giocattoli&level=4s&shown=2042.84+from+2026-01-01%3B+2085.29+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **4** | 1.981,94 € | 2.021,94 € | +40,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+giocattoli&level=4&shown=1981.94+from+2026-01-01%3B+2021.94+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **3** | 1.891,71 € | 1.929,49 € | +37,78 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+giocattoli&level=3&shown=1891.71+from+2026-01-01%3B+1929.49+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **2** | 1.781,73 € | 1.816,18 € | +34,45 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+giocattoli&level=2&shown=1781.73+from+2026-01-01%3B+1816.18+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **1** | 1.558,00 € | 1.558,00 € | - | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+giocattoli&level=1&shown=1558.00+from+2026-01-01%3B+1558.00+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+
+??? note "Minimi del settore: occhiali"
+    | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+    |---|---:|---:|---:|---|
+    | **6** | 2.440,42 € | 2.490,48 € | +50,06 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+occhiali&level=6&shown=2440.42+from+2026-01-01%3B+2490.48+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **5** | 2.232,19 € | 2.278,67 € | +46,48 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+occhiali&level=5&shown=2232.19+from+2026-01-01%3B+2278.67+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **4s** | 2.066,31 € | 2.109,22 € | +42,91 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+occhiali&level=4s&shown=2066.31+from+2026-01-01%3B+2109.22+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **4** | 1.968,06 € | 2.008,06 € | +40,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+occhiali&level=4&shown=1968.06+from+2026-01-01%3B+2008.06+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **3** | 1.883,65 € | 1.922,31 € | +38,66 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+occhiali&level=3&shown=1883.65+from+2026-01-01%3B+1922.31+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **2** | 1.773,42 € | 1.809,17 € | +35,75 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+occhiali&level=2&shown=1773.42+from+2026-01-01%3B+1809.17+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **1** | 1.558,00 € | 1.558,00 € | - | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+occhiali&level=1&shown=1558.00+from+2026-01-01%3B+1558.00+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+
+??? note "Minimi del settore: pelli cuoio"
+    | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+    |---|---:|---:|---:|---|
+    | **6** | 2.394,19 € | 2.444,25 € | +50,06 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+pelli+cuoio&level=6&shown=2394.19+from+2026-01-01%3B+2444.25+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **5** | 2.177,64 € | 2.224,12 € | +46,48 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+pelli+cuoio&level=5&shown=2177.64+from+2026-01-01%3B+2224.12+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **4s** | 2.031,96 € | 2.074,87 € | +42,91 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+pelli+cuoio&level=4s&shown=2031.96+from+2026-01-01%3B+2074.87+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **4** | 1.963,86 € | 2.003,86 € | +40,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+pelli+cuoio&level=4&shown=1963.86+from+2026-01-01%3B+2003.86+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **3** | 1.887,09 € | 1.925,75 € | +38,66 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+pelli+cuoio&level=3&shown=1887.09+from+2026-01-01%3B+1925.75+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **2** | 1.781,40 € | 1.817,15 € | +35,75 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+pelli+cuoio&level=2&shown=1781.40+from+2026-01-01%3B+1817.15+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **1** | 1.558,00 € | 1.558,00 € | - | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+pelli+cuoio&level=1&shown=1558.00+from+2026-01-01%3B+1558.00+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+
+??? note "Minimi del settore: penne"
+    | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+    |---|---:|---:|---:|---|
+    | **7** | 2.461,97 € | 2.512,86 € | +50,89 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+penne&level=7&shown=2461.97+from+2026-01-01%3B+2512.86+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **6** | 2.260,68 € | 2.308,23 € | +47,55 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+penne&level=6&shown=2260.68+from+2026-01-01%3B+2308.23+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **5** | 2.146,40 € | 2.191,51 € | +45,11 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+penne&level=5&shown=2146.40+from+2026-01-01%3B+2191.51+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **4s** | 2.036,76 € | 2.079,21 € | +42,45 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+penne&level=4s&shown=2036.76+from+2026-01-01%3B+2079.21+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **4** | 1.963,80 € | 2.003,80 € | +40,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+penne&level=4&shown=1963.80+from+2026-01-01%3B+2003.80+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **3** | 1.867,79 € | 1.905,57 € | +37,78 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+penne&level=3&shown=1867.79+from+2026-01-01%3B+1905.57+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **2** | 1.756,17 € | 1.790,62 € | +34,45 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+penne&level=2&shown=1756.17+from+2026-01-01%3B+1790.62+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+    | **1** | 1.558,00 € | 1.558,00 € | - | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+penne&level=1&shown=1558.00+from+2026-01-01%3B+1558.00+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+
+**Fonte dei minimi:** [Rinnovo CCNL tessile abbigliamento PMI Uniontessile Confapi 2024-2027, 18 febbraio 2025 (scansione firmata, copia FILCTEM-CGIL)](https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf), p. 21; [CCNL Tessile abbigliamento moda PMI (Uniontessile Confapi), rinnovo 2024-2027 firmato](https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf), p. 25.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Scatti di anzianità
+
+Uno scatto ogni 24 mesi, al massimo 4.
+
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **8** | 12,91 € | 1° aprile 2024 |
+| **7** | 11,88 € | 1° aprile 2024 |
+| **6** | 10,33 € | 1° aprile 2024 |
+| **5** | 9,81 € | 1° aprile 2024 |
+| **4** | 8,26 € | 1° aprile 2024 |
+| **3** | 7,75 € | 1° aprile 2024 |
+| **2** | 7,23 € | 1° aprile 2024 |
+| **1** | 6,71 € | 1° aprile 2024 |
+| **2bis** | 7,75 € | 1° aprile 2024 |
+| **3bis** | 8,26 € | 1° aprile 2024 |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 47 clausole, 9 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Divisore orario (4 clausole) | Art. 48 | non ancora calcolata |
+    | Elemento perequativo | Art. 12 bis | calcolata |
+    | Elemento perequativo | Art. 12 ter | calcolata |
+    | Interessi per ritardo dello stipendio | Art. 51 | non ancora calcolata |
+    | Minimo tabellare | Art. 1 impiegati | non ancora calcolata |
+    | Minimo tabellare | Art. 1 intermedi | non ancora calcolata |
+    | Minimo tabellare | Art. 1 operai | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 10 operai | non ancora calcolata |
+    | Minimo tabellare | Art. 2 impiegati | non ancora calcolata |
+    | Minimo tabellare | Art. 31 | non ancora calcolata |
+    | Minimo tabellare | Art. 46 | calcolata |
+    | Minimo tabellare (2 clausole) | Art. 46 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 47 | non ancora calcolata |
+    | Minimo tabellare | Art. 55 | non ancora calcolata |
+    | Minimo tabellare | Bottoni classificazioni pp. 226-228 | non ancora calcolata |
+    | Minimo tabellare | Calzature classificazioni pp. 228-235 | non ancora calcolata |
+    | Minimo tabellare | Canapa lino corderia e trecce pp. 164-174 | non ancora calcolata |
+    | Minimo tabellare | Classificazione impiegati e quadri, pp. 137-139 | non ancora calcolata |
+    | Minimo tabellare | Classificazione intermedi, pp. 139-141 | non ancora calcolata |
+    | Minimo tabellare | Confezioni abbigliamento classificazioni pp. 188-198 | non ancora calcolata |
+    | Minimo tabellare | Cotone classificazioni pp. 142-151 | non ancora calcolata |
+    | Minimo tabellare | Feltro classificazioni pp. 159-165 | non ancora calcolata |
+    | Minimo tabellare | Feltro e cappello classificazioni pp. 218-224 | non ancora calcolata |
+    | Minimo tabellare | Giocattoli classificazioni pp. 247-252 | non ancora calcolata |
+    | Minimo tabellare | Interfodere juta amianto e tende pp. 213-217 | non ancora calcolata |
+    | Minimo tabellare | Lana classificazioni pp. 151-160 | non ancora calcolata |
+    | Minimo tabellare | Maglieria calzetteria classificazioni pp. 195-200 | non ancora calcolata |
+    | Minimo tabellare | Nastri tessuti elastici pp. 205-208 | non ancora calcolata |
+    | Minimo tabellare | Occhiali classificazioni pp. 244-247 | non ancora calcolata |
+    | Minimo tabellare | Pelli cuoio classificazioni pp. 235-240 | non ancora calcolata |
+    | Minimo tabellare | Penne spazzole pennelli classificazioni pp. 241-246 | non ancora calcolata |
+    | Minimo tabellare | Serico seta classificazioni pp. 178-190 | non ancora calcolata |
+    | Minimo tabellare | Tessili vari classificazioni pp. 201-208 | non ancora calcolata |
+    | Minimo tabellare | Tessuto non tessuto classificazioni pp. 223-225 | non ancora calcolata |
+    | Minimo tabellare | Tintoria stamperia classificazioni pp. 172-177 | non ancora calcolata |
+    | Minimo tabellare | Tulli ricami e accessori pp. 208-214 | non ancora calcolata |
+    | Minimo tabellare (3 clausole) | Verbale 21 febbraio 2025 | calcolata, lettura da confermare |
+    | Retribuzione a cottimo | Allegato 5 p. 291 | non ancora calcolata |
+    | Retribuzione a cottimo | Art. 8 operai | non ancora calcolata |
+    | Retribuzione a cottimo | Arts. 6-8 operai | non ancora calcolata |
+    | Retribuzione a cottimo | Protocollo 1 parr. 1-5 | non ancora calcolata |
+
+??? note "Scatti e premi di anzianità: 10 clausole, 6 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Allegato 12 pp. 314-315 | non ancora calcolata |
+    | Scatti di anzianità | Allegato 14 pp. 315-316 | non ancora calcolata |
+    | Scatti di anzianità | Allegato 2 p. 289 | non ancora calcolata |
+    | Scatti di anzianità | Allegato 8 pp. 311-312 | non ancora calcolata |
+    | Scatti di anzianità (2 clausole) | Art. 50 | calcolata |
+    | Scatti di anzianità | Art. 50 giocattoli | calcolata |
+    | Scatti di anzianità | Art. 50 occhiali | calcolata |
+    | Scatti di anzianità | Art. 50 pelli e cuoio | calcolata |
+    | Scatti di anzianità | Art. 50 tessile-abbigliamento-moda | calcolata |
+
+??? note "Inquadramento e apprendistato: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Apprendistato | Art. 31 | non ancora calcolata |
+
+??? note "Tredicesima, quattordicesima e premi: 5 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di produzione | Allegato 13 p. 315 | non ancora calcolata |
+    | Tredicesima | Art. 13 operai | calcolata, lettura da confermare |
+    | Tredicesima | Art. 4 intermedi | calcolata, lettura da confermare |
+    | Tredicesima | Art. 45 | non ancora calcolata |
+    | Tredicesima | Art. 5 impiegati | calcolata, lettura da confermare |
+
+??? note "Orario, straordinari e turni: 20 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro a turni | Allegato 10 p. 312 | non ancora calcolata |
+    | Lavoro a turni | Allegato 10 p. 313 | non ancora calcolata |
+    | Lavoro a turni | Art. 42 | calcolata, lettura da confermare |
+    | Lavoro notturno | Art. 43 | calcolata, lettura da confermare |
+    | Lavoro notturno | Protocollo 1 par. 8 | non ancora calcolata |
+    | Orario di lavoro (3 clausole) | Art. 38 | non ancora calcolata |
+    | Orario flessibile (2 clausole) | Art. 39 | non ancora calcolata |
+    | Ore di lavoro retribuite | Cotone operai livello 4 | non ancora calcolata |
+    | Straordinario | Allegato 5 note tabella 2.2 | calcolata, lettura da confermare |
+    | Straordinario (2 clausole) | Art. 40 | calcolata, lettura da confermare |
+    | Straordinario (2 clausole) | Art. 40 | non ancora calcolata |
+    | Straordinario | Art. 41 | non ancora calcolata |
+    | Straordinario (2 clausole) | Art. 44 | non ancora calcolata |
+    | Straordinario | Arts. 4-5 operai | non ancora calcolata |
+
+??? note "Domeniche e festività: 4 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività (2 clausole) | Art. 11 operai | non ancora calcolata |
+    | Domeniche e festività | Art. 2 intermedi | non ancora calcolata |
+    | Domeniche e festività | Art. 3 impiegati e quadri | non ancora calcolata |
+
+??? note "Ferie, permessi e congedi: 30 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Ferie | Art. 12 operai | non ancora calcolata |
+    | Ferie (2 clausole) | Art. 3 intermedi | non ancora calcolata |
+    | Ferie | Art. 4 impiegati | non ancora calcolata |
+    | Ferie | Art. 57 | non ancora calcolata |
+    | Permessi retribuiti | Allegato 10 p. 313 | non ancora calcolata |
+    | Permessi retribuiti | Art. 2 intermedi | non ancora calcolata |
+    | Permessi retribuiti | Art. 3 impiegati | non ancora calcolata |
+    | Permessi retribuiti (5 clausole) | Art. 38 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 38 occhiali | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 38 occhiali 5x8 | non ancora calcolata |
+    | Permessi retribuiti | Art. 38 pelli e cuoio | non ancora calcolata |
+    | Permessi retribuiti (3 clausole) | Art. 38 penne | non ancora calcolata |
+    | Permessi retribuiti | Art. 38 penne 6x6 | non ancora calcolata |
+    | Permessi retribuiti | Art. 38 tessile 6x6 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 59 | non ancora calcolata |
+    | Permessi retribuiti | Art. 67 | non ancora calcolata |
+    | Permessi retribuiti | Art. 68 | non ancora calcolata |
+    | Permessi retribuiti | Protocollo 1 par. 6(a) | non ancora calcolata |
+    | Permessi retribuiti | Protocollo 12 | non ancora calcolata |
+    | Permessi retribuiti per formazione | Protocollo 13 art. 10 | non ancora calcolata |
+
+??? note "Malattia e infortunio: 17 clausole, 7 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Art. 63 | non ancora calcolata |
+    | Malattia | Art. 14 operai | calcolata |
+    | Malattia | Art. 30 | non ancora calcolata |
+    | Malattia | Art. 31 | non ancora calcolata |
+    | Malattia (2 clausole) | Art. 5 intermedi | non ancora calcolata |
+    | Malattia | Art. 63 | calcolata |
+    | Malattia | Art. 64 | calcolata |
+    | Malattia (4 clausole) | Art. 64 | calcolata, lettura da confermare |
+    | Malattia | Art. 64 | non ancora calcolata |
+    | Malattia | Art. 7 impiegati | non ancora calcolata |
+    | Malattia | Protocollo 1 par. 6(b) | non ancora calcolata |
+    | Malattia | Protocollo 8 pp. 274-276 | non ancora calcolata |
+    | Malattia | Protocollo 8 pp. 276-277 | non ancora calcolata |
+
+??? note "Maternità, paternità e famiglia: 9 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | Art. 15 operai | non ancora calcolata |
+    | Congedo di maternità | Art. 6 intermedi | non ancora calcolata |
+    | Congedo di maternità | Art. 6 intermedi nota 2 | non ancora calcolata |
+    | Congedo di maternità | Art. 8 impiegati | non ancora calcolata |
+    | Congedo di maternità | Art. 8 impiegati nota 2 | non ancora calcolata |
+    | Congedo matrimoniale | Art. 62 | non ancora calcolata |
+    | Congedo parentale | Art. 15 operai | non ancora calcolata |
+    | Congedo parentale | Art. 58 | calcolata |
+    | Contributo spese scolastiche figli | Art. 68 | non ancora calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 16 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di cassa | Art. 6 impiegati | non ancora calcolata |
+    | Indennità di mansione | Allegato 5 pp. 291-293 | non ancora calcolata |
+    | Indennità di mansione | Art. 11 impiegati | calcolata, lettura da confermare |
+    | Indennità di mansione | Art. 55 | non ancora calcolata |
+    | Indennità di mansione | Bottoni indennità di mansione | non ancora calcolata |
+    | Indennità di mansione | Calzature declaratorie 8° livello | non ancora calcolata |
+    | Indennità di mansione | Canapa corderia indennità di mansione | non ancora calcolata |
+    | Indennità di mansione | Confezioni indennità di mansione | non ancora calcolata |
+    | Indennità di mansione | Confezioni operaio livello 3 | non ancora calcolata |
+    | Indennità di mansione | Cotone indennità di mansione | non ancora calcolata |
+    | Indennità di mansione | Maglieria indennità di mansione | non ancora calcolata |
+    | Indennità di mansione | Tessuto non tessuto indennità di mansione | non ancora calcolata |
+    | Indennità di trasferta | Art. 52 | non ancora calcolata |
+    | Indennità di trasferta | Arts. 53-55 | non ancora calcolata |
+    | Rimborso spese | Protocollo 1 par. 6(d) | non ancora calcolata |
+    | Vitto e alloggio | Art. 66 | non ancora calcolata |
+
+??? note "Part-time e contratti a termine: 2 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Part-time (2 clausole) | Art. 44 | non ancora calcolata |
+
+??? note "Fondi, previdenza e welfare: 10 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Enti bilaterali (2 clausole) | Art. 13 | non ancora calcolata |
+    | Enti bilaterali | Protocollo 10 | non ancora calcolata |
+    | Enti bilaterali | Protocollo 13 art. 16 | non ancora calcolata |
+    | Fondo pensione | Art. 33 | calcolata |
+    | Fondo pensione | Art. 33bis/Protocollo 5; rinnovo 2025 Art. 33 | calcolata, lettura da confermare |
+    | Fondo pensione | Protocollo 5 contribuzione | non ancora calcolata |
+    | Fondo pensione | Protocollo 5 norme contribuzione | non ancora calcolata |
+    | Fondo pensione | Protocollo 5 verbale 2002 | non ancora calcolata |
+    | Fondo sanitario | Sanità integrativa | non ancora calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 6 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Permessi sindacali retribuiti | Art. 25 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Arts. 20-21 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Protocollo 1 par. 7 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Protocollo 13 art. 3 | non ancora calcolata |
+    | Trattenute per danni aziendali | Art. 58 | non ancora calcolata |
+    | Trattenute sindacali | Art. 28 | non ancora calcolata |
+
+??? note "Fine del rapporto e TFR: 9 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Art. 12 impiegati | calcolata |
+    | Preavviso | Art. 16 operai | calcolata |
+    | Preavviso | Art. 30 | calcolata |
+    | Preavviso | Art. 57 | non ancora calcolata |
+    | Preavviso | Art. 8 intermedi | calcolata |
+    | Trattamento di fine rapporto | Art. 17 operai | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 80 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 9 intermedi | non ancora calcolata |
+    | Trattamento di fine rapporto | Protocollo 1 par. 6(c) | non ancora calcolata |
+
+## Per saperne di più
+
+- [Registro tecnico](register/tessile-pmi-uniontessile.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

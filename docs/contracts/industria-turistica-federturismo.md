@@ -1,447 +1,380 @@
 # CCNL Industria Turistica (Federturismo Confindustria)
 
-| | |
+| Lavoratori | 26.127 |
 |---|---|
-| **CNEL code** | `H05B` |
-| **Sector** | turismo: alberghi, campeggi e villaggi, imprese di viaggi, parchi, porti, stabilimenti balneari, intrattenimento, pubblici esercizi |
-| **Family** | `turismo` |
-| **Tax sector** | `terziario` |
-| **Last renewal** | 2024-12-21 |
-| **Workers** | 26,127 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 🤖 Verified by AI |
-| **Clauses modelled** | 186 of 186 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - Federturismo Confindustria
-    - FILCAMS-CGIL
-    - FISASCAT-CISL
-    - UILTuCS
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
-
-2 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 71 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 🤖 Verified by AI | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2024-12-21 |
-| **Last review** | 2026-12-26 |
-| **Latest salary tranche** | 2027-04-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-10-18 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-06 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-10 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-14 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-13 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-13 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | gpt-6-sol (ai) | confirmed |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | gpt-6-sol (ai) | flagged |
-| 2026-12-24 | gpt-6-sol (ai) | confirmed |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | gpt-6-sol (ai) | confirmed |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | gpt-6-sol (ai) | confirmed |
-| 2026-12-25 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-25 | gpt-6-sol (ai) | flagged |
-| 2026-12-25 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-25 | gpt-6-sol (ai) | flagged |
-| 2026-12-26 | gpt-6-sol (ai) | corrected |
-
-??? note "Review 2026-10-18: claude-opus-5-5"
-    **Scope:** The paga base nazionale conglobata (art. 110) of the nine levels against the Federturismo circular of 16 January 2025 that prints the tables agreed in the renewal of 21 December 2024.
-
-    - Federturismo Confindustria, a signatory, prints in its circular of 16 January 2025 the paga base nazionale conglobata of art. 110 'condivise' by the parties for 01/01/2025, 01/06/2025, 01/05/2026 and 01/04/2027 (PDF pp. 1-2, rows A1-D1 on p. 1, D2 on p. 2): the 36 minimi of the file are checked against the general table, not the separate tables of the imprese di viaggi e turismo e congressi (different tranches) or the aziende alberghiere minori (art. 178).
-    - The file's values were derived parametrically from A1 and D2 (an aggregator); 11 of them differ by one cent from the printed table and are corrected.
-    - The ruleset names this source, published by Federturismo Confindustria, a signatory: source_type contracting_party.
-    - Corrected to the printed table: A2 2025-01-01: 2164.27 -> 2164.26; A2 2027-04-01: 2315.87 -> 2315.88; B1 2025-01-01: 2016.87 -> 2016.88; B1 2027-04-01: 2158.18 -> 2158.17; C1 2025-06-01: 1771.22 -> 1771.21; C1 2027-04-01: 1861.27 -> 1861.28; C3 2025-01-01: 1540.03 -> 1540.02; C3 2025-06-01: 1568.17 -> 1568.16; C3 2027-04-01: 1647.90 -> 1647.91; D1 2025-01-01: 1481.04 -> 1481.05; D1 2027-04-01: 1584.79 -> 1584.80.
-
-??? note "Review 2026-11-06: claude-opus-5-5"
-    **Scope:** Apprentice seniority: artt. 40 and 106 of the testo definitivo of 14 November 2016 (pp. 56, 88).
-
-    - The apprentice's retribuzione is 'quella minima contrattualmente prevista' for his level, apart from the scatti of art. 106: none during the apprenticeship.
-
-??? note "Review 2026-11-10: claude-opus-5-5"
-    **Scope:** Grandfathered seniority prize in Art. 182 and hotel awards in Annex 9 of the cached agreement; current-renewal status remains unconfirmed.
-
-    - Art. 182 (PDF p. 160) preserves rights of workers in service on 31 May 1986. Annex 9 (PDF p. 316) lists one-off hotel milestones and departure fractions after year 10. A continuously employed 2026 worker has passed year 30; accrued rights and settlement require worker-specific facts.
-
-??? note "Review 2026-11-14: claude-opus-5-5"
-    **Scope:** Artt. 40 and 40 bis of the CCNL of 14 November 2016, apprentice classification and pay.
-
-    - Read Artt. 40 and 40 bis in the text PDF (pp. 55-57): classification up to two levels below the destination, chosen by the individual contract, paid at the minimum of that level; destinations B2-D1. Replaced the 100% passthrough over all levels with three named tracks (2, 1, 0 below) and closed apprenticeship_under_classification.
-
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: hourly_base.
-    - Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: quote quote_not_in_file; bands[2:sunday]: quote skipped; bands[3:holiday]: quote quote_not_in_file; bands[4:holiday]: more holiday bands the engine cannot tell apart; none.shift_work: skipped.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Parental leave by the hour (art. 32 c. 1-bis D.Lgs. 151/2001): the clause located in the cited file by sha256.
-
-    - Applied: work_rules.parental_hourly.
-
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Artt. 85, 106, 116-117, 174, 176, 182, 194, 196, 237, 263, 265, 337, 339, the porti catch-all and Allegato 9 of the testo definitivo of 14 November 2016 (text layer) by sha256; the renewal of 21 December 2024 (scanned, OCR) for what it amends.
-
-    - Added the night and holiday supplement bands of each comparto by EmployerProfile.subsector, the Sunday allowance of art. 85 and the trasferta of the imprese di viaggi (art. 196, habitual travel 10% in every case).
-    - Shift work: the CCNL organises shifts and pays no allowance (none_in_ccnl).
-    - additional_months 14 sourced on artt. 116-117; the renewal replaces only their last comma.
-    - Premio di anzianità (art. 182, Allegato 9): still in force for the cohort in service on 31 May 1986; left open for the input of a one-off termination sum.
-
-??? note "Review 2026-12-13: claude-opus-5-5"
-    **Scope:** The notice of arts. 137-140 and 331, proposed by a separate model from the CCNL of 14 November 2016 and checked against it and the renewal of 21 December 2024.
-
-    - Art. 138 (PDF pp. 103-104) read; the 2024 renewal (OCR of all 38 pages) amends no notice term. Encoded: 15 bands over the levels; art. 331 recorded as an outside_input limitation.
-
-??? note "Review 2026-12-13: claude-opus-5-5"
-    **Scope:** Art. 331, the notice of the seasonal businesses.
-
-    - PDF p. 202: fifteen days for the permanent staff of the Aziende Stagionali; encoded as seasonal_bands selected by the employer option seasonal_business, default ordinary.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** The holidays paid on a Sunday or on the weekly rest day: Art. 86 - Festività nazionali ed infrasettimanali; Art. 87 - Festività soppressa; Art. 108 - Determinazione della retribuzione giornaliera, PDF p. 108-109, 121.
-
-    - Art. 86 (PDF pp. 104-105) and art. 108 (PDF p. 117): the list of the festività holds the 'Patrono della Città', and 'a tutto il personale assente nelle giornate di festività, per riposo settimanale' a day of pay is owed: the weekly rest day, whatever day it is, over 26.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** The overtime bands: arts. 175-176 (PDF pp. 158-159), 193 (p. 173), 236-237 (p. 201), 264-265 (p. 225) and 338-339 (pp. 254-255) of the text of 14 November 2016.
-
-    - The four bands cited a table of a secondary site, without an article: arts. 175 and 176 confirm 30% and 60%.
-    - Overtime on a festività was paid 30% by day and 60% at night: 50% and 80%, by maintainer decision of 2026-12-23.
-    - The travel agencies took the general bands: art. 193 gives them 40% on a holiday and 50% at night, which do not add up.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Sickness, work injury and maternity of every section, the holidays in them, the daily pay and the hours of the beaches, read on the definitive text of 14 November 2016 (text layer, PDF pp. 104-106, 117-118, 127-130, 133, 160-162, 180-181, 187, 193, 200, 203-204, 213-214, 232-233, 256-258) and on the renewal of 21 December 2024 (scan, pp. 24-37). The agreement of 25 June 2019 was not found: see the coverage note.
-
-    - The file paid every sickness 100% for 180 days on a commercial site with no page. Arts. 183, 212, 220, 242, 248, 288 and 346 give six treatments, all lower.
-    - The renewal amends the text of 14 November 2016 by name, keeps it in force and does not touch those articles.
-    - Arts. 243, 249 and 289 top the INAIL indemnity up to 100% from the day of the injury: the file had no rule.
-    - The renewal owes 100% of the net pay for five months of maternity: the file had no rule.
-    - Art. 234: the non clerical staff of the beaches works 44 hours, so its hour is over 190.
-
-??? note "Review 2026-12-23: gpt-6-sol"
-    **Scope:** Blind reading by a separate model of the page images alone (text of 14 November 2016, PDF pp. 29-30, 104-106, 117-118, 127-131, 133 and the articles of titles X to XVII on sickness and injury; renewal, pp. 33-34 and 37): the sickness of the eight sections, the holidays in a sickness and in an injury, the injury, the maternity and the hours of the beaches. The model was not given the values of this file; its answers were then checked on the pages.
-
-    - No value moved. The model read 70% on days 4 to 20 for the hotels and the campsites: the page images of pp. 161 and 257 say 'settantacinque per cento'.
-    - It reached alone the whole carenza in the injury of the three special parts, the 0 of the travel and entertainment firms when INPS denies, and the maternity at 100% net for five months.
-    - The readings it left open are declared in the notes with their amounts.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Pay tables of the travel firms, small agencies, small hotels and small campsites, every level and date, and the increments of the travel firms: circular of 16 January 2025 (text layer, and the image of p. 3), renewal of 21 December 2024 (image of p. 37), text of 2016 (PDF pp. 121-122, 159-160, 176-177, 255).
-
-    - The travel firms were paid the general table, whose increases come earlier: at C2 from 15 to 70 EUR a month too much until November 2027.
-    - The small agencies, small hotels and small campsites had no table: they were paid the full one.
-    - The increments of the travel firms differ from the general ones at B1, B2, C2 and D2.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** The sickness of the small travel agencies: arts. 203 and 212 of the CCNL of 14 November 2016, PDF pp. 176 and 180.
-
-    - The code agenzie_viaggio_minori had no sickness of its own and took the rule of the hotels, whose top-up is on the net pay. It is a travel firm: art. 212 tops up the gross. Level C2 operaio, sick from 2 to 31 March 2026, top-up from day 4: 143.86 before, 248.52 now.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** Every article of the text of 14 November 2016 (pp. 35-350, text layer; the tables that are images read by eye), of the renewal of 21 December 2024 (scan, OCR checked on the page images) and of the circulars of 16 and 28 January 2025, against the file.
-
-    - Entertainment firms were paid the general table: art. 246 (p. 211) has its own, 124.97 euro a month higher at C2.
-    - Pubblici esercizi and beaches of the third and fourth category were paid the full table: arts. 240 and 270 lower it by 2.58 to 5.68 euro.
-    - 4 November worked was paid with the holiday rise: art. 87 (p. 105) pays the hours 'senza alcuna maggiorazione'.
-    - 4 October was paid in sickness and in injury: the list of art. 86 (p. 104) is closed and does not hold it.
-    - Every seasonal employer was given the fifteen days of notice of art. 158 and art. 331, which are of the hotels and of the open-air firms.
-    - An apprentice past the 36th month matured no increment: 'a tutto il personale' (art. 114, p. 121) and art. 43 (p. 77) give it to him. It replaces the reading of 2026-11-06.
-    - The function allowance of art. 103 (p. 115) was paid on top of the individual elements that absorb it.
-    - Added: una tantum, extra staff, funds, guarantee element, seasonal supplement, permits, part-time premiums, cash allowance, commissions, service percentage, fixed-term end, gender-violence leave, fines, union dues, board prices.
-    - Permits matured in the absences without pay: art. 71 (p. 98) excludes them, the maternity, paternity and parental leaves apart (renewal, p. 24).
-    - Nothing told that a D2 of the hotels passes to D1 after 24 months (art. 154, p. 151): the run now gives a notice.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** The measure of the paid permits in an absence without pay: art. 71, the two last paragraphs (text of 14 November 2016, PDF p. 98).
-
-    - The absence was measured on the working days of the month, where the article counts a month worked in part in twenty-sixths: one day of April 2026 left 8.254 hours, now 8.333; five days left 6.603, now 7.000. A whole month still matures nothing, a parental leave the whole twelfth.
-    - OPEN: the article does not say how the days of a week of five become twenty-sixths; the file takes one for each day absent, as in Turismo.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** The 13th and the 14th in the periods without pay: Art. 116 c. 3 and art. 117 c. 5 (text of 14 November 2016, PDF pp. 123-124).
-
-    - April 2026 without pay, level C2: 13th and 14th from 1,706.59 to 1,564.37; a strike day to 1,701.12; from the 1st to the 15th to 1,635.48. Before, the caller had to state the suspension, and then a day of February cost three twenty-sixths and one of July none.
-    - Art. 88 (PDF p. 106): the ferie of a month worked in part mature in twenty-sixths. A day that suspends the accrual now takes 1/26 off the rateo, 2.0833 days of 2.1667; before it cost three twenty-sixths in February and nothing in July. The pages do not name the unpaid leave for the ferie: that it suspends them stays for the caller to state.
-
-??? note "Review 2026-12-24: gpt-6-sol"
-    **Scope:** Hotel, arts. 116 and 117 (2016 text, PDF pp. 123-124), on the text of the pages with nine cases, without this file nor its answers.
-
-    - Confirmed: eleven twelfths for a month without pay, in the 13th and in the 14th; 13/26 and 12/26 of April to the 15th and to the 16th; five twenty-sixths for a week, one for a day; for a day of February and one of July the reader prefers two twenty-sixths to the count of the days served; the words decide, not a choice of the parties.
-    - OPEN: art. 117 c. 5 sends the quattordicesima to the second paragraph of art. 116, where the rule on the unpaid periods is the third; the reader finds a reference to the third plausible. The file reads it so.
-    - OPEN: 'per una delle cause previste dal presente contratto': the pages do not say whether an unpaid leave or a strike is one. The file takes every absence without pay.
-    - Ferie: the reader prefers the days served over 26, a day of February 1.9167 and a day of July 2.1667, and gives as its other reading the share of the days of the month, 2.0764 and 2.0864. OPEN: the file takes 1/26 for each day, 2.0833 in every month, as for the permits. The pages do not say whether an unpaid leave suspends the ferie.
-
-??? note "Review 2026-12-24: gpt-6-sol"
-    **Scope:** Blind reading in seven packets of questions on the pay, the time, the absences, the ends, the funds, the apprentices and the special staff, without the data nor our answers, on text pages and printed tables of the CCNL of 2016, of the renewal of 21 December 2024 and of the two circulars of its amounts.
-
-    - 216 monthly amounts compared by a script, nine levels at four dates from January 2026 to December 2027, for hotels, small hotels, travel firms, small agencies, small campsites and the bars of the third and fourth category: none differs.
-    - Confirmed: the increments of every level, in the hotels and in the travel firms, and their new sum after a passage; the una tantum of 225 and 225 and of 100, 110 and 110; the function allowance of 75 and 70 absorbed by the individual pay; the extra staff at 15.30 and 13.95 with four hours at least; the 13th, and the 14th at 70% for the percentualisti.
-    - OPEN: 'mese intero quello con più di 15 giorni di attività lavorativa prestata' is for the reader of days worked. A hire of 14 October 2024 in a hotel has 225.00 in the file and 150.00 for it. The file counts the days in service, the more favourable reading.
-    - OPEN: the table of the night venues stops at April 2013 and the text does not say how to bring it to date. For the reader no figure of today is established. The file adds every increase given since: C2 1,796.56 in March 2026, against 1,708.56 with those of 2024 alone.
-    - OPEN: the beaches of the third and fourth category, by reference to a clause of 1999 that is not in the text. The file takes the sums of art. 270, 3.36 a month at C2.
-    - Confirmed: the notice of every level and the fifteen days of the seasonal hotels, the seasonal supplement of 20%, 15% and 8%, the fines, the seniority award, the relocation of one month and of half a month, the leave for gender violence, the end of a fixed term by either side.
-    - Confirmed: the divisors 26, 172, 190 and 192, the hours of each comparto, the permits of 104, 108, 116 and 128 hours, the holidays without 4 October, 4 November without a rise, Sunday at 10%, overtime at 30% and 60% and 30%, 50% and 60% in the travel firms, night work at 25%, holidays at 20% and 40%, the part time at 30% and 31.5%, the diarie of the travel firms.
-    - Confirmed: EBIT at 0.20% and 0.20% and 0.60% if omitted, FONTUR at 10 and 2 euro, 13 and 2 from 2027, 16 if omitted and 15 at the first enrolment, Qu.A.S., Quadrifor, Marco Polo at 1.65% and 0.55%, the guarantee element of 186, 158, 140 and 112 euro, the union dues of 1%.
-    - Confirmed: the apprentices, up to two levels below, 36 months and 30 at D1, 54 in the travel firms at C2; the sickness of the travel firms, small agencies included, at 100%, 75% and 100% of the gross pay and nothing when INPS refuses the event.
-    - Confirmed: a D2 of the hotels passes to D1 after 24 months without an act of the employer (art. 154): hired on 1 May 2024, 1,539.69 from May 2026. The text says it for the hotels alone.
-    - OPEN: overtime on a holiday. The reader finds no clause that adds the 20% of the holiday to the 30% and 60% and prefers no addition. The file pays 50% and 80%, decision of the maintainer for the tourism agreements: an hour at C2 in March 2026, 9.72, has a rise of 4.86 and not of 2.92.
-    - OPEN: art. 271 denies the contingenza to the staff paid by percentage, art. 285 lists it in the pay of their institutes. The file takes the whole table: a 13th of 1,671.59 at C2, 1,146.95 without the 524.64 of the contingenza.
-    - OPEN: silent for the reader, declared readings of the file: the overtime of parks and entertainment, whether the increment of an apprentice is that of the level he is paid at, the commissions in the ferie and in the overtime of the travel firms, the days of the notice (calendar or working) and the day it starts, the holiday of an absence paid by INPS.
-    - Confirmed: the permits in an absence without pay, in twenty-sixths: five weekdays of April 2026 leave 7 hours of 8.67, a day without pay 8.33, the half month 4.33, the whole month none, the parental leave all of them. The reader calls these readings, since the clause does not say how a day of a week of five is counted.
-    - The annex on the craft figures prints 42 months at C2 and the agreement 48: the engine sets no length, the caller states the programme.
-    - OPEN: a holiday in the compulsory maternity. Art. 86 owes 'una indennità integrativa di quella a carico dell'INPS' and gives no amount. The file reaches a whole day of gross pay: on 2 June 2026, C2, 65.64 less the 53.09 of INPS, 12.55. Without a day of its own nothing is added, as the INPS indemnity of the month passes the net pay; paid on top of the INPS day it would be 65.64.
-    - The maternity was asked twice. On 23 December, one question: what is owed, for how long, on which pay, what for a holiday in it. Answer: 100% of the net daily pay for five months, the INPS indemnity within it, and for a holiday a top-up to a whole day of pay, the reading of the file. On 24 December, one question more: also the 13th, the 14th, the ferie and the seasonal worker. Answer: they accrue whole, the 14th from 1 July 2024; for a holiday the clause gives no amount; for a seasonal worker INPS pays directly and the text does not say that the top-up changes.
-    - The sickness of the eight sections, the injury, the holidays in both, 4 November and the hours of the beaches (40 and 44, divisors 172 and 190) are the other questions of 23 December (2026-12-23-gpt-industria-turistica-federturismo-sickness): no value moved.
-    - The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 44 to 39, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes, levels.*.base_salary_by_subsector.agenzie_viaggio_minori, levels, parameters, work_rules). With them go 5 of the 12 ids of rechecks, whose list the entry no longer covers: 2026-11-10-ai-legacy-awards, 2026-11-28-ai-industria-turistica-federturismo-close, 2026-12-23-ai-industria-turistica-federturismo-sickness, 2026-12-23-ai-industria-turistica-federturismo-pay-tables, 2026-12-24-ai-industria-turistica-federturismo-whole-text.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** The months the quattordicesima accrues over, Art. 117 - Quattordicesima mensilità, p. 124 (text layer).
-
-    - Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused.
-
-??? note "Review 2026-12-24: gpt-6-sol"
-    **Scope:** Blind reading of the clause by a separate model on the text layer of p. 124 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading.
-
-    - MATCH: the twelve months before 1 July, so July to June, with high confidence; the clause gives them by the day and does not name the first and the last month.
-    - MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.
-    - Not settled by the page it was shown: the day of the pay the quattordicesima is computed on.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** What an unpaid absence of some hours deducts, read on the page of the signed text: the price of the hour, and whether a clause stops the hours of a date at the day.
-
-    - One hour of absence, until now refused without AbsenceEvent.hourly_rate, deducts 1/172: 10.70 at level C1 in April 2026. Eight hours of one date stop at the 1/26, 70.81, not 85.62.
-    - Declared as our reading: no clause stops the hours of a date at the day; the other reading and its amount are in the note of the rule.
-
-??? note "Review 2026-12-24: gpt-6-sol"
-    **Scope:** Blind reading of the price of an hour and of a day of unpaid absence by a separate model, on the page images alone, with open questions. It saw neither our data nor our reading.
-
-    - MATCH: the hour is the monthly pay over 172 for the 40-hour week (art. 109, pp. 117-118): on 1,720.00 it finds 10.00 for one hour, 30.00 for three and 80.00 for eight at the hourly quota.
-    - MATCH: art. 108 names the deductions for unpaid absences for the 26th, 66.15, and art. 109 names no purpose for the hour.
-    - DIFFERS, declared: it lists as possible the hour as an eighth of the 26th, 8.27 on 1,720.00, and says that no page prints it.
-    - MATCH: no clause it read prices an unpaid absence of some hours, and none stops the hours of a date at the day or says which of the two amounts applies: both are declared in the file as our reading.
-
-??? note "Review 2026-12-25: claude-opus-5-6"
-    **Scope:** The sums a firm that omits the EBIT and the Fontur owes: art. 111 of the agreement of 21 December 2024 (p. 26).
-
-    - The 0.60% and the 16.00 a month were paid as sums apart: the overtime, the notice and the sickness did not hold them. They are now pay of the month: at level C2 ten hours of daytime overtime are 1.21 more for the 16.00. The 13th and the 14th do not change.
-
-??? note "Review 2026-12-25: gpt-6-sol"
-    **Scope:** The same clauses, on the text of the pages with open questions, without this file nor its answers.
-
-    - Confirmed, art. 111 (p. 26): 'I predetti importi' are both, the 16.00 of the Fontur and the 0.60% of the EBIT: 132.55 and 132.10 for ten hours of overtime, the 13th and the 14th, the ferie, the notice, the sickness and the TFR; 4.00 and 12.00 of ratei at the end of March.
-    - The 13th and the 14th hold the two sums by the words on every institute: the sums themselves are due 'per ciascun mese di calendario' and 'per ogni mese di mancata contribuzione', twelve a year. For the EBIT the reader leaves open fourteen, as the contribution is.
-    - OPEN: the clause does not proportion the 16.00 to the hours of a part-timer, and the reader finds better grounded that they are whole. The run pays 8.00 at half time, as before this review.
-
-??? note "Review 2026-12-25: claude-opus-5-6"
-    **Scope:** The 16.00 of the Fontur for a part-timer: art. 111 of the agreement of 21 December 2024 (p. 26).
-
-    - The note said that a part-timer has the 16.00 whole, while the run pays 8.00 at half time. The clause has no word on the part time, so the rule of the law holds, in proportion to the hours: the note is corrected, no amount changes.
-
-??? note "Review 2026-12-25: gpt-6-sol"
-    **Scope:** The same clauses, on the text of the pages with open questions, without this file nor its answers.
-
-    - OPEN, art. 111 (2024, p. 26): the clause is silent on the part time. The reader finds the 16.00 better grounded whole, 'senza distinguere l'orario'; the engine follows the law, D.Lgs. 81/2015 art. 7 c. 2. At half time 8.00 in place of 16.00.
-
-??? note "Review 2026-12-26: gpt-6-sol"
-    **Scope:** What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: federturismo (pay, time, funds, end, apprentices, rest) (8 packets, 75 questions; blind); federturismo sickness (3 packets, 23 questions; blind); federturismo pay tables (2 packets, 8 questions; blind). Blind: the pages and the questions, without our values. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries. Added at 11:29: two more blind readings, on the hourly pay of the extra staff, the base of the TFR, the study hours, the day the notice starts and the guarantee element.
-
-    - levels and parameters.renewals, entertainment firms, not settled: the table of 2013 was read and is the same; the later steps are derived. The other reading gives C2 1,708.56 a month against the 1,796.56 of the file, 88.00 less.
-    - Readings that the second model contradicts and the file keeps, declared; open: note 15: declared reading: contingenza (524.64 at C2) in the institutes of the staff paid by percentage; art. 285 for, art. 271 against. The 70% of the 14th is in the file; note 17: hotel chains only: 8.64% of the compenso against 1/13.5 (7.41%). 8.64% is 1/13.5 x 14/12, the TFR of a plain hour with its 13th and 14th: on the plain hour the file (9.63%) is above it. If the compenso holds the 30% the clause gives 11.23% of the plain hour, 1.60 points more than the file.
-    - The second model contradicts these notes; read again on the page, the file is right: note 3: the note speaks of the file, not of the contract.
-    - Every note was read: a reading of ours counts as read when the second model had the clause and said whether its words allow it.
-    - Cut on 26 December 2026, a note on our search and not on the contract: the agreement of 25 June 2019, named by the review of 23 December, was not found; the union that signed it and a bulletin describe it as a common notice to the Government on seasonal work, with no pay. No value depends on it.
-    - Note 7, the seniority prize of the hotels: whether its ratei at the end of the job are in the INPS base, and whether they accrue past the thirtieth year, is on no page: open. The file puts them in both bases.
-    - 'parameters' and 'work_rules' are listed whole, as every part of them was read; the parts are listed too. The nine amounts of the entertainment firms in parameters.renewals are read and not settled, as said above.
-    - work_rules.notice, not settled in one part: arts. 137 to 139 name no day from which the notice runs. The file starts it on the day after the act.
-    - work_rules.supplement_tfr: art. 148 sends to L. 297/1982, so overtime and premiums enter the TFR base when they are not occasional; no threshold is on the pages. The same as the file.
-    - parameters.una_tantum, declared reading: the second model prefers the days worked for a month of 'piu di 15 giorni di attivita lavorativa prestata'; the file counts the days in service, in favour of the worker: hired on 14 October 2024, 225.00 against 150.00 once.
-    - parameters.employer_funds: the shares of the joining fee, 11.88 and 3.62, make 15.50 where the text prints 15.49. work_rules.absence_fine_cap: whether the 10% for an absence of up to five days takes in the first three is not settled; the file takes 5% up to three.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `A1` | Livello A1 | € 2,500.91 | 2027-04-01 |
-| `A2` | Livello A2 | € 2,315.88 | 2027-04-01 |
-| `B1` | Livello B1 | € 2,158.17 | 2027-04-01 |
-| `B2` | Livello B2 | € 1,973.12 | 2027-04-01 |
-| `C1` | Livello C1 | € 1,861.28 | 2027-04-01 |
-| `C2` | Livello C2 | € 1,756.59 | 2027-04-01 |
-| `C3` | Livello C3 | € 1,647.91 | 2027-04-01 |
-| `D1` | Livello D1 | € 1,584.80 | 2027-04-01 |
-| `D2` | Livello D2 | € 1,464.57 | 2027-04-01 |
-
-## Seniority increments
-
-**Cadence:** every 36 months
-
-**Maximum:** 6 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `D2` | € 30.47 |
-| `D1` | € 31.25 |
-| `C3` | € 32.54 |
-| `C2` | € 33.05 |
-| `C1` | € 34.86 |
-| `B2` | € 36.15 |
-| `B1` | € 37.70 |
-| `A2` | € 39.25 |
-| `A1` | € 40.80 |
-
-## Apprenticeship
-
-**professionalizzante_2_sotto** (type: `under_classification`)
-
-Destination levels: `B2`, `C1`, `C2`, `C3`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | end of track | not applicable | 2 |
-
-**professionalizzante_1_sotto** (type: `under_classification`)
-
-Destination levels: `B2`, `C1`, `C2`, `C3`, `D1`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | end of track | not applicable | 1 |
-
-**professionalizzante_0_sotto** (type: `under_classification`)
-
-Destination levels: `B2`, `C1`, `C2`, `C3`, `D1`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | end of track | not applicable | 0 |
-
-**cicli_stagionali** (type: `under_classification`)
-
-Destination levels: `B2`, `C1`, `C2`, `C3`, `D1`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | end of track | not applicable | 1 |
-| 0 | end of track | not applicable | 0 |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! note "industria-turistica-federturismo/seniority_cadence_unconfirmed · seniority · impact unknown · resolved"
-    SENIORITY CADENCE (Art. 114, p. 91 of the 2016 definitive text): 'A tutto il personale verranno riconosciuti sei scatti triennali [...] Gli scatti triennali decorreranno dal primo giorno del mese immediatamente successivo a quello in cui si compie il triennio': 36 months, six increments; the renewal of 21 December 2024 does not amend art. 114.
-
-    **Applies when:** `seniority` applies.
-
-    **Remediation:** Resolved: six triennial increments (art. 114); read on 2026-11-06.
-
-!!! note "industria-turistica-federturismo/seasonal_business_notice · termination_notice · impact yes · resolved"
-    SEASONAL BUSINESSES (art. 331, PDF p. 253, of the open-air firms, and art. 158, p. 153, of the hotels): 'Il periodo di preavviso per il personale assunto a tempo indeterminato nelle Aziende Stagionali è di quindici giorni.' A seasonal employer states EmployerProfile.options['seasonal_business'] = 'seasonal'; otherwise the notice of art. 138 applies. Of the hotels and the open-air firms alone: the other special parts set no such term and keep art. 138.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Resolved: the employer option seasonal_business selects the 15 days of art. 331 (notice.seasonal_bands).
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| CCNL Industria Turistica, testo definitivo of 14 November 2016: every article the renewal does not replace. | altro | 2016-11-14 | [↗](https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html) |
-| Renewal of 21 December 2024 (scan): arts. 23, 24, 38, 101, 111, 116-118, 130-bis, 131, 149, 152 and the una tantum. | altro | 2024-12-21 | [↗](https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html) |
-| Circular of 16 January 2025: the tables of the paga base, general, of the travel firms and of the minor hotels, campsites and agencies. | tabella_retributiva | 2025-01-16 | [↗](https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html) |
-| Circular of 28 January 2025: the hourly pay of the extra staff (art. 54). | tabella_retributiva | 2025-01-28 | [↗](https://www.federturismo.it/it/documenti/documenti/12211-ccnl-tabelle-extra-2025/file.html) |
-
-??? note "Coverage notes"
-    CCNL H05B, Federturismo Confindustria. Paga base conglobata, nine levels from D2 to A1, fourteen payments, month over 172 at 40 hours. The special parts of the comparti change hours, supplements, sickness, notice and some tables: state EmployerProfile.subsector.
-    
-    INPS: the rates of the terziario (contribution/2026/terziario.json), the sector of the tourist activities (art. 49 c. 1 d L. 88/1989: 'commerciali, ivi comprese quelle turistiche').
-    
-    PAY TABLES: every minimo is read from the circular of 16 January 2025 of Federturismo Confindustria, a signatory. Only the table of the aziende di intrattenimento is computed (note on the pay tables by comparto).
-    
-    PERIOD COVERED: the pay tables start on 1 January 2025, the first tranche of the renewal of 21 December 2024. A month before it has no table.
-    
-    APPRENTICESHIP (CCNL 14 November 2016, Art. 40, PDF p. 72): 'l’apprendista potrà essere inquadrato fino a due (2) livelli inferiori' to the destination and 'la retribuzione sarà corrispondente a quella minima contrattualmente prevista per tale livello di inquadramento'; the written contract states 'il livello di inquadramento iniziale e finale' (Art. 40, p. 72). Art. 40 bis (p. 74): destinations B2, C1, C2 and C3 for up to 36 months, D1 for 30; art. 190 (p. 172) 54 months at C2 in the travel firms; allegato 4 ter (p. 306) 48 months for capo cuoco, capo barman, cuoco unico, coordinatore housekeeping, primo barman, governante unica and addetto prenotazioni, 42 for gastronomo, gelatiere, pizzaiolo and cuoco capo partita. The text sets no step in time, so the caller picks the track of the individual contract: professionalizzante_2_sotto (not for D1, which has only D2 below), _1_sotto or _0_sotto; a classification changed during the apprenticeship is a new track from that date, and Apprentice.training_ends_on dates the qualified pay. An apprentice hired for the seasons (Apprentice.fixed_term, allegato 5, pp. 307-308) has the track cicli_stagionali. The increments of art. 114 mature in the apprenticeship too, at the level of classification (art. 43, p. 77). The renewal of 2024 does not amend arts. 40 to 43.
-    
-    TRATTAMENTO INTEGRATIVO SPECIALE (L. 199/2025 art. 1 cc. 18-21): for the work of 1 January - 30 September 2026 of a worker who asked for it (PriorYearTaxFacts.special_supplement_requested) with 2025 employment income up to 40,000 EUR, in an employer of food service, tourism or thermal establishments (EmployerProfile.activity), the engine pays 15% of the gross pay of the night hours and of the holiday overtime (AdE circ. 26/E/2023 par. 2: 'calcolata sulla retribuzione lorda'), outside income, as a credit the employer recovers in F24 (capability special_supplement).
-    
-    PREMIO DI ANZIANITÀ of the hotels (Titolo X): art. 182 (PDF p. 160) abolishes the prize from 31 May 1986 and keeps it for the workers then in service; Allegato 9 (PDF p. 316) pays 1, 1.5, 2 and 3 monthly pays (on the pay worked out by the criteria of art. 109) after 10, 15, 20 and 30 years of continuous service and, on a termination after the tenth year, "i ratei ulteriori maturati in frazione di anni". The renewal of 21 December 2024 leaves art. 182 and Allegato 9 untouched and keeps the agreement in force to 31 December 2027 (art. 152, PDF p. 37 of the renewal, scanned: "L’articolo 152 del CCNL Industria Turistica 14 novembre 2016 è sostituito dal seguente: “Il presente CCNL decorre dal 1° gennaio 2025 e, fatte salve le specifiche decorrenze espressamente previste per i singoli istituti, avrà termine il 31 dicembre 2027"; the quote is read from the OCR of the page). Every milestone of the protected cohort fell on or before 31 May 2016 (30 years from 31 May 1986 at the latest): no award falls due in the window of the engine. What can still arise is (a) an award of an earlier year left unpaid, a fact of the payroll history (ArrearsEvent, with the reference period of the year it fell due), and (b) the ratei on a termination, a sum paid once because of the termination (art. 17 c. 1 lett. a TUIR, taxed at the TFR rate of art. 19 c. 2). The text does not settle whether ratei accrue after the 30th year. The ratei of a termination are stated as ArrearsEvent with on_termination=True and the TFR rate as separate_tax_rate: taxed separately (art. 17 c. 1 lett. a TUIR), in the INPS base and, by the maintainer's decision of 2026-11-29, in the TFR base. New hires and recurring milestones are not paid.
-    
-    COMPARTI (arts. 81, 83 and 86 hand the night, overtime and holiday rates to each special part): state EmployerProfile.subsector; a run that states none has the rules of the hotels. strutture_alberghiere (Titolo X) and porti_turistici (Titolo XIII, on the hotel rules): night 24-6 25%, 12% for the role qualifica_notturna, holidays 20% (arts. 174, 176). imprese_viaggi_turismo and agenzie_viaggio_minori (Titolo XI): holidays 40% (art. 194), no ordinary night rate, a table, sickness, increments, commissions and a trasferta of their own. stabilimenti_balneari and stabilimenti_balneari_terza_quarta_categoria (Titolo XIV): holidays 20% (art. 237), 44 hours for the staff other than the clerks, 108 hours of permits. pubblici_esercizi and pubblici_esercizi_terza_quarta_categoria (Titolo XVI): night 25%, holidays 20% (arts. 263, 265); the waiting staff paid by the service percentage has the role percentualista, percentualista_locale_notturno in the night venues. aria_aperta and aria_aperta_minori (Titolo XVII): night 25%, holidays 20% (arts. 337, 339). parchi (Titolo XII): no night or holiday rate, 108 hours of permits. aziende_intrattenimento (Titolo XV, p. 205): the hours from 20 to 6 are the normal hours paid in a table of their own, no band; its day venues that apply the pubblici esercizi state pubblici_esercizi. The Sunday allowance of art. 85, 10% of the hourly paga base, is of every comparto. No allowance for shift work. The special part of the parks and that of the entertainment firms print no overtime rate: the engine pays them the hotel ones, 30% and 60%, our reading of a clause that is silent, in favour of the worker (art. 83 hands the rate to the special part and D.Lgs. 66/2003 art. 5 c. 5 leaves it to the CCNL). The 35% of the hotel chains on the flexible regime (art. 173, p. 158) is set by the company agreement that opens it: state OvertimeEvent.multiplier, Decimal("1.35").
-    
-    PAY TABLES BY COMPARTO. imprese_viaggi_turismo has the table of the circular of 16 January 2025, p. 2: the end value of the general one, reached later (December 2027). Five smaller tables have a code of their own, which keeps every other rule of its comparto: agenzie_viaggio_minori (art. 203, p. 176: letter B of art. 2 of the L.R. Lombardia 39/1983), alberghi_minori (art. 178, p. 159: one or two stars, pensioni and locande), aria_aperta_minori (art. 341, p. 255: campsites with up to 1.200 presenze-licenza), pubblici_esercizi_terza_quarta_categoria (art. 270, p. 226) and stabilimenti_balneari_terza_quarta_categoria (art. 240, p. 202). Out of the smaller table and paid in full: a cuoco, cameriere or barista of C3 in the minor hotels and campsites, who state strutture_alberghiere or aria_aperta. The reductions of arts. 203, 240 and 270 are flat sums the renewal leaves as printed, which the circular (p. 3) confirms for the agencies; an editorial site raises them with the increases. aziende_intrattenimento is the table of April 2013 (p. 211) plus the increases of 2016 and of 2024: a reading, no source prints it after 2013 but an editorial site that gets the same totals. DECLARED READING: the printed table stops at April 2013, and the increases of 2016 and of 2024, written for the whole CCNL, are added to it, the reading more favourable to the worker: C2 1,796.56 from June 2025, against 1,708.56 with the increases of 2024 alone. The table is paid only when the employer states aziende_intrattenimento: a run that states no comparto has the general one (1,671.59). The beaches: DECLARED READING: art. 240 names a clause of the CCNL of 1999 ('le riduzioni della paga base prevista dall’articolo 257') that is not in our texts; the sums are those of art. 270 of this text, for the pubblici esercizi of the same categories, as printed. At C2 3.36 a month: without the reduction the pay is 1,671.59 in place of 1,668.23.
-    
-    UNA TANTUM (renewal, p. 38): 450 euro in January and June 2025, 320 for the travel firms in February, June and November, by sixths of July to December 2024 and in proportion to a part time.
-    
-    GUARANTEE ELEMENT (renewal, art. 24, pp. 16-17): owed when the platform of a second-level agreement stays without one for six months. The employer states EmployerProfile.platform_presented_on; a firm that received none owes nothing. The premio di risultato (art. 23) is of the company agreement: a caller's amount.
-    
-    FUNDS: FONTUR (12 euro a month, 15 from January 2027), Qu.A.S. and Quadrifor for the quadri, EBIT, the income support of art. 8 (firms of up to five employees, when stated) and Marco Polo for its members. An employer that omits FONTUR or EBIT pays the worker 16 euro or 0.60% a month (art. 111 as replaced, renewal p. 26).
-    
-    COMMISSIONS (travel firms, arts. 193, 204, 210, 211): the caller states the averages; each month tops up to 1.05 times the paga base. The settlement over the reference period of art. 204, up to a year, and its exception for a worker who earned more in the months before are the caller's.
-    
-    SERVICE PERCENTAGE (pubblici esercizi, arts. 271-286): the engine is given the percentage due to the worker. The shares of the staff (arts. 273-281, 292-296) and the stations' own rules (art. 297) come from the provincial agreements. DECLARED READING: the institutes of these workers (ferie, holidays, sickness, 13th and 14th) are on the whole pay of the table, where the contingenza is conglobated: art. 285 lists the 'indennità di contingenza' in the pay of the level, while art. 271 says it is not owed to them. Without it, 524.64 at C2 (p. 211), the 13th on the table of March 2026 would be 1,146.95 and not 1,671.59.
-    
-    EXTRA STAFF (art. 54, pp. 84-85): role extra, an all-inclusive hourly pay, at least four hours a service. The waiting days and the top-up in sickness stay theirs, as in the other tourism agreements.
-    
-    SUPPLEMENTARY HOURS (art. 45, pp. 79-80): the 30% settles the 13th, the 14th and the ferie, not the TFR, which accrues on these hours. Art. 168 (p. 155) prints 8.64% for the hotel chains; the engine accrues the pay over 13.5, which is not less.
-    
-    LIMIT: an absence of some hours needs AbsenceEvent.hourly_rate (C2 in March 2026: 1,671.59 / 172 = 9.72): the pay is taken off by 26ths of the month (art. 108), and without the hourly amount the engine asks for whole working days. A part-timer with days of 6 and of 2 hours who misses only a short day keeps that day in the 13th, the 14th and the permits, 1/26 of a rateo each: a day counts the weekly hours over the days of the week.
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/industria-turistica-federturismo.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/industria-turistica-federturismo/example.py"
-```
+| **Codice CNEL** | H05B |
+| **Ultimo rinnovo** | 21 dicembre 2024 |
+| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 186 su 186 |
+| **Ultimo controllo** | 26 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 172.
+
+| Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---|
+| **A1** | 2.429,72 € | 2.500,91 € | +71,19 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29&level=A1&shown=2429.72+from+2026-05-01%3B+2500.91+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+| **A2** | 2.249,96 € | 2.315,88 € | +65,92 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29&level=A2&shown=2249.96+from+2026-05-01%3B+2315.88+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+| **B1** | 2.096,74 € | 2.158,17 € | +61,43 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29&level=B1&shown=2096.74+from+2026-05-01%3B+2158.17+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+| **B2** | 1.916,96 € | 1.973,12 € | +56,16 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29&level=B2&shown=1916.96+from+2026-05-01%3B+1973.12+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+| **C1** | 1.808,30 € | 1.861,28 € | +52,98 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29&level=C1&shown=1808.30+from+2026-05-01%3B+1861.28+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+| **C2** | 1.706,59 € | 1.756,59 € | +50,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29&level=C2&shown=1706.59+from+2026-05-01%3B+1756.59+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+| **C3** | 1.601,00 € | 1.647,91 € | +46,91 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29&level=C3&shown=1601.00+from+2026-05-01%3B+1647.91+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+| **D1** | 1.539,69 € | 1.584,80 € | +45,11 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29&level=D1&shown=1539.69+from+2026-05-01%3B+1584.80+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+| **D2** | 1.422,88 € | 1.464,57 € | +41,69 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29&level=D2&shown=1422.88+from+2026-05-01%3B+1464.57+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+
+??? note "Minimi del settore: agenzie viaggio minori"
+    | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    |---|---:|---:|---:|---:|---|
+    | **A1** | 2.401,24 € | 2.458,19 € | 2.500,91 € | +42,72 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+agenzie+viaggio+minori&level=A1&shown=2401.24+from+2026-09-01%3B+2458.19+from+2027-06-01%3B+2500.91+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **A2** | 2.223,59 € | 2.276,33 € | 2.315,88 € | +39,55 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+agenzie+viaggio+minori&level=A2&shown=2223.59+from+2026-09-01%3B+2276.33+from+2027-06-01%3B+2315.88+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **B1** | 2.055,12 € | 2.104,26 € | 2.141,12 € | +36,86 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+agenzie+viaggio+minori&level=B1&shown=2055.12+from+2026-09-01%3B+2104.26+from+2027-06-01%3B+2141.12+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **B2** | 1.878,49 € | 1.923,42 € | 1.957,11 € | +33,69 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+agenzie+viaggio+minori&level=B2&shown=1878.49+from+2026-09-01%3B+1923.42+from+2027-06-01%3B+1957.11+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **C1** | 1.772,65 € | 1.815,03 € | 1.846,82 € | +31,79 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+agenzie+viaggio+minori&level=C1&shown=1772.65+from+2026-09-01%3B+1815.03+from+2027-06-01%3B+1846.82+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **C2** | 1.673,16 € | 1.713,16 € | 1.743,16 € | +30,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+agenzie+viaggio+minori&level=C2&shown=1673.16+from+2026-09-01%3B+1713.16+from+2027-06-01%3B+1743.16+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **C3** | 1.569,84 € | 1.607,36 € | 1.635,51 € | +28,15 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+agenzie+viaggio+minori&level=C3&shown=1569.84+from+2026-09-01%3B+1607.36+from+2027-06-01%3B+1635.51+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **D1** | 1.509,51 € | 1.545,59 € | 1.572,66 € | +27,07 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+agenzie+viaggio+minori&level=D1&shown=1509.51+from+2026-09-01%3B+1545.59+from+2027-06-01%3B+1572.66+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **D2** | 1.395,36 € | 1.428,71 € | 1.453,72 € | +25,01 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+agenzie+viaggio+minori&level=D2&shown=1395.36+from+2026-09-01%3B+1428.71+from+2027-06-01%3B+1453.72+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+
+??? note "Minimi del settore: alberghi minori"
+    | Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Ultimo aumento | Errore? |
+    |---|---:|---:|---:|---|
+    | **A1** | 2.415,26 € | 2.486,02 € | +70,76 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+alberghi+minori&level=A1&shown=2415.26+from+2026-05-01%3B+2486.02+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **A2** | 2.236,81 € | 2.302,35 € | +65,54 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+alberghi+minori&level=A2&shown=2236.81+from+2026-05-01%3B+2302.35+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **B1** | 2.083,60 € | 2.144,64 € | +61,04 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+alberghi+minori&level=B1&shown=2083.60+from+2026-05-01%3B+2144.64+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **B2** | 1.905,80 € | 1.961,64 € | +55,84 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+alberghi+minori&level=B2&shown=1905.80+from+2026-05-01%3B+1961.64+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **C1** | 1.798,43 € | 1.851,12 € | +52,69 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+alberghi+minori&level=C1&shown=1798.43+from+2026-05-01%3B+1851.12+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **C2** | 1.698,04 € | 1.747,79 € | +49,75 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+alberghi+minori&level=C2&shown=1698.04+from+2026-05-01%3B+1747.79+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **C3** | 1.593,09 € | 1.639,77 € | +46,68 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+alberghi+minori&level=C3&shown=1593.09+from+2026-05-01%3B+1639.77+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **D1** | 1.532,44 € | 1.577,34 € | +44,90 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+alberghi+minori&level=D1&shown=1532.44+from+2026-05-01%3B+1577.34+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **D2** | 1.416,31 € | 1.457,80 € | +41,49 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+alberghi+minori&level=D2&shown=1416.31+from+2026-05-01%3B+1457.80+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+
+??? note "Minimi del settore: aria aperta minori"
+    | Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Ultimo aumento | Errore? |
+    |---|---:|---:|---:|---|
+    | **A1** | 2.418,36 € | 2.489,55 € | +71,19 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aria+aperta+minori&level=A1&shown=2418.36+from+2026-05-01%3B+2489.55+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **A2** | 2.239,63 € | 2.305,55 € | +65,92 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aria+aperta+minori&level=A2&shown=2239.63+from+2026-05-01%3B+2305.55+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **B1** | 2.086,41 € | 2.147,84 € | +61,43 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aria+aperta+minori&level=B1&shown=2086.41+from+2026-05-01%3B+2147.84+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **B2** | 1.908,18 € | 1.964,34 € | +56,16 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aria+aperta+minori&level=B2&shown=1908.18+from+2026-05-01%3B+1964.34+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **C1** | 1.800,55 € | 1.853,53 € | +52,98 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aria+aperta+minori&level=C1&shown=1800.55+from+2026-05-01%3B+1853.53+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **C2** | 1.699,88 € | 1.749,88 € | +50,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aria+aperta+minori&level=C2&shown=1699.88+from+2026-05-01%3B+1749.88+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **C3** | 1.594,80 € | 1.641,71 € | +46,91 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aria+aperta+minori&level=C3&shown=1594.80+from+2026-05-01%3B+1641.71+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **D1** | 1.534,01 € | 1.579,12 € | +45,11 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aria+aperta+minori&level=D1&shown=1534.01+from+2026-05-01%3B+1579.12+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **D2** | 1.417,72 € | 1.459,41 € | +41,69 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aria+aperta+minori&level=D2&shown=1417.72+from+2026-05-01%3B+1459.41+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+
+??? note "Minimi del settore: aziende intrattenimento"
+    | Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Ultimo aumento | Errore? |
+    |---|---:|---:|---:|---|
+    | **A1** | 2.635,75 € | 2.706,94 € | +71,19 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aziende+intrattenimento&level=A1&shown=2635.75+from+2026-05-01%3B+2706.94+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **A2** | 2.435,88 € | 2.501,80 € | +65,92 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aziende+intrattenimento&level=A2&shown=2435.88+from+2026-05-01%3B+2501.80+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **B1** | 2.264,98 € | 2.326,41 € | +61,43 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aziende+intrattenimento&level=B1&shown=2264.98+from+2026-05-01%3B+2326.41+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **B2** | 2.065,18 € | 2.121,34 € | +56,16 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aziende+intrattenimento&level=B2&shown=2065.18+from+2026-05-01%3B+2121.34+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **C1** | 1.944,44 € | 1.997,42 € | +52,98 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aziende+intrattenimento&level=C1&shown=1944.44+from+2026-05-01%3B+1997.42+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **C2** | 1.831,56 € | 1.881,56 € | +50,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aziende+intrattenimento&level=C2&shown=1831.56+from+2026-05-01%3B+1881.56+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **C3** | 1.713,98 € | 1.760,89 € | +46,91 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aziende+intrattenimento&level=C3&shown=1713.98+from+2026-05-01%3B+1760.89+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **D1** | 1.645,72 € | 1.690,83 € | +45,11 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aziende+intrattenimento&level=D1&shown=1645.72+from+2026-05-01%3B+1690.83+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **D2** | 1.500,18 € | 1.541,87 € | +41,69 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aziende+intrattenimento&level=D2&shown=1500.18+from+2026-05-01%3B+1541.87+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+
+??? note "Minimi del settore: imprese viaggi turismo"
+    | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    |---|---:|---:|---:|---:|---|
+    | **A1** | 2.401,24 € | 2.458,19 € | 2.500,91 € | +42,72 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+imprese+viaggi+turismo&level=A1&shown=2401.24+from+2026-09-01%3B+2458.19+from+2027-06-01%3B+2500.91+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **A2** | 2.223,59 € | 2.276,33 € | 2.315,88 € | +39,55 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+imprese+viaggi+turismo&level=A2&shown=2223.59+from+2026-09-01%3B+2276.33+from+2027-06-01%3B+2315.88+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **B1** | 2.072,17 € | 2.121,31 € | 2.158,17 € | +36,86 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+imprese+viaggi+turismo&level=B1&shown=2072.17+from+2026-09-01%3B+2121.31+from+2027-06-01%3B+2158.17+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **B2** | 1.894,50 € | 1.939,43 € | 1.973,12 € | +33,69 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+imprese+viaggi+turismo&level=B2&shown=1894.50+from+2026-09-01%3B+1939.43+from+2027-06-01%3B+1973.12+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **C1** | 1.787,11 € | 1.829,49 € | 1.861,28 € | +31,79 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+imprese+viaggi+turismo&level=C1&shown=1787.11+from+2026-09-01%3B+1829.49+from+2027-06-01%3B+1861.28+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **C2** | 1.686,59 € | 1.726,59 € | 1.756,59 € | +30,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+imprese+viaggi+turismo&level=C2&shown=1686.59+from+2026-09-01%3B+1726.59+from+2027-06-01%3B+1756.59+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **C3** | 1.582,24 € | 1.619,76 € | 1.647,91 € | +28,15 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+imprese+viaggi+turismo&level=C3&shown=1582.24+from+2026-09-01%3B+1619.76+from+2027-06-01%3B+1647.91+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **D1** | 1.521,65 € | 1.557,73 € | 1.584,80 € | +27,07 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+imprese+viaggi+turismo&level=D1&shown=1521.65+from+2026-09-01%3B+1557.73+from+2027-06-01%3B+1584.80+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **D2** | 1.406,21 € | 1.439,56 € | 1.464,57 € | +25,01 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+imprese+viaggi+turismo&level=D2&shown=1406.21+from+2026-09-01%3B+1439.56+from+2027-06-01%3B+1464.57+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+
+??? note "Minimi del settore: pubblici esercizi terza quarta categoria"
+    | Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Ultimo aumento | Errore? |
+    |---|---:|---:|---:|---|
+    | **A1** | 2.424,04 € | 2.495,23 € | +71,19 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+pubblici+esercizi+terza+quarta+categoria&level=A1&shown=2424.04+from+2026-05-01%3B+2495.23+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **A2** | 2.244,80 € | 2.310,72 € | +65,92 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+pubblici+esercizi+terza+quarta+categoria&level=A2&shown=2244.80+from+2026-05-01%3B+2310.72+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **B1** | 2.091,58 € | 2.153,01 € | +61,43 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+pubblici+esercizi+terza+quarta+categoria&level=B1&shown=2091.58+from+2026-05-01%3B+2153.01+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **B2** | 1.912,57 € | 1.968,73 € | +56,16 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+pubblici+esercizi+terza+quarta+categoria&level=B2&shown=1912.57+from+2026-05-01%3B+1968.73+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **C1** | 1.804,43 € | 1.857,41 € | +52,98 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+pubblici+esercizi+terza+quarta+categoria&level=C1&shown=1804.43+from+2026-05-01%3B+1857.41+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **C2** | 1.703,23 € | 1.753,23 € | +50,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+pubblici+esercizi+terza+quarta+categoria&level=C2&shown=1703.23+from+2026-05-01%3B+1753.23+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **C3** | 1.597,90 € | 1.644,81 € | +46,91 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+pubblici+esercizi+terza+quarta+categoria&level=C3&shown=1597.90+from+2026-05-01%3B+1644.81+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **D1** | 1.536,85 € | 1.581,96 € | +45,11 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+pubblici+esercizi+terza+quarta+categoria&level=D1&shown=1536.85+from+2026-05-01%3B+1581.96+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **D2** | 1.420,30 € | 1.461,99 € | +41,69 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+pubblici+esercizi+terza+quarta+categoria&level=D2&shown=1420.30+from+2026-05-01%3B+1461.99+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+
+??? note "Minimi del settore: stabilimenti balneari terza quarta categoria"
+    | Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Ultimo aumento | Errore? |
+    |---|---:|---:|---:|---|
+    | **A1** | 2.424,04 € | 2.495,23 € | +71,19 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=A1&shown=2424.04+from+2026-05-01%3B+2495.23+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **A2** | 2.244,80 € | 2.310,72 € | +65,92 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=A2&shown=2244.80+from+2026-05-01%3B+2310.72+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **B1** | 2.091,58 € | 2.153,01 € | +61,43 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=B1&shown=2091.58+from+2026-05-01%3B+2153.01+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **B2** | 1.912,57 € | 1.968,73 € | +56,16 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=B2&shown=1912.57+from+2026-05-01%3B+1968.73+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **C1** | 1.804,43 € | 1.857,41 € | +52,98 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=C1&shown=1804.43+from+2026-05-01%3B+1857.41+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **C2** | 1.703,23 € | 1.753,23 € | +50,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=C2&shown=1703.23+from+2026-05-01%3B+1753.23+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **C3** | 1.597,90 € | 1.644,81 € | +46,91 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=C3&shown=1597.90+from+2026-05-01%3B+1644.81+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **D1** | 1.536,85 € | 1.581,96 € | +45,11 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=D1&shown=1536.85+from+2026-05-01%3B+1581.96+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+    | **D2** | 1.420,30 € | 1.461,99 € | +41,69 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=D2&shown=1420.30+from+2026-05-01%3B+1461.99+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+
+**Fonte dei minimi:** [Federturismo Confindustria, circolare 'Tabelle retributive CCNL Industria Turistica' del 16 gennaio 2025 (rinnovo del 21 dicembre 2024)](https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html), p. 1.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Scatti di anzianità
+
+Uno scatto ogni 36 mesi, al massimo 6.
+
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **D2** | 30,47 € | 1° gennaio 2025 |
+| **D1** | 31,25 € | 1° gennaio 2025 |
+| **C3** | 32,54 € | 1° gennaio 2025 |
+| **C2** | 33,05 € | 1° gennaio 2025 |
+| **C1** | 34,86 € | 1° gennaio 2025 |
+| **B2** | 36,15 € | 1° gennaio 2025 |
+| **B1** | 37,70 € | 1° gennaio 2025 |
+| **A2** | 39,25 € | 1° gennaio 2025 |
+| **A1** | 40,80 € | 1° gennaio 2025 |
+
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per i livelli B2, C1, C2, C3: professionalizzante 2 sotto"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | 2 livelli sotto |
+
+??? note "Per i livelli B2, C1, C2, C3, D1: professionalizzante 1 sotto"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | un livello sotto |
+
+??? note "Per i livelli B2, C1, C2, C3, D1: professionalizzante 0 sotto"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | come il livello finale |
+
+??? note "Per i livelli B2, C1, C2, C3, D1: cicli stagionali"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | un livello sotto |
+    | 0 | fine | come il livello finale |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 19 clausole, 16 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Assegno per cambio appalto | Articolo 307 | non cambia la busta paga |
+    | Assegno per cambio appalto | Articolo 312 | non cambia la busta paga |
+    | Divisori giornalieri e orari | Articoli 108 e 109 | calcolata |
+    | Elemento perequativo (2 clausole) | Articolo 24 [↗](https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html) | calcolata |
+    | Minimo tabellare (2 clausole) | Articolo 178 | calcolata |
+    | Minimo tabellare | Articolo 203 | calcolata |
+    | Minimo tabellare | Articolo 208 | non cambia la busta paga |
+    | Minimo tabellare | Articolo 240 | calcolata |
+    | Minimo tabellare | Articolo 247 | calcolata |
+    | Minimo tabellare | Articolo 270 | calcolata |
+    | Minimo tabellare | Articolo 341 | calcolata |
+    | Minimo tabellare (2 clausole) | Parte economica [↗](https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html) | calcolata |
+    | Percentuale di servizio | Articolo 272 | calcolata |
+    | Percentuale di servizio | Articolo 282 | calcolata |
+    | Percentuale di servizio | Articolo 284 | calcolata |
+    | Percentuale di servizio | Articolo 293 | calcolata |
+
+??? note "Scatti e premi di anzianità: 10 clausole, 7 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di anzianità di servizio | Allegato 9 | non cambia la busta paga |
+    | Scatti di anzianità (4 clausole) | Articolo 114 | calcolata |
+    | Scatti di anzianità | Articolo 206 | calcolata |
+    | Scatti di anzianità | Articolo 207 | non cambia la busta paga |
+    | Scatti di anzianità | Articolo 209 | calcolata |
+    | Scatti di anzianità | Articolo 298 | non cambia la busta paga |
+    | Scatti di anzianità | Articolo 40 | calcolata |
+
+??? note "Inquadramento e apprendistato: 13 clausole, 10 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Apprendistato | Allegato 15 Articolo 1 | calcolata |
+    | Apprendistato | Allegato 15 Articolo 2 | calcolata |
+    | Apprendistato | Allegato 15 Articolo 3 | calcolata |
+    | Apprendistato | Allegato 4 ter | calcolata |
+    | Apprendistato (2 clausole) | Allegato 5 | calcolata |
+    | Apprendistato | Articolo 190 | calcolata |
+    | Categoria di inquadramento | Articolo 40 | calcolata |
+    | Periodo di prova | Articolo 324 | non cambia la busta paga |
+    | Retribuzione per mansioni superiori | Articolo 154 | calcolata |
+    | Retribuzione per mansioni superiori | Articolo 155 | non cambia la busta paga |
+    | Retribuzione per mansioni superiori | Articolo 38 [↗](https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html) | calcolata |
+    | Retribuzione per mansioni superiori | Articolo 39 | non cambia la busta paga |
+
+??? note "Tredicesima, quattordicesima e premi: 12 clausole, 12 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di risultato | Articolo 23 [↗](https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html) | calcolata |
+    | Provvigioni | Articoli 210 e 211 | calcolata |
+    | Provvigioni | Articolo 193 | calcolata |
+    | Provvigioni | Articolo 204 | calcolata |
+    | Quattordicesima | Articolo 117 | calcolata |
+    | Quattordicesima | Articolo 117 [↗](https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html) | calcolata |
+    | Tredicesima | Art. 116; Art. 117 | calcolata |
+    | Tredicesima | Articoli 116 e 117 | calcolata |
+    | Tredicesima | Articolo 116 | calcolata |
+    | Una tantum (3 clausole) | Una tantum [↗](https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html) | calcolata |
+
+??? note "Orario, straordinari e turni: 24 clausole, 21 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro notturno (2 clausole) | Articolo 174 | calcolata |
+    | Lavoro notturno | Articolo 245 | non cambia la busta paga |
+    | Lavoro notturno | Articolo 263 | calcolata |
+    | Lavoro notturno | Articolo 337 | calcolata |
+    | Orario di lavoro | Articolo 173 | calcolata |
+    | Orario di lavoro | Articolo 191 | calcolata |
+    | Orario di lavoro | Articolo 234 | calcolata |
+    | Orario di lavoro | Articolo 70 | calcolata |
+    | Orario di lavoro | Articolo 76 | calcolata |
+    | Orario di lavoro | Articolo 77 | non cambia la busta paga |
+    | Prestazioni aggiuntive | Articolo 260 | non cambia la busta paga |
+    | Prestazioni aggiuntive (3 clausole) | Articolo 54 | calcolata |
+    | Straordinario | Articoli 82 e 86 | calcolata |
+    | Straordinario | Articolo 148 | calcolata |
+    | Straordinario | Articolo 175 | calcolata |
+    | Straordinario | Articolo 193 | calcolata |
+    | Straordinario | Articolo 236 | calcolata |
+    | Straordinario | Articolo 264 | calcolata |
+    | Straordinario | Articolo 338 | calcolata |
+    | Straordinario | Articolo 52 | calcolata |
+    | Straordinario | Articolo 83 | calcolata |
+
+??? note "Domeniche e festività: 12 clausole, 12 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Articolo 85 | calcolata |
+    | Lavoro festivo | Articolo 176 | calcolata |
+    | Lavoro festivo | Articolo 194 | calcolata |
+    | Lavoro festivo | Articolo 237 | calcolata |
+    | Lavoro festivo | Articolo 265 | calcolata |
+    | Lavoro festivo | Articolo 339 | calcolata |
+    | Lavoro festivo | Articolo 87 | calcolata |
+    | Retribuzione delle festività (5 clausole) | Articolo 86 | calcolata |
+
+??? note "Ferie, permessi e congedi: 19 clausole, 13 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo per violenza di genere (2 clausole) | Articolo 130-bis [↗](https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html) | calcolata |
+    | Ferie | Articoli 88 e 195 | non cambia la busta paga |
+    | Ferie | Articolo 177 | calcolata |
+    | Ferie | Articolo 88 | calcolata |
+    | Permessi retribuiti | Articoli 28, 29 e 156 | non cambia la busta paga |
+    | Permessi retribuiti | Articolo 315 | calcolata |
+    | Permessi retribuiti | Articolo 32 | non cambia la busta paga |
+    | Permessi retribuiti (4 clausole) | Articolo 71 | calcolata |
+    | Permessi retribuiti | Articolo 76 | calcolata |
+    | Permessi retribuiti | Articolo 77 | calcolata |
+    | Permessi retribuiti | Articolo 89 | non cambia la busta paga |
+    | Permessi retribuiti | Articolo 90 | non cambia la busta paga |
+    | Permessi retribuiti | Articolo 91 | non cambia la busta paga |
+    | Permessi retribuiti | Articolo 92 | calcolata |
+    | Richiamo alle armi | Articolo 136 | calcolata |
+
+??? note "Malattia e infortunio: 19 clausole, 17 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro (3 clausole) | Articolo 124 | calcolata |
+    | Infortunio sul lavoro | Articolo 185 | non cambia la busta paga |
+    | Infortunio sul lavoro | Articolo 243 | calcolata |
+    | Infortunio sul lavoro | Articolo 249 | calcolata |
+    | Infortunio sul lavoro | Articolo 289 | calcolata |
+    | Malattia | Articolo 126 | calcolata |
+    | Malattia | Articolo 127 | calcolata |
+    | Malattia | Articolo 130 | non cambia la busta paga |
+    | Malattia (3 clausole) | Articolo 183 | calcolata |
+    | Malattia | Articolo 212 | calcolata |
+    | Malattia | Articolo 220 | calcolata |
+    | Malattia | Articolo 242 | calcolata |
+    | Malattia | Articolo 248 | calcolata |
+    | Malattia | Articolo 288 | calcolata |
+    | Malattia | Articolo 346 | calcolata |
+
+??? note "Maternità, paternità e famiglia: 6 clausole, 6 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità (3 clausole) | Integrazione congedo di maternità [↗](https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html) | calcolata |
+    | Congedo di paternità | Congedo di paternità [↗](https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html) | calcolata |
+    | Congedo parentale | Congedo parentale [↗](https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html) | calcolata |
+    | Riposi per allattamento | Riposi giornalieri [↗](https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html) | calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 12 clausole, 10 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di cassa | Articolo 205 | calcolata |
+    | Indennità di funzione (2 clausole) | Articolo 103 | calcolata |
+    | Indennità di trasferta | Articolo 164 | non cambia la busta paga |
+    | Indennità di trasferta | Articolo 196 | calcolata |
+    | Indennità di trasferta | Articolo 197 e 198 | calcolata |
+    | Maggiorazione stagionale | Articolo 162 | calcolata |
+    | Maggiorazione stagionale | Articolo 227 | calcolata |
+    | Maggiorazione stagionale | Articolo 254 | calcolata |
+    | Maggiorazione stagionale | Articolo 328 | calcolata |
+    | Vitto e alloggio | Allegato 7 | calcolata |
+    | Vitto e alloggio | Articolo 318 | non cambia la busta paga |
+
+??? note "Part-time e contratti a termine: 10 clausole, 7 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Fine anticipata del tempo determinato | Articoli 228 e 255 | calcolata |
+    | Fine anticipata del tempo determinato | Articoli 229 e 256 | calcolata |
+    | Fine anticipata del tempo determinato | Articoli 230 e 258 | non cambia la busta paga |
+    | Fine anticipata del tempo determinato (2 clausole) | Articolo 163 | calcolata |
+    | Lavoro ripartito | Articoli 169 e 170 | non cambia la busta paga |
+    | Part-time | Articolo 45 | calcolata |
+    | Part-time | Articolo 47 | calcolata |
+    | Part-time | Articolo 48 | calcolata |
+    | Part-time | Articolo 49 | non cambia la busta paga |
+
+??? note "Fondi, previdenza e welfare: 12 clausole, 11 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Enti bilaterali | Art. 111 [↗](https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html) | calcolata |
+    | Enti bilaterali | Finanziamento [↗](https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html) | calcolata |
+    | Fondo per la formazione | Articolo 102 | calcolata |
+    | Fondo sanitario | Art. 111 [↗](https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html) | calcolata |
+    | Fondo sanitario | Articolo 101 [↗](https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html) | calcolata |
+    | Fondo sanitario (3 clausole) | Articolo 118 [↗](https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html) | calcolata |
+    | Previdenza complementare (2 clausole) | Articolo 119 | calcolata |
+    | Sostegno al reddito | Allegato 11 | calcolata |
+    | Sostegno al reddito | Allegato 11 | non cambia la busta paga |
+
+??? note "Trattenute, sindacato e sanzioni: 4 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Multa disciplinare | Articolo 214 | non cambia la busta paga |
+    | Multa disciplinare | Articolo 95 | calcolata |
+    | Multa disciplinare | Articolo 96 | calcolata |
+    | Trattenute sindacali | Articolo 35 | calcolata |
+
+??? note "Fine del rapporto e TFR: 14 clausole, 11 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Dimissioni durante la tutela genitoriale | Tutela della genitorialità c. 5 [↗](https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html) | calcolata |
+    | Preavviso (2 clausole) | Articolo 138 | calcolata |
+    | Preavviso | Articolo 139 | calcolata |
+    | Preavviso | Articolo 140 | calcolata |
+    | Preavviso | Articolo 143 | non cambia la busta paga |
+    | Preavviso | Articolo 158 | calcolata |
+    | Preavviso | Articolo 226 | calcolata |
+    | Preavviso | Articolo 331 | calcolata |
+    | Preavviso | Articolo 40 | calcolata |
+    | Preavviso | Articolo 68 | calcolata |
+    | Trattamento di fine rapporto | Articolo 149 [↗](https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html) | non cambia la busta paga |
+    | Trattamento di fine rapporto | Articolo 150 | calcolata |
+    | Trattamento di fine rapporto | Articolo 215 | non cambia la busta paga |
+
+## Per saperne di più
+
+- [Registro tecnico](register/industria-turistica-federturismo.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

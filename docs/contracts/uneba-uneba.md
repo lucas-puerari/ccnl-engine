@@ -1,304 +1,268 @@
 # CCNL Istituzioni Socio-Assistenziali — UNEBA
 
-| | |
+| Lavoratori | 134.985 |
 |---|---|
-| **CNEL code** | `T141` |
-| **Sector** | servizi socio-assistenziali |
-| **Family** | `socio-sanitario` |
-| **Tax sector** | `terziario` |
-| **Last renewal** | 2025-01-24 |
-| **Workers** | 134,985 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 🤖 Verified by AI |
-| **Clauses modelled** | 192 of 192 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - UNEBA
-    - FP-CGIL
-    - FISASCAT-CISL
-    - UILTUCS-UIL
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
-
-0 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 71 verified / 1 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 🤖 Verified by AI | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2025-01-24 |
-| **Last review** | 2026-12-27 |
-| **Latest salary tranche** | 2026-03-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-10-18 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-08 | gpt-6-sol (ai) | confirmed |
-| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-11 | claude-opus-5-5 (ai) | confirmed |
-| 2026-12-23 | claude-opus-5-6 (ai) | confirmed |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | gpt-6-sol (ai) | confirmed |
-| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-27 | claude-sonnet-5-6 (ai) | corrected |
-
-??? note "Review 2026-10-18: claude-opus-5-5"
-    **Scope:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
-
-    - Art. 44 - Tredicesima mensilità (p. 44): "Nel caso di inizio o di cessazione del rapporto di lavoro durante il corso dell’anno la lavoratrice ed il lavoratore avranno diritto a tanti dodicesimi dell’ammontare della 13° mensilità per quanti sono i mesi di servizio prestato. Le frazioni di mese pari o superiori ai 15 giorni saranno considerate come mese intero.". Match: at_least 15.
-
-??? note "Review 2026-11-08: gpt-6-sol"
-    **Scope:** Monthly values on scanned pages, each read twice from the page image by two independent sessions of another model, the second without being told the expected value.
-
-    - 34 values read identically by both readings and equal to the file.
-
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Art. 22 apprenticeship pay of the CCNL UNEBA 2023-2025 (PDF p. 32), text layer; the 2025 accordo (OCR, 30 pages) does not touch it.
-
-    - The apprentice bands are 85% and 90% split at half of the duration, not 90/95/100% in three thirds: apprentices were overpaid.
-
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: hourly_base, bands[0:night_shift], bands[1:night], bands[2:sunday], bands[3:holiday_compensatory_rest], bands[5:night_holiday_compensatory_rest].
-    - Left out: bands[4:holiday]: quote quote_not_in_file; travel: kind share applied by hand.
-
-??? note "Review 2026-12-11: claude-opus-5-5"
-    **Scope:** Art. 73 notice, the dismissal supplement for levels 4–6 and first-or-sixteenth start; checked the later signed renewal for changes.
-
-    - The later signed 2025 renewal cited in the agreement does not replace art. 73. The older source includes the former seventh level although it is not present in the current agreement level list; the notice table retains the source's row without inventing pay for that level.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Overtime: art. 52, PDF p. 59 and 60 (page images).
-
-    - The four rates match the text; they were cited without a page or a quote.
-    - Not modelled: the overtime put in the Banca ore, whose premiums are those of art. 53, and the hours of a worked holiday without the rest (art. 54).
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Art. 69, PDF pp. 75-76, on the page images: the sickness pay.
-
-    - The file paid 100% from the first day; the text gives 90% to the 17th day and 100% from the 18th.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Art. 69, Malattia ed infortunio (printed pp. 74-75), PDF pp. 75-76, on the page images: the pay of a work injury.
-
-    - Art. 69 pays a work injury 90% and then 100% of the pay to the 180th day and has 80% of the INAIL indemnity advanced: neither was in the file, and a work injury was paid the measures of the law alone.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** The working week and the hourly divisor, PDF pages 52 and 57, on the page images.
-
-    - The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 38 hours.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** The months the quattordicesima accrues over, Art. 46 - Quattordicesima mensilità, p. 55-56 (text layer).
-
-    - Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused.
-
-??? note "Review 2026-12-24: gpt-6-sol"
-    **Scope:** Blind reading of the clause by a separate model on the text layer of p. 55-56 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading.
-
-    - MATCH: the twelve months before 1 July, so July to June, with high confidence; the clause gives them by the day and does not name the first and the last month.
-    - MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.
-
-??? note "Review 2026-12-27: claude-opus-5-6"
-    **Scope:** Pay clauses on the text layer of the signed text: art. 22 (pp. 34-39) and All. 4 (pp. 102-118), art. 23 (p. 41), art. 37 (pp. 47-49), arts. 42 and 43 (pp. 52-54), art. 45 (p. 56), art. 48 (p. 57), art. 80 (p. 85), with the CCNL 2017-2019 for the table before the renewal, the suspension of the increments and the day it was signed.
-
-    - The file had no suspension of the increments from 1 June 2020 to 31 December 2022: a worker of level 4S hired on 1 January 2017 was paid the third increment, 28.41 a month, 31 months early.
-    - The coordination allowance (50.00 on fourteen months), the home care allowance (0.50 a day) and the minimo before the renewal were not in the file.
-    - The OSS apprentice of level 4 has the 18 months of the profile, not 24.
-    - Table B of the CCNL 2017-2019 plus the increases gives the Tabella A of every level: 70.00 at 4S.
-    - The quattordicesima was run in June: art. 46 pays it by July, on the pay of 30 June. A worker of level 4S leaving on 30 June 2026 lacked 1,542.86 in the last payslip.
-
-??? note "Review 2026-12-27: claude-opus-5-6"
-    **Scope:** Working time and leave on the text layer of the signed text: art. 21 G and H (PDF pp. 32-33), art. 35 (p. 44), art. 42 (p. 52), arts. 50 to 57 (pp. 57-63), art. 66 (pp. 72-73), art. 71 (p. 77), art. 76 (pp. 81-82). Art. 52 compared with the text of 2017-2019 and with that of 2010-2012.
-
-    - The file had none of the part-time premiums, no pay for a worked holiday without rest, no ROL, no payment of the leave left at the end and no bank of hours: a run asked for them stopped or paid nothing.
-    - A holiday on a Sunday pays its day to who rests on a weekday too; one on a weekday of rest gives a banked day of rest and no pay.
-    - The premium of a banked overtime hour is read as that of art. 52, against a reference of the text to art. 53.
-
-??? note "Review 2026-12-27: claude-opus-5-6"
-    **Scope:** Arts. 12, 22 (sickness of apprentices), 49, 58, 59, 61, 62, 69, 72, 73, 78, 79 and Allegato 7
-
-    - The top-up of a sickness follows the indemnity of INPS: it stopped with the 180th day of an illness over two years and went on when INPS denied the days.
-    - The file had no top-up of the maternity to the whole pay, no health fund and no element in its place, no cap of the fine, no union dues and no price of the meals and the lodging.
-    - A transfer of residence pays the diaria for the family too, three fifths for a child. The bands of the notice, the hourly parental leave and the diaria of a mission keep their values.
-    - Art. 79 (PDF pp. 83-84) names no national pension fund. Laborfonds takes these workers in Trentino-Alto Adige at the 1.05% of the clause.
-
-??? note "Review 2026-12-27: claude-sonnet-5-6"
-    **Scope:** What another model compared with the texts on 27 December 2026, with our values in view as statements to be tried: the text in force of 24 January 2025, the CCNL 2017-2019 and the pages of the Laborfonds note that name UNEBA. The list is of the names of the statements, fixed before each reading. Entry written at 10:09.
-
-    - No amount of the pay tables was contradicted.
-    - CORRECTED on its reading: a holiday on a weekly rest day other than the Sunday was paid at once (59.34 at level 4S) while the clause banks a day of rest; the home care allowance left out who was hired on 14 February 2020; notes and census rows on level 7, the probation, the marriage leave, the 30% of the parental leave, the pension fund, the notice, the hours taken back, the plan of the hours. The corrected statements were read once more.
-    - CHOICE, declared in the notes with their size: the 2.00 euro of the health fund from 2026 added to the 6.00 (14.00 a year); the home care allowance from the hires of 2020; the first three days of an illness INPS denies (160.22) and the illness in the probation; the longer notice in the indemnity (900.00) and its day as a 30th of the month; the ratei withheld from who resigns (214.28); level 4S among the levels 'dal 4 al 6'; the premium of a banked overtime hour; the nights of a Sunday and of a holiday; the pay of July for the fourteenth; the divisor of the hourly parental leave; the premiums and the on-call pay in the TFR; the recall to arms; the lodging at 23.00.
-    - WRITTEN after the last reading, on its words, with no amount moved: the page of art. 23 in the CCNL 2017-2019, the parent who resigns, the whole TFR to Laborfonds, the eight days of the earlier text, the part time planned in shifts and the holidays of a plan on the year.
-    - HELD INCOMPLETE and left so: the father on leave in the place of the mother has up to three months, or four (PDF p. 121), and the caller states the days; the ten workers of the assembly can be counted over several institutes of one body.
-    - NOT ON THE PAGES it had: the CCNL 2010-2012, the rates of INPS and INAIL, hashes and addresses of the sources, and the 5% tax base of the increases.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `Q` | Senior Manager (Quadro) — executive / top-level manager (with function allowance) | € 2,057.15 | 2026-03-01 |
-| `1` | Level 1 — director / facility manager | € 1,934.70 | 2026-03-01 |
-| `2` | Level 2 — service manager / coordinator | € 1,824.49 | 2026-03-01 |
-| `3S` | Level 3 Super — professional educator / qualified technician | € 1,689.78 | 2026-03-01 |
-| `3` | Level 3 — specialist technical worker / educator | € 1,628.56 | 2026-03-01 |
-| `4S` | Level 4 Super — social health care worker (OSS) | € 1,542.86 | 2026-03-01 |
-| `4` | Level 4 — social care worker | € 1,493.89 | 2026-03-01 |
-| `5S` | Level 5 Super — qualified care worker | € 1,469.42 | 2026-03-01 |
-| `5` | Level 5 — basic care worker | € 1,432.66 | 2026-03-01 |
-| `6S` | Level 6 Super — qualified auxiliary worker | € 1,395.94 | 2026-03-01 |
-| `6` | Level 6 — generic auxiliary worker | € 1,359.20 | 2026-03-01 |
-
-## Seniority increments
-
-**Cadence:** every 36 months
-
-**Maximum:** 10 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `Q` | € 34.09 |
-| `1` | € 32.54 |
-| `2` | € 30.99 |
-| `3S` | € 29.95 |
-| `3` | € 28.92 |
-| `4S` | € 28.41 |
-| `4` | € 27.89 |
-| `5S` | € 27.37 |
-| `5` | € 26.86 |
-| `6S` | € 26.34 |
-| `6` | € 25.82 |
-
-## Apprenticeship
-
-**oss** (type: `percentage`)
-
-Destination levels: `4S`, `4`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 9 | 0.85 | not applicable |
-| 9 | 18 | 0.90 | not applicable |
-| 18 | end of track | 1.00 | not applicable |
-
-**standard_36** (type: `percentage`)
-
-Destination levels: `3`, `3S`, `2`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 18 | 0.85 | not applicable |
-| 18 | 36 | 0.90 | not applicable |
-| 36 | end of track | 1.00 | not applicable |
-
-**standard_24** (type: `percentage`)
-
-Destination levels: `4`, `4S`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 12 | 0.85 | not applicable |
-| 12 | 24 | 0.90 | not applicable |
-| 24 | end of track | 1.00 | not applicable |
-
-**standard_18** (type: `percentage`)
-
-Destination levels: `6`, `5`, `5S`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 9 | 0.85 | not applicable |
-| 9 | 18 | 0.90 | not applicable |
-| 18 | end of track | 1.00 | not applicable |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-No CCNL-specific simplifications are recorded.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| https://www.uneba.org/wp-content/uploads/2025/01/contratto-uneba-2025-testo-firmato.pdf | altro | 2025-01-24 | [↗](https://www.uneba.org/wp-content/uploads/2025/01/contratto-uneba-2025-testo-firmato.pdf) |
-| https://olympus.uniurb.it/index.php?Itemid=139&catid=242&id=21943%3A2020uneba&option=com_content&view=article | altro | 2020-01-20 | [↗](https://olympus.uniurb.it/index.php?Itemid=139&catid=242&id=21943%3A2020uneba&option=com_content&view=article) |
-
-??? note "Coverage notes"
-    SALARY MODEL: conglobated (minimi retributivi mensili conglobati per Art. 43 CCNL Jan 2025). All base_salary values are the conglobated tabular minimums; contingenza and EDR are fully absorbed. Back-calculation: Oct 2024 level 4S = 1467.86 / 164 = 8.95 EUR/h; level 2 = 1735.81 / 164 = 10.58 EUR/h; level Q = 1957.15 / 164 = 11.93 EUR/h — consistent across all levels, confirming divisor 164 and conglobated model.
-    
-    TRANCHE DATES: three tranches — Oct 2024, Jul 2025, Mar 2026. Renewal signed 24 Jan 2025 (CCNL 2023-2025). Level 7 was suppressed on 1 February 2025 (art. 43, PDF p. 53) and its staff placed at level 6 (art. 37); not modelled.
-    
-    HOURLY DIVISOR: 164, derived from Art. 50 (38-hour week). Formula: 38 h/week × 52/12 = 164.67, rounded to 164 per contract usage.
-    
-    ADDITIONAL MONTHS: 14 (tredicesima + quattordicesima). Quattordicesima confirmed by Art. 46 CCNL 2025 (erogata in luglio). Applies to all levels.
-    
-    SENIORITY: every 36 months, at most ten increments, amounts of art. 48 (PDF p. 57). The seniority is suspended from 1 June 2020 to 31 December 2022 for who was hired by 14 February 2020, the day the CCNL 2017-2019 was signed; the later hires, of the TEP of its art. 80, are out of the suspension, and from 1 February 2025 their hire date counts (art. 80, p. 85).
-    
-    LEVEL Q — IND_FUN: fixed allowance EUR 100.00/month (Art. 43, 'indennità di funzioni pari a EUR 100,00 mensili lorde'). Paid over 14 mensilità, non-absorbable. Applied to all Q-level workers.
-    
-    APPRENTICESHIP OF THE OSS (art. 22, PDF p. 37; All. 4 profile 10, p. 107): 18 months, 85% for nine and 90% for nine, at level 4S and at level 4. Select it with Apprentice(track='oss'): the two levels are covered by the 24-month track of the other profiles too.
-    
-    APPRENTICESHIP (art. 22, text 2023-2025, PDF p. 32): two bands, 85% and 90% of the minimo conglobato of the destination level, split at half of the duration: 36 months for 2, 3S, 3 (18 + 18), 24 months for 4S and 4 (12 + 12), 18 months for 5S, 5, 6 and the OSS 4S (9 + 9). The earlier 90/95/100% in three bands was wrong.
-    
-    TEP REPEALED: the Trattamento Economico Progressivo of the CCNL 2017-2019 (20%, 45% and 70% of the quattordicesima, no ROL and then half of it, first increment counted from the 37th month) ended with the renewal: from 1 February 2025 all of it is whole (art. 80, PDF p. 85). No run of 2026 has it.
-    
-    ERMT (art. 43, PDF p. 54): 'È fatto salvo il trattamento già riconosciuto da ciascun ente o istituzione ai sensi delle disposizioni di cui all’art. 42 paragrafo 4 (elemento retributivo mensile territoriale ERMT) di cui al CCNL 2010-2012 nonché all’art. 43 del CCNL 2017-2019'. The amount is the one each ente already pays, not a national table: the caller states it as a territorial second-level element (EmployerProfile.second_level_elements, agreement 'territorial'), on the extra months and in the TFR by default.
-    
-    INPS: reuses 2026-terziario.json (TERZIARIO sector). No separate INPS circular rate published for UNEBA; rate is consistent with general terziario sector (same as Commercio and Cooperative Sociali).
-    
-    APPRENTICE SENIORITY (art. 22, PDF p. 36): the apprenticeship does not count for the increments of art. 48; none during it (seniority_increments.apprentice_amount 0.00). The months of an unpaid leave of art. 68 do not count for anyone: the caller states the months of service without them.
-    
-    GRADUALITY (art. 43 bis, PDF pp. 54-55): a company agreement signed with the unions may spread the increases after the first tranche, never past 31 December 2026. Without one the tables hold; a pay below them is not computed.
-    
-    TABLE B (art. 43, PDF p. 53): in the regions with a second-level agreement on the elemento di garanzia the increases are counted from the Tabella B of the CCNL 2017-2019 (level 4S 1397.86), the same table that held everywhere else from 1 January 2022: 1397.86 + 70.00 = 1467.86. The minimi of Tabella A 2024-2026 are therefore those of every region. Before the renewal a region with an agreement paid part of the same sum as an element of its own: the 5% tax is on 70.00, 120.00 and 145.00 at level 4S everywhere.
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/uneba-uneba.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/uneba-uneba.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/uneba-uneba/example.py"
-```
+| **Codice CNEL** | T141 |
+| **Ultimo rinnovo** | - |
+| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 192 su 192 |
+| **Ultimo controllo** | 27 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 164.
+
+| Livello | Dal 1° luglio 2025 | Dal 1° marzo 2026 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---|
+| **Q** | 2.023,82 € | 2.057,15 € | +33,33 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+Socio-Assistenziali+%E2%80%94+UNEBA&level=Q&shown=2023.82+from+2025-07-01%3B+2057.15+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
+| **1** | 1.903,35 € | 1.934,70 € | +31,35 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+Socio-Assistenziali+%E2%80%94+UNEBA&level=1&shown=1903.35+from+2025-07-01%3B+1934.70+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 1.794,93 € | 1.824,49 € | +29,56 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+Socio-Assistenziali+%E2%80%94+UNEBA&level=2&shown=1794.93+from+2025-07-01%3B+1824.49+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
+| **3S** | 1.662,40 € | 1.689,78 € | +27,38 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+Socio-Assistenziali+%E2%80%94+UNEBA&level=3S&shown=1662.40+from+2025-07-01%3B+1689.78+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.602,17 € | 1.628,56 € | +26,39 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+Socio-Assistenziali+%E2%80%94+UNEBA&level=3&shown=1602.17+from+2025-07-01%3B+1628.56+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
+| **4S** | 1.517,86 € | 1.542,86 € | +25,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+Socio-Assistenziali+%E2%80%94+UNEBA&level=4S&shown=1517.86+from+2025-07-01%3B+1542.86+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.469,69 € | 1.493,89 € | +24,20 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+Socio-Assistenziali+%E2%80%94+UNEBA&level=4&shown=1469.69+from+2025-07-01%3B+1493.89+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
+| **5S** | 1.445,61 € | 1.469,42 € | +23,81 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+Socio-Assistenziali+%E2%80%94+UNEBA&level=5S&shown=1445.61+from+2025-07-01%3B+1469.42+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 1.409,44 € | 1.432,66 € | +23,22 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+Socio-Assistenziali+%E2%80%94+UNEBA&level=5&shown=1409.44+from+2025-07-01%3B+1432.66+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
+| **6S** | 1.373,32 € | 1.395,94 € | +22,62 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+Socio-Assistenziali+%E2%80%94+UNEBA&level=6S&shown=1373.32+from+2025-07-01%3B+1395.94+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 1.337,17 € | 1.359,20 € | +22,03 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+Socio-Assistenziali+%E2%80%94+UNEBA&level=6&shown=1337.17+from+2025-07-01%3B+1359.20+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
+
+**Fonte dei minimi:** [uneba-uneba: contratto-uneba-2025-testo-firmato.pdf](https://www.uneba.org/wp-content/uploads/2025/01/contratto-uneba-2025-testo-firmato.pdf), p. 11.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Scatti di anzianità
+
+Uno scatto ogni 36 mesi, al massimo 10.
+
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **Q** | 34,09 € | 1° ottobre 2024 |
+| **1** | 32,54 € | 1° ottobre 2024 |
+| **2** | 30,99 € | 1° ottobre 2024 |
+| **3S** | 29,95 € | 1° ottobre 2024 |
+| **3** | 28,92 € | 1° ottobre 2024 |
+| **4S** | 28,41 € | 1° ottobre 2024 |
+| **4** | 27,89 € | 1° ottobre 2024 |
+| **5S** | 27,37 € | 1° ottobre 2024 |
+| **5** | 26,86 € | 1° ottobre 2024 |
+| **6S** | 26,34 € | 1° ottobre 2024 |
+| **6** | 25,82 € | 1° ottobre 2024 |
+
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per i livelli 4S, 4: oss"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 9 | 85% del livello finale |
+    | 9 | 18 | 90% del livello finale |
+    | 18 | fine | 100% del livello finale |
+
+??? note "Per i livelli 3, 3S, 2: standard 36"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 18 | 85% del livello finale |
+    | 18 | 36 | 90% del livello finale |
+    | 36 | fine | 100% del livello finale |
+
+??? note "Per i livelli 4, 4S: standard 24"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 85% del livello finale |
+    | 12 | 24 | 90% del livello finale |
+    | 24 | fine | 100% del livello finale |
+
+??? note "Per i livelli 6, 5, 5S: standard 18"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 9 | 85% del livello finale |
+    | 9 | 18 | 90% del livello finale |
+    | 18 | fine | 100% del livello finale |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 15 clausole, 12 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Minimo tabellare | Art. -2 | calcolata |
+    | Minimo tabellare | Art. 38 | calcolata |
+    | Minimo tabellare | Art. 41 | calcolata |
+    | Minimo tabellare (2 clausole) | Art. 42 | calcolata |
+    | Minimo tabellare (4 clausole) | Art. 43 | calcolata |
+    | Minimo tabellare (3 clausole) | Art. 43 | non cambia la busta paga |
+    | Minimo tabellare (2 clausole) | Art. 5, applicazione di altri CCNL | calcolata |
+    | Minimo tabellare | Art. 75 | calcolata |
+
+??? note "Scatti e premi di anzianità: 3 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Art. 48 | calcolata |
+    | Scatti di anzianità | Art. 75-76 | calcolata |
+    | Scatti di anzianità | Art. 80 | calcolata |
+
+??? note "Inquadramento e apprendistato: 37 clausole, 29 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Apprendistato (9 clausole) | All. 4 percorso formativo | calcolata |
+    | Apprendistato (2 clausole) | All. 4 profile 1 and 4 | calcolata |
+    | Apprendistato | All. 4 profile 20 | calcolata |
+    | Apprendistato | All. 4 profiles 11-12 | calcolata |
+    | Apprendistato | All. 4 profiles 13-14 | calcolata |
+    | Apprendistato | All. 4 profiles 16-17 | calcolata |
+    | Apprendistato | All. 4 profiles 17-18 | calcolata |
+    | Apprendistato | All. 4 profiles 18-19 | calcolata |
+    | Apprendistato | All. 4 profiles 21-22 | calcolata |
+    | Apprendistato | All. 4 profiles 4-5 | calcolata |
+    | Apprendistato | All. 4 profiles 6-8 | calcolata |
+    | Apprendistato | All. 4 profiles 8-9 | calcolata |
+    | Apprendistato | All. 5 profile 7 | non cambia la busta paga |
+    | Apprendistato | Art. 21-22 | calcolata |
+    | Apprendistato (3 clausole) | Art. 22 | calcolata |
+    | Apprendistato (3 clausole) | Art. 22 | non cambia la busta paga |
+    | Categoria di inquadramento (2 clausole) | Art. 37 | calcolata |
+    | Categoria di inquadramento (3 clausole) | Art. 37 | non cambia la busta paga |
+    | Periodo di prova | Art. 17 | non cambia la busta paga |
+    | Periodo di prova (2 clausole) | Art. 17-18 | calcolata |
+
+??? note "Tredicesima, quattordicesima e premi: 6 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di risultato | Art. 5 | non cambia la busta paga |
+    | Quattordicesima (2 clausole) | Art. 46 | calcolata |
+    | Quattordicesima | Art. 80 | calcolata |
+    | Tredicesima (2 clausole) | Art. 45 | calcolata |
+
+??? note "Orario, straordinari e turni: 16 clausole, 13 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Banca ore | Art. 66 | calcolata |
+    | Lavoro notturno (2 clausole) | Art. 53 | calcolata |
+    | Orario di lavoro | Art. 23 | calcolata |
+    | Orario di lavoro | Art. 23 | non cambia la busta paga |
+    | Orario di lavoro | Art. 28 | non cambia la busta paga |
+    | Orario di lavoro | Art. 50 | calcolata |
+    | Orario di lavoro | Art. 50 | non cambia la busta paga |
+    | Reperibilità (3 clausole) | Art. 56 | calcolata |
+    | Richiamo in servizio | Art. 57 | calcolata |
+    | Straordinario (4 clausole) | Art. 52 | calcolata |
+
+??? note "Domeniche e festività: 6 clausole, 6 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività (2 clausole) | Art. 53 | calcolata |
+    | Domeniche e festività (4 clausole) | Art. 54 | calcolata |
+
+??? note "Ferie, permessi e congedi: 36 clausole, 16 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Aspettativa non retribuita | Art. 24 | calcolata |
+    | Aspettativa non retribuita | Art. 31-34 | calcolata |
+    | Aspettativa non retribuita | Art. 34-35 | calcolata |
+    | Aspettativa non retribuita | Art. 64 | calcolata |
+    | Aspettativa non retribuita | Art. 68 | calcolata |
+    | Congedo per servizio militare | Art. 61 | calcolata |
+    | Congedo per vittime di violenza (2 clausole) | Art. 8 ter | calcolata |
+    | Ferie | Art. 50 | calcolata |
+    | Ferie | Art. 50-52 | non cambia la busta paga |
+    | Ferie (2 clausole) | Art. 55 | calcolata |
+    | Ferie | Art. 55-56 | calcolata |
+    | Permessi RLS | All. 3 Part 1 | non cambia la busta paga |
+    | Permessi RLS | All. 3 Part 1-2 | non cambia la busta paga |
+    | Permessi RLS | All. 3 Part 2 | non cambia la busta paga |
+    | Permessi RLS | All. 3 formazione | calcolata |
+    | Permessi RLS (3 clausole) | All. 3 parte prima | non cambia la busta paga |
+    | Permessi RLS | All. 4 Part 1-2 | non cambia la busta paga |
+    | Permessi RLS | All. 4 Part 2 | non cambia la busta paga |
+    | Permessi elettorali | Art. 65 | non cambia la busta paga |
+    | Permessi per formazione | Art. 36 | calcolata |
+    | Permessi per formazione (2 clausole) | Art. 36 | non cambia la busta paga |
+    | Permessi per formazione sulla sicurezza | All. 3 | non cambia la busta paga |
+    | Permessi per lutto | Art. 64 | non cambia la busta paga |
+    | Permessi per studio | Art. 35 | calcolata |
+    | Permessi retribuiti RLS | All. 3 | non cambia la busta paga |
+    | Permessi sindacali retribuiti | All. 2 Art. 3-6 | non cambia la busta paga |
+    | Permessi sindacali retribuiti | All. 2 art. 8 | non cambia la busta paga |
+    | Permessi sindacali retribuiti | All. 2 election Art. 6-11 | non cambia la busta paga |
+    | Permessi sindacali retribuiti | Art. 10 | non cambia la busta paga |
+    | Permessi sindacali retribuiti | Art. 11 | calcolata |
+    | Permesso retribuito per donazione | Art. 28-33 | non cambia la busta paga |
+
+??? note "Malattia e infortunio: 6 clausole, 6 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro (2 clausole) | Art. 69 | calcolata |
+    | Malattia | Art. 22 | calcolata |
+    | Malattia (3 clausole) | Art. 69 | calcolata |
+
+??? note "Maternità, paternità e famiglia: 25 clausole, 20 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Assegno per il nucleo familiare | Art. 47 | non cambia la busta paga |
+    | Congedo di maternità | All. 7 | calcolata |
+    | Congedo di maternità (3 clausole) | Art. 62 | calcolata |
+    | Congedo di maternità | Art. 62 | non cambia la busta paga |
+    | Congedo di paternità | All. 7 | calcolata |
+    | Congedo di paternità | Art. 62 | calcolata |
+    | Congedo matrimoniale | Art. 63 | non cambia la busta paga |
+    | Congedo parentale (6 clausole) | All. 7 | calcolata |
+    | Congedo parentale (2 clausole) | Art. 62 | calcolata |
+    | Congedo parentale | Art. 62 | non cambia la busta paga |
+    | Congedo per malattia del figlio (4 clausole) | All. 7 | calcolata |
+    | Permessi legge 104 (2 clausole) | Art. 62 | calcolata |
+    | Permessi per motivi familiari | Art. 64 | non cambia la busta paga |
+
+??? note "Indennità, trasferte e rimborsi: 11 clausole, 8 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di assistenza domiciliare | Art. 23 | calcolata |
+    | Indennità di coordinamento | Art. 43 | calcolata |
+    | Indennità di coordinamento | Art. 43-44 | non cambia la busta paga |
+    | Indennità di trasferta (3 clausole) | Art. 58 | calcolata |
+    | Rimborso per trasferimento | Art. 59 | calcolata |
+    | Rimborso spese di viaggio | Art. 33-35 | non cambia la busta paga |
+    | Rimborso spese di viaggio | Art. 60-61 | non cambia la busta paga |
+    | Vitto e alloggio (2 clausole) | Art. 49 | calcolata |
+
+??? note "Part-time e contratti a termine: 8 clausole, 8 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Contratto a tempo determinato | Art. 18 lett. g | calcolata |
+    | Contratto a tempo determinato | Art. 18-19 | calcolata |
+    | Lavoro in somministrazione | Art. 19 | calcolata |
+    | Part-time (2 clausole) | Art. 21 | calcolata |
+    | Part-time | Art. 21 lett. B | calcolata |
+    | Part-time | Art. 21 lett. H | calcolata |
+    | Proroga del contratto a termine | Art. 18 | calcolata |
+
+??? note "Fondi, previdenza e welfare: 7 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Fondo sanitario | Art. 76-77 | non cambia la busta paga |
+    | Fondo sanitario (3 clausole) | Art. 78 | calcolata |
+    | Fondo sanitario | Art. 78-79 | non cambia la busta paga |
+    | Previdenza complementare (2 clausole) | Art. 79 | calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 7 clausole, 6 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Contributo contrattuale di servizio | Art. 81-82 | non cambia la busta paga |
+    | Multa disciplinare (2 clausole) | Art. 72 | calcolata |
+    | Sospensione disciplinare (2 clausole) | Art. 72 | calcolata |
+    | Trattenuta per assenza | Art. 71 | calcolata |
+    | Trattenute sindacali | Art. 12 | calcolata |
+
+??? note "Fine del rapporto e TFR: 9 clausole, 9 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Art. 22 | calcolata |
+    | Preavviso | Art. 62 | calcolata |
+    | Preavviso (3 clausole) | Art. 73 | calcolata |
+    | Trattamento di fine rapporto (4 clausole) | Art. 76 | calcolata |
+
+## Per saperne di più
+
+- [Registro tecnico](register/uneba-uneba.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

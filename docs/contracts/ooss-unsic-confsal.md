@@ -1,263 +1,207 @@
 # CCNL Lavoratori Dipendenti Organizzazioni Sindacali (UNSIC/CONFSAL)
 
-| | |
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 5.272 |
 |---|---|
-| **CNEL code** | `V925` |
-| **Sector** | Organizzazioni sindacali nazionali e territoriali |
-| **Family** | `organizzazioni-associative` |
-| **Tax sector** | `terziario` |
-| **Last renewal** | 2023-01-19 |
-| **Workers** | 5,272 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 2 of 91 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - UNSIC
-    - CONFSAL
-    - ASNALI
-    - SNALV CONFSAL
-    - FNA CONFSAL
-    - CONFIAL
-    - FISMIC CONFSAL
-    - FAST CONFSAL
-    - SNALA CONFSAL
-    - FEDER.AGRI.
-    - FENALCA INTERNATIONAL
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
-
-0 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 24 verified / 13 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2023-01-19 |
-| **Last review** | 2026-12-23 |
-| **Latest salary tranche** | 2028-01-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-10-18 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-01 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-14 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-29 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | gpt-6-sol (ai) | flagged |
-| 2026-12-23 | claude-opus-5-6 (ai) | confirmed |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-
-??? note "Review 2026-10-18: claude-opus-5-5"
-    **Scope:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
-
-    - Art. 52 - Mensilità aggiuntive (p. 93): "Nel caso di inizio o di cessazione del rapporto di lavoro durante il corso dell'anno, il lavoratore dipendente ha diritto a tanti dodicesimi della 13ma e della 14ma per quanti sono i mesi di lavoro prestato. Per tali fini il periodo iniziale o finale superiore a 15 (quindici) giorni è computato come mese intero secondo il criterio della prevalenza.". Match: more_than 15.
-
-??? note "Review 2026-11-01: claude-opus-5-5"
-    **Scope:** The notice clause (Art. 43 — Risoluzione del rapporto di lavoro, p. 83–84).
-
-    - Notice bands checked against the PDF by a separate session (delegated search and independent verification): work_rules.notice.
-
-??? note "Review 2026-11-14: claude-opus-5-5"
-    **Scope:** Art. 58 c. V of the testo definitivo of 26 March 2026 (CNEL V925, PDF p. 34), read on the page image.
-
-    - 2026 salaries confirmed on the signed text; 2027 and 2028 tranches added.
-
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Comporto of several illnesses, against the research of a separate model session; quote checked on the source text.
-
-    - Added the comporto window of the CCNL.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Parental leave by the hour (art. 32 c. 1-bis D.Lgs. 151/2001): the clause located in the cited file by sha256, read from the OCR of the page where the PDF is scanned.
-
-    - Applied: work_rules.parental_hourly.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
-
-    - Sourced: 14 monthly pays.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent).
-
-    - Applied: work_rules.sunday_holidays.
-
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Whether and how apprentices accrue seniority increments.
-
-    - Scatti di anzianità (PDF p. 34): Ai lavoratori dipendenti sono riconosciuti aumenti periodici di anzianità (“scatti di anzianità”) con periodicità triennale, nella misura dell’ 1% del minimo retributivo mensile previsto per il livello di inquadramento applicato.
-    - The apprentice_seniority limitation is replaced by the rule the text gives.
-
-??? note "Review 2026-11-29: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: hourly_base, bands[0:night], bands[1:night_shift], bands[2:holiday], bands[3:night_holiday], none.shift_work.
-    - Left out: travel: kind bands applied by hand; none.sunday: skipped.
-    - Art. 35 (PDF p. 75, OCR checked on the page): the trasferta allowance outside the comune is granted at the employer's discretion up to 45.00 a day: capability basis employer_discretion. Art. 18 (p. 54): overtime 15% from the 41st to the 48th hour, 20% past the 48th, 25% at night, 40% on a holiday night; no rate for daytime holiday overtime.
-
-??? note "Review 2026-12-22: claude-opus-5-6"
-    **Scope:** Art. 43 (PDF pp. 83-84, page images): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva).
-
-    - The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause does not name the extra months: the ratei rest on the civil code. The amount does not change.
-    - The indemnity was out of the TFR base while the text counts the notice there: it is now in it.
-
-??? note "Review 2026-12-23: gpt-6-sol"
-    **Scope:** Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; the PDF has no text layer, and the clauses the findings rest on were then read on the page images (PDF pp. 84, 93 and 95).
-
-    - Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given.
-    - Open, with the two readings the file records: 'il periodo di preavviso sarà computato agli effetti del T.F.R.' names the period and not the indemnity.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Whether the CCNL pays a holiday on a Sunday: art. 45 of the text of 26 March 2026, PDF pp. 29-30 (page images), and art. 23 of the 2023 text, PDF pp. 57-58 (OCR).
-
-    - Art. 45 lists 4 October and the patron saint among the paid holidays; no clause gives a further quota for a holiday on a Sunday. The three days of L. 260/1949 art. 5 stay, and the notes now say that the engine pays nothing for the others.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.
-
-    - The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `1` | Livello I - Direttore Generale | € 2,872.27 | 2028-01-01 |
-| `2` | Livello II - Direttori Nazionali / Coordinatori | € 2,402.23 | 2028-01-01 |
-| `3` | Livello III - Responsabili Regionali / Impiegati di concetto | € 2,159.74 | 2028-01-01 |
-| `4` | Livello IV - Responsabili Zonali / Operatori servizi | € 1,919.76 | 2028-01-01 |
-| `5` | Livello V - Impiegati d'ordine / Addetti | € 1,787.48 | 2028-01-01 |
-| `6` | Livello VI - Usciere / Fattorino / Autista / Addetto pulizie | € 1,636.80 | 2028-01-01 |
-
-## Seniority increments
-
-**Cadence:** every 36 months
-
-**Maximum:** 5 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `1` | € 27.88 |
-| `2` | € 23.32 |
-| `3` | € 20.96 |
-| `4` | € 18.63 |
-| `5` | € 17.35 |
-| `6` | € 15.89 |
-
-## Apprenticeship
-
-**professionalizzante - dest livello 3** (type: `under_classification`)
-
-Destination levels: `3`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 18 | not applicable | 2 |
-| 18 | end of track | not applicable | 1 |
-
-**professionalizzante - dest livello 4** (type: `under_classification`)
-
-Destination levels: `4`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 18 | not applicable | 2 |
-| 18 | end of track | not applicable | 1 |
-
-**professionalizzante - dest livello 5** (type: `under_classification`)
-
-Destination levels: `5`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | end of track | not applicable | 1 |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-No CCNL-specific simplifications are recorded.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf | altro | 2023-01-19 | [↗](https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf) |
-| https://www.kitech.it/ | tabella_retributiva | 2026-03-26 | [↗](https://www.kitech.it/) |
-
-??? note "Coverage notes"
-    CCNL OO.SS. signed 19/01/2023 by UNSIC/CONFSAL. Valid 01/01/2023-31/12/2025; renewed 26/03/2026 for 01/01/2026-31/12/2028.
-    
-    Salary model: conglobated. Art. 49 states 'paga base nazionale conglobata'. No split components.
-    
-    6 levels (1=highest: Direttore Generale, 6=lowest: Usciere/Fattorino). Art. 49 table.
-    
-    Hourly divisor 170: Art. 49 explicit ('divisore convenzionale 170'). Verified: 2746.80/170=16.16, 2065.40/170=12.15, 1565.30/170=9.21.
-    
-    Additional months: 14. Art. 52: gratifica natalizia (13ma) + quattordicesima mensilita.
-    
-    Seniority (Art. 51): triennale (36mo), max 5 scatti, 1% of current tabellare. Amounts stored per tranche.
-    
-    Apprenticeship (Art. 15): under_classification, max 2 levels below destination. 3 tracks (dest 3,4,5). Duration 36mo each with 18/18 split confirmed from CCNL text.
-    
-    No dedicated INPS code per contratticcnl.it. Tax sector=terziario applied.
-    
-    Headcount: 6,968 workers, 830 employers (ADAPT 18 Rapporto CNEL).
-    
-    SALARY 2026-2028: art. 58 c. V of the testo definitivo of 26 March 2026 (CNEL V925, PDF p. 34) sets the monthly pay from 1 January 2026, 2027 and 2028; the 2026 values of the proxy are confirmed and 2027-2028 added.
-    
-    APPRENTICE OF LEVEL 5: art. 15 c. 5 lett. b allows 'fino a due livelli inferiori' (PDF p. 34): below level 5 there is only level 6, so the apprentice is one level below for the whole 36 months; checked on 2026-11-29.
-    
-    APPRENTICE SENIORITY (PDF p. 34; Appendice n. 1, pp. 41 and 46): the apprenticeship is a subordinate contract without a term and the increments are due to every employee, 1% of the minimum of the level applied for each three years; the CCNL sets no apprentice amount of its own, so the apprentice accrues those of the level applied.
-    
-    COMPORTO OF SEVERAL ILLNESSES (Conservazione del posto, PDF p. 82, https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf, sha256 25f8b7efbb81b8eb2dc36c8bbb0157a7125fbcaa0e30c9da0f19e453dcbe9db3): 'Al lavoratore non in prova è garantita la conservazione del posto di lavoro per un periodo massimo di 180 giorni continuativi e/o frazionati in un anno solare. Ai fini del calcolo per la determinazione del periodo di comporto, per anno solare, si intende un periodo di 365 giorni partendo a ritroso dell'ultimo evento morboso [...] Sono esclusi dal computo del periodo di comporto i day hospital, i giorni di ricovero ospedaliero' Modelled as sickness_rules.comporto_windows: 180 days within the 365 days before the day; hospital stays left out; day hospital days are stays the caller states.
-    
-    HOLIDAYS ON A SUNDAY (testo definitivo of 26 March 2026, art. 45, PDF pp. 29-30, sha256 1546200b784416c11ca28857e3205e38150c808eac9888203be72ff7064db5f3): the article lists among the 'giorni festivi e retribuiti' the '4 ottobre' and the 'Santo Patrono del luogo in cui si svolge la prestazione lavorativa', and neither it nor art. 23 of the 2023 text gives a further pay for a holiday on a Sunday. The engine pays the quota of L. 260/1949 art. 5 for 25 April, 1 May and 2 June only: on a Sunday it pays none for 4 October, for the patron saint or for the other days of the list.
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/ooss-unsic-confsal.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/ooss-unsic-confsal/example.py"
-```
+| **Codice CNEL** | V925 |
+| **Ultimo rinnovo** | 19 gennaio 2023 |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 2 su 91 |
+| **Ultimo controllo** | 23 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 170.
+
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---:|---|
+| **1** | 2.788,00 € | 2.829,82 € | 2.872,27 € | +42,45 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavoratori+Dipendenti+Organizzazioni+Sindacali+%28UNSIC%2FCONFSAL%29&level=1&shown=2788.00+from+2026-01-01%3B+2829.82+from+2027-01-01%3B+2872.27+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 2.331,75 € | 2.366,73 € | 2.402,23 € | +35,50 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavoratori+Dipendenti+Organizzazioni+Sindacali+%28UNSIC%2FCONFSAL%29&level=2&shown=2331.75+from+2026-01-01%3B+2366.73+from+2027-01-01%3B+2402.23+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 2.096,38 € | 2.127,83 € | 2.159,74 € | +31,91 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavoratori+Dipendenti+Organizzazioni+Sindacali+%28UNSIC%2FCONFSAL%29&level=3&shown=2096.38+from+2026-01-01%3B+2127.83+from+2027-01-01%3B+2159.74+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.863,44 € | 1.891,39 € | 1.919,76 € | +28,37 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavoratori+Dipendenti+Organizzazioni+Sindacali+%28UNSIC%2FCONFSAL%29&level=4&shown=1863.44+from+2026-01-01%3B+1891.39+from+2027-01-01%3B+1919.76+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 1.735,04 € | 1.761,07 € | 1.787,48 € | +26,41 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavoratori+Dipendenti+Organizzazioni+Sindacali+%28UNSIC%2FCONFSAL%29&level=5&shown=1735.04+from+2026-01-01%3B+1761.07+from+2027-01-01%3B+1787.48+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 1.588,78 € | 1.612,61 € | 1.636,80 € | +24,19 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavoratori+Dipendenti+Organizzazioni+Sindacali+%28UNSIC%2FCONFSAL%29&level=6&shown=1588.78+from+2026-01-01%3B+1612.61+from+2027-01-01%3B+1636.80+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+
+**Fonte dei minimi:** [CCNL OOSS UNSIC-CONFSAL, testo definitivo 26 marzo 2026, depositato al CNEL (V925)](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239762), p. 34.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Scatti di anzianità
+
+Uno scatto ogni 36 mesi, al massimo 5.
+
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **1** | 27,88 € | 1° gennaio 2026 |
+| **2** | 23,32 € | 1° gennaio 2026 |
+| **3** | 20,96 € | 1° gennaio 2026 |
+| **4** | 18,63 € | 1° gennaio 2026 |
+| **5** | 17,35 € | 1° gennaio 2026 |
+| **6** | 15,89 € | 1° gennaio 2026 |
+
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per il livello 3: professionalizzante - dest livello 3"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 18 | 2 livelli sotto |
+    | 18 | fine | un livello sotto |
+
+??? note "Per il livello 4: professionalizzante - dest livello 4"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 18 | 2 livelli sotto |
+    | 18 | fine | un livello sotto |
+
+??? note "Per il livello 5: professionalizzante - dest livello 5"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | un livello sotto |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 27 clausole, 11 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Minimo tabellare | Appendice 1, alta formazione | non ancora calcolata |
+    | Minimo tabellare | Appendice 1, apprendistato e part time | non ancora calcolata |
+    | Minimo tabellare | Appendice 1, disposizioni comuni, 5 | calcolata, lettura da confermare |
+    | Minimo tabellare (5 clausole) | Appendice 1, durata convenzionale | calcolata, lettura da confermare |
+    | Minimo tabellare | Appendice 1, qualifica e diploma | non ancora calcolata |
+    | Minimo tabellare | Appendice 2 | non ancora calcolata |
+    | Minimo tabellare | Appendice 3 | non ancora calcolata |
+    | Minimo tabellare | Appendice 4 | non ancora calcolata |
+    | Minimo tabellare | Appendice 5 | non ancora calcolata |
+    | Minimo tabellare | Art. 21, VI | non ancora calcolata |
+    | Minimo tabellare | Art. 24, II | non ancora calcolata |
+    | Minimo tabellare | Art. 24, V | non ancora calcolata |
+    | Minimo tabellare | Art. 25, III | non ancora calcolata |
+    | Minimo tabellare | Art. 27 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 33, IV | non ancora calcolata |
+    | Minimo tabellare | Art. 58, III | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 58, IV | calcolata, lettura da confermare |
+    | Minimo tabellare (2 clausole) | Art. 58, V | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 59 | non ancora calcolata |
+    | Superminimo aziendale | Art. 3 | non ancora calcolata |
+    | Superminimo aziendale | Art. 58, I.d | non ancora calcolata |
+    | Superminimo aziendale | Art. 58, I.e | non ancora calcolata |
+
+??? note "Scatti e premi di anzianità: 2 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Appendice 1, computo anzianità | non ancora calcolata |
+    | Scatti di anzianità | Art. 60 | calcolata, lettura da confermare |
+
+??? note "Tredicesima, quattordicesima e premi: 5 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di risultato | Art. 5, VII.b | non ancora calcolata |
+    | Quattordicesima | Art. 62 | calcolata, lettura da confermare |
+    | Quattordicesima | Art. 62, II | non ancora calcolata |
+    | Tredicesima | Art. 61 | calcolata, lettura da confermare |
+    | Tredicesima | Art. 61, III | calcolata, lettura da confermare |
+
+??? note "Orario, straordinari e turni: 3 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Banca ore | Art. 29, IV | non ancora calcolata |
+    | Straordinario | Art. 26, IV | non ancora calcolata |
+    | Straordinario | Art. 32, II | non ancora calcolata |
+
+??? note "Domeniche e festività: 2 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Art. 45 | non ancora calcolata |
+    | Domeniche e festività | Art. 45, III | non ancora calcolata |
+
+??? note "Ferie, permessi e congedi: 16 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo per vittime di violenza | Art. 42 | non ancora calcolata |
+    | Ferie | Art. 44 | calcolata, lettura da confermare |
+    | Ferie | Art. 44, III | non ancora calcolata |
+    | Ferie | Art. 44, X | non ancora calcolata |
+    | Permessi retribuiti | Appendice 1, obblighi del datore | non ancora calcolata |
+    | Permessi retribuiti | Art. 34 | non ancora calcolata |
+    | Permessi retribuiti | Art. 35 | non ancora calcolata |
+    | Permessi retribuiti | Art. 35, IV | non ancora calcolata |
+    | Permessi retribuiti | Art. 36 | non ancora calcolata |
+    | Permessi retribuiti | Art. 38 | non ancora calcolata |
+    | Permessi retribuiti | Art. 39 | non ancora calcolata |
+    | Permessi retribuiti | Art. 41 | non ancora calcolata |
+    | Permessi retribuiti | Art. 55 | non ancora calcolata |
+    | Permessi retribuiti | Art. 7 | non ancora calcolata |
+    | Permessi retribuiti | Art. 8 | non ancora calcolata |
+    | Permessi retribuiti | Art. 9 | non ancora calcolata |
+
+??? note "Malattia e infortunio: 9 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Appendice 1, malattia e infortunio | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 53, III | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 53, IV | non ancora calcolata |
+    | Malattia | Appendice 1, malattia e infortunio | non ancora calcolata |
+    | Malattia (2 clausole) | Art. 51, I | calcolata, lettura da confermare |
+    | Malattia | Art. 51, I | non ancora calcolata |
+    | Malattia | Art. 51, II | non ancora calcolata |
+    | Malattia | Art. 52 | non ancora calcolata |
+
+??? note "Maternità, paternità e famiglia: 2 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | Art. 47, II | non ancora calcolata |
+    | Congedo di paternità | Art. 48, II | non ancora calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 6 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di funzione | Art. 58, I.c | non ancora calcolata |
+    | Indennità di trasferta | Art. 54, II | non ancora calcolata |
+    | Rimborso per trasferimento | Art. 55 | non ancora calcolata |
+    | Rimborso spese di trasferta | Art. 54, II | non ancora calcolata |
+    | Rimborso spese di trasferta | Art. 54, III | non ancora calcolata |
+    | Rimborso spese di trasferta | Art. 54, IV | non ancora calcolata |
+
+??? note "Part-time e contratti a termine: 3 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di disponibilità | Art. 21, VII | non ancora calcolata |
+    | Lavoro supplementare | Art. 28, II | non ancora calcolata |
+    | Lavoro supplementare | Art. 28, III | non ancora calcolata |
+
+??? note "Fondi, previdenza e welfare: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Enti bilaterali | Art. 10 | non ancora calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 4 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Trattenuta disciplinare (2 clausole) | Art. 65 | non ancora calcolata |
+    | Trattenuta disciplinare | Art. 68 | non ancora calcolata |
+    | Trattenuta disciplinare | Art. 69 | non ancora calcolata |
+
+??? note "Fine del rapporto e TFR: 11 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Appendice 1, disposizioni comuni, 4 | non ancora calcolata |
+    | Preavviso | Appendice 1, periodo di prova | non ancora calcolata |
+    | Preavviso | Art. 19, II | non ancora calcolata |
+    | Preavviso | Art. 70 | non ancora calcolata |
+    | Preavviso | Art. 71 | calcolata, lettura da confermare |
+    | Preavviso (2 clausole) | Art. 71, I | calcolata |
+    | Preavviso | Art. 71, III | calcolata, lettura da confermare |
+    | Preavviso | Art. 71, V | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 72 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 72, IV | non ancora calcolata |
+
+## Per saperne di più
+
+- [Registro tecnico](register/ooss-unsic-confsal.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

@@ -1,246 +1,174 @@
 # CCNL Industrie Cineaudiovisive (ANICA)
 
-| | |
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 8.038 |
 |---|---|
-| **CNEL code** | `G111` |
-| **Sector** | Cinema e audiovisivo |
-| **Family** | `spettacolo-media` |
-| **Tax sector** | `spettacolo` |
-| **Last renewal** | 2025-07-23 |
-| **Workers** | 8,038 |
-| **Ruleset version** | `2025.1` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 19 of 74 |
+| **Codice CNEL** | G111 |
+| **Ultimo rinnovo** | 23 luglio 2025 |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 19 su 74 |
+| **Ultimo controllo** | 23 dicembre 2026 |
 
-[← Contracts index](index.md)
+## Minimo per livello
 
-??? note "Signatories"
-    - ANICA
-    - SLC-CGIL
-    - FISTEL-CISL
-    - UILCOM-UIL
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
 
-## Coverage
+| Livello | Dal 1° luglio 2026 | Dal 1° luglio 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---:|---|
+| **7S** | 2.618,73 € | 2.764,07 € | 2.909,42 € | +145,35 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industrie+Cineaudiovisive+%28ANICA%29&level=7S&shown=2618.73+from+2026-07-01%3B+2764.07+from+2027-07-01%3B+2909.42+from+2028-01-01&details=contract+page%2C+rules+2025.1) |
+| **7** | 2.507,92 € | 2.647,11 € | 2.786,30 € | +139,19 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industrie+Cineaudiovisive+%28ANICA%29&level=7&shown=2507.92+from+2026-07-01%3B+2647.11+from+2027-07-01%3B+2786.30+from+2028-01-01&details=contract+page%2C+rules+2025.1) |
+| **6S** | 2.282,49 € | 2.404,92 € | 2.527,34 € | +122,42 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industrie+Cineaudiovisive+%28ANICA%29&level=6S&shown=2282.49+from+2026-07-01%3B+2404.92+from+2027-07-01%3B+2527.34+from+2028-01-01&details=contract+page%2C+rules+2025.1) |
+| **6** | 2.209,54 € | 2.328,05 € | 2.446,56 € | +118,51 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industrie+Cineaudiovisive+%28ANICA%29&level=6&shown=2209.54+from+2026-07-01%3B+2328.05+from+2027-07-01%3B+2446.56+from+2028-01-01&details=contract+page%2C+rules+2025.1) |
+| **5S** | 2.016,05 € | 2.121,14 € | 2.226,23 € | +105,09 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industrie+Cineaudiovisive+%28ANICA%29&level=5S&shown=2016.05+from+2026-07-01%3B+2121.14+from+2027-07-01%3B+2226.23+from+2028-01-01&details=contract+page%2C+rules+2025.1) |
+| **5** | 1.968,10 € | 2.069,84 € | 2.171,58 € | +101,74 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industrie+Cineaudiovisive+%28ANICA%29&level=5&shown=1968.10+from+2026-07-01%3B+2069.84+from+2027-07-01%3B+2171.58+from+2028-01-01&details=contract+page%2C+rules+2025.1) |
+| **4S** | 1.912,12 € | 2.007,71 € | 2.103,30 € | +95,59 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industrie+Cineaudiovisive+%28ANICA%29&level=4S&shown=1912.12+from+2026-07-01%3B+2007.71+from+2027-07-01%3B+2103.30+from+2028-01-01&details=contract+page%2C+rules+2025.1) |
+| **4** | 1.800,32 € | 1.890,32 € | 1.980,32 € | +90,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industrie+Cineaudiovisive+%28ANICA%29&level=4&shown=1800.32+from+2026-07-01%3B+1890.32+from+2027-07-01%3B+1980.32+from+2028-01-01&details=contract+page%2C+rules+2025.1) |
+| **3** | 1.632,79 € | 1.711,05 € | 1.789,31 € | +78,26 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industrie+Cineaudiovisive+%28ANICA%29&level=3&shown=1632.79+from+2026-07-01%3B+1711.05+from+2027-07-01%3B+1789.31+from+2028-01-01&details=contract+page%2C+rules+2025.1) |
+| **2** | 1.462,13 € | 1.528,66 € | 1.595,18 € | +66,52 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industrie+Cineaudiovisive+%28ANICA%29&level=2&shown=1462.13+from+2026-07-01%3B+1528.66+from+2027-07-01%3B+1595.18+from+2028-01-01&details=contract+page%2C+rules+2025.1) |
+| **1** | 1.309,54 € | 1.365,44 € | 1.421,34 € | +55,90 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industrie+Cineaudiovisive+%28ANICA%29&level=1&shown=1309.54+from+2026-07-01%3B+1365.44+from+2027-07-01%3B+1421.34+from+2028-01-01&details=contract+page%2C+rules+2025.1) |
 
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
+**Fonte dei minimi:** [cinema-audiovisivi-industria: uilccnl2025.pdf](https://www.uilfpc.it/wp-content/uploads/2025/07/CCNL-Cineaudiovisivo-23-lugllio-2025-con-firme.pdf), p. 55.
 
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
+## Scatti di anzianità
 
-1 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
+Uno scatto ogni 24 mesi, al massimo 5.
 
-## Assurance
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **1** | 12,65 € | 1° gennaio 2025 |
+| **2** | 13,17 € | 1° gennaio 2025 |
+| **3** | 13,94 € | 1° gennaio 2025 |
+| **4** | 14,46 € | 1° gennaio 2025 |
+| **4S** | 14,46 € | 1° gennaio 2025 |
+| **5** | 16,01 € | 1° gennaio 2025 |
+| **5S** | 16,79 € | 1° gennaio 2025 |
+| **6** | 17,56 € | 1° gennaio 2025 |
+| **6S** | 17,56 € | 1° gennaio 2025 |
+| **7** | 19,37 € | 1° gennaio 2025 |
+| **7S** | 20,17 € | 1° gennaio 2025 |
 
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 87 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
+## Cosa prevede il contratto
 
-## Freshness
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-| | |
-|---|---|
-| **Last renewal** | 2025-07-23 |
-| **Last review** | 2026-12-23 |
-| **Latest salary tranche** | 2028-01-01 |
+??? note "Paga base: 6 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Interessi per ritardo della retribuzione | Testo unificato, art. 1 | non ancora calcolata |
+    | Minimo tabellare | Art. 14 | non ancora calcolata |
+    | Minimo tabellare | Art. 19 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 25 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 51 | non ancora calcolata |
+    | Minimo tabellare | Tabella A | calcolata, lettura da confermare |
 
-## Review history
+??? note "Scatti e premi di anzianità: 1 clausola, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Art. 30 | calcolata, lettura da confermare |
 
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-10-18 | claude-opus-5-5 (ai) | corrected |
-| 2026-10-31 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-07 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-08 | gpt-6-sol (ai) | confirmed |
-| 2026-11-14 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-06 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+??? note "Inquadramento e apprendistato: 2 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Apprendistato (2 clausole) | Art. 21 | non ancora calcolata |
 
-??? note "Review 2026-10-18: claude-opus-5-5"
-    **Scope:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
+??? note "Tredicesima, quattordicesima e premi: 2 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Quattordicesima | Art. 27 | calcolata, lettura da confermare |
+    | Tredicesima | Art. 26 | calcolata, lettura da confermare |
 
-    - Art. 26 Gratifica natalizia o 13° mensilità (p. 19): "Nel caso di inizio o cessazione del rapporto di lavoro durante il corso dell'anno, il lavoratore ha diritto a tanti dodicesimi della gratifica natalizia per quanti sono i mesi di servizio prestato presso l'azienda. Le frazioni di mese superiori a 15 giorni sono considerate come mese intero di servizio.". Added: more_than 15 (the file applied the engine default, at least 15 days).
+??? note "Orario, straordinari e turni: 17 clausole, 14 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro notturno | Distribuzione film | calcolata, lettura da confermare |
+    | Lavoro notturno | Doppiaggio film, percentuali | calcolata, lettura da confermare |
+    | Lavoro notturno | Produzione cinematografica, percentuali | calcolata, lettura da confermare |
+    | Lavoro notturno | Sviluppo e stampa | calcolata, lettura da confermare |
+    | Lavoro notturno | Sviluppo e stampa, eccezione | non ancora calcolata |
+    | Lavoro notturno | Teatri di posa | calcolata, lettura da confermare |
+    | Lavoro notturno | Teatri di posa, orario notturno | non ancora calcolata |
+    | Pausa retribuita | Art. 14 | non ancora calcolata |
+    | Straordinario | Distribuzione / Produzione | calcolata |
+    | Straordinario | Distribuzione film, percentuali | calcolata |
+    | Straordinario | Doppiaggio film | calcolata |
+    | Straordinario | Doppiaggio film, percentuali | calcolata |
+    | Straordinario | Sviluppo e stampa | calcolata |
+    | Straordinario | Sviluppo e stampa, percentuali | calcolata |
+    | Straordinario | Teatri di posa | calcolata |
+    | Straordinario (2 clausole) | Teatri di posa, nota a verbale | calcolata |
 
-??? note "Review 2026-10-31: claude-opus-5-5"
-    **Scope:** The comporto and the sick pay of the CCNL counted over several illnesses (work_rules.sickness_rules), read on the signed text.
+??? note "Domeniche e festività: 4 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Art. 28 | calcolata |
+    | Domeniche e festività | Art. 28 | calcolata, lettura da confermare |
+    | Domeniche e festività | Distribuzione film | calcolata, lettura da confermare |
+    | Domeniche e festività | Doppiaggio film | calcolata, lettura da confermare |
 
-    - Art. 35 of the CCNL 9.7.2019 (pp. 24-26, OCR of the signed scan): comporto 12 months, whole pay for 3, 5 or 8 months and half for 3, 4 or 4 by seniority, the absences of the 24 months before each new episode summed. The file kept 270 days of one illness at 100% with an unpaid carenza: corrected to a cumulation over two years with three seniority bands.
+??? note "Ferie, permessi e congedi: 12 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Ferie | Art. 31 | calcolata, lettura da confermare |
+    | Ferie | Art. 31 | non ancora calcolata |
+    | Ferie (2 clausole) | Art. 31, nota a verbale | non ancora calcolata |
+    | Permessi ROL (2 clausole) | Art. 14 | non ancora calcolata |
+    | Permessi per studio | Art. 39 | non ancora calcolata |
+    | Permessi per studio | Art. 40 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 29 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 64 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 68 | non ancora calcolata |
 
-??? note "Review 2026-11-07: claude-opus-5-5"
-    **Scope:** Values a primary-text verification found different from the printed tables (text layer).
+??? note "Malattia e infortunio: 5 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Art. 34 | calcolata |
+    | Malattia (3 clausole) | Art. 35 | calcolata, lettura da confermare |
+    | Malattia | Art. 35, nota a verbale | non ancora calcolata |
 
-    - 36 values corrected to the amounts printed on the cited pages.
+??? note "Maternità, paternità e famiglia: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo matrimoniale | Art. 9 | non ancora calcolata |
 
-??? note "Review 2026-11-08: gpt-6-sol"
-    **Scope:** Monthly values on scanned pages, each read twice from the page image by two independent sessions of another model, the second without being told the expected value.
+??? note "Indennità, trasferte e rimborsi: 8 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di cassa | Testo unificato, art. 5 | non ancora calcolata |
+    | Indennità di trasferimento (2 clausole) | Art. 47 | non ancora calcolata |
+    | Indennità di trasferta | Art. 48 | calcolata, lettura da confermare |
+    | Indennità per lavori pericolosi | Sviluppo e stampa, indennità | non ancora calcolata |
+    | Indennità per lavori pericolosi | Teatri di posa, lavoro fuori stabilimento | non ancora calcolata |
+    | Indennità per sede disagiata | Testo unificato, art. 6 | non ancora calcolata |
+    | Vitto e alloggio | Teatri di posa, vitto | non ancora calcolata |
 
-    - 19 values read identically by both readings and equal to the file.
+??? note "Part-time e contratti a termine: 3 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Part-time (3 clausole) | Art. 19 | non ancora calcolata |
 
-??? note "Review 2026-11-14: claude-opus-5-5"
-    **Scope:** Art. 70 (Asfor Cinema) and Allegato n. 1 (Salute Sempre) of the CCNL of 23 July 2025.
+??? note "Fondi, previdenza e welfare: 5 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Enti bilaterali | Art. 70 | calcolata |
+    | Fondo sanitario | Allegato n. 1 | calcolata |
+    | Previdenza complementare (3 clausole) | Art. 75 | non ancora calcolata |
 
-    - Read both clauses on the page images. The file modelled no fund and stated that no public data existed: added the Asfor Cinema contribution (0,2% of the minimo, twelve months) and the Salute Sempre health fund (10 EUR a month, permanent workers after probation), and closed bilateral_funds_not_modelled.
+??? note "Trattenute, sindacato e sanzioni: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Trattenute sindacali | Art. 65 | non ancora calcolata |
 
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
+??? note "Fine del rapporto e TFR: 7 clausole, 7 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso (6 clausole) | Testo unificato, art. 2 | calcolata |
+    | Trattamento di fine rapporto | Art. 54 | calcolata, lettura da confermare |
 
-    - Sourced: 14 monthly pays.
+## Per saperne di più
 
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: hourly_base, bands[0:night], bands[1:night_early], bands[8:night_shift], bands[9:night_early].
-    - Left out: bands[2:holiday]: more holiday bands the engine cannot tell apart; bands[3:holiday]: more holiday bands the engine cannot tell apart; bands[4:sunday]: more sunday bands the engine cannot tell apart; bands[5:sunday]: more sunday bands the engine cannot tell apart; bands[6:rest_day]: more rest_day bands the engine cannot tell apart; bands[7:rest_day]: more rest_day bands the engine cannot tell apart.
-    - Sector agreements as EmployerProfile.subsector: distribuzione, produzione, doppiaggio, sviluppo_stampa, teatri_di_posa. Holiday, Sunday with moved rest and rest-day work 60% in the other sectors and 50% in the doppiaggio; the night from 21 in distribuzione, produzione and doppiaggio (from 22 in sviluppo e stampa); the 30% periodic night shift of the impiegati in the teatri di posa only. Hours paid apart: holiday and rest day; night, early night, night shift and Sunday with moved rest pay the premium only.
-    - Art. 48 lett. d (PDF p. 34): trasferta 10% of the daily pay for a mission from 12 to 24 hours, times the days beyond.
-
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** INPS regime of the film and audiovisual production employees: FPLS rates and wage-integration fund.
-
-    - Cinema production employees are FPLS-insured and in the FIS, not the CIGO: tax_sector spettacolo. The fixed-term IDIS and additional NASpI of the FPLS remain a narrow limitation.
-
-??? note "Review 2026-12-06: claude-opus-5-5"
-    **Scope:** FPLS fixed terms: IDIS 1%, 1.10% additional NASpI, the workers admitted, and the sickness and maternity ceiling of 120 euro a day.
-
-    - Every fixed term owes the IDIS 1% and the 1.10% additional NASpI by maintainer decision of 2026-12-06 (circ. 56/2024 p. 8 code list): modelled, limitation fpls_fixed_term_rates closed.
-    - The 120 euro daily ceiling of the fixed-term sickness and maternity contributions (circ. 6/2026 p. 11) is modelled as the net of the R808/R809 recovery by maintainer decision of 2026-12-06.
-
-??? note "Review 2026-12-22: claude-opus-5-6"
-    **Scope:** Art. 2 of the Testo unificato of the CCNL of 23 July 2025, definitive signed text (PDF pp. 49-50, page images), with the classification for the levels of the fonici and capisquadra (pp. 6-8, page images).
-
-    - Both terms of the operai are working days and the Saturday of a short week is one of them: a day is a sixth of the week on any week.
-    - The earlier note left the clause out for want of a start and of the resignation terms: the page has both.
-
-??? note "Review 2026-12-22: claude-opus-5-6"
-    **Scope:** Art. 2 of the Testo unificato (PDF p. 50, page image): the row of the impiegati and the fonici with exactly five years of service.
-
-    - The day of the fifth year took the row 'fino a 5 anni' for either party, while 'da 5 a 10 anni' names it too. A dismissal on that day now takes the longer notice; a resignation keeps the shorter.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** The holidays paid on a Sunday: Art. 28 of the signed text of 23 July 2025, PDF p. 23 (page image), and of the 2019 text, PDF p. 20.
-
-    - Art. 28 letter B) lists the Santo Patrono as item 5) and San Francesco (4 Ottobre) as item 7), confirms 16 August (San Rocco) as a holiday and pays 'una delle suddette festività' on a Sunday a 26th: the three were missing.
-    - The rule cited the expired text of 2019; it now cites the signed text of 2025. The treatment of 4 November was not read again.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Overtime rates of the sector agreements of the signed text of 23 July 2025, PDF pp. 51-54, and art. 18, p. 13 (page images).
-
-    - The file had 25%, 50%, 65% and 75% for every sector, from a secondary table. No sector agreement prints them: each has its own rates, three of them by the hour of the day.
-    - U_NIGHT_0 now names the five sectors, with the same rate: a run that states no sector is told so, and is priced with the first one.
-    - Declared readings: the 35% of the impiegati of the teatri di posa replaces the 30% alone; their overtime at night takes the rates of the straordinario feriale; the sixth day has one rate for all its hours.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Art. 34, Infortuni sul lavoro e malattie professionali (PDF p. 26-27, page image), on the pay of a work injury.
-
-    - The file had no injury rule: the run paid the waiting days at the 60% of the law and no top-up.
-    - Art. 34 pays the whole gross pay less the INAIL indemnity to the recovery and names no advance.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `7S` | Livello 7 Super (QA — Quadro) | € 2,909.42 | 2028-01-01 |
-| `7` | Livello 7 (QB — Quadro) | € 2,786.30 | 2028-01-01 |
-| `6S` | Livello 6 Super | € 2,527.34 | 2028-01-01 |
-| `6` | Livello 6 | € 2,446.56 | 2028-01-01 |
-| `5S` | Livello 5 Super | € 2,226.23 | 2028-01-01 |
-| `5` | Livello 5 | € 2,171.58 | 2028-01-01 |
-| `4S` | Livello 4 Super | € 2,103.30 | 2028-01-01 |
-| `4` | Livello 4 | € 1,980.32 | 2028-01-01 |
-| `3` | Livello 3 | € 1,789.31 | 2028-01-01 |
-| `2` | Livello 2 | € 1,595.18 | 2028-01-01 |
-| `1` | Livello 1 | € 1,421.34 | 2028-01-01 |
-
-## Seniority increments
-
-**Cadence:** every 24 months
-
-**Maximum:** 5 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `1` | € 12.65 |
-| `2` | € 13.17 |
-| `3` | € 13.94 |
-| `4` | € 14.46 |
-| `4S` | € 14.46 |
-| `5` | € 16.01 |
-| `5S` | € 16.79 |
-| `6` | € 17.56 |
-| `6S` | € 17.56 |
-| `7` | € 19.37 |
-| `7S` | € 20.17 |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-### Without monetary impact
-
-!!! note ""
-    SIMPLIFICATION: Apprenticeship provisions not modeled (primary CCNL text not publicly available). Field left empty.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153 | altro | 2025-07-23 | [↗](https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153) |
-
-??? note "Coverage notes"
-    Salary model: conglobated (paga base unica, nessuna contingenza/EDR separata). Source: lavoro-economia.it c=153 (CNEL G111), tabella Jul 2026.
-    
-    Hourly divisor 173 (industria standard, confirmed from lavoro-economia.it). Daily divisor: 26.
-    
-    Additional months: 14 (tredicesima + quattordicesima). UILCOM informativa 24/07/2025.
-    
-    Seniority: 5 scatti biennali (cadence_months=24, maximum_count=5). Amounts from published table Jul 2026.
-    
-    Salary periods: 5 tranches — Jan 2025 (+45 at L4), Jan 2026 (+45 at L4), Jul 2026 (+90, published anchor), Jul 2027 (+90), Jan 2028 (+90). Source: quotidianopiu.it + lavoro-economia.it.
-    
-    Non-Jul-2026 salary values computed parametrically: each level scaled by the L4 ratio at each tranche. Published Jul 2026 values are the direct source; others are derived.
-    
-    FUNDS (CCNL of 23 July 2025, ANICA): Asfor Cinema (art. 70, p. 41), 0,2% of the minimo tabellare for every employee 'per ogni mese solare', paid by the employer (twelve months); Salute Sempre (Allegato n. 1, p. 56), 10 EUR a month (120 a year) paid by the employer for the workers 'a tempo indeterminato al superamento del periodo di prova' (apprentices included: their contract is permanent, D.Lgs. 81/2015 art. 41), with the 10% INPS solidarity contribution. The employer names the funds it pays (EmployerProfile.contractual_funds); a firm with its own health plan 'non inferiore' is exempt from Salute Sempre, and neither fund owes an element in its place.
-    
-    SICKNESS INPS REGIME: the employees insured with the Fondo pensioni lavoratori dello spettacolo, operai and impiegati alike, have their own INPS sickness indemnity (INPS circ. 132/2021): from the fourth day, 60% up to the 20th day and 80% from the 21st to the 180th (regime 'spettacolo'), with 40 daily contributions from 1 January of the year before (SicknessEpisode.daily_contributions).
-    
-    TERMINATION NOTICE, special cases not read: the notice of the operai may not overlap the ferie (art. 2, p. 49), which the engine moves for a whole CCNL and not for a category; the service as operaio counts in full after the passage to impiegato (art. 4, p. 50): it is in the recognised service the caller states (Employment.seniority); the party that receives the notice of an impiegato may end the employment at once and owe nothing for the days left (p. 50): the run is not told so and counts them as not worked. Levels 5 and 5S ask whether the worker is a fonico (Employment.roles, with fonico or empty).
-    
-    INPS: the employees of film and audiovisual production are insured with the Fondo pensioni lavoratori dello spettacolo (FPLS): IVS 33% (23.81 employer, 9.19 worker; INPS circ. 154/2014 pp. 3-4) up to the annual massimale, and for the workers enrolled before 1996 the daily massimale of 892 euro in 2026 with the 5% solidarity above it (circ. 6/2026 p. 10); sickness 2.22% (circ. 124/2017 p. 6). Film production is not in the CIGO of art. 10 D.Lgs. 148/2015, whose letter e) names only the 'noleggio e distribuzione dei film e di sviluppo e stampa di pellicola cinematografica': a producer with at least one employee is in the FIS (art. 29 c. 2-bis), which INPS lists for the FPLS workers (circ. 56/2024 p. 6: 0.50% up to five employees, 0.80% above). The spettacolo sector holds these rates (contribution/<year>/spettacolo.json).
-    
-    FPLS FIXED TERM (D.Lgs. 175/2023 art. 7; INPS circ. 56/2024 pp. 3-8): from 1 January 2024 the employer of a fixed-term FPLS worker owes the discontinuity contribution IDIS of 1% and the additional NASpI at 1.10% in place of 1.40% (0.5 points more at each renewal, the c. 29 exclusions unchanged), both on the whole INPS base without the massimale. Circ. 56/2024 p. 8 excludes only the qualification codes of racecourses, gaming, betting and sport; the FPLS qualifications of the film production, distribution, dubbing, development and sound-stage employees (group A 011-142, 155-158, 201, 203-205, 231, 232, INPS circ. 83/2016 all. 1) are none of them. By maintainer decision of 2026-12-06 every fixed term of this CCNL owes the regime, the generic operai of code 205 included, which the D.M. 25 July 2023 list does not name (parameters.fpls_discontinuity). Permanent workers keep their rates (circ. 56/2024 p. 7).
-    
-    FPLS FIXED-TERM SICKNESS AND MATERNITY CEILING (L. 106/2022 art. 10 c. 1; INPS circ. 6/2026 p. 11): the sickness (2.22%) and maternity (0.46%) contributions of a fixed-term FPLS worker fall on the daily pay up to 120 euro in 2026, the excess paid being recovered in the UniEmens flow (codes R808 and R809). By maintainer decision of 2026-12-06 the run charges the net: the two contributions on min(INPS base of the run, 120 x FPLS days), the days being 26 times the share of the calendar days of the month the employment covers, an extra month paid apart taking its month of payment (spettacolo inps.fpls.fixed_term_minor_ceiling).
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/cinema-audiovisivi-industria.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/cinema-audiovisivi-industria/example.py"
-```
+- [Registro tecnico](register/cinema-audiovisivi-industria.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

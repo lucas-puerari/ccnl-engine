@@ -1,339 +1,314 @@
 # CCNL Autoferrotranvieri e Internavigatori (Mobilita/TPL)
 
-| | |
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 111.699 |
 |---|---|
-| **CNEL code** | `I022` |
-| **Sector** | trasporti |
-| **Family** | `trasporti-logistica` |
-| **Tax sector** | `industria` |
-| **Last renewal** | 2024-12-11 |
-| **Workers** | 111,699 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 19 of 167 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - AGENS
-    - ASSTRA
-    - ANAV
-    - FILT-CGIL
-    - FIT-CISL
-    - Uiltrasporti
-    - Faisa-Cisal
-    - UGL-FNA
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
-
-0 documented simplification(s) and 1 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 115 verified / 138 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2024-12-11 |
-| **Last review** | 2026-12-24 |
-| **Latest salary tranche** | 2026-08-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-11-07 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-08 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-14 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-29 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-06 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-06 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-06 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-10 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-10 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-10 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-
-??? note "Review 2026-11-07: claude-opus-5-5"
-    **Scope:** The EDR 2024 of the renewal of 2024 and the AGENS circular Inf. 002/25 (text layer).
-
-    - 'viene istituito un nuovo Elemento Distinto della Retribuzione (EDR 2024) nella misura di 40 euro lordi mensili al parametro 175 che verrà erogato per 14 mensilità': a permanent element paid 14 times a year, not 14 payments; the file set it to zero from May 2026.
-
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** The monthly values of the levels against the primary tables (text layer).
-
-    - 33 values found verbatim on the cited pages and marked verified; 75 left as they were (derived or not on a text page).
-
-??? note "Review 2026-11-14: claude-opus-5-5"
-    **Scope:** Fondo Priamo scheda 'I destinatari e i contributi' (PDF p. 2-3), against the research of a separate model session.
-
-    - Added Fondo Priamo: 2% + 2% for members and the 6.80 monthly contractual contribution for every permanent worker.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
-
-    - Sourced: 14 monthly pays.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Apprentice pay (Apprendistato — trattamento retributivo, PDF p. 9): the elements the percentage applies to, read in the cited file by sha256.
-
-    - apprenticeship_pct_relevant EDR_2024 = true: L’apprendista è assunto al parametro di accesso; l’EDR 2024 è riparametrato sulla scala parametrale, quindi segue il parametro di accesso e non quello finale; non è parte della retribuzione normale.
-    - Clause: L’assunzione dell’apprendista avviene al parametro di accesso del profilo professionale al quale è finalizzata l’attività
-formativa.
-Agli apprendisti spettano gli istituti previsti dal contratto, in quanto applicabili, nonché, tra l’altro, per quanto concerne
-il trattamento economico, la retribuzione tabellare, l’ex indennità di contingenza, il TDR, l’indennità di mensa.
-
-??? note "Review 2026-11-29: claude-opus-5-5"
-    **Scope:** CCNL 23 luglio 1976, art. 16 (PDF p. 9), holidays falling on a Sunday.
-
-    - The CCNL gives a rest day for a holiday on Sunday; by the maintainer's decision of 2026-11-29 the rest day adds to the statutory quota, it does not replace it: the civil holidays of L. 260/1949 art. 5 (25 April, 1 May, 2 June) on a Sunday stay paid a daily quota (CCNL absence divisor) and the rest day is not pay. Where the rest day cannot be given the CCNL pays a day instead: not modelled.
-
-??? note "Review 2026-12-06: claude-opus-5-5"
-    **Scope:** The INPS position of the TPL companies: sector, solidarity fund, sickness, public ownership and the c.a. 3G; closes public_operator_inps_scheme.
-
-    - The file read the terziario rates: FIS and CIGS of the terziario, maternity 0.24 and a 2.44 sickness for the impiegati too. The TPL companies are industria (c.s.c. 1.15.01, 1.15.03), outside the CIG, in the Fondo TPL at 0.50% at every headcount: the industria rates with the fund in place of CIGO and CIGS.
-    - Sickness follows the industria since 2005 (L. 311/2004 art. 1 c. 148; circ. 102/2005): operai 2.22, impiegati none; D.L. 112/2008 art. 20 c. 1-bis and c. 2 leave no exemption for the employer-paid treatment nor for the public companies.
-    - The c.a. 3G rate of circ. 134/2019 is a contribuzione correlata rate: the ordinary rates apply, by maintainer decision of 2026-12-06 (general criterion: closest existing input for a rare case).
-
-??? note "Review 2026-12-06: claude-opus-5-5"
-    **Scope:** Hourly base and divisor, overtime, night, holiday, rest-day and shift supplements: art. 15 of 1976, art. 11 of 1980, art. 3 of 2000, art. 14 of 1997, against the national compilation; renewals after 2013 searched.
-
-    - The overtime bands (10, 15, 20%) were unverified and on the minimo tabellare: the text cumulates 10% overtime, 20% festivo and 10/15% night on the retribuzione normale with the ratei; no night, holiday or shift band existed.
-    - The hourly base had no verified record: the engine derived no hourly rate and every time supplement was left to the caller.
-
-??? note "Review 2026-12-06: claude-opus-5-5"
-    **Scope:** The trasferta of art. 20 (Federtrasporti/ASSTRA) and art. 20/B (ANAC/ANAV), with the AN 28 agosto 2001 amounts, against the national compilation; the AMTAB agreement of July 2017 (p. 59) still applies the 90% of the CCNL.
-
-    - The file had no travel allowance: every trasferta was left to the caller.
-
-??? note "Review 2026-12-10: claude-opus-5-5"
-    **Scope:** Night, holiday, holiday-night and rest-day supplement bands, the night overtime bands and the hourly base, against the signed ipotesi 2015, accordo 2022 and intesa 2024 and the union compilations of 1989 and 2018.
-
-    - The night rates were those of art. 11 of 1980 (10% in rotating shifts, 15% outside): the CCNL 17 giugno 1982 raised them from 1 January 1984 to 20% and 30% (Testo unico aggiornato p. 12; testo coordinato 2018 art. 81 c. 7, p. 100); the 2013 compilation cuts that point (p. 30). NOTTURNO 0.175 -> 0.35, NOTTURNO_TURNI 0.1166667 -> 0.2333333, FESTIVO_NOTTURNO 0.4083333 -> 0.5833333; new FESTIVO_NOTTURNO_TURNI 0.4666667 for rotating shift workers.
-    - The night overtime bands carried the same error: OT_NOTTURNO_TURNI 0.20 -> 0.30, OT_NOTTURNO 0.25 -> 0.40, OT_FESTIVO_NOTTURNO_TURNI 0.40 -> 0.50, OT_FESTIVO_NOTTURNO 0.45 -> 0.60; status verified -> derived (unsigned compilation).
-    - FESTIVO and RIPOSO (20%, rest day paid apart) confirmed against art. 81 c. 2, 6 and 9 of the testo coordinato 2018; still derived, no signed text restates the rate.
-    - The hourly base included the EDR 2024 under the worker-favourable criterion; the signed intesa of 11 December 2024, p. 2, states it 'non rientra nella retribuzione normale' and already includes its incidence on every institute: EDR_2024 now in hourly_base_excluded.
-
-??? note "Review 2026-12-10: claude-opus-5-5"
-    **Scope:** Incidence of the EDR 2024 on every institute of the file; sources of the hourly base (art. 3 of 2000) and divisor (art. 15 of 1976); status of the overtime and supplement bands, against the CNEL I022 deposits 728 and 735, the signed intesa of 11 December 2024 and the accordo of 14 December 2004.
-
-    - Intesa 11 December 2024, p. 2 (scanned image read): the EDR 2024 'non rientra nella retribuzione normale, è comprensivo dell'incidenza su tutti gli istituti diretti, indiretti e differiti di legge e di contratto e non è utile ai fini del trattamento di fine rapporto e della contribuzione del Fondo Priamo'. The file counted it in the daily quota of sickness and insured absences, the trasferta shares of the quota giornaliera della retribuzione normale and the quota of a holiday on Sunday: EDR_2024 now absence_relevant false on every level (paid whole through every insured absence, maternity and parental leave included: maintainer decision of 2026-12-06 (general criterion: worker-favourable reading), the text does not say whether the absent days lose their EDR share), bands_excluded on the ASSTRA road, rail and navigation trasferta, excluded on the Sunday holiday. It stays paid in the 13th and 14th months and out of the TFR and Priamo base (now sourced on the signed intesa, not only the AGENS circular).
-    - The EDR description said it was paid March 2025 to April 2026 only: it is permanent (14 mensilità a year); description corrected on every level.
-    - Residuals not fixed in data: the unused-leave and monetised-permit indemnities and the notice indemnity are measured on the whole monthly pay, so they still count the EDR (0.88 to 2.20 EUR a day on a 26th, par.100-250); an unpaid absence is deducted on the hourly base, which leaves the EDR out, so it is not deducted (same amounts a day).
-    - The CNEL archive holds the typed ipotesi of 27 November 2000 (deposit 728, art. 3 c. 1) and the consolidated Testo unico 1976-1989 (deposit 735, art. 15 and art. 17 with the 1984 night raise); both agree with the 2013 compilation. The hourly base, the individual elements, the divisor 195 (new record) and the week divisors now cite them; no signed scan of art. 3 of 2000 or art. 15 of 1976 was found (CNEL, COTRAL, AMTS, FIT-CISL searched).
-    - Status rule: #2178 set the night overtime and supplement bands to derived because their only source was an unsigned compilation, while OT_DIURNO and OT_FESTIVO stayed verified on the 2013 compilation. Authority is recorded by the document kind, the status says whether the value was checked against the cited location: the six overtime bands and NOTTURNO, NOTTURNO_TURNI, FESTIVO, FESTIVO_NOTTURNO and FESTIVO_NOTTURNO_TURNI are now verified on the CNEL deposit 735, art. 17. RIPOSO stays derived: paying the rest-day hours apart comes from the AN 25 luglio 1997 art. 14, read only in the 2013 compilation.
-
-??? note "Review 2026-12-10: claude-opus-5-5"
-    **Scope:** Trattamento integrativo of the intesa 11 December 2024 (p. 2 punto 3) and the incidence of the EDR 2024 on the leave and notice indemnities.
-
-    - Intesa 11 December 2024, p. 2 punto 3 (scanned page read as image): 40 EUR a month conditional on the company agreement on the working time, 'erogato per 12 mesi', outside the retribuzione normale, its incidence on every institute included, out of the TFR; without the agreement 50% from 1 January 2026, convertible by the company parties into 2 paid days off. The file did not model it: added as TRATT_INTEGRATIVO (40) and TRATT_INTEGRATIVO_50 (20) on every level, chosen by the new employer option integrative_treatment (default no_agreement, the case the text pays without a stated agreement).
-    - AGENS Inf. 003/25 All. 4, Tabella n. 1 (sha256 eb9da875...), cols. I and L: 40 'con accordo aziendale' and 20 'senza accordo aziendale' from gen-26 at every parametro: flat, not riparametrato.
-    - 'Erogato per 12 mesi' read as 12 monthly payments a year with no end date: maintainer decision of 2026-12-06 (general criterion: worker-favourable reading); a single run of 12 months is the other reading.
-    - EDR 2024 and the trattamento integrativo now leave the monthly pay of the leave settlement and the notice indemnity (indemnity_relevant false), per 'comprensivo dell'incidenza su tutti gli istituti diretti, indiretti e differiti di legge e di contratto'. Caveat for the maintainer: the notice indemnity (art. 2121 c.c.) and the pay of untaken leave (D.Lgs. 66/2003 art. 10) are statutory bases; the literal clause is applied, 22.86 to 57.14 EUR a month of EDR plus 40 or 20 of integrativo out of those bases. The file states no notice band (work_rules.notice) and no leave termination basis (leave_rules.termination): neither indemnity is computed for this CCNL today, so the flag takes effect only once they are sourced.
-
-??? note "Review 2026-12-22: claude-opus-5-6"
-    **Scope:** Priamo enrolment fee: the fund's nota informativa of 29 October 2026, scheda 'I costi' (PDF p. 9).
-
-    - The enrolment fee of Priamo, 5.16 EUR of the employer and 5.16 of the worker, was not modelled.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** The incidence clauses of the intesa of 11 December 2024 (p. 2), from what the file stores. Whether each is owed in a month wholly without pay.
-
-    - EDR_2024: In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 22.86 to 57.14 by level. The document is a scan: its clause on unpaid leave was not looked for.
-    - TRATT_INTEGRATIVO: In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 40.00. The document is a scan: its clause on unpaid leave was not looked for.
-    - TRATT_INTEGRATIVO_50: In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 20.00. The document is a scan: its clause on unpaid leave was not looked for.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Art. 31; All. 3, Accordo 19 September 2005, art. 2 (ASSTRA); All. 4, Accordo 15 November 2005, arts. 2 and 3 and Addendum, arts. 2 and 3 (ANAV), PDF pp. 50, 69, 78-79, 81-82, on the page images: the pay of a work injury.
-
-    - The agreements of 2005 (All. 3 and 4) bring the pay of a work injury to the one of the sickness for the whole absence: it was not in the file, and a work injury was paid the measures of the law alone.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** The top-up of the compulsory maternity leave: Art. 8 - Trattamento di maternità, typed text.
-
-    - The file had no maternity rule: the run paid the INPS indemnity alone, with the notice that the treatment of the CCNL was not modelled.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `250` | Parameter 250 — senior officials / executive managers | € 2,657.09 | 2026-08-01 |
-| `230` | Parameter 230 — officials / principal inspectors | € 2,470.97 | 2026-08-01 |
-| `210` | Parameter 210 — operations coordinators | € 2,254.23 | 2026-08-01 |
-| `205` | Parameter 205 — senior supervisors | € 2,213.96 | 2026-08-01 |
-| `202` | Parameter 202 — operations supervisors | € 2,189.81 | 2026-08-01 |
-| `193` | Parameter 193 — operations staff / station masters | € 2,113.32 | 2026-08-01 |
-| `190` | Parameter 190 — principal coordinators | € 2,089.14 | 2026-08-01 |
-| `188` | Parameter 188 — senior coordinators | € 2,071.18 | 2026-08-01 |
-| `183` | Parameter 183 — coordinating agents | € 2,030.87 | 2026-08-01 |
-| `180` | Parameter 180 — agents with coordination functions | € 2,005.84 | 2026-08-01 |
-| `178` | Parameter 178 — senior clerks | € 1,989.72 | 2026-08-01 |
-| `175` | Parameter 175 — office clerks / qualified agents | € 1,965.57 | 2026-08-01 |
-| `170` | Parameter 170 — advanced driving agents | € 1,925.30 | 2026-08-01 |
-| `165` | Parameter 165 — agents with managerial functions | € 1,882.02 | 2026-08-01 |
-| `160` | Parameter 160 — principal operations agents | € 1,841.75 | 2026-08-01 |
-| `158` | Parameter 158 — senior operations agents | € 1,825.64 | 2026-08-01 |
-| `155` | Parameter 155 — qualified driving agents (III) | € 1,798.44 | 2026-08-01 |
-| `154` | Parameter 154 — qualified driving agents (II) | € 1,790.40 | 2026-08-01 |
-| `153` | Parameter 153 — qualified driving agents (I) | € 1,782.36 | 2026-08-01 |
-| `151` | Parameter 151 — driving agents | € 1,766.25 | 2026-08-01 |
-| `145` | Parameter 145 — driving agents (entry) | € 1,717.92 | 2026-08-01 |
-| `143` | Parameter 143 — senior agents | € 1,701.81 | 2026-08-01 |
-| `140` | Parameter 140 — specialist operations agents | € 1,677.65 | 2026-08-01 |
-| `139` | Parameter 139 — specialist operators (II) | € 1,669.60 | 2026-08-01 |
-| `138` | Parameter 138 — specialist operators (I) | € 1,661.54 | 2026-08-01 |
-| `135` | Parameter 135 — operations agents | € 1,633.99 | 2026-08-01 |
-| `130` | Parameter 130 — qualified line agents | € 1,593.73 | 2026-08-01 |
-| `129` | Parameter 129 — line agents | € 1,585.66 | 2026-08-01 |
-| `123` | Parameter 123 — line agents (first year) | € 1,537.35 | 2026-08-01 |
-| `121` | Parameter 121 — qualified operators | € 1,518.61 | 2026-08-01 |
-| `116` | Parameter 116 — qualified operators (entry) | € 1,478.35 | 2026-08-01 |
-| `110` | Parameter 110 — entry-level operators | € 1,430.01 | 2026-08-01 |
-| `100` | Parameter 100 — auxiliary staff and entry-level apprentices | € 1,346.11 | 2026-08-01 |
-
-## Seniority increments
-
-**Cadence:** every 24 months
-
-**Maximum:** 6 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `100` | € 15.33 |
-| `110` | € 16.93 |
-| `116` | € 17.78 |
-| `121` | € 18.54 |
-| `123` | € 19.10 |
-| `129` | € 19.77 |
-| `130` | € 19.92 |
-| `135` | € 20.69 |
-| `138` | € 21.06 |
-| `139` | € 21.06 |
-| `140` | € 21.46 |
-| `143` | € 21.92 |
-| `145` | € 22.22 |
-| `151` | € 23.14 |
-| `153` | € 23.45 |
-| `154` | € 23.60 |
-| `155` | € 23.75 |
-| `158` | € 24.65 |
-| `160` | € 24.65 |
-| `165` | € 25.29 |
-| `170` | € 26.05 |
-| `175` | € 26.85 |
-| `178` | € 27.28 |
-| `180` | € 27.59 |
-| `183` | € 27.83 |
-| `188` | € 28.81 |
-| `190` | € 29.12 |
-| `193` | € 29.58 |
-| `202` | € 30.96 |
-| `205` | € 31.42 |
-| `210` | € 32.18 |
-| `230` | € 35.25 |
-| `250` | € 38.31 |
-
-## Apprenticeship
-
-**professionalizzante** (type: `percentage`)
-
-Destination levels: `100`, `110`, `116`, `121`, `123`, `129`, `130`, `135`, `138`, `139`, `140`, `143`, `145`, `151`, `153`, `154`, `155`, `158`, `160`, `165`, `170`, `175`, `178`, `180`, `183`, `188`, `190`, `193`, `202`, `205`, `210`, `230`, `250`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | end of track | 1.00 | not applicable |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-No CCNL-specific simplifications are recorded.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf | tabella_retributiva | 2024-12-11 | [↗](https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf) |
-| https://www.lavoro-economia.it/contratti/autoferrotranvieri | altro | 2024-12-11 | [↗](https://www.lavoro-economia.it/contratti/autoferrotranvieri) |
-| https://www.agens.it/wp-content/uploads/2025/03/Inf.-002_25.pdf | inps_circolare | 2024-12-11 | [↗](https://www.agens.it/wp-content/uploads/2025/03/Inf.-002_25.pdf) |
-| https://www.thaler.it/assets/files/Transparenzdekret/Autolinien_-_Autoferrotranvieri.pdf | altro | 2024-12-11 | [↗](https://www.thaler.it/assets/files/Transparenzdekret/Autolinien_-_Autoferrotranvieri.pdf) |
-| https://www.lexplain.it/contratto-autoferrotranvieri-parametri-livelli-e-mansioni-come-orientarsi/ | altro | 2024-12-11 | [↗](https://www.lexplain.it/contratto-autoferrotranvieri-parametri-livelli-e-mansioni-come-orientarsi/) |
-
-??? note "Coverage notes"
-    CNEL CODE: I022 confirmed from CNEL archivio contratti (www.cnel.it/Contratti-Collettivi) for the Autoferrotranvieri e Internavigatori sector.
-    
-    SIGNATORIES: employer side — AGENS (aziende ex gestione governativa), ASSTRA (aziende di trasporto pubblico locale), ANAV (autolinee e autoservizi). Union side — FILT-CGIL, FIT-CISL, Uiltrasporti, Faisa-Cisal, UGL-FNA. Confirmed from AGENS circular 20/03/2025.
-    
-    AGREEMENT DATE: 2024-12-11 (intesa preliminare, confirmed in AGENS circular 20/03/2025 as the date that became definitively effective upon scioglimento delle riserve on 20/03/2025). Contract validity: 01/01/2024 to 31/12/2026.
-    
-    SALARY MODEL: conglobated (TOTALE). base_salary per level = tabellare (Sep 2023) + contingenza (frozen since 1992) + TDR (Trattamento Distinto della Retribuzione, 51.65 EUR at par.175) + mensa (16.53 EUR/month, in retribuzione normale per Art. 43) + indennita di funzione (72.30 EUR for par.250, 51.65 EUR for par.230, 0 for all others). Sources: UilTrasporti official salary table PDF (March 2025); Thaler 2022 CCNL summary (contingenza and TDR tables).
-    
-    SALARY TRANCHES: 3 periods. Period 1 (2024-12-11 to 2025-03-01): Sep 2023 tabellare values. Period 2 (2025-03-01 to 2026-08-01): +60 EUR at par.175, pro-rated. Period 3 (2026-08-01 to null): +100 EUR at par.175 (cumulative +160 EUR at par.175). Confirmed from UilTrasporti table and AGENS circular 20/03/2025.
-    
-    HOURLY DIVISOR: 195 = 30 x 39 / 6. Art. 15 of the CCNL 23 luglio 1976 (CNEL deposit 735 of the Testo unico 1976-1989): the monthly amount over 30 for the day, the day over the weekly hours / 6 for the hour; the 39 hours are the signed week of the ipotesi 28 November 2015 (art. 27 c. 1, p. 31). Sources still missing: a signed scan of art. 15 of 1976 and of art. 3 of the accordo 27 November 2000 (the hourly base); the CNEL deposits 735 and 728 are typed texts, the 2013 compilation, the COTRAL copy of 2000 and the AMTS copy of the 2004 accordo agree with them.
-    
-    ADDITIONAL MONTHS: 14 (tredicesima in December + quattordicesima in June). Confirmed from CCNL Art. 40 (tredicesima) and Art. 41 (quattordicesima). Source: Thaler 2022 CCNL summary.
-    
-    SENIORITY: biennale (24 months), maximum 6 scatti. Per-level amounts (EUR/scatto) confirmed from Thaler 2022 CCNL summary table, all 33 parametri. Note: two pairs share the same scatto amount (par.158 = par.160 = 24.65; par.138 = par.139 = 21.06) — this is as published.
-    
-    EDR 2024: fixed_allowances per level, code 'EDR_2024', 40 EUR at par.175 riparametrato, from March 2025 with no end date. Intesa 11 dicembre 2024, p. 2 (signed, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4): 'Tale EDR viene erogato per 14 mensilità, non rientra nella retribuzione normale, è comprensivo dell'incidenza su tutti gli istituti diretti, indiretti e differiti di legge e di contratto e non è utile ai fini del trattamento di fine rapporto e della contribuzione del Fondo Priamo.' Modelled: paid in the 13th and 14th months (14 mensilità); out of the TFR and the Priamo base (tfr_relevant false); out of the hourly base of overtime and supplements (hourly_base_excluded), the travel quota (bands_excluded) and the quota of a holiday on Sunday (excluded); out of the daily quota of sickness, injury and other insured absences (absence_relevant false): neither deducted nor topped up, paid whole like Logistica's EDR 2021, also through maternity, parental leave and sickness past 180 days (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): 'comprensivo dell'incidenza su tutti gli istituti' could also mean the absent days lose their EDR share without top-up; paying it whole is the more favourable reading). Out of the monthly pay of the indemnity of the leave and permits left at the termination and of the notice indemnity (indemnity_relevant false; the file states neither a notice band nor a leave termination basis yet, so the engine computes neither indemnity for this CCNL today). Residual of the engine: an unpaid absence, deducted on the hourly base, does not deduct it (same amounts a day, to the worker's favour).
-    
-    TRATTAMENTO INTEGRATIVO: intesa 11 dicembre 2024, p. 2 punto 3 (signed, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4): 'Al raggiungimento dei predetti accordi è condizionata l'erogazione di una quota del trattamento economico complessivo nella misura di Euro 40 mensili lordi. Tale trattamento, erogato per 12 mesi, non fa parte della retribuzione normale, è comprensivo dell'incidenza su tutti gli istituti diretti, indiretti e differiti di legge e di contratto e non è utile ai fini del trattamento di fine rapporto. In caso di mancato raggiungimento dell'accordo, con decorrenza 1° gennaio 2026, sarà riconosciuto il 50% dell'importo indicato al capoverso precedente. Resta facoltà delle parti a livello aziendale di convertire tale importo in 2 giornate di permesso retribuito.' Modelled as two flat fixed allowances chosen by EmployerProfile.options['integrative_treatment']: TRATT_INTEGRATIVO 40 EUR (company_agreement) and TRATT_INTEGRATIVO_50 20 EUR from 1 January 2026 (no_agreement, the default, with a non-blocking notice); paid_leave pays neither. 12 payments a year (not in the 13th and 14th months), with no end date; out of the TFR and of every quota and indemnity like the EDR 2024. Residuals: the 2 paid days off of paid_leave are not accrued by the engine (the caller records them; a termination does not pay them), and the caller states company_agreement from the month the company agreement takes effect.
-    
-    APPRENTICESHIP: CCNL Art. 36-bis (apprendistato professionalizzante). No wage reduction: the apprentice earns 100% of the destination parametro from day one; the track therefore covers every parametro. Source: Art. 36-bis per AGENS circular 20/03/2025.
-    
-    LEVELS: 33 parametri from 100 to 250. The CCNL classification assigns one or more job profiles per parametro; this file models one level per parametro as the economic unit. Descriptions are representative summaries; multiple job profiles exist at each parametro.
-    
-    APPRENTICE SENIORITY (Art. 22 Contratto di apprendistato professionalizzante, cc. 9-10, p. 150 of the CCNL TPL testo integrato published by AMT Genova, https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf, sha256 288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36): 'L’intero periodo di apprendistato professionalizzante è utile ai fini della maturazione dell’anzianità di servizio, con esclusione dei primi 24 mesi ai soli fini della maturazione degli aumenti periodici di anzianità. 10. Agli apprendisti spettano il trattamento economico [...] secondo quanto previsto dai singoli CCNL.' Reading: the apprentice matures the aumenti periodici after the first 24 months and is paid them at the amounts of the level (seniority_increments.apprentice_level_amount); the exclusion of the first 24 months is in the months the caller states in Employment.seniority.
-    
-    INPS: the TPL companies are classified in the industria, c.s.c. 1.15.01 and 1.15.03 (INPS circ. 27/2016 p. 7: the companies 'sia pubbliche che private' of the autofiloferrotranviari and inland navigation services), and read the 2026 and 2027 industria rates with these changes. Outside the cassa integrazione guadagni, they pay the Fondo di solidarietà per il personale delle aziende di trasporto pubblico (art. 26 D.Lgs. 148/2015, circ. 27/2016 p. 3) in place of CIGO, CIGS and FIS (the assegno of the fund covers the ordinary and the extraordinary causes, circ. 38/2024 p. 6): 0.50%, two thirds employer and one third worker, at every headcount, every employee but the dirigenti (circ. 38/2024 p. 4; parameters.solidarity_fund). Sickness: since 1 January 2005 the INPS sickness treatment of the workers of R.D. 148/1931 follows the industria (L. 311/2004 art. 1 c. 148): the operai are covered and pay the 2.22% (at the industria level since L. 488/1999 art. 49 c. 4), the impiegati are not covered and pay no sickness contribution (INPS circ. 102/2005 pp. 2-3), so the run reads the INPS qualifica of the worker (Employment.category, operaio or impiegato: the CCNL levels name none); the employer-paid treatment of the CCNL does not exempt the operai, as D.L. 112/2008 art. 20 c. 1-bis charges the contribution from 1 May 2011 to the employers who pay the treatment themselves. Public ownership: no rate depends on it in 2026; the companies of the State, of public bodies and of local bodies privatised or of mixed capital pay maternity and the operai sickness from 2009 (D.L. 112/2008 art. 20 c. 2); no source read gives them a NASpI, CUAF or maternity rate of their own: they are the industria ones. IVS 33% (23.81 employer, 9.19 worker), the FPLD with the separate account of the autoferrotranvieri (INPS circ. 134/2019 p. 6). The 32.65% of the gestioni governative or regionali with c.a. 3G (same circular, p. 7) is the rate of the contribuzione correlata of their staff hired after 1995, not a rate of the pay, and no current source gives such employers a different rate: they read the ordinary rates (maintainer decision of 2026-12-06 (general criterion: closest existing input for a rare case)).
-    
-    TIME SUPPLEMENTS: art. 11 of the CCNL 12 marzo 1980 (art. 17 of the Testo unico, CNEL deposit 735): overtime 10%, lavoro festivo (holidays and the missed rest day) 20%, night (22 to 5) 20% in rotating shifts and 30% outside them since 1 January 1984 (10% and 15% before), cumulable, on the hourly quota of the retribuzione normale (art. 3 of 2000, CNEL deposit 728: every element of the level, the seniority and the fixed allowances but the EDR 2024) increased by the ratei of the 13th and 14th months; hourly quota the monthly pay over 30 x the weekly hours / 6 (art. 15 of 1976): 195 for 39 hours, the divisor of a company week in week_divisors. The guardiani di notte take no night maggiorazione (state no night hours for them). The 50% of the hours not worked on a rest day worked short of the normal day and the indemnity for a rest day lost for good are stated by the caller.
-    
-    WORKER CATEGORY: the INPS rates and sickness cover read the qualifica (operaio or impiegato), and the classification of the CCNL 27 novembre 2000 (art. 2, profiles and parametri, pp. 72-76; derivation tables E.1/1-E.1/4, pp. 83-85) names areas and profiles, not qualifiche. The old qualifiche of the derivation tables, with art. 4/A.2 (personale operaio) and 4/A.3 (impiegati tecnici ed amministrativi) of 1976 (p. 7), settle the category only where a parametro holds the profiles of one area: 155 is only the operatore qualificato di ufficio (parametro 2°) of the area amministrazione e servizi (old segretario, operatore CED): impiegato; 160 is only the operatore qualificato (parametro 2°) of the area manutenzione, impianti e officine (old 'operaio qualificato'): operaio. Every other parametro mixes areas (130: operatore di ufficio and operatore di manutenzione; 140: operatore di esercizio, capo treno, operatore qualificato di ufficio and di manutenzione; 175: operatore di esercizio and collaboratore di ufficio) or holds the esercizio staff, whose qualifica the CCNL and the INPS sources read do not state, or area 1, whose workers the company names quadri (CCNL 27 novembre 2000 art. 2 lett. A punto 8, p. 70): the request states Employment.category for them.
-    
-    TRASFERTA: art. 20 of the CCNL 23 luglio 1976 (ASSTRA companies, ex Federtrasporti) pays shares of the quota giornaliera of the retribuzione normale (monthly pay over 30): diaria parziale 15% and intera 50% past 7 and 12 hours away in the road services, 4 and 7 in rail (EmployerProfile.subsector 'ferrovie'), 5 and 8 in inland navigation ('navigazione'), plus the pernottazione 40% on a night away. Art. 20/B (ANAV companies, ex ANAC, subsector 'anav') pays 13.27, 26.55 or 39.82 past 7, 14 or 21 hours to the travelling staff, 39.82 a day past 21 hours of mission to the impiegati. An employer stating no sub-sector is priced with the ASSTRA road rule, the general one and the higher, with a notice that does not block the payment (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The diaria ridotta of art. 21, the concorso pasti and the pernottamento indemnity of art. 20/B c. 2 are separate allowances the caller states.
-    
-    TIME SUPPLEMENTS: the overtime bands and the night, holiday and holiday-night bands are verified on the CNEL deposit 735 (Testo unico 1976-1989, art. 17 with the 1984 raise of the night rates), a typed consolidated text; the signed texts at hand (ipotesi 28 November 2015, accordo 10 May 2022, intesa 11 December 2024 and verbale 20 March 2025) confirm the base and the revaluation of 'lavoro straordinario, festivo e notturno' but do not restate the percentages. RIPOSO stays derived: its rate is the festivo of art. 11, but paying the rest-day hours apart comes from the Accordo nazionale 25 luglio 1997 art. 14, read only in the 2013 compilation. Missing: a signed scan of the CCNL 12 marzo 1980 art. 11, of the CCNL 17 giugno 1982 and of the AN 25 luglio 1997.
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/autoferrotranvieri-internavigatori.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/autoferrotranvieri-internavigatori/example.py"
-```
+| **Codice CNEL** | I022 |
+| **Ultimo rinnovo** | 11 dicembre 2024 |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 19 su 167 |
+| **Ultimo controllo** | 24 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 195.
+
+| Livello | Dal 1° marzo 2025 | Dal 1° agosto 2026 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---|
+| **250** | 2.514,23 € | 2.657,09 € | +142,86 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=250&shown=2514.23+from+2025-03-01%3B+2657.09+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **230** | 2.339,54 € | 2.470,97 € | +131,43 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=230&shown=2339.54+from+2025-03-01%3B+2470.97+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **210** | 2.134,23 € | 2.254,23 € | +120,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=210&shown=2134.23+from+2025-03-01%3B+2254.23+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **205** | 2.096,82 € | 2.213,96 € | +117,14 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=205&shown=2096.82+from+2025-03-01%3B+2213.96+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **202** | 2.074,38 € | 2.189,81 € | +115,43 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=202&shown=2074.38+from+2025-03-01%3B+2189.81+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **193** | 2.003,03 € | 2.113,32 € | +110,29 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=193&shown=2003.03+from+2025-03-01%3B+2113.32+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **190** | 1.980,57 € | 2.089,14 € | +108,57 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=190&shown=1980.57+from+2025-03-01%3B+2089.14+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **188** | 1.963,75 € | 2.071,18 € | +107,43 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=188&shown=1963.75+from+2025-03-01%3B+2071.18+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **183** | 1.926,30 € | 2.030,87 € | +104,57 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=183&shown=1926.30+from+2025-03-01%3B+2030.87+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **180** | 1.902,98 € | 2.005,84 € | +102,86 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=180&shown=1902.98+from+2025-03-01%3B+2005.84+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **178** | 1.888,01 € | 1.989,72 € | +101,71 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=178&shown=1888.01+from+2025-03-01%3B+1989.72+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **175** | 1.865,57 € | 1.965,57 € | +100,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=175&shown=1865.57+from+2025-03-01%3B+1965.57+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **170** | 1.828,16 € | 1.925,30 € | +97,14 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=170&shown=1828.16+from+2025-03-01%3B+1925.30+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **165** | 1.787,73 € | 1.882,02 € | +94,29 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=165&shown=1787.73+from+2025-03-01%3B+1882.02+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **160** | 1.750,32 € | 1.841,75 € | +91,43 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=160&shown=1750.32+from+2025-03-01%3B+1841.75+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **158** | 1.735,35 € | 1.825,64 € | +90,29 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=158&shown=1735.35+from+2025-03-01%3B+1825.64+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **155** | 1.709,87 € | 1.798,44 € | +88,57 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=155&shown=1709.87+from+2025-03-01%3B+1798.44+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **154** | 1.702,40 € | 1.790,40 € | +88,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=154&shown=1702.40+from+2025-03-01%3B+1790.40+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **153** | 1.694,93 € | 1.782,36 € | +87,43 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=153&shown=1694.93+from+2025-03-01%3B+1782.36+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **151** | 1.679,96 € | 1.766,25 € | +86,29 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=151&shown=1679.96+from+2025-03-01%3B+1766.25+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **145** | 1.635,06 € | 1.717,92 € | +82,86 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=145&shown=1635.06+from+2025-03-01%3B+1717.92+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **143** | 1.620,10 € | 1.701,81 € | +81,71 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=143&shown=1620.10+from+2025-03-01%3B+1701.81+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **140** | 1.597,65 € | 1.677,65 € | +80,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=140&shown=1597.65+from+2025-03-01%3B+1677.65+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **139** | 1.590,17 € | 1.669,60 € | +79,43 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=139&shown=1590.17+from+2025-03-01%3B+1669.60+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **138** | 1.582,68 € | 1.661,54 € | +78,86 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=138&shown=1582.68+from+2025-03-01%3B+1661.54+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **135** | 1.556,85 € | 1.633,99 € | +77,14 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=135&shown=1556.85+from+2025-03-01%3B+1633.99+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **130** | 1.519,44 € | 1.593,73 € | +74,29 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=130&shown=1519.44+from+2025-03-01%3B+1593.73+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **129** | 1.511,95 € | 1.585,66 € | +73,71 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=129&shown=1511.95+from+2025-03-01%3B+1585.66+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **123** | 1.467,06 € | 1.537,35 € | +70,29 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=123&shown=1467.06+from+2025-03-01%3B+1537.35+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **121** | 1.449,47 € | 1.518,61 € | +69,14 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=121&shown=1449.47+from+2025-03-01%3B+1518.61+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **116** | 1.412,06 € | 1.478,35 € | +66,29 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=116&shown=1412.06+from+2025-03-01%3B+1478.35+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **110** | 1.367,15 € | 1.430,01 € | +62,86 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=110&shown=1367.15+from+2025-03-01%3B+1430.01+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **100** | 1.288,97 € | 1.346,11 € | +57,14 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=100&shown=1288.97+from+2025-03-01%3B+1346.11+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+
+**Fonte dei minimi:** [tabella-autoferro-pdf](https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf).
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Scatti di anzianità
+
+Uno scatto ogni 24 mesi, al massimo 6.
+
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **100** | 15,33 € | 11 dicembre 2024 |
+| **110** | 16,93 € | 11 dicembre 2024 |
+| **116** | 17,78 € | 11 dicembre 2024 |
+| **121** | 18,54 € | 11 dicembre 2024 |
+| **123** | 19,10 € | 11 dicembre 2024 |
+| **129** | 19,77 € | 11 dicembre 2024 |
+| **130** | 19,92 € | 11 dicembre 2024 |
+| **135** | 20,69 € | 11 dicembre 2024 |
+| **138** | 21,06 € | 11 dicembre 2024 |
+| **139** | 21,06 € | 11 dicembre 2024 |
+| **140** | 21,46 € | 11 dicembre 2024 |
+| **143** | 21,92 € | 11 dicembre 2024 |
+| **145** | 22,22 € | 11 dicembre 2024 |
+| **151** | 23,14 € | 11 dicembre 2024 |
+| **153** | 23,45 € | 11 dicembre 2024 |
+| **154** | 23,60 € | 11 dicembre 2024 |
+| **155** | 23,75 € | 11 dicembre 2024 |
+| **158** | 24,65 € | 11 dicembre 2024 |
+| **160** | 24,65 € | 11 dicembre 2024 |
+| **165** | 25,29 € | 11 dicembre 2024 |
+| **170** | 26,05 € | 11 dicembre 2024 |
+| **175** | 26,85 € | 11 dicembre 2024 |
+| **178** | 27,28 € | 11 dicembre 2024 |
+| **180** | 27,59 € | 11 dicembre 2024 |
+| **183** | 27,83 € | 11 dicembre 2024 |
+| **188** | 28,81 € | 11 dicembre 2024 |
+| **190** | 29,12 € | 11 dicembre 2024 |
+| **193** | 29,58 € | 11 dicembre 2024 |
+| **202** | 30,96 € | 11 dicembre 2024 |
+| **205** | 31,42 € | 11 dicembre 2024 |
+| **210** | 32,18 € | 11 dicembre 2024 |
+| **230** | 35,25 € | 11 dicembre 2024 |
+| **250** | 38,31 € | 11 dicembre 2024 |
+
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per i livelli 100, 110, 116, 121, 123, 129, 130, 135, 138, 139, 140, 143, 145, 151, 153, 154, 155, 158, 160, 165, 170, 175, 178, 180, 183, 188, 190, 193, 202, 205, 210, 230, 250: professionalizzante"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | 100% del livello finale |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 47 clausole, 8 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Assegno ad personam | Accordo 1986 allegato 2 | non ancora calcolata |
+    | Assegno ad personam | CCNL 2000 art. 3 | non ancora calcolata |
+    | Compenso per formazione | Accordo 1996 punto 6 | non ancora calcolata |
+    | Compenso per formazione | Art. 22 comma 15 | non ancora calcolata |
+    | Compenso per formazione | Art. 35 comma 11 | non ancora calcolata |
+    | Divisore orario | Art. 15 | calcolata |
+    | EDR 2024 | Punto 2 | calcolata |
+    | EDR 2024 | Tabella n. 1 | calcolata |
+    | Elemento perequativo | Art. 3 comma 6 | non ancora calcolata |
+    | Elemento perequativo | CCNL 2004 art. 5 | non ancora calcolata |
+    | Minimo tabellare | Accordo 10 ottobre 2001 | non ancora calcolata |
+    | Minimo tabellare | Accordo 10 ottobre 2001 C.1/11 | non ancora calcolata |
+    | Minimo tabellare | Accordo 10 ottobre 2001 C.2/10 | non ancora calcolata |
+    | Minimo tabellare | Accordo 10 ottobre 2001 C.2/12 | non ancora calcolata |
+    | Minimo tabellare | Accordo 1986 allegato 2 | non ancora calcolata |
+    | Minimo tabellare | Accordo 4 aprile 2001 | non ancora calcolata |
+    | Minimo tabellare | Accordo 4 aprile 2001 C.2/7 | non ancora calcolata |
+    | Minimo tabellare | Accordo 4 aprile 2001 C.2/8 | non ancora calcolata |
+    | Minimo tabellare | Art. 20 comma 3 | non ancora calcolata |
+    | Minimo tabellare | Art. 22 commi 8-9 | non ancora calcolata |
+    | Minimo tabellare | Art. 27 comma 1 | non ancora calcolata |
+    | Minimo tabellare | Art. 39 | non ancora calcolata |
+    | Minimo tabellare (6 clausole) | CCNL 2000 art. 2 | non ancora calcolata |
+    | Minimo tabellare | CCNL 2000 art. 2 C.1/2 | non ancora calcolata |
+    | Minimo tabellare | CCNL 2000 art. 2 C.1/3-4 | non ancora calcolata |
+    | Minimo tabellare | CCNL 2000 art. 2 C.2/1 | non ancora calcolata |
+    | Minimo tabellare | CCNL 2000 art. 2 C.2/3 | non ancora calcolata |
+    | Minimo tabellare | CCNL 2000 art. 2 C.2/4 | non ancora calcolata |
+    | Minimo tabellare | CCNL 2000 art. 2 C.2/6 | non ancora calcolata |
+    | Minimo tabellare | CCNL 2000 art. 3 punto 1 | non ancora calcolata |
+    | Minimo tabellare (2 clausole) | CCNL 2004 art. 4 | non ancora calcolata |
+    | Minimo tabellare | Punto 1 | calcolata, lettura da confermare |
+    | Minimo tabellare | Tabella n. 1 | calcolata, lettura da confermare |
+    | Retribuzione per sospensione aziendale | Allegato A art. 11 | non ancora calcolata |
+    | Retribuzione per sospensione patente | Art. 35 comma 2 | non ancora calcolata |
+    | Superminimo aziendale | Art. 13 | non ancora calcolata |
+    | Superminimo aziendale | Art. 22 comma 9 | non ancora calcolata |
+    | Trattamento integrativo contrattuale (2 clausole) | Punto 3 | calcolata |
+    | Trattamento integrativo contrattuale | Punto 3 | non ancora calcolata |
+    | Trattamento integrativo contrattuale | Tabella n. 1 | calcolata |
+
+??? note "Scatti e premi di anzianità: 5 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Art. 19 comma 9 | non ancora calcolata |
+    | Scatti di anzianità | Art. 20 comma 3 | non ancora calcolata |
+    | Scatti di anzianità | Art. 22 comma 10 | calcolata |
+    | Scatti di anzianità | CCNL 1997 art. 3 | non ancora calcolata |
+    | Scatti di anzianità | CCNL 2004 art. 2 | non ancora calcolata |
+
+??? note "Inquadramento e apprendistato: 7 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Categoria di inquadramento (5 clausole) | All. 3 tabella impiegati/operai | non ancora calcolata |
+    | Categoria di inquadramento | CCNL 2000 art. 2 | non ancora calcolata |
+    | Differenza retributiva per reggenza | R.D. 148/1931 allegato A art. 18 | non ancora calcolata |
+
+??? note "Tredicesima, quattordicesima e premi: 8 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Incentivo vendita biglietti (2 clausole) | Art. 36 comma 5 | non ancora calcolata |
+    | Premio di risultato | Art. 19 comma 5 | non ancora calcolata |
+    | Premio di risultato | Art. 4 comma 2 | non ancora calcolata |
+    | Premio di risultato | CCNL 1997 art. 6 | non ancora calcolata |
+    | Premio per guida senza incidenti | Art. 13 | non ancora calcolata |
+    | Quattordicesima | Art. 19 | non ancora calcolata |
+    | Tredicesima | Art. 18 | non ancora calcolata |
+
+??? note "Orario, straordinari e turni: 9 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Compenso per secondo autista | Art. 27 comma 7 | non ancora calcolata |
+    | Indennità di turno | CCNL 1981 punto 5 | non ancora calcolata |
+    | Lavoro notturno | CCNL 1980 art. 11 | calcolata |
+    | Orario flessibile | Art. 20 comma 20 | non ancora calcolata |
+    | Reperibilità | CCNL 2000 art. 9 | non ancora calcolata |
+    | Straordinario | Art. 20 comma 7 | non ancora calcolata |
+    | Straordinario | Art. 20/B | non ancora calcolata |
+    | Straordinario | Art. 28 comma 1 | non ancora calcolata |
+    | Straordinario | CCNL 1980 art. 11 | calcolata |
+
+??? note "Domeniche e festività: 6 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Art. 16 | non ancora calcolata |
+    | Domeniche e festività | CCNL 1980 art. 11 | calcolata |
+    | Domeniche e festività | CCNL 1981 punto 5 | non ancora calcolata |
+    | Festività soppresse retribuite | Art. 29 comma 1 | non ancora calcolata |
+    | Riposo settimanale | CCNL 1980 art. 11 | non ancora calcolata |
+    | Riposo settimanale | CCNL 1997 art. 14 | non ancora calcolata |
+
+??? note "Ferie, permessi e congedi: 14 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Assenze non retribuite | Art. 63 | non ancora calcolata |
+    | Ferie | Art. 29 comma 2 | non ancora calcolata |
+    | Ferie (3 clausole) | CCNL 1980 art. 10 | non ancora calcolata |
+    | Ferie | CCNL 2000 art. 5 | non ancora calcolata |
+    | Permessi per studio | Art. 53 | non ancora calcolata |
+    | Permessi retribuiti | CCNL 2004 art. 6 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 10 comma 2 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 30 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 8 comma 1 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 8 comma 6 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 8 comma 7 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 9 comma 4.4 | non ancora calcolata |
+
+??? note "Malattia e infortunio: 23 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | All. 3 art. 2 comma 3 | calcolata |
+    | Infortunio sul lavoro | All. 3 art. 3 comma 3 | non ancora calcolata |
+    | Infortunio sul lavoro (2 clausole) | All. 4 addendum art. 2 | calcolata |
+    | Infortunio sul lavoro | All. 4 art. 2 comma 3 | calcolata |
+    | Infortunio sul lavoro | Allegato A art. 8 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 31 comma 2 | non ancora calcolata |
+    | Malattia | All. 3 art. 1 comma 4 | non ancora calcolata |
+    | Malattia | All. 3 art. 1 comma 7 | non ancora calcolata |
+    | Malattia | All. 3 art. 1 commi 5-6 | non ancora calcolata |
+    | Malattia | All. 3 art. 3 comma 3 | non ancora calcolata |
+    | Malattia | All. 3 art. 4 comma 1 | non ancora calcolata |
+    | Malattia | All. 3 clausole di salvaguardia | non ancora calcolata |
+    | Malattia | All. 4 addendum art. 1 | non ancora calcolata |
+    | Malattia | All. 4 art. 1 comma 4 | non ancora calcolata |
+    | Malattia | All. 4 art. 1 comma 5 | non ancora calcolata |
+    | Malattia | All. 4 art. 3 comma 5 | non ancora calcolata |
+    | Malattia | All. 4 art. 4 comma 2 | non ancora calcolata |
+    | Malattia (2 clausole) | Allegato A art. 7 | non ancora calcolata |
+    | Malattia (2 clausole) | Art. 22 comma 11 | non ancora calcolata |
+    | Malattia | Art. 31 comma 2 | non ancora calcolata |
+
+??? note "Maternità, paternità e famiglia: 8 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità (2 clausole) | Allegato A art. 10 | non ancora calcolata |
+    | Congedo di maternità | CCNL 2000 art. 8 | calcolata |
+    | Congedo matrimoniale | Art. 52 | non ancora calcolata |
+    | Congedo parentale | Allegato A art. 10 | non ancora calcolata |
+    | Congedo parentale | Art. 33 comma 3 | non ancora calcolata |
+    | Permessi per cura dei figli | Art. 33 comma 2 | non ancora calcolata |
+    | Riposi per allattamento | Allegato A art. 10 | non ancora calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 21 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di funzione | Accordo 1987 art. 5 | non ancora calcolata |
+    | Indennità di funzione | CCNL 1989 punto 6 | non ancora calcolata |
+    | Indennità di funzione | CCNL 2000 art. 2 punto 8 | non ancora calcolata |
+    | Indennità di presenza | CCNL 1981 punto 4 | non ancora calcolata |
+    | Indennità di trasferta | Art. 20 comma 11 | non ancora calcolata |
+    | Indennità di trasferta | Art. 20 comma 3 | calcolata |
+    | Indennità di trasferta (2 clausole) | Art. 20/B | calcolata |
+    | Indennità di trasferta (2 clausole) | Art. 20/B | non ancora calcolata |
+    | Indennità di trasferta | Art. 30 lettera B | non ancora calcolata |
+    | Indennità giornaliera ridotta (2 clausole) | Art. 21 | non ancora calcolata |
+    | Indennità sostitutiva di mensa | Art. 21/B | non ancora calcolata |
+    | Indennità sostitutiva di mensa | CCNL 1989 punto 8 | non ancora calcolata |
+    | Rimborso per trasferimento | Art. 22 | non ancora calcolata |
+    | Rimborso per trasferimento | Art. 22/B | non ancora calcolata |
+    | Spese per la divisa (2 clausole) | Art. 50/A | non ancora calcolata |
+    | Spese per la divisa | Art. 50/B | non ancora calcolata |
+    | Vitto e alloggio | Art. 23 | non ancora calcolata |
+
+??? note "Part-time e contratti a termine: 2 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro supplementare | Art. 20 comma 8 | non ancora calcolata |
+    | Lavoro supplementare | Art. 27 comma 4 | non ancora calcolata |
+
+??? note "Fondi, previdenza e welfare: 7 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Fondo di solidarietà | All. 5 punto 2 | non ancora calcolata |
+    | Fondo sanitario | Art. 38 lettera b | non ancora calcolata |
+    | Previdenza complementare | Accordo Priamo punto 2 | non ancora calcolata |
+    | Previdenza complementare | Art. 38 lettera a | non ancora calcolata |
+    | Previdenza complementare | Priamo punto 12 | non cambia la busta paga |
+    | Previdenza complementare | Priamo punto 3 | non ancora calcolata |
+    | Previdenza complementare | Priamo verbale 18 dicembre 2000 | non ancora calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 5 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Assemblea sindacale retribuita | Art. 11 comma 2 | non ancora calcolata |
+    | Trattenuta disciplinare | Allegato A art. 14 | non ancora calcolata |
+    | Trattenuta disciplinare | Art. 66 | non ancora calcolata |
+    | Trattenuta per danni | Art. 34 lettera A | non ancora calcolata |
+    | Trattenute sindacali | Art. 6 comma 5 | non ancora calcolata |
+
+??? note "Fine del rapporto e TFR: 5 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Allegato A art. 13 | non ancora calcolata |
+    | Preavviso (2 clausole) | Art. 70 | non ancora calcolata |
+    | Trattamento di fine rapporto | Priamo punto 12 | non ancora calcolata |
+    | Trattamento di fine rapporto | Priamo verbale 18 dicembre 2000 | non ancora calcolata |
+
+## Per saperne di più
+
+- [Registro tecnico](register/autoferrotranvieri-internavigatori.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

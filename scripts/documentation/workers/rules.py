@@ -36,13 +36,13 @@ def workers_text(text: object) -> str:
     """Return the number as the pages print it.
 
     Returns:
-        ``1,584,560`` for a count, ``~600,000`` for an estimate, ``—`` when
-        the file states none.
+        ``1.584.560`` for a count, ``circa 600.000`` for an estimate, ``-``
+        when the file states none.
     """
     value = workers(text)
     if not value:
-        return "—"
-    return f"{'~' if '~' in str(text) else ''}{value:,}"
+        return "-"
+    return f"{'circa ' if '~' in str(text) else ''}{value:,}".replace(",", ".")
 
 
 @cache

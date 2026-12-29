@@ -1,314 +1,226 @@
 # CCNL Trasporto Aereo — Gestori Aeroportuali
 
-| | |
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 46.026 |
 |---|---|
-| **CNEL code** | `I810` |
-| **Sector** | trasporto aereo |
-| **Family** | `trasporti-logistica` |
-| **Tax sector** | `industria` |
-| **Last renewal** | 2025-06-04 |
-| **Workers** | 46,026 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 15 of 104 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - Assaeroporti — Associazione Italiana Gestori Aeroporti
-    - FILT-CGIL — Federazione Italiana Lavoratori Trasporti
-    - FIT-CISL — Federazione Italiana Trasporti
-    - Uiltrasporti
-    - UGL Trasporto Aereo
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
-
-1 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 67 verified / 39 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2025-06-04 |
-| **Last review** | 2026-12-23 |
-| **Latest salary tranche** | 2027-07-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-10-18 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-05 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-07 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-08 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-09 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-16 | claude-opus-5-5 (ai) | confirmed |
-| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | gpt-6-sol (ai) | flagged |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-
-??? note "Review 2026-10-18: claude-opus-5-5"
-    **Scope:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
-
-    - Art. G29 - Tredicesima mensilità (p. 43): "Le frazioni di mese pari o superiori a 15 giorni saranno considerate come mese intero.". Match: at_least 15.
-
-??? note "Review 2026-11-05: claude-opus-5-5"
-    **Scope:** Artt. G6 and G23 of the 2025-2027 text (PDF pp. 40-41, 71, 82) and G6 of the 2025 text (p. 20), text layer.
-
-    - Level 9 has no amount in G23 and no worker stays there two years: 6 months under the 2025 G6, no classification at level 9 from 1 March 2026. The 0.00 of the file is the text.
-
-??? note "Review 2026-11-07: claude-opus-5-5"
-    **Scope:** The monthly values of the levels against the Parte specifica Gestori aeroportuali of 4 June 2025 (text layer).
-
-    - 66 printed monthly values found verbatim in the text and marked verified; 55 allowance values computed from a clause (maneggio denaro, contributo DPI) are not printed and keep their provenance.
-
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** Artt. G24-G26 daily presence allowances, 2025 and 2026 PDF pp. 41-42, text layers and SHA256 checks.
-
-    - G24: 2.73 and 3.97 per actual day, both increased by 3.00 from 1 July 2025; excluded from TFR, included in holiday pay from that date.
-    - G25: 0.26 per shift-presence day, absorbed by the existing company allowance at the two named employers. G26: 0.21 up to 20 km and 0.26 beyond 20 km per airport-presence day.
-
-??? note "Review 2026-11-09: claude-opus-5-5"
-    **Scope:** Art. G34 points 6, 9 and 10, 2025 cached PDF pages 45-46; hospital exclusion and qualifying illnesses.
-
-    - Point 6 excludes hospital days from both counts and certified continuous convalescence up to 120 days overall.
-    - Point 9 triples the overall limit for documented oncological illness, multiple sclerosis or muscular dystrophy.
-    - Point 10 requires previously attested disability for the 30% increase. Convalescence and disability remain limited.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
-
-    - Sourced: 14 monthly pays.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Apprentice pay (Art. G14, comma 16, PDF p. 32): the elements the percentage applies to, read in the cited file by sha256.
-
-    - apprenticeship_pct_relevant CONTINGENZA = true: Indennità di contingenza inclusa espressamente tra gli istituti percentualmente ridotti.
-    - apprenticeship_pct_relevant CONTRIBUTO_DPI = false: Contributo condizionato al mancato servizio aziendale di lavaggio, non nella base percentuale: dovuto intero se spettante.
-    - apprenticeship_pct_relevant IND_MANEGGIO_DENARO = true: Indennità del 10% calcolata anche su minimo e contingenza del livello effettivo: la base dell’apprendista è ridotta.
-    - Clause: 16. Agli apprendisti si riconoscono gli istituti previsti dal presente CCNL, in quanto applicabili e, per
-quanto concerne la retribuzione mensile, la stessa viene determinata applicando le percentuali di cui
-alla tabella sotto riportata ai seguenti istituti: minimi tabellari in vigore, indennità di contingenza e
-livello inquadramentale tempo per tempo previsto sulla base della legge e degli iter p
-
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: hourly_base, bands[0:night_shift], bands[1:night], bands[2:night_holiday_shift], bands[3:sunday], bands[4:holiday], bands[5:rest_day], bands[6:day_shift].
-    - Left out: travel: kind share applied by hand.
-
-??? note "Review 2026-12-07: claude-opus-5-5"
-    **Scope:** Art. G34 points 6, 9, 10 and 12, Artt. G18, G24 and G25 of the Parte specifica of 4 June 2025, and the verbale of 23 March 2026 with the new Art. G6 and the G20 table of the 2025-2027 text, text layer.
-
-    - G34 point 9 triples the limits 'aventi effetti sia sulla conservazione del posto di lavoro che sul relativo trattamento economico': the full pay of a qualifying illness is 549 days, not 183.
-    - G34 point 6 leaves the certified continuous convalescence after a stay out of both counts up to 120 days: modelled per convalescence, the days past 120 counted (worker-favourable reading of 2026-12-07).
-    - G34 point 10 raises both limits by 30% for absences attributable to a disability attested beforehand: 238 and 475 days, rounded up.
-    - G24 c. 4 adds the daily allowance to the pay of each day of ferie taken from 1 July 2025 and to each residual day paid at the end of the employment; G25 is absorbed at SEA and Aeroporto FVG by a company allowance the caller states.
-    - The verbale of 23 March 2026 renames the profiles and shortens the attestazione paths; levels and the G20 amounts are unchanged.
-    - G31 c. 4 pays 10% of the hourly quota of minimo and contingenza for each hour of travel outside the working hours; no diaria, the costs refunded by company rules; not in the TFR (G19 c. 4).
-
-??? note "Review 2026-12-16: claude-opus-5-5"
-    **Scope:** The notice of art. G38 (days per year of service, minimum, maximum, halves on resignation, start) against the 2025-2027 Parte specifica of March 2026.
-
-    - Art. G38 (p. 48): "giorni 20 per ogni anno di anzianità, con un minimo di 2 mesi ed un massimo di 8 mesi per i livelli 1S, 1, 2A e 2B" and "un minimo di 1 mese ed un massimo di 7 mesi per gli altri livelli"; the part year in twelfths, a part month of 15 days a whole month; resignation halved; terms from the middle or the end of the month.
-
-??? note "Review 2026-12-22: claude-opus-5-6"
-    **Scope:** Arts. G22 (PDF p. 39) and G37 ter (pp. 47-48): on how many months the EDR and the contribution for the washing of the DPI are paid, and which institutes count them.
-
-    - The contribution was in the notice indemnity, in the pay of the leave left and in the daily quota of an absence or a sickness: it 'non inciderà in alcun modo sul calcolo di tutti gli istituti indiretti e differiti, contrattuali e legali'. It is now out of all of them.
-    - The EDR was paid on 14 months and counted in the leave and notice indemnities and in the daily quota of an absence or a sickness: art. G22 c. 1 pays it 'per 12 mensilità annue e senza effetti sugli altri istituti/elementi retributivi contrattuali o di legge, fatta eccezione per il TFR'. It is now on 12 months and in the TFR alone.
-    - The daily quota of a holiday on a Sunday held them too: now left out.
-    - The hourly base held them too: now left out.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Arts. G15 c. 10, G17, G19, G27, G28, G29, G30 and G38 (PDF pp. 34-48), read whole: which institutes count the cash handling allowance.
-
-    - The allowance was paid on 14 months and counted in the hourly base and in the quota of a holiday on a Sunday. Art. G19 c. 3 (p. 37) closes the 'retribuzione mensile di fatto': 'è costituita dallo stipendio di fatto (minimo tabellare più aumenti periodici di anzianità più eventuali aumenti di merito o altre eccedenze sul minimo tabellare) e dalla contingenza'. The monthly pay of c. 1, which art. G28 divides by 26 and by 173, has the same elements. The article puts the 'eventuali ulteriori indennità' apart (c. 2 c). It is now on 12 months and out of the two quotas.
-    - Level 5: 14th of June 2026 1753.58 and no longer 1928.94; 13th of December 2026 1810.17 and no longer 1991.19; hourly base from January to June 2026 10.14 and no longer 11.15; Sunday quota of November 2026 69.62 and no longer 76.58; monthly pay of the notice indemnity in March 2026 2221.20 and no longer 2250.43; TFR of that last month 296.21 and no longer 308.32.
-    - It stays in the TFR base and, without ratei, in the leave and notice indemnities. The daily quota of a sickness is left as it was, 370.95 for five days in March 2026 where the text gives 337.23: see the provenance.
-    - Notice: the opposite reading of art. G38 c. 9 on the TFR is now in the provenance; the value is unchanged.
-
-??? note "Review 2026-12-23: gpt-6-sol"
-    **Scope:** Blind reading by a separate model of the text alone: on how many months the EDR, the contribution for the washing of the DPI and the cash handling allowance are paid and which institutes count them. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text.
-
-    - EDR, art. G22: confirmed. 12 months, in the TFR, out of the 13th, the 14th, the daily and hourly quotas, the Sunday quota, the leave, the sickness and the notice indemnity.
-    - Cash handling allowance: out of the hourly and daily quotas by arts. G28 and G19 (the run still counts it in the daily quota of a sickness) and out of the Sunday quota. For the 13th and the 14th the model leaves open that the allowance be paid in them as an indemnity of its own (art. G19 c. 2 c): no clause does so. It also leaves open the TFR (a fixed amount, paid while the duty lasts), the notice indemnity, the leave and the sickness.
-    - Contribution for the DPI: the text gives a monthly amount and not the number of months; its exclusion from the TFR is read in 'istituti indiretti e differiti'.
-    - Open: art. G38 c. 9 counts the notice paid in lieu 'nell'anzianità agli effetti del TFR', which speaks of the service and not of the pay: the file reads the indemnity in the TFR base.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Art. G22 on the EDR (p. 39) and art. G37 ter on the contribution for the DPI (p. 47). Whether each is owed in a month wholly without pay.
-
-    - EDR: It stays in a month wholly without pay (owed_without_pay): the clause owes it 'non legati alla presenza, per 12 mensilità annue'. On the other reading, that presence is one thing and a suspended contract another, that month pays none of its 27.23 to 59.93 by level.
-    - CONTRIBUTO_DPI: In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 10.00.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Overtime: art. G15, PDF p. 34 (page image); artt. G17 and G19, p. 35 and 38 (text layer).
-
-    - Overtime on a holiday or a rest day was 30%, the rate of the feriale day not worked: 45%.
-    - Overtime at night had no rate and was refused: 45%.
-    - Overtime on the feriale day not worked was 25%: 30%.
-    - No rule said that the aumenti di merito enter the hour, and a worker with one was refused.
-    - 25% and the 45% of a holiday night match.
-    - Not modelled: the four hours paid for a call after the end of the day (c. 9).
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Whether the cash allowance belongs to a common job of the level.
-
-    - Art. G27 (p. 42): the worker 'la cui normale mansione consista nel maneggio di denaro'. The cassiere is at levels 6, 5 and 4 and the cassiere operativo at 7 and 6 (pp. 16-17, notes 8 and 13 of p. 19); the addetti di scalo of level 3 do 'operazioni di cassa' (p. 15). The block stays there.
-    - At the levels 9, 8, 2B, 2A, 1, 1S a run without the roles has a notice in place of a block. No amount changes.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `1S` | Livello 1S — Quadri | € 2,174.53 | 2027-07-01 |
-| `1` | Livello 1 | € 1,973.18 | 2027-07-01 |
-| `2A` | Livello 2A | € 1,804.05 | 2027-07-01 |
-| `2B` | Livello 2B | € 1,691.30 | 2027-07-01 |
-| `3` | Livello 3 | € 1,570.49 | 2027-07-01 |
-| `4` | Livello 4 | € 1,417.47 | 2027-07-01 |
-| `5` | Livello 5 | € 1,336.93 | 2027-07-01 |
-| `6` | Livello 6 | € 1,256.39 | 2027-07-01 |
-| `7` | Livello 7 | € 1,127.53 | 2027-07-01 |
-| `8` | Livello 8 | € 1,014.78 | 2027-07-01 |
-| `9` | Livello 9 | € 805.38 | 2027-07-01 |
-
-## Seniority increments
-
-**Cadence:** every 24 months
-
-**Maximum:** 8 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `1S` | € 37.29 |
-| `1` | € 34.45 |
-| `2A` | € 32.18 |
-| `2B` | € 30.47 |
-| `3` | € 29.33 |
-| `4` | € 27.42 |
-| `5` | € 26.65 |
-| `6` | € 25.31 |
-| `7` | € 24.22 |
-| `8` | € 22.67 |
-| `9` | € 0.00 |
-
-## Apprenticeship
-
-**professionalizzante_18m** (type: `percentage`)
-
-Destination levels: `9`, `8`, `7`, `6`, `5`, `4`, `3`, `2B`, `2A`, `1`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 6 | 0.80 | not applicable |
-| 6 | 12 | 0.85 | not applicable |
-| 12 | end of track | 0.90 | not applicable |
-
-**professionalizzante_24m** (type: `percentage`)
-
-Destination levels: `9`, `8`, `7`, `6`, `5`, `4`, `3`, `2B`, `2A`, `1`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 6 | 0.80 | not applicable |
-| 6 | 12 | 0.85 | not applicable |
-| 12 | 18 | 0.90 | not applicable |
-| 18 | end of track | 0.95 | not applicable |
-
-**professionalizzante_36m** (type: `percentage`)
-
-Destination levels: `9`, `8`, `7`, `6`, `5`, `4`, `3`, `2B`, `2A`, `1`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 12 | 0.75 | not applicable |
-| 12 | 18 | 0.80 | not applicable |
-| 18 | 24 | 0.85 | not applicable |
-| 24 | 30 | 0.90 | not applicable |
-| 30 | end of track | 0.95 | not applicable |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! note "trasporto-aereo-assaeroporti/level_9_seniority_zero · seniority · impact unknown · resolved"
-    LEVEL 9 SENIORITY (G23 c. 4, pp. 40-41 of the 2025-2027 text of March 2026): the table of the increments stops at level 8, and none accrues at level 9: the G6 of 4 June 2025 kept a worker at level 9 for 6 months before level 8 (p. 20 of the 2025 text: 'inizialmente assegnato al livello 9 e, dopo 6 mesi di servizio, al livello 8'), short of the biennio of G23 c. 1; the G6 in force from 1 March 2026 (verbale 23 marzo 2026, p. 71) makes level 9 'non utilizzabile ai fini inquadramentali' (p. 82). The amount 0.00 stands.
-
-    **Applies when:** `seniority` applies; level in 9.
-
-    **Remediation:** Resolved: level 9 accrues no increment (6 months at level 9 under the 2025 G6, no classification at level 9 from 1 March 2026), read on 2026-11-05.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| CCNL Trasporto Aereo — Parte Specifica Gestori Aeroportuali. Salary tables Art. G20–G22, seniority Art. G23, hourly divisor Art. G28, additional months Art. G29–G30, apprenticeship Art. G14. | altro | 2025-06-04 | [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) |
-| Assaeroporti CCNL landing page confirming CNEL code I810 and contract scope (Quadri, Impiegati, Operai delle Aziende di Gestione Aeroportuale). | altro | 2025-06-04 | [↗](https://assaeroporti.com/ccnl-del-trasporto-aereo/) |
-| CCNL Trasporto Aereo, Parte Specifica Gestori Aeroportuali 2025-2027 (March 2026 text): verbale di accordo of 23 March 2026 and the new Art. G6, G20 tables, G34 sickness. | altro | 2026-03-23 | [↗](https://assaeroporti.com/wp-content/uploads/2026/03/CCNL-2025-2027-accessibile.pdf) |
-
-??? note "Coverage notes"
-    APPRENTICESHIP TRACKS. Art. G14 §16 defines three professionalising tracks (18m, 24m, 36m) with percentage tables by semester. All three are implemented. Art. G14 does not restrict which track applies per destination level; employers and workers choose the duration per PFI. When calling compute() with Apprentice for any covered level, set Apprentice.track to 'professionalizzante_18m', 'professionalizzante_24m', or 'professionalizzante_36m'. Source: CCNL Parte Specifica Gestori Aeroportuali (assaeroporti.com, 04/06/2025), Art. G14 §16 table.
-    
-    EDR APPRENTICESHIP EXEMPTION. Art. G14 §16 limits the apprenticeship percentage to 'minimi tabellari in vigore, indennità di contingenza'. EDR (Art. G22) is not listed and is therefore paid at full value for apprentices. Modelled via apprenticeship_pct_relevant=false on all EDR allowances.
-    
-    SENIORITY CAP: maximum_count=8, as per 2025 rinnovo (signed 04/06/2025, FILT-CGIL comunicato) which recognized the 8th scatto from 01/01/2026 for all workers with ≥16 years seniority. Pre-1993 employees with 16+ years already captured under this rule. The engine ages the recognised seniority of the worker (Employment.seniority, a SeniorityFact as of a date), so the 8th biennial scatto matures after 16 years like the others. (review of 2026-10-30)
-    
-    APPRENTICE SENIORITY (Art. G14 c. 7, p. 31 of the Parte specifica): half of the apprenticeship counts for the aumenti periodici of the confirmed apprentice; no increment during it (seniority_increments.apprentice_amount 0.00).
-    
-    TERMINATION NOTICE: art. G38 is twenty days for each year of service within a minimum and a maximum in months, counted as 30 days each; a part of a day is rounded up on a dismissal and down on a resignation, an assumption the text does not settle.
-    
-    CASH HANDLING ALLOWANCE AND SICKNESS (arts. G27, G28 and G34): the daily quota of a sickness still counts the allowance, 370.95 at level 5 for five days of March 2026 where the pay of art. G19 c. 1 gives 337.23; at full sick pay the deduction and the top-up offset each other.
-    
-    DAILY PRESENCE ALLOWANCES (Artt. G24-G26, Parte specifica of 4 June 2025, https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf, sha256 a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de, PDF pp. 41-42): the sourced rates are paid per stated presence day in regular runs, selected by shift, airport-distance and company-absorption role facts. G24 c. 4: 'A decorrere dal 1° luglio 2025 le indennità di cui ai commi 1 e 2 concorrono alla determinazione della retribuzione dei giorni di ferie': from that date the G24 rate of the worker is also paid on each working day of ferie taken in the month (LeaveTakenEvent of the ferie bucket, counted on the worker's own week as G18 counts the ferie: 20 days on five, coefficient 1.2 on six), never on a day already counted as presence; excluded from the TFR (c. 3). The indemnity of the ferie not taken at the end of the employment takes it too, the rate added to each residual day (SettlementTerms.ferie_day_extra): c. 3 makes the allowance 'omnicomprensiva' of the indirect institutes and c. 4 lifts that for 'la retribuzione dei giorni di ferie' 'nel rispetto dei principi europei e nazionali di riferimento', under which the indemnity in lieu equals the pay of the ferie (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). The indemnity enters the TFR base whole, as the CCNL treats it; its G24 share, at most 23 x 6.97 = 160.31, is not taken out of it. G25 Nota a verbale: 'Per le Società SEA e Aeroporto Friuli Venezia Giulia S.p.A., l'indennità di cui al presente articolo si intende assorbita nella corrispondente indennità aziendale già in atto': the national 0.26 is not paid there (role shift_allowance_absorbed) and the company allowance, set by the company agreement and not by this CCNL, is stated by the caller as an individual element (Employment.individual_elements), the closest existing input (maintainer criterion of 2026-12-07 on rare cases). The G20 one-off of July 2025 precedes the engine window; G27 cash handling and G37 ter DPI are role allowances.
-    
-    ART. G6 RECLASSIFICATION (verbale di accordo of 23 March 2026 and the new Art. G6, CCNL 2025-2027 text of March 2026, https://assaeroporti.com/wp-content/uploads/2026/03/CCNL-2025-2027-accessibile.pdf, sha256 350fe520f50eda3ac9cf61b4c4ae0d820b0e483332bdc354f8c9944646048c7b): point 1, 'A partire dal 1° marzo 2026 l’art. G6 allegato al presente verbale sostituisce la versione dell’art. G6 sottoscritta il 4 giugno 2025' (PDF p. 71); point 3, the new system 'non comporta una modificazione delle mansioni già assegnate al personale né introduce modifiche di inquadramento per le figure professionali già presenti nel sistema di inquadramento, trattandosi di una mera variazione delle relative denominazioni (naming)' (p. 71). The levels stay 1S, 1, 2A, 2B and 3 to 9 (p. 73), level 9 'non utilizzabile ai fini inquadramentali ma esclusivamente per l’applicazione dei parametri di cui all’articolo G20' (p. 82), and the G20 table of the 2026 text (p. 38) prints the same amounts as the 2025 one: no level code or salary value changes. The shorter attestazione paths of point 5 (p. 82, from 1 March 2026, earlier months counted, effects never before that day, p. 72) depend on the job title and the months already served in it: the caller states the level reached and the date of the change (Employment.level_code, EmploymentChange.level_code and effective_on), the closest existing input (maintainer criterion of 2026-12-07 on rare cases and minimal caller input). Hourly divisor 173 from Art. G28 (p. 42); the text prints no hourly column.
-    
-    SICKNESS (Art. G34 points 6, 9 and 10, Parte specifica of 4 June 2025, https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf, sha256 a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de, PDF pp. 45-46): hospital days are left out of both counts; 'il periodo di convalescenza continuativa successiva al ricovero ospedaliero, anche se trascorso senza ricovero, parimenti non viene preso in considerazione per il periodo di comporto e per gli aspetti retributivi, purché debitamente certificato dal proprio medico di base e a condizione che non superi complessivamente la durata di 120 giorni' (point 6): the caller states the certified convalescence (SicknessEpisode.convalescence) and its first 120 days are left out, the days past them counted (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). Point 9 triples both limits for documented oncological illness, multiple sclerosis and muscular dystrophy (1095 days of comporto, 549 at full pay). Point 10: 'Ove, invece, le assenze siano riconducibili a condizioni qualificabili come disabilità ai sensi della normativa europea e nazionale di riferimento, i limiti complessivi di assenza di cui ai punti 6 e 8 sono aumentati del 30%, a condizione che la disabilità sia preventivamente attestata': an episode of SeriousIllnessKind.attested_disability has 238 days of full pay and 475 of comporto (183 and 365 plus 30%, rounded up). The 12-month unpaid aspettativa of point 12 pays nothing.
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/trasporto-aereo-assaeroporti.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/trasporto-aereo-assaeroporti/example.py"
-```
+| **Codice CNEL** | I810 |
+| **Ultimo rinnovo** | 4 giugno 2025 |
+| **Scadenza** | 31 dicembre 2027 |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 15 su 104 |
+| **Ultimo controllo** | 23 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
+
+| Livello | Dal 1° luglio 2026 | Dal 1° luglio 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
+|---|---:|---:|---:|---:|---|
+| **1S** | 2.097,82 € | 2.174,53 € | +76,71 € | 596,63 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=1S&shown=2097.82+from+2026-07-01%3B+2174.53+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **1** | 1.903,58 € | 1.973,18 € | +69,60 € | 588,24 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=1&shown=1903.58+from+2026-07-01%3B+1973.18+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **2A** | 1.740,42 € | 1.804,05 € | +63,63 € | 581,16 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=2A&shown=1740.42+from+2026-07-01%3B+1804.05+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **2B** | 1.631,64 € | 1.691,30 € | +59,66 € | 575,78 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=2B&shown=1631.64+from+2026-07-01%3B+1691.30+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.515,09 € | 1.570,49 € | +55,40 € | 570,03 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=3&shown=1515.09+from+2026-07-01%3B+1570.49+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.367,47 € | 1.417,47 € | +50,00 € | 564,04 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=4&shown=1367.47+from+2026-07-01%3B+1417.47+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 1.289,77 € | 1.336,93 € | +47,16 € | 560,33 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=5&shown=1289.77+from+2026-07-01%3B+1336.93+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 1.212,08 € | 1.256,39 € | +44,31 € | 556,80 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=6&shown=1212.08+from+2026-07-01%3B+1256.39+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **7** | 1.087,76 € | 1.127,53 € | +39,77 € | 551,21 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=7&shown=1087.76+from+2026-07-01%3B+1127.53+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **8** | 978,98 € | 1.014,78 € | +35,80 € | 546,19 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=8&shown=978.98+from+2026-07-01%3B+1014.78+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **9** | 776,97 € | 805,38 € | +28,41 € | 537,06 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=9&shown=776.97+from+2026-07-01%3B+805.38+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+
+La paga base del mese è il minimo più contingenza ed EDR.
+
+**Fonte dei minimi:** [CCNL Trasporto aereo, Parte specifica Gestori aeroportuali, 4 giugno 2025](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf), p. 38.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Scatti di anzianità
+
+Uno scatto ogni 24 mesi, al massimo 8.
+
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **1S** | 37,29 € | 1° gennaio 2025 |
+| **1** | 34,45 € | 1° gennaio 2025 |
+| **2A** | 32,18 € | 1° gennaio 2025 |
+| **2B** | 30,47 € | 1° gennaio 2025 |
+| **3** | 29,33 € | 1° gennaio 2025 |
+| **4** | 27,42 € | 1° gennaio 2025 |
+| **5** | 26,65 € | 1° gennaio 2025 |
+| **6** | 25,31 € | 1° gennaio 2025 |
+| **7** | 24,22 € | 1° gennaio 2025 |
+| **8** | 22,67 € | 1° gennaio 2025 |
+| **9** | 0,00 € | 1° gennaio 2025 |
+
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: professionalizzante 18m"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 6 | 80% del livello finale |
+    | 6 | 12 | 85% del livello finale |
+    | 12 | fine | 90% del livello finale |
+
+??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: professionalizzante 24m"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 6 | 80% del livello finale |
+    | 6 | 12 | 85% del livello finale |
+    | 12 | 18 | 90% del livello finale |
+    | 18 | fine | 95% del livello finale |
+
+??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: professionalizzante 36m"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 75% del livello finale |
+    | 12 | 18 | 80% del livello finale |
+    | 18 | 24 | 85% del livello finale |
+    | 24 | 30 | 90% del livello finale |
+    | 30 | fine | 95% del livello finale |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 42 clausole, 17 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Elemento perequativo | Art. G1 cc. 19-20 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Minimo tabellare | Annex 3 p. 68 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Minimo tabellare | Art. G11 c. 3 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. G12 c. 2 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Minimo tabellare | Art. G5 c. 7 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Minimo tabellare | Art. G6 c. 1 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. G6 c. 10 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Minimo tabellare | Art. G6 c. 5 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Minimo tabellare | Art. G6 c. 5 nota a verbale [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Minimo tabellare (12 clausole) | G20 c. 5 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+    | Minimo tabellare | G21 c. 2 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+    | Minimo tabellare | G22 cc. 1-2 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata |
+    | Minimo tabellare | G22 cc. 3-4 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Minimo tabellare | G28 cc. 1-2 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+    | Minimo tabellare | G6 c. 4 [↗](https://assaeroporti.com/wp-content/uploads/2026/03/CCNL-2025-2027-accessibile.pdf) | non ancora calcolata |
+    | Minimo tabellare (12 clausole) | G6 c. 5 [↗](https://assaeroporti.com/wp-content/uploads/2026/03/CCNL-2025-2027-accessibile.pdf) | non ancora calcolata |
+    | Minimo tabellare | G6 c. 5 nota a verbale [↗](https://assaeroporti.com/wp-content/uploads/2026/03/CCNL-2025-2027-accessibile.pdf) | non ancora calcolata |
+    | Minimo tabellare | G6 c. 7 [↗](https://assaeroporti.com/wp-content/uploads/2026/03/CCNL-2025-2027-accessibile.pdf) | non ancora calcolata |
+    | Minimo tabellare | Verbale 23 marzo 2026 punti 1,2,5 [↗](https://assaeroporti.com/wp-content/uploads/2026/03/CCNL-2025-2027-accessibile.pdf) | non ancora calcolata |
+    | Minimo tabellare | Verbale 23 marzo 2026 punto 6 [↗](https://assaeroporti.com/wp-content/uploads/2026/03/CCNL-2025-2027-accessibile.pdf) | non ancora calcolata |
+
+??? note "Scatti e premi di anzianità: 4 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Art. G4 c. 11 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Scatti di anzianità | G14 c. 7 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+    | Scatti di anzianità | G23 c. 5 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+    | Scatti di anzianità | G23 cc. 1-4 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+
+??? note "Inquadramento e apprendistato: 4 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Apprendistato | Art. G14 c. 2 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Apprendistato (3 clausole) | G14 c. 16 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+
+??? note "Tredicesima, quattordicesima e premi: 3 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di risultato | Art. G1 cc. 8-18 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Quattordicesima | G30 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+    | Tredicesima | G29 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+
+??? note "Orario, straordinari e turni: 12 clausole, 7 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di turno | Art. G11 c. 6 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Indennità di turno | G25 c. 1 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata |
+    | Lavoro notturno | G15 c. 7 d [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+    | Lavoro notturno | G15 c. 7 e [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+    | Lavoro notturno | G15 c. 7 f [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+    | Reperibilità | Art. G9 c. 4 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Straordinario | Annex 3 p. 68 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Straordinario | Art. G8 C.II [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Straordinario | G15 c. 7 a [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata |
+    | Straordinario | G15 c. 7 b [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata |
+    | Straordinario | G15 c. 7 c [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata |
+    | Straordinario | G15 c. 9 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+
+??? note "Domeniche e festività: 3 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | G15 c. 7 g [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+    | Domeniche e festività | G17 c. 2 ii [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+    | Domeniche e festività | G17 c. 2 iii [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+
+??? note "Ferie, permessi e congedi: 7 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Ferie | G18 c. 1 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+    | Ferie | G18 c. 2 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+    | Ferie | G18 c. 4 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+    | Permessi retribuiti | Art. G2 bis c. 1 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Art. G3 c. 8 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Permessi retribuiti | G17 cc. 3-4 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Permessi retribuiti | G38 c. 7 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+
+??? note "Malattia e infortunio: 6 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | G14 c. 8 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Infortunio sul lavoro | G37 cc. 1,4-5 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+    | Malattia | G14 c. 9 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+    | Malattia | G34 c. 10 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata |
+    | Malattia | G34 c. 6 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata |
+    | Malattia | G34 c. 9 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata |
+
+??? note "Maternità, paternità e famiglia: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | Art. G2 c. 1 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 10 clausole, 7 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Contributo DPI | G37 ter c. 1 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata |
+    | Indennità di cassa | G27 cc. 1-2 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata |
+    | Indennità di presenza aeroportuale (2 clausole) | G26 c. 1 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata |
+    | Indennità di trasferta | G31 c. 4 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata |
+    | Indennità giornaliera di presenza | G24 c. 1 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata |
+    | Indennità giornaliera di presenza | G24 c. 2 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata |
+    | Rimborso per trasferimento | G32 c. 1 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Vitto e alloggio | Art. G11 c. 4 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Vitto e alloggio | G31 cc. 1-3 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+
+??? note "Part-time e contratti a termine: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro supplementare | Art. G11 cc. 7a-7c [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+
+??? note "Fondi, previdenza e welfare: 3 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Fondo pensione | G42 c. 1 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Fondo pensione | G42 c. 2 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Fondo sanitario | G43 c. 4 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 3 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Trattenuta disciplinare (2 clausole) | G40 c. 2 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Trattenute sindacali | G46 c. 1 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+
+??? note "Fine del rapporto e TFR: 5 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Art. G5 c. 6 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Preavviso | G14 c. 6 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Preavviso | G38 c. 3 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+    | Preavviso | G38 cc. 2,5-6 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+    | Trattamento di fine rapporto | G19 c. 4 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
+
+## Per saperne di più
+
+- [Registro tecnico](register/trasporto-aereo-assaeroporti.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)
