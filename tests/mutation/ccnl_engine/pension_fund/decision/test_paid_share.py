@@ -34,9 +34,17 @@ def _ctx(monthly: str, regular: str) -> RunContext:
         ("2000", "100", "2000", Decimal(1)),
         ("100", "-500", "2000", Decimal(0)),
         ("0", "0", "0", Decimal(1)),
+        ("0.50", "0", "1", Decimal("0.50")),
     ],
-    ids=["unpaid_days", "partial_month", "at_most_one", "at_least_zero", "no_gross"],
+    ids=[
+        "unpaid_days",
+        "partial_month",
+        "at_most_one",
+        "at_least_zero",
+        "no_gross",
+        "one_euro_regular",
+    ],
 )
 def test_paid_share(monthly: str, events: str, regular: str, share: Decimal) -> None:
-    """The INPS base of the run over the regular gross, within zero and one."""
+    """Previambiente art. 65 c. 8: 0.50 paid of 1 euro is a half share."""
     assert paid_share(_ctx(monthly, regular), Decimal(events)) == share

@@ -70,7 +70,8 @@ def test_request_defers_the_shortfall_to_the_next_year() -> None:
     """A 20,000 EUR December fringe benefit leaves IRPEF the pay cannot cover.
 
     With the written request it is carried into 2027 instead of being
-    communicated to the worker.
+    communicated to the worker. Art. 23 c. 3 DPR 600/1973: the December
+    conguaglio starts the deferral on 1 December, for March's interest.
     """
     fringe = PeriodFacts(events=(FringeEvent(date(2026, 12, 5), Decimal(20000)),))
     request = ShortfallDeferralRequest(signed_on=date(2026, 12, 10))
@@ -78,6 +79,7 @@ def test_request_defers_the_shortfall_to_the_next_year() -> None:
     opening_2027 = ENGINE.close_tax_year(year.period_results[-1].closing_state)
     (deferred,) = opening_2027.cash.obligations.deferred_shortfall
     assert deferred.tax_year == 2026
+    assert deferred.deferred_from == date(2026, 12, 1)
     assert deferred.irpef > Decimal(0)
     assert not [i for i in year.issues if i.code.endswith("shortfall_unrecovered")]
 
