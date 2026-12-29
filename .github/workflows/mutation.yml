@@ -25,6 +25,11 @@ concurrency:
 permissions:
   contents: read
 
+# The lines the tests cover, measured through sys.monitoring: the same lines
+# in less time.
+env:
+  COVERAGE_CORE: sysmon
+
 jobs:
   # The whole campaign takes longer than the six hours a job may run: the
   # mutants are dealt in turn among twenty shards, then one job puts their
