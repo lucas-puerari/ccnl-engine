@@ -300,7 +300,7 @@ def test_a_level_ceasing_in_the_year_names_its_months(
 
     assert 12 in payload["level_months_out_of_force"]
     assert 1 not in payload["level_months_out_of_force"]
-    assert "not in force in months" in payload["error"]
+    assert "non è in vigore nei mesi" in payload["error"]
 
 
 @pytest.mark.parametrize("level", ["L2", "L3", "L4"])

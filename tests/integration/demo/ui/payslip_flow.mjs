@@ -47,6 +47,7 @@ function scenario() {
     fmt: number => String(number),
     fmtNumber: number => String(number),
     _lists: { ccnls: [], regioni: [] },
+    linkReport: () => {},
     // The fields of the review: the part-time share decides whether the
     // engine accepts the facts.
     py: (call, ...args) => {
@@ -105,16 +106,6 @@ const shown = page => !page.element("ps-compare").hidden;
   vm.runInContext("pdfWords = async () => []; payslipModule = async () => {};", page.context);
   await vm.runInContext("readPayslip({ arrayBuffer: async () => new ArrayBuffer(0) })", page.context);
   results.new_file = { shown: shown(page), status: page.element("ps-status").textContent };
-}
-
-// Another language redraws the texts: the fields and the comparison stay.
-{
-  const page = scenario();
-  await compare(page, "1");
-  const fields = page.element("ps-fields");
-  fields.innerHTML = "corrected";
-  vm.runInContext("redrawPayslip();", page.context);
-  results.language = { fields_kept: fields.innerHTML === "corrected", shown: shown(page) };
 }
 
 // A reading that finishes after a later file was chosen changes nothing:

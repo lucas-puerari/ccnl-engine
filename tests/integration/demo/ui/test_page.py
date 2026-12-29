@@ -1,4 +1,4 @@
-"""The demo pages, their scripts and their two languages stay consistent.
+"""The demo pages, their scripts and their Italian strings stay consistent.
 
 A script reads elements by id and strings by key: a missing one breaks its
 page at runtime with no build error, as a removed ``inp-ot-weeks`` field once
@@ -12,6 +12,7 @@ import importlib.util
 import json
 import re
 import sys
+import tomllib
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -124,7 +125,9 @@ def test_the_simulator_offers_every_ready_made_case() -> None:
     contracts = {c.ccnl_id: c.name for c in PayrollEngine.bundled().list_contracts()}
     params = [ex["params"] for ex in _examples()]
     shown = [html.unescape(name) for name in re.findall(r'case-ccnl">([^<]+)', _HTML)]
-    assert shown == [contracts[p["ccnl"]].removeprefix("CCNL ") for p in params]
+    assert shown == [
+        contracts[p["ccnl"]].removeprefix("CCNL ").replace(" — ", ", ") for p in params
+    ]
     assert re.findall(r'case-level">([^<]+)', _HTML) == [p["level"] for p in params]
     assert "linkedExample()" in _JS
 
@@ -136,10 +139,14 @@ def test_the_markup_holds_the_italian_strings(page: str) -> None:
         assert html.unescape(text) == _LANGS["it"][key], key
 
 
-def test_both_languages_have_the_same_keys() -> None:
-    """Italian and English translate the same strings."""
-    assert set(_LANGS) == {"it", "en"}
-    assert set(_LANGS["it"]) == set(_LANGS["en"])
+def test_italian_is_the_only_string_file() -> None:
+    """Every page starts in Italian and fetches only the Italian strings."""
+    assert set(_LANGS) == {"it"}
+    page = (_DEMO / "page.js").read_text(encoding="utf-8")
+    assert 'fetch("./i18n/it.json?build=WHEEL_BUILD")' in page
+    assert all('<html lang="it"' in markup for markup in _PAGES.values())
+    assert all('id="lang-selector"' not in markup for markup in _PAGES.values())
+    assert page.count('"it-IT"') == 4
 
 
 def _gaps() -> set[str]:
@@ -184,8 +191,7 @@ def _dynamic_keys() -> set[str]:
     }
 
 
-@pytest.mark.parametrize("lang", sorted(_LANGS))
-def test_every_string_the_pages_show_is_translated(lang: str) -> None:
+def test_every_string_the_pages_show_is_translated() -> None:
     """Static keys of pages and scripts and the keys built from values exist."""
     pages = "".join(_PAGES.values())
     static = (
@@ -196,7 +202,7 @@ def test_every_string_the_pages_show_is_translated(lang: str) -> None:
         )
     )
 
-    missing = (static | _dynamic_keys()) - set(_LANGS[lang])
+    missing = (static | _dynamic_keys()) - set(_LANGS["it"])
     assert missing == set()
 
 
@@ -283,8 +289,7 @@ def test_readiness_shows_in_the_picker() -> None:
     """A tier is visible before calculating."""
     assert "TIER_SYMBOL[c.readiness]" in _JS
     assert 'id="compare"' not in _HTML
-    for strings in _LANGS.values():
-        assert {f"form.tier.{r.value}" for r in RulesetReadiness} <= set(strings)
+    assert {f"form.tier.{r.value}" for r in RulesetReadiness} <= set(_LANGS["it"])
 
 
 def test_trust_panel_shows_blockers_and_external_coverage() -> None:
@@ -294,9 +299,8 @@ def test_trust_panel_shows_blockers_and_external_coverage() -> None:
     assert "b.detail" in body
     assert "entry?.covered" in body
     assert "entry.uncovered" in body
-    for strings in _LANGS.values():
-        assert "{compared}" in strings["trust.compared"]
-        assert "{notCompared}" in strings["trust.compared"]
+    assert "{compared}" in _LANGS["it"]["trust.compared"]
+    assert "{notCompared}" in _LANGS["it"]["trust.compared"]
 
 
 def test_unsupported_contract_uses_localized_error(demo_app: types.ModuleType) -> None:
@@ -312,8 +316,7 @@ def test_unsupported_contract_uses_localized_error(demo_app: types.ModuleType) -
     )
     assert result == {"error_code": "unsupported_contract"}
     assert "error.${r.error_code}" in _JS
-    for strings in _LANGS.values():
-        assert "{contract}" in strings["error.unsupported_contract"]
+    assert "{contract}" in _LANGS["it"]["error.unsupported_contract"]
 
 
 def test_the_page_names_both_versions_and_a_per_deploy_wheel() -> None:
@@ -322,10 +325,9 @@ def test_the_page_names_both_versions_and_a_per_deploy_wheel() -> None:
     assert "r.bundle_version" in _JS
     assert "./wheels/WHEEL_BUILD/" in _JS
     assert "./app.py?build=WHEEL_BUILD" in _JS
-    for strings in _LANGS.values():
-        assert {"{engine}", "{bundle}"} <= set(
-            re.findall(r"\{\w+\}", strings["results.engine"])
-        )
+    assert {"{engine}", "{bundle}"} <= set(
+        re.findall(r"\{\w+\}", _LANGS["it"]["results.engine"])
+    )
 
 
 def test_only_pyodide_comes_from_another_site_pinned_with_integrity() -> None:
@@ -342,14 +344,49 @@ def test_only_pyodide_comes_from_another_site_pinned_with_integrity() -> None:
             assert 'integrity="sha384-' in tag, tag
 
 
+def test_the_documentation_asks_no_font_from_google() -> None:
+    """The reader's address goes to the host of the site, not to a font server."""
+    settings = (_DEMO.parent / "zensical.toml").read_text(encoding="utf-8")
+
+    assert tomllib.loads(settings)["theme"]["font"] is False
+
+
+def test_the_notices_say_who_receives_the_address() -> None:
+    """No page claims to collect nothing: its hosts receive the IP address."""
+    notices = [v for k, v in _LANGS["it"].items() if k.startswith("footer.privacy.")]
+
+    assert len(notices) == 3
+    assert all("IP" in notice for notice in notices)
+
+
+def test_a_wrong_amount_is_reported_without_a_payslip() -> None:
+    """The form has one-line fields only, and the link fills the known facts."""
+    form = (_DEMO.parent / ".github/ISSUE_TEMPLATE/wrong-amount.yml").read_text(
+        encoding="utf-8"
+    )
+    link = _function("linkReport")
+
+    assert set(re.findall(r"- type: (\w+)", form)) == {"markdown", "input", "dropdown"}
+    fields = set(re.findall(r"id: (\w+)", form))
+    filled = set(re.findall(r"(\w+): (?:name|level|String|\[)", link))
+    assert filled == {"ccnl", "level", "period", "details"}
+    assert filled <= fields
+    assert 'template: "wrong-amount.yml"' in link
+    for page in ("simulator", "payslip"):
+        assert "linkReport(" in _scripts(page).replace("function linkReport(", "")
+        assert _PAGES[page].count('id="report-link"') == 1
+    assert "_reading" not in link
+    footer = "issues/new?template=wrong-amount.yml"
+    assert all(footer in page for page in _PAGES.values())
+
+
 def test_the_year_is_shown_month_by_month() -> None:
-    """Every run of the year has a row, with a label in each language."""
+    """Every run of the year has a row, with an Italian label."""
     assert "renderMonths(r)" in _JS
     assert 'id="months-body"' in _HTML
-    for strings in _LANGS.values():
-        assert {
-            f"months.kind.{k}" for k in ("regular", "thirteenth", "fourteenth")
-        } <= (strings.keys())
+    assert {f"months.kind.{k}" for k in ("regular", "thirteenth", "fourteenth")} <= set(
+        _LANGS["it"]
+    )
 
 
 def test_the_simulator_starts_with_no_fact_of_a_worker() -> None:

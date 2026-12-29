@@ -43,7 +43,7 @@ demo/
 ├── page.js  engine.js                         every page; the pages that calculate
 ├── simulator.js  payslip.js                   the script of each demo
 ├── app.py  payslip.py  style.css  validation.json  smoke.mjs
-├── localization/en.json  it.json
+├── localization/it.json                    Italian demo strings
 └── release/                                   build output, gitignored
     ├── site/                                  the assembled demo site
     └── packages/                              the wheel the site installs

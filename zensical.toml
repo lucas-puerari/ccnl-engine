@@ -5,6 +5,20 @@ site_dir     = "docs/_build/docs"
 
 nav = [
   { "Home" = "index.md" },
+  { "Inizia qui" = [
+    { "Controlla la busta paga" = "start/check-a-payslip.md" },
+    { "Simula un anno" = "start/simulate-a-year.md" },
+    { "Quanto fidarti" = "start/how-far-to-trust-it.md" },
+  ]},
+  { "Come funziona una busta paga" = [
+    { "Dal lordo al netto" = "payslip/index.md" },
+    { "Contratto e livello" = "payslip/contract-and-level.md" },
+    { "Contributi" = "payslip/contributions.md" },
+    { "Imposte" = "payslip/taxes.md" },
+    { "TFR" = "payslip/severance.md" },
+    { "Ore e assenze" = "payslip/hours-and-absences.md" },
+    { "Glossario" = "payslip/glossary.md" },
+  ]},
   { "Get started" = "getting-started/index.md" },
   { "Examples" = "examples.md" },
   { "Guides" = [
@@ -87,7 +101,10 @@ nav = [
 ]
 
 [theme]
+# No web font: Google Fonts would receive the address of every reader.
+font = false
 name = "material"
+language = "it"
 
 [[theme.palette]]
 scheme   = "slate"

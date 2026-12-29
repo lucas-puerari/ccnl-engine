@@ -700,7 +700,16 @@
           "census.worker_category_apprentice",
           "census.seniority_biennial_levels"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
         "findings": [
           "The new 2026 maximum of 36 months is shortened by 6 months for relevant EQF 4/5 or 12 for relevant EQF 6/7; up to 6 documented prior apprenticeship months with another CCNL employer may instead reduce it. The greater, not the sum, applies. Existing apprentices keep 2023 rules. Level I cannot be the professionalising destination. These clear words have no diploma/cohort input in the agreement model: a D destination on January 2026 minima reaches EUR 2162.08 rather than F EUR 2021.12 six months sooner when qualified (EUR 140.96 monthly difference in that interval), not for every apprentice.",
           "Art. 2 counts apprenticeship service after continuation; Art. 23 begins a D scatto of EUR 16.53 per month from the month after 24 completed months of counted service, without paying a scatto during training. An apprentice confirmed after 36 months does not begin a new 24-month clock. Existing promotion conversion retains whole and fractional steps, EUR 30.99 for three I steps plus EUR 11.88 for one H step is EUR 42.87; no modelled euro changes here."
@@ -783,7 +792,16 @@
           "work_rules.parental_hourly",
           "census.parental_leave_hourly_groups"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf",
+            "sha256": "64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "Corrected the false claim that the CCNL has no contract-specific hourly parental leave fraction. The 2023 renewal gives two/four-hour blocks, one/two for short part-time and four for shift workers; no additional contractual wage is asserted."
         ],
@@ -2194,7 +2212,16 @@
         "checked": [
           "parameters.employer_funds"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
         "findings": [
           "The firm pays EUR 3.62 per employee in force unless already paid, in addition to the worker's EUR 3.62 at enrolment. Contributions start in the month after delivery of the application, not necessarily the month after joining; first employed after 28 April 1993 remit all TFR, whereas earlier workers select 33/50/75/100%. Only the worker's EUR 3.62 is tied to enrolment; the employer's EUR 3.62 is due once for each employee in force at a firm that has not already paid, whether the employee joins the fund or not. The current pension-fund fee mechanism posts the employer portion only in a member's joining month and cannot yet charge a non-member from EmployerProfile.funds_joined_on."
         ],
@@ -2210,7 +2237,16 @@
         "checked": [
           "parameters.health_funds"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf",
+            "sha256": "64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573"
+          }
+        ],
         "findings": [
           "For a stated 2023 member: EUR 8 of the employer and EUR 8 of the worker monthly; not automatic. The signed EUR 2.50 one-off each remains unmodelled pending an enrolment date and worker-fee support for health funds."
         ],
@@ -2226,7 +2262,12 @@
         "checked": [
           "work_rules.time_supplements.supplement_bands"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "The fixed night-shift allowance at every level is on top of the percentage but already includes effects on indirect and deferred pay; c. 6 explicitly excludes it from every other institute, including TFR. Each of the fourteen level/shift-count bands must exclude TFR; the 28%/40% percentage is not excluded by this sentence."
         ],
@@ -2244,7 +2285,12 @@
           "work_rules.sickness_rules_by_category",
           "work_rules.insured_absence.injury"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "\"fino a 3 anni\" includes 36 months; \"oltre 3 e fino a 6 anni\" includes 72. Move higher pay and comporto thresholds from 36/72 to 37/73 completed months, also for disability and injury. This is clear text, not a declared choice."
         ],
@@ -2260,7 +2306,12 @@
         "checked": [
           "work_rules.insured_absence.injury"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "Art. 38 c. 5: \"fino alla guarigione clinica o stabilizzazione\" is job retention, not unlimited employer wage. Chiarimento 1 conditions the INAIL advance on no contribution liability and guaranteed insurer reimbursement, also for probation. No signed clause states INAIL pays 75%; the previous transformation inferred zero employer top-up after 3/4/5 months without evidence. Rule values unchanged; insurer and employee facts remain required."
         ],
@@ -2277,7 +2328,16 @@
           "work_rules.sickness_rules",
           "work_rules.sickness_rules_by_category"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "Renewal: \"certificata ai sensi degli articoli 3 e 5 della Legge n. 104/1992 e/o computati/e ai sensi della Legge n. 68/1999, e comunicata al datore di lavoro\". The role certified_disability must be set by caller only for a certified AND employer-notified disability. No automatic 8/12/16-month retention for an unreported disability. No separate monetary-rate change: at D January 2026 half a 1/26 daily minimum is EUR 41.58 when the extended period is payable."
         ],
@@ -2293,7 +2353,12 @@
         "checked": [
           "work_rules.apprentice_sickness_rules"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
         "findings": [
           "The eight-month disability comporto starts 1 January 2026, not the signing date; at I the additional 61 days allow up to EUR 46.58 target per full-pay day only within the first two months; the added days carry no employer top-up. Apprentices already in force retain the 2023 rules and require cohort selection not represented by this undifferentiated rule."
         ],
@@ -2309,7 +2374,12 @@
         "checked": [
           "work_rules.sickness_rules_by_category"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "Removed unsupported claim that industry impiegati have no insurer sickness indemnity. Clear words 'sempreché non risultino superati i limiti temporali' condition the two-thirds rate: half instead if b) cannot apply. D daily 1/26 of EUR 2,162.08 gives EUR 55.44 versus EUR 41.58, EUR 13.86 contingent difference. Engine lacks insurer-limit input; pay change remains pending, not declared away."
         ],
@@ -2341,7 +2411,16 @@
         "checked": [
           "work_rules.time_supplements.overtime_bands"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
         "findings": [
           "Art. 10 c. 5 already grants 10% on relocated and increased hours until the 2025 revision raises increased hours to 16% from 2026; c. 6 already grants 20% for short notice. Pre-2026 zero is contrary to clear text: on four eligible level-I hours at the minimum EUR 1,614.73 / 173, the 10% premium alone is EUR 3.73 rather than zero, and short notice is EUR 7.47. The Art. 19 c. 2 base now includes the result substitute in all five part-time bands, unlike Art. 12 c. 8 ordinary overtime. At level I the extra EUR 30 raises four-hour premiums by EUR 0.07 at 10%, EUR 0.11 at 16%, EUR 0.14 at 20%, and EUR 0.34 at 50% after rounding each four-hour premium (EUR 18.67 to EUR 19.01); The final clarification expressly removes the c. 5 premium when the worker requests a variation for personal need: a level-I four-hour relocation is EUR 0 rather than EUR 3.80 (2020–2026). Increased hours still earn the ordinary hourly amount; omitting the event without supplying that pay would underpay. C. 6 raises only the hours worked in the days between effective notice and the normal seven-day notice to 20%: for two qualifying and two later level-I hours the premium is EUR 5.70 (EUR 3.80 + EUR 1.90), not EUR 7.61 on four short-notice hours. The caller must split the hours; no event currently carries the worker-request fact or the notice dates. Supplementary c. 11 calls its 16%/50% premium 'comprensiva dell'incidenza ... indiretti e differiti'; retained TFR exclusion reads this as already incorporating deferred pay, versus adding separate TFR on the same premium. On four level-I supplementary hours the 16% premium is EUR 6.08, with no second EUR 0.45 TFR provision on that premium (EUR 6.08 / 13.5, rounded). This does not deny the TFR relevance of the separately paid ordinary hour. Pending: explicit engine input for worker request and notice dates."
         ],
@@ -2357,7 +2436,12 @@
         "checked": [
           "census.base_salary_production_i_to_h"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
         "findings": [
           "C.17 limits the post-probation change to production machinery operators and assembly workers; it does not move all level-I workers. The correct 2026 minimum for an eligible worker after employer reclassification is H EUR 1,796.11 rather than I EUR 1,614.73, a conditional EUR 181.38/month. Other positions are governed by a separate C.18 effective December 2028. The engine already takes the worker's recorded level; this fixes the overbroad census sentence."
         ],
@@ -2438,7 +2522,12 @@
         "checked": [
           "census.domestic_violence_leave_extra_three_months"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
         "findings": [
           "The three additional paid months require a woman in the statutory protection path who requests them from the employer; the old sentence omitted both conditions. At D the retained minimum during one qualifying month is EUR 2,162.08 before and after; without the statutory path or a request this additional paid-leave entitlement is EUR 0, not EUR 2,162.08. This is clear text, not a declared reading."
         ],
@@ -2486,7 +2575,16 @@
         "checked": [
           "census.safety_day_rlssa_extra_permit_2026_2028"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf",
+            "sha256": "64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573"
+          }
+        ],
         "findings": [
           "The 2025 'apposito permesso' does not expressly say paid; 2023 Art. 41 calls the ordinary RLSSA permit 'permesso retribuito'. Declared worker-favourable paid permission rather than the alternative unpaid new permit. I eight ordinary hours: EUR 74.67 preserved versus EUR 0 unpaid, EUR 74.67 difference; no additional EUR 74.67 wage and no fixed hours in the clause."
         ],
@@ -2502,7 +2600,12 @@
         "checked": [
           "census.training_permanent_not_in_probation_12_hours_2026_2028"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
         "findings": [
           "Art. 45 grants 12 training hours per eligible worker over the renewal period, with on-the-job training a priority, not an exclusive format. The hours' place in the paid schedule is not express. Declared worker-favourable paid normal schedule versus an off-schedule unpaid alternative: D twelve hours preserve EUR 149.97 versus EUR 0, conditional EUR 149.97 difference, no extra wage or cash-out. Corrected census sentence that had treated all hours as on-the-job."
         ],
@@ -2518,7 +2621,16 @@
         "checked": [
           "census.domestic_violence_leave_extra_two_months"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf",
+            "sha256": "64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
         "findings": [
           "DECLARED worker-favourable cumulative interpretation: 2023 'ulteriore periodo retribuito di due mesi' survives 2025 'periodo retribuito ulteriore di tre mesi fermo restando ... primi tre mesi'; competing replacement reading is 3+3 rather than 3+2+3. Signed 2025 words do not expressly revoke the two months. At D, five post-statutory months preserve EUR 10,810.40 rather than EUR 6,486.24 for three, conditional difference EUR 4,324.16, never a double salary."
         ],
@@ -2595,7 +2707,16 @@
           "census.training_permanent_not_in_probation_12_hours_2026_2028",
           "census.worker_category_apprentice"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
         "findings": [
           "The Art. 57 closed TFR elements count during Art. 2120 c. 3 absences: a hypothetical EUR 100 listed monthly element preserves EUR 7.41 of annual TFR quota for one month rather than zero.",
           "Art. 45 excludes basic safety training from the twelve hours and lapses unused hours missed for worker-attributable reasons; D twelve ordinary scheduled hours preserve EUR 149.97, not an extra allowance.",
@@ -8096,7 +8217,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "d7b19af26069639b44b134c2936a7db6f8797fc89bf2b66e3b50f84e8e91f14d",
+    "source_hash": "f7db9b69315a779c3332b8904cf7af889e9d2d6730bc22a282baa2d5b8e9fcf2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
