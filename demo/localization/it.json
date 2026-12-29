@@ -265,6 +265,8 @@
   "payslip.scan": "Questo PDF non ha testo (è una scansione o una foto): non si può leggere. Non è stato conservato nulla.",
   "payslip.sub": "Confronta i totali di un cedolino con quelli che il motore calcola per lo stesso mese, contratto e livello.",
   "payslip.title": "Controlla una busta paga",
+  "report.link": "Un importo non torna? Segnalalo",
+  "report.note": "Apre un modulo pubblico su GitHub, dove serve un account, con contratto, livello e periodo già scritti. Non allegare la busta paga.",
   "results.custom": "Il tuo scenario",
   "results.engine": "Calcolato con il motore {engine}, dati {bundle}.",
   "results.error": "Il calcolo non è riuscito: {msg}",

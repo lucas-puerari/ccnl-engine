@@ -50,6 +50,14 @@ async function loadLists() {
   _lists = served?.year === py("default_year") ? served : py("lists");
 }
 
+// The public form for a wrong amount, with the contract, the level and the
+// period filled in.  Amounts are never copied there: the visitor writes them.
+function linkReport(ccnl, level, period) {
+  const name = _lists.ccnls.find(c => c.id === ccnl)?.name ?? ccnl ?? "";
+  const query = new URLSearchParams({ template: "wrong-amount.yml", ccnl: name, level: level ?? "", period: String(period ?? "") });
+  document.getElementById("report-link").href = `https://github.com/lucas-puerari/ccnl-engine/issues/new?${query}`;
+}
+
 // Let the browser paint before a long synchronous run.
 function painted() {
   return new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
