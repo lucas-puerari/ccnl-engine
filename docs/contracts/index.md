@@ -86,7 +86,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Scuole Materne — FISM](scuole-materne-fism.md) | 39.233 | luglio&nbsp;2026 | 112 su 112 | 🤖&nbsp;AI |
 | [CCNL Dipendenti da Proprietari di Fabbricati (Confedilizia)](portieri-fabbricati-confedilizia.md) | 38.063 | ottobre&nbsp;2025 | 93 su 93 | 🤖&nbsp;AI |
 | [CCNL per i lavoratori delle Banche di Credito Cooperativo, Casse Rurali ed Artigiane](bcc-credito-cooperativo.md) | 36.344 | luglio&nbsp;2024 | 20 su 127 | 📝&nbsp;Bozza |
-| [CCNL Energia e Petrolio (Confindustria Energia)](energia-petrolio-confindustria.md) | 36.172 | aprile&nbsp;2025 | 3 su 69 | 📝&nbsp;Bozza |
+| [CCNL Energia e Petrolio (Confindustria Energia)](energia-petrolio-confindustria.md) | 36.172 | aprile&nbsp;2025 | 4 su 69 | 📝&nbsp;Bozza |
 | [CCNL Istituzioni Formative Private (Scuole Private Religiose) — AGIDAE](scuole-private-agidae.md) | 35.484 | maggio&nbsp;2026 | 12 su 98 | 📝&nbsp;Bozza |
 | [CCNL Metalmeccanici Piccola Industria (CONFIMI IMPRESA MECCANICA)](metalmeccanico-confimi-pmi.md) | 34.141 | agosto&nbsp;2026 | 9 su 275 | 📝&nbsp;Bozza |
 | [CCNL Autorimesse, Noleggio Automezzi e Parcheggi (ANIASA)](autorimesse-ic35.md) | 33.077 | dicembre&nbsp;2025 | 11 su 99 | 📝&nbsp;Bozza |

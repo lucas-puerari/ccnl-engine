@@ -139,7 +139,10 @@ class EmployerFund(BaseModel):
     fund sets one apart (Cometa: the TFR base).  ``young_member_rate`` is
     the employer rate of a member the CCNL favours for the age at enrolment
     (Cometa: enrolled before turning 35), stated by
-    ``PensionFundEnrolment.young_member``; ``support_contract_rate`` that
+    ``PensionFundEnrolment.young_member``; ``pre_1996_rate`` that of a worker
+    first insured before 1 January 1996 (Fondenergia: 2.725% instead of
+    2.775%), read from ``Employment.contribution_history``;
+    ``support_contract_rate`` that
     of a sostegno all'occupazione contract (DMO art. 70 c. 8: 1.05%), stated
     by ``PensionFundEnrolment.support_contract``.  ``employer_rate_tiers`` raise
     the employer rate when the worker chooses a higher rate (Fondapi on the
@@ -187,6 +190,7 @@ class EmployerFund(BaseModel):
     provenance: RuleProvenance | None = None
     employee_base_above_minimum: FundContributionBase | None = None
     young_member_rate: TimeSeries | None = None
+    pre_1996_rate: TimeSeries | None = None
     support_contract_rate: TimeSeries | None = None
     employer_rate_tiers: tuple[EmployerRateTier, ...] = ()
     extra_months: bool = True
@@ -206,13 +210,15 @@ class EmployerFund(BaseModel):
         """Return the series of the fund a run may read, by key.
 
         Returns:
-            The employer and employee rates, the rates of a young member
-            and of an ERC holder, and the fixed amount of an enrolled one.
+            The employer and employee rates, the rates of a young member,
+            of a worker insured before 1996 and of an ERC holder, and the
+            fixed amount of an enrolled one.
         """
         return (
             ("rate", self.rate),
             ("employee_min_rate", self.employee_min_rate),
             ("young_member_rate", self.young_member_rate),
+            ("pre_1996_rate", self.pre_1996_rate),
             ("support_contract_rate", self.support_contract_rate),
             ("erc_holder_rate", self.erc_holder_rate),
             ("enrolled_monthly", self.enrolled_monthly),

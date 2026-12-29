@@ -223,7 +223,8 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         "employment.contribution_history",
         _REPORTED,
         "unknown first enrolment: a run whose base crosses the IVS massimale "
-        "has a missing_fact contribution_history blocker",
+        "has a missing_fact contribution_history blocker, and so has a member of "
+        "a fund with a rate for workers insured before 1996 (Fondenergia)",
     ),
     "Employment.sector": requires_fact(
         "rinnovo_substitute_tax",

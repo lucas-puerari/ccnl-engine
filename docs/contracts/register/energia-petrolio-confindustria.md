@@ -10,7 +10,7 @@
 | **Lavoratori** | 36.172 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 3 su 69 |
+| **Clausole con risposta** | 4 su 69 |
 
 [← Scheda del contratto](../energia-petrolio-confindustria.md)
 
@@ -42,7 +42,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 154 verified / 34 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 157 verified / 34 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -50,7 +50,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2025-04-16 |
-| **Ultimo controllo** | 2026-12-23 |
+| **Ultimo controllo** | 2026-12-29 |
 | **Ultimo aumento noto** | 2027-07-01 |
 
 ## Storia dei controlli
@@ -71,6 +71,8 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-29 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-29 | claude-opus-5-6 (ai) | corrected |
 
 ??? note "Controllo 2026-11-07: claude-opus-5-5"
     **Ambito:** Values a primary-text verification found different from the printed tables (text layer).
@@ -149,6 +151,16 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
     **Ambito:** Arts. 45-47, PDF pp. 104-106, on the page images: the pay of a work injury.
 
     - Art. 47 pays a work injury the whole pay for 4, 6 or 8 months and half for 3, 4 or 4: the file held the waiting days alone, in the probation too, and never topped up the INAIL indemnity.
+
+??? note "Controllo 2026-12-29: claude-opus-5-6"
+    **Ambito:** Parte X, supplementary pension: agreement of 27 July 2026, PDF pp. 2-3, the same rates in the CCNL text 2025-2027, and the scheda of Fondenergia.
+
+    - The file held no pension fund: a member of Fondenergia had neither the employer share nor the withholding.
+
+??? note "Controllo 2026-12-29: claude-opus-5-6"
+    **Ambito:** The E.D.R. IPCA in the pay useful for the TFR: art. 34 point 2 (p. 95) and art. 51 (p. 109).
+
+    - The TFR counted the E.D.R. IPCA: art. 34 gives it no effect on other institutes, "ivi compreso il trattamento di fine rapporto", and the closed list of art. 51 leaves it out. At level 4-1 it is 51.00 a month.
 
 ## Minimi con descrizione
 
