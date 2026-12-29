@@ -1210,9 +1210,11 @@
       "discriminant": "criminal_half_salary",
       "rule": "ccnl/enti-ricerca-aran:precautionary_allowance",
       "calculation": "precautionary_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "EUR 1,297.87/month for IV tabellare at 50%, plus RIA and family pay: criminal-suspension event and automatic half-tabellare pricing are missing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_criminal_suspension_text.py::test_suspended_month[enti-ricerca-aran-VIII-impiegato-36-1880.26]"
+      ],
+      "remediation": "2024 art. 27 cc. 7-9, pp. 39-40: verified half-table indemnity and full known seniority, EUR 940.13; dated suspension and caller-stated arrears tested. RIA and family allowance require caller facts and issue notices when unknown; law/reading of accrual is notified."
     },
     {
       "id": "precautionary_suspension_paid",
@@ -1358,9 +1360,11 @@
       "discriminant": "accelerated",
       "rule": "ccnl/enti-ricerca-aran:researcher_progression",
       "calculation": "researcher_progression",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2006 art. 8, collection p. 111: EUR 229.04/month at III 2026 first band transition; employer-approved accelerated band selection missing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/seniority/test_step_decision_text.py::test_researcher_approved_early_band"
+      ],
+      "remediation": "Computed with the employer-reported signed step-month adjustment; keep documented eligibility decisions in the caller facts."
     },
     {
       "id": "responsibility_allowance_local",

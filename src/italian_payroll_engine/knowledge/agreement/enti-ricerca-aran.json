@@ -4476,7 +4476,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "934d9f1fe6cfce4a27fc4435ae181ee2e6cef24fe299576746b0cd2ccf845469",
+    "source_hash": "6d888ec3864e2195105b6a2c15b4eeadd73b3a48efc20630c9a7643f55c4aafb",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -5429,6 +5429,36 @@
           "verification_status": "verified",
           "verified_by": "manual review",
           "verified_at": "2026-12-29T14:19:44.608699+00:00"
+        }
+      }
+    },
+    "criminal_suspension": {
+      "table_share": "0.5",
+      "seniority_whole": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-ir-2019-2021",
+            "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+            "published_on": "2024-01-18",
+            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+          },
+          "page": "40",
+          "section": "Art. 27 c. 7",
+          "quote": "Al dipendente sospeso, ai sensi del presente articolo, sono corrisposti un'indennità pari al 50% dello stipendio tabellare, nonché gli assegni del nucleo familiare e la retribuzione individuale di anzianità, ove spettanti."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T21:00:51Z",
+          "verification_status": "verified",
+          "effective_from": "2024-01-19",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T21:00:51Z",
+          "review_id": "2026-12-24-ai-enti-ricerca-aran-employer-paid-leaves"
         }
       }
     }

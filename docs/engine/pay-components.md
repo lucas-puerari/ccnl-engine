@@ -121,6 +121,8 @@ assigned_tasks = {
 
 ## Scatti di anzianità { #seniority-increments-scatti-di-anzianità }
 
+`SeniorityFact.step_months_adjustment` sposta la data degli scatti di un numero intero di mesi, negativo per un rinvio e positivo per un anticipo documentato.
+
 Passa `Employment.seniority` come `SeniorityFact`: mesi di servizio compiuti alla data `as_of` e origine `SenioritySource`. In alternativa, `SeniorityFact.since(date, source)` indica l'inizio dell'anzianità riconosciuta. Al primo giorno del mese di competenza il motore aggiorna i mesi: uno scatto maturato nel mese si paga dal successivo. Se il servizio comincia nel mese, per esempio il 15, conta zero mesi. Un cedolino anteriore all'inizio dichiarato genera `InvalidInputError`. Cadenza e importo dipendono dal CCNL e dal livello.
 
 Di norma la tabella del cedolino rivaluta tutti gli scatti dopo una promozione (Federmeccanica art. 6, «ragguagliato agli importi previsti per la categoria di arrivo»). Se conservano l'importo maturato, per le norme transitorie dello stesso articolo o un passaggio da altro CCNL, usa `SeniorityFact.earned`: `EarnedIncrements(count, monthly)` riprende gli scatti del cedolino di `as_of`. Il motore aggiunge solo quelli maturati dopo, al prezzo della tabella, fino al massimo.

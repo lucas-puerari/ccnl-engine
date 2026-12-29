@@ -1788,9 +1788,11 @@
       "discriminant": "criminal_case",
       "rule": "un'indennità pari al 50% dello stipendio tabellare",
       "calculation": "suspension_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2024 art. 27(7-9), p. 40: EUR 974.99/month plus RIA and family allowance; no 50% tabular criminal suspension or conguaglio event."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_criminal_suspension_text.py::test_suspended_month[universita-aran-OPERATORE-impiegato-36-1858.31]"
+      ],
+      "remediation": "2024 art. 27 cc. 7-9, pp. 39-40: verified half-table indemnity and full known seniority, EUR 929.16; dated suspension and caller-stated arrears tested. RIA and family allowance require caller facts and issue notices when unknown; law/reading of accrual is notified."
     },
     {
       "id": "suspension_pay_disciplinary_pending",

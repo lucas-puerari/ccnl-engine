@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 138 su 140 |
+| **Clausole con risposta** | 140 su 140 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -34,14 +34,14 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 22 clausole, 12 calcolate"
+??? note "Paga base: 22 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Arretrati dopo la reintegrazione | Art. 27, comma 8 | calcolata |
     | Arretrati dopo la reintegrazione | Art. 28, comma 4 | calcolata |
     | Assegno ad personam | Art. 40, comma 4 | calcolata |
     | Assegno ad personam | Art. 57 bis, comma 1 | calcolata |
-    | Assegno durante la sospensione cautelare | Art. 27, comma 7 | non ancora calcolata |
+    | Assegno durante la sospensione cautelare | Art. 27, comma 7 | calcolata |
     | Compenso per formazione | Art. 51, comma 13 | calcolata |
     | Compenso per formazione | Art. 61, comma 8 | calcolata |
     | Indennità di vacanza contrattuale | Art. 2, comma 6 | non cambia la busta paga |
@@ -60,10 +60,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Tabelle F-G | non cambia la busta paga |
     | Voci della retribuzione | Art. 38 | calcolata |
 
-??? note "Scatti e premi di anzianità: 4 clausole, 3 calcolate"
+??? note "Scatti e premi di anzianità: 4 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Progressione economica dei ricercatori | Art. 16 / Art. 8 | non ancora calcolata |
+    | Progressione economica dei ricercatori | Art. 16 / Art. 8 | calcolata |
     | Scatti di anzianità | Art. 142, comma 7 | calcolata |
     | Scatti di anzianità | Art. 38, comma 1(A)(2) | calcolata |
     | Scatti di anzianità | Art. 53, commi 1-2 | calcolata |

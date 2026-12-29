@@ -58,6 +58,14 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "no sign that the worker is paid by commission; a month with "
         "commissions or an operatore di vendita is checked field by field"
     ),
+    "PeriodFacts.thirteenth_reduced_ratei": requires_fact(
+        "base_salary",
+        "facts.thirteenth_reduced_ratei",
+        _PERIOD_REPORTED,
+        "earlier months' reduced-pay ratei are not known to a standalone "
+        "thirteenth run; pay the days stated and report the missing history "
+        "without blocking the certain amount",
+    ),
     "PeriodFacts.thirteenth_shift_months": requires_fact(
         "base_salary",
         "facts.thirteenth_shift_months",

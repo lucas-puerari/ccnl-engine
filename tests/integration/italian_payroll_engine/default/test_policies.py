@@ -553,6 +553,10 @@ _NAMES_NOT_SHOWN: dict[str, str] = {
         "honoured by the non-blocking agreed_diaria_days_unknown notice, not a "
         "blocker; test_diaria_issue shows the notice"
     ),
+    "PeriodFacts.thirteenth_reduced_ratei": (
+        "earlier absence history is a nonblocking thirteenth notice; the "
+        "agreement-specific default pair is tested in the builder"
+    ),
     "PeriodFacts.thirteenth_shift_months": (
         "honoured by the non-blocking thirteenth_shift_months_unknown notice, not a "
         "blocker; test_shift_months_issue shows the notice"

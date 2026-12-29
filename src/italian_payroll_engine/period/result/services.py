@@ -60,6 +60,7 @@ from italian_payroll_engine.extra_month.liquidation.services import settlement_i
 from italian_payroll_engine.extra_month.progress.services import (
     run_extra_month_progress,
 )
+from italian_payroll_engine.extra_month.reduced_pay.validators import reduced_pay_issue
 from italian_payroll_engine.fund.contractual.deferral.rules import deferral_issue
 from italian_payroll_engine.fund.health.run import run_funds
 from italian_payroll_engine.fund.solidarity.coverage import solidarity_coverage_issue
@@ -209,6 +210,11 @@ def _input_issues(
     return (
         raised
         + settlement_issues(ctx.request, ctx.contract.ccnl, ctx.settlements)
+        + (
+            (notice,)
+            if (notice := reduced_pay_issue(ctx.request, ctx.contract.ccnl))
+            else ()
+        )
         + tfr_revaluation_issues(ctx)
         + (() if renewal is None else renewal.issues)
         + run_funds(ctx).issues

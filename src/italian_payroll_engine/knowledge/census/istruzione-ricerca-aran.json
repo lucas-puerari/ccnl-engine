@@ -2455,9 +2455,11 @@
       "discriminant": "overseas_site_allowance_45_days",
       "rule": "ccnl/istruzione-ricerca-aran:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 119 p. 103: EUR equal to the variable monthly assegno di sede at stake; no 45-day sickness cutoff on the caller-supplied overseas allowance."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_istruzione_overseas_site_text.py::test_site_allowance_first_45_days_then_daily_cut"
+      ],
+      "remediation": "Art. 119 p. 103: the caller supplies the variable monthly site allowance as individual element overseas_site; days 1-45 keep it, days 46-60 lose 1/30 per day. EUR 300 minus five days is EUR 250. No site element stated means no cut; a return to domestic roles after day 60 remains a separate personnel action."
     },
     {
       "id": "sickness_probation",
@@ -2594,9 +2596,11 @@
       "discriminant": "criminal_case",
       "rule": "ccnl/istruzione-ricerca-aran:suspension_allowance",
       "calculation": "suspension_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 27 c. 7, p. 40: EUR 757.30/month at ATA collaborator 2026 base EUR 1,514.59; no 50% tabellare suspension pay rule or conguaglio."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_criminal_suspension_text.py::test_suspended_month[istruzione-ricerca-aran-COLLABORATORE_SCOLASTICO-operaio-36-1514.59]"
+      ],
+      "remediation": "2024 art. 27 cc. 7-9, pp. 39-40: verified half-table indemnity and full known seniority, EUR 757.30; dated suspension and caller-stated arrears tested. RIA and family allowance require caller facts and issue notices when unknown; law/reading of accrual is notified."
     },
     {
       "id": "suspension_allowance_school_precautionary_50_percent",
@@ -2778,9 +2782,12 @@
       "discriminant": "reduced_pay",
       "rule": "ccnl/istruzione-ricerca-aran:thirteenth_month",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 80 c. 6 p. 73: EUR 71.55/month at stake for half pay on a 2027 assistant; proportional reduced-pay rateo is absent."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_reduced_thirteenth_text.py::test_school_half_prior_rateo",
+        "tests/knowledge/italian_payroll_engine/compensation/test_reduced_thirteenth_text.py::test_criminal_event_shares"
+      ],
+      "remediation": "Art. 80 c. 6 p. 73: EUR 71.55/month at stake for half pay on a 2027 assistant. Known dated absences reduce the rateo proportionally; state the lost ratei of earlier unseen months separately."
     },
     {
       "id": "thirteenth_month_school_accrual",
