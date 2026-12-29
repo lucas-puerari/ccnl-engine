@@ -11,7 +11,7 @@ layer explicit so you know which questions you can answer and which you cannot.
 
 ## Layer 2 : Source correctness
 
-**The modelled rules correspond to the current authoritative sources.** A bug-free implementation of an outdated table is still source-incorrect. Only CCNL rulesets carry a [readiness level](#the-three-levels); tax, INPS and surtax rules report per-rule [provenance](provenance.md). The bundle has <!-- trust:readiness-ai -->38<!-- /trust:readiness-ai --> CCNL rulesets verified by AI, <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> verified by a person and <!-- trust:rules-verified -->11130<!-- /trust:rules-verified --> verified payable rules. In simulation mode the level is reported, not enforced; in operational mode a draft blocks payability.
+**The modelled rules correspond to the current authoritative sources.** A bug-free implementation of an outdated table is still source-incorrect. Only CCNL rulesets carry a [readiness level](#the-three-levels); tax, INPS and surtax rules report per-rule [provenance](provenance.md). The bundle has <!-- trust:readiness-ai -->38<!-- /trust:readiness-ai --> CCNL rulesets verified by AI, <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> verified by a person and <!-- trust:rules-verified -->11166<!-- /trust:rules-verified --> verified payable rules. In simulation mode the level is reported, not enforced; in operational mode a draft blocks payability.
 
 ---
 

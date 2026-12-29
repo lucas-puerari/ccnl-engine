@@ -10,7 +10,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 |---|---:|---:|---:|---:|---:|---:|---|
 | terziario | 45 | 7 956 610 | 0 | 697 | 2981 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
 | pubblica-amministrazione | 14 | 7 809 255 | 0 | 326 | 424 | 0 | `funzioni-centrali-aran` |
-| industria | 47 | 5 358 485 | 0 | 1262 | 4774 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
+| industria | 47 | 5 358 485 | 0 | 1262 | 4810 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 2 413 392 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 280 694 | 0 | 126 | 822 | 1 | `metalmeccanico-artigianato` |
 | edilizia | 4 | 892 391 | 0 | 53 | 379 | 0 | `edilizia-ance` |
@@ -99,7 +99,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`chimica-farmaceutica-federchimica`](../contracts/chimica-farmaceutica-federchimica.md) | 215 950 | ai_verified | 0 | 3 | 429 | party or official | maintainer | 2027-04-30 |
 | [`alimentari-federalimentare`](../contracts/alimentari-federalimentare.md) | 210 296 | draft | 0 | 10 | 290 | party or official | maintainer | 2027-04-30 |
 | [`gomma-plastica-federazione-gomma-plastica`](../contracts/gomma-plastica-federazione-gomma-plastica.md) | 161 320 | draft | 0 | 0 | 134 | party or official | none | none |
-| [`tessile-smi`](../contracts/tessile-smi.md) | 157 917 | draft | 0 | 1 | 251 | party or official | none | none |
+| [`tessile-smi`](../contracts/tessile-smi.md) | 157 917 | draft | 0 | 1 | 287 | party or official | none | none |
 | [`telecomunicazioni-asstel`](../contracts/telecomunicazioni-asstel.md) | 132 714 | draft | 0 | 40 | 29 | party or official | none | none |
 | [`igiene-ambientale-utilitalia`](../contracts/igiene-ambientale-utilitalia.md) | 123 298 | draft | 0 | 41 | 140 | aggregator | none | none |
 | [`legno-arredamento-federlegno`](../contracts/legno-arredamento-federlegno.md) | 112 376 | draft | 0 | 98 | 36 | aggregator | none | none |

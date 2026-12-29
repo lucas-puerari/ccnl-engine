@@ -10,7 +10,7 @@
 | **Workers** | 157,917 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 📝 Draft |
-| **Clauses modelled** | 230 of 230 |
+| **Clauses modelled** | 232 of 232 |
 
 [← Contracts index](index.md)
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | Axis | Value | What it says |
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 251 verified / 1 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 287 verified / 1 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
 
 ## Freshness
@@ -274,6 +274,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | claude-sonnet-5-6 (ai) | corrected |
 
 ??? note "Review 2026-11-07: claude-opus-5-5"
     **Scope:** The monthly values of the levels against the primary tables (text layer).
@@ -1397,6 +1400,27 @@ Derived from the capability registry. The scenario features and the ones outside
     - 2022 p. 177 is under fishing nets, not photogravure; only intermediates and employees count service from 21 May 2010. The preceding photogravure ELBA and production-award provisions stay under photogravure.
     - 2022 p. 51 gives 64 + 8 = 72 annual hours after at least 50 actual nights on rotating-rest squads.
 
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** b4 renewal p. 38 welfare years and exclusions; b6 signed 2022 pp. 70, 173-176 economic subdivisions and employer-stated superminimi.
+
+    - Annual EUR 200 is due in 2024, 2025 and 2026, never in the TFR; employer confirms the unpaid-leave fact.
+    - Economic subdivisions 2S and 3S receive respectively the 2 and 3 awards and finishing supplement; employer states company superminimi.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** b7-b10: marriage leave, CIG sickness, employer-stated exclusions and annex citations, 2022 pp. 17, 69, 77-78, 191, 199-206, 216-220; renewal pp. 4, 13, 39.
+
+    - Old cohort retains 15 working days of marriage leave; only whole-unit zero-hour CIG eliminates the sick-pay top-up.
+    - Employer declares prior medical notice, crisis agreements, flexible scheduling requests, work-time exemptions and full TFR eligibility. One-off EUR 6 EBM is not a recurring 2026 charge.
+    - Home workers are Annex A, sales representatives Annex B, and the optional PdR model Protocollo 8.
+
+??? note "Review 2026-12-29: claude-sonnet-5-6"
+    **Scope:** Rules, coverage notes and 228 census rows compared with the 2022 text (CNEL 187819) and the renewal of 11 November 2024, as they stood before the corrections of the same day. The list is of the names of the statements, fixed before the reading. The corrections made after it were not read again by this model.
+
+    - Of 342 statements, 230 were found supported, 57 incomplete, 20 contradicted, 30 a choice of reading, 3 about the program and 2 not on the pages.
+    - Contradicted and then corrected: the photogravure award of levels 3 to 6, the staggered shift premium and the sixth month of maternity (repealed from 1 January 2025), the 40 hours of the bank, the first day of interruption at 100%, parental leave that accrues, the 456 days for serious illness, the leave by seniority of the fishing net clerks and intermediates.
+    - The incomplete statements with an effect on pay were corrected on the same day by gpt-6-sol: the entries that end in a1 to b10 name them.
+    - Still a declared reading: the amount of the photogravure award in months 19 to 24, which the text leaves out.
+
 ## Salary table
 
 Latest effective values per level (monthly gross, EUR).
@@ -1538,7 +1562,7 @@ Inspect the [result](../trust/reading-a-result.md#model-limitations) for applica
 
 ??? note "Coverage notes"
     Renewal pp. 21, 26, 34: sickness pay, notice and the replacement of chapters II-IV start on 1 January 2025, although this ruleset starts on 11 November 2024. November and December 2024 are not computed with the old articles; do not use their sickness, notice or chapter II-IV calculations as pre-2025 pay.
-
+    
     DECEMBER 2024 TRANCHE (renewal of 11 November 2024, Tabella E.R.N. p. 37): the ERN of each level from December 2024 is read off the table (level 1 1.379,36, not the 1401.94 the parameters gave).
     
     Level 8 function allowance: the total ERN published on lexplain.it (2,316.33) includes the function allowance (EUR 51.65). base_salary = ERN - 51.65 = 2,264.68 (pre-Dec 2024) and 2,457.72 (Jan 2026). Source kitech.it reports minimum and total separately for Level 8. Verification: combined increase (Dec2024+Jan2026) at Level 8 = EUR 193.04, expected proportional = 126.74% × 152.24 = EUR 193.12 (delta < 0.1 EUR). Interpretation confirmed.
