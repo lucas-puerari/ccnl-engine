@@ -5,7 +5,7 @@
 
 Per chi sviluppa o controlla i dati. Se cerchi il tuo contratto, parti da [Elenco dei contratti](../index.md).
 
-**137 file: 0 verificati da una persona, 38 verificati da AI, 99 in bozza.** Comprendono i contratti pubblici ARAN e un decreto del Presidente della Repubblica (DPR 53/2025[^2]). Una bozza serve solo per simulare: la modalità `operational` non la paga (vedi [le modalità](../../trust/reading-a-result.md#simulation-and-operational-modes)). Da Python li cerchi con `search_ccnls()`.
+**137 file: 0 verificati da una persona, 39 verificati da AI, 98 in bozza.** Comprendono i contratti pubblici ARAN e un decreto del Presidente della Repubblica (DPR 53/2025[^2]). Una bozza serve solo per simulare: la modalità `operational` non la paga (vedi [le modalità](../../trust/reading-a-result.md#simulation-and-operational-modes)). Da Python li cerchi con `search_ccnls()`.
 
 ## Quattro aspetti separati
 
@@ -87,7 +87,7 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 50 | K521 | [CCNL per i dipendenti delle imprese artigiane esercenti servizi di pulizia, disinfezione, disinfestazione, derattizzazione e sanificazione](pulizia-artigianato-confartigianato.md) | pulizia artigianato | 94.732 | 2025 | ✅ | — | 141 / 0 / 0 / 0 | 127 su 127 | 🤖 |
 | 51 | F016 | [CCNL Edilizia — Cooperative (ANCPL/Legacoop/Confcooperative/AGCI)](edilizia-cooperative-ancpl.md) | Edilizia | circa 90.000 | 2025 | ✅ | — | 121 / 4 / 0 / 0 | 111 su 111 | 🤖 |
 | 52 | A021 | [CCNL Impiegati e Tecnici Agricoli — Confagricoltura/CIA/Coldiretti](impiegati-tecnici-agricoli.md) | agricoltura | circa 80.000 | 2024 | ✅ | — | 32 / 19 / 0 / 0 | 74 su 74 | 🤖 |
-| 53 | F060 | [CCNL Area Legno-Lapidei — Artigianato](legno-lapidei-artigianato-confartigianato.md) | legno arredamento lapidei artigianato | 75.633 | 2024 | ✅ | — | 167 / 1 / 0 / 0 | 203 su 203 | 📝 |
+| 53 | F060 | [CCNL Area Legno-Lapidei — Artigianato](legno-lapidei-artigianato-confartigianato.md) | legno arredamento lapidei artigianato | 75.633 | 2024 | ✅ | — | 167 / 1 / 0 / 0 | 203 su 203 | 🤖 |
 | 54 | H121 | [CCNL Dipendenti delle Farmacie Private](farmacie-private-h121.md) | Farmacie private | 75.221 | 2021 | ✅ | — | 18 / 39 / 0 / 0 | 14 su 90 | 📝 |
 | 55 | H121 | [CCNL Dipendenti delle Farmacie Private - Farmacie rurali sussidiate](farmacie-rurali-sussidiate-h121.md) | Farmacie private | 75.221 | 2021 | ✅ | — | 18 / 39 / 0 / 0 | 12 su 70 | 📝 |
 | 56 | H016 | [CCNL Distribuzione Cooperativa (ANCC-Coop / Confcooperative Consumo)](distribuzione-cooperativa-ancc.md) | distribuzione-cooperativa | 72.740 | 2024 | ✅ | — | 27 / 48 / 0 / 0 | 4 su 73 | 📝 |
