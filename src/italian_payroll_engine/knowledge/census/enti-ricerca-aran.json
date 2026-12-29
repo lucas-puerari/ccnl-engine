@@ -450,9 +450,11 @@
       "discriminant": "fine_four_hours",
       "rule": "ccnl/enti-ricerca-aran:disciplinary_deduction",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Up to EUR 55.64 per fine/month for VI in 2026; no verified research-body hourly base, so the four-hour cap is not checked."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_public_derived_fine_text.py::test_derived_hour_caps_a_fine[enti-ricerca-aran-VI-55.64]"
+      ],
+      "remediation": "2024 art. 24(1)(c) p. 32: fine-only cap uses monthly remuneration / (36 weekly hours x 52 / 12). Test verifies the four-hour ceiling and notice; no contractual overtime divisor is inferred."
     },
     {
       "id": "disciplinary_deduction_four_hour_ceiling",
@@ -465,9 +467,11 @@
       "discriminant": "four_hour_ceiling",
       "rule": "ccnl/enti-ricerca-aran:disciplinary_deduction",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Up to EUR 55.64 per fine/month for VI in 2026; the later art. 24(1)(c) p. 32 retains four hours but lacks a verified hourly base."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_public_derived_fine_text.py::test_derived_hour_caps_a_fine[enti-ricerca-aran-VI-55.64]"
+      ],
+      "remediation": "2024 art. 24(1)(c) p. 32: fine-only cap uses monthly remuneration / (36 weekly hours x 52 / 12). Test verifies the four-hour ceiling and notice; no contractual overtime divisor is inferred."
     },
     {
       "id": "disciplinary_suspension_unpaid",
@@ -1249,9 +1253,11 @@
       "discriminant": "eligible",
       "rule": "ccnl/enti-ricerca-aran:radiation_allowance",
       "calculation": "radiation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2002 art. 47, collection p. 88: DPR 171/1991 art. 26 rates not in supplied texts; EUR/month unreadable; statutory rate and eligibility missing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_radiation_risk_text.py::test_occupational_exposure[radiation_continuous-expected0-enti-ricerca-aran-VIII]"
+      ],
+      "remediation": "Art. 47 collection p. 88 retains D.P.R. 171/1991 art. 26: EUR 103.29 continuous or 25.82 partial monthly, subject to employer-confirmed exposure role; unspecified roles receive a notice. No later supplied text changes these rates."
     },
     {
       "id": "rehabilitation_leave_recovery",
@@ -1923,9 +1929,11 @@
       "discriminant": "inspection_km",
       "rule": "ccnl/enti-ricerca-aran:travel_reimbursement",
       "calculation": "travel_reimbursement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "1996 art. 47 c. 5 p. 81: EUR unknown/month: DPR 171/1991 per-km rate is not supplied; no verified mileage calculation for inspections."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_research_mileage_refunds_text.py::test_employer_stated_km_refund[inspection-False-42]"
+      ],
+      "remediation": "1996 art. 47 c. 5 collection p. 81: the employer states the approved total mileage refund on TravelAllowanceEvent.mileage_reimbursement; EUR 42 for 70 km in the test. The per-km rate is the employer's fact, not supplied by the CCNL. Private-vehicle refund within the municipality is taxable under art. 51 c. 5 TUIR."
     },
     {
       "id": "travel_reimbursement_interrupted_leave",
@@ -1953,9 +1961,11 @@
       "discriminant": "remote_shift_km",
       "rule": "ccnl/enti-ricerca-aran:travel_reimbursement",
       "calculation": "travel_reimbursement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "1996 art. 47 c. 4 p. 81: EUR unknown/month: DPR 171/1991 per-km rate is not supplied; no verified mileage calculation for remote shifts."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_research_mileage_refunds_text.py::test_employer_stated_km_refund[remote_shift-True-0]"
+      ],
+      "remediation": "1996 art. 47 c. 4 collection p. 81: the employer states the approved total mileage refund on TravelAllowanceEvent.mileage_reimbursement; EUR 42 for 70 km in the test. The per-km rate is the employer's fact, not supplied by the CCNL. Documented outside-municipality vehicle costs are exempt under art. 51 c. 5 TUIR."
     },
     {
       "id": "travel_reimbursement_researcher_training",
@@ -2277,9 +2287,9 @@
       "discriminant": "researcher_quarter_average",
       "rule": "ccnl/enti-ricerca-aran:working_time",
       "calculation": "working_time",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "EUR 0 fixed monthly; 36-hour researcher presence average over four months (2024 art. 139 c. 3 p. 163 replaces the quarter of 2002 art. 58 c. 1, 2017 collection p. 35) needs cross-month worked-hours tracking."
+      "remediation": "2024 art. 139(3) p. 163 replaces \"nel trimestre\" with \"nel quadrimestre\" in 2002 art. 58(1): four-month averaging of 36 weekly presence hours is an attendance scheduling constraint, not a payroll entitlement or deduction; EUR 0 in a monthly payslip. Attendance compliance remains the employer responsibility."
     },
     {
       "id": "working_time_shift_35_hours",

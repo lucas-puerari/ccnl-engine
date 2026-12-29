@@ -888,9 +888,11 @@
       "discriminant": "school_2024_cohort",
       "rule": "ccnl/istruzione-ricerca-aran:bonus_lump_sum",
       "calculation": "bonus_lump_sum",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 16 p. 24: EUR 111.70/270.70 once; no payment month is stated and no historical 2023-24 service/completion eligibility is modeled."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_2024_lump_sum_text.py::test_past_service_role_sets_amount_without_a_payment_month[teacher-111.70]"
+      ],
+      "remediation": "Art. 16 cc. 1-3 p. 24: EUR 111.70 teacher or 270.70 other school staff. The caller requests the installment in this run with the past-service eligibility role, including fixed-term start by 31 December 2023 without premature cessation. The text states no payment month. Part time is proportional; omitted roles receive a notice."
     },
     {
       "id": "bonus_lump_sum_school_ata_2027",
@@ -1056,9 +1058,11 @@
       "discriminant": "ata_four_hour_fine",
       "rule": "src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.fine_caps",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 24 c. 1 lett. c p. 32 (2024): \"massimo di quattro ore di retribuzione\"; up to four hours, about EUR 39 for a collaborator in 2026. No signed clause gives the divisor of the hour, so the engine does not apply the cap."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_public_derived_fine_text.py::test_derived_hour_caps_a_fine[istruzione-ricerca-aran-COLLABORATORE_SCOLASTICO-41.11]"
+      ],
+      "remediation": "2024 art. 24(1)(c) p. 32: fine-only cap uses monthly remuneration / (36 weekly hours x 52 / 12). Test verifies the four-hour ceiling and notice; no contractual overtime divisor is inferred."
     },
     {
       "id": "exam_leave_school",

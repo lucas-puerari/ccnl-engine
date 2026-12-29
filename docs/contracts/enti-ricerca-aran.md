@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 130 su 139 |
+| **Clausole con risposta** | 136 su 139 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -87,7 +87,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Orario di lavoro | Art. 136 | calcolata |
     | Orario di lavoro | Art. 48, comma 1 | calcolata |
     | Orario di lavoro | Art. 48, comma 5 | calcolata |
-    | Orario di lavoro | Art. 58, comma 1 | non ancora calcolata |
+    | Orario di lavoro | Art. 58, comma 1 | non cambia la busta paga |
     | Orario di lavoro (2 clausole) | Art. 58, comma 5 | non cambia la busta paga |
     | Riposo settimanale | Art. 7, comma 3 | non cambia la busta paga |
     | Straordinario | Art. 14 | non cambia la busta paga |
@@ -150,13 +150,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Congedo parentale | Art. 9, comma 5 | calcolata |
     | Congedo parentale | Art. 9, comma 9 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 20 clausole, 10 calcolate"
+??? note "Indennità, trasferte e rimborsi: 20 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di posizione | Art. 46 | calcolata |
     | Indennità di responsabilità | Art. 10 | calcolata |
     | Indennità di responsabilità ricercatori | Art. 9 | calcolata |
-    | Indennità di rischio radiologico | Art. 47 | non ancora calcolata |
+    | Indennità di rischio radiologico | Art. 47 | calcolata |
     | Indennità fissa contrattuale | Art. 147 | non cambia la busta paga |
     | Indennità fissa contrattuale | Art. 14; Tabella C5 | calcolata |
     | Indennità fissa contrattuale | Art. 14; Tabella C6 | calcolata |
@@ -166,8 +166,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità fissa contrattuale | Art. 6; Tabella C | non cambia la busta paga |
     | Indennità fissa contrattuale | Tabella C5 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | calcolata |
     | Indennità fissa contrattuale | art. 2122 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | non cambia la busta paga |
-    | Rimborso spese di viaggio | Art. 47, comma 4 | non ancora calcolata |
-    | Rimborso spese di viaggio | Art. 47, comma 5 | non ancora calcolata |
+    | Rimborso spese di viaggio | Art. 47, comma 4 | calcolata |
+    | Rimborso spese di viaggio | Art. 47, comma 5 | calcolata |
     | Rimborso spese di viaggio | Art. 51, comma 9 | non cambia la busta paga |
     | Rimborso spese di viaggio | Art. 6, comma 11 | non cambia la busta paga |
     | Rimborso spese di viaggio | Art. 61, comma 5 | non cambia la busta paga |
@@ -187,15 +187,15 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Servizio mensa | Art. 5, comma 3 | non cambia la busta paga |
     | Welfare aziendale | Art. 144 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 7 clausole, 3 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 7 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Retribuzione in distacco sindacale | Art. 40 | non cambia la busta paga |
     | Sospensione cautelare | Art. 26, comma 1 | non cambia la busta paga |
     | Sospensione disciplinare | Art. 24, comma 1(d-e) | calcolata |
     | Sospensione disciplinare | Art. 24, comma 1(d-e) (supersedes Art. 27) | calcolata |
-    | Trattenuta disciplinare | Art. 24, comma 1(c) | non ancora calcolata |
-    | Trattenuta disciplinare | Art. 27, comma 1(c) | non ancora calcolata |
+    | Trattenuta disciplinare | Art. 24, comma 1(c) | calcolata |
+    | Trattenuta disciplinare | Art. 27, comma 1(c) | calcolata |
     | Trattenute sindacali | Art. 44, commi 1-4 | calcolata |
 
 ??? note "Fine del rapporto e TFR: 13 clausole, 9 calcolate"

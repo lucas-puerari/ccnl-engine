@@ -158,6 +158,38 @@ def _pays_month(request: PeriodCalculationRequest, kind: RunKind) -> bool:
     return regular not in request.opening_state.accrual.competence_runs
 
 
+def _requested(installment: UnaTantumInstallment, roles: frozenset[str] | None) -> bool:
+    """Return whether the caller asks for a monthless installment.
+
+    Returns:
+        ``True`` only for a stated eligible past-service role.
+    """
+    return installment.paid_in is None and installment.required_role in (roles or ())
+
+
+def _exit_installments(
+    una: UnaTantum, request: PeriodCalculationRequest, run: date, ended: date
+) -> tuple[UnaTantumInstallment, ...]:
+    """Select installments due at exit, including a requested monthless one.
+
+    Returns:
+        Only those due in this run and unpaid future dated installments
+        retained on the worker's type of exit.
+    """
+    period = request.employment_period
+    left = una.installments if run == ended.replace(day=1) else ()
+    kept = not una.exit_causes or (
+        period is not None and period.ended_by in una.exit_causes
+    )
+    return tuple(
+        i
+        for i in left
+        if i.paid_in == run
+        or (kept and i.paid_in is not None and i.paid_in > run)
+        or _requested(i, getattr(request, "roles", None))
+    )
+
+
 def due_installments(
     request: PeriodCalculationRequest, una: UnaTantum, kind: RunKind
 ) -> tuple[UnaTantumInstallment, ...]:
@@ -174,12 +206,13 @@ def due_installments(
     run = date(request.period_id.year, request.period_id.month, 1)
     period = request.employment_period
     ended = None if period is None else period.ended_on
-    cause = None if period is None else period.ended_by
     if una.paid_on_exit and ended is not None and run >= ended.replace(day=1):
-        left = una.installments if run == ended.replace(day=1) else ()
-        kept = not una.exit_causes or cause in una.exit_causes
-        return tuple(i for i in left if i.paid_in == run or (kept and i.paid_in > run))
-    return tuple(i for i in una.installments if i.paid_in == run)
+        return _exit_installments(una, request, run, ended)
+    return tuple(
+        i
+        for i in una.installments
+        if i.paid_in == run or _requested(i, getattr(request, "roles", None))
+    )
 
 
 def exit_cause_missing(
@@ -203,5 +236,5 @@ def exit_cause_missing(
         period.ended_by is None
         and run == period.ended_on.replace(day=1)
         and _pays_month(request, kind)
-        and any(i.paid_in > run for i in una.installments)
+        and any(i.paid_in is not None and i.paid_in > run for i in una.installments)
     )

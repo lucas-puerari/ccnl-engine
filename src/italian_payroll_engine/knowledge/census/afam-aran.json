@@ -403,11 +403,13 @@
         "section": "Art. 101(3)"
       },
       "discriminant": "afam_teacher_four_hours",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules (teacher disciplinary fine missing)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules.fine_caps",
       "calculation": "disciplinary_fine",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 101(3) 2018 p. 128: up to EUR 64.70/month for a 2026 first-band teacher at 156 hours; no verified AFAM hourly fine base, so a EUR 100 fine stays uncapped."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_afam_teacher_fine_text.py::test_four_hours_of_teacher_pay_caps_the_fine"
+      ],
+      "remediation": "Art. 101(3) 2018 p. 128 and CCNL AFAM 4 August 2010 art. 12 p. 8: 324 annual teaching hours; EUR 2845.25 / 27 * 4 = 421.52 cap. No general hourly divisor is inferred."
     },
     {
       "id": "fixed_allowance_afam_rpr_position_2025",

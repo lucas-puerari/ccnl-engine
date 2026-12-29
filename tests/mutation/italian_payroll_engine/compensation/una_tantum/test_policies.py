@@ -84,6 +84,7 @@ def _request(
             una_tantum_advance=None,
             payment_date=date(2025, month, 27),
             level_code="A",
+            roles=frozenset(),
             employment_period=EmploymentPeriod(hired, ended, ended_by=cause),
             weekly_hours=WeeklyHours(Decimal(hours)),
             full_time_weekly_hours=WeeklyHours(Decimal(40)),
@@ -99,7 +100,11 @@ def _request(
 
 
 def _months(una: UnaTantum, kind: RunKind = RunKind.REGULAR, **run: Any) -> list[int]:  # noqa: ANN401
-    return [i.paid_in.month for i in due_installments(_request(**run), una, kind)]
+    return [
+        i.paid_in.month
+        for i in due_installments(_request(**run), una, kind)
+        if i.paid_in is not None
+    ]
 
 
 @pytest.mark.parametrize(
