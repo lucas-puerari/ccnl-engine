@@ -27,13 +27,12 @@ pytestmark = pytest.mark.census("universita-aran")
 
 
 def test_termination_settles_unspent_ferie() -> None:
-    """2024 art. 95(1,7,15), pp. 111-112: normal monthly pay / 30 per day.
+    """2024 art. 95(15) and declaration 7, pp. 112-113: no automatic cashout.
 
-    The employer certifies one unspent 2025 day and the March 2026 accrual:
-    28 / 12 days. Together (1 + 28 / 12) * 2,132.25 / 30 = 236.92 EUR.
-    The monthly/30 daily convention follows the existing absence rules.
-    The employer certifies an involuntary cessation; this is not an
-    eligibility gate, which is tracked by the separate cashout row.
+    One unused day plus 28 / 12 days of March accrual would be worth
+    (1 + 28 / 12) * 2,132.25 / 30 = EUR 236.92 using the derived
+    by-30 absence-day divisor, but a dismissal alone does not certify
+    that the impossibility of taking leave was beyond the worker's control.
     """
     result = run(
         3,
@@ -47,7 +46,10 @@ def test_termination_settles_unspent_ferie() -> None:
         roles=frozenset(),
     )
     paid = [i.amount for i in result.pay_items if i.item_id.startswith("leave_ferie_")]
-    assert paid == [Decimal("236.92")]
+    assert paid == []
+    assert any(
+        i.code == "leave_cashout_eligibility_not_declared" for i in result.issues
+    )
 
 
 def test_vertical_part_time_maternity_includes_nonworking_days() -> None:

@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 129 su 140 |
+| **Clausole con risposta** | 131 su 140 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -106,7 +106,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 27 c. 3 | calcolata |
     | Straordinario | Tabella B4, PDF p. 24 | calcolata |
 
-??? note "Ferie, permessi e congedi: 26 clausole, 15 calcolate"
+??? note "Ferie, permessi e congedi: 26 clausole, 16 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 103 c. 2 | calcolata |
@@ -119,7 +119,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Ferie | Art. 94 c. 9 | non cambia la busta paga |
     | Ferie | Art. 95 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Ferie | Art. 95 c. 15 | calcolata |
-    | Ferie | Art. 95 c. 15 e dichiarazione n. 7 | non ancora calcolata |
+    | Ferie | Art. 95 c. 15 e dichiarazione n. 7 | calcolata |
     | Ferie | Art. 95 cc. 3-5 | calcolata |
     | Ferie e permessi solidali | Art. 96 cc. 1-9 | non cambia la busta paga |
     | Permessi brevi | Art. 34 c. 3 | calcolata |
@@ -136,12 +136,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi sindacali retribuiti | Art. 15 | non cambia la busta paga |
     | Recupero dei permessi | Art. 100 c. 3 | calcolata |
 
-??? note "Malattia e infortunio: 6 clausole, 4 calcolate"
+??? note "Malattia e infortunio: 6 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 39 c. 1 | calcolata |
     | Malattia | Art. 105 c. 1 b | non ancora calcolata |
-    | Malattia | Art. 35 c. 14 | non ancora calcolata |
+    | Malattia | Art. 35 c. 14 | calcolata |
     | Malattia | Art. 35 c. 2 | calcolata |
     | Malattia | Art. 35 cc. 1, 8 | calcolata |
     | Malattia | Art. 94 cc. 3, 5 | calcolata |

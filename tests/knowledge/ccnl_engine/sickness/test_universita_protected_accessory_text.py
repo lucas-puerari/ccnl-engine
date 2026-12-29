@@ -1,0 +1,69 @@
+"""University CCNL 2008 Art. 35(14) p. 29 and Art. 83 p. 60.
+
+Collaboratore March 2026: EUR 1,949.99 tabellare plus EUR 182.26
+accessory Ateneo (2025-2027 Table B2 p. 27; 2022-2024 Table B3
+p. 55). Six ordinary sick days deduct 426.45 and restore 195.00
+for three waiting days plus 194.99 for three integration days = 2,095.79;
+certified therapy retains full pay. Art. 39(2) limits recognized service
+cause to the fundamental pay of Art. 35(8)(a), not the Ateneo allowance.
+"""
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.events import SicknessEpisode
+from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
+from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+
+pytestmark = pytest.mark.census("universita-aran")
+
+
+def _net(episode: SicknessEpisode) -> Decimal:
+    result = commercio_run(
+        episode,
+        ccnl_id="universita-aran",
+        level_code="COLLABORATORE",
+        category=WorkerCategory.IMPIEGATO,
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    returned = sum(
+        (i.amount for i in result.pay_items if i.kind == "sickness_item"), Decimal(0)
+    )
+    deducted = sum(
+        (i.amount for i in result.pay_items if i.kind == "absence_deduction"),
+        Decimal(0),
+    )
+    return Decimal("2132.25") - deducted + returned
+
+
+def test_ordinary_and_certified_therapy_days() -> None:
+    """Art. 35(14): ordinary days lose EUR 36.46; therapy retains full pay."""
+    start, end = date(2026, 3, 2), date(2026, 3, 7)
+    ordinary = SicknessEpisode("ordinary", start, end)
+    therapy = SicknessEpisode("certified", start, end, excluded_comporto_days=(start,))
+    assert _net(ordinary) == Decimal("2095.79")
+    assert _net(therapy) == Decimal("2101.87")  # five ordinary days: 30.38
+    all_therapy = SicknessEpisode(
+        "therapy",
+        start,
+        end,
+        excluded_comporto_days=tuple(date(2026, 3, d) for d in range(2, 8)),
+    )
+    assert _net(all_therapy) == Decimal("2132.25")
+
+
+def test_service_cause_only_restores_fundamental_pay() -> None:
+    """2008 Art. 39(2) p. 30 points to Art. 35(8)(a), not Ateneo pay."""
+    first, last = date(2026, 3, 2), date(2026, 3, 7)
+    service = SicknessEpisode("recognized", first, last, service_cause=True)
+    assert _net(service) == Decimal("2095.79")
+    certified = SicknessEpisode(
+        "service-and-therapy",
+        first,
+        last,
+        service_cause=True,
+        excluded_comporto_days=tuple(date(2026, 3, d) for d in range(2, 8)),
+    )
+    assert _net(certified) == Decimal("2132.25")

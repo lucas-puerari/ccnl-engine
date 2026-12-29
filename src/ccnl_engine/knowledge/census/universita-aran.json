@@ -28,11 +28,12 @@
         "section": "Art. 95 c. 15 e dichiarazione n. 7"
       },
       "discriminant": "cashout_exception",
-      "rule": "Cash-out only at cessation under legal exceptions beyond worker control.",
+      "rule": "src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.leave_rules.termination.requires_cashout_eligibility",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2024 art. 95(15) and declaration 7, p. 112: up to EUR 2,132.25/month of unused ferie; no involuntary-cessation eligibility gate."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_universita_cashout_exception_text.py::test_cashout_requires_employer_certification"
+      ]
     },
     {
       "id": "annual_leave_fixed_term",
@@ -1701,11 +1702,12 @@
         "section": "Art. 35 c. 14"
       },
       "discriminant": "serious_therapy",
-      "rule": "Pertanto per i giorni anzidetti di assenza spetta l'intera retribuzione.",
+      "rule": "src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.sickness_rules.cumulation.excluded_from_counts.therapy_in_full",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2008 art. 35(14), p. 29: up to EUR 182.26/month accessory pay; therapy exclusion cannot restore it after the first ten statutory days."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_universita_protected_accessory_text.py::test_ordinary_and_certified_therapy_days"
+      ]
     },
     {
       "id": "solidarity_leave_donation",

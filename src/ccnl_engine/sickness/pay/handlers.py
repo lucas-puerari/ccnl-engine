@@ -226,15 +226,43 @@ def _without_accessory(
         The INPS, integration and waiting-period amounts after the cut.
     """
     limit = rules.ccnl.first_days_without_accessory_pay
-    if (
-        limit is None
-        or segment.first_index > limit
-        or _accessory_exempt(episode, segment.first)
-        or segment.kind not in _PAID_KINDS
-    ):
+    excluded_codes = rules.ccnl.owed.excluded if rules.ccnl.owed else ()
+    protected = _accessory_exempt(episode, segment.first)
+    if episode.service_cause is True and not rules.ccnl.service_cause_full_pay:
+        protected = (
+            episode.serious_illness is True
+            or segment.first in (episode.excluded_comporto_days or ())
+            or any(
+                first <= segment.first <= last
+                for first, last in episode.hospital_stays or ()
+            )
+        )
+    if protected and segment.kind in _PAID_KINDS:
+        # An allowance omitted from ordinary sick pay is still owed in full
+        # on a certified protected day (therapy, hospital or service cause).
+        restored = money(
+            sum(
+                (
+                    value
+                    for allowance, value in chain.allowances
+                    if allowance.accessory_pay and allowance.code in excluded_codes
+                ),
+                _ZERO,
+            )
+            * unit
+            / quota.divisor
+        )
+        if segment.kind is SickDayKind.CARENZA:
+            return paid[0], paid[1], paid[2] + restored
+        return paid[0], paid[1] + restored, paid[2]
+    if limit is None or segment.first_index > limit or segment.kind not in _PAID_KINDS:
         return paid
     monthly = sum(
-        (value for allowance, value in chain.allowances if allowance.accessory_pay),
+        (
+            value
+            for allowance, value in chain.allowances
+            if allowance.accessory_pay and allowance.code not in excluded_codes
+        ),
         _ZERO,
     )
     rate = segment.ccnl_rate

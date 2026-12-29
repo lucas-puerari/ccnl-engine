@@ -553,7 +553,8 @@
               "quote": "OPERATORI 59,40 1.705,76"
             },
             "transformation": "Annual values ('Valori in Euro annui') over 12 monthly payments: from 1/1/2027 the value of this table; from 1/1/2024 1.646,36, the 'Valori annui rideterminati' of CCNL 23/12/2025, tab. B3 (PDF p. 53, sha256 99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a), whose areas refer to the corresponding former categories from 1/1 to 30/4/2024. Art. 85 CCNL 16/10/2008 keeps 'le modalità in corso' of payment: the monthly twelfth is the usual payment, not a contractual amount."
-          }
+          },
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -753,7 +754,8 @@
               "quote": "COLLABORATORI 78,80 2.265,97"
             },
             "transformation": "Annual values ('Valori in Euro annui') over 12 monthly payments: from 1/1/2027 the value of this table; from 1/1/2024 2.187,17, the 'Valori annui rideterminati' of CCNL 23/12/2025, tab. B3 (PDF p. 53, sha256 99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a), whose areas refer to the corresponding former categories from 1/1 to 30/4/2024. Art. 85 CCNL 16/10/2008 keeps 'le modalità in corso' of payment: the monthly twelfth is the usual payment, not a contractual amount."
-          }
+          },
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -953,7 +955,8 @@
               "quote": "FUNZIONARI 109,10 3.135,56"
             },
             "transformation": "Annual values ('Valori in Euro annui') over 12 monthly payments: from 1/1/2027 the value of this table; from 1/1/2024 3.026,46, the 'Valori annui rideterminati' of CCNL 23/12/2025, tab. B3 (PDF p. 53, sha256 99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a), whose areas refer to the corresponding former categories from 1/1 to 30/4/2024. Art. 85 CCNL 16/10/2008 keeps 'le modalità in corso' of payment: the monthly twelfth is the usual payment, not a contractual amount."
-          }
+          },
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -1153,7 +1156,8 @@
               "quote": "ELEVATE PROFESSIONALITA' 129,00 3.706,20"
             },
             "transformation": "Annual values ('Valori in Euro annui') over 12 monthly payments: from 1/1/2027 the value of this table; from 1/1/2024 3.577,20, the 'Valori annui rideterminati' of CCNL 23/12/2025, tab. B3 (PDF p. 53, sha256 99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a), whose areas refer to the corresponding former categories from 1/1 to 30/4/2024. Art. 85 CCNL 16/10/2008 keeps 'le modalità in corso' of payment: the monthly twelfth is the usual payment, not a contractual amount."
-          }
+          },
+          "accessory_pay": true
         },
         {
           "code": "POSIZIONE_EP",
@@ -1183,7 +1187,8 @@
               "quote": "compreso tra un minimo di 3.099 Euro ed un massimo di 18.000 Euro"
             },
             "transformation": "EUR 3,099 / 13 = EUR 238.384615...: EUR 238.38 in an ordinary month, with a six-cent annual rounding residual requiring payroll reconciliation. Art. 76 c. 2 CCNL 16 October 2008 (p. 53) grants the minimum to all EP, including after assignment cessation (art. 75 c. 6, p. 52). University-determined excess is caller individual pay."
-          }
+          },
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -1260,7 +1265,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "aef864e51e8b4a0c7c5c64f47522d42310c05cb905472e67884ac2de7fb2d08e",
+    "source_hash": "a4a35dfd42d3c07794feee35630e99621fd405e396162d661a0a6d5282232b22",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -1987,8 +1992,9 @@
             "section": "Art. 95 cc. 1, 15 and joint declaration 7",
             "quote": "Le ferie maturate e non godute per esigenze di servizio sono monetizzabili solo all’atto della cessazione del rapporto di lavoro"
           },
-          "transformation": "Use the 30 calendar-day daily quota already used for absence rules to price certified untaken ferie from ordinary monthly remuneration. Employer must certify the statutory involuntary cessation exception; no automatic eligibility gate is available."
-        }
+          "transformation": "Use the existing by-30 absence-day divisor to price unused leave (derived reading, not an explicit cashout rate). At termination the caller must certify impossibility not attributable to the worker; otherwise no payment."
+        },
+        "requires_cashout_eligibility": true
       }
     },
     "sickness_rules": {
@@ -2033,7 +2039,7 @@
               "section": "Art. 35 c. 14",
               "quote": "Pertanto per i giorni anzidetti di assenza spetta l'intera retribuzione."
             },
-            "note": "Art. 35 c. 14: caller marks certified therapy days excluded from the count and paid whole.",
+            "note": "Certified therapy days declared by the caller are outside the comporto and paid in full under Art. 35 c. 14 p. 29; first-ten-day accessory deduction does not apply to protected therapy days.",
             "transformation": "Days of certified therapies stated in SicknessEpisode.excluded_comporto_days are excluded from the three-year count and paid at 100%."
           }
         }
@@ -2059,7 +2065,8 @@
         "excluded": [
           "IND_ATENEO"
         ]
-      }
+      },
+      "first_days_without_accessory_pay": 10
     },
     "notice": {
       "bands": [

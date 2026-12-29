@@ -4745,7 +4745,8 @@
               "verification_status": "unverified"
             },
             "transformation": "Monthly, 12 instalments. The 2024 amount is the 2025 value less its increment from 1.1.2025 plus that from 1.1.2024 (CCNL 2022-2024 Tabelle D3-D6, p. 62-63)."
-          }
+          },
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -4957,7 +4958,8 @@
               "verification_status": "unverified"
             },
             "transformation": "Monthly, 12 instalments. The 2024 amount is the 2025 value less its increment from 1.1.2025 plus that from 1.1.2024 (CCNL 2022-2024 Tabelle D3-D6, p. 62-63)."
-          }
+          },
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -5169,7 +5171,8 @@
               "verification_status": "unverified"
             },
             "transformation": "Monthly, 12 instalments. The 2024 amount is the 2025 value less its increment from 1.1.2025 plus that from 1.1.2024 (CCNL 2022-2024 Tabelle D3-D6, p. 62-63)."
-          }
+          },
+          "accessory_pay": true
         },
         {
           "code": "PROF_ACCOMP",
@@ -5207,7 +5210,8 @@
             "transformation": "Monthly accessory pay over twelve months, for the named Art. 163 and 164 profiles; new classification applies from May 2024."
           },
           "role": "accompagnatore",
-          "uncommon_role": true
+          "uncommon_role": true,
+          "accessory_pay": true
         },
         {
           "code": "PROF_LAB",
@@ -5245,7 +5249,8 @@
             "transformation": "Monthly accessory pay over twelve months, for the named Art. 163 and 164 profiles; new classification applies from May 2024."
           },
           "role": "tecnico_laboratorio",
-          "uncommon_role": true
+          "uncommon_role": true,
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -5459,7 +5464,8 @@
             "transformation": "Monthly, 12 instalments; 2025 and 2026 the value rideterminato from 1.1.2025, 2027 that from 1.1.2027. The 2024 amount is the 2025 value less its increment from 1.1.2025 plus that from 1.1.2024 (CCNL 2022-2024 Tabelle D3-D6, p. 62-63)."
           },
           "service_months_until": 180,
-          "service_months_threshold": 0
+          "service_months_threshold": 0,
+          "accessory_pay": true
         },
         {
           "code": "RPR_15",
@@ -5509,7 +5515,8 @@
             "transformation": "Monthly, 12 instalments; 2025 and 2026 the value rideterminato from 1.1.2025, 2027 that from 1.1.2027. The 2024 amount is the 2025 value less its increment from 1.1.2025 plus that from 1.1.2024 (CCNL 2022-2024 Tabelle D3-D6, p. 62-63)."
           },
           "service_months_threshold": 180,
-          "service_months_until": 336
+          "service_months_until": 336,
+          "accessory_pay": true
         },
         {
           "code": "RPR_28",
@@ -5558,7 +5565,8 @@
             },
             "transformation": "Monthly, 12 instalments; 2025 and 2026 the value rideterminato from 1.1.2025, 2027 that from 1.1.2027. The 2024 amount is the 2025 value less its increment from 1.1.2025 plus that from 1.1.2024 (CCNL 2022-2024 Tabelle D3-D6, p. 62-63)."
           },
-          "service_months_threshold": 336
+          "service_months_threshold": 336,
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -5768,7 +5776,8 @@
               "quote": "Elevate Qualificazioni 206,50 5.368,53"
             },
             "transformation": "Annual parte fissa over the 12 mensilità of art. 159, c. 6, CCNL 18/1/2024 (PDF p. 192, sha256 11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d): 5,368.53 from 1/1/2027 (this table) = 447.38 a month; 5,162.03 from 1/1/2025 (CCNL 23/12/2025, tab. D5, PDF p. 65, sha256 99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a: 'Elevate Qualificazioni 73,43 162,03 5.162,03') = 430.17; 5,000 + 73.43 = 5,073.43 from 1/5/2024 = 422.79. The position pay exists from 1/5/2024, when the new classification entered into force (art. 165, c. 1, CCNL 18/1/2024); from 1/1 to 30/4/2024 the increment belongs to the former indennità di amministrazione (tab. D5 note 1)."
-          }
+          },
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -5982,7 +5991,8 @@
             "transformation": "Monthly, 12 instalments; 2025 and 2026 the value rideterminato from 1.1.2025, 2027 that from 1.1.2027. The 2024 amount is the 2025 value less its increment from 1.1.2025 plus that from 1.1.2024 (CCNL 2022-2024 Tabelle D3-D6, p. 62-63)."
           },
           "service_months_until": 180,
-          "service_months_threshold": 0
+          "service_months_threshold": 0,
+          "accessory_pay": true
         },
         {
           "code": "RPD_15",
@@ -6032,7 +6042,8 @@
             "transformation": "Monthly, 12 instalments; 2025 and 2026 the value rideterminato from 1.1.2025, 2027 that from 1.1.2027. The 2024 amount is the 2025 value less its increment from 1.1.2025 plus that from 1.1.2024 (CCNL 2022-2024 Tabelle D3-D6, p. 62-63)."
           },
           "service_months_threshold": 180,
-          "service_months_until": 336
+          "service_months_until": 336,
+          "accessory_pay": true
         },
         {
           "code": "RPD_28",
@@ -6081,7 +6092,8 @@
             },
             "transformation": "Monthly, 12 instalments; 2025 and 2026 the value rideterminato from 1.1.2025, 2027 that from 1.1.2027. The 2024 amount is the 2025 value less its increment from 1.1.2025 plus that from 1.1.2024 (CCNL 2022-2024 Tabelle D3-D6, p. 62-63)."
           },
-          "service_months_threshold": 336
+          "service_months_threshold": 336,
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -6137,7 +6149,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "4cd16107d81672de8d63678ea52444fefad1ccc9ba5e629d5c6299b9263303db",
+    "source_hash": "7667864ecf80b63aa232a4bda98a70ac1571290b3e2a098b35ec2ab3746e8075",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -6379,6 +6391,24 @@
           "RPD_15",
           "RPD_28"
         ]
+      },
+      "first_days_without_accessory_pay": 10,
+      "service_cause_full_pay": true,
+      "service_cause_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-afam-2002-2005",
+            "title": "CCNL AFAM 2002-2005, 16 febbraio 2005",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
+            "sha256": "32676c0c9d16f2639a9dd8b6d4506cfa86f9cdf23775520387f71fa3ef3f8f59"
+          },
+          "page": "15",
+          "section": "Art. 15 c. 2",
+          "quote": "se l'assenza è dovuta a malattia riconosciuta dipendente da causa di servizio, al lavoratore spetta l'intera retribuzione"
+        },
+        "transformation": "The caller identifies a recognized service cause on the sickness episode; full pay within the protected period."
       }
     },
     "notice": {
