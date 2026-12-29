@@ -44,7 +44,7 @@ _POSTS = {
     "sanita-aran": ("PROFESSIONISTI", _IMPIEGATO, "2174.27"),
     "istruzione-ricerca-aran": ("DOCENTE_SECONDARIA", _IMPIEGATO, "2310.69"),
     "universita-aran": ("COLLABORATORE", _IMPIEGATO, "2132.25"),
-    "universita-tecnologi-aran": ("TECNOLOGO", _IMPIEGATO, "3221.78"),
+    "universita-tecnologi-aran": ("TECNOLOGO", _IMPIEGATO, "2878.15"),
     "enti-ricerca-aran": ("VI", _IMPIEGATO, "2170.13"),
     "afam-aran": ("ASSISTENTE", _IMPIEGATO, "1862.46"),
     "dirigenza-funzioni-centrali-aran": ("SECONDA_FASCIA", _DIRIGENTE, "5001.62"),
