@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from scripts.quality.test_shard.groups import main, shard, suite_files
+from scripts.quality.test_shard.groups import ROOT, SLOW, main, shard, suite_files
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -20,6 +20,15 @@ def test_every_test_file_is_in_exactly_one_group() -> None:
 
     assert "tests/integration/scripts/quality/test_shard/test_groups.py" in sizes
     assert sorted(file for group in groups for file in group) == sorted(sizes)
+
+
+def test_a_slow_file_weighs_more_than_its_size() -> None:
+    """Every slow file exists, and starts in a part of its own."""
+    sizes = suite_files(("tests",))
+    parts = [set(shard(sizes, index, 48)) for index in range(1, 49)]
+
+    assert all(sizes[file] > (ROOT / file).stat().st_size for file in SLOW)
+    assert max(len(part & set(SLOW)) for part in parts) == 1
 
 
 def test_the_groups_weigh_about_the_same() -> None:
