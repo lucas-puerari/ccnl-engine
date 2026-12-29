@@ -1178,9 +1178,10 @@
       "discriminant": "cotton_employer_ordered",
       "rule": "ccnl/tessile-smi:paid_suspension",
       "calculation": "paid_suspension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Capitolo VIII p. 171: up to EUR 1853.17 monthly at level 3; no employer-ordered non-CIG paid suspension event retaining full salary."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_suspension_rows_text.py::test_ordered_interruption_retains_full_pay[cotton_cylinder_printer-cotton_employer_interruption]"
+      ]
     },
     {
       "id": "paid_suspension_silk_finishing_superspecialists",
@@ -1193,9 +1194,10 @@
       "discriminant": "silk_finishing_superspecialists",
       "rule": "ccnl/tessile-smi:paid_suspension",
       "calculation": "paid_suspension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "EUR 1,853.17 per full month at level 3: no employer-directed work-stop event retaining normal pay outside CIG."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_suspension_rows_text.py::test_ordered_interruption_retains_full_pay[silk_finishing_superspecialist-silk_finishing_employer_interruption]"
+      ]
     },
     {
       "id": "paid_training_company_150_hours",
@@ -1484,9 +1486,10 @@
       "discriminant": "photogravure_new_hire",
       "rule": "ccnl/tessile-smi:production_bonus",
       "calculation": "production_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "EUR 71.99/month at level 2 (100%): national award progression by hire tenure is not computed; printed months 19-24 unspecified."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_photo_award_rows_text.py::test_photogravure_new_hire_progression[hired3-expected3]"
+      ]
     },
     {
       "id": "production_bonus_silk_finishing_legacy",
@@ -2359,9 +2362,10 @@
       "discriminant": "home_worker_pre_1993",
       "rule": "ccnl/tessile-smi:supplementary_pension",
       "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "PDF p. 201: EUR 20 per EUR 1,000 ERN-only tariff is untransferred; engine lacks separate ERN tariff base and 2% substitute quota."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_textile_smi_home_pre_1993_rows_text.py::test_pre_1993_home_worker_ern_fund_and_substitute"
+      ]
     },
     {
       "id": "supplementary_pension_life_insurance_point_two",

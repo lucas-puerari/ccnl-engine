@@ -726,7 +726,23 @@
           "review_id": "2026-12-28-ai-tessile-home-work-percentages"
         }
       },
-      "incapacity_share": "0.005"
+      "incapacity_share": "0.005",
+      "pre_1993_pension_role": "home_worker_pre_1993_public_insurance",
+      "pre_1993_pension_tfr_share": "0.02",
+      "pre_1993_pension_employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2024-11-11",
+            "valid_until": "2025-04-01",
+            "value": "0.017"
+          },
+          {
+            "valid_from": "2025-04-01",
+            "valid_until": null,
+            "value": "0.0174"
+          }
+        ]
+      }
     },
     "welfare_credit": {
       "yearly": {
@@ -1536,6 +1552,181 @@
               "verified_at": "2026-12-28T22:18:07.175542+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-silk-finishing-6"
+            }
+          }
+        },
+        {
+          "code": "PHOTO_AWARD_6",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "12.9885"
+              }
+            ]
+          },
+          "role": "photogravure_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 6,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 1 annual EUR 779.31; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "New hire without the award in prior employment; for unprinted months 19-24 continue the 40% rate, more favourable to the worker.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T04:51:09+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-photo-award"
+            }
+          },
+          "service_months_until": 11
+        },
+        {
+          "code": "PHOTO_AWARD_12",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "25.9770"
+              }
+            ]
+          },
+          "role": "photogravure_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 1 annual EUR 779.31; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "New hire without the award in prior employment; for unprinted months 19-24 continue the 40% rate, more favourable to the worker.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T04:51:09+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-photo-award"
+            }
+          },
+          "service_months_until": 23
+        },
+        {
+          "code": "PHOTO_AWARD_24",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "38.9655"
+              }
+            ]
+          },
+          "role": "photogravure_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 24,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 1 annual EUR 779.31; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "New hire without the award in prior employment; for unprinted months 19-24 continue the 40% rate, more favourable to the worker.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T04:51:09+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-photo-award"
+            }
+          },
+          "service_months_until": 29
+        },
+        {
+          "code": "PHOTO_AWARD_30",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "64.9425"
+              }
+            ]
+          },
+          "role": "photogravure_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 1 annual EUR 779.31; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "New hire without the award in prior employment; for unprinted months 19-24 continue the 40% rate, more favourable to the worker.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T04:51:09+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-photo-award"
             }
           }
         }
@@ -2980,6 +3171,181 @@
               "verified_at": "2026-12-28T22:18:07.175542+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-silk-finishing-6"
+            }
+          }
+        },
+        {
+          "code": "PHOTO_AWARD_6",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "14.3980"
+              }
+            ]
+          },
+          "role": "photogravure_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 6,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 2 annual EUR 863.88; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "New hire without the award in prior employment; for unprinted months 19-24 continue the 40% rate, more favourable to the worker.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T04:51:09+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-photo-award"
+            }
+          },
+          "service_months_until": 11
+        },
+        {
+          "code": "PHOTO_AWARD_12",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "28.7960"
+              }
+            ]
+          },
+          "role": "photogravure_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 2 annual EUR 863.88; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "New hire without the award in prior employment; for unprinted months 19-24 continue the 40% rate, more favourable to the worker.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T04:51:09+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-photo-award"
+            }
+          },
+          "service_months_until": 23
+        },
+        {
+          "code": "PHOTO_AWARD_24",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "43.1940"
+              }
+            ]
+          },
+          "role": "photogravure_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 24,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 2 annual EUR 863.88; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "New hire without the award in prior employment; for unprinted months 19-24 continue the 40% rate, more favourable to the worker.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T04:51:09+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-photo-award"
+            }
+          },
+          "service_months_until": 29
+        },
+        {
+          "code": "PHOTO_AWARD_30",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "71.99"
+              }
+            ]
+          },
+          "role": "photogravure_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 2 annual EUR 863.88; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "New hire without the award in prior employment; for unprinted months 19-24 continue the 40% rate, more favourable to the worker.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T04:51:09+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-photo-award"
             }
           }
         }
@@ -4615,6 +4981,181 @@
               "review_id": "2026-12-28-ai-silk-finishing-6"
             }
           }
+        },
+        {
+          "code": "PHOTO_AWARD_6",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "16.94483333333333333333333333"
+              }
+            ]
+          },
+          "role": "photogravure_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 6,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 3 annual EUR 1016.69; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "New hire without the award in prior employment; for unprinted months 19-24 continue the 40% rate, more favourable to the worker.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T04:51:09+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-photo-award"
+            }
+          },
+          "service_months_until": 11
+        },
+        {
+          "code": "PHOTO_AWARD_12",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "33.88966666666666666666666667"
+              }
+            ]
+          },
+          "role": "photogravure_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 3 annual EUR 1016.69; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "New hire without the award in prior employment; for unprinted months 19-24 continue the 40% rate, more favourable to the worker.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T04:51:09+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-photo-award"
+            }
+          },
+          "service_months_until": 23
+        },
+        {
+          "code": "PHOTO_AWARD_24",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "50.8345"
+              }
+            ]
+          },
+          "role": "photogravure_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 24,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 3 annual EUR 1016.69; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "New hire without the award in prior employment; for unprinted months 19-24 continue the 40% rate, more favourable to the worker.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T04:51:09+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-photo-award"
+            }
+          },
+          "service_months_until": 29
+        },
+        {
+          "code": "PHOTO_AWARD_30",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "84.72416666666666666666666667"
+              }
+            ]
+          },
+          "role": "photogravure_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 3 annual EUR 1016.69; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "New hire without the award in prior employment; for unprinted months 19-24 continue the 40% rate, more favourable to the worker.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T04:51:09+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-photo-award"
+            }
+          }
         }
       ],
       "provenance": {
@@ -5999,6 +6540,181 @@
               "verified_at": "2026-12-28T22:18:07.175542+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-silk-finishing-6"
+            }
+          }
+        },
+        {
+          "code": "PHOTO_AWARD_6",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "22.15483333333333333333333333"
+              }
+            ]
+          },
+          "role": "photogravure_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 6,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 4 annual EUR 1329.29; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "New hire without the award in prior employment; for unprinted months 19-24 continue the 40% rate, more favourable to the worker.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T04:51:09+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-photo-award"
+            }
+          },
+          "service_months_until": 11
+        },
+        {
+          "code": "PHOTO_AWARD_12",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "44.30966666666666666666666667"
+              }
+            ]
+          },
+          "role": "photogravure_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 4 annual EUR 1329.29; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "New hire without the award in prior employment; for unprinted months 19-24 continue the 40% rate, more favourable to the worker.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T04:51:09+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-photo-award"
+            }
+          },
+          "service_months_until": 23
+        },
+        {
+          "code": "PHOTO_AWARD_24",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "66.4645"
+              }
+            ]
+          },
+          "role": "photogravure_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 24,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 4 annual EUR 1329.29; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "New hire without the award in prior employment; for unprinted months 19-24 continue the 40% rate, more favourable to the worker.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T04:51:09+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-photo-award"
+            }
+          },
+          "service_months_until": 29
+        },
+        {
+          "code": "PHOTO_AWARD_30",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "110.7741666666666666666666667"
+              }
+            ]
+          },
+          "role": "photogravure_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 4 annual EUR 1329.29; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "New hire without the award in prior employment; for unprinted months 19-24 continue the 40% rate, more favourable to the worker.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T04:51:09+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-photo-award"
             }
           }
         }
@@ -10350,7 +11066,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "ba8050882c43d9c472a97160d3c02cd5abf8e8c9a377ffbaadc4eb320c719382",
+    "source_hash": "126170a0386b55efcdfe5a09e939220efdaede9846d397396b4034d1aa7c856b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12534,6 +13250,84 @@
               "verified_at": "2026-12-28T23:10:53.069224+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-textile-six-parental-tfr"
+            }
+          }
+        },
+        {
+          "reason": "cotton_employer_interruption",
+          "shares": [
+            {
+              "valid_from": "2022-01-31",
+              "share": "1"
+            }
+          ],
+          "roles": [
+            "cotton_cylinder_printer",
+            "cotton_spinning_assistant_aide",
+            "cotton_finishing_cylinder_printer"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "171-172",
+              "section": "Capitolo VIII",
+              "quote": "Fatte salve le disposizioni vigenti in materia di cassa integrazione guadagni, in caso di diversa sospensione di lavoro o di riduzione della durata dell’orario di lavoro, disposte dall’azienda, la retribuzione mensile non subirà riduzioni."
+            },
+            "transformation": "Caller states an employer-ordered non-CIG interruption and the qualifying job role; retain full monthly pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T04:51:09+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-cotton_employer_interruption"
+            }
+          }
+        },
+        {
+          "reason": "silk_finishing_employer_interruption",
+          "shares": [
+            {
+              "valid_from": "2022-01-31",
+              "share": "1"
+            }
+          ],
+          "roles": [
+            "silk_finishing_superspecialist"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "172",
+              "section": "Capitolo VIII",
+              "quote": "Fatte salve le disposizioni vigenti in materia di cassa integrazione guadagni, in caso di diversa sospensione di lavoro o di riduzione della durata dell’orario di lavoro, disposte dall’azienda, la retribuzione mensile non subirà riduzioni."
+            },
+            "transformation": "Caller states an employer-ordered non-CIG interruption and the qualifying job role; retain full monthly pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T04:51:09+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-silk_finishing_employer_interruption"
             }
           }
         }
@@ -20001,6 +20795,101 @@
         ],
         "findings": [
           "Each university exam grants one paid day; a university diploma or degree exam grants four. A VP1 March 2027 worker retains 2,156.91 x 32/173 = EUR 398.97 of the salary. One event per exam, maximum eight or 32 scheduled hours, sales_rep role required; no extra pay above monthly salary."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-cotton_employer_interruption",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2022 signed CCNL PDF page 171-172, checked 2026-12-29T04:51:09+01:00",
+        "checked": [
+          "work_rules.absence_rules",
+          "census.paid_suspension_cotton_employer_ordered"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Non-CIG employer-ordered interruption retains EUR 1,853.17 monthly at level 3, with no deduction for eight hours."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-silk_finishing_employer_interruption",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2022 signed CCNL PDF page 172, checked 2026-12-29T04:51:09+01:00",
+        "checked": [
+          "work_rules.absence_rules",
+          "census.paid_suspension_silk_finishing_superspecialists"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Non-CIG employer-ordered interruption retains EUR 1,853.17 monthly at level 3, with no deduction for eight hours."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-photo-award",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2022 signed CCNL PDF page 176, checked 2026-12-29T04:51:09+01:00",
+        "checked": [
+          "levels[*].fixed_allowances[PHOTO_AWARD_6]",
+          "levels[*].fixed_allowances[PHOTO_AWARD_12]",
+          "levels[*].fixed_allowances[PHOTO_AWARD_24]",
+          "levels[*].fixed_allowances[PHOTO_AWARD_30]",
+          "census.production_bonus_photogravure_new_hire"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Level 2 EUR 863.88 annually: 20% EUR 14.40, 40% EUR 28.80, 60% EUR 43.19, 100% EUR 71.99 monthly. Months 19-24 are unprinted; continue 40% (EUR 28.80), rather than no award (EUR 0)."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-home-pension-pre-1993",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Pre-1993 home worker fund contribution: 2022 PDF p. 201 and renewal PDF pp. 25-26, 2026-12-29T04:57:04+01:00",
+        "checked": [
+          "parameters.home_work",
+          "census.supplementary_pension_home_worker_pre_1993"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "Home workers first insured before 28 April 1993 pay 1.50% of ERN-only tariff and the employer pays an equal 1.50% plus the renewal insurance of 0.20%, rising to 0.24% on 1 April 2025. The employer transfers 2% of ERN-only tariff in lieu of TFR. On EUR 1,000 full tariff with EUR 800 ERN, in March 2026 worker EUR 12.00, employer EUR 13.92, fund TFR EUR 16.00."
         ],
         "outcome": "confirmed"
       }

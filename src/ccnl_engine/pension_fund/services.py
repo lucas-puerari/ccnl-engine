@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -175,12 +176,16 @@ def run_pension(inp: _AmountsInput) -> PensionContribution | None:
     unpaid = fund.paid_month_only and bases[FundContributionBase.INPS_BASE] <= 0
     if (inp.additional_month and not fund.extra_months) or unpaid:
         bases, fixed = dict.fromkeys(bases, _ZERO), _ZERO
+    if inp.home_pension_ern_base is not None:
+        bases[FundContributionBase.CONTRACTUAL_MINIMUM] = inp.home_pension_ern_base
     base = bases[fund.contribution_base]
     above = fund.employee_base_above_minimum
     minimum = terms.employee_min_rate
     chosen_more = minimum is not None and terms.employee_rate > minimum
     employee_base = bases[above] if above is not None and chosen_more else None
     contractual = inp.contractual_fund.amount + fixed + terms.fee.employer
+    if inp.home_pension_employer_rate is not None:
+        terms = replace(terms, employer_rate=inp.home_pension_employer_rate)
     return contribute(
         terms, base, deducted, contractual, employee_base, terms.fee.employee
     )

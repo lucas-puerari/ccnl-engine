@@ -10,7 +10,7 @@
 | **Workers** | 157,917 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 📝 Draft |
-| **Clauses modelled** | 212 of 228 |
+| **Clauses modelled** | 216 of 228 |
 
 [← Contracts index](index.md)
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | Axis | Value | What it says |
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 221 verified / 1 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 237 verified / 1 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
 
 ## Freshness
@@ -251,6 +251,10 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-29 | gpt-6-sol (ai) | flagged |
 | 2026-12-29 | gpt-6-sol (ai) | flagged |
 | 2026-12-29 | gpt-6-sol (ai) | flagged |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
 | 2026-12-29 | gpt-6-sol (ai) | confirmed |
 
 ??? note "Review 2026-11-07: claude-opus-5-5"
@@ -1255,6 +1259,26 @@ Derived from the capability registry. The scenario features and the ones outside
     **Scope:** Annex B art. 7, PDF p. 205; checked 2026-12-29T04:44:19+01:00
 
     - Each university exam grants one paid day; a university diploma or degree exam grants four. A VP1 March 2027 worker retains 2,156.91 x 32/173 = EUR 398.97 of the salary. One event per exam, maximum eight or 32 scheduled hours, sales_rep role required; no extra pay above monthly salary.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** 2022 signed CCNL PDF page 171-172, checked 2026-12-29T04:51:09+01:00
+
+    - Non-CIG employer-ordered interruption retains EUR 1,853.17 monthly at level 3, with no deduction for eight hours.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** 2022 signed CCNL PDF page 172, checked 2026-12-29T04:51:09+01:00
+
+    - Non-CIG employer-ordered interruption retains EUR 1,853.17 monthly at level 3, with no deduction for eight hours.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** 2022 signed CCNL PDF page 176, checked 2026-12-29T04:51:09+01:00
+
+    - Level 2 EUR 863.88 annually: 20% EUR 14.40, 40% EUR 28.80, 60% EUR 43.19, 100% EUR 71.99 monthly. Months 19-24 are unprinted; continue 40% (EUR 28.80), rather than no award (EUR 0).
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Pre-1993 home worker fund contribution: 2022 PDF p. 201 and renewal PDF pp. 25-26, 2026-12-29T04:57:04+01:00
+
+    - Home workers first insured before 28 April 1993 pay 1.50% of ERN-only tariff and the employer pays an equal 1.50% plus the renewal insurance of 0.20%, rising to 0.24% on 1 April 2025. The employer transfers 2% of ERN-only tariff in lieu of TFR. On EUR 1,000 full tariff with EUR 800 ERN, in March 2026 worker EUR 12.00, employer EUR 13.92, fund TFR EUR 16.00.
 
 ## Salary table
 

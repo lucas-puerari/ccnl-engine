@@ -25,6 +25,7 @@ from ccnl_engine.contribution.fpls.services import fpls_days
 from ccnl_engine.contribution.occupational_fund.services import occupational_terms
 from ccnl_engine.contribution.special_fund.services import uplift_excluded
 from ccnl_engine.employment.spell.models import spell_days, unpaid_days_between
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.allocation.services import _process_events
 from ccnl_engine.event.facade import FringeEvent
 from ccnl_engine.family.child.rules import children_within_income_limit
@@ -38,6 +39,7 @@ from ccnl_engine.irpef.prior.rules import conguaglio_intake
 from ccnl_engine.leave.services import leave_terms
 from ccnl_engine.pay_item.services import _hours_value
 from ccnl_engine.pension_fund.decision.services import pension_terms
+from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
 from ccnl_engine.period.step.input.projection import upcoming_adjustments
 from ccnl_engine.period.step.input.terms import (
     availability_terms,
@@ -216,7 +218,11 @@ def amounts_input(
         settled=ctx.opening.cash.conguaglio is not None,
     )
     upcoming_elements, upcoming_substitute = upcoming_adjustments(ctx)
+    home_ern, home_tfr, home_employer = _home_pension_bases(ctx)
     return _AmountsInput(
+        home_pension_ern_base=home_ern,
+        home_pension_employer_rate=home_employer,
+        home_pension_tfr_amount=home_tfr,
         upcoming_elements=upcoming_elements,
         upcoming_substitute=upcoming_substitute,
         substitute_pay=totals.renewal_taxed + totals.work_time_cap_used,
@@ -282,6 +288,60 @@ def amounts_input(
         solidarity_fixed=permanent_amount(ctx),
         sick_pay_regime=_sick_pay_regime(ctx),
     )
+
+
+def _home_pension_bases(
+    ctx: RunContext,
+) -> tuple[Decimal | None, Decimal | None, Decimal | None]:
+    """Return the ERN tariff and fund-bound substitute for an enrolled cohort.
+
+    Returns:
+        ERN tariff base, substitute transfer and employer rate, or none.
+
+    Raises:
+        InvalidInputError: When the caller omits its ERN-only tariff or
+            attempts to enrol without transferring the required substitute.
+    """
+    request = ctx.request
+    rules = ctx.contract.ccnl.parameters.home_work
+    if (
+        rules is None
+        or rules.pre_1993_pension_role is None
+        or rules.pre_1993_pension_role not in (request.roles or frozenset())
+        or not isinstance(request.pension_fund, PensionFundEnrolment)
+    ):
+        return None, None, None
+    if not request.pension_fund.tfr_to_fund:
+        msg = "enrolled home-worker cohort must transfer its TFR substitute"
+        raise InvalidInputError(
+            msg,
+            field="Employment.pension_fund.tfr_to_fund",
+            feature="pension_fund_contribution",
+        )
+    if request.pension_fund.tfr_share != 1:
+        msg = (
+            "home-worker cohort transfers its stated ERN-based amount, "
+            "not a TFR fraction"
+        )
+        raise InvalidInputError(
+            msg,
+            field="Employment.pension_fund.tfr_share",
+            feature="pension_fund_contribution",
+        )
+    facts = request.home_work
+    if facts is None or facts.ern_tariff_pay is None:
+        msg = "ERN-only tariff must be stated for this pension cohort"
+        raise InvalidInputError(
+            msg,
+            field="PeriodFacts.home_work.ern_tariff_pay",
+            feature="pension_fund_contribution",
+        )
+    share = rules.pre_1993_pension_tfr_share
+    rate = rules.pre_1993_pension_employer_rate
+    employer = None if rate is None else rate.value_at(ctx.contract.tctx.competence)
+    if share is None:
+        return facts.ern_tariff_pay, None, employer
+    return facts.ern_tariff_pay, facts.ern_tariff_pay * share, employer
 
 
 def _domestic_rate(ctx: RunContext) -> Decimal | None:

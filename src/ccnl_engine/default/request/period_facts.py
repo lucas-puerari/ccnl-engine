@@ -190,6 +190,15 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "with a missing_fact home_work blocker; a tariff_pay of zero is a month "
         "without work; for any other worker a stated pay is rejected",
     ),
+    "HomeWorkFacts.ern_tariff_pay": requires_fact(
+        "pension_fund_contribution",
+        "facts.home_work.ern_tariff_pay",
+        _PERIOD_REPORTED,
+        "the ERN-only portion of the full piecework tariff is a separately "
+        "reported amount for an enrolled home worker first insured before "
+        "28 April 1993; without it the fund contribution cannot be computed "
+        "and the request is rejected; it cannot exceed tariff_pay",
+    ),
     "HomeWorkFacts.tariff_minutes": absence_is_fact(
         "no additional measured minutes beyond the stated tariff pay"
     ),

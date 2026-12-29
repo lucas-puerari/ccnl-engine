@@ -736,7 +736,7 @@
       "clause": "Capitolo VIII",
       "text": 0,
       "page": 171,
-      "quote": "Fatte salve le disposizioni vigenti in materia di cassa integrazione guadagni, in caso di diversa sospensione di lavoro o di riduzione della durata dell’orario di lavoro, disposte dall’azienda, la retribuzione mensile non subirà riduzioni.",
+      "quote": "Per la determinazione della retribuzione si fa riferimento all’art. 45 del presente contratto.",
       "requirement_ids": [
         "paid_suspension_cotton_employer_ordered"
       ]
@@ -747,7 +747,7 @@
       "clause": "Capitolo VIII",
       "text": 0,
       "page": 172,
-      "quote": "Fatte salve le disposizioni vigenti in materia di cassa integrazione guadagni, in caso di diversa sospensione di lavoro o di riduzione della durata dell’orario di lavoro, disposte dall’azienda, la retribuzione mensile non subirà riduzioni.",
+      "quote": "la retribuzione mensile non subirà riduzioni.",
       "requirement_ids": [
         "paid_suspension_silk_finishing_superspecialists"
       ]
@@ -934,7 +934,7 @@
       "clause": "Capitolo VIII",
       "text": 0,
       "page": 176,
-      "quote": "Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%",
+      "quote": "Dal 13° al 18° mese                                              40%",
       "requirement_ids": [
         "production_bonus_photogravure_new_hire"
       ]
@@ -1484,7 +1484,7 @@
       "clause": "Allegati A–C",
       "text": 0,
       "page": 201,
-      "quote": "dall’1,50% della quota della tariffa di cottimo pieno esclusivamente riferita all’elemento retributivo nazionale",
+      "quote": "Una contribuzione di uguale misura sarà versata dall’azienda datrice di lavoro.",
       "requirement_ids": [
         "supplementary_pension_home_worker_pre_1993"
       ]
