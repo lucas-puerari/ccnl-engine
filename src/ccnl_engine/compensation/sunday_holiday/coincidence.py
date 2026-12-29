@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.sunday_holiday.rest import RestDays
 from ccnl_engine.employer.option.models import PATRON_HOLIDAY, PATRON_PERMITS
 from ccnl_engine.employer.option.rules import option_choice
 
@@ -44,7 +45,7 @@ def extra_day(
     holiday: NationalHoliday,
     day: date,
     dated: list[tuple[NationalHoliday, date | None]],
-    rest_day: int,
+    rest_day: RestDays,
     unworked: frozenset[int] = frozenset(),
 ) -> bool:
     """Return whether a clause additionally pays this Saturday or overlap.
@@ -59,7 +60,7 @@ def extra_day(
     if (
         clause.exclude_compensatory_rest_day
         and day.weekday() != 6
-        and day.weekday() == rest_day
+        and rest_day.falls_on(day)
     ):
         return False
     return (
@@ -104,7 +105,7 @@ def patron_day(
     patron: str | None,
     year: int,
     dated: list[tuple[NationalHoliday, date | None]],
-    rest_day: int,
+    rest_day: RestDays | int,
     unworked: frozenset[int] = frozenset(),
 ) -> date | None:
     """Return the patron saint holiday when the clause pays its coincidence.
@@ -124,7 +125,8 @@ def patron_day(
         return None
     month, day_of_month = (int(part) for part in patron.split("-"))
     day = date(year, month, day_of_month)
-    if day.weekday() == rest_day or day.weekday() in unworked:
+    rest = RestDays(rest_day) if isinstance(rest_day, int) else rest_day
+    if rest.falls_on(day) or day.weekday() in unworked:
         return day
     on_saturday = clause.on_saturday and day.weekday() == 5
     coincident = clause.on_coincident_holiday and any(

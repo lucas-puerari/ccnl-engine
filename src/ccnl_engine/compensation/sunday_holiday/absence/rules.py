@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.proration.rules import SUNDAY
+from ccnl_engine.compensation.sunday_holiday.rest import RestDays
 from ccnl_engine.compensation.sunday_holiday.rules import (
     STATUTORY,
     clause_of,
@@ -51,12 +51,14 @@ def worked_sundays(ctx: RunContext, target: SicknessHoliday | None) -> frozenset
         Those the holiday quota does not pay on its own, for a worker who
         rests on another day than Sunday; else none.
     """
-    if ctx.request.weekly_rest_day.number == SUNDAY:
-        return frozenset()
     found = sunday_target_holidays(
         target,
         ctx.repo.load_national_holidays(),
         ctx.request.period_id.year,
         ctx.request.employer,
     )
-    return found - _paid_apart(ctx)
+    rest = RestDays(
+        ctx.request.weekly_rest_day.number,
+        getattr(ctx.request, "weekly_rest_days", None),
+    )
+    return frozenset(day for day in found if not rest.falls_on(day)) - _paid_apart(ctx)

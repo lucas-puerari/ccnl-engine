@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.compensation.proration.rules import SUNDAY
 from ccnl_engine.compensation.sunday_holiday.ccnl_days import day_of
 from ccnl_engine.compensation.sunday_holiday.coincidence import PATRON, patron_holiday
+from ccnl_engine.compensation.sunday_holiday.rest import RestDays
 from ccnl_engine.compensation.sunday_holiday.rules import employed
 from ccnl_engine.decision.models import (
     CalculationIssue,
@@ -38,8 +39,11 @@ def _banked(ctx: RunContext, clause: SundayHolidayPay) -> list[dt.date]:
     Returns:
         The days in order; none for a worker who rests on Sunday.
     """
-    rest = ctx.request.weekly_rest_day.number
-    if rest == SUNDAY:
+    rest = RestDays(
+        ctx.request.weekly_rest_day.number,
+        getattr(ctx.request, "weekly_rest_days", None),
+    )
+    if rest.dates is None and rest.weekday == SUNDAY:
         return []
     period = ctx.request.period_id
     calendar = ctx.repo.load_national_holidays().holidays
@@ -52,7 +56,8 @@ def _banked(ctx: RunContext, clause: SundayHolidayPay) -> list[dt.date]:
         day
         for code, day in dated
         if day is not None
-        and (day.month, day.weekday()) == (period.month, rest)
+        and day.month == period.month
+        and rest.falls_on(day)
         and code in clause.holidays
         and employed(ctx, day)
     })
