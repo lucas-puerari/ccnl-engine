@@ -1230,7 +1230,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "2b234de11ab3b9eb69650b26e6a6ad7f2e8c4d65f54a829b3215ebd9dab0142a",
+    "source_hash": "fbfde0de91d73c3d2d2a9725e1384b6e678abd2d63e7384323512da12c891f44",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -1784,44 +1784,139 @@
       }
     },
     "leave_rules": {
-      "default_annual_days": "32",
+      "default_annual_days": "28",
       "entitlement_tiers": [
         {
           "service_months_min": 0,
-          "annual_days": "30"
+          "annual_days": "26"
         },
         {
           "service_months_min": 36,
-          "annual_days": "32"
+          "annual_days": "28"
         }
       ],
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-scuola-2006-2009-aran",
-            "title": "CCNL Comparto Scuola 2006-2009, 29 novembre 2007",
+            "document_id": "ccnl-ir-2019-2021",
+            "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
             "kind": "amministrazione",
-            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
-            "published_on": "2007-11-29",
-            "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+            "published_on": "2024-01-18",
+            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
           },
-          "page": "23",
-          "section": "Art. 13 cc. 2-4 (ferie)",
-          "quote": "I dipendenti neo-assunti nella scuola hanno diritto a 30 giorni lavorativi di ferie"
+          "page": "111",
+          "section": "Art. 95 cc. 2-5",
+          "quote": "i giorni di ferie spettanti ai sensi dei commi 2e 3 sono ridotti, rispettivamente, a 28 e 26"
         },
-        "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-12T08:24:13Z",
-          "verification_status": "verified",
-          "effective_from": "2007-11-29",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-12T08:24:13Z",
-          "review_id": "2026-10-12-ai"
-        },
-        "transformation": "32 days (c. 2), 30 for the first 3 years of service (cc. 3-4: 'Dopo 3 anni di servizio, a qualsiasi titolo prestato'). The CCNL counts the three years in any public administration ('a qualsiasi titolo prestato' / 'presso una qualsiasi pubblica amministrazione'); the tiers read the seniority with this employer, so a worker with earlier public service gets 26 (30) days when the text gives 28 (32): state the seniority with the earlier public service included."
-      }
+        "transformation": "Entitlement and monthly accrual read directly from the signed university article."
+      },
+      "week_days_annual_days": [
+        {
+          "days": 6,
+          "annual_days": "32",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "30"
+            },
+            {
+              "service_months_min": 36,
+              "annual_days": "32"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "published_on": "2024-01-18",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "111",
+              "section": "Art. 95 cc. 2-4",
+              "quote": "La durata delle ferie è di 32 giorni lavorativi"
+            },
+            "transformation": "Entitlement and monthly accrual read directly from the signed university article."
+          },
+          "permit_hours": [
+            {
+              "bucket": "ex_festivita",
+              "hours": "24",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-ir-2019-2021",
+                    "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                    "published_on": "2024-01-18",
+                    "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+                  },
+                  "page": "111",
+                  "section": "Art. 95 c. 6",
+                  "quote": "A tutti i dipendenti sono altresì attribuite 4 giornate di riposo da fruire nell’anno solare"
+                },
+                "transformation": "Four days of abolished-holiday rest at the ordinary 36-hour week: four daily hours times the relevant weekly pattern."
+              }
+            }
+          ]
+        }
+      ],
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ir-2019-2021",
+              "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "published_on": "2024-01-18",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            },
+            "page": "111-112",
+            "section": "Art. 95 c. 7",
+            "quote": "La frazione di mese superiore a quindici giorni è considerata a tutti gli effetti come mese intero."
+          },
+          "transformation": "Entitlement and monthly accrual read directly from the signed university article."
+        }
+      },
+      "vertical_week_prorated": true,
+      "permits": [
+        {
+          "bucket": "ex_festivita",
+          "annual_hours": [
+            {
+              "hours": "28.8"
+            }
+          ],
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "published_on": "2024-01-18",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "111",
+              "section": "Art. 95 c. 6",
+              "quote": "A tutti i dipendenti sono altresì attribuite 4 giornate di riposo da fruire nell’anno solare"
+            },
+            "transformation": "Four days of abolished-holiday rest at the ordinary 36-hour week: four daily hours times the relevant weekly pattern."
+          }
+        }
+      ]
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",

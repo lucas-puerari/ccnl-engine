@@ -13,9 +13,11 @@
       "discriminant": "performance",
       "rule": "hanno titolo a partecipare all’erogazione dei connessi trattamenti accessori",
       "calculation": "agency_work_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model agency_work_allowance_performance in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_aou_text.py::test_agency_performance_amount_set_by_supplementary_bargaining"
+      ],
+      "remediation": "2024 art. 106(4), p. 127: accessory pay under supplementary criteria is paid as a caller-stated bonus event."
     },
     {
       "id": "annual_leave_cashout_exception",
@@ -30,7 +32,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model annual_leave_cashout_exception in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "Up to EUR 2,132.25 for a month of unused leave: no gate for involuntary cessation under art. 95(15), declaration 7, p. 112."
     },
     {
       "id": "annual_leave_fixed_term",
@@ -43,9 +45,11 @@
       "discriminant": "fixed_term",
       "rule": "le ferie, ivi comprese le 4 giornate di cui all’art. 28, comma 6, maturano in proporzione alla durata del servizio prestato;",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model annual_leave_fixed_term in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_universita_leave_text.py::test_fixed_term_leave_counts_only_months_worked"
+      ],
+      "remediation": "2008 art. 22(2)(a), p. 19: fixed-term leave accrues in proportion to service; 2024 art. 95(7), p. 111 counts full twelfths."
     },
     {
       "id": "annual_leave_full_time",
@@ -58,9 +62,11 @@
       "discriminant": "full_time",
       "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.leave_rules.default_annual_days — La durata delle ferie è di 32 giorni lavorativi",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a pytest node exercising universita-aran and this precise clause (annual_leave_full_time); verify the bundle against the cited text."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_universita_leave_text.py::test_full_time_and_new_hire_monthly_leave[hired0-6-32]"
+      ],
+      "remediation": "2008 art. 28(2-5), p. 23 and 2024 art. 95(2-5), p. 111: six-day full-time leave accrues at 32/12 days monthly."
     },
     {
       "id": "annual_leave_new_hire_five_days",
@@ -73,9 +79,11 @@
       "discriminant": "new_hire_five_days",
       "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.leave_rules.entitlement_tiers — New hires 26 vacation days for five-day workweek; after three years 28, plus four suppressed-holiday rest days.",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Correct the school-derived 30/32-day entitlement: the cited university text specifies 28/26 days on five-day weeks; collect a university-specific new-hire test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_universita_leave_text.py::test_full_time_and_new_hire_monthly_leave[hired3-5-26]"
+      ],
+      "remediation": "2024 art. 95(3-5), p. 111: five-day new hire earns 26/12 days, rising to 28/12 after three years."
     },
     {
       "id": "annual_leave_part_time_vertical",
@@ -88,9 +96,11 @@
       "discriminant": "part_time_vertical",
       "rule": "I lavoratori a tempo parziale verticale hanno diritto ad un numero di giorni di ferie proporzionato al numero di giornate di lavoro annue.",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model annual_leave_part_time_vertical in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_universita_leave_text.py::test_vertical_part_time_scales_days_not_daily_hours"
+      ],
+      "remediation": "2008 art. 21(10), p. 18: vertical part-time leave days are scaled to the worked days of the full week."
     },
     {
       "id": "annual_leave_probation_termination",
@@ -133,9 +143,11 @@
       "discriminant": "university_prorated",
       "rule": "ccnl/universita-aran:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 95."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_universita_leave_text.py::test_fixed_term_leave_counts_only_months_worked"
+      ],
+      "remediation": "2024 art. 95(7), pp. 111-112: more than fifteen days of service count as one monthly twelfth."
     },
     {
       "id": "annual_leave_vertical_part_time",
@@ -148,9 +160,11 @@
       "discriminant": "vertical_part_time",
       "rule": "I lavoratori a tempo parziale\n   verticale hanno diritto ad un numero di giorni di ferie proporzionato",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model annual_leave_vertical_part_time in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_universita_leave_text.py::test_vertical_part_time_scales_days_not_daily_hours"
+      ],
+      "remediation": "2024 art. 109(9), p. 131: vertical part-time leave accrues in proportion to worked days."
     },
     {
       "id": "aou_equalisation_position_bands",
@@ -163,9 +177,11 @@
       "discriminant": "position_bands",
       "rule": "è collocato nelle specifiche fasce di cui alla colonna A",
       "calculation": "aou_equalisation",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing clause-specific rule to the bundle and engine for aou_equalisation_position_bands; collect a universita-aran test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_aou_text.py::test_aou_local_band_difference_and_retained_personal_pay"
+      ],
+      "remediation": "2008 art. 64(1-3), pp. 48-49: AOU band difference financed by equalisation is paid as a caller-stated monthly element."
     },
     {
       "id": "aou_equalisation_retained_cohort",
@@ -178,9 +194,11 @@
       "discriminant": "retained_cohort",
       "rule": "sono conservati “ad personam”, salvo eventuale successivo riassorbimento.",
       "calculation": "aou_equalisation",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing clause-specific rule to the bundle and engine for aou_equalisation_retained_cohort; collect a universita-aran test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_aou_text.py::test_aou_local_band_difference_and_retained_personal_pay"
+      ],
+      "remediation": "2008 art. 64(6-7), p. 49: previously acquired personal pay persists until absorption as a caller-stated non-absorbable element."
     },
     {
       "id": "assignment_supplement_ep_additional",

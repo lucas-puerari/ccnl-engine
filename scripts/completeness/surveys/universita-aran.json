@@ -1284,10 +1284,10 @@
     {
       "id": "annual_leave",
       "variant": "university_prorated",
-      "clause": "Art. 95",
+      "clause": "Art. 95 c. 7",
       "text": 0,
       "page": 113,
-      "quote": "determinata in proporzione dei dodicesimi di servizio prestato",
+      "quote": "La frazione di mese superiore a quindici giorni è considerata a tutti gli effetti come mese intero.",
       "requirement_ids": [
         "annual_leave_university_prorated"
       ]
