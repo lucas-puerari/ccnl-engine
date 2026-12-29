@@ -140,7 +140,7 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ### Di questo contratto
 
-Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
 !!! note "funivie-anef/pre_2016_seniority_cohort · seniority · effetto sugli importi: yes · resolved"
     SENIORITY OF THE STAFF IN SERVICE ON 30 APRIL 2016 (art. 19 norma transitoria, PDF p. 28, and Allegato 3.1, PDF p. 49, https://www.fitcisl.org/wp-content/uploads/2025/10/CCNL-Impianti-a-Fune-testo-unico-coordinato.pdf, sha256 24f5d87b3468ae8a25bb494f42cf3431764d1740e4cf4b5b3525c573cee62482): 'Al personale in forza al 30 aprile 2016 sarà riconosciuto lo scatto di anzianità - in corso di maturazione - nel valore economico previsto dalla tabella allegata (All. 3.1), anche in caso di passaggi di livello'; the later increments follow Allegato 3. Allegato 3.1: 1S 81.00, 1 75.00, 2 68.00, 3 62.00, 4 56.00, 5 50.00, 6 47.00, 7 39.00. The data pays Allegato 3; for such a worker the caller states the increment matured at the Allegato 3.1 amount as Employment EarnedIncrements.

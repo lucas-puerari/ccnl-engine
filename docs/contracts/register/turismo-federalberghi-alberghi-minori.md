@@ -557,7 +557,7 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ### Di questo contratto
 
-Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
 !!! warning "turismo-federalberghi-alberghi-minori/hires_2016_ramp · base_salary · effetto sugli importi: yes · open"
     Verbale of 30 November 2016 (CNEL 1537, scanned pp. 1-2): the relations established from 14 November 2016 reach the small-hotel paga base 'entro il 31 gennaio 2018', with lower tranches in November 2016 and August 2017 (and a lower extra/surroga table); the January 2018 column equals the April 2016 table of the 2014 renewal (A 2.196,97, 4 1.542,89), so from February 2018 the two cohorts are paid the same, and the 2024 renewal has no ramp. The ramp is not modelled: it concerns November 2016 to January 2018 only.

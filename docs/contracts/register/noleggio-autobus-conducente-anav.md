@@ -226,7 +226,7 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ### Di questo contratto
 
-Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
 !!! note "noleggio-autobus-conducente-anav/una_tantum_effective_work_months · una_tantum · effetto sugli importi: yes · resolved"
     UNA TANTUM 2025: the agreement counts months of effective work and re-proportions part time on the individual contract; the caller states the months lost as Employment.una_tantum_reduced_months (UnaTantum.period_reductions). Unstated, the installment is not paid and the decision is incomplete.

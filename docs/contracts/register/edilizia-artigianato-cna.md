@@ -536,7 +536,7 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ### Di questo contratto
 
-Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
 !!! warning "edilizia-artigianato-cna/minimi_letter_b_custodians · base_salary · effetto sugli importi: unknown · unsourced"
     CUSTODI, GUARDIANI, PORTINAI, FATTORINI, USCIERI, INSERVIENTI (Art. 8 A, PDF p. 33: 'per i quali valgono i minimi di paga base oraria di cui alla lettera b) della medesima tabella'): no signed text after the one of 1 October 2004 prints those minimi. Employment.roles names them (custode, guardiano, portinaio, fattorino, usciere, inserviente) and the run is then not payable. The amounts shown are those of the level stated: at level 1 9.31 an hour in 2026, about 1.13 more than the 8.17 that the measure of 2004 (90% of the minimo, with the ex contingenza over 208 hours, both without the EDR) would give, about 235 a month on 208 hours; neither is a signed minimo of theirs. A custodian given as a plain level 1, without the role, is paid as level 1. The guardiano is one of them in the words of Art. 8 A, so the role that has the 8% of the night (Art. 22 n. 7) stops the run too.

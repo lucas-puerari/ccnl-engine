@@ -608,7 +608,7 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ### Di questo contratto
 
-Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
 !!! note "studi-professionali-confprofessioni/rolling_comporto_365_day_boundary · sickness · effetto sugli importi: yes · resolved"
     Artt. 120-121: the comporto counts the sick days of the 365 days back from the last sickness event ('per anno solare si intende un periodo di 365 giorni partendo a ritroso dell'ultimo evento morboso'), comporto_windows window_days 365. The documented listed serious illnesses receive 90 additional days (100% in months 7-8 and 70% in month 9); day hospital and life-saving therapy days are excluded from the comporto when stated.

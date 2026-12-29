@@ -333,7 +333,7 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ### Di questo contratto
 
-Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
 !!! note "impiegati-tecnici-agricoli/eban_agrifondo_missing · bilateral_funds · effetto sugli importi: yes · resolved"
     BILATERAL AND PENSION FUNDS. Agrifondo (art. 43): employer 1.2% and worker 1.2% of a worker enrolled voluntarily (employer_funds AGRIFONDO), and the contributo contrattuale aggiuntivo of 10 EUR a month for every quadro and impiegato until 31/12/2027 (contractual_fund_contribution). EBAN: art. 7 funds the committee for these workers from a share of the contributo di assistenza contrattuale of art. 67, whose measure a separate agreement sets; ENPAIA collects it at 1.72 EUR a month for 12 months, half each (health_funds cac).

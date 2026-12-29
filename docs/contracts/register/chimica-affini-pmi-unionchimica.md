@@ -336,7 +336,7 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ### Di questo contratto
 
-Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
 !!! warning "chimica-affini-pmi-unionchimica/element_1983_ad_personam · base_salary · effetto sugli importi: yes · unsourced"
     The element of E, F and G of art. 22 (text of 2009, PDF p. 156: 'l'elemento aggiuntivo della retribuzione di cui all'art. 17 del CCNL 07.04.1983 viene trasformato, con decorrenza dal 06.02.1987, in elemento aggiuntivo ad personam') is due, in our reading, to who was in service at those levels before 6 February 1987, counted in the TFR too (arts. 25 and 63, pp. 162 and 266), and its amount is not held: the table of art. 17 of the CCNL of 7 April 1983 is not in any signed text found. The pay shown is without it and lower than what is due, so the run is not payable. The amounts of a commercial web page (5.16, 15.49 and 25.82 euro) were paid before and are not used. A run whose recognised seniority alone reaches back before that day asks Employment.legacy_pay_element.
