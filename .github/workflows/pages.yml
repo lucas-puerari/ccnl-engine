@@ -34,20 +34,21 @@ jobs:
         run: uv build --wheel --out-dir demo/release/packages/
 
       # The browser runs the demo in Pyodide: load it there before deploying.
+      # The Python packages it loads stay in node_modules, for the site.
       - name: "Demo: smoke test in Pyodide"
         run: |
-          npm install --no-save --prefix demo/release pyodide@0.27.0
+          npm install --no-save --prefix demo/release pyodide@0.27.0 \
+            pdfjs-dist@4.10.38 daisyui@5.7.50 \
+            @fontsource-variable/ibm-plex-sans@6.0.1 @fontsource/ibm-plex-mono@6.0.1
           cp demo/smoke.mjs demo/release/smoke.mjs
           node demo/release/smoke.mjs demo/release/packages/*.whl demo/app.py \
             demo/payslip.py demo/payslip.js \
             tests/integration/demo/payslip/fixtures/zucchetti_commercio.txt
 
-      # pdf.js, daisyUI and the fonts are served from the demo, pinned.
+      # Python, pdf.js, daisyUI and the fonts are served from the demo, pinned.
       - name: "Demo: assemble"
         run: |
-          npm install --no-save --prefix demo/release pdfjs-dist@4.10.38 daisyui@5.7.50 \
-            @fontsource-variable/ibm-plex-sans@6.0.1 @fontsource/ibm-plex-mono@6.0.1
-          uv run --locked python scripts/distribution/site/build.py \
+          uv run --locked python -m scripts.distribution.site.build \
             --wheels demo/release/packages \
             --modules demo/release/node_modules \
             --build "${GITHUB_SHA::12}" --out docs/_build/demo

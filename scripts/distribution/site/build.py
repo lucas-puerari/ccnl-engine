@@ -1,10 +1,10 @@
-"""Assemble the demo site: pages, scripts, wheel, fonts, daisyUI and pdf.js.
+"""Assemble the demo site: pages, scripts, wheel, runtime, fonts and styles.
 
 ``make demo`` and the Pages workflow both call it, so a file added to
 ``demo/`` reaches the published site with no list to keep in step.  Run
 with::
 
-    uv run python scripts/distribution/site/build.py \
+    uv run python -m scripts.distribution.site.build \
         --wheels demo/release/packages \
         --modules demo/release/node_modules \
         --build local --out demo/release/site
@@ -16,7 +16,8 @@ lists of the forms, made here by ``app.py`` once and not by every visitor;
 it needs the engine installed, so run the script with ``uv run``.
 
 The third-party files are served from ``vendor/`` of the site, each with
-its licence, so that a visit sends no request to a font or style service.
+its licence, so that a visit sends no request to another host.  Run
+``demo/smoke.mjs`` first: it completes the Python runtime.
 """
 
 from __future__ import annotations
@@ -27,6 +28,8 @@ import runpy
 import shutil
 from pathlib import Path
 from typing import TYPE_CHECKING, Final
+
+from scripts.distribution.site.runtime import RUNTIME, RuntimeFileError, package_files
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -104,7 +107,13 @@ def assemble(wheels: Path, modules: Path, build: str, out: Path) -> None:
         msg = f"build name {build!r}: only letters, digits, '.', '_' and '-'"
         raise SiteError(msg)
     wheel, version = _wheel(wheels)
+    try:
+        packages = package_files(modules / "pyodide")
+    except RuntimeFileError as error:
+        raise SiteError(str(error)) from error
     vendored = {
+        f"pyodide/{file}": f"pyodide/{file}" for file in (*RUNTIME, *packages)
+    } | {
         f"{name}/{Path(file).name}": f"{package}/{file}"
         for name, (package, files) in _VENDORED.items()
         for file in files

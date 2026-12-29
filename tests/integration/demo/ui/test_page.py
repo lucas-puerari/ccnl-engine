@@ -340,18 +340,16 @@ def test_the_page_names_both_versions_and_a_per_deploy_wheel() -> None:
     )
 
 
-def test_only_pyodide_comes_from_another_site_pinned_with_integrity() -> None:
-    """Fonts and styles are local; the Python runtime has a version and a sha384."""
+def test_no_page_asks_a_file_from_another_site() -> None:
+    """Fonts, styles and the Python runtime come from the site of the demo."""
     style = (_DEMO / "style.css").read_text(encoding="utf-8")
     assert not re.search(r"@import|url\([\"']?(?:https?:)?//", style)
     for name, page in _PAGES.items():
         tags = re.findall(
             r"<(?:script|link)[^>]*(?:src|href)=\"(?:https?:)?//[^>]*>", page
         )
-        assert len(tags) == (0 if name == "index" else 1), name
-        for tag in tags:
-            assert "cdn.jsdelivr.net/pyodide/v0.27.0/" in tag, tag
-            assert 'integrity="sha384-' in tag, tag
+        assert tags == [], name
+        assert ("vendor/pyodide/pyodide.js" in page) == (name != "index")
 
 
 def test_the_documentation_asks_no_font_from_google() -> None:
