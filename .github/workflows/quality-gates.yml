@@ -115,16 +115,14 @@ jobs:
           COVERAGE_FILE: coverage-data-${{ matrix.shard }}
           SHARD: ${{ matrix.shard }}/3
         run: |
-          uv run python scripts/quality/test_shard/groups.py \
-            --shard "$SHARD" > test-files.txt
-          uv run pytest -n auto --dist worksteal --durations=40 --cov-report= \
-            --cov-fail-under=0 @test-files.txt
+          uv run python scripts/quality/test_shard/run.py --shard "$SHARD" -- \
+            --durations=5 --cov-report= --cov-fail-under=0
 
       - name: Upload the coverage of the group
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
         with:
           name: coverage-data-${{ matrix.shard }}
-          path: coverage-data-${{ matrix.shard }}
+          path: coverage-data-${{ matrix.shard }}-*
           if-no-files-found: error
           retention-days: 1
 
@@ -171,7 +169,7 @@ jobs:
 
       - name: Coverage of the whole suite is 100%
         run: |
-          uv run coverage combine coverage-data-1 coverage-data-2 coverage-data-3
+          uv run coverage combine coverage-data-*
           uv run coverage xml
           uv run coverage report --fail-under=100
 
@@ -208,11 +206,9 @@ jobs:
       - name: Tests without coverage
         env:
           SHARD: ${{ matrix.shard }}
-        run: |
-          python3 scripts/quality/test_shard/groups.py \
-            --shard "$SHARD" tests > test-files.txt
-          uv run --python 3.12 pytest --no-cov -q -n auto \
-            --dist worksteal @test-files.txt
+        run: >-
+          uv run --python 3.12 python scripts/quality/test_shard/run.py
+          --shard "$SHARD" -- --no-cov
 
   # It runs whatever the groups did, so a failed group is a red check.
   minimum-python:
@@ -249,8 +245,8 @@ jobs:
 
       - name: Tests without coverage
         run: >-
-          uv run --python 3.13 pytest --no-cov -q -n auto --dist worksteal
-          tests/integration/ccnl_engine/api tests/knowledge
+          uv run --python 3.13 python scripts/quality/test_shard/run.py --shard 1/1
+          tests/integration/ccnl_engine/api tests/knowledge -- --no-cov
 
   docs-build:
     name: Docs build
