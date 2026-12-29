@@ -97,10 +97,10 @@
     {
       "id": "annual_leave",
       "variant": "probation_exit",
-      "clause": "Art. 4, comma 9",
-      "text": 3,
-      "page": 8,
-      "quote": "giornate di ferie maturate e non godute",
+      "clause": "Art. 124, comma 9 (replaces Art. 4, comma 9)",
+      "text": 2,
+      "page": 151,
+      "quote": "In caso di recesso la retribuzione viene corrisposta fino all’ultimo giorno di effettivo servizio, compresi i ratei della tredicesima mensilità.",
       "requirement_ids": [
         "annual_leave_probation_exit"
       ]
@@ -518,7 +518,7 @@
       "clause": "Art. 130, commi 1-7",
       "text": 2,
       "page": 156,
-      "quote": "nella misura massima di 18 ore annuali, comprensive anche",
+      "quote": "nella misura massima di 18 ore annuali, comprensive anche dei tempi di percorrenza da e per la sede di lavoro.",
       "requirement_ids": [
         "paid_leave_medical_visits_18_hours"
       ]
@@ -612,6 +612,17 @@
       ]
     },
     {
+      "id": "pay_components",
+      "variant": "fundamental_accessory",
+      "clause": "Art. 38, comma 1",
+      "text": 4,
+      "page": 89,
+      "quote": "A - trattamento fondamentale:",
+      "requirement_ids": [
+        "pay_components_fundamental_accessory"
+      ]
+    },
+    {
       "id": "performance_bonus",
       "variant": "historic_local_distribution",
       "clause": "Art. 45, commi 1-4",
@@ -683,7 +694,7 @@
       "clause": "Art. 26, comma 1",
       "text": 2,
       "page": 40,
-      "quote": "l'allontanamento dal lavoro per un periodo di tempo non superiore a trenta giorni,",
+      "quote": "con conservazione della retribuzione.",
       "requirement_ids": [
         "precautionary_suspension_paid"
       ]
@@ -730,6 +741,17 @@
       "quote": "Il ricercatore e il tecnologo in congedo mantiene la retribuzione fissa mensile qualora",
       "requirement_ids": [
         "research_leave_foreign_institution"
+      ]
+    },
+    {
+      "id": "researcher_ivp",
+      "variant": "historical_2009",
+      "clause": "Art. 14, comma 2",
+      "text": 0,
+      "page": 10,
+      "quote": "L’indennità di valorizzazione professionale di cui all’art. 8, comma 2, del CCNL",
+      "requirement_ids": [
+        "researcher_ivp_historical_2009"
       ]
     },
     {
@@ -968,7 +990,7 @@
       "variant": "accrued_increases",
       "clause": "Art. 13, comma 2",
       "text": 0,
-      "page": 12,
+      "page": 9,
       "quote": "si considerano solo gli aumenti maturati alla data di cessazione del rapporto di lavoro.",
       "requirement_ids": [
         "termination_tfr_accrued_increases"
@@ -1123,7 +1145,7 @@
       "clause": "Art. 142, comma 1(d)",
       "text": 2,
       "page": 170,
-      "quote": "possono essere concessi permessi non retribuiti per motivate esigenze fino a un",
+      "quote": "possono essere concessi permessi non retribuiti per motivate esigenze fino a un massimo di 15 giorni complessivi",
       "requirement_ids": [
         "unpaid_leave_fixed_term_ten_days"
       ]
@@ -1277,7 +1299,7 @@
       "clause": "Art. 12",
       "text": 0,
       "page": 12,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "quote": "Gli importi annui lordi degli stipendi tabellari, risultanti dall’applicazione del comma 1, sono rideterminati",
       "requirement_ids": [
         "base_salary_research"
       ]
@@ -1288,7 +1310,7 @@
       "clause": "Art. 25",
       "text": 1,
       "page": 38,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "quote": "con decorrenza dall’1/1/2024: degli importi mensili lordi, per tredici mensilità",
       "requirement_ids": [
         "base_salary_research_2024"
       ]
@@ -1310,7 +1332,7 @@
       "clause": "art. 2122",
       "text": 1,
       "page": 39,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "quote": "sostitutiva del preavviso e dell’indennità in caso di decesso di cui all’art. 2122 c.c.,",
       "requirement_ids": [
         "fixed_allowance_research_2024"
       ]
@@ -1321,7 +1343,7 @@
       "clause": "Tabella C5",
       "text": 1,
       "page": 60,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "quote": "625,70",
       "requirement_ids": [
         "fixed_allowance_research_ente_valorizzazione_2024"
       ]
@@ -1342,8 +1364,8 @@
       "variant": "research",
       "clause": "Art. 12",
       "text": 0,
-      "page": 12,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "page": 9,
+      "quote": "Gli stipendi tabellari, come rideterminati dalle tabelle C3 e C4 del CCNL 23/12/2025, sono incrementati",
       "requirement_ids": [
         "termination_tfr_research"
       ]
@@ -1353,8 +1375,8 @@
       "variant": "research_2024",
       "clause": "Art. 25",
       "text": 1,
-      "page": 38,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "page": 36,
+      "quote": "con decorrenza dall’1/1/2024: degli importi mensili lordi, per tredici mensilità",
       "requirement_ids": [
         "termination_tfr_research_2024"
       ]

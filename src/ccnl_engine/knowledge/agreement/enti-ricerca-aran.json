@@ -3884,14 +3884,33 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "0a0866a2c6666d98447384b30a812bff140f8734064635e3da2e8294b38d91c1",
+    "source_hash": "e492b5e442e3e5a049b3fe8a7fae76e6981d167a93563e0bc396dd9008e20e37",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
   "work_rules": {
     "time_supplements": {
       "hourly_base_method": "minimo_tabellare",
-      "overtime_bands": []
+      "overtime_bands": [],
+      "annual_limits": {
+        "overtime_hours": "200",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ricerca-1998-2001",
+              "title": "CCNL Enti pubblici di ricerca 1998-2001, 21 febbraio 2002",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/20020221_L_CCNL.pdf",
+              "sha256": "862e64ba15c4e7287602ba271d4c504d31426b5019232818e0cef0b28a3c275a"
+            },
+            "page": "38",
+            "section": "Art. 34, comma 3, lettera o)",
+            "quote": "definizione dei casi che richiedono la deroga, in via eccezionale, per le attività connesse agli organi collegiali e dei vertici dirigenziali, dal limite individuale massimo di 200 ore annue di lavoro straordinario;"
+          },
+          "transformation": "Notice when the employee exceeds 200 annual overtime hours; the locally negotiated exceptional derogation remains an employer fact. Hours actually worked are paid."
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_30",
@@ -3924,35 +3943,111 @@
         {
           "service_months_min": 36,
           "annual_days": "32"
+        },
+        {
+          "service_months_min": 0,
+          "annual_days": "45",
+          "role": "radiation_recovery"
+        },
+        {
+          "service_months_min": 36,
+          "annual_days": "47",
+          "role": "radiation_recovery"
         }
       ],
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-scuola-2006-2009-aran",
-            "title": "CCNL Comparto Scuola 2006-2009, 29 novembre 2007",
+            "document_id": "ccnl-ricerca-1998-2001",
+            "title": "CCNL enti di ricerca 1998-2001, signed 21 February 2002",
             "kind": "amministrazione",
-            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
-            "published_on": "2007-11-29",
-            "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/20020221_L_CCNL.pdf",
+            "sha256": "862e64ba15c4e7287602ba271d4c504d31426b5019232818e0cef0b28a3c275a"
           },
-          "page": "23",
-          "section": "Art. 13 cc. 2-4 (ferie)",
-          "quote": "I dipendenti neo-assunti nella scuola hanno diritto a 30 giorni lavorativi di ferie"
+          "page": "30",
+          "section": "Art. 6 cc. 2-5",
+          "quote": "I dipendenti neoassunti hanno diritto a 30 giorni lavorativi di ferie comprensivi delle due giornate previste dal comma 2."
         },
         "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-12T08:24:13Z",
-          "verification_status": "verified",
-          "effective_from": "2007-11-29",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-12T08:24:13Z",
-          "review_id": "2026-10-12-ai"
+          "method": "manual",
+          "extraction_timestamp": "2026-12-29T13:30:10+00:00",
+          "verification_status": "unverified"
         },
-        "transformation": "32 days (c. 2), 30 for the first 3 years of service (cc. 3-4: 'Dopo 3 anni di servizio, a qualsiasi titolo prestato'). The CCNL counts the three years in any public administration ('a qualsiasi titolo prestato' / 'presso una qualsiasi pubblica amministrazione'); the tiers read the seniority with this employer, so a worker with earlier public service gets 26 (30) days when the text gives 28 (32): state the seniority with the earlier public service included."
-      }
+        "transformation": "Six-day week: 30 days through month 35, then 32; five-day week: 26 then 28. Include earlier qualifying service in the stated seniority."
+      },
+      "week_days_annual_days": [
+        {
+          "days": 5,
+          "annual_days": "28",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "26"
+            },
+            {
+              "service_months_min": 36,
+              "annual_days": "28"
+            },
+            {
+              "service_months_min": 0,
+              "annual_days": "41",
+              "role": "radiation_recovery"
+            },
+            {
+              "service_months_min": 36,
+              "annual_days": "43",
+              "role": "radiation_recovery"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ricerca-1998-2001",
+                "title": "CCNL enti di ricerca 1998-2001, signed 21 February 2002",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/20020221_L_CCNL.pdf",
+                "sha256": "862e64ba15c4e7287602ba271d4c504d31426b5019232818e0cef0b28a3c275a"
+              },
+              "page": "30",
+              "section": "Art. 6 c. 5",
+              "quote": "i giorni di ferie spettanti ai sensi dei commi 2 e 3 sono ridotti, rispettivamente, a 28 e 26"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-29T13:30:10+00:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "Six-day week: 30 days through month 35, then 32; five-day week: 26 then 28. Include earlier qualifying service in the stated seniority."
+          }
+        }
+      ],
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ricerca-1998-2001",
+              "title": "CCNL enti di ricerca 1998-2001, signed 21 February 2002",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/20020221_L_CCNL.pdf",
+              "sha256": "862e64ba15c4e7287602ba271d4c504d31426b5019232818e0cef0b28a3c275a"
+            },
+            "page": "30-31",
+            "section": "Art. 6 c. 7",
+            "quote": "La frazione di mese superiore a quindici giorni è considerata a tutti gli effetti come mese intero."
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-29T13:30:10+00:00",
+            "verification_status": "unverified"
+          },
+          "transformation": "Monthly proportional accrual for fixed-term staff under 2024 art. 142 c. 1(a), with earlier public service counted for the three-year ceiling."
+        }
+      },
+      "vertical_week_prorated": true
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",
@@ -3978,31 +4073,28 @@
               }
             ]
           }
-        ]
+        ],
+        "serious_illness": {
+          "full_pay_days": 999999,
+          "outside_comporto": true
+        }
       },
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-scuola-2006-2009-aran",
-            "title": "CCNL Comparto Scuola 2006-2009, 29 novembre 2007",
+            "document_id": "ccnl-ricerca-1998-2001",
+            "title": "CCNL Enti pubblici di ricerca 1998-2001, 21 febbraio 2002",
             "kind": "amministrazione",
-            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
-            "published_on": "2007-11-29",
-            "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/20020221_L_CCNL.pdf",
+            "sha256": "862e64ba15c4e7287602ba271d4c504d31426b5019232818e0cef0b28a3c275a"
           },
-          "page": "27-28",
-          "section": "Art. 17 cc. 1, 8 (assenze per malattia)",
-          "quote": "b) 90% della retribuzione di cui alla lett. a) per i successivi 3 mesi di assenza;"
+          "page": "18-19",
+          "section": "Art. 17 cc. 1, 3, 9 (research text in 2017 systematic collection)",
+          "quote": "Il dipendente non in prova, assente per malattia, ha diritto alla conservazione del posto per un periodo di diciotto mesi. Ai fini della maturazione del predetto periodo, si sommano alle assenze dovute all’ultimo episodio morboso le assenze per malattia verificatesi nel triennio precedente."
         },
-        "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-12T08:24:13Z",
-          "verification_status": "unverified",
-          "effective_from": "2007-11-29"
-        },
-        "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. The cut of the accessory pay of the first 10 days (D.L. 112/2008 art. 71 c. 1) is not modelled."
+        "transformation": "Nine months of full pay (270 days), three at 90% (90 days), six at 50% (180 days); 540 days of comporto in a rolling three-year window. Research art. 17 cc. 1 and 9, not the school agreement. The wording is also reproduced in the 2017 systematic collection at pp. 66-67.",
+        "note": "The accessory-pay deduction for the first ten ordinary sickness days under art. 71 D.L. 112/2008, and its hospital and hourly-visit exceptions, are not modelled by the cumulation bands."
       }
     },
     "notice": {
@@ -4059,6 +4151,59 @@
           ],
           "months": 4,
           "days": 0
+        },
+        {
+          "levels": [
+            "VIII",
+            "VII",
+            "VI",
+            "V",
+            "IV",
+            "III",
+            "II",
+            "I"
+          ],
+          "up_to_months": 60,
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "days": 0
+        },
+        {
+          "levels": [
+            "VIII",
+            "VII",
+            "VI",
+            "V",
+            "IV",
+            "III",
+            "II",
+            "I"
+          ],
+          "up_to_months": 120,
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "VIII",
+            "VII",
+            "VI",
+            "V",
+            "IV",
+            "III",
+            "II",
+            "I"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2,
+          "days": 0
         }
       ],
       "starts": "first_or_sixteenth",
@@ -4077,7 +4222,7 @@
           "section": "Recesso con preavviso, art. 25 CCNL 21 febbraio 2002 (riprodotto nella raccolta ARAN)",
           "quote": "fino a 5 anni: 2 mesi / oltre 5 e fino a 10 anni: 3 mesi / oltre 10 anni: 4 mesi. In caso di dimissioni volontarie del dipendente i termini di preavviso sono ridotti della metà. I termini di preavviso decorrono dal primo o dal sedicesimo giorno di ciascun mese."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. C. 4 pays 'l'importo della retribuzione per il periodo di mancato preavviso' and does not name the 13th. The run adds its rateo: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th is such pay, and art. 2 c. 2 D.Lgs. 165/2001 applies that chapter of the civil code to public employment, save the special rules of the decree. The notice is computed in the service 'a tutti gli effetti', which does not name the indemnity in the TFR base: tfr_base unset, out of it.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. C. 4 pays 'l'importo della retribuzione per il periodo di mancato preavviso' and does not name the 13th. The run adds its rateo: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th is such pay, and art. 2 c. 2 D.Lgs. 165/2001 applies that chapter of the civil code to public employment, save the special rules of the decree. The notice is computed in the service 'a tutti gli effetti', which does not name the indemnity in the TFR base: tfr_base unset, out of it. Resignations are half the employer notice under c. 2: one month, one month and fifteen days, two months.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4229,6 +4374,35 @@
       }
     },
     "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ir-2019-2021",
+              "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "published_on": "2024-01-18",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            },
+            "page": "148",
+            "section": "Art. 124 c. 3, reference to art. 18 of CCNL 21 February 2002",
+            "quote": "In caso di infortunio sul lavoro o malattia per causa di servizio si applica l’art. 18 del CCNL 21/02/2002"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-29T14:33:25Z",
+            "verification_status": "unverified",
+            "effective_from": "2024-01-19"
+          },
+          "transformation": "Art. 18 c. 1 of the older research agreement (2017 compilation p. 68) retains the full fixed monthly remuneration of art. 17 c. 9(a) until clinical recovery. The public employer pays the whole wage on the payslip; no separate statutory indemnity is added to it."
+        },
+        "inail_indemnity": false
+      },
       "employer_paid": [
         {
           "leave": "maternity_leave",
@@ -4483,6 +4657,63 @@
           }
         }
       ]
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "VIII",
+          "VII",
+          "VI",
+          "V",
+          "IV",
+          "III",
+          "II",
+          "I"
+        ],
+        "hours": "4",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+              "title": "CCNL 2019-2021. Tabelle C1 and E1.5 (pp. 246, 256): tabellare from 1.2.2023.",
+              "kind": "altro",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "published_on": "2024-01-18"
+            },
+            "page": "32",
+            "section": "Art. 24 comma 1(c)",
+            "quote": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;"
+          },
+          "transformation": "The sanctioned amount is withheld up to four hours of remuneration, calculated with the contractual hourly divisor."
+        }
+      }
+    ],
+    "union_dues": {
+      "payments": 12,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-ricerca-1998-2001",
+            "title": "CCNL enti di ricerca 1998-2001, signed 21 February 2002",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/20020221_L_CCNL.pdf",
+            "sha256": "862e64ba15c4e7287602ba271d4c504d31426b5019232818e0cef0b28a3c275a"
+          },
+          "page": "25",
+          "section": "Art. 44 cc. 1-4 (contributi sindacali)",
+          "quote": "I dipendenti hanno la facoltà di rilasciare delega, a favore dell’organizzazione sindacale da loro prescelta, per la riscossione di quota mensile dello stipendio per il pagamento dei contributi sindacali nella misura stabilita dai competenti organi statutari."
+        },
+        "transformation": "The written delegation states the monthly amount, supplied by the caller; the withholding starts in the month following the delegation and stops in the month following revocation. The monthly quota applies to twelve monthly payslips, not the extra month.",
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2026-12-29T14:19:44.608699+00:00",
+          "verification_status": "verified",
+          "verified_by": "manual review",
+          "verified_at": "2026-12-29T14:19:44.608699+00:00"
+        }
+      }
     }
   },
   "verification": {

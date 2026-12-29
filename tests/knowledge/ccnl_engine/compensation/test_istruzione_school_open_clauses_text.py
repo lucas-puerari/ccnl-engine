@@ -162,4 +162,8 @@ def test_temporary_ata_cia_partial_month() -> None:
         ),
         Decimal(0),
     ) == Decimal(0)
-    assert any("art. 82 c. 5" in issue.message for issue in result.issues)
+    (notice,) = (
+        i for i in result.issues if i.code == "fixed_term_appointment_allowance"
+    )
+    assert "CIA" in notice.message
+    assert "school_annual_or_june_appointment" in notice.message
