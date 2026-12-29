@@ -2191,9 +2191,11 @@
       "discriminant": "dsga_fixed",
       "rule": "ccnl/istruzione-ricerca-aran:role_allowance",
       "calculation": "role_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for role_allowance_dsga_fixed established in the school-only bundle/engine. Implement Art. 56 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_direction_group_text.py::test_direction_fixed_replaces_cia"
+      ],
+      "remediation": "Art. 56 p. 73: \"parte fissa\" replaces CIA; Table A4 p. 50 (2025) sets EUR 3,031.90/year, paid in twelve months to the dsga role."
     },
     {
       "id": "role_allowance_dsga_interim",
@@ -2206,9 +2208,11 @@
       "discriminant": "dsga_interim",
       "rule": "ccnl/istruzione-ricerca-aran:role_allowance",
       "calculation": "role_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for role_allowance_dsga_interim established in the school-only bundle/engine. Implement Art. 57 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_direction_group_text.py::test_school_variable_minimum_and_interim_award"
+      ],
+      "remediation": "Art. 57 c. 5 p. 75: \"pari al 100%\" of the other school direction allowance; the caller supplies its fund award as an event, alongside the ordinary dsga role."
     },
     {
       "id": "role_allowance_dsga_substitute",
@@ -2221,9 +2225,11 @@
       "discriminant": "dsga_substitute",
       "rule": "ccnl/istruzione-ricerca-aran:role_allowance",
       "calculation": "role_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for role_allowance_dsga_substitute established in the school-only bundle/engine. Implement Art. 57 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_direction_group_text.py::test_full_month_dsga_replacement_instead_of_cia"
+      ],
+      "remediation": "Art. 57 c. 2 p. 74: \"per ogni giorno di effettivo servizio\"; for a full served month the assigned dsga role pays fixed direction instead of CIA, with the fund share supplied."
     },
     {
       "id": "role_allowance_dsga_variable",
@@ -2236,9 +2242,11 @@
       "discriminant": "dsga_variable",
       "rule": "ccnl/istruzione-ricerca-aran:role_allowance",
       "calculation": "role_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for role_allowance_dsga_variable established in the school-only bundle/engine. Implement Art. 30 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_direction_group_text.py::test_school_variable_minimum_and_interim_award"
+      ],
+      "remediation": "Art. 30 p. 48: \"incremento dell’indennità di direzione parte variabile\" comes from school bargaining; the approved fund amount is paid as a caller event."
     },
     {
       "id": "role_allowance_dsga_variable_school_type",
@@ -2251,9 +2259,11 @@
       "discriminant": "dsga_variable_school_type",
       "rule": "ccnl/istruzione-ricerca-aran:role_allowance",
       "calculation": "role_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for role_allowance_dsga_variable_school_type established in the school-only bundle/engine. Implement Allegato C for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_direction_group_text.py::test_school_type_and_staff_parameters_from_school_fund"
+      ],
+      "remediation": "Allegato C p. 214: \"Azienda Agraria\" EUR 1,220/year plus the staff component; the approved school fund share is paid as a caller event."
     },
     {
       "id": "role_allowance_dsga_variable_staff_count",
@@ -2266,9 +2276,11 @@
       "discriminant": "dsga_variable_staff_count",
       "rule": "ccnl/istruzione-ricerca-aran:role_allowance",
       "calculation": "role_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for role_allowance_dsga_variable_staff_count established in the school-only bundle/engine. Implement Allegato C for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_direction_group_text.py::test_school_type_and_staff_parameters_from_school_fund"
+      ],
+      "remediation": "Allegato C p. 214: \"€ 30,00\" per docente and ATA in the school staffing plan; the caller supplies the approved fund share as an event."
     },
     {
       "id": "role_allowance_school_ata_extra_tasks",
@@ -2281,9 +2293,11 @@
       "discriminant": "school_ata_extra_tasks",
       "rule": "ccnl/istruzione-ricerca-aran:role_allowance",
       "calculation": "role_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for role_allowance_school_ata_extra_tasks established in the school-only bundle/engine. Implement Art. 47 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_direction_group_text.py::test_local_extra_tasks_and_deputy_awards[ASSISTENTE-impiegato-75.00]"
+      ],
+      "remediation": "Art. 47 c. 2 p. 50 (2007): \"compensi definiti dalla contrattazione d’istituto\"; the caller supplies the school-assigned task award as an event."
     },
     {
       "id": "role_allowance_teacher_deputy",
@@ -2296,9 +2310,11 @@
       "discriminant": "teacher_deputy",
       "rule": "ccnl/istruzione-ricerca-aran:role_allowance",
       "calculation": "role_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for role_allowance_teacher_deputy established in the school-only bundle/engine. Implement Art. 34 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_direction_group_text.py::test_local_extra_tasks_and_deputy_awards[DOCENTE_SECONDARIA-impiegato-90.00]"
+      ],
+      "remediation": "Art. 34 p. 41 (2007): \"retribuibili, in sede di contrattazione d’istituto\"; the caller supplies the deputy award as an event."
     },
     {
       "id": "salary_reinstatement_school_precautionary_adjustment",
@@ -2311,9 +2327,11 @@
       "discriminant": "school_precautionary_adjustment",
       "rule": "ccnl/istruzione-ricerca-aran:salary_reinstatement",
       "calculation": "salary_reinstatement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for salary_reinstatement_school_precautionary_adjustment established in the school-only bundle/engine. Implement Art. 97 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_direction_group_text.py::test_precautionary_reinstatement_net_of_prior_allowance"
+      ],
+      "remediation": "Art. 97 c. 8 p. 89 (2007): \"quanto corrisposto ... sarà conguagliato\"; caller arrears pay only the difference after the suspension allowance."
     },
     {
       "id": "seniority_ata_steps",
@@ -2326,9 +2344,11 @@
       "discriminant": "ata_steps",
       "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#parameters.seniority_increments.tiers",
       "calculation": "seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#parameters.seniority_increments.tiers encodes dated school profile/fascia values; engine reads this field. Verify every applicable cell against Art. 51, confirm 2026–27 scope, and add/collect an exact CCNL-specific value-and-eligibility payroll pytest node for seniority_ata_steps; none established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_direction_group_text.py::test_ata_ninth_year_step_2026"
+      ],
+      "remediation": "Art. 51 p. 69: \"incrementi stabili dello stipendio tabellare\"; Table A2 p. 15 (2027) yields the 2026 ATA ninth-year band difference, paid as seniority."
     },
     {
       "id": "seniority_progression_disciplinary_delay",
