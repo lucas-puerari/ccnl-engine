@@ -7957,6 +7957,30 @@
           "verified_at": "2026-10-12T08:24:13Z",
           "review_id": "2026-10-12-ai"
         }
+      },
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-ir-2019-2021",
+            "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+            "published_on": "2024-01-18",
+            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+          },
+          "page": "32",
+          "section": "Art. 24 c. 1 lett. c)",
+          "quote": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;"
+        },
+        "transformation": "Art. 24 sets four hours of pay. Art. 51 c. 1 of the 2007 school agreement sets 36 weekly ATA hours; the monthly divisor in parameters is 36 x 52 / 12 = 156. The contractual tabellare is the hourly base.",
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2026-12-29T11:22:17.690147+00:00",
+          "verification_status": "verified",
+          "verified_by": "payroll_developer",
+          "verified_at": "2026-12-29T11:22:17.690147+00:00"
+        }
       }
     },
     {
@@ -8510,6 +8534,30 @@
           "verified_at": "2026-10-12T08:24:13Z",
           "review_id": "2026-10-12-ai"
         }
+      },
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-ir-2019-2021",
+            "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+            "published_on": "2024-01-18",
+            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+          },
+          "page": "32",
+          "section": "Art. 24 c. 1 lett. c)",
+          "quote": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;"
+        },
+        "transformation": "Art. 24 sets four hours of pay. Art. 51 c. 1 of the 2007 school agreement sets 36 weekly ATA hours; the monthly divisor in parameters is 36 x 52 / 12 = 156. The contractual tabellare is the hourly base.",
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2026-12-29T11:22:17.690147+00:00",
+          "verification_status": "verified",
+          "verified_by": "payroll_developer",
+          "verified_at": "2026-12-29T11:22:17.690147+00:00"
+        }
       }
     },
     {
@@ -9062,6 +9110,30 @@
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-10-12T08:24:13Z",
           "review_id": "2026-10-12-ai"
+        }
+      },
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-ir-2019-2021",
+            "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+            "published_on": "2024-01-18",
+            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+          },
+          "page": "32",
+          "section": "Art. 24 c. 1 lett. c)",
+          "quote": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;"
+        },
+        "transformation": "Art. 24 sets four hours of pay. Art. 51 c. 1 of the 2007 school agreement sets 36 weekly ATA hours; the monthly divisor in parameters is 36 x 52 / 12 = 156. The contractual tabellare is the hourly base.",
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2026-12-29T11:22:17.690147+00:00",
+          "verification_status": "verified",
+          "verified_by": "payroll_developer",
+          "verified_at": "2026-12-29T11:22:17.690147+00:00"
         }
       }
     },
@@ -12962,6 +13034,30 @@
           "verified_at": "2026-10-12T08:24:13Z",
           "review_id": "2026-10-12-ai"
         }
+      },
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-ir-2019-2021",
+            "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+            "published_on": "2024-01-18",
+            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+          },
+          "page": "32",
+          "section": "Art. 24 c. 1 lett. c)",
+          "quote": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;"
+        },
+        "transformation": "Art. 24 sets four hours of pay. Art. 51 c. 1 of the 2007 school agreement sets 36 weekly ATA hours; the monthly divisor in parameters is 36 x 52 / 12 = 156. The contractual tabellare is the hourly base.",
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2026-12-29T11:22:17.690147+00:00",
+          "verification_status": "verified",
+          "verified_by": "payroll_developer",
+          "verified_at": "2026-12-29T11:22:17.690147+00:00"
+        }
       }
     }
   ],
@@ -13037,7 +13133,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "9662b344e0644b1c4a876867d499635e1ca64e1044c3bcbf85243f7d9d86f445",
+    "source_hash": "3ac9d6f8d285dfeb79f94bbc52b2ddb7c981c61f8467733d7b8fe37b1813cd48",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -14382,7 +14478,35 @@
         },
         "transformation": "Notice for an indefinite school employment: two months through five years, three through ten, four thereafter; the 2025-2027 Art. 4 updates salary, not notice."
       }
-    }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "COLLABORATORE_SCOLASTICO",
+          "OPERATORE",
+          "ASSISTENTE",
+          "FUNZIONARIO_ED_ESPERTO"
+        ],
+        "hours": "4",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ir-2019-2021",
+              "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "published_on": "2024-01-18",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            },
+            "page": "32",
+            "section": "Art. 24 c. 1 lett. c)",
+            "quote": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;"
+          },
+          "transformation": "The fine is capped at four hours of hourly pay; Art. 24 supersedes Art. 93 of the school agreement."
+        }
+      }
+    ]
   },
   "verification": {
     "readiness": "draft",

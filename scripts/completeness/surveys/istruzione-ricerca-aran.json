@@ -668,10 +668,10 @@
     {
       "id": "bonus_lump_sum",
       "variant": "school_2024_cohort",
-      "clause": "art.14",
+      "clause": "Art. 16",
       "text": 1,
       "page": 26,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "quote": "di Euro 111,70 per i docenti e di Euro 270,70 per il personale ATA.",
       "requirement_ids": [
         "bonus_lump_sum_school_2024_cohort"
       ]

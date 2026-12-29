@@ -848,9 +848,9 @@
       "discriminant": "school_ata_meals",
       "rule": "ccnl/istruzione-ricerca-aran:board_lodging",
       "calculation": "board_lodging",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for board_lodging_school_ata_meals established in the school-only bundle/engine. Implement Art. 21 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 21 p. 31 (2007): \"Il personale ATA di servizio alla mensa usufruisce anch’esso della mensa gratuita\". Free meals are a service; no cash payroll sum is owed."
     },
     {
       "id": "board_lodging_school_teacher_meals",
@@ -863,9 +863,9 @@
       "discriminant": "school_teacher_meals",
       "rule": "ccnl/istruzione-ricerca-aran:board_lodging",
       "calculation": "board_lodging",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for board_lodging_school_teacher_meals established in the school-only bundle/engine. Implement Art. 21 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 21 p. 31 (2007): \"Il diritto alla fruizione del servizio di mensa gratuita\". Free meals are a service; no cash payroll sum is owed."
     },
     {
       "id": "bonus_lump_sum_school_2024_cohort",
@@ -873,14 +873,14 @@
       "variant": "school_2024_cohort",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "art.14"
+        "section": "Art. 16"
       },
       "discriminant": "school_2024_cohort",
       "rule": "ccnl/istruzione-ricerca-aran:bonus_lump_sum",
       "calculation": "bonus_lump_sum",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause-specific bundle value and engine computation established for bonus_lump_sum/school_2024_cohort. Encode art.14 with effective dates and eligibility; add an exact CCNL-specific value test."
+      "remediation": "Art. 16 p. 24 (2022-24): EUR 111.70/270.70 at stake; no payment month or historical 2023-24 school-year service and fixed-term completion facts."
     },
     {
       "id": "bonus_lump_sum_school_ata_2027",
@@ -895,7 +895,7 @@
       "calculation": "bonus_lump_sum",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for bonus_lump_sum_school_ata_2027 established in the school-only bundle/engine. Implement Art. 7 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 7 p. 5 (2025-27): EUR 110 at stake in January 2027; missing historical 2025-26 school-year service and fixed-term completion facts."
     },
     {
       "id": "bonus_school_functional_roles",
@@ -908,9 +908,11 @@
       "discriminant": "school_functional_roles",
       "rule": "ccnl/istruzione-ricerca-aran:bonus",
       "calculation": "bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for bonus_school_functional_roles established in the school-only bundle/engine. Implement Art. 33 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_awards_fine_text.py::test_school_negotiated_award[functional_roles-65.00]"
+      ],
+      "remediation": "Art. 33 p. 39 (2007): \"i relativi compensi sono definiti dalla contrattazione d’istituto\"; the negotiated EUR 65 is paid as a BonusEvent."
     },
     {
       "id": "bonus_school_high_risk_projects",
@@ -923,9 +925,11 @@
       "discriminant": "school_high_risk_projects",
       "rule": "ccnl/istruzione-ricerca-aran:bonus",
       "calculation": "bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for bonus_school_high_risk_projects established in the school-only bundle/engine. Implement Art. 9 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_awards_fine_text.py::test_school_negotiated_award[high_risk_projects-75.00]"
+      ],
+      "remediation": "Art. 9 p. 16 (2007): \"I compensi ... saranno definiti in sede di contrattazione d’istituto\"; the negotiated EUR 75 is paid as a BonusEvent."
     },
     {
       "id": "bonus_school_local",
@@ -938,9 +942,11 @@
       "discriminant": "school_local",
       "rule": "ccnl/istruzione-ricerca-aran:bonus",
       "calculation": "bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for bonus_school_local established in the school-only bundle/engine. Implement Art. 30 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_awards_fine_text.py::test_school_negotiated_award[school_local-85.00]"
+      ],
+      "remediation": "Art. 30 pp. 45-46 (2024): \"determinazione di compensi accessori\" at school level; the negotiated EUR 85 is paid as a BonusEvent."
     },
     {
       "id": "bonus_tutor_research",
@@ -953,9 +959,11 @@
       "discriminant": "tutor_research",
       "rule": "ccnl/istruzione-ricerca-aran:bonus",
       "calculation": "bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for bonus_tutor_research established in the school-only bundle/engine. Implement Art. 46 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_awards_fine_text.py::test_school_negotiated_award[tutor_research-95.00]"
+      ],
+      "remediation": "Art. 46 p. 66 (2024): \"eventuali finanziamenti aggiuntivi\" under supplementary bargaining; the allocated EUR 95 is paid as a BonusEvent."
     },
     {
       "id": "child_sickness_under_three",
@@ -986,9 +994,9 @@
       "discriminant": "dsga_school",
       "rule": "ccnl/istruzione-ricerca-aran:direction_allowance",
       "calculation": "direction_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for direction_allowance_dsga_school established in the school-only bundle/engine. Implement Table 9 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Table 9 p. 130 (2007), \"€ 1.750,00\", replaced by Art. 56 p. 73 (2024), fixed EUR 2,764.20 plus Allegato C before 1 January 2026."
     },
     {
       "id": "disability_leave_ata",
@@ -1034,11 +1042,13 @@
         "section": "Art. 93"
       },
       "discriminant": "ata_four_hour_fine",
-      "rule": "ccnl/istruzione-ricerca-aran:disciplinary_deduction",
+      "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.fine_caps",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for disciplinary_deduction_ata_four_hour_fine established in the school-only bundle/engine. Implement Art. 93 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_awards_fine_text.py::test_ata_fine_capped_at_four_hours"
+      ],
+      "remediation": "Art. 24 c. 1 lett. c p. 32 (2024): \"massimo di quattro ore di retribuzione\"; the ATA fine is capped and withheld from net."
     },
     {
       "id": "exam_leave_school",
