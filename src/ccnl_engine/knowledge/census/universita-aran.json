@@ -1322,9 +1322,9 @@
       "discriminant": "paid",
       "rule": "concessione dei permessi giornalieri orari retribuiti, nel limite massimo di due ore",
       "calculation": "rehabilitation_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model rehabilitation_leave_paid in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "2008 art. 40(1)(b), p. 30: \"permessi giornalieri orari retribuiti\"; no extra amount is owed by payroll for paid hours in a monthly wage."
     },
     {
       "id": "reinstatement_backpay_acquittal",
@@ -1339,7 +1339,7 @@
       "calculation": "reinstatement_backpay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model reinstatement_backpay_acquittal in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "EUR 2,132.25/month for a 2026 collaborator: no reinstatement backpay calculation across dismissed months, excluding presence and overtime items."
     },
     {
       "id": "responsibility_allowance_categories",
@@ -1352,9 +1352,11 @@
       "discriminant": "categories",
       "rule": "L’importo dell’indennità attribuita ai sensi del precedente comma è compreso tra un minimo di € 1.033 ed un massimo di € 5.165",
       "calculation": "responsibility_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model responsibility_allowance_categories in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_selected_differentials_text.py::test_local_responsibility_awards"
+      ],
+      "remediation": "2008 art. 91(3-4), p. 64: \"un terzo\" follows results; caller supplies the fixed award as individual pay and the evaluated third as an event."
     },
     {
       "id": "responsibility_allowance_operators_collaborators",
@@ -1367,9 +1369,11 @@
       "discriminant": "operators_collaborators",
       "rule": "non superiore a € 3.000 annui lordi",
       "calculation": "responsibility_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model responsibility_allowance_operators_collaborators in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_selected_differentials_text.py::test_local_responsibility_awards"
+      ],
+      "remediation": "2024 art. 117(1), p. 139: \"non superiore a € 3.000 annui lordi\"; the locally assigned amount is paid as an individual element."
     },
     {
       "id": "salary_differential_selected",
@@ -1382,9 +1386,11 @@
       "discriminant": "selected",
       "rule": "Stable differentiated salary for selected employees, thirteen instalments; local agreement controls eligibility, cap and start date.",
       "calculation": "salary_differential",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model salary_differential_selected in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_selected_differentials_text.py::test_selected_differentials_and_thirteen_instalments"
+      ],
+      "remediation": "2024 art. 86(1-3), p. 103: \"tredici mensilità\"; the caller records the individually selected award as recurring pay."
     },
     {
       "id": "seniority_area_promotion_protection",
@@ -1397,9 +1403,11 @@
       "discriminant": "area_promotion_protection",
       "rule": "fatta salva la quota dello stesso eventualmente necessaria a garantire",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model seniority_area_promotion_protection in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_selected_differentials_text.py::test_retained_classification_difference_and_promotion_floor"
+      ],
+      "remediation": "2024 art. 118(3), pp. 139-140: \"garantire l’invarianza dello stipendio\"; caller records the protected residual as individual pay until absorption."
     },
     {
       "id": "seniority_b_new_hire_progression",
@@ -1412,9 +1420,9 @@
       "discriminant": "b_new_hire_progression",
       "rule": "I neo assunti nella categoria B, permarranno nella posizione economica B1 per 12 mesi",
       "calculation": "seniority",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model seniority_b_new_hire_progression in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "2008 art. 79(3), p. 56: \"categoria B\" ended under 2024 art. 92(1-2), p. 108, on 1 May 2024; last possible B1 year ends 30 April 2025."
     },
     {
       "id": "seniority_classification_transition",
@@ -1427,9 +1435,11 @@
       "discriminant": "classification_transition",
       "rule": "sono mantenuti a titolo di differenziale stipendiale",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model seniority_classification_transition in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_selected_differentials_text.py::test_retained_classification_difference_and_promotion_floor"
+      ],
+      "remediation": "2024 art. 118(2), p. 139: \"mantenuti a titolo di differenziale stipendiale\"; caller records the positive old-new gap as individual pay."
     },
     {
       "id": "seniority_differential_collaboratori",
@@ -1442,9 +1452,11 @@
       "discriminant": "differential_collaboratori",
       "rule": "Annual differential €1.350, up to five awards, over thirteen instalments (art. 86).",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model seniority_differential_collaboratori in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_selected_differentials_text.py::test_selected_differentials_and_thirteen_instalments"
+      ],
+      "remediation": "2024 art. 86(1), p. 103 and Annex G, p. 223: \"differenziali stipendiali\" are paid as caller-awarded individual pay; table figures cannot be read with certainty from the supplied extraction."
     },
     {
       "id": "seniority_differential_ep",
@@ -1457,9 +1469,11 @@
       "discriminant": "differential_ep",
       "rule": "Annual differential €2.200, up to five awards, over thirteen instalments (art. 86).",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model seniority_differential_ep in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_selected_differentials_text.py::test_selected_differentials_and_thirteen_instalments"
+      ],
+      "remediation": "2024 art. 86(1), p. 103 and Annex G, p. 223: \"differenziali stipendiali\" are paid as caller-awarded individual pay; table figures cannot be read with certainty from the supplied extraction."
     },
     {
       "id": "seniority_differential_funzionari",
