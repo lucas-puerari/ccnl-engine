@@ -20,6 +20,7 @@ def test_school_selected_ata_35_hours_keeps_full_monthly_pay() -> None:
     A selected 35-hour worker gets the same monthly tabellare as a 36-hour
     colleague: the reduced week is full time, not 35/36 part time.
     """
+
     def pay(selected: bool) -> PeriodResult:
         return commercio_run(
             ccnl_id="istruzione-ricerca-aran",

@@ -24,6 +24,7 @@ from ccnl_engine.sickness.day.recognition import recognised_share
 from ccnl_engine.sickness.day.rules import (
     SickDayKind,
     SickDaySegment,
+    _accessory_exempt,
     classify_days,
 )
 from ccnl_engine.sickness.day.unit.rules import segment_units
@@ -39,11 +40,10 @@ from ccnl_engine.sickness.pay.share.rules import share_integration
 if TYPE_CHECKING:
     from datetime import date
 
+    from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.sickness.day.models import SickPayRules
     from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.sickness.term.rules import (
-        SicknessTerms,
-    )
+    from ccnl_engine.sickness.term.rules import DailyQuota, SicknessTerms
 
 __all__ = ["EpisodePay", "episode_pay"]
 
@@ -211,6 +211,39 @@ def _segment_pay(
     return advanced, integration, _ZERO
 
 
+def _without_accessory(
+    paid: tuple[Decimal, Decimal, Decimal],
+    segment: SickDaySegment,
+    episode: SicknessEpisode,
+    rules: SickPayRules,
+    quota: DailyQuota,
+    chain: MonthlyPayChain,
+    unit: Decimal,
+) -> tuple[Decimal, Decimal, Decimal]:
+    """Remove accessory pay from the first days of an unprotected illness.
+
+    Returns:
+        The INPS, integration and waiting-period amounts after the cut.
+    """
+    limit = rules.ccnl.first_days_without_accessory_pay
+    if (
+        limit is None
+        or segment.first_index > limit
+        or _accessory_exempt(episode, segment.first)
+        or segment.kind not in _PAID_KINDS
+    ):
+        return paid
+    monthly = sum(
+        (value for allowance, value in chain.allowances if allowance.accessory_pay),
+        _ZERO,
+    )
+    rate = segment.ccnl_rate
+    share = segment.worker_rate if rate is None else rate
+    cut = min(money(monthly * unit * share / quota.divisor), paid[1] + paid[2])
+    from_waiting = min(cut, paid[2])
+    return paid[0], paid[1] - (cut - from_waiting), paid[2] - from_waiting
+
+
 def episode_pay(
     episode: SicknessEpisode, span: tuple[date, date], terms: SicknessTerms
 ) -> EpisodePay | None:
@@ -277,6 +310,7 @@ def episode_pay(
             excluded=excluded,
         )
         paid = with_daily_share(paid, segment, episode, terms, excluded=excluded)
+        paid = _without_accessory(paid, segment, episode, rules, quota, chain, unit)
         unpaid += unit if paid == (_ZERO, _ZERO, _ZERO) else _ZERO
         ratei += ratei_of(segment, inps_base, terms, paid[1], ratei_part)
         inps, integration, carenza = (

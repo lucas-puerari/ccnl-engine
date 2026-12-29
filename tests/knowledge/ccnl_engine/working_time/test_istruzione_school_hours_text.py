@@ -163,10 +163,12 @@ def test_overseas_teaching_uses_the_same_approved_teacher_hours() -> None:
 def test_treatment_incapacity_is_sickness_for_fixed_pay() -> None:
     """Art. 69 cc. 11-12 p. 86: incapacity from therapy follows illness pay.
 
-    Art. 17 c. 8(a) p. 27 (2007) pays the first nine months at 100%:
-    a February ATA collaborator's 2026 tabellare is EUR 1,514.59.
+    Art. 17 c. 8(a) p. 27 (2007) pays the first nine months at 100%.
+    February ATA tabellare is EUR 1,514.59, CIA EUR 88.80 (Art. 77
+    p. 71); Art. 71 c. 1 D.L. 112/2008 cuts CIA for ten days:
+    1,514.59 + 88.80 - 10 x 88.80/30 = 1,573.79.
     """
-    assert school_sickness_pay(frozenset(), sick=True) == Decimal("1514.59")
+    assert school_sickness_pay(frozenset(), sick=True) == Decimal("1573.79")
 
 
 def test_school_sports_project_lump_sum_is_supplied_by_school() -> None:

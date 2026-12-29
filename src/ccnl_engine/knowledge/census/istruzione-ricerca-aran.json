@@ -2496,9 +2496,10 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_istruzione_school_sickness_text.py::test_ordinary_tenth_to_twelfth_and_thirteenth_to_eighteenth_month"
+        "tests/knowledge/ccnl_engine/sickness/test_istruzione_school_sickness_text.py::test_ordinary_tenth_to_twelfth_and_thirteenth_to_eighteenth_month",
+        "tests/knowledge/ccnl_engine/sickness/test_istruzione_accessory_sickness_text.py::test_six_and_fifteen_days"
       ],
-      "remediation": "Art. 17 c. 8, p. 27: intera retribuzione for nine months, 90% for three, 50% for six; dated sick pay bands applied."
+      "remediation": "Art. 17 c. 8, p. 27: intera retribuzione for nine months, 90% for three, 50% for six; dated sick pay bands applied. First ten ordinary days exclude CIA (Art. 71 c. 1 D.L. 112/2008), tested for six and fifteen days."
     },
     {
       "id": "sickness_school_severe_pathology",

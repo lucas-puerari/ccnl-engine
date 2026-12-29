@@ -122,6 +122,7 @@ def _pay(
     amounts = {str(item.item_id): item.amount for item in result.pay_items}
     return (
         amounts["base_salary_2026-02-regular"]
+        + amounts["allowance_CIA_2026-02-regular"]
         - sum((v for k, v in amounts.items() if k.endswith("_abs")), Decimal(0))
         + sum(
             (v for k, v in amounts.items() if k.endswith(("_crnz", "_intg"))),
@@ -131,29 +132,41 @@ def _pay(
 
 
 def test_ordinary_illness_in_ata_probation_keeps_full_fixed_pay() -> None:
-    """Art. 62 c. 5 and Art. 17 c. 8(a): full fixed pay in month one."""
-    assert _pay(frozenset(), True, probation=True) == Decimal("1514.59")
-    assert _pay(frozenset(), True) == Decimal("1514.59")
+    """Probation keeps fundamental pay, but the first ten days lose CIA.
+
+    Art. 62 c. 5 and Art. 17 c. 8(a): EUR 1,514.59 tabellare
+    plus EUR 88.80 CIA, less 10/30 x 88.80 = 29.60: EUR 1,573.79.
+    """
+    assert _pay(frozenset(), True, probation=True) == Decimal("1573.79")
+    assert _pay(frozenset(), True) == Decimal("1573.79")
 
 
 def test_annual_school_appointment_first_month_full() -> None:
-    """Art. 35 cc. 3-4 p. 54: first month at 100%, EUR 1,514.59."""
+    """Art. 35 cc. 3-4 p. 54: (1,514.59 + 88.80) - 29.60 = 1,573.79."""
     assert _pay(
         frozenset({"school_annual_or_june_appointment"}), True, fixed=True
-    ) == Decimal("1514.59")
+    ) == Decimal("1573.79")
 
 
 def test_annual_school_appointment_second_and_fourth_months() -> None:
-    """Art. 35 c. 4 p. 54: EUR 1,514.59 x 50% = 757.30; then zero."""
+    """The second month pays half and the fourth none.
+
+    Art. 35 c. 4 p. 54: (1,514.59 + 88.80)/2 = 801.70,
+    less 10/30 x 88.80/2 = 14.80: 786.90; then zero.
+    """
     role = frozenset({"school_annual_or_june_appointment"})
-    assert _pay(role, True, fixed=True, earlier_days=30) == Decimal("757.30")
+    assert _pay(role, True, fixed=True, earlier_days=30) == Decimal("786.90")
     assert _pay(role, True, fixed=True, earlier_days=90) == Decimal(0)
 
 
 def test_short_school_appointment_first_month_half() -> None:
-    """Art. 35 c. 6 p. 54: 50% x EUR 1,514.59 = EUR 757.295, rounded EUR 757.30."""
+    """The short appointment pays half in the first month.
+
+    Art. 35 c. 6 p. 54: 50% x (1,514.59 + 88.80) = 801.70;
+    less 10/30 x 88.80 x 50% = 14.80, leaves EUR 786.90.
+    """
     assert _pay(frozenset({"school_short_appointment"}), True, fixed=True) == Decimal(
-        "757.30"
+        "786.90"
     )
 
 
@@ -165,16 +178,25 @@ def test_short_school_appointment_after_thirty_paid_days() -> None:
 
 
 def test_certified_severe_therapy_keeps_full_pay_outside_ordinary_count() -> None:
-    """Art. 17 c. 9 p. 27: certified therapy EUR 1,514.59 after nine months.
+    """Certified therapy retains accessory pay.
 
-    Without the protected condition the next month would be 90% x 1,514.59
-    = EUR 1,363.13. The caller separates certified therapy as its episode.
+    Art. 17 c. 9 p. 27: protected therapy pays 1,514.59 + 88.80
+    = 1,603.39. Ordinary 90%: first 3/30 = 160.34 x .9 = 144.31;
+    next 7/30 = 374.12 x .9 = 336.71; final 20/30 = 1,068.93
+    x .9 = 962.04. Sum 1,443.06 less 10/30 x 88.80 x .9
+    = 26.64, gives 1,416.42.
     """
-    assert _pay(frozenset(), True, earlier_days=270) == Decimal("1363.13")
-    assert _pay(frozenset(), True, earlier_days=270, therapy=True) == Decimal("1514.59")
+    assert _pay(frozenset(), True, earlier_days=270) == Decimal("1416.42")
+    assert _pay(frozenset(), True, earlier_days=270, therapy=True) == Decimal("1603.39")
 
 
 def test_ordinary_tenth_to_twelfth_and_thirteenth_to_eighteenth_month() -> None:
-    """Art. 17 c. 8(b-c): 90% = 1,363.13; 50% = 757.30."""
-    assert _pay(frozenset(), True, earlier_days=270) == Decimal("1363.13")
-    assert _pay(frozenset(), True, earlier_days=360) == Decimal("757.30")
+    """Later tiers retain the first-ten-day cut of accessory pay.
+
+    Art. 17 c. 8(b-c): 90% of 3, 7, 20 by-30 units of 1,603.39
+    rounds to 144.31 + 336.71 + 962.04 = 1,443.06, less 26.64
+    of CIA = 1,416.42. At 50%: 80.17 + 187.06 + 534.47
+    = 801.70, less 10/30 x 88.80 x .5 = 14.80: 786.90.
+    """
+    assert _pay(frozenset(), True, earlier_days=270) == Decimal("1416.42")
+    assert _pay(frozenset(), True, earlier_days=360) == Decimal("786.90")

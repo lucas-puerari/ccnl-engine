@@ -8019,7 +8019,8 @@
               "quote": "Collaboratori 5,80 94,60"
             },
             "transformation": "2019-2021 Table E1.4 p. 253 sets the 2022 school-area CIA (A/As 79.40, B/C 87.50; new classification 79.40/87.50/98.00); 2022-2024 Table A5 p. 50 sets the 2025 rates; 2025-2027 Table A5 p. 17 sets the 2027 rates. Twelve months, included in TFR under Art. 82 c. 3 p. 73 (2007); DSGA receives the fixed direction allowance instead."
-          }
+          },
+          "accessory_pay": true
         },
         {
           "code": "ATA_POSITION_COLLABORATOR",
@@ -8636,7 +8637,8 @@
               "quote": "Collaboratori 5,80 94,60"
             },
             "transformation": "2019-2021 Table E1.4 p. 253 sets the 2022 school-area CIA (A/As 79.40, B/C 87.50; new classification 79.40/87.50/98.00); 2022-2024 Table A5 p. 50 sets the 2025 rates; 2025-2027 Table A5 p. 17 sets the 2027 rates. Twelve months, included in TFR under Art. 82 c. 3 p. 73 (2007); DSGA receives the fixed direction allowance instead."
-          }
+          },
+          "accessory_pay": true
         },
         {
           "code": "ATA_POSITION_OPERATOR",
@@ -9253,7 +9255,8 @@
               "quote": "Collaboratori 5,80 94,60"
             },
             "transformation": "2019-2021 Table E1.4 p. 253 sets the 2022 school-area CIA (A/As 79.40, B/C 87.50; new classification 79.40/87.50/98.00); 2022-2024 Table A5 p. 50 sets the 2025 rates; 2025-2027 Table A5 p. 17 sets the 2027 rates. Twelve months, included in TFR under Art. 82 c. 3 p. 73 (2007); DSGA receives the fixed direction allowance instead."
-          }
+          },
+          "accessory_pay": true
         },
         {
           "code": "ATA_POSITION_FIRST",
@@ -9930,7 +9933,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
             }
-          }
+          },
+          "accessory_pay": true
         },
         {
           "code": "RPD_15",
@@ -10086,7 +10090,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
             }
-          }
+          },
+          "accessory_pay": true
         },
         {
           "code": "RPD_28",
@@ -10241,7 +10246,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
             }
-          }
+          },
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -10814,7 +10820,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
             }
-          }
+          },
+          "accessory_pay": true
         },
         {
           "code": "RPD_15",
@@ -10970,7 +10977,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
             }
-          }
+          },
+          "accessory_pay": true
         },
         {
           "code": "RPD_28",
@@ -11125,7 +11133,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
             }
-          }
+          },
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -11651,7 +11660,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
             }
-          }
+          },
+          "accessory_pay": true
         },
         {
           "code": "RPD_15",
@@ -11807,7 +11817,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
             }
-          }
+          },
+          "accessory_pay": true
         },
         {
           "code": "RPD_28",
@@ -11962,7 +11973,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
             }
-          }
+          },
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -12488,7 +12500,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
             }
-          }
+          },
+          "accessory_pay": true
         },
         {
           "code": "RPD_15",
@@ -12644,7 +12657,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
             }
-          }
+          },
+          "accessory_pay": true
         },
         {
           "code": "RPD_28",
@@ -12799,7 +12813,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
             }
-          }
+          },
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -13214,7 +13229,8 @@
               "quote": "Collaboratori 5,80 94,60"
             },
             "transformation": "2019-2021 Table E1.4 p. 253 sets the 2022 school-area CIA (A/As 79.40, B/C 87.50; new classification 79.40/87.50/98.00); 2022-2024 Table A5 p. 50 sets the 2025 rates; 2025-2027 Table A5 p. 17 sets the 2027 rates. Twelve months, included in TFR under Art. 82 c. 3 p. 73 (2007); DSGA receives the fixed direction allowance instead."
-          }
+          },
+          "accessory_pay": true
         },
         {
           "code": "DSGA_FIXED",
@@ -13256,7 +13272,8 @@
               "quote": "DSGA 197,10 3.229,00"
             },
             "transformation": "2019-2021 Table E1.1 p. 252 sets 2764.20 annually from 2022; 2022-2024 Table A4 p. 50 sets 3031.90 from 2025; 2025-2027 Table A4 p. 17 sets 3229.00 from 2027. Divide each annual rate by twelve without rounding prematurely; Art. 56 c. 2 p. 73 (2024) replaces CIA and includes this allowance in TFR."
-          }
+          },
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -13383,7 +13400,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "99baf16532461cb65a4e89fa7e1834c99c387be36588187fa469b0814ebb2fd8",
+    "source_hash": "8131b25bc912498e0c16c99f88d189a221527e6707f05ee155f9ecbadaf766b0",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -14477,7 +14494,8 @@
           "quote": "se l’assenza è dovuta a malattia riconosciuta dipendente da causa di servizio, al lavoratore spetta l’intera retribuzione per tutto il periodo di conservazione del posto di cui all’art. 17, commi 1, 2 e 3."
         },
         "transformation": "The caller states the recognized service cause on the episode; pay each sick day at 100% within the ordinary comporto, without extending job protection."
-      }
+      },
+      "first_days_without_accessory_pay": 10
     },
     "parental_hourly": {
       "day_hours": "6",
@@ -14901,7 +14919,8 @@
             "quote": "se l’assenza è dovuta a malattia riconosciuta dipendente da causa di servizio, al lavoratore spetta l’intera retribuzione per tutto il periodo di conservazione del posto di cui all’art. 17, commi 1, 2 e 3."
           },
           "transformation": "The caller states the recognized service cause on the episode; pay each sick day at 100% within the ordinary comporto, without extending job protection."
-        }
+        },
+        "first_days_without_accessory_pay": 10
       },
       "school_short_appointment": {
         "carenza_integration_rate": "0.5",
@@ -14957,7 +14976,8 @@
             "quote": "se l’assenza è dovuta a malattia riconosciuta dipendente da causa di servizio, al lavoratore spetta l’intera retribuzione per tutto il periodo di conservazione del posto di cui all’art. 17, commi 1, 2 e 3."
           },
           "transformation": "The caller states the recognized service cause on the episode; pay each sick day at 100% within the ordinary comporto, without extending job protection."
-        }
+        },
+        "first_days_without_accessory_pay": 10
       }
     },
     "notice": {
