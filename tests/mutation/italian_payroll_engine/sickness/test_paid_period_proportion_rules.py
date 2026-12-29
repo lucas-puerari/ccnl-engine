@@ -1,0 +1,100 @@
+"""Mutation-resistant boundaries of proportionally paid sickness tiers."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.sickness.integration.band.models import (
+    SicknessDayBand,
+    SicknessSeniorityBand,
+)
+from italian_payroll_engine.sickness.integration.contract.paid.models import (
+    PaidPeriodProportion,
+)
+
+
+def _rule() -> PaidPeriodProportion:
+    """Return the thirty to 180 day paid-period rule.
+
+    Returns:
+        The rule for a 540-day reference scale.
+    """
+    return PaidPeriodProportion(
+        reference_days=540,
+        minimum_days=30,
+        maximum_days=180,
+        full_under_months=2,
+        provenance=RuleProvenance(status=ProvenanceStatus.MISSING),
+    )
+
+
+def _band() -> SicknessSeniorityBand:
+    """Return the ordinary full, ninety and half-pay band.
+
+    Returns:
+        The band's 270/90/180 days of pay and 540 days of comporto.
+    """
+    return SicknessSeniorityBand(
+        seniority_months_from=0,
+        full_pay_days=270,
+        comporto_days=540,
+        steps=(
+            SicknessDayBand(
+                day_from=271, day_until=361, integration_rate=Decimal(".9")
+            ),
+            SicknessDayBand(
+                day_from=361, day_until=541, integration_rate=Decimal(".5")
+            ),
+        ),
+    )
+
+
+@pytest.mark.parametrize(
+    ("prior", "paid"),
+    [(None, 30), (0, 30), (29, 30), (30, 30), (90, 90), (180, 180), (181, 180)],
+)
+def test_paid_days_clamp(prior: int | None, paid: int) -> None:
+    """The minimum is 30, the maximum 180, otherwise use days worked."""
+    assert _rule().paid_days(prior) == paid
+
+
+@pytest.mark.parametrize(
+    ("prior", "full", "first_step", "half_step", "last"),
+    [
+        (30, 15, 16, 21, 31),
+        (90, 45, 46, 61, 91),
+        (180, 90, 91, 121, 181),
+    ],
+)
+def test_proportional_boundaries(
+    prior: int, full: int, first_step: int, half_step: int, last: int
+) -> None:
+    """Divide 270, 360 and 540 by 540 then multiply by paid days."""
+    result = _rule().band(_band(), prior, date(2026, 1, 1), date(2026, 4, 1))
+    assert result.full_pay_days == full
+    assert result.steps[0].day_from == first_step
+    assert result.steps[1].day_from == result.steps[0].day_until == half_step
+    assert result.steps[1].day_until == last
+    assert result.comporto_days == 540
+
+
+def test_short_absence_only_full_pay() -> None:
+    """From February 1 to March 31 is less than two calendar months."""
+    result = _rule().band(_band(), 90, date(2026, 2, 1), date(2026, 3, 31))
+    assert result.full_pay_days == 90
+    assert result.steps == ()
+    assert result.comporto_days == 540
+
+
+def test_exactly_two_months_retains_reduced_tiers() -> None:
+    """An illness ending April 1 reaches two months, not the exception."""
+    result = _rule().band(_band(), 90, date(2026, 2, 1), date(2026, 4, 1))
+    assert result.full_pay_days == 45
+    assert result.steps[0].integration_rate == Decimal(".9")

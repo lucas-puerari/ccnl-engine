@@ -1490,9 +1490,11 @@
       "discriminant": "fixed_term_proportional",
       "rule": "ccnl/enti-ricerca-aran:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 142 c. 1(b), pp. 167-168: up to EUR 2,170.13/month; missing proportional paid-duration cap from prior work and full pay under two months."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_paid_period_text.py::test_90_paid_days_proportion_all_bands[enti-ricerca-aran-VI-1555.26]"
+      ],
+      "remediation": "2024 art. 142(1)(b), pp. 167-168: sick pay full/reduced tiers are proportional to reference paid days from SicknessEpisode.prior_worked_days, with full pay for certified sickness under two months within the paid period; without prior work days, only the certain minimum is paid and a notice emitted."
     },
     {
       "id": "sickness_medical_visits_hourly_exception",

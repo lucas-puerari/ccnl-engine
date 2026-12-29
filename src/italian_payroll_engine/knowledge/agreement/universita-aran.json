@@ -1266,7 +1266,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "bebd611b8b9e60370e59730e9b83b2e9a36a5cee7dab639786adedb8698f176f",
+    "source_hash": "a6e6cbae7e8bcfbc7f3226a0c880e960583ff9cd4f340b49f64241ec50d90603",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -2042,6 +2042,28 @@
             },
             "note": "Certified therapy days declared by the caller are outside the comporto and paid in full under Art. 35 c. 14 p. 29; first-ten-day accessory deduction does not apply to protected therapy days.",
             "transformation": "Days of certified therapies stated in SicknessEpisode.excluded_comporto_days are excluded from the three-year count and paid at 100%."
+          }
+        },
+        "fixed_term_paid_period": {
+          "reference_days": 540,
+          "minimum_days": 30,
+          "maximum_days": 180,
+          "full_under_months": 2,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Comparto Istruzione e Ricerca, 18 January 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "124-125",
+              "section": "Art. 105 c. 1(b)",
+              "quote": "in misura proporzionalmente rapportata al periodo in cui è corrisposto il trattamento economico"
+            },
+            "note": "DL 463/1983 art. 5 limits paid days by the work in the preceding twelve months (minimum 30, maximum 180), already modelled by SicknessEpisode.prior_worked_days. The regular 18-month treatment comprises 9 full, 3 at 90%, 6 at 50%; each tier is scaled to that paid duration. For certified absences below two calendar months the entire paid duration receives full pay; no job-retention limit is shortened by the pay calculation."
           }
         }
       },

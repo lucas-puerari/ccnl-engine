@@ -1656,9 +1656,11 @@
       "discriminant": "fixed_term",
       "rule": "in misura proporzionalmente rapportata al periodo in cui è corrisposto il trattamento economico",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2024 art. 105(1)(b), pp. 124-125: up to EUR 2,132.25/month; no proportional fixed-term sick-pay bands or under-two-month exception."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_paid_period_text.py::test_90_paid_days_proportion_all_bands[universita-aran-COLLABORATORE-1397.49]"
+      ],
+      "remediation": "2024 art. 105(1)(b), pp. 124-125: sick pay full/reduced tiers are proportional to reference paid days from SicknessEpisode.prior_worked_days, with full pay for certified sickness under two months within the paid period; without prior work days, only the certain minimum is paid and a notice emitted."
     },
     {
       "id": "sickness_full_reduced_bands",

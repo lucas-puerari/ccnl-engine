@@ -53,6 +53,8 @@ Un fatto ignoto blocca con problema `provisional` solo se può cambiare un giorn
 | `sickness_seniority_unknown` | Si supera la prima fascia | `Employment.seniority` |
 | `sickness_short_absence_exemption_unknown` | Un'assenza breve potrebbe subire la riduzione | `SicknessEpisode.short_absence_exempt` |
 | `sickness_fixed_term_prior_work_unknown` | Mancano i giorni già lavorati nel tempo determinato | `SicknessEpisode.prior_worked_days` |
+
+Per una malattia di un contratto a termine con fasce proporzionali, indica `SicknessEpisode.prior_worked_days`: senza questo dato il cedolino paga solo i giorni minimi certi e segnala la quota ancora incerta.
 | `sickness_seniority_band_changes` | La fascia cambia durante i giorni pagati | Non modellato |
 | `sickness_hospital_stays_unknown` | Giorno ridotto con ricovero lungo pagato intero (Federmeccanica: oltre 10 giorni consecutivi, fino a 61); o giorno oltre comporto se i ricoveri ne sono esclusi ma pagati normalmente (Unionchimica) | `SicknessEpisode.hospital_stays` di ogni malattia contata |
 | `sickness_dependants_unknown` (avviso, non blocca) | INPS paga un giorno di ricovero | `SicknessEpisode.has_dependants` |

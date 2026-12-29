@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 132 su 140 |
+| **Clausole con risposta** | 133 su 140 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -136,11 +136,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi sindacali retribuiti | Art. 15 | non cambia la busta paga |
     | Recupero dei permessi | Art. 100 c. 3 | calcolata |
 
-??? note "Malattia e infortunio: 6 clausole, 5 calcolate"
+??? note "Malattia e infortunio: 6 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 39 c. 1 | calcolata |
-    | Malattia | Art. 105 c. 1 b | non ancora calcolata |
+    | Malattia | Art. 105 c. 1 b | calcolata |
     | Malattia | Art. 35 c. 14 | calcolata |
     | Malattia | Art. 35 c. 2 | calcolata |
     | Malattia | Art. 35 cc. 1, 8 | calcolata |
