@@ -1251,10 +1251,10 @@
     {
       "id": "unpaid_leave",
       "variant": "other_employment",
-      "clause": "Art. 37 c. 2",
-      "text": 3,
-      "page": 29,
-      "quote": "per un anno senza assegni per realizzare\nl’esperienza di una diversa attività lavorativa",
+      "clause": "Art. 103 c. 2",
+      "text": 0,
+      "page": 122,
+      "quote": "possono essere collocati in aspettativa senza assegni per realizzare l’esperienza di\n   una diversa attività lavorativa.",
       "requirement_ids": [
         "unpaid_leave_other_employment"
       ]

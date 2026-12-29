@@ -2117,9 +2117,9 @@
       "discriminant": "area_ep",
       "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[4].fixed_allowances[0].monthly — Baseline annual Ateneo allowance €3.359,40, subject to later increments.",
       "calculation": "university_allowance",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Reconcile historical E2.3 annual amounts with the effective 2026/2027 B3 monthly amounts (including payment months); collect a university-specific per-area amount test."
+      "remediation": "2024 E2.3 p. 258 \"3.359,40\" was replaced on 1 January 2024 by 2025 B3 p. 53 \"3.577,20\"; no separate historical amount is owed in computed months."
     },
     {
       "id": "university_allowance_area_funzionari",
@@ -2132,9 +2132,9 @@
       "discriminant": "area_funzionari",
       "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[3].fixed_allowances[0].monthly — Baseline annual Ateneo allowance €2.842,16, subject to later increments.",
       "calculation": "university_allowance",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Reconcile historical E2.3 annual amounts with the effective 2026/2027 B3 monthly amounts (including payment months); collect a university-specific per-area amount test."
+      "remediation": "2024 E2.3 p. 258 \"2.842,16\" was replaced on 1 January 2024 by 2025 B3 p. 53 \"3.026,46\"; no separate historical amount is owed in computed months."
     },
     {
       "id": "university_allowance_area_operatori",
@@ -2147,9 +2147,9 @@
       "discriminant": "area_operatori",
       "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[1].fixed_allowances[0].monthly — Baseline annual Ateneo allowance €1.546,16, subject to later increments.",
       "calculation": "university_allowance",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Reconcile historical E2.3 annual amounts with the effective 2026/2027 B3 monthly amounts (including payment months); collect a university-specific per-area amount test."
+      "remediation": "2024 E2.3 p. 258 \"1.546,16\" was replaced on 1 January 2024 by 2025 B3 p. 53 \"1.646,36\"; no separate historical amount is owed in computed months."
     },
     {
       "id": "university_allowance_prior_increment",
@@ -2162,9 +2162,9 @@
       "discriminant": "prior_increment",
       "rule": "è stata incrementa con la\n   decorrenza e degli importi annui lordi indicati nell’allegata Tabella D2.",
       "calculation": "university_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model university_allowance_prior_increment in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "2024 art. 115 p. 136 \"incrementa\" and D2 p. 250 \"Incrementi dal 1.1.2021\": 2025 B3 p. 53 replaces these totals on 1 January 2024; no separate increment is owed."
     },
     {
       "id": "university_ateneo_allowance_annual_by_area",
@@ -2177,9 +2177,9 @@
       "discriminant": "annual_by_area",
       "rule": "ccnl/universita-aran:university_ateneo_allowance",
       "calculation": "university_ateneo_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Tabella E2.3."
+      "remediation": "2024 E2.3 p. 258 \"Valori in Euro annui\" was replaced on 1 January 2024 by 2025 B3 p. 53 \"Valori annui rideterminati\"; no separate E2.3 pay is owed."
     },
     {
       "id": "university_ateneo_allowance_ep_personal",
@@ -2192,9 +2192,11 @@
       "discriminant": "ep_personal",
       "rule": "ccnl/universita-aran:university_ateneo_allowance",
       "calculation": "university_ateneo_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 118."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_ateneo_leave_text.py::test_ep_personal_excess_above_ateneo_floor"
+      ],
+      "remediation": "2024 art. 118(2) p. 137 \"conservati ad personam\": a caller-stated EP4 excess is paid as an individual element above the area allowance."
     },
     {
       "id": "university_ateneo_allowance_general",
@@ -2207,9 +2209,11 @@
       "discriminant": "general",
       "rule": "ccnl/universita-aran:university_ateneo_allowance",
       "calculation": "university_ateneo_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 110."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_ateneo_leave_text.py::test_current_ateneo_allowance_by_area[OPERATORE-1646.36-1705.76-137.20-142.15]"
+      ],
+      "remediation": "2024 art. 110(3) p. 133 \"È confermata la disciplina dell’indennità di ateneo\": the monthly IND_ATENEO allowance is paid by area."
     },
     {
       "id": "university_ateneo_allowance_increments",
@@ -2222,24 +2226,28 @@
       "discriminant": "increments",
       "rule": "ccnl/universita-aran:university_ateneo_allowance",
       "calculation": "university_ateneo_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 116."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_ateneo_leave_text.py::test_current_ateneo_allowance_by_area[FUNZIONARIO-3026.46-3135.56-252.21-261.30]"
+      ],
+      "remediation": "2024 art. 116(1) p. 136 \"ulteriormente incrementa\": 2025 B3 p. 53 includes the increment in 2026 area totals; 2026 B3 p. 20 adds 2027 increases."
     },
     {
       "id": "unpaid_leave_other_employment",
       "institute": "unpaid_leave",
       "variant": "other_employment",
       "source": {
-        "document_id": "ccnl-universita-2006-2009",
-        "section": "Art. 37 c. 2"
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 103 c. 2"
       },
       "discriminant": "other_employment",
-      "rule": "per un anno senza assegni per realizzare l’esperienza di una diversa attività lavorativa",
+      "rule": "possono essere collocati in aspettativa senza assegni per realizzare l’esperienza di una diversa attività lavorativa",
       "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model unpaid_leave_other_employment in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_ateneo_leave_text.py::test_approved_unpaid_leave_deducts_ordinary_pay[other_employment]"
+      ],
+      "remediation": "2024 art. 103(2) p. 120 \"aspettativa senza assegni\": approved other-employment leave deducts unpaid days at the caller-stated daily quota."
     },
     {
       "id": "unpaid_leave_spouse_abroad",
@@ -2252,9 +2260,11 @@
       "discriminant": "spouse_abroad",
       "rule": "può chiedere un’aspettativa senza assegni",
       "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model unpaid_leave_spouse_abroad in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_ateneo_leave_text.py::test_approved_unpaid_leave_deducts_ordinary_pay[spouse_abroad]"
+      ],
+      "remediation": "2008 art. 33(1) p. 27 \"aspettativa senza assegni\": approved spouse-abroad leave deducts unpaid days at the caller-stated daily quota."
     },
     {
       "id": "welfare_university",
