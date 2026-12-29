@@ -16,6 +16,7 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.inputs import FixedTerm, Permanent
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.sickness.variant.rules import with_sickness_variant
 
 if TYPE_CHECKING:
@@ -31,6 +32,32 @@ def _rules(ccnl: CCNL) -> SicknessRules:
     rules = ccnl.work_rules.sickness_rules
     assert rules is not None
     return rules
+
+
+def test_two_matching_sickness_roles_are_invalid() -> None:
+    """Two applicable role rules cannot be selected alphabetically."""
+    ccnl = load_ccnl("tessile-smi")
+    work = ccnl.work_rules
+    assert work is not None
+    role, clause = next(iter(work.sickness_rules_by_role.items()))
+    varied = ccnl.model_copy(
+        update={
+            "work_rules": work.model_copy(
+                update={
+                    "sickness_rules_by_role": {role: clause, "another_role": clause}
+                }
+            )
+        }
+    )
+    with pytest.raises(InvalidInputError) as raised:
+        with_sickness_variant(
+            varied,
+            WorkerCategory.OPERAIO,
+            Permanent(),
+            roles=frozenset({role, "another_role"}),
+        )
+    assert raised.value.field == "Employment.roles"
+    assert raised.value.feature == "sickness"
 
 
 def test_tabacco_operai_keep_the_general_rule() -> None:

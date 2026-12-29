@@ -31,6 +31,8 @@ class HomeWorkRules(BaseModel):
         tfr_share: Share set aside in place of the TFR (point 6 c: 0.074).
         expenses_share: Share that refunds machines, premises, energy and
             accessories (point 6 d: 0.03); ``None`` for a CCNL without one.
+        incapacity_share: Additional flat compensation for periods of incapacity,
+            on the same tariff earnings; ``None`` when the clause has none.
         night_share: Inside-worker premium for indispensable overnight hours.
         holiday_share: Inside-worker premium for indispensable holiday hours.
         night_holiday_share: Inside-worker premium when both coincide.
@@ -44,6 +46,7 @@ class HomeWorkRules(BaseModel):
     indirect_share: _Share
     tfr_share: _Share
     expenses_share: _Share | None = None
+    incapacity_share: _Share | None = None
     night_share: _Share | None = None
     holiday_share: _Share | None = None
     night_holiday_share: _Share | None = None

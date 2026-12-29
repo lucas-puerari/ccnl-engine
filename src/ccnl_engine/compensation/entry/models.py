@@ -119,8 +119,16 @@ class RoleTransition(BaseModel):
     role: str = Field(pattern=r"^[a-z][a-z0-9_]*$")
     to: str
     from_day: date
+    until_day: date | None = None
     after_months: int = Field(default=0, ge=0)
     provenance: RuleProvenance
+
+    @model_validator(mode="after")
+    def _valid_dates(self) -> Self:
+        if self.until_day is not None and self.until_day < self.from_day:
+            msg = "role transition end precedes its start"
+            raise ValueError(msg)
+        return self
 
 
 class LevelPassage(BaseModel):

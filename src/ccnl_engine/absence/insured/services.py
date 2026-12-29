@@ -22,6 +22,7 @@ from ccnl_engine.absence.insured.weather.services import weather_terms
 from ccnl_engine.compensation.hourly.absence.rules import absence_terms, contract_week
 from ccnl_engine.employment.full_time.rules import is_vertical, part_time_ratio
 from ccnl_engine.employment.inputs import Apprentice, Permanent
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.sickness.seasonal.rules import paid_by_inps, payer_notice
 from ccnl_engine.sickness.services import sickness_terms
 from ccnl_engine.variable_pay.reflection.services import (
@@ -43,6 +44,7 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.insured.public.rules import PublicPayer
     from ccnl_engine.absence.insured.weather.services import WeatherTerms
     from ccnl_engine.agreement.coverage.models import CCNLWorkRules
+    from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.agreement.types import TaxSector
     from ccnl_engine.agreement.validity.rules import TimeSeries
     from ccnl_engine.compensation.element.types import MonthlyPayChain
@@ -54,6 +56,7 @@ if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.provenance.source.models import SourceLocation
     from ccnl_engine.seniority.inputs import SeniorityFact
+    from ccnl_engine.sickness.term.rules import SicknessTerms
 
 __all__ = ["InsuredTerms", "insured_terms"]
 
@@ -216,6 +219,59 @@ def _normal_week(ctx: RunContext, work: CCNLWorkRules | None) -> Decimal:
     return _DEFAULT_WEEKLY_HOURS if week is None else week
 
 
+def _injury_rules(
+    ctx: RunContext, work: CCNLWorkRules | None
+) -> InsuredAbsenceRules | None:
+    """Select the injury rule for the worker's role.
+
+    Returns:
+        The insured absence rules, with the matching role's injury clause.
+
+    Raises:
+        InvalidInputError: More than one injury role applies.
+    """
+    rules = of_section(
+        None if work is None else work.insured_absence, ctx.request.employer
+    )
+    if work is not None and rules is not None:
+        matched = [
+            work.injury_rules_by_role[role]
+            for role in (ctx.request.roles or ())
+            if role in work.injury_rules_by_role
+        ]
+        if len(matched) > 1:
+            msg = "more than one injury role applies"
+            raise InvalidInputError(
+                msg, field="Employment.roles", feature="workplace_injury"
+            )
+        if matched:
+            rules = rules.model_copy(update={"injury": matched[0]})
+    return rules
+
+
+def _insured_pay(
+    ctx: RunContext, sick: SicknessTerms, ccnl: CCNL, competence: date
+) -> MonthPay | None:
+    """Build the monthly insured-pay basis when a quota is available.
+
+    Returns:
+        The monthly pay basis, or ``None`` without a quota or chain.
+    """
+    if sick.quota is None or sick.chain is None:
+        return None
+    months = ccnl.parameters.additional_months.value_at(competence)
+    return MonthPay(
+        chain=sick.chain,
+        quota=sick.quota,
+        extra_months=months - _MONTHS,
+        employee_rate=sick.employee_rate,
+        agreed_share=run_pay_share(ctx),
+        tfr_share=suspension_share(ctx),
+        piecework=sick.piecework,
+        piecework_in_tfr=piecework_in_tfr(ccnl),
+    )
+
+
 def insured_terms(ctx: RunContext) -> InsuredTerms:
     """Return the terms of the run for the absences an insurer pays.
 
@@ -228,22 +284,8 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
     ccnl = ctx.contract.ccnl
     competence = ctx.contract.tctx.competence
     work = ccnl.work_rules
-    rules = of_section(
-        None if work is None else work.insured_absence, ctx.request.employer
-    )
-    pay = None
-    if sick.quota is not None and sick.chain is not None:
-        months = ccnl.parameters.additional_months.value_at(competence)
-        pay = MonthPay(
-            chain=sick.chain,
-            quota=sick.quota,
-            extra_months=months - _MONTHS,
-            employee_rate=sick.employee_rate,
-            agreed_share=run_pay_share(ctx),
-            tfr_share=suspension_share(ctx),
-            piecework=sick.piecework,
-            piecework_in_tfr=piecework_in_tfr(ccnl),
-        )
+    rules = _injury_rules(ctx, work)
+    pay = _insured_pay(ctx, sick, ccnl, competence)
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
     record = None
     if rules is not None:

@@ -59,6 +59,7 @@ __all__ = [
 INDIRECT = "home_work_indirect"
 #: Allowance that refunds the machines, the premises and the energy.
 EXPENSES = "home_work_expenses"
+INCAPACITY = "home_work_incapacity"
 #: Reason of a ``base_salary`` decision paid by the tariffs.
 PAID_BY_TARIFF = "pay_chain_paid_by_home_work_tariffs"
 #: Reason of a ``base_salary`` decision without the pay by the tariffs.
@@ -67,6 +68,7 @@ PAY_UNKNOWN = "home_work_pay_unknown"
 HOURS_UNKNOWN = "home_work_hours_unknown"
 _INDIRECT_TEXT = "home work, in place of thirteenth, ferie and holidays"
 _EXPENSES_TEXT = "home work, refund of machines, premises and energy"
+_INCAPACITY_TEXT = "home work, flat compensation for periods of incapacity"
 _PAY_TEXT = (
     "a home worker is paid by the piecework tariffs, and the run does not state "
     "what they come to: the pay of the month is undetermined, the amounts shown "
@@ -110,7 +112,14 @@ class HomeWorkBasis(HourlyBasis):
     def nothing_due(self) -> bool:
         """Whether the month has no work."""
         facts = self.facts
-        return facts is not None and not (facts.tariff_pay or facts.measured_hours)
+        return facts is not None and not (
+            facts.tariff_pay
+            or facts.measured_hours
+            or facts.tariff_minutes
+            or facts.night_hours
+            or facts.holiday_hours
+            or facts.night_holiday_hours
+        )
 
     @property
     def missing(self) -> bool:
@@ -173,10 +182,15 @@ class HomeWorkBasis(HourlyBasis):
             minimum gain when higher.
         """
         gain = self.rules.minimum_gain
-        if gain is None or facts.measured_hours is None:
-            return money(facts.tariff_pay)
-        least = base * facts.measured_hours * (1 + gain) / self.divisor
-        return money(max(facts.tariff_pay, least))
+        tariff = facts.tariff_pay
+        if facts.tariff_minutes is not None:
+            minute = base / self.divisor / 60 * (1 + (facts.piecework_share or _ZERO))
+            minute += (facts.daily_ancillary or _ZERO) / 480
+            tariff += facts.tariff_minutes * minute
+        if gain is not None and facts.measured_hours is not None:
+            least = base * facts.measured_hours * (1 + gain) / self.divisor
+            tariff = max(tariff, least)
+        return money(tariff)
 
     def apply(self, chain: MonthlyPayChain) -> MonthlyPayChain:
         """Return what the run pays of ``chain``, the table pay of a month.
@@ -215,6 +229,9 @@ class HomeWorkBasis(HourlyBasis):
         )
         indirect = money(whole * self.rules.indirect_share)
         paid = with_commission(paid, indirect, INDIRECT, _INDIRECT_TEXT)
+        if self.rules.incapacity_share is not None:
+            incapacity = money(whole * self.rules.incapacity_share)
+            paid = with_commission(paid, incapacity, INCAPACITY, _INCAPACITY_TEXT)
         expenses = money(whole * (self.rules.expenses_share or _ZERO))
         return with_commission(paid, expenses, EXPENSES, _EXPENSES_TEXT)
 

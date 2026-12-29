@@ -190,6 +190,18 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "with a missing_fact home_work blocker; a tariff_pay of zero is a month "
         "without work; for any other worker a stated pay is rejected",
     ),
+    "HomeWorkFacts.tariff_minutes": absence_is_fact(
+        "no additional measured minutes beyond the stated tariff pay"
+    ),
+    "HomeWorkFacts.piecework_share": absence_is_fact(
+        "no additional piecework percentage for measured minutes"
+    ),
+    "HomeWorkFacts.daily_ancillary": absence_is_fact(
+        "no additional ancillary payment for measured minutes"
+    ),
+    "PeriodFacts.solidarity_lost_tfr_pay": absence_is_fact(
+        "no TFR-relevant pay lost to a solidarity agreement in the period"
+    ),
     "HomeWorkFacts.measured_hours": requires_fact(
         "base_salary",
         "facts.home_work.measured_hours",

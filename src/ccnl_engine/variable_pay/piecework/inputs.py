@@ -17,7 +17,7 @@ __all__ = ["FEATURE", "PieceworkEvent"]
 #: Capability of the piecework.
 FEATURE = "piecework"
 _NAME = "PieceworkEvent"
-_GUARANTEES = ("settling", "long_settling", "indirect_work", "average")
+_GUARANTEES = ("settling", "long_settling", "indirect_work", "average", "shift_break")
 #: Hours of a month of 31 days: no event of a month can exceed them.
 _HOURS_IN_A_MONTH = Decimal(31 * 24)
 
@@ -51,7 +51,8 @@ class PieceworkEvent:
             for the works of art. 7 (Federmeccanica), ``"average"`` for hours
             not worked by piecework that hold the average whole, as those of
             ferie or of work by the hour in a trasferta (Titolo III art. 10,
-            Titolo I art. 7); ``None`` for a settled tariff.
+            Titolo I art. 7); ``"shift_break"`` for profit on a paid break
+            between piecework shifts; ``None`` for a settled tariff.
         average_profit: Average hourly profit the share is of: of the quarter
             before the change for a settling tariff, of the current period at
             the place left for the indirect work, of the quarter before the
@@ -72,7 +73,8 @@ class PieceworkEvent:
     hours: Decimal
     profit: Decimal
     guarantee: (
-        Literal["settling", "long_settling", "indirect_work", "average"] | None
+        Literal["settling", "long_settling", "indirect_work", "average", "shift_break"]
+        | None
     ) = None
     average_profit: Decimal | None = None
     already_paid: Decimal | None = None

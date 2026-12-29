@@ -68,6 +68,8 @@ class AbsenceReason(BaseModel):
         retains_seniority: Whether unpaid leave excludes the extra-month and
             ferie accrual but preserves seniority for the other institutes.
         categories: The worker categories the shares are for; empty for all.
+        roles: The worker roles the shares are for; empty for all.
+        valid_until: Exclusive end date of a superseded absence clause.
         longest_days: Calendar days of one absence the shares cover, when the
             clause pays the first ones alone.
         hourly_base: Whether the days divide the pay of the hourly base,
@@ -83,6 +85,8 @@ class AbsenceReason(BaseModel):
     tfr_accrues: bool = False
     retains_seniority: bool = False
     categories: tuple[WorkerCategory, ...] = ()
+    roles: frozenset[str] = frozenset()
+    valid_until: date | None = None
     longest_days: int | None = Field(default=None, ge=1)
     hourly_base: bool = False
     provenance: RuleProvenance
@@ -102,8 +106,8 @@ class AbsenceReason(BaseModel):
         if self.tfr_accrues and not self.suspends_accrual:
             msg = "tfr_accrues is for a reason that suspends the accrual"
             raise ValueError(msg)
-        if not self.shares and (self.categories or self.longest_days):
-            msg = "categories and longest_days are for a reason with shares"
+        if not self.shares and (self.categories or self.roles or self.longest_days):
+            msg = "categories, roles and longest_days are for a reason with shares"
             raise ValueError(msg)
         days = [s.valid_from for s in self.shares]
         if any(b <= a for a, b in itertools.pairwise(days)):

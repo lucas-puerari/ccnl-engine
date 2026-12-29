@@ -26,7 +26,6 @@ from ccnl_engine.period.services import (
 )
 from ccnl_engine.run.types import PeriodId
 from ccnl_engine.working_time.inputs import NightShiftEvent, OvertimeEvent
-from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
 
 _DAY = date(2026, 3, 10)
 _LEVEL = ("tessile-smi", "3")
@@ -48,7 +47,20 @@ def test_daytime_overtime_rises_past_five_weekly_hours(
 ) -> None:
     """35% on the first 5 weekly hours, 45% on the next."""
     event = OvertimeEvent(_DAY, Decimal(4), weekly_hours_before=Decimal(before))
-    assert _amount(_run(event, ccnl=_LEVEL), "overtime") == Decimal(amount)
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(50)),
+        period_id=PeriodId(year=2026, month=3),
+        payment_date=date(2026, 3, 28),
+        ccnl_id=_LEVEL[0],
+        level_code=_LEVEL[1],
+        opening_state=PeriodState.zero(),
+        events=(event,),
+        roles=frozenset(),
+    )
+    result = calculate_period(
+        request, repo=bundled_repository(), resolver=bundled_policies()
+    )
+    assert _amount(result, "overtime") == Decimal(amount)
 
 
 def _night(roles: frozenset[str]) -> Decimal | None:

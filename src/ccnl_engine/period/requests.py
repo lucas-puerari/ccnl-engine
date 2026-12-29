@@ -194,6 +194,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
     thirteenth_presence_average: Decimal | None = None
     service_percentage_pay: Decimal | None = None
     home_work: HomeWorkFacts | None = None
+    solidarity_lost_tfr_pay: Decimal | None = None
     thirteenth_shift_months: int | None = None
     fourteenth_shift_months: int | None = None
     piecework_hourly_average: Decimal | None = None
@@ -260,6 +261,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
         )
         for name in (
             "hourly_pay_elements",
+            "solidarity_lost_tfr_pay",
             "holiday_company_offset",
             "una_tantum_reduced_months",
             "una_tantum_advance",

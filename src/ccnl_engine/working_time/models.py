@@ -198,6 +198,7 @@ class TimeSupplements(BaseModel):
     week_divisors: tuple[WeekDivisor, ...] = Field(default=())
     normal_week: NormalWeek | None = None
     role_week: RoleWeek | None = None
+    role_weeks: tuple[RoleWeek, ...] = Field(default=())
     individual_elements: IndividualElementsRule | None = None
     hourly_base_excluded: tuple[str, ...] = Field(default=())
     hourly_base_elements: HourlyBaseElements = HourlyBaseElements()

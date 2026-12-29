@@ -170,6 +170,22 @@ def test_the_event_refuses_a_wrong_field(
     assert error.value.field == f"PieceworkEvent.{field}"
 
 
+def test_the_shift_break_is_a_distinct_guarantee_kind() -> None:
+    """The break kind is accepted while a misspelt break must be rejected."""
+    event = PieceworkEvent(
+        _DAY, Decimal(2), Decimal(0), "shift_break", average_profit=Decimal("1.50")
+    )
+    assert event.guarantee == "shift_break"
+    with pytest.raises(InvalidInputError, match="guarantee"):
+        PieceworkEvent(
+            _DAY,
+            Decimal(2),
+            Decimal(0),
+            "shift_breaks",  # type: ignore[arg-type]
+            average_profit=Decimal("1.50"),
+        )
+
+
 def _role_terms(level: str = "C3", role: str = "cottimista") -> HourlyTerms:
     return replace(_terms(), level_code=level, roles=frozenset({role}))
 

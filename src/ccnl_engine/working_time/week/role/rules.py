@@ -75,15 +75,17 @@ def with_role_week(
         ``ccnl`` for that week; ``ccnl`` itself without a rule, for who does
         not hold the role, or whose week is not stated or not a longer one.
     """
-    week = role_week_of(ccnl)
     rules = ccnl.work_rules
     supplements = None if rules is None else rules.time_supplements
-    if (
-        rules is None
-        or supplements is None
-        or week is None
-        or not ({week.role, week.resident_role} & set(roles))
-    ):
+    if rules is None or supplements is None:
+        return ccnl
+    week = next(
+        (candidate for candidate in supplements.role_weeks if candidate.role in roles),
+        None,
+    )
+    if week is None:
+        week = role_week_of(ccnl)
+    if week is None or not ({week.role, week.resident_role} & set(roles)):
         return ccnl
     share = None if full_time is None else week.share(full_time.value)
     if full_time is None or share is None:

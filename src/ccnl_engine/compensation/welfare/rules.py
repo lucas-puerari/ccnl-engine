@@ -56,6 +56,18 @@ def _named_in(request: PeriodCalculationRequest, clause: WelfareCredit) -> bool:
     return period_id.month == _DECEMBER or (leaves and period_id.month >= _SEPTEMBER)
 
 
+def _fixed_term_end(contract: FixedTerm, period: EmploymentPeriod) -> date | None:
+    """Find the actual or planned last day of the fixed term.
+
+    Returns:
+        The last day when stated or inferable, otherwise ``None``.
+    """
+    end = period.ended_on or contract.term_ends_on
+    if end is None and contract.planned_months is not None:
+        end = months_after(period.started_on, contract.planned_months) - _DAY
+    return end
+
+
 def _too_short(
     request: PeriodCalculationRequest, clause: WelfareCredit, first: date
 ) -> bool:
@@ -69,9 +81,13 @@ def _too_short(
     contract, period = request.contract_type, request.employment_period
     if not isinstance(contract, FixedTerm) or period is None:
         return False
-    end = period.ended_on or contract.term_ends_on
-    if end is None and contract.planned_months is not None:
-        end = months_after(period.started_on, contract.planned_months) - _DAY
+    end = _fixed_term_end(contract, period)
+    if clause.fixed_term_contract_duration:
+        planned = contract.planned_months
+        if planned is not None:
+            return planned < clause.fixed_term_months
+        served = months_after(period.started_on, clause.fixed_term_months) - _DAY
+        return end is not None and end < served
     if clause.year_end or clause.eligibility_month is not None:
         last = (
             date(first.year, clause.eligibility_month, clause.eligibility_day or 1)
@@ -81,6 +97,27 @@ def _too_short(
         first, end = max(first, period.started_on), min(end or last, last)
     served = months_after(first, clause.fixed_term_months) - _DAY
     return end is not None and end < served
+
+
+def _service_months(request: PeriodCalculationRequest) -> int:
+    """Count qualifying months of employment in the year.
+
+    Returns:
+        The number of months with at least fifteen calendar days of service.
+    """
+    period = request.employment_period
+    year = request.period_id.year
+    if period is None:
+        return 12
+    months = 0
+    for month in range(1, 13):
+        start = date(year, month, 1)
+        finish = months_after(start, 1) - _DAY
+        first = max(start, period.started_on)
+        last = min(finish, period.ended_on or finish)
+        if (last - first).days + 1 >= 15:
+            months += 1
+    return months
 
 
 def _check_day(clause: WelfareCredit, first: date) -> date:
@@ -105,10 +142,12 @@ def _eligible(
     """
     if period is None:
         return True
+    # Without a day of its own the clause takes who passes the probation in the year.
+    passed = check if clause.eligibility_month else date(check.year, _DECEMBER, 31)
     return not (
         (period.started_on > check and not clause.year_end)
         or (period.ended_on is not None and period.ended_on < check)
-        or (period.probation_until is not None and period.probation_until >= check)
+        or (period.probation_until is not None and period.probation_until >= passed)
     )
 
 
@@ -133,8 +172,11 @@ def welfare_issue(ctx: RunContext) -> CalculationIssue | None:
     check = _check_day(clause, first)
     if value is None or not _eligible(clause, period, check):
         return None
+    if clause.service_months_proportional:
+        value = value * Decimal(_service_months(request)) / Decimal(12)
     if clause.part_time_proportional:
-        value = money(value * (part_time_ratio(request) or 1))
+        value *= part_time_ratio(request) or 1
+    value = money(value)
     given = sum(
         (e.amount for e in request.events if isinstance(e, WelfareEvent)), Decimal(0)
     )

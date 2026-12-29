@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.inputs import Permanent
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.sickness.integration.models import SicknessRules, SicknessRulesChange
 
 if TYPE_CHECKING:
@@ -96,6 +97,7 @@ def with_sickness_in_force(
         apprentice,
         *by_category.values(),
         *by_level.values(),
+        *work.sickness_rules_by_role.values(),
         *work.apprentice_sickness_rules_by_category.values(),
     )
     if not any(r.changes for r in every if r is not None):
@@ -113,6 +115,9 @@ def with_sickness_in_force(
         },
         "sickness_rules_by_level": {
             k: _dated_rules(r, day) for k, r in by_level.items()
+        },
+        "sickness_rules_by_role": {
+            k: _dated_rules(r, day) for k, r in work.sickness_rules_by_role.items()
         },
         "apprentice_sickness_rules_by_category": {
             k: _dated_rules(r, day)
@@ -148,11 +153,34 @@ def _dated_rules(rules: SicknessRules | None, day: date) -> SicknessRules | None
     )
 
 
+def _role_sickness(
+    work: CCNLWorkRules, roles: frozenset[str] | None
+) -> SicknessRules | None:
+    """Return the one applicable sickness role rule, if any.
+
+    Returns:
+        The matching rule, or ``None`` for no role match.
+
+    Raises:
+        InvalidInputError: More than one sickness role applies.
+    """
+    matching = [
+        work.sickness_rules_by_role[role]
+        for role in sorted(roles or ())
+        if role in work.sickness_rules_by_role
+    ]
+    if len(matching) > 1:
+        msg = "more than one sickness role applies"
+        raise InvalidInputError(msg, field="Employment.roles", feature="sickness")
+    return matching[0] if matching else None
+
+
 def with_sickness_variant(
     ccnl: CCNL,
     category: WorkerCategory | None,
     contract_type: object,
     level_code: str | None = None,
+    roles: frozenset[str] | None = None,
 ) -> CCNL:
     """Return ``ccnl`` with the sickness and leave rules of the worker's kind.
 
@@ -185,7 +213,9 @@ def with_sickness_variant(
     work = ccnl.work_rules
     if work is None:
         return ccnl
-    rules = None if level_code is None else work.sickness_rules_by_level.get(level_code)
+    rules = _role_sickness(work, roles)
+    if rules is None and level_code is not None:
+        rules = work.sickness_rules_by_level.get(level_code)
     if rules is None and isinstance(contract_type, Apprentice):
         rules = _apprentice_rules(ccnl, work, contract_type, category)
     if rules is None and category is not None:

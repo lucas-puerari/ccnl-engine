@@ -13,9 +13,11 @@
       "discriminant": "child_sickness_unpaid",
       "rule": "ccnl/tessile-smi:absence",
       "calculation": "absence",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement unpaid child sickness absence and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_first_rows_text.py::test_a_sick_child_takes_an_unpaid_day"
+      ],
+      "remediation": "Art. 55 limits this unpaid day to 10 a year; test covers one day, not the annual 10-day cap."
     },
     {
       "id": "absence_variable_monthly_divisor",
@@ -32,9 +34,10 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_tessile_smi[a day of July]",
         "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_tessile_smi[all July but a day]",
-        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_tessile_smi[a week of February]"
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_tessile_smi[a week of February]",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_first_rows_text.py::test_an_unpaid_hour_uses_the_working_hours_of_the_month"
       ],
-      "remediation": "Recheck the clause at the next renewal."
+      "remediation": "March 2026 two-hour absence uses 176 scheduled hours; 6x6 at 156 contractual hours is not covered."
     },
     {
       "id": "annual_leave_abolished_holidays_32_30",
@@ -45,11 +48,13 @@
         "section": "Art. 91 2"
       },
       "discriminant": "abolished_holidays_32_30",
-      "rule": "ccnl/tessile-smi:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules.permits",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 32 hours 5-day or 30 hours 6-day former holidays and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_permits_text.py::test_abolished_holidays_accrue_by_working_week"
+      ],
+      "remediation": "The test checks 32 hours in a five-day week and 30 in 6x6, but not transfer to the bank of hours."
     },
     {
       "id": "annual_leave_company_rol_monetisation",
@@ -60,11 +65,11 @@
         "section": "Protocollo 5 / 7"
       },
       "discriminant": "company_rol_monetisation",
-      "rule": "ccnl/tessile-smi:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules.permits",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement company ROL cashout where negotiated; collect test."
+      "remediation": "2022 PDF p. 187: \"di monetizzare in tutto o in parte tali permessi\" is an optional company solution; no national amount/date."
     },
     {
       "id": "annual_leave_impiegati_seniority",
@@ -75,11 +80,17 @@
         "section": "Art. 108"
       },
       "discriminant": "impiegati_seniority",
-      "rule": "ccnl/tessile-smi:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules_by_category.impiegato.entitlement_tiers",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement impiegati 4 weeks plus day >10y or 5 weeks >18y and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_clerk_ferie_text.py::test_clerk_ferie_after_ten_and_eighteen_years[120-20-145.22]",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_clerk_ferie_text.py::test_clerk_ferie_after_ten_and_eighteen_years[121-21-152.48]",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_clerk_ferie_text.py::test_clerk_ferie_after_ten_and_eighteen_years[216-21-152.48]",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_clerk_ferie_text.py::test_clerk_ferie_after_ten_and_eighteen_years[217-25-181.52]",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_clerk_ferie_text.py::test_a_fourteen_day_clerk_month_is_credited"
+      ],
+      "remediation": "Art. 108: tests cover level 3 and tenure 120, 121, 216 and 217 months; six-day schedules and extra-days cashout remain open."
     },
     {
       "id": "annual_leave_impiegati_unused_extra",
@@ -94,7 +105,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement impiegati unused extra holiday compensation and collect a variant-specific test."
+      "remediation": "2022 p. 107 Art. 108: EUR 85.70 for one extra day at level 3 (2026); no mid-service ferie cashout or paid-permit conversion event."
     },
     {
       "id": "annual_leave_intermedi_seniority",
@@ -107,9 +118,11 @@
       "discriminant": "intermedi_seniority",
       "rule": "ccnl/tessile-smi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement intermedi 4 weeks plus day >12y and 5 weeks >20y and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_intermedi_rows_text.py::test_intermedio_entitlement[241-25-181.52]"
+      ],
+      "remediation": "2022 p. 101 Art. 99: \"oltre 12 fino a 20 anni\" earns 21 days; \"oltre 20 anni\" earns 25 days for stated intermedi."
     },
     {
       "id": "annual_leave_intermedi_unused_extra",
@@ -124,7 +137,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement intermedi unused extra days indemnity and collect a variant-specific test."
+      "remediation": "2022 p. 102 Art. 99: EUR 85.70 for one extra day at level 3 (2026); no mid-service ferie cashout or paid-permit conversion event."
     },
     {
       "id": "annual_leave_operai_accrual",
@@ -137,9 +150,30 @@
       "discriminant": "operai_accrual",
       "rule": "ccnl/tessile-smi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement one twelfth for each >= two weeks including protected absences and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_end_text.py::test_a_leaver_is_paid_the_ferie_of_the_month[1]",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_end_text.py::test_a_leaver_is_paid_the_ferie_of_the_month[18]"
+      ],
+      "remediation": "Art. 92: 14 days credit 20/12 unused days, EUR 142.83 at level 3; 6x6 and protected absences still need tests."
+    },
+    {
+      "id": "annual_leave_operai_end_unused",
+      "institute": "annual_leave",
+      "variant": "operai_end_unused",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 92"
+      },
+      "discriminant": "operai_end_unused",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules.termination",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_end_text.py::test_a_leaver_is_paid_the_ferie_of_the_month[1]",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_end_text.py::test_a_leaver_is_paid_the_ferie_of_the_month[18]"
+      ],
+      "remediation": "Art. 92: 14 days credit 20/12 unused days, EUR 142.83 at level 3; 6x6 and protected absences still need tests."
     },
     {
       "id": "annual_leave_operai_four_weeks",
@@ -152,9 +186,11 @@
       "discriminant": "operai_four_weeks",
       "rule": "ccnl/tessile-smi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement four paid weeks operai and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_first_rows_text.py::test_four_weeks_of_ferie_accrue_in_twelfths"
+      ],
+      "remediation": "Art. 92: test covers 20 days on a five-day week; the 14-day partial-month threshold is still open under operai_accrual."
     },
     {
       "id": "annual_leave_photogravure_2010_seniority",
@@ -167,9 +203,11 @@
       "discriminant": "photogravure_2010_seniority",
       "rule": "ccnl/tessile-smi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement photogravure intermedi/clerical vacation seniority since May 2010; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_photogravure_text.py::test_photogravure_2010_leave_clock"
+      ],
+      "remediation": "PDF p. 177: \"decorre dal 21 maggio 2010\"; incumbent role accrues 20/21/25 ferie days from that date."
     },
     {
       "id": "annual_leave_photogravure_elba_10_hours",
@@ -182,9 +220,11 @@
       "discriminant": "photogravure_elba_10_hours",
       "rule": "ccnl/tessile-smi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement ELBA compliant artisan-company ROL 10-hour absorption; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_photogravure_text.py::test_photogravure_elba_rol"
+      ],
+      "remediation": "PDF p. 176: \"potranno assorbire 10 ore\"; compliant ELBA roles reduce annual ROL by ten."
     },
     {
       "id": "annual_leave_rol_5x8",
@@ -195,11 +235,13 @@
         "section": "Art. 33 2.1"
       },
       "discriminant": "rol_5x8",
-      "rule": "ccnl/tessile-smi:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules.permits",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 64 hours ROL 5x8 and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_permits_text.py::test_rolling_five_day_week_has_eight_extra_rol_hours"
+      ],
+      "remediation": "The 64-hour rolling-rest entitlement is tested; employer schedule verification remains caller-stated."
     },
     {
       "id": "annual_leave_rol_6x6",
@@ -210,11 +252,13 @@
         "section": "Art. 33 2.2"
       },
       "discriminant": "rol_6x6",
-      "rule": "ccnl/tessile-smi:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules.permits",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 24 hours ROL six by six and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_permits_text.py::test_six_by_six_has_twenty_four_rol_hours"
+      ],
+      "remediation": "The test checks 24 hours in 6x6; it does not cover the daily value of unused ferie."
     },
     {
       "id": "annual_leave_rol_day_night",
@@ -227,24 +271,63 @@
       "discriminant": "rol_day_night",
       "rule": "ccnl/tessile-smi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 56/52 hours annual ROL plus 8 for 50 night shifts and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_permits_text.py::test_squads_earn_fifty_two_or_sixty_rol_hours[operaio]",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_permits_text.py::test_squads_earn_fifty_two_or_sixty_rol_hours[impiegato]"
+      ],
+      "remediation": "Art. 33: tested 52 and 60 annual hours; caller must verify 50 actual nights in the prior year, not infer them from this month."
     },
     {
       "id": "annual_leave_rol_monetisation",
       "institute": "annual_leave",
       "variant": "rol_monetisation",
       "source": {
-        "document_id": "tessile-smi-src-58c099d2",
-        "section": "Art. 33"
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 33 4"
       },
       "discriminant": "rol_monetisation",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules.permits",
+      "calculation": "annual_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "2022 PDF p. 52: \"secondo modalità e limiti definiti a livello aziendale.\" Company agreement alone sets limits; no national cashout."
+    },
+    {
+      "id": "annual_leave_rol_squad_50_nights",
+      "institute": "annual_leave",
+      "variant": "rol_squad_50_nights",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 33"
+      },
+      "discriminant": "rol_squad_50_nights",
       "rule": "ccnl/tessile-smi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement monetisation of unused ROL and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_permits_text.py::test_squads_earn_fifty_two_or_sixty_rol_hours[operaio]",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_permits_text.py::test_squads_earn_fifty_two_or_sixty_rol_hours[impiegato]"
+      ],
+      "remediation": "Art. 33: 60 annual hours are tested; caller must verify at least 50 actual nights in the previous year."
+    },
+    {
+      "id": "annual_leave_rol_squad_52",
+      "institute": "annual_leave",
+      "variant": "rol_squad_52",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 33"
+      },
+      "discriminant": "rol_squad_52",
+      "rule": "ccnl/tessile-smi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_permits_text.py::test_squads_earn_fifty_two_or_sixty_rol_hours[operaio]",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_permits_text.py::test_squads_earn_fifty_two_or_sixty_rol_hours[impiegato]"
+      ],
+      "remediation": "Art. 33: 52 annual hours are tested; the employer must identify squad membership, not use the 56-hour daytime pool."
     },
     {
       "id": "annual_leave_sales_reps_commission_average",
@@ -257,9 +340,11 @@
       "discriminant": "sales_reps_commission_average",
       "rule": "ccnl/tessile-smi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 12-month mean commission in vacation pay; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_reps_text.py::test_vacation_commission_average"
+      ],
+      "remediation": "PDF p. 206, “media mensile ... 12 mesi precedenti”: role-based commission leave allowance uses the caller-stated twelve-month average."
     },
     {
       "id": "annual_leave_sales_reps_four_holidays",
@@ -272,9 +357,11 @@
       "discriminant": "sales_reps_four_holidays",
       "rule": "ccnl/tessile-smi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sales reps four former-holiday rest days; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_reps_text.py::test_sales_representative_rest_days"
+      ],
+      "remediation": "PDF p. 203, “4 giornate di riposo”: four eight-hour former-holiday days accrue in the ex_festivita bucket."
     },
     {
       "id": "annual_leave_sales_reps_seven_reduction_days",
@@ -287,9 +374,11 @@
       "discriminant": "sales_reps_seven_reduction_days",
       "rule": "ccnl/tessile-smi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sales reps 7 yearly work reduction days; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_reps_text.py::test_sales_representative_rest_days"
+      ],
+      "remediation": "PDF p. 203, “ridotta di 7 giornate annue”: seven eight-hour days accrue in the rol bucket."
     },
     {
       "id": "base_salary_indirect_pay_basis",
@@ -302,9 +391,11 @@
       "discriminant": "indirect_pay_basis",
       "rule": "ccnl/tessile-smi:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement exclude additional elements from indirect deferred pay except exceptions and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_rows_text.py::test_overtime_is_not_repeated_in_indirect_pay"
+      ],
+      "remediation": "2022 p. 66 Art. 44 B: \"non si calcolano su nessun istituto indiretto o differito\"; overtime stays outside the thirteenth."
     },
     {
       "id": "base_salary_levels_2026_2027",
@@ -317,9 +408,20 @@
       "discriminant": "levels_2026_2027",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#levels[].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains the 2026/2027 ERN for levels 1-8 incl 2S/3S; no collected test covers the full table."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_ern_table_text.py::test_the_signed_ern_table[1-1469.68-1560.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_ern_table_text.py::test_the_signed_ern_table[2-1760.02-1803.70]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_ern_table_text.py::test_the_signed_ern_table[2S-1799.17-1843.81]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_ern_table_text.py::test_the_signed_ern_table[3-1853.17-1899.25]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_ern_table_text.py::test_the_signed_ern_table[3S-1894.94-1941.98]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_ern_table_text.py::test_the_signed_ern_table[4-1938.95-1986.95]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_ern_table_text.py::test_the_signed_ern_table[5-2037.96-2088.36]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_ern_table_text.py::test_the_signed_ern_table[6-2175.37-2229.13]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_ern_table_text.py::test_the_signed_ern_table[7-2318.50-2376.10]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_ern_table_text.py::test_the_signed_ern_table[8-2457.72-2518.68]"
+      ],
+      "remediation": "All 10 ERN levels tested for March 2026 and 2027; November and December 2024 columns not covered by this test."
     },
     {
       "id": "base_salary_quadri_function_51_65",
@@ -330,11 +432,13 @@
         "section": "Art. 118"
       },
       "discriminant": "quadri_function_51_65",
-      "rule": "ccnl/tessile-smi:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#levels[*].fixed_allowances[IND_FUN]",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement quadri function allowance EUR 51.65 monthly and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_quadri_text.py::test_level_eight_gets_the_monthly_function_allowance"
+      ],
+      "remediation": "Art. 118 awards EUR 51.65 monthly to quadri; the 1995 legacy exception is not tested and needs historical evidence."
     },
     {
       "id": "base_salary_salespeople_2026_2027",
@@ -347,9 +451,11 @@
       "discriminant": "salespeople_2026_2027",
       "rule": "ccnl/tessile-smi:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement travelling salespeople two category ERN tables and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_reps_text.py::test_sales_minimums_in_both_years[2026-VP1-2103.15-126.19]"
+      ],
+      "remediation": "Renewal p. 37: VP1/VP2 January 2026 ERN €2,103.15/€1,982.67 and January 2027 €2,156.91/€2,033.07."
     },
     {
       "id": "base_salary_silk_finishing_designers_photographers",
@@ -362,9 +468,11 @@
       "discriminant": "silk_finishing_designers_photographers",
       "rule": "ccnl/tessile-smi:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement designer/photographer salary average of clerical levels 5 and 3; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_finishing_text.py::test_photo_designer_monthly_average"
+      ],
+      "remediation": "P. 172: the photo designer receives the average of clerical levels 5 and 3 through a dated role allowance."
     },
     {
       "id": "base_salary_silk_finishing_engraving_designers",
@@ -377,9 +485,11 @@
       "discriminant": "silk_finishing_engraving_designers",
       "rule": "ccnl/tessile-smi:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement engraving designer salary average of clerical levels 5 and 3; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_finishing_text.py::test_engraving_designer_monthly_average"
+      ],
+      "remediation": "P. 173: the engraving designer receives the average of clerical levels 5 and 3 through a dated role allowance."
     },
     {
       "id": "base_salary_silk_finishing_supplement",
@@ -392,9 +502,11 @@
       "discriminant": "silk_finishing_supplement",
       "rule": "ccnl/tessile-smi:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement silk finishing monthly level supplements EUR 8.06–14.25; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_finishing_text.py::test_finishing_supplement_by_level[2-8.80]"
+      ],
+      "remediation": "P. 173: finimento serico receives the stated level-specific monthly integration in addition to the minima."
     },
     {
       "id": "bilateral_fund_moda_2026",
@@ -407,9 +519,11 @@
       "discriminant": "moda_2026",
       "rule": "ccnl/tessile-smi:bilateral_fund",
       "calculation": "bilateral_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 5 employer and EUR 1 employee annual contribution and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_moda_leave_telework_text.py::test_annual_bilateral_fund"
+      ],
+      "remediation": "2024 Protocollo 12 p. 39: EUR 5 employer plus EUR 1 employee yearly for permanent staff in force on 1 January; charged in January."
     },
     {
       "id": "board_lodging_no_canteen_034",
@@ -420,11 +534,14 @@
         "section": "Art. 64"
       },
       "discriminant": "no_canteen_034",
-      "rule": "ccnl/tessile-smi:board_lodging",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#levels[*].fixed_allowances[SMI_NO_CANTEEN]",
       "calculation": "board_lodging",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 0.34 monthly canteen substitution and indirect-pay base and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_canteen_text.py::test_monthly_substitute_for_an_unavailable_canteen[no-canteen]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_canteen_text.py::test_monthly_substitute_for_an_unavailable_canteen[canteen-available]"
+      ],
+      "remediation": "Art. 64: EUR 0.34 cash with no canteen; local higher rates and the in-kind value require employer facts."
     },
     {
       "id": "board_lodging_sales_reps_actual_expenses",
@@ -432,29 +549,29 @@
       "variant": "sales_reps_actual_expenses",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Allegato A, art. 6"
       },
       "discriminant": "sales_reps_actual_expenses",
       "rule": "ccnl/tessile-smi:board_lodging",
       "calculation": "board_lodging",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement reimbursement of sales reps reasonable documented lodging and meals; collect variant-specific test."
+      "remediation": "2022 PDF p. 205, annex art. 6: ‘saranno rimborsate nei limiti della normalità.’ Actual documented expenses vary; no national flat lodging or meals rate."
     },
     {
       "id": "bonus_pdr_company",
       "institute": "bonus_pdr",
       "variant": "company",
       "source": {
-        "document_id": "tessile-smi-src-58c099d2",
+        "document_id": "tessile-smi-testo-coordinato-2022",
         "section": "Art. 12 C"
       },
       "discriminant": "company negotiated objectives",
       "rule": "ccnl/tessile-smi:bonus_pdr",
       "calculation": "bonus_pdr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement company-agreed award calculation with company objectives and collected test."
+      "remediation": "2022 PDF p. 16, art. 12 C: ‘obiettivi definiti nei programmi concordati’; no national award amount or results, so no national payroll calculation."
     },
     {
       "id": "bonus_pdr_company_model_part_time",
@@ -467,9 +584,9 @@
       "discriminant": "company_model_part_time",
       "rule": "ccnl/tessile-smi:bonus_pdr",
       "calculation": "bonus_pdr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement conditional company bonus part-time prorata where template adopted; collect variant-specific test."
+      "remediation": "2022 PDF p. 191, template §4: ‘l’importo del PdR sarà ridotto in proporzione al minor orario contrattuale.’ Applies only to an adopted company award."
     },
     {
       "id": "bonus_pdr_company_model_prorata",
@@ -482,9 +599,9 @@
       "discriminant": "company_model_prorata",
       "rule": "ccnl/tessile-smi:bonus_pdr",
       "calculation": "bonus_pdr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement conditional company bonus month prorata where template adopted; collect variant-specific test."
+      "remediation": "2022 PDF p. 191, template §4: ‘in proporzione ai mesi di servizio prestati (in dodicesimi).’ Optional model has no agreed amount or payment month."
     },
     {
       "id": "cash_allowance_impiegati_6_percent",
@@ -495,11 +612,13 @@
         "section": "Art. 110"
       },
       "discriminant": "impiegati_6_percent",
-      "rule": "ccnl/tessile-smi:cash_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#levels[*].fixed_allowances[CASH]",
       "calculation": "cash_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 6 percent ERN cashier allowance and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_cash_text.py::test_cash_handling_is_six_percent_of_ern"
+      ],
+      "remediation": "Art. 110: test checks level 3 in March 2026; eligibility requires normal cash responsibility, supplied by employer role."
     },
     {
       "id": "cash_handling_sales_reps_six_percent",
@@ -512,9 +631,11 @@
       "discriminant": "sales_reps_six_percent",
       "rule": "ccnl/tessile-smi:cash_handling",
       "calculation": "cash_handling",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sales reps 6% national remuneration element cash handling allowance; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_reps_text.py::test_sales_representative_cash_allowance"
+      ],
+      "remediation": "PDF p. 204, “6 per cento ... in vigore al 1° gennaio”: CASH_VP role allowance snapshots each readable January ERN."
     },
     {
       "id": "company_supplement_photogravure",
@@ -527,9 +648,11 @@
       "discriminant": "photogravure",
       "rule": "ccnl/tessile-smi:company_supplement",
       "calculation": "company_supplement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement photogravure incorporated 1979 superminimum after obtaining source; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_photogravure_text.py::test_company_supplement_from_caller"
+      ],
+      "remediation": "PDF p. 176: \"Resta confermata l’applicazione dell’Accordo 21 novembre 1979\"; caller-stated company element enters monthly pay."
     },
     {
       "id": "disciplinary_fine_two_hours",
@@ -542,9 +665,28 @@
       "discriminant": "two_hours",
       "rule": "ccnl/tessile-smi:disciplinary_fine",
       "calculation": "disciplinary_fine",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fine cap two hours ERN and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_first_rows_text.py::test_two_hours_of_ern_cap_the_fine"
+      ],
+      "remediation": "Art. 73: EUR 100 fine is capped at EUR 21.42 in March 2026; the sanction remains subject to employer due process."
+    },
+    {
+      "id": "disciplinary_suspension_three_days",
+      "institute": "disciplinary_suspension",
+      "variant": "three_days",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 73"
+      },
+      "discriminant": "three_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.absence_rules",
+      "calculation": "absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_suspension_text.py::test_three_days_of_disciplinary_suspension_are_unpaid"
+      ],
+      "remediation": "Art. 73: 3 days cost EUR 252.71 in March 2026; no engine cap rejects a caller-stated 4-day sanction."
     },
     {
       "id": "equalisation_element_company",
@@ -555,11 +697,14 @@
         "section": "Art. 12 F"
       },
       "discriminant": "no company agreement or extra pay; 2026+",
-      "rule": "ccnl/tessile-smi:equalisation_element",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.equalisation_element",
       "calculation": "equalisation_element",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 350 EGR paid in January with prior-year eligibility, proration and exclusions; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_equalisation_text.py::test_january_guarantee_has_the_signed_amount[0-350.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_equalisation_text.py::test_january_guarantee_has_the_signed_amount[150-200.00]"
+      ],
+      "remediation": "2025 EUR 300 not run end-to-end: tax sector 2025 unavailable; 2026 EUR 350 and EUR 200 after EUR 150 excess tested."
     },
     {
       "id": "expense_reimbursement_home_worker_materials",
@@ -567,14 +712,14 @@
       "variant": "home_worker_materials",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Allegato A, punto 10 - Fornitura materiale"
       },
       "discriminant": "home_worker_materials",
-      "rule": "ccnl/tessile-smi:expense_reimbursement",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#coverage.notes",
       "calculation": "expense_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement home-worker agreed ancillary supplies reimbursement; collect variant-specific test."
+      "remediation": "2022 PDF p. 202: \"facoltà di concordare, in base ai prezzi correnti, la misura del rimborso\"; employer supplies materials; exceptions locally agreed."
     },
     {
       "id": "expense_reimbursement_home_worker_two_percent",
@@ -587,9 +732,11 @@
       "discriminant": "home_worker_two_percent",
       "rule": "ccnl/tessile-smi:expense_reimbursement",
       "calculation": "expense_reimbursement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement home-worker 2% machine, premises, power and accessories reimbursement; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_home_work_text.py::test_the_tariff_percentages[expenses-2]"
+      ],
+      "remediation": "Allegato A point 5: EUR 20 of EUR 1,000; no actual equipment invoice or negotiated offsets tested."
     },
     {
       "id": "expense_reimbursement_sales_reps_car_damage",
@@ -602,9 +749,9 @@
       "discriminant": "sales_reps_car_damage",
       "rule": "ccnl/tessile-smi:expense_reimbursement",
       "calculation": "expense_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 80% approved vehicle repair up to EUR 1549.37; collect variant-specific test."
+      "remediation": "Art. 12, 2022 PDF p. 206: \"Le spese di riparazione automezzo ... saranno sostenute dalle aziende nella misura dell’80%\"; invoice/insurance claim, not wages."
     },
     {
       "id": "health_fund_ltc",
@@ -615,11 +762,14 @@
         "section": "Art. 80 LTC"
       },
       "discriminant": "ltc",
-      "rule": "ccnl/tessile-smi:health_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 2 LTC monthly employer contribution and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_health_funds_text.py::test_ordinary_month_pays_both_employer_shares",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_health_funds_text.py::test_fund_share_is_not_reduced_for_half_time"
+      ],
+      "remediation": "Art. 80 LTC pays EUR 2 per month; fixed-term nine-month boundary and employer alternative coverage are not tested."
     },
     {
       "id": "health_fund_sanimoda_2026",
@@ -630,11 +780,15 @@
         "section": "Art. 80"
       },
       "discriminant": "sanimoda_2026",
-      "rule": "ccnl/tessile-smi:health_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Sanimoda EUR 18 for 12 months and fixed-term 9-month eligibility and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_health_funds_text.py::test_ordinary_month_pays_both_employer_shares",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_health_funds_text.py::test_health_increase_starts_on_january_first_2026",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_health_funds_text.py::test_fund_share_is_not_reduced_for_half_time"
+      ],
+      "remediation": "Art. 80 pays EUR 18 from January 2026 after EUR 15; probation, fixed terms under nine months and alternate cover are not tested."
     },
     {
       "id": "late_payment_interest",
@@ -647,9 +801,9 @@
       "discriminant": "interest",
       "rule": "ccnl/tessile-smi:late_payment",
       "calculation": "late_payment",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement late pay statutory reference rate + 2/5 percent and collect a variant-specific test."
+      "remediation": "Art. 47, PDF p. 68: \"Se l’azienda ritarderà oltre tali 10 giorni, decorreranno, a favore dei lavoratori, gli interessi\"; after-run breach, not wage due."
     },
     {
       "id": "leave_bereavement",
@@ -660,11 +814,13 @@
         "section": "Art. 55"
       },
       "discriminant": "bereavement",
-      "rule": "ccnl/tessile-smi:leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.absence_rules",
       "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 3 paid bereavement days and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_art55_paid_permits_text.py::test_three_days_of_bereavement_keep_the_month_whole"
+      ],
+      "remediation": "Art. 55 grants at most 3 paid days per year; the test does not enforce the annual cap or verify family relationship and documentation."
     },
     {
       "id": "leave_domestic_violence_extra_month",
@@ -675,11 +831,13 @@
         "section": "Art. 55"
       },
       "discriminant": "domestic_violence_extra_month",
-      "rule": "ccnl/tessile-smi:leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.insured_absence.gender_violence",
       "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement one paid employer-funded month after INPS period and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_violence_text.py::test_the_employer_pays_the_extra_calendar_month"
+      ],
+      "remediation": "Art. 55 adds one employer-paid calendar month after 90 INPS days; the test covers five days, not the last day of the added month."
     },
     {
       "id": "leave_marrow_donor",
@@ -692,9 +850,11 @@
       "discriminant": "marrow_donor",
       "rule": "ccnl/tessile-smi:leave",
       "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid marrow donation testing leave and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_moda_leave_telework_text.py::test_marrow_donor_testing_leave"
+      ],
+      "remediation": "2022 Art. 55 p. 74: paid permits for the necessary marrow donor eligibility tests preserve the regular monthly pay."
     },
     {
       "id": "marriage_leave_all",
@@ -705,11 +865,14 @@
         "section": "Art. 60"
       },
       "discriminant": "all",
-      "rule": "ccnl/tessile-smi:marriage_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.insured_absence.marriage_leave",
       "calculation": "marriage_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 15 consecutive paid days, INPS offset for operai/intermedi and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_marriage_text.py::test_fifteen_paid_days_for_an_impiegato",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_marriage_text.py::test_an_operaio_has_the_seven_day_inps_offset"
+      ],
+      "remediation": "Art. 60 limits leave to 15 consecutive days outside probation; scenarios do not exercise day 16, eligibility or intermedi."
     },
     {
       "id": "maternity_impiegati_100_net",
@@ -741,7 +904,7 @@
       "calculation": "maternity",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement pre-July 1995 impiegati sixth month 27 percent and collect a variant-specific test."
+      "remediation": "EUR 500.36 in month 6 at level 3 (27% of EUR 1,853.17): in force on 1 July 1995, category and extra employer payment need cohort maternity rule."
     },
     {
       "id": "maternity_intermedi_cohort_1995_27",
@@ -756,7 +919,7 @@
       "calculation": "maternity",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement pre-July 1995 cohort sixth month 27% and collect a variant-specific test."
+      "remediation": "EUR 500.36 in month 6 at level 3 (27% of EUR 1,853.17): in force on 1 July 1995, category and extra employer payment need cohort maternity rule."
     },
     {
       "id": "maternity_operai_100_net",
@@ -786,9 +949,12 @@
       "discriminant": "home_worker",
       "rule": "ccnl/tessile-smi:night_work",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement home-worker night premiums when delivery schedule requires 22–6 work; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_home_tariff_text.py::test_home_worker_tariff_and_indispensable_premiums[night-22-to-6]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_home_tariff_text.py::test_home_worker_tariff_and_indispensable_premiums[night-holiday]"
+      ],
+      "remediation": "Allegato A point 7 p. 201, Art. 39: indispensable night hours earn 44%, and hours both at night and on a holiday earn 54%, as a separate home_work_night_holiday item. The 22% indirect, 7.4% TFR, 0.5% incapacity and 2% expenses apply to tariff plus premium."
     },
     {
       "id": "night_work_ordinary_44",
@@ -833,11 +999,13 @@
         "section": "Art. 39"
       },
       "discriminant": "six_by_six_38",
-      "rule": "ccnl/tessile-smi:night_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 38 percent six by six and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_night_shift_text.py::test_rotating_six_by_six_night_has_its_own_rate"
+      ],
+      "remediation": "Art. 39 pays EUR 24.42 on six night shift hours at level 3; scenario does not test the 6x6 schedule or permanent-night 45.5%."
     },
     {
       "id": "overtime_half_hour_turnist",
@@ -850,9 +1018,14 @@
       "discriminant": "half_hour_turnist",
       "rule": "ccnl/tessile-smi:overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement half-hour turnist bands 40/61/67/72 and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_turnist_overtime_text.py::test_a_continuous_half_hour_after_a_shift[day-40]",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_turnist_overtime_text.py::test_a_continuous_half_hour_after_a_shift[night-61]",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_turnist_overtime_text.py::test_a_continuous_half_hour_after_a_shift[holiday-67]",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_turnist_overtime_text.py::test_a_continuous_half_hour_after_a_shift[night-holiday-72]"
+      ],
+      "remediation": "Art. 36 p. 56: caller must certify continuous half-hour squad extension; tests do not enforce adjacency or the yearly 250-hour ceiling."
     },
     {
       "id": "overtime_machine_cleaning",
@@ -863,11 +1036,13 @@
         "section": "Art. 87"
       },
       "discriminant": "machine_cleaning",
-      "rule": "ccnl/tessile-smi:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime for after-hours machine cleaning and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_machine_cleaning_text.py::test_machine_cleaning_after_ordinary_hours_is_overtime"
+      ],
+      "remediation": "Art. 87 PDF p. 92: test covers one cleaning hour beyond the shift, not cleaning inside the ordinary shift."
     },
     {
       "id": "overtime_night_holiday",
@@ -880,9 +1055,11 @@
       "discriminant": "night_holiday",
       "rule": "ccnl/tessile-smi:overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 56/61/66 percent holiday/night bands and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_premiums_text.py::test_the_premium_has_its_own_tier[overtime-night-holiday-66]"
+      ],
+      "remediation": "Art. 36: this covers 2 night-holiday overtime hours at 66%; turnist 72% for a continuous half hour remains untested."
     },
     {
       "id": "overtime_six_by_six_37_to_40",
@@ -893,11 +1070,16 @@
         "section": "Art. 36 chiarimento"
       },
       "discriminant": "six_by_six_37_to_40",
-      "rule": "ccnl/tessile-smi:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.role_overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement supplemental not overtime 37-40h and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_six_by_six_extra_text.py::test_the_six_day_shift_has_ordinary_supplementary_hours[supplementary]",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_six_by_six_extra_text.py::test_the_six_day_shift_has_ordinary_supplementary_hours[first-overtime]",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_six_by_six_extra_text.py::test_the_six_day_shift_has_ordinary_supplementary_hours[later-overtime]",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_six_by_six_extra_text.py::test_the_six_day_shift_has_ordinary_supplementary_hours[other-schedule]"
+      ],
+      "remediation": "Art. 36: the 2022 rule has no end date; tests cover 36-46 weekly hours, not the annual overtime ceiling."
     },
     {
       "id": "overtime_sunday_rest_on_another_day",
@@ -914,7 +1096,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[tessile-smi]"
       ],
-      "remediation": "Recheck 61% and 66%, the rates of the festive overtime. The half hour of the workers in teams (67%, 72%) and the 38% of the workers of discontinuous work are not modelled."
+      "remediation": "Art. 36: test excludes team half-hours at 67%/72% and the discontinuous-worker Sunday rate of 38%; recheck the 61%/66% festive overtime."
     },
     {
       "id": "overtime_teleworker_unmeasured_zero",
@@ -927,9 +1109,11 @@
       "discriminant": "teleworker_unmeasured_zero",
       "rule": "ccnl/tessile-smi:overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement teleworker unmeasured hours excluded from premiums and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_moda_leave_telework_text.py::test_unmeasured_teleworker_overtime"
+      ],
+      "remediation": "2022 Art. 42(6) p. 64: unmeasured telework excludes overtime pay, including its hourly quota."
     },
     {
       "id": "overtime_time_bank",
@@ -940,11 +1124,30 @@
         "section": "Art. 37"
       },
       "discriminant": "time_bank",
-      "rule": "ccnl/tessile-smi:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules.banked_overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime premiums and compensatory leave bank and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_bank_text.py::test_two_tiers_keep_their_own_premium_when_banked"
+      ],
+      "remediation": "Art. 37 p. 57: six banked hours and 35%/45% premiums checked; election, 32-hour annual cap and maintenance exclusion need verification."
+    },
+    {
+      "id": "overtime_time_bank_settlement",
+      "institute": "overtime",
+      "variant": "time_bank_settlement",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 37"
+      },
+      "discriminant": "time_bank_settlement",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules.banked_overtime",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_bank_settlement_text.py::test_two_unrested_hours_are_paid_in_the_following_december"
+      ],
+      "remediation": "Art. 37 p. 57: two 2026 hours pay EUR 21.96 in December 2027, not November; test does not check worker-requested early rest."
     },
     {
       "id": "overtime_weekday_tiers",
@@ -977,7 +1180,7 @@
       "calculation": "paid_suspension",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement salary protection during non-CIG employer-ordered suspension; collect variant-specific test."
+      "remediation": "Capitolo VIII p. 171: up to EUR 1853.17 monthly at level 3; no employer-ordered non-CIG paid suspension event retaining full salary."
     },
     {
       "id": "paid_suspension_silk_finishing_superspecialists",
@@ -992,22 +1195,43 @@
       "calculation": "paid_suspension",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement silk finishing specialised pay protection during suspension; collect variant-specific test."
+      "remediation": "EUR 1,853.17 per full month at level 3: no employer-directed work-stop event retaining normal pay outside CIG."
+    },
+    {
+      "id": "paid_training_company_150_hours",
+      "institute": "paid_training",
+      "variant": "company_150_hours",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 65"
+      },
+      "discriminant": "company_150_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.study_permits",
+      "calculation": "absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_training_text.py::test_training_last_hour_is_paid_but_the_next_is_refused",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_training_text.py::test_an_hour_without_a_training_permit_is_unpaid"
+      ],
+      "remediation": "Art. 65: 150 individual hours are checked; the separate 6-hour-per-employee company pool and simultaneous 2% limit remain caller-verified."
     },
     {
       "id": "parental_leave_hourly_divisors",
       "institute": "parental_leave",
       "variant": "hourly_divisors",
       "source": {
-        "document_id": "tessile-smi-src-58c099d2",
+        "document_id": "tessile-smi-testo-coordinato-2022",
         "section": "Art. 56"
       },
       "discriminant": "hourly_divisors",
-      "rule": "ccnl/tessile-smi:parental_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.parental_hourly",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 173/156 hourly divisors and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_parental_text.py::test_parental_leave_hour_uses_its_contractual_divisor[forty-hour-week]",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_parental_text.py::test_parental_leave_hour_uses_its_contractual_divisor[six-by-six]"
+      ],
+      "remediation": "Art. 56: tests cover 8/12 hourly leave hours at 173/156; the 6, 7 and 10 month equivalences and TFR-only accrual remain open."
     },
     {
       "id": "parental_leave_tfr_only_accrual",
@@ -1020,9 +1244,11 @@
       "discriminant": "tfr_only_accrual",
       "rule": "ccnl/tessile-smi:parental_leave",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement parental absence accrues TFR but no other contract accrual and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_moda_leave_telework_text.py::test_parental_absence_keeps_tfr_alone"
+      ],
+      "remediation": "2022 Art. 56 p. 75: parental absence leaves only TFR accruing; named absence suspends indirect accrual."
     },
     {
       "id": "part_time_elastic_extra_24",
@@ -1035,9 +1261,11 @@
       "discriminant": "elastic_extra_24",
       "rule": "ccnl/tessile-smi:part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 24 percent increased hours and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_part_time_text.py::test_four_hours_of_a_part_time[elastic-increase-24]"
+      ],
+      "remediation": "Four hours tested in March 2026; no test covers the 40-hour weekly ceiling or elastic 50% increase limit."
     },
     {
       "id": "part_time_elastic_schedule_15",
@@ -1050,9 +1278,11 @@
       "discriminant": "elastic_schedule_15",
       "rule": "ccnl/tessile-smi:part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 15 percent scheduling change and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_part_time_text.py::test_four_hours_of_a_part_time[elastic-placement-15]"
+      ],
+      "remediation": "Four hours tested in March 2026; no test covers the 40-hour weekly ceiling or elastic 50% increase limit."
     },
     {
       "id": "part_time_supplementary_24",
@@ -1065,9 +1295,11 @@
       "discriminant": "supplementary_24",
       "rule": "ccnl/tessile-smi:part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 24 percent supplementary hours and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_part_time_text.py::test_four_hours_of_a_part_time[supplementary-24]"
+      ],
+      "remediation": "Four hours tested in March 2026; no test covers the 40-hour weekly ceiling or elastic 50% increase limit."
     },
     {
       "id": "pension_fund_premorienza",
@@ -1113,11 +1345,13 @@
         "section": "Art. 88"
       },
       "discriminant": "final_settlement",
-      "rule": "ccnl/tessile-smi:piecework",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pieceworker ending mid-batch payment and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_piecework_text.py::test_the_unfinished_batch_is_paid_at_departure"
+      ],
+      "remediation": "Art. 88 k: EUR 30 accrued paid; advance on a batch still open after departure not tested."
     },
     {
       "id": "piecework_home_worker_22_percent",
@@ -1130,9 +1364,11 @@
       "discriminant": "home_worker_22_percent",
       "rule": "ccnl/tessile-smi:piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement home-worker 22% vacation, holiday, Christmas premium; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_home_work_text.py::test_the_tariff_percentages[indirect-22]"
+      ],
+      "remediation": "Allegato A point 5: EUR 220 of EUR 1,000; local tariff formation and the separate incapacity allowance remain untested."
     },
     {
       "id": "piecework_home_worker_expense_divisor_480",
@@ -1145,9 +1381,11 @@
       "discriminant": "home_worker_expense_divisor_480",
       "rule": "ccnl/tessile-smi:piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement home-worker ancillary allowance minute rate divisor 480; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_home_tariff_text.py::test_home_worker_tariff_and_indispensable_premiums[expense-divisor-480]"
+      ],
+      "remediation": "Allegato A p. 199: daily ancillary allowance translated to minutes with divisor 480, on caller-attested amount and measured minutes."
     },
     {
       "id": "piecework_home_worker_minute_rate",
@@ -1160,9 +1398,11 @@
       "discriminant": "home_worker_minute_rate",
       "rule": "ccnl/tessile-smi:piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement home worker piecework minute-rate based on internal employee hourly remuneration; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_home_tariff_text.py::test_home_worker_tariff_and_indispensable_premiums[minute-rate]"
+      ],
+      "remediation": "Allegato A pp. 199-200: inside-worker hourly wage divided by 60, increased by the attested piecework share and multiplied by measured minutes."
     },
     {
       "id": "piecework_lost_earnings",
@@ -1173,11 +1413,13 @@
         "section": "Art. 88"
       },
       "discriminant": "lost_earnings",
-      "rule": "ccnl/tessile-smi:piecework",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement piece rate adjustment against prior four month earnings and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_piecework_text.py::test_a_settled_tariff_loses_no_prior_earnings"
+      ],
+      "remediation": "Art. 88 g: test does not check the 15-day threshold or prior four-month average calculation."
     },
     {
       "id": "piecework_minimum_4_13",
@@ -1188,11 +1430,13 @@
         "section": "Art. 88"
       },
       "discriminant": "minimum_4_13",
-      "rule": "ccnl/tessile-smi:piecework",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 4.13 percent minimum piecework or chain work and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_piecework_text.py::test_the_minimum_of_piecework_and_paced_chain_work[173-76.54]"
+      ],
+      "remediation": "Art. 88 a-c: 40-hour scaled floor and sectors beyond level 3 need tests."
     },
     {
       "id": "piecework_shift_break",
@@ -1205,9 +1449,12 @@
       "discriminant": "shift_break",
       "rule": "ccnl/tessile-smi:piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement piecework share for half-hour shift break and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_shift_break_text.py::test_a_pieceworker_keeps_half_an_hour_of_realized_profit[1-0.75]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_shift_break_text.py::test_a_pieceworker_keeps_half_an_hour_of_realized_profit[2-1.50]"
+      ],
+      "remediation": "Art. 38 p. 58: caller supplies the number of breaks and realized hourly profit; tests do not check the six-hour eligibility threshold."
     },
     {
       "id": "production_bonus_photogravure_legacy",
@@ -1220,9 +1467,11 @@
       "discriminant": "photogravure_legacy",
       "rule": "ccnl/tessile-smi:production_bonus",
       "calculation": "production_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement photogravure incumbent award; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_photogravure_text.py::test_legacy_production_award_from_caller"
+      ],
+      "remediation": "PDF p. 176: \"congelato in cifra fissa nel valore individuale\" at 30 June 2004; caller-stated retained award enters monthly pay."
     },
     {
       "id": "production_bonus_photogravure_new_hire",
@@ -1237,7 +1486,7 @@
       "calculation": "production_bonus",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement photogravure level award and tenure progression; collect variant-specific test."
+      "remediation": "EUR 71.99/month at level 2 (100%): national award progression by hire tenure is not computed; printed months 19-24 unspecified."
     },
     {
       "id": "production_bonus_silk_finishing_legacy",
@@ -1250,9 +1499,11 @@
       "discriminant": "silk_finishing_legacy",
       "rule": "ccnl/tessile-smi:production_bonus",
       "calculation": "production_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement frozen silk finishing incumbent award; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_finishing_text.py::test_incumbent_frozen_finishing_award"
+      ],
+      "remediation": "P. 173: the 31 March 2000 company-frozen award is a caller-provided individual monthly element."
     },
     {
       "id": "production_bonus_silk_finishing_new_hire",
@@ -1265,9 +1516,11 @@
       "discriminant": "silk_finishing_new_hire",
       "rule": "ccnl/tessile-smi:production_bonus",
       "calculation": "production_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement silk finishing level award and tenure 0/20/40/60/80/100%; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_finishing_text.py::test_finishing_award_tenure[hired1-12.98]"
+      ],
+      "remediation": "Pp. 173-174: annual level awards pay monthly by completed tenure, or in full from hire for previous recipients."
     },
     {
       "id": "production_bonus_silk_legacy",
@@ -1280,9 +1533,11 @@
       "discriminant": "silk_legacy",
       "rule": "ccnl/tessile-smi:production_bonus",
       "calculation": "production_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement frozen silk incumbent award; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_silk_rows_text.py::test_frozen_company_silk_award_is_an_individual_element"
+      ],
+      "remediation": "pp. 173-175: \"congelato in cifra nel valore aziendalmente corrisposto\" on 31 March 2000; caller supplies frozen individual amount."
     },
     {
       "id": "production_bonus_silk_new_hire",
@@ -1295,9 +1550,11 @@
       "discriminant": "silk_new_hire",
       "rule": "ccnl/tessile-smi:production_bonus",
       "calculation": "production_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement silk annual level award and tenure progression; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_silk_rows_text.py::test_new_silk_hire_annual_award_progresses_by_service[hired1-expected1]"
+      ],
+      "remediation": "pp. 174-175: \"Primi dodici mesi Nessun importo\" then 20%, 40%, 60%, 80%, 100%; annual level award divided into monthly instalments."
     },
     {
       "id": "sales_commission_sales_reps_closed_deals",
@@ -1310,9 +1567,11 @@
       "discriminant": "sales_reps_closed_deals",
       "rule": "ccnl/tessile-smi:sales_commission",
       "calculation": "sales_commission",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement commission accrual on completed deals including indirect/late deals; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_reps_text.py::test_successful_indirect_and_late_deals"
+      ],
+      "remediation": "PDF p. 206, “affari andati a buon fine ... affari indiretti”: caller reports successful deal commissions in the liquidation month, including indirect and late deals."
     },
     {
       "id": "scholarship_children_company_amount",
@@ -1325,9 +1584,9 @@
       "discriminant": "children_company_amount",
       "rule": "ccnl/tessile-smi:scholarship",
       "calculation": "scholarship",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement company-agreed scholarship for textile course children and collect a variant-specific test."
+      "remediation": "2022 PDF p. 83, art. 67: ‘La misura della borsa di studio verrà stabilita dall’azienda, sentita la RSU.’ No national amount or payment date."
     },
     {
       "id": "seniority_increments_apprentice",
@@ -1340,9 +1599,11 @@
       "discriminant": "apprentice",
       "rule": "ccnl/tessile-smi:seniority_increments",
       "calculation": "seniority_increments",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement apprentice seniority at actual level and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_seniority_text.py::test_apprenticeship_counts_towards_the_first_biennial_step"
+      ],
+      "remediation": "Art. 31 B tests a level 3 destination at month 24 (EUR 7.23); the levels 4-8 and prior employer service are not tested."
     },
     {
       "id": "seniority_increments_four_biennial",
@@ -1355,9 +1616,15 @@
       "discriminant": "four_biennial",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.seniority_increments",
       "calculation": "seniority_increments",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle matches 4 biennial increments 6.71-12.91; no specific collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_first_rows_text.py::test_four_biennial_steps_start_after_the_anniversary[before]",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_first_rows_text.py::test_four_biennial_steps_start_after_the_anniversary[first]",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_first_rows_text.py::test_four_biennial_steps_start_after_the_anniversary[second]",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_first_rows_text.py::test_four_biennial_steps_start_after_the_anniversary[fourth]",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_first_rows_text.py::test_four_biennial_steps_start_after_the_anniversary[capped]"
+      ],
+      "remediation": "Art. 46: tested level 3 at 23, 24, 48, 96 and 120 months; other levels EUR 6.71-12.91 not tested."
     },
     {
       "id": "seniority_pre_1979_clerical_intermediate",
@@ -1368,11 +1635,13 @@
         "section": "Allegati F–L"
       },
       "discriminant": "pre_1979_clerical_intermediate",
-      "rule": "ccnl/tessile-smi:seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.seniority_increments",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement preserved historic 1979 increments for incumbents; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_open_rows_text.py::test_preserved_historical_amount"
+      ],
+      "remediation": "2022 p. 215: \"conserveranno in cifra\"; the payroll record supplies the historic monthly sum, retained as earned increments without repricing."
     },
     {
       "id": "seniority_sales_reps_first_category",
@@ -1380,14 +1649,16 @@
       "variant": "sales_reps_first_category",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Annex B, art. 4"
       },
       "discriminant": "sales_reps_first_category",
       "rule": "ccnl/tessile-smi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sales reps 4 biennial increments EUR 9.81 for first category; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_annex_g5_text.py::test_sales_biennial_increments[VP1-29.43]"
+      ],
+      "remediation": "2022 p. 204: four biennial first-category increments of EUR 9.81, first paid from the following month."
     },
     {
       "id": "seniority_sales_reps_second_category",
@@ -1395,14 +1666,16 @@
       "variant": "sales_reps_second_category",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Annex B, art. 4"
       },
       "discriminant": "sales_reps_second_category",
       "rule": "ccnl/tessile-smi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sales reps 4 biennial increments EUR 8.26 for second category; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_annex_g5_text.py::test_sales_biennial_increments[VP2-24.78]"
+      ],
+      "remediation": "2022 p. 204: four biennial second-category increments of EUR 8.26, first paid from the following month."
     },
     {
       "id": "shift_work_planned_absence_premium",
@@ -1417,7 +1690,7 @@
       "calculation": "shift_work",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement shift and night planned paid absences and collect a variant-specific test."
+      "remediation": "2022 p. 66: EUR 38.89 for eight scheduled night hours at level 3; no absence-linked schedule of shifts or night premiums."
     },
     {
       "id": "shift_work_premium_1_38",
@@ -1430,9 +1703,11 @@
       "discriminant": "premium_1_38",
       "rule": "ccnl/tessile-smi:shift_work",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 1.38 percent shift premium and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_premiums_text.py::test_the_premium_has_its_own_tier[ordinary-shift-1-point-38]"
+      ],
+      "remediation": "Art. 38: covers 8 ordinary day-shift hours at 1.38%; reductions of the 2- and 3-shift schedules remain untested."
     },
     {
       "id": "shift_work_staggered_1_64",
@@ -1443,11 +1718,14 @@
         "section": "Art. 85"
       },
       "discriminant": "staggered_1_64",
-      "rule": "ccnl/tessile-smi:shift_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.supplement_bands",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 1.64 percent staggered shifts and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_staggered_text.py::test_staggered_shift_does_not_change_the_squad_rate[staggered]",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_staggered_text.py::test_staggered_shift_does_not_change_the_squad_rate[ordinary-squad]"
+      ],
+      "remediation": "Tests cover 8 hours at 1.64% versus 1.38%; the signed text does not state when a surviving staggered arrangement ends."
     },
     {
       "id": "sickness_apprentice",
@@ -1460,9 +1738,11 @@
       "discriminant": "apprentice",
       "rule": "ccnl/tessile-smi:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement apprentice sickness integration and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_apprentice_sickness_text.py::test_first_apprentice_illness_gets_the_workers_employer_waiting_pay"
+      ],
+      "remediation": "Art. 62 D: the three waiting days pay EUR 128.30 at level 3 year-one; later INPS days and employer expense parity remain untested."
     },
     {
       "id": "sickness_cassa_integrazione",
@@ -1475,9 +1755,14 @@
       "discriminant": "cassa_integrazione",
       "rule": "ccnl/tessile-smi:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CIG/sickness interaction and net cap and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cig_sickness_text.py::test_sick_pay_cannot_exceed_wage_guarantee[operaio-suspended]",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cig_sickness_text.py::test_sick_pay_cannot_exceed_wage_guarantee[impiegato-suspended]",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cig_sickness_text.py::test_sick_pay_cannot_exceed_wage_guarantee[operaio-reduced]",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cig_sickness_text.py::test_sick_pay_cannot_exceed_wage_guarantee[impiegato-reduced]"
+      ],
+      "remediation": "Art. 62 D: zero CIG net gives EUR 0 employer top-up; reduced hours at EUR 100 net give EUR 110.49 gross, but split-hour cases remain untested."
     },
     {
       "id": "sickness_clerk_cig_full_suspension",
@@ -1490,9 +1775,11 @@
       "discriminant": "clerk_cig_full_suspension",
       "rule": "ccnl/tessile-smi:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement clerical and intermediate CIG full suspension sickness treatment; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cig_sickness_text.py::test_sick_pay_cannot_exceed_wage_guarantee[impiegato-suspended]"
+      ],
+      "remediation": "Art. 62 D: zero CIG net gives EUR 0 employer top-up; reduced hours at EUR 100 net give EUR 110.49 gross, but split-hour cases remain untested."
     },
     {
       "id": "sickness_clerk_cig_reduced_hours",
@@ -1505,9 +1792,11 @@
       "discriminant": "clerk_cig_reduced_hours",
       "rule": "ccnl/tessile-smi:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement clerical and intermediate CIG partial reduced-hours illness top-up; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::test_sickness_clerk_cig_reduced_hours"
+      ],
+      "remediation": "Allegato G p. 217: “nei limiti della copertura della CIG” for reduced-hours clerks and intermedi, with the supplied net CIG ceiling."
     },
     {
       "id": "sickness_comporto_13_month",
@@ -1542,7 +1831,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_the_comporto_over_909_days_and_with_a_disability"
       ],
-      "remediation": "The 15 months (456 days) apply to a disability certified under L. 68/1999 (disabled_comporto_days); the sentence on serious degenerative illnesses is struck out in the signed copy. Art. 62 (renewal of 11 November 2024, from 1 January 2025). Recheck at the next renewal."
+      "remediation": "Art. 62, renewal p. 18: 456 days for certified disability under L. 68/1999, not for the struck-out degenerative-illness clause; recheck after renewal."
     },
     {
       "id": "sickness_cotton_finishing_printers",
@@ -1553,11 +1842,13 @@
         "section": "Capitolo VIII"
       },
       "discriminant": "cotton_finishing_printers",
-      "rule": "ccnl/tessile-smi:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.sickness_rules_by_role",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement cotton finishing printer first-three-days sickness at 2/3; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_waiting_pay[cotton_finishing_printer]"
+      ],
+      "remediation": "Capitolo VIII, p. 171-172: FINIMENTO COTONIERO - Stampatori a macchina receives two thirds for the first three sick days; role-selected waiting pay."
     },
     {
       "id": "sickness_cotton_machine_printers",
@@ -1568,11 +1859,13 @@
         "section": "Capitolo VIII"
       },
       "discriminant": "cotton_machine_printers",
-      "rule": "ccnl/tessile-smi:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.sickness_rules_by_role",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement cotton printer sickness 2/3 first 3 days; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_waiting_pay[cotton_machine_printer]"
+      ],
+      "remediation": "Capitolo VIII, p. 171: Stampatori a macchina receives two thirds for the first three sick days; role-selected waiting pay."
     },
     {
       "id": "sickness_cotton_spinning_assistants",
@@ -1583,11 +1876,13 @@
         "section": "Capitolo VIII"
       },
       "discriminant": "cotton_spinning_assistants",
-      "rule": "ccnl/tessile-smi:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.sickness_rules_by_role",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement spinning assistant sickness 2/3 first 3 days; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_waiting_pay[cotton_spinning_assistant]"
+      ],
+      "remediation": "Capitolo VIII, p. 171: Coadiutori di assistenti di filatura receives two thirds for the first three sick days; role-selected waiting pay."
     },
     {
       "id": "sickness_fixed_term_comporto",
@@ -1600,9 +1895,11 @@
       "discriminant": "fixed-term employment",
       "rule": "ccnl/tessile-smi:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fixed-term one-third duration comporto, minimum 30 days and pay cutoff; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::test_sickness_fixed_term_comporto"
+      ],
+      "remediation": "Art. 29 p. 43: “un terzo della durata del contratto a termine con un minimo di 30 giorni”; employer sick pay ends at comporto."
     },
     {
       "id": "sickness_home_worker_half_percent",
@@ -1615,9 +1912,11 @@
       "discriminant": "home_worker_half_percent",
       "rule": "ccnl/tessile-smi:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement home-worker 0.50% incapacity indemnity; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_incapacity_text.py::test_a_home_worker_receives_the_flat_incapacity_share"
+      ],
+      "remediation": "Annex A point 5(a): test pays EUR 5 on EUR 1,000 in 2026; no month before the 1 January 1996 commencement is exercised."
     },
     {
       "id": "sickness_hospitalised_worker_cig",
@@ -1630,9 +1929,11 @@
       "discriminant": "hospitalised_worker_cig",
       "rule": "ccnl/tessile-smi:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement hospitalised worker CIG top-up when INPS sickness benefit reduced to two fifths; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::test_sickness_hospitalised_worker_cig"
+      ],
+      "remediation": "Allegato G p. 218: “riduzione dell’indennità di malattia INPS ai 2/5”, employer pays difference up to CIG coverage."
     },
     {
       "id": "sickness_impiegati_intermedi",
@@ -1650,7 +1951,7 @@
         "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_impiegati_four_months_of_each_illness[day-122]",
         "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_impiegati_four_months_of_each_illness[day-123]"
       ],
-      "remediation": "Impiegati and quadri by category; an intermedio has no category of its own and takes these rules only when stated impiegato. Art. 62 (renewal of 11 November 2024, from 1 January 2025). Recheck at the next renewal."
+      "remediation": "Art. 62, renewal pp. 18-20: no separate intermedio category is modelled; test covers impiegati/quadri, not an intermedio independently."
     },
     {
       "id": "sickness_operai_long",
@@ -1690,7 +1991,7 @@
         "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_the_carenza_of_short_events_by_rank[fourth]",
         "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_an_illness_of_more_than_five_days_pays_the_carenza_in_full"
       ],
-      "remediation": "The rank counts the earlier events the caller states not exempt (SicknessEpisode.short_absence_exempt False); an unstated one keeps the higher rate with an issue, as Commercio art. 187. Art. 62 (renewal of 11 November 2024, from 1 January 2025). Recheck at the next renewal."
+      "remediation": "Art. 62, renewal p. 18: caller must state prior non-exempt events; an unstated exempt status raises an issue. Recheck the event rank after renewal."
     },
     {
       "id": "sickness_part_time_vertical_comporto",
@@ -1705,7 +2006,24 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement proportional part-time vertical sickness protection and collect a variant-specific test."
+      "remediation": "€~1,899.25/month at level 3: the engine lacks proportional scaling of both 394-day comporto and 909-day window by vertical hours."
+    },
+    {
+      "id": "sickness_probation_no_contractual_pay",
+      "institute": "sickness",
+      "variant": "probation_no_contractual_pay",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 62 D"
+      },
+      "discriminant": "probation",
+      "rule": "ccnl/tessile-smi:sickness",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_apprentice_sickness_text.py::test_sickness_in_probation_has_no_employer_waiting_pay"
+      ],
+      "remediation": "Art. 62 D, renewal p. 20: EUR 0 contractual sickness pay in probation; test covers three waiting days, not later INPS indemnified days."
     },
     {
       "id": "sickness_retail_comporto_6_months",
@@ -1718,9 +2036,11 @@
       "discriminant": "retail_comporto_6_months",
       "rule": "ccnl/tessile-smi:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement retail sickness 6 months per 18 months for <=5 years service; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::test_sickness_retail_comporto_6_months"
+      ],
+      "remediation": "Protocollo 5 pp. 183-184: “fino a 5 anni ... 6 mesi nell’arco di 18 mesi” for retail distribution workers."
     },
     {
       "id": "sickness_rolling_comporto",
@@ -1750,9 +2070,12 @@
       "discriminant": "silk_finishing_superspecialists",
       "rule": "ccnl/tessile-smi:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement silk finishing specialised sickness 100% net for 180 days; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_silk_specialist_text.py::test_specialist_sickness_waiting_days",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_silk_specialist_text.py::test_specialist_sickness_ends_after_day_180"
+      ],
+      "remediation": "Chapter VIII p. 172: \"dal 1° al 180° giorno\" net 100% of normal pay, insurer indemnity deducted for the stated silk specialist role."
     },
     {
       "id": "sickness_unattended_medical_check",
@@ -1767,7 +2090,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement loss of employer sickness pay when absent from check and collect a variant-specific test."
+      "remediation": "p. 78: loss of employer sickness pay from failed check through absence end; EUR 1,853.17/month at L3; missing missed-check date and sickness suppression."
     },
     {
       "id": "sickness_worker_cig_full_suspension",
@@ -1780,9 +2103,11 @@
       "discriminant": "worker_cig_full_suspension",
       "rule": "ccnl/tessile-smi:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement no sickness supplement for workers fully suspended on CIG; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cig_sickness_text.py::test_sick_pay_cannot_exceed_wage_guarantee[operaio-suspended]"
+      ],
+      "remediation": "Art. 62 D: zero CIG net gives EUR 0 employer top-up; reduced hours at EUR 100 net give EUR 110.49 gross, but split-hour cases remain untested."
     },
     {
       "id": "sickness_worker_cig_reduced_hours",
@@ -1797,7 +2122,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker CIG reduced-hours sickness integration on working hours; collect variant-specific test."
+      "remediation": "pp. 216-217: sickness integrated on planned work hours, CIG cap on reduced hours; EUR 1,853.17/month at L3; missing hourly CIG allocation and cap."
     },
     {
       "id": "special_allowance_utilitari_volanti_10_22",
@@ -1808,11 +2133,14 @@
         "section": "Capitolo VII Abbigliamento L3/L2"
       },
       "discriminant": "utilitari_volanti_10_22",
-      "rule": "ccnl/tessile-smi:special_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#levels[*].fixed_allowances[SMI_ABBIGLIAMENTO_UTILITARI]",
       "calculation": "special_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 10.22 percent utility/roving worker allowance and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_utilitari_text.py::test_only_the_clothing_special_duties_get_ten_point_twenty_two[clothing-utility]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_utilitari_text.py::test_only_the_clothing_special_duties_get_ten_point_twenty_two[no-special-duties]"
+      ],
+      "remediation": "Art. VII clothing L2/L3: level 3 earns EUR 189.39 in March 2026; qualification from the employer remains caller-stated."
     },
     {
       "id": "study_leave_sales_reps_university",
@@ -1820,14 +2148,14 @@
       "variant": "sales_reps_university",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Annex B, art. 7"
       },
       "discriminant": "sales_reps_university",
       "rule": "ccnl/tessile-smi:study_leave",
       "calculation": "study_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement sales reps one paid university exam day, four for degree exams; collect variant-specific test."
+      "remediation": "Up to EUR 398.97/month for four VP1 exam days (EUR 2,156.91 x 32/173); no exam-specific paid leave or one/four-day entitlement."
     },
     {
       "id": "sunday_holiday_day_38",
@@ -1840,9 +2168,28 @@
       "discriminant": "day_38",
       "rule": "ccnl/tessile-smi:sunday_holiday",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 38 percent Sunday/holiday daytime and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_premiums_text.py::test_the_premium_has_its_own_tier[ordinary-sunday-38]"
+      ],
+      "remediation": "Art. 39: covers 2 ordinary Sunday hours at 38% with another rest day; working a weekday holiday is not tested here."
+    },
+    {
+      "id": "sunday_holiday_discontinuous_no_lodging_38",
+      "institute": "sunday_holiday",
+      "variant": "discontinuous_no_lodging_38",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 84"
+      },
+      "discriminant": "discontinuous_no_lodging_38",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_discontinuous_sunday_text.py::test_a_discontinuous_worker_without_lodging_works_sunday"
+      ],
+      "remediation": "Art. 84 p. 91: 8 Sunday hours without lodging earn EUR 32.56; the test does not enforce the 48-hour average or housing eligibility."
     },
     {
       "id": "sunday_holiday_holiday_transfer_15_aug",
@@ -1857,7 +2204,7 @@
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement August 15 and Nov 4 holiday to ROL treatment and collect a variant-specific test."
+      "remediation": "2022 p. 50: EUR 71.28 at level 3 for 15 August; automatic 15 August and 4 November transfer to paid ROL, with subsector exceptions, is absent."
     },
     {
       "id": "sunday_holiday_home_worker",
@@ -1870,9 +2217,11 @@
       "discriminant": "home_worker",
       "rule": "ccnl/tessile-smi:sunday_holiday",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement home-worker holiday work premium; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_home_tariff_text.py::test_home_worker_tariff_and_indispensable_premiums[holiday]"
+      ],
+      "remediation": "Allegato A point 7 p. 201, Art. 39: indispensable holiday hours earn the inside-worker 38% premium as a separate home_work_night_holiday item; indirect, TFR, incapacity and expenses apply to tariff plus premium."
     },
     {
       "id": "sunday_holiday_impiegati_overlap_1_26",
@@ -1885,9 +2234,11 @@
       "discriminant": "impiegati_overlap_1_26",
       "rule": "ccnl/tessile-smi:sunday_holiday",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement impiegati coincident holiday extra 1/26 and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_christmas_and_holidays_text.py::test_all_saints_on_sunday_adds_a_twenty_sixth[impiegato]"
+      ],
+      "remediation": "November 2026 Sunday 1 November adds EUR 71.28; patron and coincident holidays remain untested."
     },
     {
       "id": "sunday_holiday_intermedi_overlap_1_26",
@@ -1900,9 +2251,11 @@
       "discriminant": "intermedi_overlap_1_26",
       "rule": "ccnl/tessile-smi:sunday_holiday",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement intermedi overlap holiday 1/26 and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_christmas_and_holidays_text.py::test_intermedio_gets_the_sunday_overlap_as_well"
+      ],
+      "remediation": "Art. 98 patron-saint coincidence with a second holiday (2/26) is not tested; November 2026 Sunday 1/26 is EUR 71.28."
     },
     {
       "id": "sunday_holiday_night_54",
@@ -1915,9 +2268,11 @@
       "discriminant": "night_54",
       "rule": "ccnl/tessile-smi:sunday_holiday",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 54 percent Sunday/holiday nighttime and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_premiums_text.py::test_the_premium_has_its_own_tier[ordinary-night-holiday-54]"
+      ],
+      "remediation": "Art. 39: covers 2 night-holiday hours at 54%; other holiday dates and the night-Sunday rest-day combination remain untested."
     },
     {
       "id": "sunday_holiday_operai_cig",
@@ -1932,7 +2287,7 @@
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement holiday top up during CIG and collect a variant-specific test."
+      "remediation": "Art. 91 p. 95: EUR 71.28 per holiday at level 3; no CIG insurer-offset holiday top-up for operai, including beyond week two on 25 April and 1 May."
     },
     {
       "id": "sunday_holiday_operai_overlap_1_26",
@@ -1945,9 +2300,11 @@
       "discriminant": "operai_overlap_1_26",
       "rule": "ccnl/tessile-smi:sunday_holiday",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement holiday coincidence extra 1/26 or 2/26 and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_christmas_and_holidays_text.py::test_all_saints_on_sunday_adds_a_twenty_sixth[operaio]"
+      ],
+      "remediation": "November 2026 Sunday 1 November adds EUR 71.28; Saturday and coincident holidays remain untested."
     },
     {
       "id": "supplementary_pension_full_tfr_even_no_ern",
@@ -1960,9 +2317,11 @@
       "discriminant": "full_tfr_even_no_ern",
       "rule": "ccnl/tessile-smi:supplementary_pension",
       "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement full TFR transfer to Previmoda even with insufficient earnings for ERN contributions; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_textile_smi_annex_pension_text.py::test_solidarity_lost_pay_goes_to_fund_without_ern_contributions"
+      ],
+      "remediation": "PDF p. 220: \"il TFR va comunque versato al Fondo anche in assenza del contributo sull’ERN\"; EUR 100 transfers on EUR 1,350 lost pay."
     },
     {
       "id": "supplementary_pension_home_worker_post_1993",
@@ -1975,9 +2334,11 @@
       "discriminant": "home_worker_post_1993",
       "rule": "ccnl/tessile-smi:supplementary_pension",
       "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement home worker post-1993 full TFR substitute contribution; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_textile_smi_annex_pension_text.py::test_post_1993_home_worker_confers_the_whole_tfr_substitute"
+      ],
+      "remediation": "PDF pp. 200-201: \"l’intera indennità sostitutiva\" transfers EUR 67.77 of EUR 1,000 tariff pay after the IVS deduction."
     },
     {
       "id": "supplementary_pension_home_worker_pre_1993",
@@ -1992,7 +2353,7 @@
       "calculation": "supplementary_pension",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement home worker pre-1993 pension employer/worker 1.5% and TFR substitute 2%; collect variant-specific test."
+      "remediation": "PDF p. 201: EUR 20 per EUR 1,000 ERN-only tariff is untransferred; engine lacks separate ERN tariff base and 2% substitute quota."
     },
     {
       "id": "supplementary_pension_life_insurance_point_two",
@@ -2007,7 +2368,7 @@
       "calculation": "",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Superseded: the clause in force is the row pension_fund_premorienza (renewal of 11 November 2024, p. 26: 'Con decorrenza dal 1° aprile 2025 il suddetto contributo sarà elevato allo 0,24% dell’ERN.')"
+      "remediation": "Renewal p. 26: 'Con decorrenza dal 1° aprile 2025 il suddetto contributo sarà elevato allo 0,24% dell’ERN.' Old 0.20% superseded by pension_fund_premorienza."
     },
     {
       "id": "supplementary_pension_maternity_five_months",
@@ -2020,9 +2381,11 @@
       "discriminant": "maternity_five_months",
       "rule": "ccnl/tessile-smi:supplementary_pension",
       "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Previmoda contributions during first five months of mandatory maternity; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_textile_smi_annex_pension_text.py::test_contributions_continue_in_the_first_five_months_of_maternity"
+      ],
+      "remediation": "PDF p. 220: \"i primi 5 mesi dell’assenza obbligatoria\" accrue EUR 29.08 worker and EUR 43.43 employer on level 4 ERN."
     },
     {
       "id": "supplementary_pension_solidarity_tfr",
@@ -2035,9 +2398,11 @@
       "discriminant": "solidarity_tfr",
       "rule": "ccnl/tessile-smi:supplementary_pension",
       "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement full TFR transfer during solidarity contracts and collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_textile_smi_annex_pension_text.py::test_solidarity_lost_pay_goes_to_fund_without_ern_contributions"
+      ],
+      "remediation": "PDF p. 221: \"l’obbligatorietà del versamento delle quote di Tfr\" includes EUR 100 on EUR 1,350 lost pay."
     },
     {
       "id": "supplementary_pension_standard_2_percent_employer",
@@ -2084,9 +2449,11 @@
       "discriminant": "category_transfer_seniority",
       "rule": "ccnl/tessile-smi:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The notice counts the recognised service the caller states (Employment.seniority), the same fact the increments read. Still to model: the service as operaio or intermedio counted for the notice alone when the increments restart at the change of category."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_textile_smi_category_transfer_text.py::test_original_hire_service_decides_notice_after_category_transfer"
+      ],
+      "remediation": "Art. 53 pp. 72-73: \"l’anzianità trascorsa come operaio o come intermedio deve valere agli effetti del preavviso\"; recognised service starts at original hire."
     },
     {
       "id": "termination_notice_cotton_spinning_assistants_month",
@@ -2097,11 +2464,13 @@
         "section": "Capitolo VIII"
       },
       "discriminant": "cotton_spinning_assistants_month",
-      "rule": "ccnl/tessile-smi:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement spinning assistant one-month notice; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_textile_smi_cotton_notice_text.py::test_spinning_assistant_one_month_notice[dismissal]"
+      ],
+      "remediation": "Capitolo VIII, p. 171: “il periodo di preavviso ... è stabilito in un mese”; role-specific calendar month for both exits."
     },
     {
       "id": "termination_notice_fixed_term_half",
@@ -2158,19 +2527,39 @@
       "remediation": "Risoluzione del rapporto e preavviso (PDF pp. 34-35), in place of art. 96; recheck at the next renewal."
     },
     {
+      "id": "termination_notice_probation_zero",
+      "institute": "termination_notice",
+      "variant": "probation_zero",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 30, PDF p. 44"
+      },
+      "discriminant": "probation_zero",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_textile_smi_probation_text.py::test_no_notice_on_end_during_probation[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_textile_smi_probation_text.py::test_no_notice_on_end_during_probation[resignation]"
+      ],
+      "remediation": "Zero notice on March 10, 2026 tested for both sides; a probation suspension after illness remains untested."
+    },
+    {
       "id": "termination_notice_sales_reps_by_category_tenure",
       "institute": "termination_notice",
       "variant": "sales_reps_by_category_tenure",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Annex B, art. 16"
       },
       "discriminant": "sales_reps_by_category_tenure",
       "rule": "ccnl/tessile-smi:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement category/tenure notice first 1.5/1/2/1.5/3/2 months; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_annex_g5_text.py::test_first_category_notice_paid"
+      ],
+      "remediation": "2022 pp. 207-208: sales-category notice bands of 1.5/2/3 or 1/1.5/2 calendar months by tenure."
     },
     {
       "id": "termination_tfr_cotton_spinning_assistants_1982",
@@ -2185,7 +2574,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement historical 11.10/30 TFR for covered assistants; collect variant-specific test."
+      "remediation": "EUR 57.14/month historical share at level 3: TFR needs cotton-assistant service tranches after 1 June 1982; no historical tranche calculator."
     },
     {
       "id": "termination_tfr_death_five_year_min",
@@ -2200,7 +2589,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement five year deemed seniority on death of worker with spouse/children and collect a variant-specific test."
+      "remediation": "Art. 79 p. 88: EUR 594.84 a month at level 3 for four extra deemed years; engine lacks dependent eligibility and deemed service on death."
     },
     {
       "id": "termination_tfr_general",
@@ -2213,9 +2602,11 @@
       "discriminant": "general",
       "rule": "ccnl/tessile-smi:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement TFR statutory accrual and contractual bases and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_textile_smi_tfr_text.py::test_a_month_accrues_the_statutory_tfr"
+      ],
+      "remediation": "Art. 78 pre-31 May 1982 seniority quotas are not tested; March 2026 level 3 TFR is EUR 128.00."
     },
     {
       "id": "termination_tfr_home_worker_seven_point_four",
@@ -2228,9 +2619,11 @@
       "discriminant": "home_worker_seven_point_four",
       "rule": "ccnl/tessile-smi:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement home-worker 7.4% TFR substitute; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_home_work_text.py::test_the_tariff_percentages[tfr-7-4-net-deduction]"
+      ],
+      "remediation": "Allegato A point 5: EUR 74 reserved before EUR 6.20 deduction; earlier 5% rate ended 31 December 1988, untested."
     },
     {
       "id": "termination_tfr_pre_1989_worker_tranches",
@@ -2245,7 +2638,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement historical TFR accrual in 1982–88 by 8.32/12.49/16.65/30 monthly tranche; collect variant-specific test."
+      "remediation": "Annex F p. 215: EUR 513.95 at level 3 per year at 8.32/30; engine cannot accrue historical worker tranches in 1982-1988."
     },
     {
       "id": "termination_tfr_silk_finishing_superspecialists",
@@ -2260,7 +2653,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement historical silk finishing specialised TFR 18/30 through year 18; collect variant-specific test."
+      "remediation": "Chapter VIII p. 172: EUR 1,111.90 at level 3 per year at 18/30; historical TFR service tranches and role-specific accrual not computed."
     },
     {
       "id": "thirteenth_month_impiegati",
@@ -2273,9 +2666,11 @@
       "discriminant": "impiegati",
       "rule": "ccnl/tessile-smi:thirteenth_month",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement impiegati Christmas month pro-rated and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_christmas_and_holidays_text.py::test_christmas_is_one_month_of_pay[impiegato]"
+      ],
+      "remediation": "December 2026 full-year EUR 1853.17 verified; a 14-day partial month and monthly company elements remain untested."
     },
     {
       "id": "thirteenth_month_intermedi",
@@ -2288,9 +2683,11 @@
       "discriminant": "intermedi",
       "rule": "ccnl/tessile-smi:thirteenth_month",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement intermedi Christmas month pro-rated and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_christmas_and_holidays_text.py::test_intermedio_christmas_month"
+      ],
+      "remediation": "EUR 1853.17 full-year December 2026 tested with intermedio role; category-specific bases, piecework and partial months remain untested."
     },
     {
       "id": "thirteenth_month_operai",
@@ -2303,9 +2700,11 @@
       "discriminant": "operai",
       "rule": "ccnl/tessile-smi:thirteenth_month",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement one month at Christmas operai and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_christmas_and_holidays_text.py::test_christmas_is_one_month_of_pay[operaio]"
+      ],
+      "remediation": "December 2026 full-year EUR 1853.17 verified; tests do not cover the December piecework average or a 14-day partial month."
     },
     {
       "id": "thirteenth_month_sales_reps_commission_average",
@@ -2313,14 +2712,16 @@
       "variant": "sales_reps_commission_average",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Annex B, art. 11"
       },
       "discriminant": "sales_reps_commission_average",
       "rule": "ccnl/tessile-smi:thirteenth_month",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 12-month mean commission in thirteenth month; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_annex_g5_text.py::test_commission_average_in_thirteenth"
+      ],
+      "remediation": "2022 p. 206: thirteenth month includes the mean of twelve prior monthly commission liquidations."
     },
     {
       "id": "transfer_pay_family",
@@ -2331,11 +2732,14 @@
         "section": "Art. 49"
       },
       "discriminant": "family",
-      "rule": "ccnl/tessile-smi:transfer_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.travel_allowance",
       "calculation": "transfer_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement half or full month relocation allowance and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_travel_text.py::test_a_transfer_pays_half_or_a_whole_month[alone]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_travel_text.py::test_a_transfer_pays_half_or_a_whole_month[family]"
+      ],
+      "remediation": "Art. 49 pays EUR 926.59 or EUR 1,853.17 at level 3; eligibility requires a dependent family that follows, not tested here."
     },
     {
       "id": "transfer_pay_return",
@@ -2348,9 +2752,12 @@
       "discriminant": "return",
       "rule": "ccnl/tessile-smi:transfer_pay",
       "calculation": "transfer_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement return relocation allowance within five years and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_travel_text.py::test_return_after_transfer_within_five_years[alone]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_travel_text.py::test_return_after_transfer_within_five_years[family]"
+      ],
+      "remediation": "Art. 49 p. 69: caller must verify termination within five years and return within six months; other destinations are capped but untested."
     },
     {
       "id": "travel_allowance_sales_reps_not_sent",
@@ -2358,14 +2765,16 @@
       "variant": "sales_reps_not_sent",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Annex B, art. 6"
       },
       "discriminant": "sales_reps_not_sent",
       "rule": "ccnl/tessile-smi:travel_allowance",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sales reps no-travel compensation 2/5 per diem; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_annex_g5_text.py::test_days_not_sent_on_agreed_travel"
+      ],
+      "remediation": "2022 pp. 204-205: days not sent on agreed travel pay 2/5 of the caller-provided daily allowance."
     },
     {
       "id": "travel_pay_excess_travel_hours",
@@ -2376,11 +2785,14 @@
         "section": "Art. 48"
       },
       "discriminant": "excess_travel_hours",
-      "rule": "ccnl/tessile-smi:travel_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.travel_allowance",
       "calculation": "travel_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 100 percent ERN extra journey hours and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_travel_text.py::test_four_travel_hours_outside_normal_hours[worker]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_travel_text.py::test_four_travel_hours_outside_normal_hours[quadro]"
+      ],
+      "remediation": "Art. 48 pays four extra travel hours at ERN / 173; scenarios do not cover a transfer inside the municipality or agreement offset."
     },
     {
       "id": "union_contributions_membership",
@@ -2397,7 +2809,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[tessile-smi]"
       ],
-      "remediation": "Recheck work_rules.union_dues against art. 21 (p. 26: 1% of the ERN of each month; 13 payments on the form of p. 27) at the next renewal; at level 8 the function allowance in the ERN is not in the base"
+      "remediation": "Art. 21, 2022 pp. 26-27: 1% of the ERN for 13 months. Test excludes the level 8 function allowance from the ERN base; recheck at renewal."
     },
     {
       "id": "union_leave_home_worker_16_hours",
@@ -2412,7 +2824,7 @@
       "calculation": "union_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement 16 paid annual hours for designated home-worker representatives; collect variant-specific test."
+      "remediation": "PDF p. 201: EUR 171.39 ERN portion for 16 hours at level 3 (1853.17 / 173); missing designated leave hours, annual cap and local cottimo minimum."
     },
     {
       "id": "union_leave_previmoda_assembly_day",
@@ -2427,7 +2839,7 @@
       "calculation": "union_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement one paid day per Previmoda delegate meeting; collect variant-specific test."
+      "remediation": "EUR 71.28 per meeting day at level 3 (1853.17 / 26); missing paid delegate-day event and mandate/meeting validation."
     },
     {
       "id": "union_leave_rsu_121_to_200",
@@ -2442,7 +2854,7 @@
       "calculation": "union_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement RSU paid hours 121–200 person units with 55/45 allocation; collect variant-specific test."
+      "remediation": "EUR 514.17 per month at level 3 for six delegates (48 h at 1853.17 / 173); missing headcount-based 55/45 hour allocation and event cap."
     },
     {
       "id": "union_leave_rsu_16_to_120",
@@ -2457,7 +2869,7 @@
       "calculation": "union_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement RSU paid hours 16–120 person units with contractual 55/45 split; collect variant-specific test."
+      "remediation": "EUR 89.27 per month at level 3 for 100 staff (100 contractual h/year x 1853.17 / 173 / 12); missing headcount-based 55/45 allocation and paid event cap."
     },
     {
       "id": "wage_deduction_damages_10",
@@ -2468,11 +2880,14 @@
         "section": "Art. 54"
       },
       "discriminant": "damages_10",
-      "rule": "ccnl/tessile-smi:wage_deduction",
-      "calculation": "wage_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 10 percent net pay damage deduction cap and collect a variant-specific test."
+      "rule": "src/ccnl_engine:personal_withholdings",
+      "calculation": "personal_withholding",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_textile_smi_damages_text.py::test_damages_are_withheld_from_net[monthly]",
+        "tests/knowledge/ccnl_engine/employment/test_textile_smi_damages_text.py::test_damages_are_withheld_from_net[at-end]"
+      ],
+      "remediation": "Art. 54 PDF p. 73: EUR 80 monthly and EUR 600 at end tested; caller must attest the 10% of net cap, not enforced by the engine."
     },
     {
       "id": "welfare_benefit_annual_2026",
@@ -2483,11 +2898,14 @@
         "section": "Capitolo VI C"
       },
       "discriminant": "annual_2026",
-      "rule": "ccnl/tessile-smi:welfare_benefit",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.welfare_credit",
       "calculation": "welfare_benefit",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 200 welfare credit with eligibility, proration and part time and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_open_rows_text.py::test_welfare_is_prorated_for_service_and_part_time",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_open_rows_text.py::test_welfare_fixed_term_requires_six_months"
+      ],
+      "remediation": "Renewal p. 38: \"200 euro entro il 31 dicembre 2026\", \"frazione pari o superiori a 15 giorni\"; non-cash credit scales by service and part time."
     },
     {
       "id": "welfare_ltc_employer_2_eur_monthly",
@@ -2498,11 +2916,14 @@
         "section": "Protocollo 12 / Allegato A"
       },
       "discriminant": "employer_2_eur_monthly",
-      "rule": "ccnl/tessile-smi:welfare_ltc",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.health_funds",
       "calculation": "welfare_ltc",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Sanimoda LTC EUR 2 per worker for 12 months subject to equivalent existing scheme; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_health_funds_text.py::test_ordinary_month_pays_both_employer_shares",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_health_funds_text.py::test_fund_share_is_not_reduced_for_half_time"
+      ],
+      "remediation": "Protocollo 12: tests cover EUR 2 each month in 2026 for full and half time; LTC contribution before renewal is not tested."
     },
     {
       "id": "worker_category_apprentice_qualifying_work",
@@ -2513,11 +2934,16 @@
         "section": "Art. 31 A"
       },
       "discriminant": "apprentice_qualifying_work",
-      "rule": "ccnl/tessile-smi:worker_category",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#apprenticeship",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 60/70/80/90 percent qualifying apprentice actual work and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_qualifying_text.py::test_actual_work_percentage_by_year[year-1]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_qualifying_text.py::test_actual_work_percentage_by_year[year-2]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_qualifying_text.py::test_actual_work_percentage_by_year[year-3]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_qualifying_text.py::test_actual_work_percentage_by_year[year-4]"
+      ],
+      "remediation": "Art. 31 A actual work at 60/70/80/90%; tests assume a whole month of work; 10% employer training and unpaid external instruction remain open."
     },
     {
       "id": "worker_category_apprentice_training_10",
@@ -2530,9 +2956,11 @@
       "discriminant": "apprentice_training_10",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 10 percent employer training hours and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_training_text.py::test_employer_training_is_ten_percent_of_destination_pay"
+      ],
+      "remediation": "PDF p. 45: \"Per le ore di formazione a carico del datore di lavoro ... 10%\"; dual hours pay employer training at 10% of destination base."
     },
     {
       "id": "worker_category_assistants_equal_impiegati",
@@ -2545,9 +2973,11 @@
       "discriminant": "assistants_equal_impiegati",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement assistants equal L5 clerical treatment and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_classification_text.py::test_assistant_earns_level_five"
+      ],
+      "remediation": "PDF p. 117: \"parificazione di trattamento economico e normativo con gli impiegati di 5° livello\"; assistant role selects level 5 pay."
     },
     {
       "id": "worker_category_cotton_weaving_18_month",
@@ -2562,7 +2992,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement cotton textile machine L2 to L3 after 18 months and collect a variant-specific test."
+      "remediation": "EUR 93.15/month at level 3: level 2 weaving machine duty needs automatic level 3 after 18 months; passage notices do not price it."
     },
     {
       "id": "worker_category_cutter_18_month",
@@ -2575,9 +3005,11 @@
       "discriminant": "cutter_18_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement automatic cutter level 4 after 18 months level 3 and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_classification_text.py::test_cutter_after_eighteen_months"
+      ],
+      "remediation": "PDF p. 119: \"dopo 18 mesi di permanenza al terzo livello\"; role and level-start date select promoted pay."
     },
     {
       "id": "worker_category_felt_battuto_12_month",
@@ -2590,9 +3022,11 @@
       "discriminant": "felt_battuto_12_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement felt worker progression after 12 months in department and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_classification_text.py::test_felt_battuto_twelve_months_in_department"
+      ],
+      "remediation": "PDF p. 143: \"almeno 12 mesi di anzianità nel reparto\"; stated veil-stacking role and department-start date price level 2."
     },
     {
       "id": "worker_category_felt_weaving_18_month",
@@ -2605,9 +3039,11 @@
       "discriminant": "felt_weaving_18_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement felt loom worker L2 to L3 after 18 months and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_classification_text.py::test_felt_weaving_eighteen_months_at_level_two"
+      ],
+      "remediation": "PDF p. 139: \"dopo 18 mesi di permanenza al secondo livello\"; stated loom role and level-start date price level 3."
     },
     {
       "id": "worker_category_first_hire_level1_nine_months",
@@ -2620,9 +3056,11 @@
       "discriminant": "first_hire_level1_nine_months",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement first-hire sector level 1 maximum nine months and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_classification_text.py::test_clothing_first_hire_nine_month_limit"
+      ],
+      "remediation": "PDF p. 124: \"per un periodo non superiore a 9 mesi\"; stated first-hire clothing simple-work role prices level 2 after nine months."
     },
     {
       "id": "worker_category_fishing_net_first_hire_12_month",
@@ -2635,9 +3073,11 @@
       "discriminant": "fishing_net_first_hire_12_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fishing net new worker L1 maximum 12 months and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_classification_text.py::test_fishing_net_first_hire_twelve_month_limit"
+      ],
+      "remediation": "PDF p. 168: \"per un periodo non superiore a 12 mesi\"; stated first-hire fishing-net simple-work role prices level 2 after twelve months."
     },
     {
       "id": "worker_category_fresista_18_month",
@@ -2650,9 +3090,11 @@
       "discriminant": "fresista_18_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement specialist fresista level 4 after 18 months level 3 and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_classification_text.py::test_specialist_fresista_eighteen_months_at_level_three"
+      ],
+      "remediation": "PDF pp. 119, 122: \"dopo 18 mesi di permanenza al terzo livello\"; stated specialist fresista role prices level 4 after eighteen months."
     },
     {
       "id": "worker_category_graduate_floor",
@@ -2665,9 +3107,11 @@
       "discriminant": "graduate_floor",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement graduate level 6 and diploma level 5 floor and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_classification_text.py::test_first_hire_education_floors_after_renewal"
+      ],
+      "remediation": "PDF p. 105 and renewal pp. 26-27: \"non potrà essere assegnato a un livello inferiore\"; stated first-hire relevant-degree roles price floors 6/5/4 by date."
     },
     {
       "id": "worker_category_higher_duties",
@@ -2678,11 +3122,13 @@
         "section": "Art. 51"
       },
       "discriminant": "higher_duties",
-      "rule": "ccnl/tessile-smi:worker_category",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#levels.base_salary",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement higher duties level pay differential and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_higher_duties_text.py::test_higher_duties_pay_the_difference_for_nine_workdays"
+      ],
+      "remediation": "Art. 51 pays level 4 for nine higher-duty weekdays in March 2026; the test does not cover permanent promotion after five months."
     },
     {
       "id": "worker_category_hunting_12_month",
@@ -2697,7 +3143,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement hunting goods first year category wage and collect a variant-specific test."
+      "remediation": "2022 p. 144: EUR 290.34/month level 1-to-2 spread; table-note wage not legible in supplied texts; no priced hunting entry wage."
     },
     {
       "id": "worker_category_inkjet_training_3_to_12",
@@ -2710,9 +3156,11 @@
       "discriminant": "inkjet_training_3_to_12",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 3S training inkjet 3–12 months and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_category_rows_text.py::test_inkjet_training_and_qualified_duty"
+      ],
+      "remediation": "2022 pp. 154, 156: \"in fase di formazione (3- 12 mesi)\" pays 3S; \"conoscenza base dei tessuti ed autonomia operativa\" pays 4."
     },
     {
       "id": "worker_category_jolly",
@@ -2725,9 +3173,9 @@
       "discriminant": "jolly",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement jolly higher level classification and collect a variant-specific test."
+      "remediation": "Art. 90, 2022 PDF p. 94: \"sarà esaminato a livello aziendale\"; jolly classification is a company decision, not an automatic payroll level increase."
     },
     {
       "id": "worker_category_knitwear_level2_18_month",
@@ -2740,9 +3188,12 @@
       "discriminant": "knitwear_level2_18_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement knitwear/circular machine first 18 months L2 and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_category_rows_text.py::test_knitwear_first_eighteen_months",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_category_rows_text.py::test_knitwear_circular_machine_transition"
+      ],
+      "remediation": "2022 pp. 128-130: \"per i primi 18 mesi\" pays level 2 for stated knitwear and circular machine duties."
     },
     {
       "id": "worker_category_knitwear_level3_18_month",
@@ -2755,9 +3206,11 @@
       "discriminant": "knitwear_level3_18_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement knitwear/circular-machine promotion after 18 months and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_category_rows_text.py::test_knitwear_circular_machine_transition"
+      ],
+      "remediation": "2022 pp. 128-130: \"dopo 18 mesi di permanenza al secondo livello\" pays level 3 for stated duties."
     },
     {
       "id": "worker_category_level_2s_3s",
@@ -2768,11 +3221,16 @@
         "section": "Art. 52"
       },
       "discriminant": "level_2s_3s",
-      "rule": "ccnl/tessile-smi:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement economic pay subdivisions 2S/3S and collect a variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#levels.base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_super_levels_text.py::test_super_is_an_economic_subdivision[2-1760.02]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_super_levels_text.py::test_super_is_an_economic_subdivision[2S-1799.17]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_super_levels_text.py::test_super_is_an_economic_subdivision[3-1853.17]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_super_levels_text.py::test_super_is_an_economic_subdivision[3S-1894.94]"
+      ],
+      "remediation": "Art. 52: March 2026 tested; the 2027 ERN for 2S EUR 1,843.81 and 3S EUR 1,941.98 is covered by the signed-table test, not this row."
     },
     {
       "id": "worker_category_level_2s_abbigliamento",
@@ -2783,11 +3241,11 @@
         "section": "Capitolo VII Abbigliamento L2 super"
       },
       "discriminant": "level_2s_abbigliamento",
-      "rule": "ccnl/tessile-smi:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement clothing 2S role eligibility and collect a variant-specific test."
+      "remediation": "Art. 52, PDF p. 122: “Mansioni identificate come “2° super””. This is a task classification, not a separate payment; the caller supplies grade 2S, whose ERN is computed."
     },
     {
       "id": "worker_category_level_2s_cotton",
@@ -2798,11 +3256,11 @@
         "section": "Capitolo VII Cotone L2 super"
       },
       "discriminant": "level_2s_cotton",
-      "rule": "ccnl/tessile-smi:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement cotton/finishing 2S role assignment and collect a variant-specific test."
+      "remediation": "Art. 52, PDF p. 159: “Mansioni identificate come “2° super””. This is a task classification, not a separate payment; the caller supplies grade 2S, whose ERN is computed."
     },
     {
       "id": "worker_category_level_2s_knitwear",
@@ -2813,11 +3271,11 @@
         "section": "Capitolo VII Maglieria L2 super"
       },
       "discriminant": "level_2s_knitwear",
-      "rule": "ccnl/tessile-smi:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement knitwear 2S enumerated roles and collect a variant-specific test."
+      "remediation": "Art. 52, PDF p. 128: “Mansioni identificate come “2° super””. This is a task classification, not a separate payment; the caller supplies grade 2S, whose ERN is computed."
     },
     {
       "id": "worker_category_level_2s_silk",
@@ -2828,11 +3286,11 @@
         "section": "Capitolo VII Seta L2 super"
       },
       "discriminant": "level_2s_silk",
-      "rule": "ccnl/tessile-smi:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement silk 2S spool distribution and collect a variant-specific test."
+      "remediation": "Art. 52, PDF p. 149: “Mansioni identificate come “2° super””. This is a task classification, not a separate payment; the caller supplies grade 2S, whose ERN is computed."
     },
     {
       "id": "worker_category_level_2s_wool",
@@ -2843,11 +3301,11 @@
         "section": "Capitolo VII Lana L2 super"
       },
       "discriminant": "level_2s_wool",
-      "rule": "ccnl/tessile-smi:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement wool level 2S occupation assignment and collect a variant-specific test."
+      "remediation": "Art. 52, PDF p. 135: “Mansioni identificate come “2° super””. This is a task classification, not a separate payment; the caller supplies grade 2S, whose ERN is computed."
     },
     {
       "id": "worker_category_level_3s_abbigliamento",
@@ -2858,11 +3316,11 @@
         "section": "Capitolo VII L3 super"
       },
       "discriminant": "level_3s_abbigliamento",
-      "rule": "ccnl/tessile-smi:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 3S specifically listed clothing tasks and collect a variant-specific test."
+      "remediation": "Art. 52, PDF p. 119: “Mansioni identificate come “3° super””. This is a task classification, not a separate payment; the caller supplies grade 3S, whose ERN is computed."
     },
     {
       "id": "worker_category_level_3s_cotton",
@@ -2873,11 +3331,11 @@
         "section": "Capitolo VII Cotone L3 super"
       },
       "discriminant": "level_3s_cotton",
-      "rule": "ccnl/tessile-smi:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement cotton finishing 3S role assignment and collect a variant-specific test."
+      "remediation": "Art. 52, PDF p. 156: “Mansioni identificate come “3° super””. This is a task classification, not a separate payment; the caller supplies grade 3S, whose ERN is computed."
     },
     {
       "id": "worker_category_level_3s_knitwear",
@@ -2888,11 +3346,11 @@
         "section": "Capitolo VII Maglieria L3 super"
       },
       "discriminant": "level_3s_knitwear",
-      "rule": "ccnl/tessile-smi:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement knitwear 3S role eligibility and collect a variant-specific test."
+      "remediation": "Art. 52, PDF p. 127: “Mansioni identificate come “3° super””. This is a task classification, not a separate payment; the caller supplies grade 3S, whose ERN is computed."
     },
     {
       "id": "worker_category_level_3s_silk",
@@ -2903,11 +3361,11 @@
         "section": "Capitolo VII Seta L3 super"
       },
       "discriminant": "level_3s_silk",
-      "rule": "ccnl/tessile-smi:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement silk weaving 3S loom start role and collect a variant-specific test."
+      "remediation": "Art. 52, PDF p. 147: “Mansioni identificate come “3° super””. This is a task classification, not a separate payment; the caller supplies grade 3S, whose ERN is computed."
     },
     {
       "id": "worker_category_level_3s_wool",
@@ -2918,11 +3376,11 @@
         "section": "Capitolo VII Lana L3 super"
       },
       "discriminant": "level_3s_wool",
-      "rule": "ccnl/tessile-smi:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement wool level 3S occupation assignment and collect a variant-specific test."
+      "remediation": "Art. 52, PDF p. 133: “Mansioni identificate come “3° super””. This is a task classification, not a separate payment; the caller supplies grade 3S, whose ERN is computed."
     },
     {
       "id": "worker_category_medical_material_packaging_12_month",
@@ -2935,9 +3393,11 @@
       "discriminant": "medical_material_packaging_12_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement medical material packaging L1 to L2 after 12 months and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_category_rows_text.py::test_medical_material_packaging_twelve_months"
+      ],
+      "remediation": "2022 pp. 162-163: \"dopo i primi 12 mesi di permanenza al primo livello\" moves stated medical packaging to level 2."
     },
     {
       "id": "worker_category_photogravure_cad_2_years",
@@ -2952,7 +3412,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement photogravure CAD graduate L2 first two years and collect a variant-specific test."
+      "remediation": "EUR 1,516.28/month level 2 in April 2023: missing photogravure-specific ERN and two-year graduate classification."
     },
     {
       "id": "worker_category_photogravure_first_hire_12_month",
@@ -2967,7 +3427,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement photogravure new worker L1 maximum 12 months and collect a variant-specific test."
+      "remediation": "PDF p. 166: level 1 up to 12 months; photogravure-specific ERN has no selected table. EUR 1,469.68/month ordinary level 1 at stake; need sector ERN."
     },
     {
       "id": "worker_category_professional_apprentice_levels",
@@ -2980,9 +3440,30 @@
       "discriminant": "professional_apprentice_levels",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#apprenticeship",
       "calculation": "worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle under-classifies L5 by 3 (text 2), L4 by 4 and 2 (text 2 and 1); correct and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[four-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[four-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[four-final]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[five-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[five-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[five-final]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[three-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[three-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[two-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[two-super-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[two-super-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[three-super-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[three-super-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[three-super-final]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[six-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[six-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[seven-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[seven-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[eight-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[eight-second]"
+      ],
+      "remediation": "Art. 31 B p. 46: tested 20 boundary pays; optional initial under-classification and shorter programmes remain untested."
     },
     {
       "id": "worker_category_replacement_half_difference",
@@ -2997,7 +3478,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement 50 percent retained pay after six months replacement and collect a variant-specific test."
+      "remediation": "2022 p. 70: EUR 42.89/month for level 3 replacing level 4, then returning; no retained 50% difference after six months event."
     },
     {
       "id": "worker_category_retail_store_roles",
@@ -3010,9 +3491,9 @@
       "discriminant": "retail_store_roles",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement retail roles and grade; collect test."
+      "remediation": "Protocollo 5, 2022 PDF p. 183: \"a) addetto alla vendita\" under III LIVELLO; maps a duty to its input grade, not a separate wage supplement."
     },
     {
       "id": "worker_category_sewing_thread_packaging_12_month",
@@ -3025,9 +3506,11 @@
       "discriminant": "sewing_thread_packaging_12_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sewing thread packaging L1 to L2 after 12 months and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_rows_text.py::test_sewing_thread_packaging_twelve_months"
+      ],
+      "remediation": "2022 pp. 161, 163: \"dopo i primi 12 mesi di permanenza al primo livello\" moves stated sewing-thread packaging from 1 to 2."
     },
     {
       "id": "worker_category_silk_level1_nine_month",
@@ -3040,9 +3523,11 @@
       "discriminant": "silk_level1_nine_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement marked silk roles L1 to L2 after nine months and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_silk_rows_text.py::test_marked_silk_jobs_advance_only_after_level_tenure[silk_sampling-1-started1-1760.02]"
+      ],
+      "remediation": "p. 150: \"passeranno nel livello superiore (2°) dopo nove mesi\"; marked jobs promote by stated role and level start."
     },
     {
       "id": "worker_category_silk_weaving_18_month",
@@ -3055,9 +3540,11 @@
       "discriminant": "silk_weaving_18_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement silk weaving to level 3 after 18 months and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_silk_rows_text.py::test_marked_silk_jobs_advance_only_after_level_tenure[silk_weaving-2-started3-1853.17]"
+      ],
+      "remediation": "pp. 149-150: \"Tessitura (dopo 18 mesi di permanenza al secondo livello)\"; stated weaving role promotes to level 3."
     },
     {
       "id": "worker_category_wool_weaving_18_month",
@@ -3070,9 +3557,11 @@
       "discriminant": "wool_weaving_18_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement wool weaving machine L2 to L3 after 18 months and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_rows_text.py::test_wool_weaving_eighteen_months"
+      ],
+      "remediation": "2022 pp. 135, 137: \"dopo 18 mesi di permanenza al secondo livello\" moves stated wool weaving-machine duty from 2 to 3."
     },
     {
       "id": "working_time_boiler_pressurisation_hours",
@@ -3083,11 +3572,13 @@
         "section": "Capitolo VII Seta precisazioni"
       },
       "discriminant": "boiler_pressurisation_hours",
-      "rule": "ccnl/tessile-smi:working_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.hourly_divisor",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement count boiler starting/stopping in paid hours and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_open_rows_text.py::test_boiler_preparation_is_ordinary"
+      ],
+      "remediation": "2022 p. 151: \"entra a tutti gli effetti nel computo dell’orario di lavoro\"; stated boiler preparation and shutdown hours earn ordinary hourly pay."
     },
     {
       "id": "working_time_discontinuous_50_72",
@@ -3098,11 +3589,34 @@
         "section": "Art. 84"
       },
       "discriminant": "discontinuous_50_72",
-      "rule": "ccnl/tessile-smi:working_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.role_weeks",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement discontinuous ordinary hours through 50 or 72 and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_open_rows_text.py::test_housed_custodian_has_seventy_two_ordinary_hours"
+      ],
+      "remediation": "2022 p. 91: \"fino alla 50ª ... ovvero 72ª\"; caller identifies lodged custodians and attests the 48-hour annual mean; pay follows the role week."
+    },
+    {
+      "id": "working_time_discontinuous_without_lodging_50",
+      "institute": "working_time",
+      "variant": "discontinuous_without_lodging_50",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 84"
+      },
+      "discriminant": "discontinuous_without_lodging_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.role_week",
+      "calculation": "working_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_discontinuous_week_text.py::test_a_fifty_hour_discontinuous_week_is_ordinary_pay",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_discontinuous_week_text.py::test_a_discontinuous_hour_uses_its_own_week[ordinary-to-fifty]",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_discontinuous_week_text.py::test_a_discontinuous_hour_uses_its_own_week[first-five-after-fifty]",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_discontinuous_week_text.py::test_a_discontinuous_hour_uses_its_own_week[later-hour]",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_discontinuous_week_text.py::test_a_discontinuous_hour_uses_its_own_week[other-worker]"
+      ],
+      "remediation": "Art. 84 p. 91: tests cover the 50-hour non-lodged week, not the 48-hour mean over 12 months or lodging through 72 hours."
     },
     {
       "id": "working_time_flex_ordinary_12_15",
@@ -3113,11 +3627,13 @@
         "section": "Art. 34"
       },
       "discriminant": "flex_ordinary_12_15",
-      "rule": "ccnl/tessile-smi:working_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.overtime_bands",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 12 then 15 percent flexibility premium with hour bank and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_flexibility_text.py::test_the_first_48_hours_and_the_next_hours"
+      ],
+      "remediation": "Art. 34: test crosses the 48th hour; 104-hour annual limit and twelve-month rest are not enforced."
     },
     {
       "id": "working_time_flex_urgent_21",
@@ -3128,11 +3644,13 @@
         "section": "Art. 35"
       },
       "discriminant": "flex_urgent_21",
-      "rule": "ccnl/tessile-smi:working_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.overtime_bands",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 21 percent urgent flexibility premium and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_flexibility_text.py::test_urgent_flexibility_pays_the_premium_alone"
+      ],
+      "remediation": "Art. 35: test pays eight urgent hours; five-day notice and twelve-month rest remain caller-controlled."
     },
     {
       "id": "working_time_hourly_divisors_173_156",
@@ -3143,11 +3661,13 @@
         "section": "Art. 45"
       },
       "discriminant": "hourly_divisors_173_156",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.week_divisors",
       "calculation": "working_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has 173 only; implement separate 156 divisor for 6x6 and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_six_by_six_divisor_text.py::test_a_six_by_six_hour_uses_156_not_173"
+      ],
+      "remediation": "Art. 45: test covers 36-hour 6x6 night premium; treatment of hours past 40 and 36-hour five-day arrangements remains open."
     },
     {
       "id": "working_time_impiegati_interruption_full",
@@ -3158,11 +3678,13 @@
         "section": "Art. 106"
       },
       "discriminant": "impiegati_interruption_full",
-      "rule": "ccnl/tessile-smi:working_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#coverage.notes.12",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement full salary during employer-ordered interruption for clerks and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_interruption_text.py::test_employer_ordered_clerk_suspension_retains_salary"
+      ],
+      "remediation": "March 2026 clerk retains EUR 1,853.17 with no CIG; the test does not exercise a negotiated reduced-pay interruption."
     },
     {
       "id": "working_time_intermedi_interruption_full",
@@ -3173,11 +3695,15 @@
         "section": "Art. 97"
       },
       "discriminant": "intermedi_interruption_full",
-      "rule": "ccnl/tessile-smi:working_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.absence_rules",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement full salary during employer-ordered interruption for intermedi and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_intermedi_interruption_text.py::test_intermediate_keeps_full_monthly_pay_on_employer_interruption",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_intermedi_interruption_text.py::test_other_worker_cannot_claim_intermediate_interruption",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_intermedi_interruption_text.py::test_superseded_intermediate_clause_cannot_be_used_in_2025"
+      ],
+      "remediation": "Art. 97, p. 100: “la retribuzione mensile non subirà riduzioni” for intermedi through 2024; renewal p. 27 abrogates chapter III in 2025."
     },
     {
       "id": "working_time_lost_hours_recovery",
@@ -3188,11 +3714,13 @@
         "section": "Art. 57"
       },
       "discriminant": "lost_hours_recovery",
-      "rule": "ccnl/tessile-smi:working_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#coverage.notes.11",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement ordinary-rate lost hours recovered in 60 days and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_recovery_text.py::test_an_hour_recovered_at_normal_rate"
+      ],
+      "remediation": "One hour in March 2026 pays EUR 10.71; the 60 useful-day window and agreement are caller-attested, not automatically checked."
     },
     {
       "id": "working_time_operai_interruption_80",
@@ -3203,11 +3731,13 @@
         "section": "Art. 83"
       },
       "discriminant": "operai_interruption_80",
-      "rule": "ccnl/tessile-smi:working_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.absence_rules.reasons",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 80 percent for first unannounced lost work day and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_interruption_text.py::test_first_day_sent_home_unwarned_keeps_eighty_percent"
+      ],
+      "remediation": "One first day in March 2026 deducts EUR 16.85; later days and the 60-day recovery option are not exercised."
     },
     {
       "id": "working_time_retail_40_hours",
@@ -3218,11 +3748,13 @@
         "section": "Protocollo 5 / 7"
       },
       "discriminant": "retail_40_hours",
-      "rule": "ccnl/tessile-smi:working_time",
-      "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement retail weekly 40 hours; collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.normal_week",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_retail_week_text.py::test_a_retail_hour_beyond_forty_uses_the_first_overtime_tier"
+      ],
+      "remediation": "Protocol 5 p. 183: first hour after 40 tested at EUR 14.46; distribution over opening days and compensatory rest require employer scheduling."
     },
     {
       "id": "working_time_rotating_shift",
@@ -3235,9 +3767,11 @@
       "discriminant": "rotating_shift",
       "rule": "ccnl/tessile-smi:working_time",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement shift paid break and hours and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_rotating_break_text.py::test_a_shift_includes_its_paid_half_hour_break"
+      ],
+      "remediation": "Art. 38 pp. 57-58: eight paid shift hours include the half-hour break; test does not check piecework profit during the break."
     },
     {
       "id": "working_time_six_by_six_36",
@@ -3248,11 +3782,13 @@
         "section": "Art. 33 2.2"
       },
       "discriminant": "six_by_six_36",
-      "rule": "ccnl/tessile-smi:working_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules.permits",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 36 hours equal pay six by six and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_permits_text.py::test_six_by_six_retains_the_forty_hour_weekly_pay"
+      ],
+      "remediation": "Art. 33 p. 52: the test verifies the 36-hour full-time week retains EUR 1,853.17 monthly ERN; 6x6 night premium remains open."
     },
     {
       "id": "working_time_weekly_40",
@@ -3265,9 +3801,11 @@
       "discriminant": "weekly_40",
       "rule": "ccnl/tessile-smi:working_time",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 40 hour weekly standard and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_first_rows_text.py::test_forty_hours_in_five_days_are_the_normal_week"
+      ],
+      "remediation": "Art. 33: test covers level 3 at 40 hours, not the exceptional 36-hour 6x6 schedule."
     },
     {
       "id": "workplace_injury_inail_topup",
@@ -3280,9 +3818,11 @@
       "discriminant": "inail_topup",
       "rule": "ccnl/tessile-smi:workplace_injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement INAIL top-up to full net until clinical recovery and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_injury_text.py::test_first_day_through_recovery_is_covered"
+      ],
+      "remediation": "Art. 61: covers 3 waiting days, INAIL and positive net top-up in March 2026; the exact top-up and recognition by INAIL remain untested."
     },
     {
       "id": "workplace_injury_probation",
@@ -3295,9 +3835,11 @@
       "discriminant": "probation",
       "rule": "ccnl/tessile-smi:workplace_injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement probation suspension for work injury and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_probation_injury_text.py::test_first_injury_days_are_paid_during_probation"
+      ],
+      "remediation": "Art. 30: EUR 213.83 first three days at level 3 during probation; test does not cover indirect accrual or occupational disease."
     },
     {
       "id": "workplace_injury_sales_reps_extra_insurance",
@@ -3305,14 +3847,14 @@
       "variant": "sales_reps_extra_insurance",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Allegato A, Art. 12 - Rischio macchina, assicurazione aggiuntiva"
       },
       "discriminant": "sales_reps_extra_insurance",
-      "rule": "ccnl/tessile-smi:workplace_injury",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#coverage.notes",
       "calculation": "workplace_injury",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement additional insurance death EUR 18075.99, total permanent invalidity EUR 20658.28; collect variant-specific test."
+      "remediation": "2022 PDF p. 206: \"aziende garantiranno con polizze assicurative o forme equivalenti\"; insurer capital on death/total disability, not payroll."
     },
     {
       "id": "workplace_injury_silk_finishing_superspecialists",
@@ -3325,9 +3867,12 @@
       "discriminant": "silk_finishing_superspecialists",
       "rule": "ccnl/tessile-smi:workplace_injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement silk finishing specialised injury 100% net for 180 days; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_silk_specialist_text.py::test_specialist_injury_net_top_up",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_silk_specialist_text.py::test_specialist_injury_top_up_ends_after_day_180"
+      ],
+      "remediation": "Chapter VIII p. 172: \"malattia e infortunio\" insurer top-up to net 100% on absence days 1-180 for the stated silk specialist role."
     }
   ]
 }

@@ -8,7 +8,9 @@ from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any, cast
 
 import pytest
+from pydantic import ValidationError
 
+from ccnl_engine.agreement.models import CCNL
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
@@ -16,6 +18,7 @@ from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
 from ccnl_engine.compensation.home_work.policies import (
     EXPENSES,
     HOURS_UNKNOWN,
+    INCAPACITY,
     INDIRECT,
     PAID_BY_TARIFF,
     PAY_UNKNOWN,
@@ -108,6 +111,17 @@ def test_the_shares_are_on_the_whole_pay() -> None:
     for idle in (_basis(None), _basis("0"), _basis("0", "0")):
         nothing = idle.apply(chain)
         assert nothing.base + nothing.seniority + nothing.allowances_total == 0
+
+
+def test_incapacity_share_is_separate_and_uses_the_tariff_plus_fund_elements() -> None:
+    """Half a percent of EUR 1,030 is EUR 5.15, not EUR 5 or EUR 51.50."""
+    chain = with_commission(_CHAIN, Decimal(30), "ebna_element", "fund element")
+    found = _paid(_basis("1000", incapacity_share=Decimal("0.005")), chain)
+    assert found[INCAPACITY] == Decimal("5.15")
+    assert found[INDIRECT] == Decimal("226.60")
+    assert found[EXPENSES] == Decimal("30.90")
+    assert INCAPACITY not in _paid(_basis("1000"), chain)
+    assert INCAPACITY not in _paid(_basis("0", incapacity_share=Decimal("0.005")))
 
 
 def test_a_ccnl_without_a_refund_pays_none() -> None:
@@ -227,6 +241,30 @@ def test_the_basis_of_a_home_worker() -> None:
     assert raised.value.field == "PeriodFacts.home_work"
     with pytest.raises(InvalidInputError, match=r"WorkerCategory\.OPERAIO"):
         home_work_basis(_request(), _CCNL, day, WorkerCategory.IMPIEGATO)
+
+
+@pytest.mark.parametrize(
+    "name", ["night_hours", "holiday_hours", "night_holiday_hours"]
+)
+def test_a_home_work_hour_without_a_share_is_rejected(name: str) -> None:
+    """A positive hour without a contractual share cannot silently earn zero."""
+    facts = HomeWorkFacts(Decimal(1000), **{name: Decimal(2)})
+    with pytest.raises(InvalidInputError) as raised:
+        home_work_basis(
+            _request(home_work=facts),
+            _CCNL,
+            date(2026, 3, 1),
+            WorkerCategory.OPERAIO,
+        )
+    assert raised.value.field == f"HomeWorkFacts.{name}"
+
+
+def test_home_work_shares_must_be_less_than_one() -> None:
+    """A premium share of 100% is outside the contractual share domain."""
+    bad = _CCNL.model_dump(mode="json")
+    bad["parameters"]["home_work"]["night_holiday_share"] = "1"
+    with pytest.raises(ValidationError, match="night_holiday_share"):
+        CCNL.model_validate(bad)
 
 
 @pytest.mark.parametrize(
