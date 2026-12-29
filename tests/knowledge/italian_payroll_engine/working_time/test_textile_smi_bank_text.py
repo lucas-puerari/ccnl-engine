@@ -36,7 +36,9 @@ pytestmark = pytest.mark.census("tessile-smi")
 
 
 def test_two_tiers_keep_their_own_premium_when_banked() -> None:
-    """2022 p. 56: the first five weekly hours earn 35%, later hours
+    """The two weekly overtime tiers keep their separate premiums.
+
+    2022 p. 56: the first five weekly hours earn 35%, later hours
     45%. Renewal p. 12 requires a written bank election. One earlier
     hour in the week precedes these six, so four hours at 35% and two
     at 45% pay 4 x 1853.17 / 173 x .35 = 15.00 plus

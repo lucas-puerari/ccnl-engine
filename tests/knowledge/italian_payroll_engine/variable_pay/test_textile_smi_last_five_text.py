@@ -46,7 +46,9 @@ def test_intermedio_extra_ferie_paid_after_employer_approves_cash() -> None:
 
 
 def test_repealed_sixth_month_is_not_automatic() -> None:
-    """2022 p. 109: only workers already in force on 1 July 1995 got
+    """The old cohort bonus is no longer automatic.
+
+    2022 p. 109: only workers already in force on 1 July 1995 got
     27% in the sixth month of maternity absence. At 2025 level-3 ERN
     the old example would be 1798.45 x .27 = 485.58, not 500.36
     (which uses 2026 ERN). Renewal p. 26 abrogates the old note and

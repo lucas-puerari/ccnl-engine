@@ -46,11 +46,14 @@ def test_health_increase_starts_on_january_first_2026() -> None:
 
 
 def test_ltc_was_already_due_in_a_2023_month() -> None:
-    """2022 Protocol 12 p. 197: EUR 2 per month from 1 January 2023;
+    """The LTC contribution already applied in March 2023.
+
+    2022 Protocol 12 p. 197: EUR 2 per month from 1 January 2023;
     renewal p. 25 confirms the existing cover, not a new start date.
     """
     fund = next(
-        f for f in load_ccnl("tessile-smi").parameters.health_funds
+        f
+        for f in load_ccnl("tessile-smi").parameters.health_funds
         if f.code == "sanimoda_ltc"
     )
     assert fund.employer is not None

@@ -68,7 +68,9 @@ def test_cotton_waiting_pay(role: str) -> None:
 def test_cotton_better_waiting_rate(
     role: str, second_ends: date, second_expected: Decimal
 ) -> None:
-    """Renewal p. 20 gives 100% on a long event; 2022 p. 171
+    """The long event gets full waiting pay, the short one two thirds.
+
+    Renewal p. 20 gives 100% on a long event; 2022 p. 171
     gives two thirds otherwise. At 1853.17 / 26, both waiting periods
     together are 6 x 1853.17 / 26 = 427.65. The engine allocates rounded
     daily shares: 213.83 to the first, 213.82 to the second long period;

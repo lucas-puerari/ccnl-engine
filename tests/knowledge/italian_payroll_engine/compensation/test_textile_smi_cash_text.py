@@ -62,15 +62,20 @@ def test_cash_handling_is_six_percent_of_ern() -> None:
 def test_cash_expansion_at_signature(
     year: int, month: int, category: WorkerCategory, expected: Decimal
 ) -> None:
-    """2022 p. 108 limits the old rule to clerks; renewal pp. 2, 34
+    """Cash liability is paid to every category after signature.
+
+    2022 p. 108 limits the old rule to clerks; renewal pp. 2, 34
     extends it on 11 November 2024. Level-3 ERN 1853.17 x 6% = 111.19.
     """
+
     def gross(roles: frozenset[str]) -> Decimal:
         worker = Employment(
             ccnl_id="tessile-smi",
             level_code="3",
             category=category,
-            seniority=SeniorityFact.since(date(2022, 1, 31), SenioritySource.EMPLOYER_RECORDS),
+            seniority=SeniorityFact.since(
+                date(2022, 1, 31), SenioritySource.EMPLOYER_RECORDS
+            ),
             roles=roles,
             tfr_fund=no_tfr_fund(year),
             tfr_treasury_fund=False,
@@ -93,4 +98,6 @@ def test_cash_for_operai_does_not_precede_signature() -> None:
     assert old.eligible_categories == (WorkerCategory.IMPIEGATO,)
     assert old.monthly.applies_on(date(2024, 11, 10))
     assert not old.monthly.applies_on(date(2024, 11, 11))
-    assert level.base_salary.value_at(date(2025, 1, 1)) * Decimal("0.06") == Decimal("107.9070")
+    assert level.base_salary.value_at(date(2025, 1, 1)) * Decimal("0.06") == Decimal(
+        "107.9070"
+    )

@@ -31,7 +31,9 @@ pytestmark = pytest.mark.census("tessile-smi")
 
 
 def test_higher_duties_pay_the_difference_for_nine_workdays() -> None:
-    """2022 pp. 69-70: temporary higher duties require comprovate esigenze
+    """Technical need triggers the higher-duties pay gap.
+
+    2022 pp. 69-70: temporary higher duties require comprovate esigenze
     di ordine tecnico. The gap includes collective company elements;
     with none stated, level 4 minus level 3 ERN = 1938.95 - 1853.17
     = 85.78 monthly, from the first assigned day.
