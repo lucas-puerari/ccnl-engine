@@ -90,15 +90,21 @@ def test_deferred_institutes() -> None:
 
 
 def test_termination_twelfths_and_residual_ferie() -> None:
-    """March exit: 3/12 * 84.91 rounds to 21.23 for each extra month."""
+    """March exit: 3/12 x 84.91 = 21.23 in each extra month.
+
+    The ferie of March, 25/12 = 2.0833 days, are paid at (1,418.88 + 84.91) / 26
+    = 120.50 instead of 1,418.88 / 26 = 113.69.  The TFR base holds the three
+    amounts: 21.23 x 2 + 6.81 = 49.27.
+    """
     result = _run(Decimal("84.91"), month=3, ended=True)
     zero = _run(Decimal(0), month=3, ended=True)
     for kind in ("thirteenth", "fourteenth"):
         assert amounts(result, f"extra_month_{kind}")[0] - amounts(
             zero, f"extra_month_{kind}"
         )[0] == Decimal("21.23")
-    assert amounts(result, "leave_ferie")[0] > amounts(zero, "leave_ferie")[0]
-    assert _tfr_base(result) > _tfr_base(zero)
+    assert amounts(result, "leave_ferie")[0] == Decimal("120.50")
+    assert amounts(zero, "leave_ferie")[0] == Decimal("113.69")
+    assert _tfr_base(result) - _tfr_base(zero) == Decimal("49.27")
 
 
 def test_paid_ferie_and_plain_hours_tfr() -> None:
