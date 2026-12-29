@@ -99,6 +99,15 @@ Esempi su un netto di 1.500,00 €:
 - Mantenimento di 400 € notificato prima, poi cessione di 250 €: la cessione riceve 2 x 300,00 - 400,00 = 200,00 €.
 - Agente della riscossione: su 2.000,00 € trattiene 200,00 €; su 3.000,00 €, 428,57 €.
 
+`foreign_service` attiva la trattenuta dello stipendio estero quando il contratto la prevede.
+`foreign_iis_monthly` indica l'importo personale storico non pagato all'estero: riduce la retribuzione in contanti e l'imponibile IRPEF, ma resta nelle basi previdenziale e TFR.
+`meal_voucher_count` dichiara quanti buoni pasto il dipendente ha ricevuto nel mese; se omesso o zero, non si trattiene nessun contributo.
+`meal_voucher_cost` dichiara il costo unitario del buono per calcolare il contributo del dipendente.
+`standard_meal_cost` dichiara il costo del pasto tipo, sopra il quale si calcola il contributo.
+`BonusEvent.project_pay` identifica un compenso per progetti soggetto al limite annuo del contratto.
+`project_paid_ytd` dichiara i compensi per progetti già pagati nello stesso anno.
+Il limite per i compensi di progetto usa dodici mensilità tabellari del livello alla data della competenza, proporzionate all'orario part-time.
+
 Ogni trattenuta crea `personal_withholding_{id}_{run}` su `PERSONAL_WITHHOLDINGS`, mai versato con F24. La decisione `personal_withholdings` registra base, limite di legge, regola e residuo prima e dopo. `cash.obligations.personal_withholdings` conserva un `WithheldToDate` per id con il totale trattenuto; il residuo è `total_due` meno quel totale. `close_tax_year` lo porta nell'anno seguente. Se la trattenuta viene da un'altra gestione paghe, passa in `total_due` solo il residuo.
 
 Due pignoramenti dello stesso tipo, o due cessioni, condividono il limite del tipo nell'ordine di notifica: il limite aperto `personal_withholding_same_kind` segnala che le fonti esaminate non dicono come ripartirlo. All'ultima esecuzione il motore non trattiene nulla dal TFR per questi ordini: segnala `personal_withholding_residual` (`provisional`) con il TFR liquidato, benché le norme estendano le trattenute al TFR (art. 545 c. 4 c.p.c.; artt. 55 c. 2 e 43 c. 3 DPR 180/1950). Dopo la cessazione non riporta il residuo nello stato.

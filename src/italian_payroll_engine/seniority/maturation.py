@@ -15,12 +15,29 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.seniority.inputs import SeniorityFact
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.validity.rules import TimeSeries
     from italian_payroll_engine.seniority.definitions import RaisedMaximum
 
-__all__ = ["matured_amount"]
+__all__ = ["matured_amount", "next_january_months"]
+
+
+def next_january_months(fact: SeniorityFact, pay: date, adjusted: int) -> int:
+    """Keep only adjusted service earned before the current calendar year.
+
+    The adjustment has already been applied to ``adjusted``. A threshold
+    attained on 1 January is not earned by the preceding 31 December.
+
+    Returns:
+        Eligible adjusted months at the previous year end, at least zero.
+    """
+    first = date(pay.year, pay.month, 1)
+    last = date(pay.year - 1, 12, 31)
+    now = fact.service_months_on(first) or 0
+    before = fact.service_months_on(last) or 0
+    return max(0, adjusted - (now - before))
 
 
 def _months_before(day: date, months: int) -> date:

@@ -9,6 +9,7 @@ from italian_payroll_engine.default.event.fine.policies import FINE_DEFAULTS
 from italian_payroll_engine.default.event.fund import FUND_DEFAULTS
 from italian_payroll_engine.default.event.hardship import HARDSHIP_DEFAULTS
 from italian_payroll_engine.default.event.leave.policies import LEAVE_DEFAULTS
+from italian_payroll_engine.default.event.medical.policies import MEDICAL_DEFAULTS
 from italian_payroll_engine.default.event.overtime import (
     FROM_CCNL,
     OCCASIONAL,
@@ -43,7 +44,11 @@ _SUPPLEMENT_HOURS = (
 #: Classification of each defaulted field of the work events.
 EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
     **OVERTIME_DEFAULTS,
+    **MEDICAL_DEFAULTS,
     "AbsenceEvent.end_date": absence_is_fact("a one-day absence"),
+    "AbsenceEvent.ria_monthly": absence_is_fact(
+        "individual seniority pay is not stated; the named suspension issues a notice"
+    ),
     "AbsenceEvent.hourly_rate": absence_is_fact(FROM_CCNL),
     "AbsenceEvent.working_days": absence_is_fact(
         "an absence of hours; a CCNL that deducts whole days then needs the "
@@ -109,6 +114,15 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
         "deductions, and a withholding run has a missing_fact no_pay_due "
         "blocker",
     ),
+    "ReinstatementBackpayEvent.already_paid": absence_is_fact(
+        "unknown prior payment: the event posts nothing and reports a notice"
+    ),
+    "ReinstatementBackpayEvent.separate_tax_rate": absence_is_fact(
+        "use the prior-year tax facts when available"
+    ),
+    "ReinstatementBackpayEvent.unused_deductions": absence_is_fact(
+        "unknown deductions: separate tax reports the missing fact"
+    ),
     "ArrearsEvent.reference_period": requires_fact(
         "contract_renewal_arrears",
         "event.reference_period",
@@ -150,6 +164,9 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
         "without a caller rate have no separate tax, with a blocker",
     ),
     "BonusEvent.tfr_relevant": absence_is_fact("left to the CCNL, or out"),
+    "BonusEvent.project_pay": absence_is_fact(
+        "an undesignated bonus is not an annual project payment"
+    ),
     "BonusEvent.kind": absence_is_fact(
         "an ordinary bonus taxed as income; a preferential kind is declared"
     ),

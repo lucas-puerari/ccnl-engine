@@ -19,6 +19,7 @@ window, which suspend the accrual but are not in the state.
 
 from __future__ import annotations
 
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.calendar.services import effective_calendar
@@ -49,6 +50,9 @@ from italian_payroll_engine.extra_month.qualification.services import (
     unknown_accrual_days,
     worker_accrual_rule,
 )
+from italian_payroll_engine.extra_month.reduced_pay.rules import with_reduced_pay
+from italian_payroll_engine.extra_month.reduced_pay.services import reduced_shares
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 from italian_payroll_engine.extra_month.schedule.rules import extra_payment_date
 from italian_payroll_engine.run.models import (
     PayrollRun,
@@ -63,7 +67,6 @@ if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.calendar.models import WorkCalendar
     from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
-    from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["ABSENCES_UNKNOWN", "run_settlements", "settlement_issues"]
@@ -127,6 +130,20 @@ def run_settlements(
         return non_accruing | own.get(kind, frozenset())
 
     accruals = weighted_settlements(settled[str(regular)], request, days, share)
+    reduced_clause = ccnl.parameters.thirteenth_reduced_pay
+    if reduced_clause is not None and reduced_clause.enabled:
+        shares = reduced_shares(ccnl, request.events)
+        accruals = tuple(
+            with_reduced_pay(
+                accrual,
+                shares,
+                days(accrual.kind),
+                request.thirteenth_reduced_ratei or Decimal(0),
+            )
+            if accrual.kind is ExtraMonthKind.THIRTEENTH
+            else accrual
+            for accrual in accruals
+        )
     if run_id.kind in _EXTRA_MONTHS:
         _check_not_settled(run_id, accruals, ended_on.month)
     if run_id.month != ended_on.month or not _pays_month(request, run_id, regular):

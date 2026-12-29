@@ -1,0 +1,83 @@
+"""AFAM 2005 art. 13 cc. 3-4, printed pp. 12-13.
+
+At EUR 100 daily fixed pay, the first 30 sick days pay EUR 100 each,
+the following 60 pay EUR 50 each and day 91 pays zero. Art. 10 c. 8,
+p. 10 describes a November to October academic cycle. A sick day on
+November 1 after 30 sick days in October pays EUR 100, not EUR 50.
+"""
+
+from datetime import date, timedelta
+from decimal import Decimal
+
+import pytest
+
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.day.rules import classify_days
+from italian_payroll_engine.sickness.history import SicknessHistory
+from italian_payroll_engine.sickness.indemnity.models import (
+    InpsSickPayRates,
+    SickPayBand,
+    SickPayCoverage,
+)
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.variant.rules import with_sickness_variant
+
+pytestmark = pytest.mark.census("afam-aran")
+
+
+def _pay(day: date, prior: SicknessEpisode | None = None) -> Decimal:
+    ccnl = with_sickness_variant(
+        load_ccnl("afam-aran"),
+        None,
+        FixedTerm(),
+        roles=frozenset({"academic_year_or_didactic_appointment"}),
+    )
+    work = ccnl.work_rules
+    assert work is not None
+    assert work.sickness_rules is not None
+    rules = SickPayRules(
+        inps=InpsSickPayRates(
+            carenza_days=3,
+            bands=[SickPayBand(day_from=4, day_to=600, rate=Decimal("0.5"))],
+            annual_max_days=600,
+            coverage=(SickPayCoverage(covered=True, source="test: no INPS cover"),),
+        ),
+        inps_cover=False,
+        ccnl=work.sickness_rules,
+        worker=SicknessWorker(fixed_term=True),
+    )
+    episode = SicknessEpisode("current", day, day)
+    history = SicknessHistory((prior,)) if prior is not None else SicknessHistory()
+    return sum(
+        (
+            part.worker_rate * Decimal(100)
+            for part in classify_days(episode, (day, day), history, rules)
+        ),
+        Decimal(0),
+    )
+
+
+@pytest.mark.parametrize(
+    ("days", "expected"),
+    [(29, "100"), (30, "50"), (89, "50"), (90, "0")],
+)
+def test_paid_month_boundaries(days: int, expected: str) -> None:
+    """Art. 13 c. 4, pp. 12-13: EUR 100, 50 and zero at day 30/31/91."""
+    day = date(2026, 10, 31)
+    prior = SicknessEpisode(
+        "earlier", day - timedelta(days=days), day - timedelta(days=1)
+    )
+    assert _pay(day, prior) == Decimal(expected)
+
+
+def test_academic_year_restarts_paid_month() -> None:
+    """Art. 13 c. 4, p. 13: November 1 restores EUR 100 after October."""
+    prior = SicknessEpisode("earlier", date(2026, 10, 2), date(2026, 10, 31))
+    assert _pay(date(2026, 11, 1), prior) == Decimal(100)
+    assert _pay(
+        date(2026, 10, 31),
+        SicknessEpisode("earlier", date(2026, 10, 1), date(2026, 10, 30)),
+    ) == Decimal(50)

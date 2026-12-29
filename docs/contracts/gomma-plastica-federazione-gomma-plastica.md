@@ -1,15 +1,12 @@
 # CCNL Gomma e Plastica Industria (Federazione Gomma Plastica)
 
-!!! warning "Bozza"
-    Gli importi non hanno ancora superato un secondo controllo.
-
 | Lavoratori | 161.320 |
 |---|---|
 | **Codice CNEL** | B371 |
 | **Ultimo rinnovo** | 10 dicembre 2025 |
-| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 155 su 155 |
-| **Ultimo controllo** | 28 dicembre 2026 |
+| **Ultimo controllo** | 29 dicembre 2026 |
 
 ## Minimo per livello
 

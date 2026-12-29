@@ -31,6 +31,7 @@ from italian_payroll_engine.compensation.home_work.models import HomeWorkRules
 from italian_payroll_engine.compensation.hourly.models import HourlyPay
 from italian_payroll_engine.compensation.intermittent.models import IntermittentPay
 from italian_payroll_engine.compensation.loyalty.models import LoyaltyPremium
+from italian_payroll_engine.compensation.meal.models import MealContribution
 from italian_payroll_engine.compensation.payment_day.models import (
     AccrualYear,
     PaymentDay,
@@ -55,6 +56,7 @@ from italian_payroll_engine.employer.option.models import EmployerOption, check_
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.extra_month.offset.models import FourteenthPriorExtraOffset
 from italian_payroll_engine.extra_month.parental.models import ParentalLeaveAccrual
+from italian_payroll_engine.extra_month.reduced_pay.models import ReducedPayRule
 from italian_payroll_engine.fund.assistance.models import AssistanceContribution
 from italian_payroll_engine.fund.health.models import ContractualFund, check_share
 from italian_payroll_engine.fund.models import ContractualFundContribution, EmployerFund
@@ -62,6 +64,7 @@ from italian_payroll_engine.fund.solidarity.models import SolidarityFund
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.seniority.models import SeniorityIncrements
 from italian_payroll_engine.territorial.condition.models import TerritorialCondition
+from italian_payroll_engine.variable_pay.project.models import ProjectPayCap
 from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
 
@@ -113,6 +116,8 @@ class CCNLParameters(BaseModel):
     (Turismo art. 58 c. 3); ``net_cap_after_training``: the worker kept on too.
     ``employer_options``: the alternatives the employer chooses
     (``EmployerProfile.options``), by option code.
+    ``thirteenth_reduced_pay``: a sourced opt-in for day-weighted ratei during
+    reduced-pay periods, absent or disabled for the unreduced default.
     ``parental_leave_accrual``: the extra months a parental leave accrues
     only from a day (Turismo art. 161 c. 6).
     ``territorial_conditions``: the conditions of a provincial element, noticed.
@@ -124,6 +129,8 @@ class CCNLParameters(BaseModel):
     ``welfare_credit``: yearly welfare, noticed by the run (Autoscuole art. 51).
     ``minimum_not_absorbed_from``: the increases of the minimo from this day on
     do not reduce an absorbable individual element (Studi art. 141 bis c. 1).
+    ``absorb_seniority_steps``: also offset new salary positions earned after
+    an individual element was granted (university technologists, art. 7).
     ``task_allowances``: tasks of a building; ``provincial_pay``: a provincial pay.
     """
 
@@ -136,6 +143,7 @@ class CCNLParameters(BaseModel):
     apprenticeship_unsourced: tuple[UnsourcedDestination, ...] = ()
     fourteenth_prior_extra_offset: FourteenthPriorExtraOffset | None = None
     parental_leave_accrual: ParentalLeaveAccrual | None = None
+    thirteenth_reduced_pay: ReducedPayRule | None = None
     additional_months_by_category: dict[WorkerCategory, TimeSeries] = Field(
         default_factory=dict
     )
@@ -177,6 +185,7 @@ class CCNLParameters(BaseModel):
     task_allowances: TaskAllowances | None = None
     welfare_credit: WelfareCredit | None = None
     minimum_not_absorbed_from: date | None = None
+    absorb_seniority_steps: bool = False
     provincial_pay: ProvincialPay | None = None
     equalisation_element: EqualisationElement | None = None
     equalisation_elements: tuple[EqualisationElement, ...] = ()
@@ -185,6 +194,9 @@ class CCNLParameters(BaseModel):
     season_end_bonus: SeasonEndBonus | None = None
     daily_presence_allowances: tuple[DailyPresenceAllowance, ...] = ()
     meal_benefit_daily: TimeSeries | None = None
+    meal_employee_contribution: MealContribution | None = None
+    project_pay_cap: ProjectPayCap | None = None
+    foreign_iis_deduction: RuleProvenance | None = None
     meal_benefit_min_headcount: int | None = Field(default=None, ge=1)
     meal_indennity_daily: TimeSeries | None = None
     employer_options: dict[str, EmployerOption] = Field(default_factory=dict)

@@ -80,32 +80,24 @@
     "additional_months": {
       "periods": [
         {
-          "valid_from": "2022-01-01",
+          "valid_from": "2026-02-25",
           "valid_until": null,
           "value": "13",
           "provenance": {
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-scuola-2006-2009",
-                "title": "CCNL Comparto Scuola 2006-2009, 29 novembre 2007",
-                "kind": "associazione",
-                "url": "https://usrfvg.regione.fvg.it/export/sites/default/USRFVG/allegati/archivio_file/TS/2016/CCNL_scuola_2006_2009.pdf",
-                "published_on": "2007-11-29",
-                "sha256": "4c7b272d8a2987c239d5f77e27af429c55096b71c8fa198265bac549f348dbf6"
+                "document_id": "sequenza-tecnologi-2026-02-24",
+                "title": "Sequenza contrattuale per i tecnologi a tempo indeterminato delle Università, 24 febbraio 2026",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026_02_24_CIR-TECNOLOGI-SEQ.pdf",
+                "sha256": "9d464fcfabd7c254ab6d9249a4900c3d1b0ed2543752e061b7c34771bad1275c"
               },
-              "section": "Art. 80 c. 1 (tredicesima mensilità)",
-              "quote": "spetta una tredicesima mensilità corrisposta nel mese di dicembre di ogni anno.",
-              "page": "52"
+              "page": "9",
+              "section": "Tabella A - Stipendio tabellare annuo, posizioni stipendiali da 0 a 5; art. 1 c. 3",
+              "quote": "Tabella A Stipendio tabellare annuo Valori in Euro per 12 mensilità cui aggiungere la 13^ mensilità [...] da 0 a 5 33.000,00"
             },
-            "extraction": {
-              "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-12T07:59:31Z",
-              "verification_status": "unverified",
-              "effective_from": "2007-11-29"
-            },
-            "note": "Kept in force by the CCNL Istruzione e Ricerca 2022-2024 of 23 December 2025, art. 1 c. 13 ('continuano a trovare applicazione [...] i CCNL dei precedenti comparti'). Copy of the ARAN text hosted by the USR Friuli Venezia Giulia. Scuola section only."
+            "transformation": "Sequence table A states twelve ordinary months plus a thirteenth; the 2026 B1 and B2 update that same tabular amount for thirteen monthly payments from 1 March 2026."
           }
         }
       ]
@@ -118,16 +110,15 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-ir-2025-2027",
-            "title": "CCNL sui principali aspetti del trattamento economico, Comparto Istruzione e Ricerca 2025-2027, 1 luglio 2026",
+            "document_id": "sequenza-tecnologi-2026-02-24",
+            "title": "Sequenza contrattuale per i tecnologi a tempo indeterminato delle Università, 24 febbraio 2026",
             "kind": "amministrazione",
-            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-            "published_on": "2026-07-01",
-            "sha256": "8bced4eb922070bfc30ee5ec9aaa3f4644a6b251b1b48da492843be2a4758904"
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026_02_24_CIR-TECNOLOGI-SEQ.pdf",
+            "sha256": "9d464fcfabd7c254ab6d9249a4900c3d1b0ed2543752e061b7c34771bad1275c"
           },
-          "page": "22",
-          "section": "Tabella B2 - UNIVERSITÀ, personale Aree e CEL",
-          "quote": "Nuova retribuzione tabellare annua"
+          "page": "6",
+          "section": "Art. 6, Posizioni stipendiali all’interno del profilo",
+          "quote": "La valutazione avviene nel mese di dicembre dell’anno di riferimento ed il passaggio alla posizione stipendiale superiore decorre dal 1° gennaio dell’anno immediatamente successivo."
         },
         "extraction": {
           "method": "ai",
@@ -136,7 +127,7 @@
           "effective_from": "2024-01-01",
           "verification_status": "unverified"
         },
-        "transformation": "One tabellare per area, without seniority steps (the differenziali economici are individual, paid by the caller). The tecnologi a tempo indeterminato (from 1.3.2026) have six posizioni stipendiali (0-5, 6-11, 12-17, 18-23, 24-30, 31 and more years) as five steps after 6, 12, 18, 24 and 31 years (72, 72, 72, 72, 84 months)."
+        "transformation": "Five steps take effect in January after the year each period of service completes. A negative evaluation or disciplinary suspension is a caller-stated step_months_adjustment."
       },
       "tiers": [
         {
@@ -584,7 +575,8 @@
             }
           }
         }
-      ]
+      ],
+      "effective_from": "next_january"
     },
     "employer_funds": [
       {
@@ -663,7 +655,29 @@
         },
         "note": "Kept in force by the CCNL Istruzione e Ricerca 2022-2024 of 23 December 2025, art. 1 c. 13 ('continuano a trovare applicazione [...] i CCNL dei precedenti comparti'). Copy of the ARAN text hosted by the USR Friuli Venezia Giulia. Scuola section only."
       }
-    }
+    },
+    "meal_employee_contribution": {
+      "numerator": 1,
+      "denominator": 3,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-universita-2006-2009",
+            "title": "CCNL Università 16 ottobre 2008, 2006-2009",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+            "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f",
+            "published_on": "2008-10-16"
+          },
+          "page": "46",
+          "section": "Art. 60 c. 1",
+          "quote": "E’ dovuto il contributo di 1/3 da parte del personale per l’erogazione del buono pasto nell’ipotesi che il costo del pasto medesimo ecceda l’importo del pasto-tipo."
+        },
+        "transformation": "For a university-adopted voucher, the worker contributes one third of the excess above the standard meal cost; this welfare contribution is not an additional technologist salary item (sequence art. 2, PDF p. 4)."
+      }
+    },
+    "absorb_seniority_steps": true
   },
   "levels": [
     {
@@ -831,6 +845,14 @@
         "kind": "info",
         "capability": "termination_notice",
         "text": "TERMINATION NOTICE (art. 43 of the University CCNL of 2008, applied by the sequence of 24 February 2026): 2, 3, 4 months up to 5, 10, over 10 years; resignation at half; from the next 1st or 16th."
+      },
+      {
+        "kind": "info",
+        "text": "Salary-step eligibility assumes a positive December evaluation unless the caller states a negative review (12 months) or disciplinary suspension (12 or 24 months) through SeniorityFact.step_months_adjustment. A step earned in a year is first paid the following January (sequence art. 6, PDF p. 6)."
+      },
+      {
+        "kind": "info",
+        "text": "Sequence art. 7(2), PDF p. 7: an absorbable IndividualElement for the reserved competition loses not only future tabular increases but also newly payable salary positions after the grant; the caller states both the personal difference and recognised seniority. The element never becomes negative."
       }
     ]
   },
@@ -840,14 +862,42 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "31c8b64ac7a32450d8947a8bc8b470653910cc2cb0d37c6f02ccc35df25aefa2",
+    "source_hash": "08ca485479121f81028f02412a7a1a311edd066ba06ca42f0941e98f3ecfb6dd",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
   "work_rules": {
     "time_supplements": {
       "hourly_base_method": "minimo_tabellare",
-      "overtime_bands": []
+      "overtime_bands": [],
+      "normal_week": {
+        "hours": {
+          "periods": [
+            {
+              "valid_from": "2026-02-25",
+              "valid_until": null,
+              "value": "36"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "sequenza-tecnologi-2026-02-24",
+              "title": "Sequenza contrattuale per i tecnologi a tempo indeterminato delle Università, 24 febbraio 2026",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026_02_24_CIR-TECNOLOGI-SEQ.pdf",
+              "sha256": "9d464fcfabd7c254ab6d9249a4900c3d1b0ed2543752e061b7c34771bad1275c"
+            },
+            "page": "5",
+            "section": "Art. 3 c. 1",
+            "quote": "L’orario di lavoro dei tecnologi è di 36 ore settimanali ed è articolato su cinque o sei giorni, con orario convenzionale rispettivamente di 7 ore e 12 minuti e di 6 ore."
+          },
+          "transformation": "The full-time week is 36 hours, without importing the university-area working time rules; 36 x 52 / 12 = 156 hours is the existing monthly divisor. Five/six-day time credit requires separate conditional accounting and is not inferred from this normal-week field."
+        }
+      },
+      "hourly_divisor_weekly_hours": "36"
     },
     "absence_rules": {
       "daily_divisor_method": "by_30",
@@ -868,47 +918,230 @@
           "quote": "4. La retribuzione giornaliera si ottiene dividendo la corrispondente retribuzione mensile per 30."
         },
         "transformation": "The CCNL of the comparto Istruzione e Ricerca (2019-2021, 2022-2024, 2025-2027) states no daily pay for the deduction of an unpaid absence (aspettativa, sciopero, assenza ingiustificata); no official source (MEF, NoiPA, ARAN) fixing it was found. By the maintainer's decision of 2026-11-15 the deduction takes the 1/30 of the monthly pay of the public payroll practice, the rule the ARAN states for the comparto Funzioni Centrali (art. 29 c. 4, quoted)."
-      }
+      },
+      "hours": {
+        "method": "up_to_day",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-universita-2006-2009",
+              "title": "CCNL Università, 16 October 2008",
+              "kind": "associazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+              "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f"
+            },
+            "page": "14",
+            "section": "Art. 17 - Trattenute per scioperi brevi",
+            "quote": "le relative trattenute sulle retribuzioni sono limitate alla effettiva durata della astensione dal lavoro."
+          },
+          "transformation": "Art. 17 prices every short-strike hour, even on a six-day schedule. For unrecovered short leave 2024 art. 100(3) PDF p. 119 separately provides proportional deduction, priced from the sequence tabellare alone. The monthly 2,878.15 over the existing 156-hour divisor is the entry-band hourly base from March 2026."
+        },
+        "each_hour_reasons": [
+          "strike"
+        ]
+      },
+      "reasons": [
+        {
+          "reason": "other_employment",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "published_on": "2024-01-18",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "122",
+              "section": "Art. 103 c. 2",
+              "quote": "possono essere collocati in aspettativa senza assegni per realizzare l’esperienza di una diversa attività lavorativa."
+            },
+            "transformation": "The caller reports approved unpaid days; the sequence tabellare is the only fixed pay. Two days of the EUR 2,878.15 March 2026 entry salary over 30 = EUR 191.88 deducted."
+          }
+        },
+        {
+          "reason": "spouse_abroad",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-universita-2006-2009-rev",
+                "title": "CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato)",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+                "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f",
+                "published_on": "2008-10-16"
+              },
+              "page": "27",
+              "section": "Art. 33 c. 1",
+              "quote": "può chiedere un’aspettativa senza assegni"
+            },
+            "transformation": "The caller reports the approved leave, one day at the monthly sequence pay / 30; no university-area allowance."
+          }
+        }
+      ]
     },
     "leave_rules": {
-      "default_annual_days": "32",
+      "default_annual_days": "28",
       "entitlement_tiers": [
         {
           "service_months_min": 0,
-          "annual_days": "30"
+          "annual_days": "26"
         },
         {
           "service_months_min": 36,
-          "annual_days": "32"
+          "annual_days": "28"
         }
       ],
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-scuola-2006-2009-aran",
-            "title": "CCNL Comparto Scuola 2006-2009, 29 novembre 2007",
+            "document_id": "ccnl-ir-2019-2021",
+            "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
             "kind": "amministrazione",
-            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
-            "published_on": "2007-11-29",
-            "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+            "published_on": "2024-01-18",
+            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
           },
-          "page": "23",
-          "section": "Art. 13 cc. 2-4 (ferie)",
-          "quote": "I dipendenti neo-assunti nella scuola hanno diritto a 30 giorni lavorativi di ferie"
+          "page": "111",
+          "section": "Art. 95 cc. 2-5",
+          "quote": "i giorni di ferie spettanti ai sensi dei commi 2e 3 sono ridotti, rispettivamente, a 28 e 26"
         },
-        "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-12T08:24:13Z",
-          "verification_status": "verified",
-          "effective_from": "2007-11-29",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-12T08:24:13Z",
-          "review_id": "2026-10-12-ai"
+        "transformation": "Entitlement and monthly accrual read directly from the signed university article."
+      },
+      "week_days_annual_days": [
+        {
+          "days": 6,
+          "annual_days": "32",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "30"
+            },
+            {
+              "service_months_min": 36,
+              "annual_days": "32"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "published_on": "2024-01-18",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "113",
+              "section": "Art. 95 cc. 2-4",
+              "quote": "La durata delle ferie è di 32 giorni lavorativi"
+            },
+            "transformation": "Six-day entitlement under the legal treatment granted by sequence Art. 2, p. 4."
+          },
+          "permit_hours": [
+            {
+              "bucket": "ex_festivita",
+              "hours": "24",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-ir-2019-2021",
+                    "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                    "published_on": "2024-01-18",
+                    "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+                  },
+                  "page": "113",
+                  "section": "Art. 95 c. 6",
+                  "quote": "A tutti i dipendenti sono altresì attribuite 4 giornate di riposo da fruire nell’anno solare"
+                },
+                "transformation": "Four six-hour days = 24 hours annually."
+              }
+            }
+          ]
+        }
+      ],
+      "vertical_week_prorated": true,
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ir-2019-2021",
+              "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "published_on": "2024-01-18",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            },
+            "page": "111-112",
+            "section": "Art. 95 c. 7",
+            "quote": "La frazione di mese superiore a quindici giorni è considerata a tutti gli effetti come mese intero."
+          },
+          "transformation": "Entitlement and monthly accrual read directly from the signed university article."
+        }
+      },
+      "termination": {
+        "ferie_divisor": "30",
+        "permits_hourly": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ir-2019-2021",
+              "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "published_on": "2024-01-18",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            },
+            "page": "114-115",
+            "section": "Art. 95 cc. 9, 15 and joint declaration 7",
+            "quote": "Le ferie maturate e non godute per esigenze di servizio sono monetizzabili solo all’atto della cessazione del rapporto di lavoro"
+          },
+          "transformation": "The caller certifies impossibility not attributable to the worker. Valuation at monthly sequence salary / 30 is derived, not a quoted cashout rate."
         },
-        "transformation": "32 days (c. 2), 30 for the first 3 years of service (cc. 3-4: 'Dopo 3 anni di servizio, a qualsiasi titolo prestato'). The CCNL counts the three years in any public administration ('a qualsiasi titolo prestato' / 'presso una qualsiasi pubblica amministrazione'); the tiers read the seniority with this employer, so a worker with earlier public service gets 26 (30) days when the text gives 28 (32): state the seniority with the earlier public service included."
-      }
+        "requires_cashout_eligibility": true
+      },
+      "permits": [
+        {
+          "bucket": "ex_festivita",
+          "annual_hours": [
+            {
+              "hours": "28.8"
+            }
+          ],
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "published_on": "2024-01-18",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "113",
+              "section": "Art. 95 c. 6",
+              "quote": "A tutti i dipendenti sono altresì attribuite 4 giornate di riposo da fruire nell’anno solare"
+            },
+            "transformation": "Four days at 36/5 hours = 28.8 hours each year; sequence Art. 2, PDF p. 4 extends legal treatment, not university pay."
+          }
+        }
+      ]
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",
@@ -934,31 +1167,83 @@
               }
             ]
           }
-        ]
+        ],
+        "excluded_from_counts": {
+          "therapy_days": true,
+          "therapy_in_full": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-universita-2006-2009-rev",
+                "title": "CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato)",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+                "published_on": "2008-10-16",
+                "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f"
+              },
+              "page": "29",
+              "section": "Art. 35 c. 14",
+              "quote": "Pertanto per i giorni anzidetti di assenza spetta l'intera retribuzione."
+            },
+            "note": "Certified therapy days declared by the caller are outside the comporto and paid in full under Art. 35 c. 14 p. 29; first-ten-day accessory deduction does not apply to protected therapy days.",
+            "transformation": "Days of certified therapies stated in SicknessEpisode.excluded_comporto_days are excluded from the three-year count and paid at 100%."
+          }
+        }
       },
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-scuola-2006-2009-aran",
-            "title": "CCNL Comparto Scuola 2006-2009, 29 novembre 2007",
+            "document_id": "aran-ccnl-universita-2006-2009-rev",
+            "title": "CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato)",
             "kind": "amministrazione",
-            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
-            "published_on": "2007-11-29",
-            "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+            "published_on": "2008-10-16",
+            "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f"
           },
-          "page": "27-28",
-          "section": "Art. 17 cc. 1, 8 (assenze per malattia)",
-          "quote": "b) 90% della retribuzione di cui alla lett. a) per i successivi 3 mesi di assenza;"
+          "page": "28",
+          "section": "Art. 35 cc. 1, 8",
+          "quote": "per i primi 9 mesi di assenza, il trattamento economico fondamentale di cui all’art.83"
         },
-        "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-12T08:24:13Z",
-          "verification_status": "unverified",
-          "effective_from": "2007-11-29"
+        "transformation": "Nine months at 100%, three at 90%, six at 50% of sequence tabular salary only. Thirty-day conventional months (270, 90, 180). The technologist has no guaranteed university allowance."
+      },
+      "medical_visit_hours_limit": "18",
+      "medical_visit_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-ir-2019-2021",
+            "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+            "published_on": "2024-01-18",
+            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+          },
+          "page": "119-120",
+          "section": "Art. 101 cc. 1, 3(b), 4, 6",
+          "quote": "fruibili su base sia giornaliera che oraria, nella misura massima di 18 ore annuali"
         },
-        "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. The cut of the accessory pay of the first 10 days (D.L. 112/2008 art. 71 c. 1) is not modelled."
+        "transformation": "Hourly leave preserves sequence tabular pay; daily leave loses only actual accessory pay during first ten days. Six hourly visit hours count as one sickness day; caller supplies used hours."
+      },
+      "first_days_without_accessory_pay": 10,
+      "service_cause_full_pay": true,
+      "service_cause_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "aran-ccnl-universita-2006-2009-rev",
+            "title": "CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato)",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+            "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f",
+            "published_on": "2008-10-16"
+          },
+          "page": "30",
+          "section": "Art. 39 c. 2",
+          "quote": "al lavoratore spetta l’intera retribuzione di cui all’art. 35, comma 8, lett. a), per tutti i periodi di conservazione del posto"
+        },
+        "transformation": "Sequence art. 2 PDF p. 4 grants the university legal protection, while its own tables set the entire fixed pay. The 2027 entry tabellare is EUR 3,076.87, and service-caused sickness retains all of it even after nine months. No university-area allowance is present; D.L. 112/2008 art. 71 first-ten-day accessory deduction has no accessory base here."
       }
     },
     "parental_hourly": {
@@ -975,12 +1260,13 @@
             "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
             "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
           },
-          "page": "122 (PDF; 120 stampata)",
-          "section": "Art. 102, comma 2 (nuovo comma 13 dell'art. 31 CCNL 16/10/2008)",
-          "quote": "   13. I genitori lavoratori, anche adottivi o affidatari, con rapporto di lavoro, sia a\n   tempo pieno che a tempo parziale, possono fruire anche su base oraria dei periodi\n   di congedo parentale. Tale modalità di utilizzo non è cumulabile con gli altri\n   permessi e riposi previsti dal d.lgs. n. 151 del 2001. Ai fini del computo dei giorni\n   di congedo parentale fruiti da un lavoratore a tempo pieno, 6 ore di congedo\n   parentale sono convenzionalmente equiparate ad un giorno. In caso di part time il\n   suddetto numero di ore è riproporzionato per tenere conto della minore durata media\n   della prestazione lavorativa. I congedi parentali ad ore non sono, in ogni caso,\n   fruibili per meno di un’ora e non riducono le ferie.”"
+          "page": "122",
+          "section": "Art. 102 c. 2 (new Art. 31 c. 13)",
+          "quote": "Ai fini del computo dei giorni di congedo parentale fruiti da un lavoratore a tempo pieno, 6 ore di congedo parentale sono convenzionalmente equiparate ad un giorno."
         },
-        "transformation": "Il comma equipara espressamente 6 ore a una giornata per il tempo pieno e riproporziona tale numero per il part-time. La decorrenza del 19/01/2024 deriva dall'art. 2, comma 2 (giorno successivo alla stipulazione del 18/01/2024)."
-      }
+        "transformation": "2024 Art. 102, PDF pp. 121-122; sequence Art. 2 p. 2 extends legal treatment to technologists, pay exclusively from sequence."
+      },
+      "daily_quota_hours": true
     },
     "sunday_holidays": {
       "holidays": [
@@ -1446,7 +1732,107 @@
             "transformation": "Our reading: the hours are paid whole. C. 2 gives them the rules of the life-saving therapies, and art. 35 c. 14 of the CCNL of 16 October 2008 (PDF p. 29: \"spetta l'intera retribuzione\") (sequenza 24 February 2026 art. 2, the treatment of the university staff) pays whole the days of those. INPS circ. 152 of 19 December 2025 (copy https://www.fiscoetasse.com/files/21057/circolare-numero-152-del-19-12-2025.pdf) says that the administration pays the hours (par. 3) and declares them as ordinary service, \"da coprire con contribuzione obbligatoria\" (par. 6). The other reading is the 66.66% that circular sets for the workers INPS pays, from the \"indennità economica\" of the same comma: a third less, 78.39 in place of 117.60 for ten hours of an assistente of the Funzioni Centrali (1,834.56 / 156 = 11.76 an hour). The texts leave the doubt; the reading in favour of the worker holds. Limit: the ten hours are counted within one event; those of other events and other months of the year are not, so the caller keeps the count."
           }
         }
-      ]
+      ],
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "advanced": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aran-ccnl-universita-2006-2009-rev",
+              "title": "CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato)",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+              "published_on": "2008-10-16",
+              "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f"
+            },
+            "page": "30",
+            "section": "Art. 39 c. 1",
+            "quote": "In tali periodi al dipendente spetta l'intera retribuzione di cui all’art. 35, comma 8, lett. a)."
+          },
+          "transformation": "Art. 39(1) refers to full fundamental pay under Art. 35(8a). Sequence Art. 2, PDF p. 4 sets only tabular plus locally funded performance; no university area allowances are owed. No separate INAIL payment is advanced on this state payroll."
+        },
+        "excluded": [],
+        "inail_indemnity": false
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "TECNOLOGO"
+        ],
+        "hours": "4",
+        "of_minimum": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ir-2019-2021",
+              "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "published_on": "2024-01-18",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            },
+            "page": "34-35",
+            "section": "Art. 24 c. 1 lett. c), d)-e); Art. 25 cc. 3-4",
+            "quote": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;"
+          },
+          "transformation": "The sequence art. 2 (PDF p. 4) adopts the university legal treatment, while all pay comes from its own tabellare. A fine is capped at four tabellare hours, at the existing 156-hour divisor (36 x 52 / 12). A disciplinary unpaid suspension is recorded as a caller-imposed absence; no university-area allowances are included."
+        }
+      }
+    ],
+    "criminal_suspension": {
+      "table_share": "0.5",
+      "seniority_whole": false,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-ir-2019-2021",
+            "title": "CCNL Comparto Istruzione e Ricerca, 18 January 2024",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+          },
+          "page": "42",
+          "section": "Art. 27 c. 7",
+          "quote": "Al dipendente sospeso, ai sensi del presente articolo, sono corrisposti un'indennità pari al 50% dello stipendio tabellare, nonché gli assegni del nucleo familiare e la retribuzione individuale di anzianità, ove spettanti."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T21:00:51Z",
+          "verification_status": "verified",
+          "effective_from": "2024-01-19",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T21:00:51Z",
+          "review_id": "2026-12-24-ai-universita-aran-employer-paid-leaves"
+        },
+        "transformation": "Sequence art. 2 PDF p. 4 makes university disciplinary law applicable but reserves all pay to its own table. Apply 50% of the sequence tabellare only, EUR 1,439.08 from March 2026 in the entry band. No university-area allowance or RIA is defined for this profile; a family allowance, when legally due, is stated separately by the caller."
+      }
+    },
+    "union_dues": {
+      "payments": 12,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-ir-2019-2021",
+            "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+            "published_on": "2024-01-18",
+            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+          },
+          "page": "101",
+          "section": "Art. 83 cc. 1-4",
+          "quote": "La delega ha effetto dal primo giorno del mese successivo a quello del rilascio."
+        },
+        "transformation": "The union sets the monthly amount, reported by the caller with the effective first of month after delegation. The sequence art. 2 PDF p. 4 grants the university legal delegation rule but not the pay elements of other university areas. Deduct on 12 regular months only, not the thirteenth."
+      }
     }
   },
   "verification": {

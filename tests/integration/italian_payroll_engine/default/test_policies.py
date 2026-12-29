@@ -48,6 +48,14 @@ _CATALOG = load_capability_catalog(2026)
 
 #: ``requires_fact`` fields without a case, and why.
 _NOT_EXERCISED: dict[str, str] = {
+    "EmployerProfile.bank_service_lapsed_hours": (
+        "read only after the conditional bank deadline; "
+        "test_ricerca_bank_text.py tests the missing and stated fact"
+    ),
+    "EmployerProfile.bank_overtime_hourly_amount": (
+        "read only for a service-prevented bank hour after its deadline; "
+        "test_ricerca_bank_text.py tests the missing and stated fact"
+    ),
     "HomeWorkFacts.ern_tariff_pay": (
         "pension fund cohort needs ERN tariff; textile pension tests check "
         "the missing-tariff error"
@@ -544,6 +552,10 @@ _NAMES_NOT_SHOWN: dict[str, str] = {
     "PeriodFacts.agreed_diaria_days": (
         "honoured by the non-blocking agreed_diaria_days_unknown notice, not a "
         "blocker; test_diaria_issue shows the notice"
+    ),
+    "PeriodFacts.thirteenth_reduced_ratei": (
+        "earlier absence history is a nonblocking thirteenth notice; the "
+        "agreement-specific default pair is tested in the builder"
     ),
     "PeriodFacts.thirteenth_shift_months": (
         "honoured by the non-blocking thirteenth_shift_months_unknown notice, not a "

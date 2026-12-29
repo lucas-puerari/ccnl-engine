@@ -7,6 +7,7 @@ from typing import Annotated, Literal, Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.compensation.allowance.term.models import AppointmentLimit
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
@@ -193,6 +194,7 @@ class Allowance(BaseModel):
     apprentices: bool = True
     absence_relevant: bool = True
     accessory_pay: bool = False
+    reinstatement_relevant: bool = False
     owed_without_pay: bool = False
     indemnity_relevant: bool = True
     part_time_proportionable: bool = True
@@ -211,6 +213,8 @@ class Allowance(BaseModel):
     legacy_section: bool | None = None
     permanent_only: bool = False
     fixed_term_role: str | None = None
+    fixed_term_roles: tuple[str, ...] = ()
+    fixed_term_limit: AppointmentLimit | None = None
     below_weekly_hours: Decimal | None = Field(default=None, gt=0)
     individual: bool = False
     territorial: bool = False

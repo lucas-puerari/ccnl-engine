@@ -120,6 +120,10 @@ La base è la retribuzione di giugno («in atto al 30 giugno»). Otto clausole n
 
 L'evento paga il premio del turno. Alcuni CCNL includono anche la media del ciclo nei giorni non lavorati (`work_rules.shift_averages`; Chimica art. 10). Usa il ruolo in `Employment.roles`: per `turno_3x7` la media è il 18% della paga mensile. Entra nella tredicesima, nei giorni di ferie godute, nelle festività da lunedì a venerdì senza `HolidayWorkEvent`, nelle festività domenicali, in malattia, infortunio, maternità, ferie residue e indennità di preavviso alla cessazione. Per D1 a 2.420,26 €, sono 435,65 € di tredicesima e 19,92 € per giorno di ferie. Non entra nei permessi a ore; entra nel TFR di malattia, infortunio e maternità.
 
+`parameters.thirteenth_reduced_pay` abilita la riduzione proporzionale dei ratei della tredicesima nei periodi retribuiti solo in parte.
+
+`PeriodFacts.thirteenth_reduced_ratei` indica i ratei persi nei mesi precedenti che il cedolino isolato non può osservare, per esempio 0,5 ratei per un mese intero pagato al 50%.
+
 Il ciclo ruota regolarmente. Se il lavoratore è turnista solo per parte dell'anno, passa `PeriodFacts.thirteenth_shift_months`; altrimenti contano tutti i mesi maturati, con l'avviso non bloccante `thirteenth_shift_months_unknown`. Senza `HolidayWorkEvent`, il motore tratta la festività come non lavorata, non sa se era riposo del ciclo. La media vale per le festività da lunedì a venerdì: non per un sabato festivo anche se il ciclo prevede sabati.
 
 Una clausola può prevedere solo `rates` per i giorni non lavorati oppure `thirteenth_rates` per la tredicesima. Se il CCNL paga i turni mensilmente (Chimica, Lubrificanti e GPL artt. 9/10: 18.5, 11.5, 10.5 o 4.5% secondo il ruolo), `monthly_allowances` elenca l'indennità del livello. La quota della 13ª e della 14ª mensilità è un dodicesimo per mese in turno: `thirteenth_shift_months` e `fourteenth_shift_months`. Nel settore Lubrificanti e GPL contano solo i mesi interi («dodicesimi interi»); nella Chimica una frazione oltre 15 giorni vale un mese.

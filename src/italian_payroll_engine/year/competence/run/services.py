@@ -32,6 +32,7 @@ from italian_payroll_engine.extra_month.qualification.services import (
     non_accruing_days,
     termination_settlements,
 )
+from italian_payroll_engine.extra_month.reduced_pay.services import reduced_shares
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 from italian_payroll_engine.period.inputs import PeriodInput
 from italian_payroll_engine.period.request.opening_state import with_other_employers
@@ -110,6 +111,7 @@ class YearPlan:
     accrual_rule: MonthAccrualRule = DEFAULT_MONTH_ACCRUAL_RULE
     unknown_accrual: frozenset[date] = frozenset()
     leave_share: LeaveShare | None = None
+    reduced_pay_days: dict[date, Decimal] = field(default_factory=dict)
     kind_days: KindDays = field(default_factory=dict)
     monthly: dict[str, tuple[ExtraMonthAccrual, ...]] = field(default_factory=dict)
 
@@ -208,6 +210,7 @@ def plan_year(
         accrual_rule=accrual_rule,
         unknown_accrual=unknown_days,
         leave_share=leave_share(extra_month_share, events),
+        reduced_pay_days={} if ccnl is None else reduced_shares(ccnl, events),
         kind_days=kind_days,
         monthly=monthly,
     )

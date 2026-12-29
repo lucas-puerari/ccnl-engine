@@ -38,6 +38,8 @@ class EntryPay(BaseModel):
             order; the last ends when the entry pay ends.  A ``percentage``
             pays that share of the minimo alone.
         excluded_levels: Levels the entry pay is not applicable to.
+        comporto: Calendar sick days kept across the whole permanent reinsertion
+            contract, summed over all episodes; ``None`` for no special limit.
         required_role: Assignment the employer must explicitly certify.
         suspended_from: First hire day the clause was suspended for (Logistica,
             craft section Art. 5: "per i contratti stipulati a far data dal 1°
@@ -56,6 +58,7 @@ class EntryPay(BaseModel):
 
     periods: tuple[UnderClassificationPeriod, ...] = Field(min_length=1)
     excluded_levels: tuple[str, ...] = ()
+    comporto: int | None = Field(default=None, ge=1)
     required_role: str | None = None
     suspended_from: date | None = None
     suspended_until: date | None = None

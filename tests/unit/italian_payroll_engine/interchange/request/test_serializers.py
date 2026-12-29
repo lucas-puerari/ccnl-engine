@@ -112,6 +112,7 @@ from italian_payroll_engine.employment.sharing.inputs import SharedWeeklyHours
 from italian_payroll_engine.employment.spell.models import EmploymentSpell
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.facade import WorkEvent
+from italian_payroll_engine.events import ReinstatementBackpayEvent
 from italian_payroll_engine.extra_month.monthly.inputs import MonthlyRateiEvent
 from italian_payroll_engine.extra_month.schedule.models import (
     ExtraMonthKind,
@@ -177,6 +178,7 @@ from italian_payroll_engine.seniority.inputs import (
 )
 from italian_payroll_engine.severance.advance.inputs import TfrAdvanceEvent
 from italian_payroll_engine.severance.provision.models import TfrFundBalance
+from italian_payroll_engine.sickness.medical.inputs import MedicalVisitEvent
 from italian_payroll_engine.sickness.models import SeriousIllnessKind, SicknessEpisode
 from italian_payroll_engine.tax_credit.art15.inputs import Art15Expense, Art15Kind
 from italian_payroll_engine.tax_credit.foreign.inputs import (
@@ -242,6 +244,9 @@ _EVENTS: dict[type, WorkEvent] = {
         ArrearsEvent(
             _DAY, _AMOUNT, Decimal("0.23"), reference_period=PeriodId(2025, 6)
         ),
+        ReinstatementBackpayEvent(
+            _DAY, date(2026, 1, 1), date(2026, 1, 31), Decimal(0)
+        ),
         BilateralFundEvent(_DAY, Decimal("10.00"), Decimal("20.00")),
         BonusEvent(
             _DAY, _AMOUNT, kind="contract_renewal", agreement_signed_on=date(2025, 1, 1)
@@ -281,6 +286,7 @@ _EVENTS: dict[type, WorkEvent] = {
         ),
         MonthlyRateiEvent(_DAY),
         DisciplinaryFineEvent(_DAY, Decimal("12.50"), unjustified_absence=True),
+        MedicalVisitEvent(_DAY, hours=Decimal(2), used_hours=Decimal(4)),
         HardshipWorkEvent(
             _DAY, Decimal(8), ("galleria_fronte",), {"galleria_fronte": Decimal("0.4")}
         ),

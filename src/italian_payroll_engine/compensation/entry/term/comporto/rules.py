@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+from datetime import date
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.employment.contract.types import Permanent
 from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.errors import MissingRequiredFactError
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
@@ -13,7 +16,61 @@ if TYPE_CHECKING:
     )
     from italian_payroll_engine.sickness.integration.models import SicknessRules
 
-__all__ = ["with_term_comporto"]
+__all__ = ["with_permanent_comporto", "with_term_comporto"]
+
+
+def with_permanent_comporto(
+    ccnl: CCNL,
+    contract: object,
+    hired_on: date | None,
+    period: date,
+    level_code: str | None = None,
+) -> CCNL:
+    """Keep the job for the sum of calendar sick days since this hire.
+
+    The 2018 wood and stone reinsertion clause sets no lookback. The window
+    spans the entire contract through this period, including earlier episodes.
+
+    Returns:
+        The agreement with the clause's limit, or the unchanged agreement
+        when this permanent worker does not use that clause.
+
+    Raises:
+        MissingRequiredFactError: When the hire date needed to count all
+            episodes of a selected reinsertion contract is missing.
+    """
+    rule, work = ccnl.entry_pay, ccnl.work_rules
+    if not isinstance(contract, Permanent) or not contract.entry_pay or rule is None:
+        return ccnl
+    selected = rule.named(contract.entry_pay_clause)
+    if (
+        selected is None
+        or selected.comporto is None
+        or level_code in selected.excluded_levels
+        or work is None
+    ):
+        return ccnl
+    rules = work.sickness_rules
+    if rules is None:
+        return ccnl
+    if hired_on is None:
+        msg = "permanent reinsertion comporto needs EmploymentPeriod.started_on"
+        raise MissingRequiredFactError(msg, feature="sickness")
+    months = (period.year - hired_on.year) * 12 + period.month - hired_on.month + 2
+    held = _by_window(rules, selected.comporto, months)
+    held = held.model_copy(
+        update={
+            "comporto_windows": tuple(
+                window.model_copy(update={"serious_window_months": months})
+                if window.serious_window_months is not None
+                else window
+                for window in held.comporto_windows
+            )
+        }
+    )
+    return ccnl.model_copy(
+        update={"work_rules": work.model_copy(update={"sickness_rules": held})}
+    )
 
 
 def _over_episodes(

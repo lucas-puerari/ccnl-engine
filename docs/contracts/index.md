@@ -3,7 +3,7 @@
 
 # Elenco dei contratti
 
-**137 contratti: 0 verificati da una persona, 38 verificati da AI, 99 in bozza.**
+**137 contratti: 0 verificati da una persona, 39 verificati da AI, 98 in bozza.**
 
 Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contratti con più lavoratori.
 
@@ -11,11 +11,11 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 |---|---:|---|---:|---|
 | [CCNL Terziario, Distribuzione e Servizi (Confcommercio)](commercio-confcommercio.md) | 2.353.179 | marzo&nbsp;2024 | 130 su 130 | 🤖&nbsp;AI |
 | [CCNL Metalmeccanici e Installatori di Impianti (Federmeccanica-Assistal)](metalmeccanico-federmeccanica.md) | 1.584.560 | novembre&nbsp;2025 | 104 su 104 | 🤖&nbsp;AI |
-| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, AFAM (Alta formazione artistica, musicale e coreutica)](afam-aran.md) | 1.254.737 | luglio&nbsp;2026 | 63 su 70 | 📝&nbsp;Bozza |
-| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Enti pubblici di ricerca (ASI compresa)](enti-ricerca-aran.md) | 1.254.737 | luglio&nbsp;2026 | 123 su 139 | 📝&nbsp;Bozza |
-| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN](istruzione-ricerca-aran.md) | 1.254.737 | luglio&nbsp;2026 | 165 su 171 | 📝&nbsp;Bozza |
-| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Università (personale tecnico-amministrativo e CEL)](universita-aran.md) | 1.254.737 | luglio&nbsp;2026 | 131 su 140 | 📝&nbsp;Bozza |
-| [CCNL Comparto Istruzione e Ricerca 2025-2027 (trattamento economico) - ARAN, Università, tecnologi a tempo indeterminato](universita-tecnologi-aran.md) | 1.254.737 | luglio&nbsp;2026 | da leggere | 📝&nbsp;Bozza |
+| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, AFAM (Alta formazione artistica, musicale e coreutica)](afam-aran.md) | 1.254.737 | luglio&nbsp;2026 | 71 su 71 | 📝&nbsp;Bozza |
+| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Enti pubblici di ricerca (ASI compresa)](enti-ricerca-aran.md) | 1.254.737 | luglio&nbsp;2026 | 140 su 140 | 📝&nbsp;Bozza |
+| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN](istruzione-ricerca-aran.md) | 1.254.737 | luglio&nbsp;2026 | 171 su 171 | 📝&nbsp;Bozza |
+| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Università (personale tecnico-amministrativo e CEL)](universita-aran.md) | 1.254.737 | luglio&nbsp;2026 | 140 su 140 | 📝&nbsp;Bozza |
+| [CCNL Comparto Istruzione e Ricerca 2025-2027 (trattamento economico) - ARAN, Università, tecnologi a tempo indeterminato](universita-tecnologi-aran.md) | 1.254.737 | luglio&nbsp;2026 | 132 su 132 | 📝&nbsp;Bozza |
 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (conviventi)](lavoro-domestico-convivente.md) | 804.464 | ottobre&nbsp;2025 | 69 su 69 | 🤖&nbsp;AI |
 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (conviventi a orario ridotto, art. 14 c. 2)](lavoro-domestico-convivente-orario-ridotto.md) | 804.464 | ottobre&nbsp;2025 | 68 su 68 | 🤖&nbsp;AI |
 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (non conviventi)](lavoro-domestico-non-convivente.md) | 804.464 | ottobre&nbsp;2025 | 69 su 69 | 🤖&nbsp;AI |
@@ -43,7 +43,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | 195.873 | aprile&nbsp;2024 | 153 su 153 | 🤖&nbsp;AI |
 | [CCNL Comparto Funzioni Centrali — Triennio 2022-2024](funzioni-centrali-aran.md) | 192.966 | agosto&nbsp;2026 | 14 su 166 | 📝&nbsp;Bozza |
 | [CCNL Edilizia e Affini Artigianato](edilizia-artigianato-cna.md) | 178.173 | maggio&nbsp;2025 | 208 su 208 | 🤖&nbsp;AI |
-| [CCNL Gomma e Plastica Industria (Federazione Gomma Plastica)](gomma-plastica-federazione-gomma-plastica.md) | 161.320 | dicembre&nbsp;2025 | 155 su 155 | 📝&nbsp;Bozza |
+| [CCNL Gomma e Plastica Industria (Federazione Gomma Plastica)](gomma-plastica-federazione-gomma-plastica.md) | 161.320 | dicembre&nbsp;2025 | 155 su 155 | 🤖&nbsp;AI |
 | [CCNL per i lavoratori dell'industria tessile, abbigliamento, moda (SMI)](tessile-smi.md) | 157.917 | novembre&nbsp;2024 | 232 su 232 | 📝&nbsp;Bozza |
 | [CCNL Case di Cura Private - Personale Non Medico (AIOP/ARIS)](sanita-privata-aiop-aris.md) | 146.397 | ottobre&nbsp;2020 | 28 su 185 | 📝&nbsp;Bozza |
 | [CCNL Area Tessile-Moda e Chimica-Ceramica — Artigianato](tessile-moda-artigianato-confartigianato.md) | 143.396 | luglio&nbsp;2024 | da leggere | 📝&nbsp;Bozza |

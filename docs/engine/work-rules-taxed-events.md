@@ -23,6 +23,14 @@ Passa reddito da lavoro dell'anno precedente e rinunce scritte una sola volta in
 
 ## Arretrati da rinnovo { #renewal-arrears }
 
+`ReinstatementBackpayEvent.event_date` indica il giorno del pagamento.
+`first_day` indica il primo giorno non lavorato.
+`last_day` indica l'ultimo giorno non lavorato.
+`already_paid` sottrae le somme già corrisposte, se note.
+`separate_tax_rate` indica l'aliquota degli arretrati di anni precedenti, se nota.
+`unused_deductions` indica le detrazioni non utilizzate, se note.
+Le mensilità reintegrate seguono il rapporto di orario parziale della richiesta e le detrazioni dichiarate si consumano una sola volta sui mesi tassati separatamente.
+
 L'art. 17 c. 1 lett. b TUIR tassa separatamente gli arretrati di anni precedenti dovuti a un accordo collettivo. Passa `separate_tax_rate` oppure `PriorYearTaxFacts.net_income_biennio`: l'art. 21 c. 1 TUIR applica l'aliquota media degli scaglioni dell'anno fiscale a metà del reddito complessivo netto dei due anni precedenti. Se un anno non ha reddito si usa metà dell'altro; se non ne ha nessuno si usa il primo scaglione (c. 3). Le detrazioni non usate negli anni degli arretrati riducono l'imposta (art. 21 c. 4): dichiarale in `ArrearsEvent.unused_deductions`, oppure, per l'una tantum pagata dal motore, in `PriorYearTaxFacts.arrears_unused_deductions`. Se mancano, nessuna riduzione e blocco `arrears_unused_deductions_unknown` con `missing_fact unused_deductions`. Se mancano sia l'aliquota sia il reddito biennale, niente calcolo dell'imposta separata: problema `arrears_separate_rate_unknown` e blocco `missing_fact net_income_biennio`.
 
 Confronta `reference_period` con l'anno fiscale del calcolo: dicembre pagato entro il 12 gennaio appartiene al suo anno.
@@ -74,3 +82,21 @@ Per un tempo determinato, `injury_rules.fixed_term` dà l'integrazione dal giorn
 ## TFR di notti e festivi abituali dell'operaio agricolo { #tfr-of-the-regular-nights-and-holidays-of-a-farm-worker }
 
 Per operai agricoli a tempo determinato, art. 58, il TFR è il 10% della paga per ore di lavoro non ordinario non occasionali e l'8,63% per le altre. Lo straordinario `non_occasional` usa il 10%. Le ore ordinarie notturne o festive `regular`, e le notti di turno salvo indicazione di occasionalità, aggiungono la differenza dell'1,37%. A queste aliquote, superiori alla quota di legge, non si sottrae lo 0,50% della L. 297/1982 art. 3 previsto per i lavoratori a tempo indeterminato.
+
+## Indennità scolastiche, rischio e rimborso chilometrico { #education-risk-and-mileage }
+
+`Employment.roles={"radiation_continuous"}` indica esposizione continua: l'indennità mensile è EUR 103,29.
+
+`Employment.roles={"radiation_partial"}` indica esposizione parziale: l'indennità mensile è EUR 25,82, non cumulabile con quella continua.
+
+`Employment.roles={"school_2023_24_teacher_eligible"}` chiede in questa esecuzione l'una tantum di EUR 111,70 per il servizio pregresso idoneo da docente.
+
+`Employment.roles={"school_2023_24_other_staff_eligible"}` chiede in questa esecuzione l'una tantum di EUR 270,70 per il servizio pregresso idoneo del personale ATA.
+
+`UnaTantumInstallment.paid_in=None` lascia al chiamante la scelta del mese tramite il ruolo richiesto, senza inventare una data.
+
+`TravelAllowanceEvent.mileage_reimbursement` indica il rimborso chilometrico totale approvato dal datore, per esempio EUR 42 su 70 km, senza presumere una tariffa.
+
+Il rimborso chilometrico documentato è esente da imposte e contributi, dentro e fuori il comune (art. 51 c. 5 TUIR come modificato dal D.Lgs. 192/2024, in vigore dal 2025).
+
+`FineCap.derived_annual_hours=324` ricava un tetto di multa di EUR 421,52 da quattro ore della retribuzione mensile di EUR 2.845,25, senza modificare il divisore dello straordinario.

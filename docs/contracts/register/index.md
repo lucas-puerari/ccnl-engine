@@ -5,7 +5,7 @@
 
 Per chi sviluppa o controlla i dati. Se cerchi il tuo contratto, parti da [Elenco dei contratti](../index.md).
 
-**137 file: 0 verificati da una persona, 38 verificati da AI, 99 in bozza.** Comprendono i contratti pubblici ARAN e un decreto del Presidente della Repubblica (DPR 53/2025[^2]). Una bozza serve solo per simulare: la modalità `operational` non la paga (vedi [le modalità](../../trust/reading-a-result.md#simulation-and-operational-modes)). Da Python li cerchi con `search_ccnls()`.
+**137 file: 0 verificati da una persona, 39 verificati da AI, 98 in bozza.** Comprendono i contratti pubblici ARAN e un decreto del Presidente della Repubblica (DPR 53/2025[^2]). Una bozza serve solo per simulare: la modalità `operational` non la paga (vedi [le modalità](../../trust/reading-a-result.md#simulation-and-operational-modes)). Da Python li cerchi con `search_ccnls()`.
 
 ## Quattro aspetti separati
 
@@ -37,11 +37,11 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 |---|---|---|---|---:|:---:|:---:|---|---|---:|:---:|
 | 1 | H011 | [CCNL Terziario, Distribuzione e Servizi (Confcommercio)](commercio-confcommercio.md) | terziario | 2.353.179 | 2024 | ⏳ | base_salary (dal 01/10/2027) | 105 / 13 / 0 / 0 | 130 su 130 | 🤖 |
 | 2 | C011 | [CCNL Metalmeccanici e Installatori di Impianti (Federmeccanica-Assistal)](metalmeccanico-federmeccanica.md) | metalmeccanico | 1.584.560 | 2025 | ✅ | — | 106 / 18 / 0 / 0 | 104 su 104 | 🤖 |
-| 3 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, AFAM (Alta formazione artistica, musicale e coreutica)](afam-aran.md) | Pubblica Amministrazione | 1.254.737 | 2026 | ✅ | — | 26 / 19 / 0 / 0 | 63 su 70 | 📝 |
-| 4 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Enti pubblici di ricerca (ASI compresa)](enti-ricerca-aran.md) | Pubblica Amministrazione | 1.254.737 | 2026 | ✅ | — | 34 / 9 / 0 / 0 | 123 su 139 | 📝 |
-| 5 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN](istruzione-ricerca-aran.md) | Pubblica Amministrazione | 1.254.737 | 2026 | ✅ | — | 60 / 62 / 0 / 0 | 165 su 171 | 📝 |
-| 6 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Università (personale tecnico-amministrativo e CEL)](universita-aran.md) | Pubblica Amministrazione | 1.254.737 | 2026 | ✅ | — | 22 / 13 / 0 / 0 | 131 su 140 | 📝 |
-| 7 | S305 | [CCNL Comparto Istruzione e Ricerca 2025-2027 (trattamento economico) - ARAN, Università, tecnologi a tempo indeterminato](universita-tecnologi-aran.md) | Pubblica Amministrazione | 1.254.737 | 2026 | ✅ | — | 4 / 6 / 0 / 0 | da leggere | 📝 |
+| 3 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, AFAM (Alta formazione artistica, musicale e coreutica)](afam-aran.md) | Pubblica Amministrazione | 1.254.737 | 2026 | ✅ | — | 26 / 19 / 0 / 0 | 71 su 71 | 📝 |
+| 4 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Enti pubblici di ricerca (ASI compresa)](enti-ricerca-aran.md) | Pubblica Amministrazione | 1.254.737 | 2026 | ✅ | — | 34 / 26 / 0 / 0 | 140 su 140 | 📝 |
+| 5 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN](istruzione-ricerca-aran.md) | Pubblica Amministrazione | 1.254.737 | 2026 | ✅ | — | 60 / 62 / 0 / 0 | 171 su 171 | 📝 |
+| 6 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Università (personale tecnico-amministrativo e CEL)](universita-aran.md) | Pubblica Amministrazione | 1.254.737 | 2026 | ✅ | — | 22 / 23 / 0 / 0 | 140 su 140 | 📝 |
+| 7 | S305 | [CCNL Comparto Istruzione e Ricerca 2025-2027 (trattamento economico) - ARAN, Università, tecnologi a tempo indeterminato](universita-tecnologi-aran.md) | Pubblica Amministrazione | 1.254.737 | 2026 | ✅ | — | 4 / 9 / 0 / 0 | 132 su 132 | 📝 |
 | 8 | H501 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (conviventi)](lavoro-domestico-convivente.md) | lavoro domestico | 804.464 | 2025 | ⏳ | base_salary (dal 01/01/2027) | 47 / 16 / 0 / 0 | 69 su 69 | 🤖 |
 | 9 | H501 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (conviventi a orario ridotto, art. 14 c. 2)](lavoro-domestico-convivente-orario-ridotto.md) | lavoro domestico | 804.464 | 2025 | ⏳ | base_salary (dal 01/01/2027) | 24 / 5 / 0 / 0 | 68 su 68 | 🤖 |
 | 10 | H501 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (non conviventi)](lavoro-domestico-non-convivente.md) | lavoro domestico | 804.464 | 2025 | ⏳ | base_salary (dal 01/01/2027) | 48 / 2 / 0 / 0 | 69 su 69 | 🤖 |
@@ -69,7 +69,7 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 32 | H008 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | terziario | 195.873 | 2024 | ⏳ | base_salary (dal 01/10/2027) | 110 / 11 / 0 / 0 | 153 su 153 | 🤖 |
 | 33 | S005 | [CCNL Comparto Funzioni Centrali — Triennio 2022-2024](funzioni-centrali-aran.md) | Pubblica Amministrazione — Comparto Funzioni Centrali | 192.966 | 2026 | ✅ | — | 52 / 5 / 0 / 0 | 14 su 166 | 📝 |
 | 34 | F015 | [CCNL Edilizia e Affini Artigianato](edilizia-artigianato-cna.md) | edilizia | 178.173 | 2025 | ⚠️ | base_salary | 117 / 17 / 0 / 0 | 208 su 208 | 🤖 |
-| 35 | B371 | [CCNL Gomma e Plastica Industria (Federazione Gomma Plastica)](gomma-plastica-federazione-gomma-plastica.md) | gomma-plastica | 161.320 | 2025 | ✅ | — | 134 / 0 / 0 / 0 | 155 su 155 | 📝 |
+| 35 | B371 | [CCNL Gomma e Plastica Industria (Federazione Gomma Plastica)](gomma-plastica-federazione-gomma-plastica.md) | gomma-plastica | 161.320 | 2025 | ✅ | — | 134 / 0 / 0 / 0 | 155 su 155 | 🤖 |
 | 36 | D014 | [CCNL per i lavoratori dell'industria tessile, abbigliamento, moda (SMI)](tessile-smi.md) | industria | 157.917 | 2024 | ✅ | — | 297 / 1 / 0 / 0 | 232 su 232 | 📝 |
 | 37 | T011 | [CCNL Case di Cura Private - Personale Non Medico (AIOP/ARIS)](sanita-privata-aiop-aris.md) | Sanità privata | 146.397 | 2020 | ✅ | — | 73 / 2 / 0 / 0 | 28 su 185 | 📝 |
 | 38 | V751 | [CCNL Area Tessile-Moda e Chimica-Ceramica — Artigianato](tessile-moda-artigianato-confartigianato.md) | tessile moda chimica ceramica artigianato | 143.396 | 2024 | ✅ | — | 89 / 8 / 0 / 0 | da leggere | 📝 |

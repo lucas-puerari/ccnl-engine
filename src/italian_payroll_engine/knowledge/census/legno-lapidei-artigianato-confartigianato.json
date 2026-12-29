@@ -1927,11 +1927,14 @@
         "section": "New reinsertion article PDF p. 20"
       },
       "discriminant": "70_days_2018",
-      "rule": "not_applicable",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.legno.entry_pay.alternative.comporto",
       "calculation": "sickness",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "NOTICE: New reinsertion article, 2018 renewal PDF p. 20: \"E’ previsto per il lavoratore assunto con tale contratto un periodo di conservazione del posto di lavoro pari\na giorni 70, da computarsi per sommatoria nel caso di più periodi di malattia. Nell'ambito di detto periodo\nl'azienda erogherà un trattamento economico eguale a quello spettante per i dipendenti di eguale qualifica\n(operai e impiegati).\" The engine cannot select a comporto from the reinsertion contract type; enforce 70 cumulative days and equal-category sick pay outside payroll (coverage.notes). Ordinary 365 days instead of 70 is 295 days too long. At wood D January 2026 a full additional month at the contractual minimum is EUR 1,639.71 before INPS offsets."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_wood_stone_reinsertion_comporto_text.py::test_day_seventy_is_kept_but_day_seventy_one_is_not",
+        "tests/knowledge/italian_payroll_engine/sickness/test_wood_stone_reinsertion_comporto_text.py::test_episodes_are_summed_from_the_hire_without_a_lookback"
+      ],
+      "remediation": "2018 renewal PDF p. 20: 70 calendar days summed across every sickness episode of the permanent reinsertion contract, without a lookback. The ordinary category pay applies inside the limit. The caller supplies EmploymentPeriod.started_on; the engine applies the ordinary past-comporto treatment after day 70. Wood F and stone 7 remain excluded."
     },
     {
       "id": "relocation_stone_permanent",

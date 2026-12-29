@@ -41,11 +41,10 @@ def test_school_negotiated_award(clause: str, amount: str) -> None:
     ) == Decimal(amount), clause
 
 
-def test_ata_fine_waits_for_the_hour_of_the_cap() -> None:
-    """Art. 24 p. 32: at most four hours of retribuzione.
+def test_ata_fine_uses_the_derived_hourly_cap() -> None:
+    """Art. 24 p. 32: four hours of EUR (1514.59+88.80)/156 = EUR 41.11.
 
-    No clause says how the hour of the month's pay is found: the engine does
-    not work the cap out, and says so.
+    The already modeled 36-hour week derives the fine-only hourly divisor.
     """
     result = march_run(
         "istruzione-ricerca-aran",
@@ -53,7 +52,7 @@ def test_ata_fine_waits_for_the_hour_of_the_cap() -> None:
         WorkerCategory.OPERAIO,
         DisciplinaryFineEvent(date(2026, 3, 10), Decimal("80.00")),
     )
-    assert "disciplinary_fine_cap_unchecked" in {i.code for i in result.issues}
+    assert "disciplinary_fine_derived_hour" in {i.code for i in result.issues}
     assert [
         item.amount for item in result.pay_items if "disciplinary_fine" in item.item_id
-    ] == [Decimal("80.00")]
+    ] == [Decimal("41.11")]

@@ -23,6 +23,27 @@ class TestConstruction:
         fact = SeniorityFact(0, date(2026, 6, 1), _RECORDS)
         assert fact.months == 0
 
+    @pytest.mark.parametrize("adjustment", [-24, 0, 18])
+    def test_signed_step_adjustment_is_kept(self, adjustment: int) -> None:
+        """A sanction delays; an approved progression accelerates."""
+        fact = SeniorityFact(
+            36, date(2026, 3, 1), _RECORDS, step_months_adjustment=adjustment
+        )
+        assert fact.step_months_adjustment == adjustment
+
+    @pytest.mark.parametrize("adjustment", [True, 1.5, "12"])
+    def test_rejects_non_integer_step_adjustment(self, adjustment: object) -> None:
+        """No silent conversion or boolean step offsets."""
+        with pytest.raises(
+            InvalidInputError, match="step_months_adjustment must be an int"
+        ):
+            SeniorityFact(
+                36,
+                date(2026, 3, 1),
+                _RECORDS,
+                step_months_adjustment=adjustment,  # type: ignore[arg-type]
+            )
+
     def test_normalizes_a_source_string(self) -> None:
         """The string value of a source is accepted from untyped callers."""
         fact = SeniorityFact(12, date(2026, 6, 1), "payslip")  # type: ignore[arg-type]

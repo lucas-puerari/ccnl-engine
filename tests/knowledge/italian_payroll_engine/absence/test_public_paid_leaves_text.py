@@ -53,7 +53,7 @@ from italian_payroll_engine.events import (
     ParentalLeaveTaken,
     PaternityLeaveEvent,
 )
-from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
@@ -308,6 +308,17 @@ _WHOLE = [
 
 def _run(ccnl: str, *events: WorkEvent) -> PeriodResult:
     post = _ALL[ccnl]
+    # Sequence Art. 6 c. 3: the six-year position reached in 2025 is paid
+    # from January 2026, not from the month six years are reached.
+    if ccnl == "universita-tecnologi-aran":
+        return commercio_run(
+            *events,
+            ccnl_id=ccnl,
+            level_code=post.level,
+            category=post.category,
+            month=3,
+            employment_period=EmploymentPeriod(date(2019, 1, 1)),
+        )
     return commercio_run(
         *events, ccnl_id=ccnl, level_code=post.level, category=post.category, month=3
     )

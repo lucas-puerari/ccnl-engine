@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 131 su 140 |
+| **Clausole con risposta** | 140 su 140 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -31,7 +31,7 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 22 clausole, 11 calcolate"
+??? note "Paga base: 22 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assegno di perequazione AOU | Art. 64 cc. 1-3 | calcolata |
@@ -47,14 +47,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Art. 68 | calcolata |
     | Minimo tabellare | Art. 78 c. 7 | calcolata |
     | Minimo tabellare | Art. 8 | calcolata |
-    | Minimo tabellare | Art. 84 c. 6 | non ancora calcolata |
+    | Minimo tabellare | Art. 84 c. 6 | calcolata |
     | Minimo tabellare | Tabella A2 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Minimo tabellare | Tabella B1 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | non cambia la busta paga |
     | Minimo tabellare | Tabella B2 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Minimo tabellare | Tabella B2 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | non cambia la busta paga |
     | Minimo tabellare | Tabella C2 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Retribuzione durante la sospensione | Art. 26 c. 1 | non cambia la busta paga |
-    | Retribuzione durante la sospensione | Art. 27 cc. 7-9 | non ancora calcolata |
+    | Retribuzione durante la sospensione | Art. 27 cc. 7-9 | calcolata |
 
 ??? note "Scatti e premi di anzianità: 12 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -76,11 +76,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Incarico di posizione organizzativa | Art. 87 cc. 1-3 | calcolata |
     | Mansioni superiori | Art. 24 c. 5 | calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 9 clausole, 7 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 9 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Premio contrattuale | Art. 81 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
-    | Premio contrattuale | Art. 81 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non ancora calcolata |
+    | Premio contrattuale (2 clausole) | Art. 81 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Premio di risultato | Art. 120 c. 2 | calcolata |
     | Premio di risultato | Art. 19 cc. 1-3 | calcolata |
     | Premio di risultato | Art. 76 c. 4 | calcolata |
@@ -106,7 +105,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 27 c. 3 | calcolata |
     | Straordinario | Tabella B4, PDF p. 24 | calcolata |
 
-??? note "Ferie, permessi e congedi: 26 clausole, 16 calcolate"
+??? note "Ferie, permessi e congedi: 26 clausole, 17 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 103 c. 2 | calcolata |
@@ -129,33 +128,33 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi per motivi tutelati | Art. 99 c. 1 | calcolata |
     | Permessi per studio | Art. 32 c. 8 | non cambia la busta paga |
     | Permessi per visite mediche | Art. 101 c. 6 | calcolata |
-    | Permessi per visite mediche | Art. 101 cc. 1-2 | non cambia la busta paga |
+    | Permessi per visite mediche | Art. 101 cc. 1-2 | calcolata |
     | Permessi retribuiti | Art. 105 c. 1 e | non cambia la busta paga |
     | Permessi retribuiti | Art. 30 | non cambia la busta paga |
     | Permessi retribuiti | Art. 98 cc. 1-4 | non cambia la busta paga |
     | Permessi sindacali retribuiti | Art. 15 | non cambia la busta paga |
     | Recupero dei permessi | Art. 100 c. 3 | calcolata |
 
-??? note "Malattia e infortunio: 6 clausole, 5 calcolate"
+??? note "Malattia e infortunio: 6 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 39 c. 1 | calcolata |
-    | Malattia | Art. 105 c. 1 b | non ancora calcolata |
+    | Malattia | Art. 105 c. 1 b | calcolata |
     | Malattia | Art. 35 c. 14 | calcolata |
     | Malattia | Art. 35 c. 2 | calcolata |
     | Malattia | Art. 35 cc. 1, 8 | calcolata |
     | Malattia | Art. 94 cc. 3, 5 | calcolata |
 
-??? note "Maternità, paternità e famiglia: 5 clausole, 4 calcolate"
+??? note "Maternità, paternità e famiglia: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo di maternità | Art. 109 c. 9 | calcolata |
     | Congedo di maternità | Art. 31 c. 2 | calcolata |
-    | Congedo parentale | Art. 102 c. 2 (Art. 31 c. 13) | non ancora calcolata |
+    | Congedo parentale | Art. 102 c. 2 (Art. 31 c. 13) | calcolata |
     | Congedo parentale | Art. 31 c. 4 | calcolata |
     | Congedo per malattia del figlio | Art. 31 c. 5 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 23 clausole, 16 calcolate"
+??? note "Indennità, trasferte e rimborsi: 23 clausole, 17 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Compenso per incarico aggiuntivo | Art. 75 c. 9 | calcolata |
@@ -171,7 +170,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità di posizione | Art. 122 c. 2 | calcolata |
     | Indennità di responsabilità | Art. 117 c. 1 | calcolata |
     | Indennità di responsabilità | Art. 91 cc. 2-4 | calcolata |
-    | Indennità di rischio radiologico | Art. 92 | non ancora calcolata |
+    | Indennità di rischio radiologico | Art. 92 | calcolata |
     | Indennità lavoratori somministrati | Art. 106 c. 4 | calcolata |
     | Retribuzione di posizione | Art. 75 cc. 5-6 | calcolata |
     | Retribuzione di posizione | Art. 76 cc. 1-2 | calcolata |
@@ -185,11 +184,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Part-time | Art. 109 c. 10 | calcolata |
     | Part-time | Art. 21 | calcolata |
 
-??? note "Fondi, previdenza e welfare: 5 clausole, 4 calcolate"
+??? note "Fondi, previdenza e welfare: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Buoni pasto | Art. 3 | calcolata |
-    | Buoni pasto | Art. 60 c. 1 | non ancora calcolata |
+    | Buoni pasto | Art. 60 c. 1 | calcolata |
     | Buoni pasto | Art. 60 cc. 2, 7 | calcolata |
     | Fondo pensione | Art. 94 c. 3 | calcolata |
     | Welfare aziendale | Art. 110 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
@@ -202,11 +201,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenuta per sciopero | Art. 17 | calcolata |
     | Trattenute sindacali | Art. 13 | calcolata |
 
-??? note "Fine del rapporto e TFR: 10 clausole, 8 calcolate"
+??? note "Fine del rapporto e TFR: 10 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Arretrati per reintegro | Art. 28 c. 4 | non ancora calcolata |
-    | Preavviso | Art. 105 c. 4 | non ancora calcolata |
+    | Arretrati per reintegro | Art. 28 c. 4 | calcolata |
+    | Preavviso | Art. 105 c. 4 | calcolata |
     | Preavviso | Art. 35 c. 4 | calcolata |
     | Preavviso | Art. 42 c. 3 | calcolata |
     | Preavviso | Art. 43 c. 2 | calcolata |
