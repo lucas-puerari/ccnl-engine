@@ -121,6 +121,7 @@ def _events(
             prior_year=PriorYearTaxFacts(),
             una_tantum_reduced_months=None,
             employer=SimpleNamespace(subsector=None),
+            una_tantum_advance=None,
         ),
     )
     events, _ = una_tantum_events(request, load_ccnl(_ID), RunKind.REGULAR)

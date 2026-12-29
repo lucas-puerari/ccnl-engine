@@ -43,6 +43,7 @@ def _request(
             seniority=None,
             employer=SimpleNamespace(subsector=None, legacy_section_applicable=None),
             work_province=None,
+            full_time_week_days=None,
             level_code=level,
             category=category,
         ),

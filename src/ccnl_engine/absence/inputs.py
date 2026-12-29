@@ -143,6 +143,7 @@ class AbsenceEvent:
             self.hourly_rate,
             "AbsenceEvent.hourly_rate",
             feature=feature,
+            minimum=Decimal(0),
             optional=True,
         )
         require_date(
