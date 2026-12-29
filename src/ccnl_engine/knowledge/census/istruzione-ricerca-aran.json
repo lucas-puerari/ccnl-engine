@@ -193,9 +193,9 @@
       "discriminant": "school_termination_cashout",
       "rule": "ccnl/istruzione-ricerca-aran:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No matching clause-specific bundle value and engine computation established for annual_leave/school_termination_cashout. Encode ART.14 with effective dates and eligibility; add an exact CCNL-specific value test."
+      "remediation": "ART.14 p. 24 says \"4 giornate di riposo\"; no termination cashout is owed under this article. Art. 13 c. 15 is replaced by Art. 38 (2024)."
     },
     {
       "id": "annual_leave_school_vertical_part_time",
@@ -225,7 +225,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for annual_leave_termination_payout established in the school-only bundle/engine. Implement Art. 38 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 38 p. 59: up to EUR 1514.59/month of unused leave; school leave accrual and a service-needs eligibility gate are missing."
     },
     {
       "id": "ata_allowance_functionaries_98",
@@ -2301,7 +2301,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for sickness_service_cause established in the school-only bundle/engine. Implement Art. 20 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 20 c. 2 p. 31: full salary can lose EUR 757.30/month after 12 months; no cause-of-service illness flag distinct from ordinary sickness."
     },
     {
       "id": "sunday_holiday_educational_shift",
@@ -2389,9 +2389,11 @@
       "discriminant": "school",
       "rule": "ccnl/istruzione-ricerca-aran:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific bundle value and engine computation established for termination_notice/school. Encode Art. 4 with effective dates and eligibility; add an exact CCNL-specific value test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_istruzione_school_notice_tfr_text.py::test_2027_salary_changes_notice_base_not_the_term"
+      ],
+      "remediation": "Art. 4 p. 4 (2027) updates salary; Art. 23 p. 33 (2007) keeps the 2/3/4-month notice, priced at current pay."
     },
     {
       "id": "termination_notice_school_indefinite",
@@ -2404,9 +2406,13 @@
       "discriminant": "school_indefinite",
       "rule": "ccnl/istruzione-ricerca-aran:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for termination_notice_school_indefinite established in the school-only bundle/engine. Implement Art. 23 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_istruzione_school_notice_tfr_text.py::test_school_notice_indefinite[hire0-3459.21]",
+        "tests/knowledge/ccnl_engine/termination/test_istruzione_school_notice_tfr_text.py::test_school_notice_indefinite[hire1-5188.82]",
+        "tests/knowledge/ccnl_engine/termination/test_istruzione_school_notice_tfr_text.py::test_school_notice_indefinite[hire2-7483.19]"
+      ],
+      "remediation": "Art. 23 p. 33 (2007) pays 2/3/4 months of notice through 5/10/over 10 years of service, including the thirteenth rateo."
     },
     {
       "id": "termination_tfr_ata_cia",
@@ -2419,9 +2425,11 @@
       "discriminant": "ata_cia",
       "rule": "ccnl/istruzione-ricerca-aran:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for termination_tfr_ata_cia established in the school-only bundle/engine. Implement Art. 82 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_istruzione_school_notice_tfr_text.py::test_ata_cia_is_paid_and_enters_tfr_once"
+      ],
+      "remediation": "Art. 82 c. 3 p. 73: ATA CIA enters TFR once; A5 p. 17 (2027) dates its twelve monthly rates."
     },
     {
       "id": "termination_tfr_dsga_fixed",
@@ -2434,9 +2442,11 @@
       "discriminant": "dsga_fixed",
       "rule": "ccnl/istruzione-ricerca-aran:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for termination_tfr_dsga_fixed established in the school-only bundle/engine. Implement Art. 56 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_istruzione_school_notice_tfr_text.py::test_dsga_fixed_replaces_cia"
+      ],
+      "remediation": "Art. 56 c. 2 p. 73: DSGA fixed direction allowance replaces CIA and enters TFR once; A4 p. 17 (2027) updates it."
     },
     {
       "id": "termination_tfr_school_2024",
@@ -2449,9 +2459,9 @@
       "discriminant": "school_2024",
       "rule": "ccnl/istruzione-ricerca-aran:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The 1 (Art. 12) dated treatment is not represented by the later CCNL row. Encode its own rates/effective dates and add a CCNL-specific exact-value payroll test."
+      "remediation": "Art. 12 p. 22 (2025) was replaced from 1 January 2025 by Art. 4 and Table A2 p. 15 (2027); no 2024 computed payroll month."
     },
     {
       "id": "termination_tfr_school_salary_increases",
@@ -2464,9 +2474,11 @@
       "discriminant": "school_salary_increases",
       "rule": "ccnl/istruzione-ricerca-aran:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for termination_tfr_school_salary_increases established in the school-only bundle/engine. Implement Art. 5 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_istruzione_school_notice_tfr_text.py::test_2027_increase_is_only_from_its_effective_date"
+      ],
+      "remediation": "Art. 5 c. 2 p. 4 (2027): only salary increases matured by cessation enter TFR, not TFS; A2 p. 15 changes the base on 1 January 2027."
     },
     {
       "id": "termination_tfr_teacher_rpd",
@@ -2479,9 +2491,11 @@
       "discriminant": "teacher_rpd",
       "rule": "ccnl/istruzione-ricerca-aran:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for termination_tfr_teacher_rpd established in the school-only bundle/engine. Implement Art. 83 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_istruzione_school_notice_tfr_text.py::test_teacher_rpd_is_in_tfr_once"
+      ],
+      "remediation": "Art. 83 c. 2 p. 74: teacher RPD is included once in TFR, not TFS; Table A3 p. 17 (2027) dates its twelve monthly rates."
     },
     {
       "id": "thirteenth_month_probation_exit",

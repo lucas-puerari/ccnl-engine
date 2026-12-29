@@ -1241,7 +1241,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/istruzione-ricerca-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "8086863cb7496ac6db4f7a3290daf00da2aa5527d1b71d388b87de5f644cb296",
+      "source_hash": "e5fc8f4503fa5716bf64921610dfbbc3832dd34d0ccaf92355193d180fbafaec",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/istruzione-ricerca-aran.json.gz"
@@ -3858,7 +3858,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "521efb817725d424c1b38dd500dbdd41db0dfb2e34774af067344e9b398b771a",
+      "source_hash": "d33c0f22feecc3df6386f5770885b8575b1d2cc5f91c8c12973dcf6db847e902",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/istruzione-ricerca-aran.json.gz",

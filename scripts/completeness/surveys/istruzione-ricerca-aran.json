@@ -165,7 +165,7 @@
       "clause": "ART.14",
       "text": 3,
       "page": 25,
-      "quote": "L'Amministrazione deve essere posta in grado, attraverso una tempestiva",
+      "quote": "A tutti i dipendenti sono altresì attribuite 4 giornate di riposo",
       "requirement_ids": [
         "annual_leave_school_termination_cashout"
       ]
@@ -1738,7 +1738,7 @@
       "clause": "Art. 4",
       "text": 0,
       "page": 7,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "quote": "Gli stipendi tabellari, come rideterminati per il personale ATA e per i docenti",
       "requirement_ids": [
         "termination_notice_school"
       ]
@@ -1782,7 +1782,7 @@
       "clause": "Art. 12",
       "text": 1,
       "page": 24,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "quote": "con decorrenza dall’1/1/2024: degli importi mensili lordi",
       "requirement_ids": [
         "termination_tfr_school_2024"
       ]
