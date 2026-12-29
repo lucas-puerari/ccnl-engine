@@ -8,7 +8,7 @@
 | **Codice CNEL** | HV17 |
 | **Ultimo rinnovo** | 30 maggio 2023 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 116 su 117 |
+| **Clausole con risposta** | 117 su 117 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -170,12 +170,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità di trasferta | Art. 100 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | non cambia la busta paga |
     | Rimborso per trasferimento | Congedi violenza, PDF p. 28 | non cambia la busta paga |
 
-??? note "Part-time e contratti a termine: 4 clausole, 3 calcolate"
+??? note "Part-time e contratti a termine: 4 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Clausole elastiche del part-time | Art. 59 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
-    | Lavoro supplementare (2 clausole) | Art. 61 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
-    | Lavoro supplementare | Art. 61 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | non ancora calcolata |
+    | Lavoro supplementare (3 clausole) | Art. 61 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
 
 ??? note "Fondi, previdenza e welfare: 7 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
