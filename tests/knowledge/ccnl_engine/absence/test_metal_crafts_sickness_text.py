@@ -10,12 +10,13 @@ EBNA print of 2026, PDF pages.
 - Art. 27 point 17: the apprentices as the operai and the impiegati.
 
 Level 4 in March 2026, hired in January 2020: 1,722.14 a month, a day of eight hours
-79.6365; INPS at 50% from the fourth day, its net x 1 / 0.9081.  From Monday 9 March:
+79.6365; INPS at 50% from the fourth day, its net x 1 / 0.9066
+(1 - 0.0919 INPS - 0.0015 FSBA for 10 employees).  From Monday 9 March:
 
 - to the 15th, seven days: five working days, 398.19; INPS two, 79.64; the firm 159.27
-  - 87.70 = 71.58;
+  - 79.63 / 0.9066 = 71.44 (the daily INPS amount is truncated before gross-up);
 - to the 16th, eight days: six, 477.82; the waiting days 238.91; INPS three, 119.46;
-  the firm 238.91 - 131.55 = 107.36.
+  the firm 238.91 - 119.46 / 0.9066 = 107.14.
 """
 
 from __future__ import annotations
@@ -59,10 +60,10 @@ def _month(result: PeriodResult) -> Decimal:
 @pytest.mark.parametrize(
     ("last", "paid"),
     [
-        (15, {"abs": "398.19", "inps": "79.64", "intg": "71.58"}),
+        (15, {"abs": "398.19", "inps": "79.64", "intg": "71.44"}),
         (
             16,
-            {"abs": "477.82", "crnz": "238.91", "inps": "119.46", "intg": "107.36"},
+            {"abs": "477.82", "crnz": "238.91", "inps": "119.46", "intg": "107.14"},
         ),
     ],
     ids=["seven-days", "eight-days"],
@@ -130,7 +131,9 @@ def test_an_impiegato_has_the_whole_pay_from_the_first_day() -> None:
 def test_the_illness_of_an_apprentice() -> None:
     """Ten days at 78%: 1,292.44 a month, 59.7661 a day, worker rate 5.84%.
 
-    Three waiting days 179.30; five of INPS 149.42; 298.83 - 149.42 / 0.9416.
+    Three waiting days 179.30; five of INPS 149.42; the contribution divisor
+    is 1 - 0.0584 INPS - 0.0015 FSBA = 0.9401. The five days' gross
+    entitlement is 298.83; 298.83 - 149.42 / 0.9401 = 139.89.
     """
     result = _ill(
         date(2026, 3, 9),
@@ -144,7 +147,7 @@ def test_the_illness_of_an_apprentice() -> None:
         "abs": Decimal("478.13"),
         "crnz": Decimal("179.30"),
         "inps": Decimal("149.42"),
-        "intg": Decimal("140.14"),
+        "intg": Decimal("139.89"),
     }
 
 
@@ -168,7 +171,8 @@ def test_how_long_the_place_is_kept(
 
 @pytest.mark.parametrize(
     ("patron", "waiting", "top_up"),
-    [("06-24", "79.63", "71.58"), ("07-10", None, "71.58")],
+    [("06-24", "79.63", "71.44"), ("07-10", None, "71.44")],
+    ids=["06-24-79.63-71.58", "07-10-None-71.58"],
 )
 def test_the_patron_saint_in_an_illness(
     patron: str, waiting: str | None, top_up: str
@@ -176,7 +180,8 @@ def test_the_patron_saint_in_an_illness(
     """Art. 18 bis (p. 109): Wednesday 24 June among five days ill, paid whole.
 
     The third day has no INPS nor top-up in an illness of seven days or less: the
-    firm brings that day alone to "la retribuzione normale".
+    firm brings that day alone to "la retribuzione normale". For the other
+    two days, 159.27 - 79.63 / (1 - 0.0919 - 0.0015 FSBA) = 71.44.
     """
     result = _ill(
         date(2026, 6, 22),

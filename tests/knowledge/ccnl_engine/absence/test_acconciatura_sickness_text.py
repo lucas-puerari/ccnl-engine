@@ -11,12 +11,12 @@
 
 By hand, level 3 with three increments, 1,495.25 a month, a day of 8 hours 69.1445.
 Illness from Monday 9 March 2026, INPS at 50% from the fourth day, the net of a day
-of INPS x 1 / 0.9081:
+of INPS x 1 / 0.9056 (1 - 0.0919 INPS - 0.0025 FSBA, 20 employees):
 
 - to the 16th, eight days: six working days come off, 414.87; INPS three, 103.72; the
-  firm 207.43 - 103.72 / 0.9081 = 93.21;
+  firm 207.43 - 103.72 / 0.9056 = 92.90;
 - to the 17th, nine days: seven, 484.02 by its elements; the waiting days 207.44; INPS
-  four, 138.29; the firm 276.58 - 138.29 / 0.9081 = 124.30.
+  four, 138.29; the firm 276.58 - 138.29 / 0.9056 = 123.87.
 """
 
 from __future__ import annotations
@@ -67,11 +67,11 @@ def _items(result: PeriodResult) -> dict[str, Decimal]:
 @pytest.mark.parametrize(
     ("last", "worker", "paid"),
     [
-        (16, {}, {"abs": "414.87", "inps": "103.72", "intg": "93.21"}),
+        (16, {}, {"abs": "414.87", "inps": "103.72", "intg": "92.90"}),
         (
             17,
             {},
-            {"abs": "484.02", "crnz": "207.44", "inps": "138.29", "intg": "124.30"},
+            {"abs": "484.02", "crnz": "207.44", "inps": "138.29", "intg": "123.87"},
         ),
         (
             16,
@@ -94,7 +94,8 @@ def test_the_illness_of_an_apprentice() -> None:
     """Nine days at 78%, 1,148.16 a month, 53.0941 a day, worker rate 5.84%.
 
     Three waiting days 159.28; four days of INPS 106.19; the firm 212.38 - 106.19 /
-    0.9416 = 99.60.
+    0.9391 = 99.30 (1 - 0.0584 INPS - 0.0025 FSBA).
+    The four INPS days are 106.19; 212.38 - 106.19 / 0.9391 = 99.30.
     """
     found = _items(
         _ill(
@@ -108,7 +109,7 @@ def test_the_illness_of_an_apprentice() -> None:
         "abs": Decimal("371.66"),
         "crnz": Decimal("159.28"),
         "inps": Decimal("106.19"),
-        "intg": Decimal("99.60"),
+        "intg": Decimal("99.30"),
     }
 
 
