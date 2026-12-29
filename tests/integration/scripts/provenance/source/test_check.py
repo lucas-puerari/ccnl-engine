@@ -2,17 +2,35 @@
 
 from __future__ import annotations
 
+import base64
+import hashlib
 import json
+import urllib.request
+from email.message import Message
+from io import BytesIO
 from typing import TYPE_CHECKING
+from urllib.error import HTTPError
 
 import pytest
 
-from scripts.provenance.source.check import Result, check, fetch, render, sources
+from scripts.provenance.source.check import (
+    Result,
+    check,
+    digest,
+    fetch,
+    fetch_robots,
+    render,
+    sources,
+)
 
 if TYPE_CHECKING:
     from pathlib import Path
 
 _DOC = {"url": "https://example.org/a.pdf", "sha256": "aa"}
+
+
+def _open(_site: str) -> str:
+    return ""
 
 
 def _bundle(root: Path) -> Path:
@@ -42,7 +60,7 @@ def test_each_source_is_ok_changed_or_unreachable(tmp_path: Path) -> None:
             raise OSError
         return "aa"
 
-    results = check(_bundle(tmp_path), get)
+    results = check(_bundle(tmp_path), get, _open, pause=0)
 
     assert [r.status for r in results] == ["ok", "unreachable"]
     assert results[1].error == "OSError"
@@ -60,7 +78,7 @@ def test_the_report_lists_what_is_not_ok() -> None:
 
     page = render(results)
 
-    assert "3 URLs: 1 ok, 1 changed, 1 unreachable." in page
+    assert "3 URLs: 1 ok, 1 changed, 1 unreachable, 0 closed" in page
     assert "| changed | https://b | cc | `y.json` |" in page
     assert "| unreachable | https://c | timeout | `z.json` |" in page
     assert "https://a" not in page
@@ -71,3 +89,76 @@ def test_only_http_urls_are_fetched() -> None:
     """A file or ftp URL never reaches urlopen."""
     with pytest.raises(OSError, match="not an http"):
         fetch("file:///etc/passwd")
+
+
+def test_a_document_closed_by_robots_is_not_fetched(tmp_path: Path) -> None:
+    """The site is asked once for its rules, and the closed path never."""
+    asked: list[str] = []
+    sites: list[str] = []
+
+    def get(url: str) -> str:
+        asked.append(url)
+        return "aa"
+
+    def robots(site: str) -> str:
+        sites.append(site)
+        return "User-agent: *\nDisallow: /b"
+
+    results = check(_bundle(tmp_path), get, robots, pause=0)
+
+    assert [r.status for r in results] == ["ok", "closed"]
+    assert asked == ["https://example.org/a.pdf"]
+    assert sites == ["https://example.org"]
+    assert "| closed | https://example.org/b.htm | robots.txt |" in render(results)
+
+
+def test_a_site_whose_rules_cannot_be_read_is_not_fetched(tmp_path: Path) -> None:
+    """Without an answer on what is allowed, nothing is asked."""
+
+    def robots(_site: str) -> str:
+        msg = "timed out"
+        raise OSError(msg)
+
+    def get(url: str) -> str:
+        raise AssertionError(url)
+
+    results = check(_bundle(tmp_path), get, robots, pause=0)
+
+    assert [r.error for r in results] == ["robots.txt: timed out"] * 2
+
+
+@pytest.mark.parametrize("code", [404, 503])
+def test_a_site_without_robots_is_open(
+    code: int, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A 4xx answer means no rules; a server error is not an answer."""
+    url = "https://example.org/robots.txt"
+
+    def refuse(*_: object, **__: object) -> None:
+        raise HTTPError(url, code, "no", Message(), BytesIO())
+
+    monkeypatch.setattr(urllib.request, "urlopen", refuse)
+
+    if code == 404:
+        assert not fetch_robots("https://example.org")
+    else:
+        with pytest.raises(HTTPError):
+            fetch_robots("https://example.org")
+
+
+def test_a_pdf_inside_a_json_answer_is_hashed_alone() -> None:
+    """The time of the CNEL answer does not make its document a new one."""
+    pdf = b"%PDF-1.6 text"
+    model = {"fileContent": base64.b64encode(pdf).decode()}
+    answers = [
+        json.dumps({"timestamp": time, "model": model}).encode()
+        for time in ("11:32", "11:33")
+    ]
+
+    assert {digest(a) for a in answers} == {hashlib.sha256(pdf).hexdigest()}
+
+
+@pytest.mark.parametrize("body", [b"%PDF", b"{broken", b'{"model": null}', b"{}"])
+def test_any_other_body_is_hashed_whole(body: bytes) -> None:
+    """A PDF, a page or another JSON is taken as served."""
+    assert digest(body) == hashlib.sha256(body).hexdigest()

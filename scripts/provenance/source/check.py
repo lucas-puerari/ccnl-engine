@@ -8,7 +8,11 @@ document needs a review, not a silent new hash.
 
 A document that changed is not always an error (an HTML page moves, a
 publisher re-encodes a PDF), and a site can refuse automated clients, so
-the report never fails: the weekly job publishes it for the maintainer.
+the report never fails: the monthly job publishes it for the maintainer.
+
+The check is polite: it asks each site for one document at a time, waits
+between two requests to the same site, and leaves out what the site's
+``robots.txt`` closes to automated clients.
 
 Run with::
 
@@ -18,15 +22,23 @@ Run with::
 from __future__ import annotations
 
 import argparse
+import base64
+import contextlib
 import hashlib
 import json
 import sys
+import time
 import urllib.request
+from collections import defaultdict
 from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from http.client import HTTPException
 from pathlib import Path
 from typing import Final
+from urllib.error import HTTPError
+from urllib.parse import urlsplit
+from urllib.robotparser import RobotFileParser
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
@@ -37,8 +49,16 @@ TIMEOUT: Final = 60
 #: Identifies the check to the publishers.
 USER_AGENT: Final = "ccnl-engine-source-check/1.0"
 
+#: Seconds between two requests to the same site.
+PAUSE: Final = 1.0
+_CLIENT_ERROR: Final = range(400, 500)
+
 #: Returns the SHA-256 of what a URL serves; raises ``OSError`` when it fails.
 Fetch = Callable[[str], str]
+#: Returns the ``robots.txt`` of a site; raises ``OSError`` when it fails.
+Robots = Callable[[str], str]
+#: The hashes on record and the files citing it, by URL.
+Sources = dict[str, tuple[set[str], set[str]]]
 
 
 @dataclass(frozen=True)
@@ -50,10 +70,13 @@ class Result:
     files: frozenset[str]
     actual: str | None = None
     error: str | None = None
+    closed: bool = False
 
     @property
     def status(self) -> str:
-        """``unreachable``, ``changed`` or ``ok``."""
+        """``closed`` by robots.txt, ``unreachable``, ``changed`` or ``ok``."""
+        if self.closed:
+            return "closed"
         if self.error is not None:
             return "unreachable"
         return "ok" if self.actual in self.expected else "changed"
@@ -69,13 +92,13 @@ def _objects(value: object) -> Iterator[dict[str, object]]:
             yield from _objects(child)
 
 
-def sources(root: Path = KNOWLEDGE_DIR) -> dict[str, tuple[set[str], set[str]]]:
+def sources(root: Path = KNOWLEDGE_DIR) -> Sources:
     """Return each source URL with the hashes on record and the files citing it.
 
     Returns:
         ``{url: (hashes, files)}``, in URL order.
     """
-    found: dict[str, tuple[set[str], set[str]]] = {}
+    found: Sources = {}
     for path in sorted(root.rglob("*.json")):
         file = path.relative_to(root).as_posix()
         for obj in _objects(json.loads(path.read_text(encoding="utf-8"))):
@@ -87,8 +110,23 @@ def sources(root: Path = KNOWLEDGE_DIR) -> dict[str, tuple[set[str], set[str]]]:
     return dict(sorted(found.items()))
 
 
+def digest(body: bytes) -> str:
+    """Return the SHA-256 of a document.
+
+    The CNEL archive serves a PDF in base64 inside a JSON answer that also
+    carries the time of the request: the document is the PDF alone.
+
+    Returns:
+        The hex digest.
+    """
+    if body.startswith(b"{"):
+        with contextlib.suppress(ValueError, KeyError, TypeError):
+            body = base64.b64decode(json.loads(body)["model"]["fileContent"])
+    return hashlib.sha256(body).hexdigest()
+
+
 def fetch(url: str) -> str:
-    """Download ``url`` and return the SHA-256 of its body.
+    """Download ``url`` and return the SHA-256 of the document.
 
     Returns:
         The hex digest.
@@ -100,37 +138,90 @@ def fetch(url: str) -> str:
         msg = f"not an http(s) URL: {url}"
         raise OSError(msg)
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})  # noqa: S310
-    digest = hashlib.sha256()
     with urllib.request.urlopen(request, timeout=TIMEOUT) as response:  # noqa: S310
-        for chunk in iter(lambda: response.read(1 << 16), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+        return digest(response.read())
+
+
+def fetch_robots(site: str) -> str:
+    """Download the ``robots.txt`` of ``site`` (scheme and host).
+
+    Returns:
+        Its text; empty when the site has none (any 4xx answer).
+
+    Raises:
+        HTTPError: If the site answers with a server error.
+    """
+    request = urllib.request.Request(  # noqa: S310
+        f"{site}/robots.txt", headers={"User-Agent": USER_AGENT}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:  # noqa: S310
+            body: bytes = response.read()
+    except HTTPError as error:
+        if error.code in _CLIENT_ERROR:
+            return ""
+        raise
+    return body.decode("utf-8", errors="replace")
 
 
 def _check(url: str, hashes: set[str], files: set[str], get: Fetch) -> Result:
     expected, cited = frozenset(hashes), frozenset(files)
     try:
         return Result(url, expected, cited, actual=get(url))
-    except OSError as error:
+    except (OSError, HTTPException, ValueError) as error:
         return Result(url, expected, cited, error=str(error) or type(error).__name__)
 
 
+def _check_site(
+    site: str, found: Sources, get: Fetch, robots: Robots, pause: float
+) -> list[Result]:
+    """Check the documents of one site, one after the other.
+
+    Returns:
+        One result per URL.
+    """
+    rules = RobotFileParser()
+    try:
+        rules.parse(robots(site).splitlines())
+    except (OSError, HTTPException, ValueError) as error:
+        reason = f"robots.txt: {error or type(error).__name__}"
+        return [
+            Result(url, frozenset(hashes), frozenset(files), error=reason)
+            for url, (hashes, files) in found.items()
+        ]
+    results = []
+    for url, (hashes, files) in found.items():
+        if not rules.can_fetch(USER_AGENT, url):
+            cited = frozenset(files)
+            results.append(Result(url, frozenset(hashes), cited, closed=True))
+            continue
+        time.sleep(pause)
+        results.append(_check(url, hashes, files, get))
+    return results
+
+
 def check(
-    root: Path = KNOWLEDGE_DIR, get: Fetch = fetch, workers: int = 8
+    root: Path = KNOWLEDGE_DIR,
+    get: Fetch = fetch,
+    robots: Robots = fetch_robots,
+    workers: int = 8,
+    pause: float = PAUSE,
 ) -> list[Result]:
     """Fetch every source of the bundle and compare its hash.
 
     Returns:
         One result per URL, in URL order.
     """
-    found = sources(root)
+    sites: dict[str, Sources] = defaultdict(dict)
+    for url, cited in sources(root).items():
+        parts = urlsplit(url)
+        sites[f"{parts.scheme}://{parts.netloc}"][url] = cited
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        return list(
-            pool.map(
-                lambda item: _check(item[0], item[1][0], item[1][1], get),
-                found.items(),
-            )
+        groups = pool.map(
+            lambda item: _check_site(item[0], item[1], get, robots, pause),
+            sites.items(),
         )
+        return sorted((r for group in groups for r in group), key=lambda r: r.url)
 
 
 def render(results: list[Result]) -> str:
@@ -140,21 +231,23 @@ def render(results: list[Result]) -> str:
         The report.
     """
     counts = {
-        s: sum(r.status == s for r in results) for s in ("ok", "changed", "unreachable")
+        s: sum(r.status == s for r in results)
+        for s in ("ok", "changed", "unreachable", "closed")
     }
     lines = [
         "## Sources",
         "",
         (
             f"{len(results)} URLs: {counts['ok']} ok, {counts['changed']} changed, "
-            f"{counts['unreachable']} unreachable."
+            f"{counts['unreachable']} unreachable, "
+            f"{counts['closed']} closed to automated clients."
         ),
     ]
     bad = [r for r in results if r.status != "ok"]
     if bad:
         lines += ["", "| Status | URL | Detail | Cited by |", "|---|---|---|---|"]
         lines += [
-            f"| {r.status} | {r.url} | {r.error or r.actual} "
+            f"| {r.status} | {r.url} | {r.error or r.actual or 'robots.txt'} "
             f"| {', '.join(f'`{f}`' for f in sorted(r.files))} |"
             for r in bad
         ]

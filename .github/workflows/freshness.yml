@@ -2,16 +2,19 @@ name: Freshness
 
 # A date passes without any change to the repository: a review falls due,
 # a pay tranche starts, a publisher replaces a document.  Every week this
-# job fails on the deadlines of the next 60 days, so the work opens while
-# the deadline is still ahead (60, then about 30, 14 and 7 days before),
-# and publishes the staleness of each ruleset and the state of each source
-# in the job summary.  From 1 December it also fails, and opens an issue,
-# while the statutory data of the next payroll year are still assumed.
+# job keeps one issue with the deadlines of the next 60 days, so the work
+# opens while the deadline is still ahead, and fails only on a deadline
+# already passed.  It publishes the staleness of each ruleset in the job
+# summary.  From 1 December it also fails, and opens an issue, while the
+# statutory data of the next payroll year are still assumed.  Once a month
+# it reads again every source and publishes which ones changed.
 
 on:
   schedule:
-    # Every Monday at 06:00 UTC.
-    - cron: "0 6 * * 1"
+    # Every Monday at 06:17 UTC.
+    - cron: "17 6 * * 1"
+    # The first of every month at 05:43 UTC: the sources.
+    - cron: "43 5 1 * *"
   workflow_dispatch:
 
 permissions:
@@ -19,16 +22,37 @@ permissions:
 
 jobs:
   deadlines:
-    name: No deadline in the next 60 days
+    name: No deadline passed
+    if: github.event.schedule != '43 5 1 * *'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
 
-      - name: Deadlines of the next 60 days
-        run: python scripts/provenance/check.py --deadlines --within 60
+      # The check exits 1 on any deadline: its last line tells it ran whole,
+      # so a crash never closes the issue.
+      - name: List the deadlines of the next 60 days
+        run: |
+          python scripts/provenance/check.py --deadlines --within 60 > all.txt 2>&1 || true
+          cat all.txt
+          grep -q '^Deadlines checked on ' all.txt
+          sed -nE 's/, in [0-9]+ days?$//; s/^  /- /p' all.txt > deadlines.md
+
+      - name: Keep the issue in step
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python scripts/tracking/issue/sync.py
+          --title "Deadlines of the next 60 days" --body-file deadlines.md
+
+      - name: Deadlines already passed
+        run: python scripts/provenance/check.py --deadlines
 
   statutory:
     name: Statutory data of the year in force, and from 1 December of the next, sourced
+    if: github.event.schedule != '43 5 1 * *'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -48,12 +72,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           title="Statutory data still assumed"
-          if ! gh issue list --state open --search "$title in:title" --json number --jq '.[0].number' | grep -q .; then
+          found=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number')
+          if [ -z "$found" ]; then
             gh issue create --title "$title" --body-file statutory.txt
           fi
 
   staleness:
-    name: Staleness and sources report
+    name: Staleness report
+    if: github.event.schedule != '43 5 1 * *'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
@@ -61,5 +87,13 @@ jobs:
       - name: Staleness of each ruleset
         run: python scripts/provenance/staleness/report.py --within 60 >> "$GITHUB_STEP_SUMMARY"
 
+  sources:
+    name: Sources report
+    if: github.event.schedule != '17 6 * * 1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+
       - name: Reachability and hash of each source
-        run: python scripts/provenance/source/check.py >> "$GITHUB_STEP_SUMMARY"
+        run: python scripts/provenance/source/check.py | tee -a "$GITHUB_STEP_SUMMARY"

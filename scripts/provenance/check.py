@@ -50,7 +50,7 @@ Modes:
   variance past its ``review_by``, or a file with divergences has no
   owner.  ``--within DAYS`` also fails on the deadlines of the next DAYS
   days.  The quality gates of CI and of the release run it; the weekly
-  freshness job runs it with ``--within 60`` to warn ahead of time.
+  freshness job lists them in an issue with ``--within 60``.
 
 Every case mode prints the number of checked cases per verification status.
 The script uses the standard library only, so CI can run it without
