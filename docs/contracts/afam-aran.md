@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 63 su 70 |
+| **Clausole con risposta** | 65 su 70 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -48,11 +48,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare (2 clausole) | Tabella B4 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Minimo tabellare (2 clausole) | Tabella C4 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
 
-??? note "Scatti e premi di anzianità: 2 clausole, 0 calcolate"
+??? note "Scatti e premi di anzianità: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Scatti di anzianità | Art. 101(8) | non ancora calcolata |
-    | Scatti di anzianità | Art. 157 | non ancora calcolata |
+    | Scatti di anzianità | Art. 101(8) | calcolata |
+    | Scatti di anzianità | Art. 157 | calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |

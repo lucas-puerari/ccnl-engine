@@ -88,6 +88,10 @@ class SeniorityFact:
             before the passage to impiegato, read by a CCNL whose ferie count
             them in part (Chimica PMI art. 9); 0 for none, for a passage
             straight to quadro too.
+        step_months_adjustment: Signed number of months by which a documented
+            decision moves the eligibility date of salary steps. Negative
+            delays a step; positive brings it forward. Other service-based
+            benefits continue to count the unadjusted seniority.
 
     Raises:
         InvalidInputError: When ``months`` is not a non-negative int,
@@ -107,9 +111,15 @@ class SeniorityFact:
     career_months: int | None = None
     apprenticeship_months: int | None = None
     operaio_months: int | None = None
+    step_months_adjustment: int = 0
 
     def __post_init__(self) -> None:  # noqa: D105
         require_int(self.months, "SeniorityFact.months", feature=FEATURE, minimum=0)
+        require_int(
+            self.step_months_adjustment,
+            "SeniorityFact.step_months_adjustment",
+            feature=FEATURE,
+        )
         require_date(self.as_of, "SeniorityFact.as_of", feature=FEATURE)
         source = parse_enum(
             self.source, SenioritySource, "SeniorityFact.source", feature=FEATURE

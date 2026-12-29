@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 123 su 139 |
+| **Clausole con risposta** | 124 su 139 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -59,10 +59,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Tabelle F-G | non cambia la busta paga |
     | Voci della retribuzione | Art. 38 | calcolata |
 
-??? note "Scatti e premi di anzianità: 4 clausole, 3 calcolate"
+??? note "Scatti e premi di anzianità: 4 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Progressione economica dei ricercatori | Art. 16 / Art. 8 | non ancora calcolata |
+    | Progressione economica dei ricercatori | Art. 16 / Art. 8 | calcolata |
     | Scatti di anzianità | Art. 142, comma 7 | calcolata |
     | Scatti di anzianità | Art. 38, comma 1(A)(2) | calcolata |
     | Scatti di anzianità | Art. 53, commi 1-2 | calcolata |

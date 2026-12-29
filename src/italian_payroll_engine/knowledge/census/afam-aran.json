@@ -909,9 +909,11 @@
       "discriminant": "administrative_seniority_and_suspension",
       "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#parameters.seniority_increments.tiers; levels[*].base_salary.periods",
       "calculation": "salary_step",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 157(3), p. 189: a suspension delays the assistant step by 1 or 2 years; EUR 36.96/month lacks a sanction-dependent eligibility date."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/seniority/test_step_decision_text.py::test_assistant_sanction_delays_first_step"
+      ],
+      "remediation": "Computed with the employer-reported signed step-month adjustment; keep documented eligibility decisions in the caller facts."
     },
     {
       "id": "salary_step_teacher_suspension_two_year_delay",
@@ -924,9 +926,11 @@
       "discriminant": "teacher_suspension_two_year_delay",
       "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#parameters.seniority_increments.tiers (disciplinary delay missing)",
       "calculation": "salary_step",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 101(8), p. 131: a teacher suspension defers progression two years; EUR 90.56/month lacks a sanction-dependent eligibility date."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/seniority/test_step_decision_text.py::test_teacher_sanction_delays_step"
+      ],
+      "remediation": "Computed with the employer-reported signed step-month adjustment; keep documented eligibility decisions in the caller facts."
     },
     {
       "id": "sickness_afam_probation",

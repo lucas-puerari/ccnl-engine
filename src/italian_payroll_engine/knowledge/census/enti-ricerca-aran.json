@@ -1324,9 +1324,11 @@
       "discriminant": "accelerated",
       "rule": "ccnl/enti-ricerca-aran:researcher_progression",
       "calculation": "researcher_progression",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2006 art. 8, collection p. 111: EUR 229.04/month at III 2026 first band transition; employer-approved accelerated band selection missing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/seniority/test_step_decision_text.py::test_researcher_approved_early_band"
+      ],
+      "remediation": "Computed with the employer-reported signed step-month adjustment; keep documented eligibility decisions in the caller facts."
     },
     {
       "id": "responsibility_allowance_local",
