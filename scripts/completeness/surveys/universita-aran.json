@@ -96,10 +96,10 @@
     {
       "id": "annual_leave",
       "variant": "probation_termination",
-      "clause": "Art. 20 c. 9",
-      "text": 3,
-      "page": 17,
-      "quote": "le\ngiornate di ferie maturate e non godute.",
+      "clause": "Art. 94 c. 9",
+      "text": 0,
+      "page": 110,
+      "quote": "compresi i ratei della tredicesima mensilità;",
       "requirement_ids": [
         "annual_leave_probation_termination"
       ]
@@ -107,10 +107,10 @@
     {
       "id": "annual_leave",
       "variant": "termination",
-      "clause": "Art. 28 c. 15",
-      "text": 3,
-      "page": 24,
-      "quote": "si procede al pagamento\nsostitutivo delle stesse sulla base del trattamento economico di cui al comma 1.",
+      "clause": "Art. 95 c. 15",
+      "text": 0,
+      "page": 114,
+      "quote": "Le ferie maturate e non godute per esigenze di servizio sono monetizzabili solo",
       "requirement_ids": [
         "annual_leave_termination"
       ]
@@ -261,10 +261,10 @@
     {
       "id": "disciplinary_deduction",
       "variant": "fines_and_suspension",
-      "clause": "Art. 45 c. 1, Art. 46 cc. 2-4",
-      "text": 3,
-      "page": 34,
-      "quote": "multa di importo variabile da una ad un massimo di quattro ore di retribuzione;",
+      "clause": "Art. 24 c. 1 c, Art. 25 cc. 3-5",
+      "text": 0,
+      "page": 32,
+      "quote": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;",
       "requirement_ids": [
         "disciplinary_deduction_fines_and_suspension"
       ]
@@ -847,7 +847,7 @@
       "clause": "Allegato G, art. 86",
       "text": 0,
       "page": 223,
-      "quote": "1.350    5",
+      "quote": "TABELLA DIFFERENZIALI STIPENDIALI UNIVERSITÀ",
       "requirement_ids": [
         "seniority_differential_collaboratori"
       ]
@@ -858,7 +858,7 @@
       "clause": "Allegato G, art. 86",
       "text": 0,
       "page": 223,
-      "quote": "2.200    5",
+      "quote": "TABELLA DIFFERENZIALI STIPENDIALI UNIVERSITÀ",
       "requirement_ids": [
         "seniority_differential_ep"
       ]
@@ -869,7 +869,7 @@
       "clause": "Allegato G, art. 86",
       "text": 0,
       "page": 223,
-      "quote": "1.550    5",
+      "quote": "TABELLA DIFFERENZIALI STIPENDIALI UNIVERSITÀ",
       "requirement_ids": [
         "seniority_differential_funzionari"
       ]
@@ -880,7 +880,7 @@
       "clause": "Allegato G, art. 86",
       "text": 0,
       "page": 223,
-      "quote": "1.200    5",
+      "quote": "TABELLA DIFFERENZIALI STIPENDIALI UNIVERSITÀ",
       "requirement_ids": [
         "seniority_differential_operatori"
       ]
@@ -932,10 +932,10 @@
     {
       "id": "sickness",
       "variant": "fixed_term",
-      "clause": "Art. 22 c. 2 b",
-      "text": 3,
-      "page": 19,
-      "quote": "I\nperiodi di trattamento intero o ridotto sono stabiliti in misura proporzionale",
+      "clause": "Art. 105 c. 1 b",
+      "text": 0,
+      "page": 125,
+      "quote": "in misura proporzionalmente rapportata al periodo in cui è corrisposto il trattamento economico",
       "requirement_ids": [
         "sickness_fixed_term"
       ]
@@ -954,9 +954,9 @@
     {
       "id": "sickness",
       "variant": "probation",
-      "clause": "Art. 20 c. 3",
-      "text": 3,
-      "page": 16,
+      "clause": "Art. 94 cc. 3, 5",
+      "text": 0,
+      "page": 110,
       "quote": "Il periodo di prova è sospeso in caso di assenza per malattia.",
       "requirement_ids": [
         "sickness_probation"
@@ -1009,10 +1009,10 @@
     {
       "id": "suspension_pay",
       "variant": "criminal_case",
-      "clause": "Art. 48 cc. 7-9",
-      "text": 3,
-      "page": 39,
-      "quote": "Al dipendente sospeso ai sensi dei commi da 1 a 5 sono corrisposti un'indennità pari al 50% della",
+      "clause": "Art. 27 cc. 7-9",
+      "text": 0,
+      "page": 40,
+      "quote": "un'indennità pari al 50% dello stipendio tabellare",
       "requirement_ids": [
         "suspension_pay_criminal_case"
       ]
@@ -1020,10 +1020,10 @@
     {
       "id": "suspension_pay",
       "variant": "disciplinary_pending",
-      "clause": "Art. 49",
-      "text": 3,
-      "page": 39,
-      "quote": "per un periodo di tempo non superiore a trenta giorni, con conservazione della retribuzione.",
+      "clause": "Art. 26 c. 1",
+      "text": 0,
+      "page": 38,
+      "quote": "con conservazione della retribuzione.",
       "requirement_ids": [
         "suspension_pay_disciplinary_pending"
       ]
@@ -1188,7 +1188,7 @@
       "clause": "Art. 10",
       "text": 2,
       "page": 11,
-      "quote": "L’indennità di Ateneo di cui all’art. 4 del CCNL 28/03/2006, come da ultimo",
+      "quote": "L’indennità di Ateneo di cui all’art. 4 del CCNL 28/03/2006, come da ultimo rideterminata dall’art. 20 del CCNL 23/12/2025, è incrementa con la decorrenza e degli importi annui lordi indicati nell’allegata Tabella B3.",
       "requirement_ids": [
         "university_allowance_all"
       ]
@@ -1251,10 +1251,10 @@
     {
       "id": "unpaid_leave",
       "variant": "other_employment",
-      "clause": "Art. 37 c. 2",
-      "text": 3,
-      "page": 29,
-      "quote": "per un anno senza assegni per realizzare\nl’esperienza di una diversa attività lavorativa",
+      "clause": "Art. 103 c. 2",
+      "text": 0,
+      "page": 122,
+      "quote": "possono essere collocati in aspettativa senza assegni per realizzare l’esperienza di\n   una diversa attività lavorativa.",
       "requirement_ids": [
         "unpaid_leave_other_employment"
       ]
@@ -1284,10 +1284,10 @@
     {
       "id": "annual_leave",
       "variant": "university_prorated",
-      "clause": "Art. 95",
+      "clause": "Art. 95 c. 7",
       "text": 0,
       "page": 113,
-      "quote": "determinata in proporzione dei dodicesimi di servizio prestato",
+      "quote": "La frazione di mese superiore a quindici giorni è considerata a tutti gli effetti come mese intero.",
       "requirement_ids": [
         "annual_leave_university_prorated"
       ]
@@ -1309,7 +1309,7 @@
       "clause": "Art. 18",
       "text": 1,
       "page": 31,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "quote": "con decorrenza dall’1/1/2024: degli importi mensili lordi",
       "requirement_ids": [
         "base_salary_university_2024"
       ]
@@ -1320,7 +1320,7 @@
       "clause": "Tabella B1",
       "text": 1,
       "page": 53,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "quote": "AREA ELEVATE PROFESSIONALITA'",
       "requirement_ids": [
         "base_salary_university_2024_increment"
       ]
@@ -1331,7 +1331,7 @@
       "clause": "Tabella B2",
       "text": 1,
       "page": 54,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "quote": "28.693,65",
       "requirement_ids": [
         "base_salary_university_2024_levels"
       ]
@@ -1419,7 +1419,7 @@
       "clause": "Art. 22",
       "text": 1,
       "page": 33,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "quote": "Fondo risorse decentrate personale dell’Area EP: incremento",
       "requirement_ids": [
         "overtime_university_2024"
       ]
@@ -1473,8 +1473,8 @@
       "variant": "university",
       "clause": "Art. 8",
       "text": 2,
-      "page": 10,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "page": 7,
+      "quote": "Gli stipendi tabellari, come rideterminati dalla tabella B2 del CCNL 23/12/2025,",
       "requirement_ids": [
         "termination_notice_university"
       ]
@@ -1484,8 +1484,8 @@
       "variant": "university",
       "clause": "Art. 8",
       "text": 2,
-      "page": 10,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "page": 7,
+      "quote": "Gli stipendi tabellari, come rideterminati dalla tabella B2 del CCNL 23/12/2025,",
       "requirement_ids": [
         "termination_tfr_university"
       ]
@@ -1495,8 +1495,8 @@
       "variant": "university_2024",
       "clause": "Art. 18",
       "text": 1,
-      "page": 31,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "page": 29,
+      "quote": "Gli stipendi tabellari, come rideterminati nel CCNL del 18/01/2024 dalla tabella",
       "requirement_ids": [
         "termination_tfr_university_2024"
       ]
