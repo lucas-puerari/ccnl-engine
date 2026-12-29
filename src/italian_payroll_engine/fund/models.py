@@ -1,5 +1,6 @@
 """Contributions a CCNL sets to its funds: rates of an enrolment, fixed amounts."""
 
+from datetime import date
 from decimal import Decimal
 from enum import StrEnum
 from typing import Self
@@ -64,6 +65,15 @@ class SeniorityConversion(BaseModel):
     Attributes:
         by_level: Amount a month per increment matured, for each level.
         maximum_count: Increments the conversion counts at most.
+        cadence_months: Months of service of one amount, when the clause sets
+            its own (Elettrici art. 46: one a year, up to ten); each
+            increment kept in the pay takes the amounts of its own months.
+            ``None``: that of the increments.
+        hired_from: First day of the hirings the conversion is the rule for,
+            unless the worker opts for the increments (Elettrici art. 39 c.
+            5-6: 1 January 2020).  It is then due to a member who confers
+            the TFR alone too (art. 46 c. 3: every member).  ``None``: the
+            conversion is only an option.
         provenance: Source of the clause.
     """
 
@@ -71,6 +81,8 @@ class SeniorityConversion(BaseModel):
 
     by_level: dict[str, TimeSeries]
     maximum_count: int = Field(ge=1)
+    cadence_months: int | None = Field(default=None, ge=1)
+    hired_from: date | None = None
     provenance: RuleProvenance
 
 
@@ -155,7 +167,10 @@ class EmployerFund(BaseModel):
     cinematografici, art. 43: "per 12 mensilità annue").
     ``enrolled_monthly`` is a fixed employer amount a month for a worker
     enrolled voluntarily, on the monthly payments the rates are due on
-    (Previambiente: 22 EUR, 30.50 EUR from January 2027).  ``paid_month_only``
+    (Previambiente: 22 EUR, 30.50 EUR from January 2027).
+    ``enrolled_proportional`` takes it, and the converted increments, in the
+    proportion of the part-time hours and of the ratei of an extra month
+    (Elettrici art. 15 c. 4).  ``paid_month_only``
     is true when the rates and that amount are due only on the pay of the
     month: none for a month without pay, and on a month paid in part (an
     unpaid absence, sickness, a partial month) in the share of the pay the
@@ -196,6 +211,7 @@ class EmployerFund(BaseModel):
     extra_months: bool = True
     erc_holder_rate: TimeSeries | None = None
     enrolled_monthly: TimeSeries | None = None
+    enrolled_proportional: bool = False
     paid_month_only: bool = False
     seniority_conversion: SeniorityConversion | None = None
     minimum_allowances: tuple[str, ...] = ()

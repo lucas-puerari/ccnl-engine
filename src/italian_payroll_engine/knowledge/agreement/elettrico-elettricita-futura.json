@@ -442,6 +442,40 @@
         "findings": [
           "The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 38 hours."
         ]
+      },
+      {
+        "id": "2026-12-29-ai-elettrico-elettricita-futura-pension-funds",
+        "date": "2026-12-29",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Supplementary pension and increments of the workers hired from 2020: arts. 15, 39 and 46 and the protocol on pay (PDF pp. 39-42, 98-100, 109-111), the agreement of 28 September 2026, the note informative of Fopen and Pegaso.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221685",
+            "sha256": "6e317dea1b74d55618e655abc6477c5e006fbf960c2cacb8dc37ad61218ce8e3"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246640",
+            "sha256": "efea4602c76e6bcc0885cf09e14d9a77abfbe9610d985b58fc7c5ebd11c66d33"
+          },
+          {
+            "url": "https://www.fondofopen.it/wp-content/uploads/2026/09/nota_informativa_completa.pdf",
+            "sha256": "42a094259842ac6a7db110c495e3288740d32590e193018594ed17f15cc9434c"
+          },
+          {
+            "url": "https://fondopegaso.it/wp-content/uploads/2022/06/NotaInformativa_Adesione-2-1.pdf",
+            "sha256": "49b2776f586eb9f388ade3759867073ee800d1dcef6048b0cd153176eb24b689"
+          }
+        ],
+        "findings": [
+          "The file held no pension fund: a member of Fopen or Pegaso had neither the employer share nor the withholding.",
+          "A member hired from 2020 was paid the two-yearly increments, which art. 39 c. 5 replaces with yearly amounts to the fund unless the worker opts for the increments."
+        ]
       }
     ]
   },
@@ -695,7 +729,721 @@
           "review_id": "2026-10-18-ai-accrual-rule"
         }
       }
-    }
+    },
+    "employer_funds": [
+      {
+        "code": "FOPEN",
+        "description": "Fopen - Fondo pensione dipendenti Gruppo Enel",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": null,
+              "value": "0.0135"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": null,
+              "value": "0.0135"
+            }
+          ]
+        },
+        "contribution_base": "tfr_base",
+        "enrolled_monthly": {
+          "periods": [
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-01-01",
+              "value": "20.00",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-6e317dea1b74",
+                    "title": "CCNL settore elettrico (Elettricità Futura, Utilitalia e altri con Filctem, Flaei, Uiltec), testi firmati archivio CNEL",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221685",
+                    "sha256": "6e317dea1b74d55618e655abc6477c5e006fbf960c2cacb8dc37ad61218ce8e3"
+                  },
+                  "page": "109-110",
+                  "section": "Art. 46, Previdenza complementare, Contribuzione",
+                  "quote": "un contributo aggiuntivo di € 20 mensili (per 14 mensilità) a carico del solo Datore di lavoro"
+                },
+                "transformation": "20.00 a month, beside the rates of the fund.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-29T00:00:00Z",
+                  "verification_status": "verified",
+                  "effective_from": "2025-04-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-29T00:00:00Z",
+                  "review_id": "2026-12-29-ai-elettrico-elettricita-futura-pension-funds"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "23.00",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-6e317dea1b74",
+                    "title": "CCNL settore elettrico (Elettricità Futura, Utilitalia e altri con Filctem, Flaei, Uiltec), testi firmati archivio CNEL",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221685",
+                    "sha256": "6e317dea1b74d55618e655abc6477c5e006fbf960c2cacb8dc37ad61218ce8e3"
+                  },
+                  "page": "98",
+                  "section": "Protocollo sul trattamento economico, lett. b) Welfare",
+                  "quote": "un importo aggiuntivo in misura fissa pari a € 3 per il 2026 e a € 4 per il 2027 per ogni mensilità (14 mensilità)"
+                },
+                "transformation": "20.00 + 3.00; both funds publish the same 23 EUR.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-29T00:00:00Z",
+                  "verification_status": "verified",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-29T00:00:00Z",
+                  "review_id": "2026-12-29-ai-elettrico-elettricita-futura-pension-funds"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "value": "24.00",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-6e317dea1b74",
+                    "title": "CCNL settore elettrico (Elettricità Futura, Utilitalia e altri con Filctem, Flaei, Uiltec), testi firmati archivio CNEL",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221685",
+                    "sha256": "6e317dea1b74d55618e655abc6477c5e006fbf960c2cacb8dc37ad61218ce8e3"
+                  },
+                  "page": "98",
+                  "section": "Protocollo sul trattamento economico, lett. b) Welfare",
+                  "quote": "un importo aggiuntivo in misura fissa pari a € 3 per il 2026 e a € 4 per il 2027 per ogni mensilità (14 mensilità)"
+                },
+                "transformation": "20.00 + 4.00: the 4 EUR take the place of the 3.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-29T00:00:00Z",
+                  "verification_status": "verified",
+                  "effective_from": "2027-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-29T00:00:00Z",
+                  "review_id": "2026-12-29-ai-elettrico-elettricita-futura-pension-funds"
+                }
+              }
+            }
+          ]
+        },
+        "enrolled_proportional": true,
+        "seniority_conversion": {
+          "by_level": {
+            "QS": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "29.41"
+                }
+              ]
+            },
+            "Q": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "27.80"
+                }
+              ]
+            },
+            "ASS": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "25.84"
+                }
+              ]
+            },
+            "AS": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "23.89"
+                }
+              ]
+            },
+            "A1S": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "22.72"
+                }
+              ]
+            },
+            "A1": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "21.44"
+                }
+              ]
+            },
+            "BSS": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "20.23"
+                }
+              ]
+            },
+            "BS": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "19.18"
+                }
+              ]
+            },
+            "B1S": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "18.10"
+                }
+              ]
+            },
+            "B1": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "17.08"
+                }
+              ]
+            },
+            "B2S": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "15.68"
+                }
+              ]
+            },
+            "B2": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "14.29"
+                }
+              ]
+            },
+            "CS": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "12.18"
+                }
+              ]
+            },
+            "C1": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "10.60"
+                }
+              ]
+            }
+          },
+          "maximum_count": 10,
+          "cadence_months": 12,
+          "hired_from": "2020-01-01",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "doc-6e317dea1b74",
+                "title": "CCNL settore elettrico (Elettricità Futura, Utilitalia e altri con Filctem, Flaei, Uiltec), testi firmati archivio CNEL",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221685",
+                "sha256": "6e317dea1b74d55618e655abc6477c5e006fbf960c2cacb8dc37ad61218ce8e3"
+              },
+              "page": "99, 110-111",
+              "section": "Art. 39 c. 5-7; art. 46 c. 3-5 and table",
+              "quote": "Ai lavoratori assunti a partire dal 1° gennaio 2020, sempreché iscritti ai Fondi operanti nel settore, verrà versato direttamente al Fondo Pensione, a decorrere dal compimento del primo anno di anzianità di servizio e per ogni anno di anzianità per un massimo di dieci aumenti, un importo"
+            },
+            "transformation": "One amount for each year of service, at most ten, on 14 monthly payments, in the place of the increments of art. 39.",
+            "note": "Table of p. 111 read on the page image. The agreement of 28 September 2026 (CNEL 246640, pp. 3-4) keeps the table and moves the term for the option to 60 days. The amount is the one of the level of the run: art. 46 c. 5 freezes it at the level it matured at, which the engine does not follow after a change of level. The members enrolled by art. 46 c. 3-bis, who confer no TFR, are not modelled. An apprentice who is a member has the whole amounts: art. 15 (p. 33) leaves the supplementary pension of the apprentices to the company agreements and sets no percentage of them.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-29T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-29T00:00:00Z",
+              "review_id": "2026-12-29-ai-elettrico-elettricita-futura-pension-funds"
+            }
+          }
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fopen-nota-informativa-2026-10",
+              "title": "Fopen, Nota informativa, schede 'I destinatari e i contributi' (in vigore dal 27 marzo 2026) e 'I costi' (dal 1 ottobre 2026)",
+              "kind": "altro",
+              "url": "https://www.fondofopen.it/wp-content/uploads/2026/09/nota_informativa_completa.pdf",
+              "sha256": "42a094259842ac6a7db110c495e3288740d32590e193018594ed17f15cc9434c"
+            },
+            "page": "10",
+            "section": "Scheda 'I destinatari e i contributi', Contribuzione",
+            "quote": "Lavoratori occupati dopo il 28.04.1993 100% 1,35% 1,35% + 23 €"
+          },
+          "transformation": "Employer and worker 0.0135 of the pay useful for the TFR, the rates of the founding agreement art. 46 c. 1 of the CCNL refers to.",
+          "note": "The employer contributes only for the members of Fopen or Pegaso (agreement of 28 September 2026, p. 2). Not held: the worker minimum 1.25% of the companies that came from Fiprem, the amount of the Enel group in the place of the electricity discount, and the special discipline of the Appendix (1.21% + 14 EUR).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-29T00:00:00Z",
+            "verification_status": "verified",
+            "effective_from": "2025-04-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-29T00:00:00Z",
+            "review_id": "2026-12-29-ai-elettrico-elettricita-futura-pension-funds"
+          }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "10.33"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.16"
+              }
+            ]
+          },
+          "timing": "next_month",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fopen-nota-informativa-2026-10",
+                "title": "Fopen, Nota informativa, schede 'I destinatari e i contributi' (in vigore dal 27 marzo 2026) e 'I costi' (dal 1 ottobre 2026)",
+                "kind": "altro",
+                "url": "https://www.fondofopen.it/wp-content/uploads/2026/09/nota_informativa_completa.pdf",
+                "sha256": "42a094259842ac6a7db110c495e3288740d32590e193018594ed17f15cc9434c"
+              },
+              "page": "7",
+              "section": "Scheda 'I costi', Spese di adesione",
+              "quote": "5,16 € da versare in un’unica soluzione all’atto dell’adesione [...] Una ulteriore quota pari a € 10,33 è a carico della Società associata"
+            },
+            "transformation": "Worker 5.16 and employer 10.33, once, with the first contributions.",
+            "note": "The contributions start in the month after the enrolment.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-29T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-29T00:00:00Z",
+              "review_id": "2026-12-29-ai-elettrico-elettricita-futura-pension-funds"
+            }
+          }
+        }
+      },
+      {
+        "code": "PEGASO",
+        "description": "Pegaso - Fondo pensione complementare per i dipendenti delle imprese di servizi di pubblica utilità",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": null,
+              "value": "0.0121"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": null,
+              "value": "0.0121"
+            }
+          ]
+        },
+        "contribution_base": "tfr_base",
+        "enrolled_monthly": {
+          "periods": [
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-01-01",
+              "value": "20.00",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-6e317dea1b74",
+                    "title": "CCNL settore elettrico (Elettricità Futura, Utilitalia e altri con Filctem, Flaei, Uiltec), testi firmati archivio CNEL",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221685",
+                    "sha256": "6e317dea1b74d55618e655abc6477c5e006fbf960c2cacb8dc37ad61218ce8e3"
+                  },
+                  "page": "109-110",
+                  "section": "Art. 46, Previdenza complementare, Contribuzione",
+                  "quote": "un contributo aggiuntivo di € 20 mensili (per 14 mensilità) a carico del solo Datore di lavoro"
+                },
+                "transformation": "20.00 a month, beside the rates of the fund.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-29T00:00:00Z",
+                  "verification_status": "verified",
+                  "effective_from": "2025-04-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-29T00:00:00Z",
+                  "review_id": "2026-12-29-ai-elettrico-elettricita-futura-pension-funds"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "23.00",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-6e317dea1b74",
+                    "title": "CCNL settore elettrico (Elettricità Futura, Utilitalia e altri con Filctem, Flaei, Uiltec), testi firmati archivio CNEL",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221685",
+                    "sha256": "6e317dea1b74d55618e655abc6477c5e006fbf960c2cacb8dc37ad61218ce8e3"
+                  },
+                  "page": "98",
+                  "section": "Protocollo sul trattamento economico, lett. b) Welfare",
+                  "quote": "un importo aggiuntivo in misura fissa pari a € 3 per il 2026 e a € 4 per il 2027 per ogni mensilità (14 mensilità)"
+                },
+                "transformation": "20.00 + 3.00; both funds publish the same 23 EUR.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-29T00:00:00Z",
+                  "verification_status": "verified",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-29T00:00:00Z",
+                  "review_id": "2026-12-29-ai-elettrico-elettricita-futura-pension-funds"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "value": "24.00",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-6e317dea1b74",
+                    "title": "CCNL settore elettrico (Elettricità Futura, Utilitalia e altri con Filctem, Flaei, Uiltec), testi firmati archivio CNEL",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221685",
+                    "sha256": "6e317dea1b74d55618e655abc6477c5e006fbf960c2cacb8dc37ad61218ce8e3"
+                  },
+                  "page": "98",
+                  "section": "Protocollo sul trattamento economico, lett. b) Welfare",
+                  "quote": "un importo aggiuntivo in misura fissa pari a € 3 per il 2026 e a € 4 per il 2027 per ogni mensilità (14 mensilità)"
+                },
+                "transformation": "20.00 + 4.00: the 4 EUR take the place of the 3.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-29T00:00:00Z",
+                  "verification_status": "verified",
+                  "effective_from": "2027-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-29T00:00:00Z",
+                  "review_id": "2026-12-29-ai-elettrico-elettricita-futura-pension-funds"
+                }
+              }
+            }
+          ]
+        },
+        "enrolled_proportional": true,
+        "seniority_conversion": {
+          "by_level": {
+            "QS": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "29.41"
+                }
+              ]
+            },
+            "Q": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "27.80"
+                }
+              ]
+            },
+            "ASS": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "25.84"
+                }
+              ]
+            },
+            "AS": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "23.89"
+                }
+              ]
+            },
+            "A1S": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "22.72"
+                }
+              ]
+            },
+            "A1": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "21.44"
+                }
+              ]
+            },
+            "BSS": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "20.23"
+                }
+              ]
+            },
+            "BS": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "19.18"
+                }
+              ]
+            },
+            "B1S": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "18.10"
+                }
+              ]
+            },
+            "B1": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "17.08"
+                }
+              ]
+            },
+            "B2S": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "15.68"
+                }
+              ]
+            },
+            "B2": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "14.29"
+                }
+              ]
+            },
+            "CS": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "12.18"
+                }
+              ]
+            },
+            "C1": {
+              "periods": [
+                {
+                  "valid_from": "2025-04-01",
+                  "valid_until": null,
+                  "value": "10.60"
+                }
+              ]
+            }
+          },
+          "maximum_count": 10,
+          "cadence_months": 12,
+          "hired_from": "2020-01-01",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "doc-6e317dea1b74",
+                "title": "CCNL settore elettrico (Elettricità Futura, Utilitalia e altri con Filctem, Flaei, Uiltec), testi firmati archivio CNEL",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221685",
+                "sha256": "6e317dea1b74d55618e655abc6477c5e006fbf960c2cacb8dc37ad61218ce8e3"
+              },
+              "page": "99, 110-111",
+              "section": "Art. 39 c. 5-7; art. 46 c. 3-5 and table",
+              "quote": "Ai lavoratori assunti a partire dal 1° gennaio 2020, sempreché iscritti ai Fondi operanti nel settore, verrà versato direttamente al Fondo Pensione, a decorrere dal compimento del primo anno di anzianità di servizio e per ogni anno di anzianità per un massimo di dieci aumenti, un importo"
+            },
+            "transformation": "One amount for each year of service, at most ten, on 14 monthly payments, in the place of the increments of art. 39.",
+            "note": "Table of p. 111 read on the page image. The agreement of 28 September 2026 (CNEL 246640, pp. 3-4) keeps the table and moves the term for the option to 60 days. The amount is the one of the level of the run: art. 46 c. 5 freezes it at the level it matured at, which the engine does not follow after a change of level. The members enrolled by art. 46 c. 3-bis, who confer no TFR, are not modelled. An apprentice who is a member has the whole amounts: art. 15 (p. 33) leaves the supplementary pension of the apprentices to the company agreements and sets no percentage of them.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-29T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-29T00:00:00Z",
+              "review_id": "2026-12-29-ai-elettrico-elettricita-futura-pension-funds"
+            }
+          }
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "pegaso-nota-informativa-2026-07",
+              "title": "Fondo Pegaso, Nota informativa, schede 'I destinatari e i contributi' e 'I costi' (depositata il 31 marzo 2026, aggiornata il 31 luglio 2026)",
+              "kind": "altro",
+              "url": "https://fondopegaso.it/wp-content/uploads/2022/06/NotaInformativa_Adesione-2-1.pdf",
+              "sha256": "49b2776f586eb9f388ade3759867073ee800d1dcef6048b0cd153176eb24b689"
+            },
+            "page": "18",
+            "section": "Scheda 'I destinatari e i contributi', Contribuzione",
+            "quote": "CCNL ELETTRICI [...] Lavoratori occupati dopo il 28/04/1993 6,91% 1,21% 1,21%*"
+          },
+          "transformation": "Employer and worker 0.0121 of the pay useful for the TFR, the rates of the founding agreement art. 46 c. 1 of the CCNL refers to.",
+          "note": "The scheda states the 20 EUR and, from 1 January 2026, the 3 EUR too. The employer contributes only for the members of Fopen or Pegaso (agreement of 28 September 2026, p. 2).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-29T00:00:00Z",
+            "verification_status": "verified",
+            "effective_from": "2025-04-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-29T00:00:00Z",
+            "review_id": "2026-12-29-ai-elettrico-elettricita-futura-pension-funds"
+          }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "10.00"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.00"
+              }
+            ]
+          },
+          "timing": "next_month",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "pegaso-nota-informativa-2026-07",
+                "title": "Fondo Pegaso, Nota informativa, schede 'I destinatari e i contributi' e 'I costi' (depositata il 31 marzo 2026, aggiornata il 31 luglio 2026)",
+                "kind": "altro",
+                "url": "https://fondopegaso.it/wp-content/uploads/2022/06/NotaInformativa_Adesione-2-1.pdf",
+                "sha256": "49b2776f586eb9f388ade3759867073ee800d1dcef6048b0cd153176eb24b689"
+              },
+              "page": "13",
+              "section": "Scheda 'I costi', Spese di adesione",
+              "quote": "€ 5, da versare in unica soluzione all’atto dell’adesione [...] Una ulteriore quota pari a € 10 è direttamente a carico del datore di lavoro"
+            },
+            "transformation": "Worker 5.00 and employer 10.00, once, with the first contributions.",
+            "note": "A member under thirty owes no 5 EUR, which the run withholds all the same. A request signed by the 15th starts in the same month: the fee is placed in the next one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-29T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-29T00:00:00Z",
+              "review_id": "2026-12-29-ai-elettrico-elettricita-futura-pension-funds"
+            }
+          }
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -3606,7 +4354,7 @@
     "effective_from": "2025-04-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216334",
-    "source_hash": "f314019184d016480346fa8138728f15895882a505e7a850e1dc361468ec3567",
+    "source_hash": "d11e4c68e6dae434334169438164b4a295cb0c2a56bc6ab23165b74779a59472",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

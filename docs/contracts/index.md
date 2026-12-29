@@ -70,7 +70,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Grafici editoriali e affini industria (Assografici, AIE, ANES)](grafica-editoria-aieg.md) | 65.528 | dicembre&nbsp;2023 | 18 su 164 | 📝&nbsp;Bozza |
 | [CCNL Terziario Distribuzione e Servizi — Confesercenti](terziario-confesercenti.md) | 65.227 | marzo&nbsp;2024 | 256 su 256 | 🤖&nbsp;AI |
 | [CCNL Scuole Private Laiche (ANINSEI-Assoscuola)](scuole-private-laiche-aninsei.md) | 63.999 | giugno&nbsp;2024 | 24 su 128 | 📝&nbsp;Bozza |
-| [CCNL per i lavoratori delle imprese produttrici, distributrici di energia elettrica (Elettricita Futura)](elettrico-elettricita-futura.md) | 60.735 | febbraio&nbsp;2025 | 5 su 246 | 📝&nbsp;Bozza |
+| [CCNL per i lavoratori delle imprese produttrici, distributrici di energia elettrica (Elettricita Futura)](elettrico-elettricita-futura.md) | 60.735 | febbraio&nbsp;2025 | 11 su 246 | 📝&nbsp;Bozza |
 | [CCNL Cooperative e Consorzi Agricoli](cooperative-consorzi-agricoli.md) | circa 60.000 | luglio&nbsp;2024 | 17 su 141 | 📝&nbsp;Bozza |
 | [CCNL per il personale dipendente non dirigente delle imprese di assicurazione (ANIA)](assicurazioni-ania.md) | 57.281 | maggio&nbsp;2026 | 11 su 192 | 📝&nbsp;Bozza |
 | [CCNL Carta e Cartone — Aziende Industriali (Assocarta)](carta-cartone-assocarta.md) | 56.049 | febbraio&nbsp;2026 | 10 su 166 | 📝&nbsp;Bozza |
