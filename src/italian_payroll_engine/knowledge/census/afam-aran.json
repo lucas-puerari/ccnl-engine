@@ -490,9 +490,13 @@
       "discriminant": "temporary_eligibility_and_daily_proration",
       "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#levels[*].fixed_allowances[CIA].monthly.periods; work_rules.absence_rules.daily_divisor_method",
       "calculation": "individual_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 69 pp. 54-55: EUR 126.98/month CIA for a 2026 assistant; 1/30 proration works but fixed-term eligibility and the didactic ten-month limit are absent."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_temporary_cia_text.py::test_didactic_ten_months",
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_temporary_cia_text.py::test_part_of_tenth_month",
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_temporary_cia_text.py::test_eligible_academic_year_vacancy"
+      ],
+      "remediation": "Art. 69(3), (5)-(6) pp. 54-55: caller supplies the fixed-term appointment role; vacant posts for the academic year receive CIA, didactic-term appointments get at most ten months of each academic year, and a part month pays one thirtieth per day."
     },
     {
       "id": "maternity_leave_full_fixed_pay",

@@ -4746,7 +4746,32 @@
             },
             "transformation": "Monthly, 12 instalments. The 2024 amount is the 2025 value less its increment from 1.1.2025 plus that from 1.1.2024 (CCNL 2022-2024 Tabelle D3-D6, p. 62-63)."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "fixed_term_roles": [
+            "academic_year_vacant_appointment",
+            "didactic_term_appointment"
+          ],
+          "fixed_term_limit": {
+            "role": "didactic_term_appointment",
+            "months": 10,
+            "year_start_month": 11,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-afam-2002-2005",
+                  "title": "CCNL AFAM 2002-2005, 16 febbraio 2005",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
+                  "sha256": "32676c0c9d16f2639a9dd8b6d4506cfa86f9cdf23775520387f71fa3ef3f8f59"
+                },
+                "page": "54-55",
+                "section": "Art. 69(3), (5)-(6)",
+                "quote": "per un massimo di dieci mesi per ciascun anno accademico"
+              },
+              "note": "The academic year begins in November as established by the agreement. An incomplete final month is paid at one thirtieth per eligible day."
+            }
+          }
         }
       ],
       "provenance": {
@@ -4959,7 +4984,32 @@
             },
             "transformation": "Monthly, 12 instalments. The 2024 amount is the 2025 value less its increment from 1.1.2025 plus that from 1.1.2024 (CCNL 2022-2024 Tabelle D3-D6, p. 62-63)."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "fixed_term_roles": [
+            "academic_year_vacant_appointment",
+            "didactic_term_appointment"
+          ],
+          "fixed_term_limit": {
+            "role": "didactic_term_appointment",
+            "months": 10,
+            "year_start_month": 11,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-afam-2002-2005",
+                  "title": "CCNL AFAM 2002-2005, 16 febbraio 2005",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
+                  "sha256": "32676c0c9d16f2639a9dd8b6d4506cfa86f9cdf23775520387f71fa3ef3f8f59"
+                },
+                "page": "54-55",
+                "section": "Art. 69(3), (5)-(6)",
+                "quote": "per un massimo di dieci mesi per ciascun anno accademico"
+              },
+              "note": "The academic year begins in November as established by the agreement. An incomplete final month is paid at one thirtieth per eligible day."
+            }
+          }
         }
       ],
       "provenance": {
@@ -5172,7 +5222,32 @@
             },
             "transformation": "Monthly, 12 instalments. The 2024 amount is the 2025 value less its increment from 1.1.2025 plus that from 1.1.2024 (CCNL 2022-2024 Tabelle D3-D6, p. 62-63)."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "fixed_term_roles": [
+            "academic_year_vacant_appointment",
+            "didactic_term_appointment"
+          ],
+          "fixed_term_limit": {
+            "role": "didactic_term_appointment",
+            "months": 10,
+            "year_start_month": 11,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-afam-2002-2005",
+                  "title": "CCNL AFAM 2002-2005, 16 febbraio 2005",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
+                  "sha256": "32676c0c9d16f2639a9dd8b6d4506cfa86f9cdf23775520387f71fa3ef3f8f59"
+                },
+                "page": "54-55",
+                "section": "Art. 69(3), (5)-(6)",
+                "quote": "per un massimo di dieci mesi per ciascun anno accademico"
+              },
+              "note": "The academic year begins in November as established by the agreement. An incomplete final month is paid at one thirtieth per eligible day."
+            }
+          }
         },
         {
           "code": "PROF_ACCOMP",
@@ -6149,7 +6224,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "dda0fbc0de90525a0caa376cd4be016741890e348111a650a9d1573b8cb33799",
+    "source_hash": "c07f4df838428b09ec085169d32b492a66c57ab0fd93090db16e56d060fcb6f9",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 64 su 70 |
+| **Clausole con risposta** | 65 su 70 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -102,7 +102,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Congedo per malattia del figlio | Art. 150(4) | calcolata |
     | Permessi legge 104 | Art. 169 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 19 clausole, 13 calcolate"
+??? note "Indennità, trasferte e rimborsi: 19 clausole, 14 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità ATA | Art. 173 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
@@ -116,7 +116,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità fissa contrattuale | Tabella D4 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | calcolata |
     | Indennità individuale | Art. 174, Tabella E3.7 | non cambia la busta paga |
     | Indennità individuale | Art. 18, Tabelle D3-D6 | calcolata |
-    | Indennità individuale | Art. 69 | non ancora calcolata |
+    | Indennità individuale | Art. 69 | calcolata |
     | Indennità individuale | Tabella D6 | calcolata |
     | Indennità professionale | Art. 174, Tabella E3.5 | non cambia la busta paga |
     | Indennità professionale | Art. 175, Tabella E3.4 | non cambia la busta paga |

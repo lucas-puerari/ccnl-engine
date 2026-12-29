@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING, Protocol
 
 from italian_payroll_engine.compensation.allowance.rate import apprentice_share
+from italian_payroll_engine.compensation.allowance.term.rules import fixed_term_share
 from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
@@ -209,21 +210,29 @@ Allowance.part_time_proportionable` is
         return self._keeping(lambda a: not (apprentice and not a.apprentices))
 
     def for_fixed_term(
-        self, fixed_term: bool, roles: frozenset[str] = frozenset()
+        self,
+        fixed_term: bool,
+        roles: frozenset[str],
+        hired_on: date | None,
+        as_of: date,
     ) -> MonthlyPayChain:
-        """Keep only fixed-term allowances allowed by the stated appointment.
+        """Keep eligible appointment allowances, applying any annual cap.
 
         Returns:
-            The chain with ineligible fixed-term allowances removed.
+            A chain with ineligible allowances removed and capped ones
+            reduced to the eligible days of this month.
         """
-        return self._keeping(
-            lambda a: (
-                not fixed_term
-                or (
-                    not a.permanent_only
-                    and (a.fixed_term_role is None or a.fixed_term_role in roles)
-                )
-            )
+        portions = (
+            (a, v, fixed_term_share(a, fixed_term, roles, hired_on, as_of))
+            for a, v in self.allowances
+        )
+        return replace(
+            self,
+            allowances=tuple(
+                (a, v if share == 1 else money(v * share))
+                for a, v, share in portions
+                if share
+            ),
         )
 
     def _keeping(self, keep: Callable[[Allowance], bool]) -> MonthlyPayChain:
