@@ -13,9 +13,9 @@
       "discriminant": "full_day_five_or_six_days",
       "rule": "giornata lavorativa si considera corrispondente all’orario convenzionale di cui al",
       "calculation": "absence_rules",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 3 c. 5, PDF p. 6, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "Art. 3(5): \"l’incidenza delle assenze pari all’intera giornata lavorativa si considera corrispondente all’orario convenzionale\". Attendance debt credit, not a payroll entitlement or withholding."
     },
     {
       "id": "annual_leave_cashout_exception",
@@ -268,9 +268,9 @@
       "discriminant": "annual_cap_and_deadline",
       "rule": "entro un limite annuale di 158 ore entro il termine",
       "calculation": "compensatory_rest",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 3 c. 2 b, PDF p. 5, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "Art. 3(2)(b): \"entro un limite annuale di 158 ore entro il termine massimo di quattro mesi dell’anno successivo\". Rest scheduling, not cash pay or withholding."
     },
     {
       "id": "compensatory_rest_full_day",
@@ -283,9 +283,9 @@
       "discriminant": "full_day",
       "rule": "riposi possono essere fruiti anche nella forma di assenze compensative giornaliere;",
       "calculation": "compensatory_rest",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 3 c. 2 b, PDF p. 5, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "Art. 3(2)(b): \"i predetti riposi possono essere fruiti anche nella forma di assenze compensative giornaliere\". Whole-day attendance credit, no cash amount."
     },
     {
       "id": "disciplinary_deduction_fines_and_suspension",
@@ -1487,9 +1487,9 @@
       "discriminant": "five_or_six_days",
       "rule": "sei giorni, con orario convenzionale rispettivamente di 7 ore e 12 minuti e di 6 ore.",
       "calculation": "work_hours",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Sequence art. 3(1), PDF p. 5: \"articolato su cinque o sei giorni\" with 7h12 or 6h convention. Employment.full_time_week_days supports a caller-stated 5/6 days, but no whole-day credit ledger supports the corresponding different daily hours (art. 3(5)); the normal week alone cannot implement both. No extra cash amount is prescribed; up to 1h12 difference per day."
+      "remediation": "Art. 3(1): \"articolato su cinque o sei giorni, con orario convenzionale rispettivamente di 7 ore e 12 minuti e di 6 ore\". Scheduling convention, no pay change."
     },
     {
       "id": "work_hours_flexible_self_scheduling",
@@ -1532,9 +1532,9 @@
       "discriminant": "four_month_average",
       "rule": "l’orario di lavoro di cui al comma 1 è rilevato come media del quadrimestre",
       "calculation": "work_hours",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Sequence art. 3(2)(b), PDF p. 5: the 36-hour week is measured as a quadrimester average and accumulated across periods. The engine has no quadrimester time-account balance; 20 deficit hours represent EUR 368.99 at 2,878.15 / 156 if erroneously converted into cash, but the text orders recovery, not a deduction."
+      "remediation": "Art. 3(2)(b): \"l’orario di lavoro di cui al comma 1 è rilevato come media del quadrimestre\". Attendance averaging, not a monthly payroll item."
     },
     {
       "id": "work_hours_twenty_hour_deficit",
@@ -1547,9 +1547,9 @@
       "discriminant": "twenty_hour_deficit",
       "rule": "il numero di ore in difetto non può essere superiore a 20 e tali ore sono",
       "calculation": "work_hours",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Sequence art. 3(2)(b), PDF p. 5: no more than 20 hours in deficit, recovered in the following quadrimester. The engine has no time-credit carry or next-quadrimester recovery condition; maximum 20h corresponds to EUR 368.99 at the entry-band hourly quota, not an authorized cash debt."
+      "remediation": "Art. 3(2)(b): \"il numero di ore in difetto non può essere superiore a 20 e tali ore sono recuperate nel successivo quadrimestre\". Attendance recovery, not a payroll debt."
     },
     {
       "id": "work_hours_weekly",
