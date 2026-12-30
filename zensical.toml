@@ -52,6 +52,8 @@ nav = [
       { "Secondo livello" = "engine/second-level.md" },
       { "Lavoro a domicilio" = "engine/home-work.md" },
       { "Lavoro domestico" = "engine/domestic-work.md" },
+      { "Lavoro domestico: orari e mansioni" = "engine/domestic-work-variants.md" },
+      { "Lavoro domestico: congedi e cessazione" = "engine/domestic-work-leave-termination.md" },
     ]},
     { "Orario e assenze" = [
       { "Straordinari" = "engine/work-rules.md" },
