@@ -483,7 +483,7 @@
       "clause": "Articolo 116 comma 2",
       "text": 0,
       "page": 48,
-      "quote": "le ore straordinarie di lavoro prestato nei giorni festivi verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 40 per cento.",
+      "quote": "(2) Salvo quanto disposto dall’articolo successivo le ore straordinarie di lavoro prestato nei giorni festivi verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 40 per cento.",
       "requirement_ids": [
         "overtime_holiday_40"
       ]
@@ -516,7 +516,7 @@
       "clause": "Articolo 116 comma 3",
       "text": 0,
       "page": 48,
-      "quote": "verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 50 per cento.",
+      "quote": "(3) Le ore straordinarie di lavoro prestate la notte - intendendosi per tali quelle effettuate dalle ore ventidue alle ore sei del mattino, sempre che non si tratti di turni regolari di servizio - verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 50 per cento.",
       "requirement_ids": [
         "overtime_night_50"
       ]
@@ -549,7 +549,7 @@
       "clause": "Articolo 116 comma 1",
       "text": 0,
       "page": 48,
-      "quote": "Il lavoro straordinario è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento.",
+      "quote": "(1) Il lavoro straordinario è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento.",
       "requirement_ids": [
         "overtime_weekday_30"
       ]

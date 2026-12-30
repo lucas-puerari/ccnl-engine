@@ -661,7 +661,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands needs an exact collected scenario checking the signed text values and all variant conditions."
+      "remediation": "Signed text p. 48 matches the 40% premium on hourly pay. Collect a holiday scenario; Art. 117 allows eligible seasonal workers to take rest at contract end instead of pay. Art. 116(4) forbids stacking; confirm priority for night overtime on a holiday before adding a combined band."
     },
     {
       "id": "overtime_multiperiod_exemption",
@@ -706,7 +706,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands needs an exact collected scenario checking the signed text values and all variant conditions."
+      "remediation": "Signed text p. 48 matches the 50% premium from 22:00 to 06:00 outside regular service shifts. The band relies on the caller's classification: shift worker status alone does not establish whether the hours were part of a regular service shift. Collect a scenario for the applicable hours and the exclusion."
     },
     {
       "id": "overtime_part_time_supplementary_30",
@@ -751,7 +751,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands needs an exact collected scenario checking the signed text values and all variant conditions."
+      "remediation": "Signed text p. 48 matches the 30% premium on hourly pay. Collect a scenario for the pay elements in Art. 143 and the normal-week divisors in Art. 146, p. 56: 172 for 40 hours and 192 for 45 hours."
     },
     {
       "id": "paid_permits_annual_104",
