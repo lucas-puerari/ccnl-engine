@@ -11,6 +11,8 @@ from italian_payroll_engine.balance.cash.account.models import RegimeCapAccount
 from italian_payroll_engine.event.total.policies import EVENT_FEATURES
 from italian_payroll_engine.pay_item.services import _ZERO
 from italian_payroll_engine.sickness.models import SicknessHistory
+from italian_payroll_engine.working_time.event_kinds import OvertimeKind
+from italian_payroll_engine.working_time.inputs import OvertimeEvent
 from italian_payroll_engine.working_time.tfr.rules import TfrShare, tfr_notices
 
 if TYPE_CHECKING:
@@ -30,6 +32,12 @@ if TYPE_CHECKING:
     from italian_payroll_engine.severance.provision.models import TfrAdvancePaid
     from italian_payroll_engine.sickness.models import SicknessEpisode
     from italian_payroll_engine.variable_pay.arrears.models import ApartArrears
+
+
+_SUPPLEMENTARY = frozenset({
+    OvertimeKind.SUPPLEMENTARY,
+    OvertimeKind.SUPPLEMENTARY_NIGHT,
+})
 
 
 def _has_effect(effect: EventEffect) -> bool:
@@ -69,7 +77,8 @@ class _EventTotals:
     ``covers`` says who pays the days of each sickness and insured leave, but
     not that an insurer does not when the leave misses a fact;
     ``end_inps_base`` is the part of ``inps_base`` paid beside the month;
-    ``tfr_advances`` the advances on the TFR the run paid.
+    ``tfr_advances`` the advances on the TFR the run paid;
+    ``paid_supplementary_hours`` the supplementary hours paid in the run.
     """
 
     inps_base: Decimal
@@ -98,6 +107,7 @@ class _EventTotals:
     covers: tuple[DayCover, ...] = ()
     tfr_advances: tuple[TfrAdvancePaid, ...] = ()
     end_inps_base: Decimal = _ZERO
+    paid_supplementary_hours: Decimal = _ZERO
 
 
 @dataclass
@@ -142,9 +152,19 @@ class _EventAccumulator:
     limitations: set[str] = field(default_factory=set)
     covers: list[DayCover] = field(default_factory=list)
     work_tfr: TfrShare = field(default_factory=TfrShare)
+    paid_supplementary_hours: Decimal = _ZERO
 
     def add(self, event: WorkEvent, result: EventEffect) -> None:
         """Add the effect of one event handler to the running totals."""
+        # The overtime handler posts pay for the hours before any shift premium.
+        if (
+            isinstance(event, OvertimeEvent)
+            and event.kind in _SUPPLEMENTARY
+            and not event.banked
+            and result.items
+            and result.items[0].amount > 0
+        ):
+            self.paid_supplementary_hours += event.hours
         self.items.extend(result.items)
         self.intents.extend(result.intents)
         self.decisions.extend(result.decisions)
@@ -234,4 +254,5 @@ class _EventAccumulator:
             insurer_ferie=self.insurer_ferie,
             renewal_taxed=self.renewal_taxed,
             covers=tuple(self.covers),
+            paid_supplementary_hours=self.paid_supplementary_hours,
         )

@@ -14,6 +14,10 @@ Per i datori fino a nove dipendenti, l'aliquota IVS datoriale dell'apprendistato
 
 Nei dodici mesi dopo la formazione si mantiene lo scaglione dell'ultimo mese di apprendistato, salvo le assunzioni escluse dall'art. 47, comma 4, del D.Lgs. 81/2015.
 
+## Minimo contributivo del part-time
+
+Il minimo orario si moltiplica per le ore retribuite nel periodo (circolare INPS 68/1989, par. 2). Si contano le ore supplementari pagate, non quelle accantonate e non pagate nel mese. Per lettura dichiarata, la paga dello straordinario concorre all'imponibile da confrontare con il minimo, ma le ore di straordinario non si sommano al moltiplicatore.
+
 ## Altre voci da distinguere
 
 Alcuni CCNL prevedono fondi contrattuali o sanitari, pagati da te, dal datore o da entrambi. Se hai scelto un fondo pensione, anche il TFR può esservi destinato. Controlla se sei iscritto: l'assenza di una voce nella stima non prova che il fondo non sia dovuto.
