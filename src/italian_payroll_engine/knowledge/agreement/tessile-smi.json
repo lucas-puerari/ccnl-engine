@@ -69,7 +69,7 @@
       },
       {
         "kind": "info",
-        "text": "VV.PP. (Travelling and Area Salespeople): not modelled. Special category with their own rates (1st cat.: 1,932.91/1,932.91 pre-Dec 2024; 2nd cat.: 1,823.07); excluded due to complexity."
+        "text": "VV.PP. (travelling and area salespeople): levels VP1 and VP2, with the ERN of the renewal of 11 November 2024, PDF p. 37, their seniority increments (2022 text, PDF p. 204) and their notice (pp. 207-208). FISHING NETS: the 2022 text gave them an ERN table of their own until 31 March 2024 (PDF p. 177); the renewal prints one table for everyone, which is applied to them too (declared reading)."
       },
       {
         "kind": "info",
@@ -98,7 +98,7 @@
       {
         "kind": "info",
         "capability": "termination_notice",
-        "text": "TERMINATION NOTICE, special cases not read: the month of the assistants of cotton spinning (coadiutori di assistenti di filatura, Capitolo VIII, p. 171 of the text of 2022), the terms of the travelling salespeople (Allegato, art. 16, p. 207), and the ferie and the marriage leave a notice may not overlap (renewal of 2024, p. 35)."
+        "text": "TERMINATION NOTICE: the month of the assistants of cotton spinning (2022 text, PDF p. 171) and the terms of the travelling salespeople (pp. 207-208) are priced by role and level. The ferie and the marriage leave a notice may not overlap (renewal of 2024, PDF p. 35) are dates the employer sets: the engine does not move them."
       },
       {
         "kind": "info",
@@ -13904,7 +13904,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "8c37591568aa63ab5805ead166e28c10da61ccf6a9d0eb41ee4dfc18f3ce5690",
+    "source_hash": "25d3923700e48cc141267ef35ee940a510ddeecd1121b0bc8aee28a25be39767",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -18884,7 +18884,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-30-claude-opus-5-6-textile-fixed-term-everywhere"
             },
-            "transformation": "Art. 29 covers every fixed-term contract: the retail protocol derogates only from art. 62 paragraph B and the cotton rules change only the first three days. The lower of this limit and the general one applies."
+            "transformation": "Art. 29 covers every fixed-term contract: the retail protocol derogates only from art. 62 paragraph B and the cotton rules change only the first three days. Where two limits meet the lower applies, a declared reading."
           }
         },
         "net_basis": true,
@@ -18971,7 +18971,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-30-claude-opus-5-6-textile-fixed-term-everywhere"
             },
-            "transformation": "Art. 29 covers every fixed-term contract: the retail protocol derogates only from art. 62 paragraph B and the cotton rules change only the first three days. The lower of this limit and the general one applies."
+            "transformation": "Art. 29 covers every fixed-term contract: the retail protocol derogates only from art. 62 paragraph B and the cotton rules change only the first three days. Where two limits meet the lower applies, a declared reading."
           }
         },
         "net_basis": true,
@@ -19058,7 +19058,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-30-claude-opus-5-6-textile-fixed-term-everywhere"
             },
-            "transformation": "Art. 29 covers every fixed-term contract: the retail protocol derogates only from art. 62 paragraph B and the cotton rules change only the first three days. The lower of this limit and the general one applies."
+            "transformation": "Art. 29 covers every fixed-term contract: the retail protocol derogates only from art. 62 paragraph B and the cotton rules change only the first three days. Where two limits meet the lower applies, a declared reading."
           }
         },
         "net_basis": true,
@@ -19273,7 +19273,7 @@
                 "verification_status": "verified",
                 "review_id": "2026-12-30-claude-opus-5-6-textile-fixed-term-everywhere"
               },
-              "transformation": "Art. 29 covers every fixed-term contract: the retail protocol derogates only from art. 62 paragraph B and the cotton rules change only the first three days. The lower of this limit and the general one applies."
+              "transformation": "Art. 29 covers every fixed-term contract: the retail protocol derogates only from art. 62 paragraph B and the cotton rules change only the first three days. Where two limits meet the lower applies, a declared reading."
             }
           },
           "net_basis": true,
@@ -19374,7 +19374,7 @@
                   "verification_status": "verified",
                   "review_id": "2026-12-30-claude-opus-5-6-textile-fixed-term-everywhere"
                 },
-                "transformation": "Art. 29 covers every fixed-term contract: the retail protocol derogates only from art. 62 paragraph B and the cotton rules change only the first three days. The lower of this limit and the general one applies."
+                "transformation": "Art. 29 covers every fixed-term contract: the retail protocol derogates only from art. 62 paragraph B and the cotton rules change only the first three days. Where two limits meet the lower applies, a declared reading."
               }
             },
             "day_bands": [
@@ -19472,7 +19472,7 @@
                   "verification_status": "verified",
                   "review_id": "2026-12-30-claude-opus-5-6-textile-fixed-term-everywhere"
                 },
-                "transformation": "Art. 29 covers every fixed-term contract: the retail protocol derogates only from art. 62 paragraph B and the cotton rules change only the first three days. The lower of this limit and the general one applies."
+                "transformation": "Art. 29 covers every fixed-term contract: the retail protocol derogates only from art. 62 paragraph B and the cotton rules change only the first three days. Where two limits meet the lower applies, a declared reading."
               }
             },
             "day_bands": [
@@ -25306,6 +25306,374 @@
         ],
         "findings": [
           "Only the sectors that keep the 15 August quota could be stated: a wool or cotton mill was paid EUR 71.28 more at level 3 in August 2026. The other sectors of the agreement can now be stated."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-30-deepseek-v4-1-flash-textile-recheck",
+        "date": "2026-12-30",
+        "reviewer": "deepseek-v4.1-flash",
+        "reviewer_kind": "ai",
+        "scope": "32 names read on 29 December 2026 against the cleaned text of the cited pages, before the corrections of the same night",
+        "independence": "separate_model",
+        "checked": [
+          "census.annual_leave_fishing_net_2010_seniority",
+          "census.annual_leave_impiegati_unused_extra",
+          "census.annual_leave_rol_5x8_50_nights",
+          "census.maternity_impiegati_cohort_1995_27",
+          "census.overtime_time_bank",
+          "census.overtime_time_bank_settlement",
+          "census.parental_leave_tfr_only_accrual",
+          "census.production_bonus_photogravure_new_hire",
+          "census.production_bonus_silk_finishing_new_hire",
+          "census.production_bonus_silk_new_hire",
+          "census.shift_work_planned_absence_premium",
+          "census.sickness_comporto_severe_15_month",
+          "census.sickness_cotton_finishing_printers",
+          "census.sickness_cotton_machine_printers",
+          "census.sickness_cotton_spinning_assistants",
+          "census.sickness_silk_finishing_superspecialists",
+          "census.sunday_holiday_holiday_transfer_15_aug",
+          "census.sunday_holiday_in_ferie_1_26",
+          "census.sunday_holiday_operai_cig",
+          "census.welfare_benefit_annual_2024",
+          "census.welfare_benefit_annual_2025",
+          "census.worker_category_higher_duties",
+          "census.worker_category_replacement_half_difference",
+          "census.working_time_impiegati_interruption_full",
+          "levels.fixed_allowances.PHOTO_AWARD_24",
+          "levels.fixed_allowances.PHOTO_AWARD_30",
+          "levels.fixed_allowances.PHOTO_AWARD_6",
+          "levels.fixed_allowances.PHOTO_AWARD_PREVIOUS",
+          "levels[*].fixed_allowances[CASH]",
+          "parameters.equalisation_element",
+          "parameters.health_funds",
+          "parameters.welfare_credit"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "rechecks": [
+          "2026-12-28-ai-tessile-art51-higher-duties",
+          "2026-12-28-ai-textile-photogravure-new-hire",
+          "2026-12-28-ai-textile-category-replacement",
+          "2026-12-28-ai-textile-rows-scheduled-absence-shifts",
+          "2026-12-29-gpt-6-sol-august-transfer",
+          "2026-12-29-gpt-6-sol-planned-shift",
+          "2026-12-29-gpt-6-sol-last-five-cig-holiday"
+        ],
+        "findings": [
+          "7 confirmed: census.annual_leave_fishing_net_2010_seniority, census.annual_leave_rol_5x8_50_nights, census.production_bonus_photogravure_new_hire, census.shift_work_planned_absence_premium, census.sickness_comporto_severe_15_month, census.sunday_holiday_in_ferie_1_26, census.sunday_holiday_operai_cig.",
+          "11 choice: census.annual_leave_impiegati_unused_extra, census.overtime_time_bank_settlement, census.parental_leave_tfr_only_accrual, census.sunday_holiday_holiday_transfer_15_aug, census.welfare_benefit_annual_2024, census.welfare_benefit_annual_2025, census.working_time_impiegati_interruption_full, levels.fixed_allowances.PHOTO_AWARD_30, levels.fixed_allowances.PHOTO_AWARD_6, parameters.equalisation_element, parameters.welfare_credit.",
+          "7 incomplete: census.maternity_impiegati_cohort_1995_27, census.overtime_time_bank, census.production_bonus_silk_finishing_new_hire, census.production_bonus_silk_new_hire, census.worker_category_higher_duties, census.worker_category_replacement_half_difference, levels.fixed_allowances.PHOTO_AWARD_24.",
+          "7 contradicted: census.sickness_cotton_finishing_printers, census.sickness_cotton_machine_printers, census.sickness_cotton_spinning_assistants, census.sickness_silk_finishing_superspecialists, levels.fixed_allowances.PHOTO_AWARD_PREVIOUS, levels[*].fixed_allowances[CASH], parameters.health_funds.",
+          "The start dates of the care insurance and the cash allowance, the condition of the award of prior recipients and the missing conditions of the rows were then corrected. The cents of the cotton and silk sick pay come from rounding each day and are declared. The model did not read the corrections."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-30-gpt-6-sol-textile-recheck",
+        "date": "2026-12-30",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The values written by the Claude models, read against the cleaned text of the cited pages; the allowances from the full table of every level",
+        "independence": "separate_model",
+        "checked": [
+          "levels.base_salary",
+          "levels.fixed_allowances",
+          "work_rules.absence_rules",
+          "work_rules.absence_rules.daily_hours",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.comporto_windows",
+          "work_rules.sickness_rules.counted_indemnity",
+          "work_rules.sickness_rules_by_category.impiegato",
+          "work_rules.sickness_rules_by_category.quadro",
+          "work_rules.subsector_rules.retail_distribution.sickness_rules.fixed_term_comporto_share",
+          "work_rules.subsector_rules.retail_distribution.sickness_rules_by_category.impiegato.fixed_term_comporto_share",
+          "work_rules.subsector_rules.retail_distribution.sickness_rules_by_category.quadro.fixed_term_comporto_share",
+          "work_rules.sickness_rules_by_role.cotton_machine_printer.fixed_term_comporto_share",
+          "work_rules.sickness_rules_by_role.cotton_spinning_assistant.fixed_term_comporto_share",
+          "work_rules.sickness_rules_by_role.cotton_finishing_printer.fixed_term_comporto_share",
+          "work_rules.subsector_rules.cotone_e_lino",
+          "work_rules.subsector_rules.fotoincisione",
+          "work_rules.subsector_rules.lana",
+          "work_rules.subsector_rules.reti_da_pesca",
+          "work_rules.subsector_rules.seta",
+          "work_rules.subsector_rules.tessili_vari",
+          "work_rules.subsector_rules.tintoria_e_finitura",
+          "census.sunday_holiday_holiday_transfer_15_aug"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "rechecks": [
+          "2026-11-07-ai-tessile-smi-tables",
+          "2026-11-15-ai-tessile-smi-comporto-window",
+          "2026-12-10-ai-tessile-smi-sickness-wording",
+          "2026-12-23-ai-tessile-smi-month-hours",
+          "2026-12-23-ai-tessile-smi-hours-of-the-month",
+          "2026-12-24-ai-tessile-smi-sick-pay-quotas",
+          "2026-12-30-claude-opus-5-6-textile-fixed-term-everywhere",
+          "2026-12-30-claude-opus-5-6-textile-other-sectors"
+        ],
+        "findings": [
+          "levels.base_salary: confirmed.",
+          "levels.fixed_allowances: incomplete.",
+          "work_rules.sickness_rules: contradicted.",
+          "work_rules.sickness_rules.comporto_windows: confirmed.",
+          "work_rules.sickness_rules.counted_indemnity: choice.",
+          "work_rules.sickness_rules_by_category.impiegato: contradicted.",
+          "work_rules.sickness_rules_by_category.quadro: contradicted.",
+          "work_rules.absence_rules: choice.",
+          "work_rules.absence_rules.daily_hours: incomplete.",
+          "The amounts of the allowances match the printed ones; what is missing are the conditions of workers employed in 2000 and 2004, which are separate rows.",
+          "Contradicted on the number of days: 122 and 181 days stand for the four and six months of the text and 1/26 for the day of sickness. These stay declared readings, as the text sets neither.",
+          "Fixed-term limit in shops and for the cotton roles: no exception found in the pages; that the lower of two limits applies is not written and is now declared as a reading.",
+          "15 August in the other sectors: a choice, because a continuous-cycle firm may keep a company arrangement, which the employer states."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-30-claude-opus-5-6-textile-recheck",
+        "date": "2026-12-30",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The values written by gpt-6-sol, read against the 2022 text and the renewal of 11 November 2024, and the 232 census rows: 89 of them, changed after the second reading of 29 December, are listed one by one. work_rules.sickness_rules was written in part by a Claude model: gpt-6-sol read it the same day",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.time_supplements.overtime_bank_provenance",
+          "work_rules.leave_rules",
+          "work_rules.leave_rules.banked_overtime.max_hours_per_year",
+          "work_rules.leave_rules.entitlement_tiers",
+          "work_rules.leave_rules.permits",
+          "work_rules.leave_rules_by_category.impiegato.entitlement_tiers",
+          "work_rules.leave_rules_by_category.impiegato.permits",
+          "work_rules.sickness_rules.fixed_term_comporto_share",
+          "work_rules.sickness_rules.serious_comporto_days",
+          "work_rules.sickness_rules_by_category",
+          "work_rules.sickness_rules_by_role",
+          "work_rules.sickness_rules_by_role.silk_finishing_superspecialist",
+          "work_rules.sickness_rules_by_role.cotton_machine_printer",
+          "work_rules.sickness_rules_by_role.cotton_spinning_assistant",
+          "work_rules.sickness_rules_by_role.cotton_finishing_printer",
+          "work_rules.injury_rules_by_role.silk_finishing_superspecialist",
+          "work_rules.subsector_rules",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.supplement_bands[TESS_SCACCHI]",
+          "work_rules.higher_duties.difference_between_minimums",
+          "work_rules.replacement_retention",
+          "work_rules.absence_rules.reasons",
+          "work_rules.sunday_holidays.paid_in_ferie",
+          "work_rules.sunday_holidays.ferie_holidays_consume_days",
+          "work_rules.travel_allowance",
+          "work_rules.insured_absence.marriage_leave",
+          "levels.2S.fixed_allowances",
+          "levels.3S.fixed_allowances",
+          "levels.fixed_allowances.PHOTO_AWARD_6",
+          "levels.fixed_allowances.PHOTO_AWARD_12",
+          "levels.fixed_allowances.PHOTO_AWARD_24",
+          "levels.fixed_allowances.PHOTO_AWARD_30",
+          "levels.fixed_allowances.PHOTO_AWARD_PREVIOUS",
+          "levels[*].fixed_allowances[CASH]",
+          "coverage.notes",
+          "parameters.welfare_credit",
+          "parameters.equalisation_element",
+          "parameters.health_funds",
+          "work_rules.sickness_rules",
+          "census.tessile-smi",
+          "census.absence_variable_monthly_divisor",
+          "census.annual_leave_abolished_holidays_32_30",
+          "census.annual_leave_fishing_net_2010_seniority",
+          "census.annual_leave_impiegati_seniority",
+          "census.annual_leave_impiegati_unused_extra",
+          "census.annual_leave_intermedi_seniority",
+          "census.annual_leave_intermedi_unused_extra",
+          "census.annual_leave_operai_accrual",
+          "census.annual_leave_operai_end_unused",
+          "census.annual_leave_operai_four_weeks",
+          "census.annual_leave_rol_5x8",
+          "census.annual_leave_rol_5x8_50_nights",
+          "census.annual_leave_sales_reps_four_holidays",
+          "census.annual_leave_sales_reps_seven_reduction_days",
+          "census.base_salary_silk_finishing_supplement",
+          "census.bilateral_fund_moda_2026",
+          "census.cash_allowance_impiegati_6_percent",
+          "census.equalisation_element_company",
+          "census.marriage_leave_all",
+          "census.maternity_impiegati_100_net",
+          "census.maternity_impiegati_cohort_1995_27",
+          "census.maternity_intermedi_cohort_1995_27",
+          "census.maternity_operai_100_net",
+          "census.overtime_machine_cleaning",
+          "census.overtime_time_bank",
+          "census.overtime_time_bank_settlement",
+          "census.paid_suspension_cotton_employer_ordered",
+          "census.paid_suspension_silk_finishing_superspecialists",
+          "census.parental_leave_tfr_only_accrual",
+          "census.piecework_final_settlement",
+          "census.piecework_lost_earnings",
+          "census.piecework_minimum_4_13",
+          "census.production_bonus_photogravure_new_hire",
+          "census.production_bonus_silk_finishing_new_hire",
+          "census.production_bonus_silk_new_hire",
+          "census.shift_work_planned_absence_premium",
+          "census.shift_work_staggered_1_64",
+          "census.sickness_cassa_integrazione",
+          "census.sickness_clerk_cig_full_suspension",
+          "census.sickness_clerk_cig_reduced_hours",
+          "census.sickness_comporto_severe_15_month",
+          "census.sickness_cotton_finishing_printers",
+          "census.sickness_cotton_machine_printers",
+          "census.sickness_cotton_spinning_assistants",
+          "census.sickness_part_time_vertical_comporto",
+          "census.sickness_silk_finishing_superspecialists",
+          "census.sickness_unattended_medical_check",
+          "census.sickness_worker_cig_full_suspension",
+          "census.sickness_worker_cig_reduced_hours",
+          "census.study_leave_sales_reps_university",
+          "census.sunday_holiday_discontinuous_no_lodging_38",
+          "census.sunday_holiday_holiday_transfer_15_aug",
+          "census.sunday_holiday_impiegati_overlap_1_26",
+          "census.sunday_holiday_in_ferie_1_26",
+          "census.sunday_holiday_intermedi_overlap_1_26",
+          "census.sunday_holiday_operai_cig",
+          "census.sunday_holiday_operai_overlap_1_26",
+          "census.supplementary_pension_full_tfr_even_no_ern",
+          "census.supplementary_pension_home_worker_pre_1993",
+          "census.termination_tfr_cotton_spinning_assistants_1982",
+          "census.termination_tfr_death_five_year_min",
+          "census.termination_tfr_pre_1989_worker_tranches",
+          "census.termination_tfr_silk_finishing_superspecialists",
+          "census.thirteenth_month_impiegati",
+          "census.thirteenth_month_intermedi",
+          "census.thirteenth_month_operai",
+          "census.travel_pay_excess_travel_hours",
+          "census.union_leave_home_worker_16_hours",
+          "census.union_leave_previmoda_assembly_day",
+          "census.union_leave_rsu_121_to_200",
+          "census.union_leave_rsu_16_to_120",
+          "census.welfare_benefit_annual_2024",
+          "census.welfare_benefit_annual_2025",
+          "census.welfare_benefit_annual_2026",
+          "census.worker_category_cotton_weaving_18_month",
+          "census.worker_category_graduate_floor",
+          "census.worker_category_higher_duties",
+          "census.worker_category_hunting_12_month",
+          "census.worker_category_jolly",
+          "census.worker_category_photogravure_cad_2_years",
+          "census.worker_category_photogravure_first_hire_12_month",
+          "census.worker_category_replacement_half_difference",
+          "census.working_time_discontinuous_50_72",
+          "census.working_time_discontinuous_without_lodging_50",
+          "census.working_time_flex_ordinary_12_15",
+          "census.working_time_impiegati_interruption_full",
+          "census.working_time_intermedi_interruption_full",
+          "census.working_time_operai_interruption_80",
+          "census.workplace_injury_silk_finishing_superspecialists"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "rechecks": [
+          "2026-12-28-ai-tessile-end-ferie",
+          "2026-12-28-ai-tessile-intermedi-christmas",
+          "2026-12-28-ai-tessile-ferie-rows",
+          "2026-12-28-ai-tessile-unpaid-hour",
+          "2026-12-28-ai-tessile-two-weeks",
+          "2026-12-28-ai-tessile-art60-marriage",
+          "2026-12-28-ai-tessile-art51-higher-duties",
+          "2026-12-28-ai-tessile-cash",
+          "2026-12-28-ai-tessile-clerk-ferie",
+          "2026-12-28-ai-tessile-overtime-bank",
+          "2026-12-28-ai-tessile-flex-ordinary",
+          "2026-12-28-ai-tessile-cig-sickness",
+          "2026-12-28-ai-tessile-jolly-classification",
+          "2026-12-28-ai-tessile-cotton-sick",
+          "2026-12-28-ai-tessile-cotton-open",
+          "2026-12-28-ai-tessile-cotton-tfr-g1",
+          "2026-12-28-ai-tessile-cotton-weaving-g1",
+          "2026-12-28-ai-tessile-home-union-g2",
+          "2026-12-28-ai-textile-photogravure-new-hire",
+          "2026-12-28-ai-textile-photogravure-cad",
+          "2026-12-28-ai-textile-photo-first-hire",
+          "2026-12-28-ai-textile-sales-rest",
+          "2026-12-28-ai-textile-sales-g5-119",
+          "2026-12-28-ai-textile-fixed-term",
+          "2026-12-28-ai-textile-vertical",
+          "2026-12-28-ai-textile-retail",
+          "2026-12-28-ai-textile-unattended-132",
+          "2026-12-28-ai-textile-worker-133",
+          "2026-12-28-ai-silk-finishing-4",
+          "2026-12-28T222434-ai-textile-historical-tfr",
+          "2026-12-28T222434-ai-textile-death-tfr",
+          "2026-12-28T223707.904561_0100-union-permits",
+          "2026-12-28-gpt-textile-classification-6",
+          "2026-12-28-ai-textile-category-hunting",
+          "2026-12-28-ai-textile-category-replacement",
+          "2026-12-28-ai-six-rows-unused",
+          "2026-12-28-ai-textile-six-bilateral-fund",
+          "2026-12-28-ai-textile-six-maternity-cohorts",
+          "2026-12-28-ai-textile-rows-scheduled-absence-shifts",
+          "2026-12-28-ai-textile-rows-annual-welfare",
+          "2026-12-29T03:55:42+01:00-ai-textile-pre_1989_worker_tranches",
+          "2026-12-29T03:55:42+01:00-ai-textile-cotton_spinning_assistants_1982",
+          "2026-12-29T03:55:42+01:00-ai-textile-silk_finishing_superspecialists",
+          "2026-12-29T03:55:42+01:00-ai-textile-death_five_year_min",
+          "2026-12-29-gpt-6-sol-union-rsu",
+          "2026-12-29-gpt-6-sol-union-home",
+          "2026-12-29-gpt-6-sol-union-previmoda",
+          "2026-12-29-gpt-6-sol-hunting-12-month",
+          "2026-12-29-gpt-6-sol-photogravure-cad-2-years",
+          "2026-12-29-gpt-6-sol-photogravure-first-hire-12-month",
+          "2026-12-29-gpt-6-sol-missed-medical-check",
+          "2026-12-29-gpt-6-sol-vertical-comporto",
+          "2026-12-29-gpt-6-sol-worker-reduced-cassa",
+          "2026-12-29-gpt-6-sol-maternity-cohort",
+          "2026-12-29-gpt-6-sol-excess-ferie",
+          "2026-12-29-gpt-6-sol-august-transfer",
+          "2026-12-29-gpt-6-sol-planned-shift",
+          "2026-12-29-gpt-6-sol-planned-absence",
+          "2026-12-29-gpt-6-sol-last-five-extra-leave",
+          "2026-12-29-gpt-6-sol-last-five-cohort-maternity",
+          "2026-12-29-gpt-6-sol-last-five-cig-holiday",
+          "2026-12-29-gpt-6-sol-photo-award-bands-correction",
+          "2026-12-29-gpt-6-sol-textile-duties-minimums",
+          "2026-12-29-gpt-6-sol-interruption-parental",
+          "2026-12-29-gpt-6-sol-a1-replacement",
+          "2026-12-29-gpt-6-sol-a3-a5",
+          "2026-12-29-gpt-6-sol-a6-a7",
+          "2026-12-29-gpt-6-sol-a8-b5",
+          "2026-12-29-gpt-6-sol-b4-b6",
+          "2026-12-29-gpt-6-sol-b7-b10"
+        ],
+        "findings": [
+          "Contradicted and corrected: the fixed-term sick limit missing in shops and for three cotton roles, the sectors that could not be stated for 15 August, and the row on 15 August that said two opposite things.",
+          "The 169 amounts of the silk, silk finishing and photogravure awards were recomputed from the printed annual amounts: no difference.",
+          "The 66 phrases the census rows quote were searched by program in the cited pages: all found.",
+          "The page image of the renewal, p. 27, shows the 80%, the warning and point 3 of the interruption struck out: 100% on the first day for everyone.",
+          "Two notes said that the salespeople and two notice cases were not modelled: they are, and the notes now say so."
         ],
         "outcome": "corrected"
       }
