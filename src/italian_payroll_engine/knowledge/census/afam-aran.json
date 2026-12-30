@@ -976,6 +976,21 @@
       "remediation": "Art. 13(3)-(4), pp. 12-13: fixed-term academic or didactic appointment, first 30 sick days at 100%, next 60 at 50%, restarting each November; caller supplies the eligible role."
     },
     {
+      "id": "sickness_fixed_term_thirty_days_half_pay",
+      "institute": "sickness",
+      "variant": "fixed_term_thirty_days_half_pay",
+      "source": {
+        "document_id": "ccnl-afam-2006-2009",
+        "section": "Art. 7 c. 1 replacing Art. 13 c. 9 of the 2005 CCNL"
+      },
+      "discriminant": "fixed_term_thirty_days_half_pay",
+      "rule": "conservazione del posto per un periodo non superiore a 30 giorni annuali, retribuiti al 50%.",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "AFAM 2010 PDF p. 6: verify contract eligibility separately from the full academic or didactic appointment tiers. No direct scenario proves the 30-day half-pay route through the contract end. On a hypothetical EUR 1,500 eligible 30-day sickness base, half pay is EUR 750, EUR 750 below paying in full, before any statutory exclusions. Do not apply this example as a general daily divisor."
+    },
+    {
       "id": "sickness_permanent_9_3_6_month_tiers",
       "institute": "sickness",
       "variant": "permanent_9_3_6_month_tiers",
@@ -1042,6 +1057,21 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_afam_seven_clauses_text.py::test_teacher_allowance"
       ],
       "remediation": "Art. 173(1)(a), p. 202: “retribuzione professionale docenti” is paid for twelve months at the updated national rate."
+    },
+    {
+      "id": "termination_retiree_pension_increases",
+      "institute": "termination",
+      "variant": "retiree_pension_increases",
+      "source": {
+        "document_id": "ccnl-ir-2025-2027",
+        "section": "Art. 17 c. 2, first sentence"
+      },
+      "discriminant": "retiree_pension_increases",
+      "rule": "nei confronti del personale comunque cessato dal servizio, con diritto a pensione, nel periodo di vigenza del presente contratto.",
+      "calculation": "termination",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "July 2026 renewal PDF pp. 14 and 30: the payroll run does not calculate pension revaluation for a qualifying former employee. For an Operatore in the entry band the D1 increment rises from EUR 63.46 to EUR 91.31 per instalment in 2027, a EUR 27.85 pensionable pay difference, not a pension or cash amount owed by payroll. Determine actual pension effects from the individual's pension record and applicable scheme; do not carry the later increment into TFR or notice."
     },
     {
       "id": "termination_tfr_afam",
@@ -1145,6 +1175,36 @@
       "remediation": "Art. 67 c. 6 p. 54: EUR 1,523.83 monthly base in 2026 loses EUR 63.49 of its thirteenth for one month paid at 50%; earlier unknown months require the caller's lost ratei."
     },
     {
+      "id": "transfer_pay_secondment_host_pays_costs",
+      "institute": "transfer_pay",
+      "variant": "secondment_host_pays_costs",
+      "source": {
+        "document_id": "ccnl-afam-2006-2009",
+        "section": "Art. 9 c. 1"
+      },
+      "discriminant": "secondment_host_pays_costs",
+      "rule": "con oneri a carico dell’amministrazione utilizzatrice.",
+      "calculation": "transfer_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "AFAM 2010 PDF p. 6: payroll does not assign or recover the cost from the host administration. If the agreed charge is EUR 2,000, that cost belongs to the host, with EUR 0 change in employee gross from assigning the payer. Require the actual costs and inter-administration settlement inputs."
+    },
+    {
+      "id": "transfer_pay_secondment_preserves_accruals",
+      "institute": "transfer_pay",
+      "variant": "secondment_preserves_accruals",
+      "source": {
+        "document_id": "ccnl-afam-2006-2009",
+        "section": "Art. 9 c. 5"
+      },
+      "discriminant": "secondment_preserves_accruals",
+      "rule": "Il comando non pregiudica la posizione del dipendente agli effetti della maturazione dell’anzianità lavorativa, dei trattamenti di fine lavoro e di pensione e dello sviluppo professionale",
+      "calculation": "transfer_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "AFAM 2010 PDF p. 6: no secondment-specific evidence proves continuous service, pension and end-of-service accrual. Record the continuous employment facts instead of treating secondment as a break. On an eligible monthly TFR base of EUR 2,000, counting the month preserves EUR 138.20 at 6.91 percent; TFS and pension effects depend on the enrolled scheme."
+    },
+    {
       "id": "travel_allowance_historic_domestic_daily_and_meals",
       "institute": "travel_allowance",
       "variant": "historic_domestic_daily_and_meals",
@@ -1158,6 +1218,21 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "€20.65 domestic per diem was abolished by L. 266/2005 art. 1(213) effective 2006; bundle explicitly marks none_by_law, so not payable in 2026-2027 (documented expense reimbursement is separate)."
+    },
+    {
+      "id": "unpaid_leave_other_public_employment_or_probation",
+      "institute": "unpaid_leave",
+      "variant": "other_public_employment_or_probation",
+      "source": {
+        "document_id": "ccnl-afam-2006-2009",
+        "section": "Art. 5 c. 1"
+      },
+      "discriminant": "other_public_employment_or_probation",
+      "rule": "per un anno senza assegni, per realizzare, nell’ambito della P.A. l’esperienza di una diversa attività lavorativa o per superare un periodo di prova.",
+      "calculation": "unpaid_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "AFAM 2010 PDF p. 5: the specific reason and one-year duration are not verified by a payroll scenario. Use the approved leave dates; no pay is due from this employment during that leave, for example EUR 1,500 ordinary pay becomes EUR 0 for a wholly unpaid month, before other separately due items."
     },
     {
       "id": "violence_leave_maternity_equivalent",
@@ -1176,6 +1251,21 @@
         "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[afam-aran]"
       ],
       "remediation": "Recheck Art. 17 c. 3 (congedi per le donne vittime di violenza), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 28)."
+    },
+    {
+      "id": "work_hours_minimum_frontline_teaching",
+      "institute": "work_hours",
+      "variant": "minimum_frontline_teaching",
+      "source": {
+        "document_id": "ccnl-afam-2006-2009",
+        "section": "Art. 12 c. 1"
+      },
+      "discriminant": "minimum_frontline_teaching",
+      "rule": "in 324 ore annue. Alla didattica frontale sono dedicate non meno di 250 ore complessive",
+      "calculation": "work_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "AFAM 2010 PDF p. 8: the fine cap's 324-hour denominator does not check the schedule for at least 250 frontline teaching hours. Verify the annual split from the institution; EUR 0 direct salary difference from the minimum itself. Do not value a shortfall as an automatic salary deduction."
     },
     {
       "id": "work_injury_full_salary_until_recovery",
