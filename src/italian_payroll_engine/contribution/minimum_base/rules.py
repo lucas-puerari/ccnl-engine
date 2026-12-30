@@ -50,6 +50,7 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.contribution.minimum_base.day.rules import span_dates
 from italian_payroll_engine.contribution.minimum_base.models import MonthPosition
 from italian_payroll_engine.contribution.minimum_base.month.rules import (
     bound_days,
@@ -87,6 +88,27 @@ def _exclusion(position: MonthPosition) -> MinimumBaseReason | None:
     return None
 
 
+def _needs_monthly_count(rule: MinimumBaseRule, position: MonthPosition) -> bool:
+    """Keep the notice unless a short full-time span has no disputed rest day.
+
+    Returns:
+        Whether the unsourced monthly multiplier is still needed. INPS circ.
+        6/2026 sections 1 and 12.1 apply the daily floor, but do not settle
+        how to treat rest days in a public partial month. On a weekday-only
+        span the five- and six-day readings agree; absences are tested apart.
+    """
+    if rule.monthly_days is not None:
+        return False
+    span = position.span
+    return (
+        span is None
+        or position.counted_hours is not None
+        or position.part_time is not None
+        or (position.weekly_hours is not None and position.full_time_weekly_hours is None)
+        or any(day.weekday() >= 5 for day in span_dates(span))
+    )
+
+
 def _undetermined_reason(
     rule: MinimumBaseRule, position: MonthPosition
 ) -> MinimumBaseReason | None:
@@ -109,7 +131,7 @@ def _undetermined_reason(
         (position.unread is not None, position.unread),
         (part_time and position.part_unknown, MinimumBaseReason.PARTIAL_MONTH),
         (part_time and absent.hours is None, absent.reason),
-        (rule.monthly_days is None, MinimumBaseReason.MONTHLY_DAYS_UNSOURCED),
+        (_needs_monthly_count(rule, position), MinimumBaseReason.MONTHLY_DAYS_UNSOURCED),
     )
     return next((reason for applies, reason in reasons if applies), None)
 
