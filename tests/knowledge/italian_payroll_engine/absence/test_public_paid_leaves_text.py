@@ -34,8 +34,8 @@ fund (0.35%) on the whole month.
 from __future__ import annotations
 
 from datetime import date
-from decimal import Decimal
-from typing import TYPE_CHECKING, NamedTuple
+from decimal import ROUND_HALF_UP, Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -54,6 +54,11 @@ from italian_payroll_engine.events import (
     PaternityLeaveEvent,
 )
 from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
+from tests.knowledge.italian_payroll_engine.absence.public_paid_leave_cases import (
+    ALL_POSTS,
+    POLICE,
+    POSTS,
+)
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     commercio_run,
     gross_before_public_tfr,
@@ -65,187 +70,6 @@ if TYPE_CHECKING:
 
 _BORN = date(2025, 6, 1)
 _WEEK = tuple(date(2026, 3, day) for day in range(2, 7))
-_IMPIEGATO, _DIRIGENTE = WorkerCategory.IMPIEGATO, WorkerCategory.DIRIGENTE
-
-
-class _Post(NamedTuple):
-    """A post, its month of March 2026 and the days of leave it loses.
-
-    Attributes:
-        level: Level of the agreement.
-        category: Category of the worker.
-        month: Gross pay of the month.
-        five: Pay of five days.
-        later: What five days at 80% lose.
-        pension: Pension contributions of the worker with them.
-        ente: Those of the administration.
-        left: Pension contributions of the worker with five days without pay.
-        tfr: TFR share of that month.
-        violence: Working days of the leave of the victims of violence.
-    """
-
-    level: str
-    category: WorkerCategory
-    month: str
-    five: str
-    later: str
-    pension: str
-    ente: str
-    left: str
-    tfr: str
-    violence: int = 90
-
-
-# The CTPS takes 8.80% and 24.20%, the CPDEL and the CPS 8.85% and 23.80%.
-_POSTS = {
-    # 1,834.56 / 30 x 5.
-    "funzioni-centrali-aran": _Post(
-        "ASSISTENTI",
-        _IMPIEGATO,
-        "1834.56",
-        "305.76",
-        "61.15",
-        "156.06",
-        "429.17",
-        "134.53",
-        "113.24",
-    ),
-    # 2,051.69 / 26 x 5, the indennità di comparto in it.
-    "funzioni-locali-aran": _Post(
-        "ISTRUTTORI",
-        _IMPIEGATO,
-        "2051.69",
-        "394.56",
-        "78.91",
-        "174.59",
-        "469.52",
-        "146.66",
-        "122.75",
-    ),
-    # 2,310.69 / 30 x 5, the retribuzione professionale docenti rounded apart.
-    "istruzione-ricerca-aran": _Post(
-        "DOCENTE_SECONDARIA",
-        _IMPIEGATO,
-        "2310.69",
-        "385.11",
-        "77.02",
-        "196.56",
-        "540.55",
-        "169.45",
-        "142.64",
-        120,
-    ),
-    "universita-aran": _Post(
-        "COLLABORATORE",
-        _IMPIEGATO,
-        "2132.25",
-        "355.38",
-        "71.08",
-        "181.38",
-        "498.80",
-        "156.36",
-        "131.62",
-        120,
-    ),
-    "universita-tecnologi-aran": _Post(
-        "TECNOLOGO",
-        _IMPIEGATO,
-        "3221.78",
-        "536.96",
-        "107.39",
-        "274.07",
-        "753.68",
-        "236.26",
-        "198.88",
-        120,
-    ),
-    "enti-ricerca-aran": _Post(
-        "VI",
-        _IMPIEGATO,
-        "2170.13",
-        "361.69",
-        "72.34",
-        "184.61",
-        "507.67",
-        "159.14",
-        "133.96",
-        120,
-    ),
-    "afam-aran": _Post(
-        "ASSISTENTE",
-        _IMPIEGATO,
-        "1862.46",
-        "310.41",
-        "62.08",
-        "158.43",
-        "435.69",
-        "136.58",
-        "114.97",
-        120,
-    ),
-    "dirigenza-funzioni-centrali-aran": _Post(
-        "SECONDA_FASCIA",
-        _DIRIGENTE,
-        "5001.62",
-        "833.60",
-        "166.72",
-        "425.47",
-        "1170.05",
-        "366.79",
-        "308.74",
-    ),
-    "dirigenza-funzioni-locali-aran": _Post(
-        "DIRIGENTE",
-        _DIRIGENTE,
-        "3885.07",
-        "647.51",
-        "129.50",
-        "332.37",
-        "893.83",
-        "286.52",
-        "239.82",
-    ),
-    "dirigenza-istruzione-ricerca-aran": _Post(
-        "SECONDA_FASCIA",
-        _DIRIGENTE,
-        "5001.61",
-        "833.60",
-        "166.72",
-        "425.47",
-        "1170.04",
-        "366.78",
-        "308.74",
-    ),
-    # CCNL 23.1.2024 art. 59 c. 3 (p. 96), "per 26": 4,009.26 / 26 x 5.
-    "dirigenza-sanitaria-area-sanita-aran": _Post(
-        "DIRIGENTE",
-        _DIRIGENTE,
-        "4009.26",
-        "771.01",
-        "154.20",
-        "341.17",
-        "917.50",
-        "286.59",
-        "232.44",
-    ),
-    # 5,606.55 / 26 x 5 = 1,078.18; its elements are rounded apart, a cent more.
-    "dirigenza-sanitaria-medico-veterinaria-aran": _Post(
-        "DIRIGENTE",
-        _DIRIGENTE,
-        "5606.55",
-        "1078.19",
-        "215.64",
-        "477.10",
-        "1283.04",
-        "400.76",
-        "232.44",
-    ),
-}
-_POLICE = "forze-polizia-ordinamento-civile"
-_ALL = {
-    **_POSTS,
-    _POLICE: _Post("AGENTE", _IMPIEGATO, "1801.53", "0", "0", "0", "0", "0", "0"),
-}
 
 
 def _parental(paid_whole: int) -> ParentalLeaveEvent:
@@ -304,13 +128,13 @@ _BY_CLAUSE = {
     "child-sickness": _child(25),
 }
 _WHOLE = [
-    *((ccnl, name, event) for ccnl in _ALL for name, event in _BY_LAW.items()),
-    *((ccnl, name, event) for ccnl in _POSTS for name, event in _BY_CLAUSE.items()),
+    *((ccnl, name, event) for ccnl in ALL_POSTS for name, event in _BY_LAW.items()),
+    *((ccnl, name, event) for ccnl in POSTS for name, event in _BY_CLAUSE.items()),
 ]
 
 
 def _run(ccnl: str, *events: WorkEvent) -> PeriodResult:
-    post = _ALL[ccnl]
+    post = ALL_POSTS[ccnl]
     # Sequence Art. 6 c. 3: the six-year position reached in 2025 is paid
     # from January 2026, not from the month six years are reached.
     if ccnl == "universita-tecnologi-aran":
@@ -371,7 +195,7 @@ def test_a_leave_paid_whole_leaves_the_month_as_it_was(
     """The administration pays the days: no indemnity, every contribution."""
     worked, result = _run(ccnl), _run(ccnl, event)
 
-    assert gross_before_public_tfr(worked) == Decimal(_ALL[ccnl].month)
+    assert gross_before_public_tfr(worked) == Decimal(ALL_POSTS[ccnl].month)
     assert _lost(result) == 0
     assert result.period_net == worked.period_net
     assert result.contribution_breakdown == worked.contribution_breakdown
@@ -379,29 +203,60 @@ def test_a_leave_paid_whole_leaves_the_month_as_it_was(
     assert _blockers(ccnl, result) == set()
 
 
-@pytest.mark.parametrize("ccnl", _POSTS, ids=list(_POSTS))
+@pytest.mark.parametrize("ccnl", POSTS, ids=list(POSTS))
 def test_the_thirty_first_day_of_parental_leave(ccnl: str) -> None:
-    """The pension follows the pay left, the credit fund the whole month."""
-    post, result = _POSTS[ccnl], _run(ccnl, _parental(30))
-    found, worked = _contributions(result), _contributions(_run(ccnl))
+    """The pension follows cash; credit and end-of-service pay stay virtual.
+
+    In the university example, 2,132.25 x .80 x .025 gives 42.65 even
+    after reducing the five days' cash pay.
+    """
+    post, result, regular = POSTS[ccnl], _run(ccnl, _parental(30)), _run(ccnl)
+    found, worked = _contributions(result), _contributions(regular)
 
     assert _lost(result) == Decimal(post.later)
     assert found["ivs_employee"] == Decimal(post.pension)
     assert found["ivs_employer"] == Decimal(post.ente)
     assert found["credit_employee"] == worked["credit_employee"]
-    assert _tfr(result) == _tfr(_run(ccnl))
+    assert _tfr(result) == _tfr(regular)
+    assert found.get("tfr_employer") == worked.get("tfr_employer")
+    assert found.get("tfr_only_employer") == worked.get("tfr_only_employer")
+    # Reduced cash does not lower the full virtual common base.
+    reduction = gross_before_public_tfr(result) - result.period_gross
+    assert reduction == gross_before_public_tfr(regular) - regular.period_gross
+    if ccnl == "universita-aran":
+        assert reduction == Decimal("42.65")
 
 
-@pytest.mark.parametrize("ccnl", _POSTS, ids=list(_POSTS))
+@pytest.mark.parametrize("ccnl", POSTS, ids=list(POSTS))
 def test_the_thirty_first_day_of_the_sickness_of_the_child(ccnl: str) -> None:
-    """No pay: 1,834.56 less 305.76 is 1,528.80, whose TFR is that / 13.5."""
-    post, result = _POSTS[ccnl], _run(ccnl, _child(30))
+    """No pay: central administration common pay is 1,834.56 - 305.76.
+
+    At school, common pay is (2,310.69 - 205.00) x 25/30 = 1,754.74.
+    Its reduction is 35.09 (80% x 2.50%), and the employer pays 134.76
+    (80% x 9.60%) plus 11.81 on the surviving RPD (170.92 x 6.91%).
+    """
+    post, result = POSTS[ccnl], _run(ccnl, _child(30))
     found, worked = _contributions(result), _contributions(_run(ccnl))
 
     assert _lost(result) == Decimal(post.five)
     assert found["ivs_employee"] == Decimal(post.left)
     assert found["credit_employee"] == worked["credit_employee"]
-    assert _tfr(result) == Decimal(post.tfr)
+    if ccnl == "enti-ricerca-aran":
+        assert _tfr(result) == Decimal(post.tfr)
+    else:
+        common = Decimal(post.month) - Decimal(post.five)
+        if ccnl.startswith("dirigenza-sanitaria-"):
+            # Only the table and renewal advance of the two posts are relevant.
+            common = (Decimal("3846.60") + Decimal("38.47")) * 21 / 26
+        if ccnl == "istruzione-ricerca-aran":
+            common = Decimal("2105.69") * 25 / 30
+            assert found["tfr_employer"] == Decimal("134.76")
+            assert found["tfr_only_employer"] == Decimal("11.81")
+        expected = (common * Decimal("0.80") * Decimal("0.025")).quantize(
+            Decimal("0.01"), rounding=ROUND_HALF_UP
+        )
+        assert _tfr(result) == 0
+        assert gross_before_public_tfr(result) - result.period_gross == expected
 
 
 #: The agreements that print the pay of a day: Funzioni Centrali art. 29 c. 4,
@@ -414,7 +269,7 @@ _DAY_STATED = {
 }
 
 
-@pytest.mark.parametrize("ccnl", _POSTS, ids=list(_POSTS))
+@pytest.mark.parametrize("ccnl", POSTS, ids=list(POSTS))
 def test_a_day_the_agreement_does_not_price_has_a_notice(ccnl: str) -> None:
     """Days that lose pay say the quota is a reading; days paid whole do not."""
     whole, reduced, unpaid = (
@@ -437,7 +292,7 @@ def test_a_day_of_the_police_is_a_thirtieth() -> None:
         _WEEK[0], _WEEK[-1], last_fixed_pay=Decimal("1801.53")
     )
 
-    result = _run(_POLICE, leave)
+    result = _run(POLICE, leave)
 
     (off,) = (i for i in result.pay_items if i.kind == "absence_deduction")
     assert off.amount == Decimal("300.26")
@@ -455,7 +310,7 @@ def test_the_permits_of_the_school_staff_who_do_not_teach(name: str) -> None:
             *events,
             ccnl_id="istruzione-ricerca-aran",
             level_code="ASSISTENTE",
-            category=_IMPIEGATO,
+            category=WorkerCategory.IMPIEGATO,
             month=3,
         )
         for events in ((), (_BY_LAW[name],))
@@ -466,20 +321,20 @@ def test_the_permits_of_the_school_staff_who_do_not_teach(name: str) -> None:
     assert result.contribution_breakdown == worked.contribution_breakdown
 
 
-@pytest.mark.parametrize("ccnl", _ALL, ids=list(_ALL))
+@pytest.mark.parametrize("ccnl", ALL_POSTS, ids=list(ALL_POSTS))
 def test_the_violence_leave_lasts_the_days_of_the_agreement(ccnl: str) -> None:
     """The last day is paid whole, the next is refused."""
-    last = _ALL[ccnl].violence - len(_WEEK)
+    last = ALL_POSTS[ccnl].violence - len(_WEEK)
 
     assert _lost(_run(ccnl, _violence(last))) == 0
-    with pytest.raises(InvalidInputError, match=f"past the {_ALL[ccnl].violence}"):
+    with pytest.raises(InvalidInputError, match=f"past the {ALL_POSTS[ccnl].violence}"):
         _run(ccnl, _violence(last + 1))
 
 
 @pytest.mark.parametrize(
     "event",
     [_parental(0), _child(0)],
-    ids=[f"{_POLICE}-parental", f"{_POLICE}-child-sickness"],
+    ids=[f"{POLICE}-parental", f"{POLICE}-child-sickness"],
 )
 def test_two_leaves_of_the_police_have_no_rule_yet(event: WorkEvent) -> None:
     """D.P.R. 39/2018 art. 8 cc. 1 and 3 count and pay them another way.
@@ -488,10 +343,10 @@ def test_two_leaves_of_the_police_have_no_rule_yet(event: WorkEvent) -> None:
     thirds (D.P.R. 3/1957 art. 40), or the worker chooses the 30% of the law;
     the sickness of a child has five working days a year.
     """
-    result = _run(_POLICE, event)
+    result = _run(POLICE, event)
 
     assert _lost(result) == 0
-    assert _blockers(_POLICE, result) == {"public_leave_clause_unread"}
+    assert _blockers(POLICE, result) == {"public_leave_clause_unread"}
     assert result.assurance.payability.value == "not_payable"
 
 
