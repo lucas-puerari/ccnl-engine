@@ -69,6 +69,8 @@ class TerritorialElement(BaseModel):
             (``HourlyPercentage.include_territorial``): the indennità
             territoriale di settore of CCNL edilizia art. 24 point 3, not
             an EVR, which has no incidence on any institute (art. 12).
+        hourly_percentage_bases: Codes of specific hourly percentages that
+            include the allowance without treating it as a general base element.
         extra_months: Whether a monthly allowance is paid on the extra
             months too, and a fund rate charged on them.
         apprenticeship_pct_relevant: Whether the apprenticeship percentage
@@ -108,6 +110,7 @@ class TerritorialElement(BaseModel):
     floor: FundFloor | None = None
     tfr_relevant: bool = True
     percentage_base: bool = False
+    hourly_percentage_bases: tuple[str, ...] = ()
     extra_months: bool = False
     apprenticeship_pct_relevant: bool | None = None
     day_kind: Literal["work", "site"] = "work"
@@ -134,7 +137,9 @@ class TerritorialElement(BaseModel):
 
     @model_validator(mode="after")
     def _check_terms(self) -> Self:
-        if self.percentage_base and self.kind not in _PAY_ALLOWANCES:
+        if (self.percentage_base or self.hourly_percentage_bases) and (
+            self.kind not in _PAY_ALLOWANCES
+        ):
             msg = f"{self.code}: only a pay allowance joins the percentage base"
             raise ValueError(msg)
         if self.month_hours_cap is not None and self.kind != "hourly_allowance":

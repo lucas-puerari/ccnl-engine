@@ -395,7 +395,10 @@
       "categories": [
         "operaio"
       ],
-      "percentage_base": true,
+      "hourly_percentage_bases": [
+        "RIPOSI_ANNUI",
+        "CASSA_EDILE"
+      ],
       "value": {
         "periods": [
           {
