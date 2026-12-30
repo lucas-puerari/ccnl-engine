@@ -72,6 +72,7 @@ def period_field_specs(request: PeriodCalculationRequest) -> tuple[FieldSpec, ..
         ("agreed_diaria_average", request.agreed_diaria_average, Decimal, True),
         ("agreed_diaria_days", request.agreed_diaria_days, Decimal, True),
         ("shift_premium_average", request.shift_premium_average, Decimal, True),
+        ("supplementary_average", request.supplementary_average, Decimal, True),
         (
             "thirteenth_presence_average",
             request.thirteenth_presence_average,

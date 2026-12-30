@@ -25,6 +25,7 @@ from italian_payroll_engine.variable_pay.commission.rules import (
 )
 from italian_payroll_engine.variable_pay.shift_average.rules import extra_month_average
 from italian_payroll_engine.variable_pay.shift_premium.rules import (
+    extra_month_supplementary_average,
     thirteenth_presence_average,
     thirteenth_shift_average,
     with_shift_average,
@@ -55,10 +56,15 @@ def window_chains(ctx: RunContext) -> tuple[MonthlyPayChain, ...]:
     whole = chains or (ctx.ratei_chain,) * len(paid)
     held = tuple(
         with_commission(
-            with_shift_average(
-                extra_month_average(chain, ccnl, request, s.kind.value, s.fraction),
-                thirteenth_shift_average(ccnl, request, s.kind.value),
-                ccnl,
+            with_commission(
+                with_shift_average(
+                    extra_month_average(chain, ccnl, request, s.kind.value, s.fraction),
+                    thirteenth_shift_average(ccnl, request, s.kind.value),
+                    ccnl,
+                ),
+                extra_month_supplementary_average(ccnl, request, s.kind.value),
+                code="supplementary_average",
+                description="deferred supplementary work in extra months",
             ),
             thirteenth_presence_average(ccnl, request, s.kind.value),
             code="thirteenth_presence_average",

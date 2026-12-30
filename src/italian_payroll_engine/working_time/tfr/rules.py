@@ -120,6 +120,38 @@ def _has_own_rate(ccnl: CCNL, event: _PaidEvent) -> bool:
     )
 
 
+def _plain_deferred_supplementary(ccnl: CCNL | None, event: _PaidEvent) -> bool:
+    """Whether the agreement includes elected plain supplementary pay in TFR.
+
+    Returns:
+        ``True`` only for a plain supplementary event with a deferred clause.
+    """
+    rules = None if ccnl is None else ccnl.work_rules
+    return (
+        rules is not None
+        and rules.deferred_supplementary_work is not None
+        and isinstance(event, OvertimeEvent)
+        and event.kind in {OvertimeKind.SUPPLEMENTARY, OvertimeKind.SUPPLEMENTARY_NIGHT}
+        and event.multiplier == Decimal("1.00")
+    )
+
+
+def _classified_share(
+    event: _PaidEvent, amount: Decimal, found: SupplementTfr
+) -> TfrShare:
+    """Classify an amount under the agreement's explicit TFR treatment.
+
+    Returns:
+        The amount included, excluded or left out pending regularity.
+    """
+    if found is SupplementTfr.EXCLUDED:
+        return TfrShare()
+    regular = found is SupplementTfr.INCLUDED or _regular(event)
+    if regular is None:
+        return TfrShare(unstated=amount)
+    return TfrShare(included=amount) if regular else TfrShare()
+
+
 def tfr_share(
     ccnl: CCNL | None, event: _PaidEvent, amount: Decimal, own: SupplementTfr | None
 ) -> TfrShare:
@@ -136,6 +168,8 @@ def tfr_share(
         keeps it out or the event is occasional.
     """
     rules = None if ccnl is None else ccnl.work_rules
+    if _plain_deferred_supplementary(ccnl, event):
+        return TfrShare(included=amount)
     rule = None if rules is None else rules.supplement_tfr
     found = own
     if found is None and rule is not None:
@@ -147,12 +181,7 @@ def tfr_share(
         if ccnl is None or _has_own_rate(ccnl, event):
             return TfrShare()
         return TfrShare(not_read=amount)
-    if found is SupplementTfr.EXCLUDED:
-        return TfrShare()
-    regular = found is SupplementTfr.INCLUDED or _regular(event)
-    if regular is None:
-        return TfrShare(unstated=amount)
-    return TfrShare(included=amount) if regular else TfrShare()
+    return _classified_share(event, amount, found)
 
 
 def tfr_notices(share: TfrShare) -> tuple[CalculationIssue, ...]:

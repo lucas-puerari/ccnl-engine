@@ -1916,11 +1916,13 @@
         "section": "Art. 61"
       },
       "discriminant": "deferred_accruals",
-      "rule": "ccnl/vigilanza-privata-assiv:overtime",
-      "calculation": "supplementary hours paid at the plain hour; their later accruals are not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue ferie, extra months and TFR on the supplementary hours of who refuses the immediate 38%: today only the hours are paid.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.deferred_supplementary_work",
+      "calculation": "Caller-stated twelve-month average of plain supplementary pay enters both extra months, their termination twelfths, paid and residual ferie; plain hours and institute payments enter TFR when paid.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_deferred_supplementary_text.py::test_deferred_institutes"
+      ],
+      "remediation": "Art. 61, signed 2013 PDF p. 50: \"in occasione della liquidazione dei suddetti istituti contrattuali\". Verify the employer election and twelve-month payslip average; other absences are outside this reading.",
       "origin": "text",
       "links": {
         "limitations": [],
