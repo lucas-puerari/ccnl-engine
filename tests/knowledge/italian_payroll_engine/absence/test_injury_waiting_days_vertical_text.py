@@ -211,14 +211,14 @@ def test_the_waiting_days_of_an_injury(work: _Work, day: str, expected: str) -> 
 def test_the_indemnified_days_keep_their_deduction() -> None:
     """Hurt on Wednesday 10, away to the 17th: from Sunday 14 INAIL pays.
 
-    The four days from Sunday to Wednesday are three of the quota, 127.08, and
-    INAIL and FIPE bring them to it.
+    From Monday to Wednesday no day of work is left in the week, six of the
+    quota, 254.16, and INAIL and FIPE bring them to it.
     """
     items = _injured(_CASES[_FIPE][0], date(2026, 6, 10), date(2026, 6, 17))
     assert items == {
-        "abs": Decimal("127.08"),
+        "abs": Decimal("254.16"),
         "inail": Decimal("119.53"),
-        "intg": Decimal("7.55"),
+        "intg": Decimal("134.63"),
     }
 
 

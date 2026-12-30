@@ -22,6 +22,7 @@ from decimal import Decimal
 from itertools import groupby
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.absence.part_time.week.rules import inferred_days
 from italian_payroll_engine.sickness.base.normal.rules import normal_share
 from italian_payroll_engine.sickness.owed.rules import share_without
 
@@ -34,7 +35,12 @@ if TYPE_CHECKING:
     )
     from italian_payroll_engine.absence.insured.rules import MonthPay
 
-__all__ = ["on_injury_base", "waiting_days_off", "waiting_pay"]
+__all__ = [
+    "on_injury_base",
+    "unpaid_week_days",
+    "waiting_days_off",
+    "waiting_pay",
+]
 
 _ZERO = Decimal(0)
 
@@ -148,6 +154,28 @@ def waiting_days_off(
     )
 
 
+def unpaid_week_days(
+    rules: InjuryRules | None,
+    statutory: Decimal,
+    pay: MonthPay,
+    injury_on: date,
+    span: tuple[date, date],
+) -> frozenset[date]:
+    """Return the days a part-paid waiting day does not take off with it.
+
+    Returns:
+        The days that complete the week of the waiting days paid less than
+        whole; empty outside the rule of the equivalent week.
+    """
+    return frozenset().union(
+        *(
+            inferred_days(pay.quota.ordinary_days, day, day)
+            for day in _days(span)
+            if _share_on(rules, statutory, injury_on, day) < 1
+        )
+    )
+
+
 def waiting_pay(
     rules: InjuryRules | None,
     statutory: Decimal,
@@ -166,7 +194,7 @@ def waiting_pay(
         pay: The pay of the month.
         injury_on: Day of the injury.
         span: First and last waiting day in the month; empty when reversed.
-        off: Days of ``span`` that are not paid.
+        off: Reported and equivalent waiting days that are not paid.
         adjustment: Closing deduction difference when only waiting days remain.
 
     Returns:
@@ -177,6 +205,6 @@ def waiting_pay(
         _days(span), key=lambda day: _share_on(rules, statutory, injury_on, day)
     ):
         held = list(same)
-        quota = pay.owed(held[0], held[-1], off.intersection(held))
+        quota = pay.owed(held[0], held[-1], off, equivalent=share == 1)
         total += share * (quota + (adjustment if held[-1] == span[1] else _ZERO))
     return total

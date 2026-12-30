@@ -6,16 +6,23 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.absence.part_time.week.rules import (
+    dates,
+    deduction_bounds,
+    inferred_days,
+)
 from italian_payroll_engine.compensation.proration.rules import payable_days
 from italian_payroll_engine.sickness.day.rules import SickDayKind
+from italian_payroll_engine.sickness.pay.month.rules import month_quota
 
 if TYPE_CHECKING:
     from datetime import date
 
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
     from italian_payroll_engine.sickness.day.rules import SickDaySegment
     from italian_payroll_engine.sickness.term.rules import DailyQuota
 
-__all__ = ["segment_units"]
+__all__ = ["ordinary_segment_pay", "segment_units"]
 
 _ZERO = Decimal(0)
 
@@ -59,6 +66,37 @@ def segment_units(
         return min(whole, _worked_days(segment, quota) * per_day)
 
     return tuple(units(s) for s in segments)
+
+
+def ordinary_segment_pay(
+    segment: SickDaySegment,
+    quota: DailyQuota,
+    chain: MonthlyPayChain,
+    usual: Decimal,
+    *,
+    unpaid: bool = False,
+) -> Decimal:
+    """Measure the ordinary pay without reclassifying the sick days.
+
+    Returns:
+        The pay of the allocated units, or the usual pay outside the rule.
+    """
+    if segment.first not in quota.ordinary_days:
+        return usual
+    off: frozenset[date] = frozenset()
+    if segment.kind is SickDayKind.CARENZA and (segment.worker_rate < 1 or unpaid):
+        off = inferred_days(quota.ordinary_days, segment.first, segment.last)
+        off |= {
+            day
+            for day in dates(segment.first, segment.last)
+            if day.weekday() in quota.days_off
+        }
+    before, through = deduction_bounds(
+        quota.ordinary_days, segment.first, segment.last, off
+    )
+    return month_quota(chain, through, quota.divisor) - month_quota(
+        chain, before, quota.divisor
+    )
 
 
 def _worked_days(segment: SickDaySegment, quota: DailyQuota) -> int:

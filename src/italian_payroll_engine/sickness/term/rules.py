@@ -42,6 +42,7 @@ class DailyQuota:
         days_off: Weekdays a vertical part time does not work, on which a
             waiting day takes nothing off
             (:func:`~italian_payroll_engine.sickness.term.pattern.rules.with_days_off`).
+        ordinary_days: Divisor dates assigned to reported dates for ordinary pay.
     """
 
     method: DailyDivisorMethod
@@ -49,6 +50,7 @@ class DailyQuota:
     daily_hours: Decimal | None = None
     rest_day: int = SUNDAY
     days_off: frozenset[int] = frozenset()
+    ordinary_days: Mapping[date, tuple[date, ...]] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)

@@ -12738,7 +12738,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "250b0a79ef89767c4b95b48d13f25f0a6f4f3b7bae76ab199bd559f974cc131e",
+    "source_hash": "1cbb931876efa17b549d42a58c33f2a8117ea7f194f236dbc0cb3954e4ac3dba",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -21010,6 +21010,34 @@
           "verified_at": "2026-12-28T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-28-ai-wood-stone-payroll-perimeter"
+        }
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "if_regular",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+            "title": "CCNL Area Legno-Lapidei, 25 March 2014",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          "page": "69, 71, 74",
+          "section": "Arts. 87, 92 and 100 - Trattamento di fine rapporto",
+          "quote": "gli elementi retributivi a carattere continuativo corrisposti nell'anno al lavoratore"
+        },
+        "transformation": "Arts. 87 and 92 for wood employees and workers refer to the law and continuing remuneration. Art. 100 for stone also refers to the law. This admits habitual night and rota premiums under Arts. 29 and 29 bis, not occasional pay.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-30T15:17:06Z",
+          "verified_by": "gpt-6.2-sol",
+          "verified_at": "2026-12-30T15:17:06Z",
+          "verification_status": "verified"
         }
       }
     }

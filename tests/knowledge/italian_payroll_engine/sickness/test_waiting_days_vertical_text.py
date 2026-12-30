@@ -16,6 +16,10 @@ without work due has no pay to lose.
   five days of the year.  Logistica art. 63: 75% in the fourth illness.
 - Autoscuole art. 23 D: half pay after the months of whole pay.
 
+Where the CCNL pays the other waiting days whole (Turismo and Federturismo), the
+illness of the three days of work takes the whole week off and pays it back: the
+worker still loses 1/26 (D.Lgs. 81/2015 art. 7 c. 2).
+
 From the fourth day INPS pays every day it counts, worked or not (circular 182
 of 4 August 1997, par. 1), so an illness of a whole week does not move.
 """
@@ -119,7 +123,7 @@ _CASES = {
         _Work("turismo-federalberghi", "4"),
         (
             "243.94 206.86",
-            "121.97 81.31",
+            "243.94 203.28",
             "121.97 81.31",
             "121.97 121.97",
             "40.66 40.66",
@@ -129,7 +133,7 @@ _CASES = {
         _Work("industria-turistica-federturismo", "C1"),
         (
             "260.03 220.50",
-            "130.02 86.68",
+            "260.03 216.69",
             "130.02 86.68",
             "130.02 130.02",
             "43.34 43.34",

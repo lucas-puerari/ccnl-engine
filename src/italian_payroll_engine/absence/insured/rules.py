@@ -39,8 +39,13 @@ from italian_payroll_engine.absence.insured.maternity_variable import (
     top_up,
     variable_target,
 )
+from italian_payroll_engine.absence.part_time.week.rules import (
+    deduction_bounds,
+    limited_top_up,
+)
 from italian_payroll_engine.compensation.proration.rules import payable_days
 from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.sickness.pay.month.rules import month_quota
 from italian_payroll_engine.variable_pay.piecework.average.policies import (
     profit_between,
 )
@@ -149,13 +154,32 @@ class MonthPay:
         part = self.chain.prorated(units, divisor)
         return units, part.base + part.seniority + part.absence_total
 
-    def taken(self, first: date, last: date) -> tuple[Decimal, Decimal]:
+    def ordinary(
+        self, first: date, last: date, off: frozenset[date] = frozenset()
+    ) -> tuple[Decimal, Decimal]:
+        """Calculate the ordinary-pay deduction, including equivalent weeks.
+
+        Returns:
+            The deductible units and their pay, with the month rounded once.
+        """
+        quota = self.quota
+        if first not in quota.ordinary_days or last < first:
+            return self.deducted(first, last, off)
+        before, through = deduction_bounds(quota.ordinary_days, first, last, off)
+        amount = month_quota(self.chain, through, quota.divisor)
+        amount -= month_quota(self.chain, before, quota.divisor)
+        return through - before, amount
+
+    def taken(
+        self, first: date, last: date, *, equivalent: bool = False
+    ) -> tuple[Decimal, Decimal]:
         """Return the units of ``first``-``last`` and what a leave deducts.
 
         Returns:
             The units and pay :meth:`deducted`, the pay within :attr:`room`.
         """
-        units, pay = self.deducted(first, last)
+        count = self.ordinary if equivalent else self.deducted
+        units, pay = count(first, last)
         return units, self.bounded(pay)
 
     def bounded(self, quota: Decimal) -> Decimal:
@@ -169,7 +193,12 @@ class MonthPay:
         return self.room if self.takes_rest else min(quota, self.room)
 
     def owed(
-        self, first: date, last: date, off: frozenset[date] = frozenset()
+        self,
+        first: date,
+        last: date,
+        off: frozenset[date] = frozenset(),
+        *,
+        equivalent: bool = False,
     ) -> Decimal:
         """Return the pay the CCNL treatment of ``first``-``last`` is of.
 
@@ -177,9 +206,31 @@ class MonthPay:
             The pay :meth:`deducted` with the agreed share of its units and the
             average piecework of its days.
         """
-        units, pay = self.deducted(first, last, off)
-        profit = profit_between(self.piecework, first, last, off)
+        reported_off = frozenset(day for day in off if first <= day <= last)
+        units, pay = self.deducted(first, last, reported_off)
+        if equivalent and first in self.quota.ordinary_days:
+            _, pay = self.ordinary(first, last, off)
+        profit = profit_between(self.piecework, first, last, reported_off)
         return pay + self.agreed_share * units / self.quota.divisor + profit
+
+    def limit_ordinary_top_up(
+        self,
+        first: date,
+        supplement: Decimal,
+        target: Decimal,
+        offset: Decimal,
+        *,
+        net_basis: bool,
+    ) -> Decimal:
+        """Apply the ordinary-pay ceiling to a top-up against equivalent weeks.
+
+        Returns:
+            The supplement within the rounded target, or unchanged outside the rule.
+        """
+        if first not in self.quota.ordinary_days:
+            return supplement
+        factor = _ONE - self.employee_rate if net_basis else _ONE
+        return limited_top_up(supplement, target, offset, factor)
 
     def grossed(self, insurer: Decimal, *, net_basis: bool) -> Decimal:
         """Return the insurer share as the gross pay it stands for.
@@ -259,12 +310,13 @@ def maternity_pay(
     Returns:
         The amounts, each rounded to the cent.
     """
-    units, quota = pay.deducted(first, last)
+    units, quota = pay.ordinary(first, last)
     deduction = pay.bounded(quota)
     days = _days(first, last)
     monthly = pay.monthly
-    owed = pay.owed(first, last) + deduction - quota
-    owed += variable_target(variable_pay, rules, units, pay.quota.divisor)
+    usual_units, usual = pay.deducted(first, last)
+    owed = pay.owed(first, last) + deduction - usual
+    owed += variable_target(variable_pay, rules, usual_units, pay.quota.divisor)
     divisor = Decimal(rates.daily_divisor)
     if rmgg is None:
         daily = monthly / divisor + monthly * pay.extra_months / (_MONTHS * divisor)
@@ -309,6 +361,9 @@ def maternity_pay(
             integration += top_up(
                 rules.next_integration_rate * owed - offset, next_days, days
             )
+        integration = pay.limit_ordinary_top_up(
+            first, integration, owed, offset, net_basis=rules.net_basis
+        )
     if rules is not None and rules.holiday is not None and days:
         integration += holiday_top_up(
             rules.holiday.rate,

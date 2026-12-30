@@ -25,6 +25,7 @@ from italian_payroll_engine.absence.insured.insurer.services import insured_last
 from italian_payroll_engine.absence.insured.payer.rules import advanced_part
 from italian_payroll_engine.absence.insured.rules import InsuredPay, MonthPay
 from italian_payroll_engine.absence.insured.waiting.rules import (
+    unpaid_week_days,
     waiting_days_off,
     waiting_pay,
 )
@@ -81,11 +82,12 @@ def injury_pay(
     waiting = after, min(last, waiting_end)
     law = rates.carenza_rate
     off = waiting_days_off(rules, law, pay, injury_on, waiting, holidays)
-    units, quota = pay.deducted(after, last, off)
+    deduction_off = off | unpaid_week_days(rules, law, pay, injury_on, waiting)
+    units, quota = pay.ordinary(after, last, deduction_off)
     deduction = pay.bounded(quota)
     adjustment = deduction - quota
     carenza_units, _ = pay.deducted(*waiting, off)
-    owed_waiting = pay.owed(*waiting)
+    owed_waiting = pay.owed(*waiting, equivalent=True)
     indemnified_from = max(after, waiting_end + timedelta(days=1))
     carenza = money(
         waiting_pay(
@@ -94,7 +96,7 @@ def injury_pay(
             pay,
             injury_on,
             waiting,
-            off,
+            deduction_off,
             adjustment=adjustment if last < indemnified_from else _ZERO,
         )
     )
@@ -133,7 +135,7 @@ def injury_pay(
             pay,
             injury_on,
             (indemnified_from, last),
-            pay.owed(after, last) - owed_waiting,
+            pay.owed(after, last, equivalent=True) - owed_waiting,
             shares,
             holidays,
             adjustment=adjustment,

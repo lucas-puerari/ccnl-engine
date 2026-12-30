@@ -54,7 +54,7 @@ def post_unpaid_leave(
         The deduction and the decision; the TFR delta takes off the value of
         board and lodging of the days too.
     """
-    units, deduction = pay.taken(*span)
+    units, deduction = pay.taken(*span, equivalent=True)
     days = (span[1] - span[0]).days + 1
     effect = post_lines((("abs", -deduction, "absence_deduction", units),), ctx)
     effect.tfr_delta -= _in_kind(pay, span, deduction)

@@ -139,7 +139,7 @@ def _deducted(
     Returns:
         The units and pay of the whole ``span``, nothing without a leave day.
     """
-    return pay.taken(*span) if leave else (Decimal(0), Decimal(0))
+    return pay.taken(*span, equivalent=True) if leave else (Decimal(0), Decimal(0))
 
 
 def _handle_parental_leave(

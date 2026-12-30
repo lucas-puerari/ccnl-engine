@@ -5,6 +5,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.absence.part_time.week.rules import READING
 from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
@@ -257,6 +258,8 @@ def _inputs(
         "inps_cover": _NONE if cover is None else str(cover).lower(),
         "inps_recognized": str(episode.inps_recognized).lower(),
     }
+    if quota is not None and span[0] in quota.ordinary_days:
+        inputs["ordinary_deduction_reading"] = READING
     if rules is not None and rules.ccnl.daily_share_reference_month is not None:
         inputs["employer_share_wage_reference"] = (
             f"{rules.ccnl.daily_share_reference_month:02d}-01 each calendar year"
