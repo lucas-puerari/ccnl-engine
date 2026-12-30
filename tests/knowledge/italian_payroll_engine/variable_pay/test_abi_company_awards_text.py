@@ -77,6 +77,7 @@ def test_the_employer_supplies_the_award_after_its_eligibility_decision(
     ("absence", "payable"),
     [
         ("two whole unpaid months", "1000"),
+        ("two whole paid months", "1200"),
         ("five paid months: first three protected", "1000"),
         ("five months maternity: entirely protected", "1200"),
         ("five months of ferie: entirely protected", "1200"),
@@ -88,8 +89,9 @@ def test_the_company_supplies_the_award_after_absence_proration(
 ) -> None:
     """Art. 52(9), p. 132: illustrative EUR 1,200 / 12 = EUR 100/month.
 
-    Two unpaid months cost EUR 200. For five paid months, only months four
-    and five cost EUR 200; maternity and ferie never reduce the EUR 1,200.
+    Two unpaid months cost EUR 200; two paid months cost nothing. For five
+    paid months, only months four and five cost EUR 200. Maternity and ferie
+    never reduce the EUR 1,200.
     A whole year absent does not retain the first three paid months. The
     employer knows the payable company award and supplies BonusEvent.
     """

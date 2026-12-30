@@ -101,6 +101,7 @@ def _run(
     year: int = 2026,
     month: int = 3,
     work_pattern: WorkPattern | None = None,
+    roles: frozenset[str] | None = None,
 ) -> PeriodResult:
     """Return March 2026 with ``events``.
 
@@ -121,6 +122,7 @@ def _run(
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
                 work_pattern=work_pattern,
+                roles=roles,
             ),
             employer=EmployerProfile(headcount=Headcount(20)),
             facts=PeriodFacts(events=events),

@@ -58,6 +58,10 @@ TRAVEL_DEFAULTS: Mapping[str, FieldDefault] = {
         "a mission within two calendar months; a longer one is a fact the "
         "event records, which lowers the diaria further where the CCNL says so"
     ),
+    "TravelAllowanceEvent.destination_population": absence_is_fact(
+        "the standard destination rate; state the population to select a larger "
+        "town rate where the CCNL distinguishes town sizes"
+    ),
     "TravelAllowanceEvent.host_province": absence_is_fact(
         "works in the province of the ordinary pay; another one, whose higher "
         "indennità territoriale is due on the days with the overnight stay "
