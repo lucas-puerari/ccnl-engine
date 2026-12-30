@@ -241,7 +241,15 @@ def _handle_sickness_episode(
     """
     terms = episode_terms(ctx.sickness, event)
     span = _span(event, terms)
-    paid = with_short_deduction(episode_pay(event, span, terms), event, span, terms)
+    room_pay = None if ctx.insured is None else ctx.insured.pay
+    paid = with_short_deduction(
+        episode_pay(
+            event, span, terms, room_pay=room_pay, advance=ctx.calendar_advance
+        ),
+        event,
+        span,
+        terms,
+    )
     pay = within_wage_guarantee(paid, event, terms)
     issues = episode_issues(event, pay, terms)
     notice = short_notice(terms.short_unstated, event)

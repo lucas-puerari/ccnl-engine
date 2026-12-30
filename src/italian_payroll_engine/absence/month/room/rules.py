@@ -3,9 +3,9 @@
 The daily quotas of a month can add up to more than its pay (27 Mondays to
 Saturdays at 1/26) or to less (24 in February), whatever the events they come
 from.  The sickness and the leaves the employer pays or tops up deduct first,
-at their own quota, because their treatment is of the same quota; the leaves
-the employer does not pay (parental, extraordinary) and the unpaid absences
-take what is left.
+at their own quota; the leaves the employer does not pay (parental,
+extraordinary) and the unpaid absences follow. In a covered month the
+closing suspension takes the balance if no unpaid absence follows it.
 """
 
 from __future__ import annotations

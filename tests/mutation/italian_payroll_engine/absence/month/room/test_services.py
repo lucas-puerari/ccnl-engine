@@ -468,6 +468,9 @@ def test_a_leave_deducts_its_quota_within_the_room_of_the_month() -> None:
     assert replace(pay, room=_D(900)).taken(*span) == (_D(13), _D(900))
     rest = replace(pay, room=_D(1400), takes_rest=True)
     assert rest.taken(*span) == (_D(13), _D(1400))
+    assert pay.bounded(_D(1300)) == _D(1300)
+    assert replace(pay, room=_D(900)).bounded(_D(1300)) == _D(900)
+    assert rest.bounded(_D(1300)) == _D(1400)
 
 
 def test_a_leave_of_half_a_changed_month_keeps_its_quotas() -> None:
