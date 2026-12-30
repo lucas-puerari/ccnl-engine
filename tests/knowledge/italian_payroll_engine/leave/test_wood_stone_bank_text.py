@@ -5,18 +5,30 @@ quantità ... pari al 4%': credit each hour at its actual paid band x 1.04.
 The worker elects the bank by a signed agreement (banked=True).
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
-from italian_payroll_engine import PeriodResult
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
-from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.events import LeaveTakenEvent, OvertimeEvent
 from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
 from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.working_time.inputs import OvertimeKind
-from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from italian_payroll_engine.year.competence.services import calculate_competence_year
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
+from tests.unit.italian_payroll_engine.builders import year_plan
+
+if TYPE_CHECKING:
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 
@@ -156,3 +168,84 @@ def test_wood_night_holiday_bank_sixty_percent() -> None:
     (bank,) = (b for b in result.leave_balances if b.bucket is LeaveBucket.BANCA_ORE)
     assert bank.accrued == Decimal("1.664")  # 1 x (1 + .60) x (1 + .04)
     assert (bank.accrued - Decimal("1.56")) * Decimal("1639.71") / 174 > Decimal("0.98")
+
+
+@pytest.mark.parametrize(
+    ("subsector", "level", "january", "february"),
+    [("legno", "D", "83.25", "102.50"), ("lapidei", "5", "87.62", "107.89")],
+)
+def test_anniversaries_across_year_plans(
+    subsector: str,
+    level: str,
+    january: str,
+    february: str,
+) -> None:
+    """Jan and Feb each bank 8 x 1.28 x 1.04 = 10.6496 h; May rests 2 h.
+
+    At wood D, 8.6496 + 10.6496 = 19.2992 h at 1674.71/174
+    formerly paid 185.75 in Dec; now Dec 0, Jan 83.25 and Feb 102.50.
+    At stone 5, 19.2992 h at 1762.71/174 formerly paid 195.51 in Dec;
+    now Dec 0, Jan 87.62 and Feb 107.89 for the same two residuals.
+    """
+    agreement = "legno-lapidei-artigianato-confartigianato"
+    employer = EmployerProfile(headcount=Headcount(20), subsector=subsector)
+    employment = EmploymentPeriod(date(2026, 1, 1))
+    prefix = "leave_banca_ore_"
+    repo, resolver = bundled_repository(), bundled_policies()
+    events: dict[int, tuple[WorkEvent, ...]] = {
+        1: (OvertimeEvent(date(2026, 1, 15), Decimal(8), banked=True),),
+        2: (OvertimeEvent(date(2026, 2, 15), Decimal(8), banked=True),),
+        5: (LeaveTakenEvent(date(2026, 5, 15), LeaveBucket.BANCA_ORE, Decimal(2)),),
+    }
+    plan = year_plan(
+        2026,
+        agreement,
+        level,
+        employer=employer,
+        category=WorkerCategory.OPERAIO,
+        employment_period=employment,
+        events=events,
+    )
+    first = calculate_competence_year(plan, repo=repo, resolver=resolver)
+    assert all(not amounts(run, prefix) for run in first.period_results)
+    carried = first.next_opening_state
+    balances = [
+        b for b in carried.accrual.leave.balances if b.bucket is LeaveBucket.BANCA_ORE
+    ]
+    assert [(b.accrual_month, b.residual) for b in balances] == [
+        (1, Decimal("8.6496")),
+        (2, Decimal("10.6496")),
+    ]
+    next_plan = year_plan(
+        2027,
+        agreement,
+        level,
+        employer=employer,
+        category=WorkerCategory.OPERAIO,
+        employment_period=employment,
+        opening_state=carried,
+    )
+    jan, feb, mar = calculate_competence_year(
+        next_plan, repo=repo, resolver=resolver, limit=3
+    ).period_results
+    assert [amounts(r, prefix) for r in (jan, feb, mar)] == [
+        [Decimal(january)],
+        [Decimal(february)],
+        [],
+    ]
+
+
+def test_termination_before_the_anniversary() -> None:
+    """8 x 1.28 x 1.04 x 1639.71/174 is EUR 100.36 at exit, before and after."""
+    result = commercio_run(
+        OvertimeEvent(date(2026, 1, 15), Decimal(8), banked=True),
+        month=1,
+        employer=EmployerProfile(headcount=Headcount(20), subsector="legno"),
+        ccnl_id="legno-lapidei-artigianato-confartigianato",
+        level_code="D",
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(date(2026, 1, 1), date(2026, 1, 31)),
+    )
+    assert amounts(result, "leave_banca_ore_") == [Decimal("100.36")]
+    (bank,) = (b for b in result.leave_balances if b.bucket is LeaveBucket.BANCA_ORE)
+    assert bank.settled

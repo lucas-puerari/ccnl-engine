@@ -151,7 +151,7 @@ class PeriodResult:
 
     @property
     def leave_balances(self) -> tuple[LeaveBalance, ...]:
-        """Leave balances after the run, per bucket and year of accrual.
+        """Leave balances by bucket and accrual year (month for rolling banks).
 
         Each :class:`~italian_payroll_engine.leave.balance.models.LeaveBalance` gives
         the days of ferie or the hours of a permit bucket accrued, taken,
