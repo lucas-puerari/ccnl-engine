@@ -26,7 +26,12 @@ from italian_payroll_engine import (
     PayrollRun,
     PeriodInput,
 )
-from italian_payroll_engine.inputs import Apprentice, EmploymentPeriod
+from italian_payroll_engine.inputs import (
+    Apprentice,
+    EmploymentPeriod,
+    request_from_json,
+    request_to_json,
+)
 from tests.unit.italian_payroll_engine.builders import year_plan
 
 _ENGINE = PayrollEngine.bundled()
@@ -125,7 +130,10 @@ def test_each_run_counts_the_months_of_its_month(
 def test_a_mid_month_hire_delays_the_percentage_step(
     month: int, months: int, gross: str
 ) -> None:
-    """November pays EUR 1,431.95 at 90% plus EUR 110.15 for holidays."""
+    """September and October pay 85% of EUR 1,591.06, rounded to EUR 1,352.40.
+
+    November pays EUR 1,431.95 at 90% plus EUR 110.15 for holidays.
+    """
     planned, single, counted = _planned_and_single(
         "cooperative-sociali",
         "C2",
@@ -214,3 +222,51 @@ def test_a_single_payslip_counts_from_the_dated_balance(hired: date | None) -> N
     anchor = date(2026, 1, 1 if hired is None else 16)
     dated = Apprentice(0, track=track, months_as_of=anchor)
     assert gross(dated) == gross(Apprentice(9, track=track)) == Decimal("1431.95")
+
+
+def test_last_training_month_survives_replace_and_json() -> None:
+    """January pays EUR 732.90 (1,522.17 x 13/27) plus 856.91 (1,652.61 x 14/27)."""
+    plan = year_plan(
+        2026,
+        "farmacie-municipalizzate-assofarm",
+        "4",
+        employment_period=EmploymentPeriod(date(2023, 1, 16)),
+        contract_type=Apprentice(
+            35, suspension_days=(), hired_on_unemployment_benefit=False
+        ),
+    )
+    run = PayrollRun.regular(2026, 1)
+    planned = next(
+        r
+        for r in _ENGINE.calculate_competence_year(plan).period_results
+        if r.run is not None and r.run.run_id == run.run_id
+    )
+    employment = plan.employment_for(run, planned.payment_date)
+    contract = employment.contract_type
+    assert isinstance(contract, Apprentice)
+    assert contract == Apprentice(
+        35, suspension_days=(), hired_on_unemployment_benefit=False
+    )
+    copied = replace(contract)
+    assert copied == contract
+    request = PeriodInput(
+        run=run,
+        payment_date=planned.payment_date,
+        employment=employment,
+        employer=plan.employer,
+        facts=plan.default_facts,
+        prior_year=plan.prior_year,
+        current_year=plan.current_year,
+    )
+    decoded = request_from_json(request_to_json(request), PeriodInput)
+    assert decoded == request
+    assert decoded.employment.contract_type == copied
+    copied_request = replace(
+        request, employment=replace(employment, contract_type=copied)
+    )
+
+    assert planned.period_gross == Decimal("1589.81")
+    for variant in (request, decoded, copied_request):
+        single = _ENGINE.calculate_period(variant)
+        assert single.period_gross == planned.period_gross
+        assert single.period_employer_cost == planned.period_employer_cost

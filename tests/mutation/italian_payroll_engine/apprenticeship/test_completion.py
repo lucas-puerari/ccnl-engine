@@ -13,7 +13,6 @@ from italian_payroll_engine.apprenticeship.completion import (
 )
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.services import _resolve_chain
-from italian_payroll_engine.employment.apprentice.rules import on_month
 from italian_payroll_engine.employment.inputs import Apprentice, Permanent
 from italian_payroll_engine.errors import MissingRequiredFactError
 
@@ -61,15 +60,27 @@ def test_suspension_threshold_and_extended_date() -> None:
     )
 
 
-def test_completion_uses_the_count_reached_by_the_end_of_the_month() -> None:
-    """The dated 36th month ends on 15 January even though pay starts at 35."""
-    hired = date(2023, 1, 16)
-    contract = Apprentice(0, months_as_of=hired, suspension_days=())
-    final_month = on_month(contract, 2026, 1)
-
-    assert final_month.months_elapsed == 35
-    assert training_end(_CCNL, _LEVEL, final_month, hired) == date(2026, 1, 15)
-    assert training_end(_CCNL, _LEVEL, Apprentice(35), hired) is None
+@pytest.mark.parametrize(
+    ("hire", "competence", "suspensions", "expected"),
+    [
+        (date(2023, 1, 16), _JANUARY, (), date(2026, 1, 15)),
+        (date(2023, 1, 16), None, (), None),
+        (None, _JANUARY, (), None),
+        (date(2023, 1, 16), _JANUARY, None, None),
+        (date(2023, 1, 16), _JANUARY, (31,), None),
+        (date(2023, 1, 16), date(2026, 2, 1), (31,), date(2026, 2, 15)),
+        (date(2023, 1, 16), date(2026, 2, 1), (), None),
+    ],
+)
+def test_completion_dates_the_last_month_below_the_term(
+    hire: date | None,
+    competence: date | None,
+    suspensions: tuple[int, ...] | None,
+    expected: date | None,
+) -> None:
+    """The dated end counts in its month, but missing facts keep the stated count."""
+    contract = Apprentice(35, suspension_days=suspensions)
+    assert training_end(_CCNL, _LEVEL, contract, hire, competence) == expected
 
 
 def test_other_tracks_keep_their_open_ended_progression() -> None:

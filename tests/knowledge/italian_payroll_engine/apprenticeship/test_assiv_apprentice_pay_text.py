@@ -114,7 +114,10 @@ def test_level_one_has_no_apprenticeship() -> None:
 def test_guard_steps_after_twelve_months_of_service(
     hire_day: int, december_base: str
 ) -> None:
-    """The level VI minimum is EUR 100 below the level V minimum in December."""
+    """November pays the full level VI minimum: EUR 1,393.87 - 100 = 1,293.87.
+
+    In December the level VI minimum is EUR 1,450.44 - 100 = 1,350.44.
+    """
     hired = date(2025, 12, hire_day)
     dated = Apprentice(0, months_as_of=hired)
     november, december, january = date(2026, 11, 1), date(2026, 12, 1), date(2027, 1, 1)

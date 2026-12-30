@@ -1,8 +1,7 @@
 """The months of apprenticeship a competence month counts.
 
 Count service completed at the start of the competence month for pay
-bands and employer rates. Training can end inside the month, so completion
-also needs the count at its end.
+bands and employer rates. Training completion is dated separately.
 """
 
 from __future__ import annotations
@@ -37,10 +36,6 @@ def on_month(
     months = (year - as_of.year) * 12 + month - as_of.month
     anchor_before_anniversary = as_of.day < anchor_day
     at_start = max(0, months - int(hire_day > 1 and not anchor_before_anniversary))
-    at_end = max(0, months + int(anchor_before_anniversary))
-    resolved = replace(
+    return replace(
         contract, months_elapsed=contract.months_elapsed + at_start, months_as_of=None
     )
-    # This is derived state, not an accepted constructor or codec input.
-    object.__setattr__(resolved, "month_end_advance", at_end - at_start)  # noqa: PLC2801
-    return resolved
