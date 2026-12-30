@@ -1340,21 +1340,6 @@
       "remediation": "2024 art. 28(4) p. 43: \"tutti gli assegni che sarebbero stati corrisposti nel periodo di licenziamento\" excluding presence-related pay; the university reconciles past pay and a dated ArrearsEvent settles one unpaid month of EUR 2,878.15."
     },
     {
-      "id": "rule_accrual_rule",
-      "institute": "base_salary",
-      "variant": "all",
-      "rule": "agreement/universita-tecnologi-aran.json#accrual_rule",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
-      "origin": "seeded",
-      "links": {
-        "rules": [
-          "agreement/universita-tecnologi-aran.json#accrual_rule"
-        ]
-      }
-    },
-    {
       "id": "salary_protection_offset_by_future_increases",
       "institute": "ad_personam",
       "variant": "offset_by_future_increases",

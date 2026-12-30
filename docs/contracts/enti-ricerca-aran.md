@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 140 su 141 |
+| **Clausole con risposta** | 140 su 140 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -34,7 +34,7 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 23 clausole, 14 calcolate"
+??? note "Paga base: 22 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Arretrati dopo la reintegrazione | Art. 27, comma 8 | calcolata |
@@ -46,7 +46,6 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Compenso per formazione | Art. 61, comma 8 | calcolata |
     | Indennità di vacanza contrattuale | Art. 2, comma 6 | non cambia la busta paga |
     | Indennità di valorizzazione professionale | Art. 15; Tabelle N e G | calcolata |
-    | Minimo tabellare | - | lettura da completare |
     | Minimo tabellare | Art. 12 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf) | calcolata |
     | Minimo tabellare | Art. 12; Tabelle C1, C3 | calcolata |
     | Minimo tabellare | Art. 12; Tabelle C2, C4 | calcolata |

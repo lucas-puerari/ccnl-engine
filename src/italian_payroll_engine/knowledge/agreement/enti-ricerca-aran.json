@@ -2431,20 +2431,27 @@
       "min_days": 15,
       "comparison": "more_than",
       "provenance": {
-        "status": "assumed",
+        "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-ir-2025-2027",
-            "title": "CCNL Comparto Istruzione e Ricerca 2025-2027, 1 luglio 2026",
-            "kind": "amministrazione",
-            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-            "published_on": "2026-07-01"
+            "document_id": "dlcps-263-1946-art7",
+            "title": "D.Lgs.C.P.S. 25 ottobre 1946, n. 263, art. 7 (tredicesima mensilità dei personali statali), testo vigente",
+            "kind": "legge",
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo.del.capo.provvisorio.dello.stato:1946-10-25;263~art7",
+            "published_on": "1946-10-25",
+            "sha256": "504b1aa30efcf760a84efcf5ee38f0d3a53bbc08b2a63671e165ad7c1fafafe0"
           },
-          "section": "Tabella C4",
-          "page": "28",
-          "quote": "Valori in Euro per 12 mensilità cui aggiungere la 13^ mensilità"
+          "section": "Art. 7",
+          "quote": "In caso di servizio prestato per un periodo inferiore all'anno la gratificazione stessa è dovuta in ragione di un dodicesimo per ogni mese di servizio prestato o frazione di mese superiore ai quindici giorni"
         },
-        "note": "Declared reading: one twelfth for a full month or a fraction of more than 15 days. This table establishes the thirteenth, not the threshold. No applicable older subsector clause or uniform public-employment threshold was found in the local texts. The cutoff is an analogy to the School CCNL of 29 November 2007, art. 80(4), PDF p. 73, not an extension of that clause or of the public TFR rule."
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-30T23:15:25Z",
+          "verification_status": "unverified",
+          "effective_from": "1946-10-25"
+        },
+        "note": "Declared reading: the agreements of this subsector give the thirteenth without a rule for part of a year, so the rule of the law on the State staff applies. The School agreement of 29 November 2007 (art. 80 c. 4) has the same threshold."
       }
     }
   },
@@ -4493,7 +4500,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "ecd833f86f52cd1f2458c8301896480d893b6f7ba73167735f2d9e10562eef06",
+    "source_hash": "7816e3378c12833d51ac2c5de583ba366bae2694d6ba64be1fbd0638b611be0a",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

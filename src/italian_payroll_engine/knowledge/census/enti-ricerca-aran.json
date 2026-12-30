@@ -1384,21 +1384,6 @@
       "remediation": "2006 art. 10, collection p. 103: \"contrattazione integrativa nazionale di Ente\" defines the 12-month allowance; caller supplies amount."
     },
     {
-      "id": "rule_accrual_rule",
-      "institute": "base_salary",
-      "variant": "all",
-      "rule": "agreement/enti-ricerca-aran.json#accrual_rule",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
-      "origin": "seeded",
-      "links": {
-        "rules": [
-          "agreement/enti-ricerca-aran.json#accrual_rule"
-        ]
-      }
-    },
-    {
       "id": "seniority_fixed_term_prior_service",
       "institute": "seniority",
       "variant": "fixed_term_prior_service",

@@ -115,13 +115,13 @@ Generati dal bundle con `scripts/documentation/trust_count/generate.py`; la CI f
 | Stato | Regole dei CCNL | Blocchi fiscali | Totale |
 |---|---:|---:|---:|
 | `verified` | 10 761 | 486 | 11 247 |
-| `derived` | 2 671 | 57 | 2 728 |
-| `assumed` | 3 | 150 | 153 |
+| `derived` | 2 674 | 57 | 2 731 |
+| `assumed` | 0 | 150 | 150 |
 | `missing` | 0 | 0 | 0 |
 
 <!-- /trust:provenance-table -->
 
-Delle <!-- trust:rules-missing -->0<!-- /trust:rules-missing --> regole `missing`, <!-- trust:accrual-missing -->0<!-- /trust:accrual-missing --> riguardano soglie dei ratei delle mensilità aggiuntive la cui clausola firmata non è nel bundle. `assumed` include tutte le regole degli insiemi `source_type: "estimated"` (file settoriali 2026 per imposte e INPS e alcuni CCNL), valori CCNL estratti dall'AI (incluse <!-- trust:accrual-assumed -->3<!-- /trust:accrual-assumed --> soglie di ratei lette da testi firmati, con articolo e citazione), mensilità aggiuntive senza clausola individuata, proxy INPS dell'edilizia, valore provvisorio per apprendisti PA, esenzione PA sul tempo determinato e tabella delle addizionali regionali. `python scripts/provenance/check.py --rules` stampa gli stessi conteggi.
+Delle <!-- trust:rules-missing -->0<!-- /trust:rules-missing --> regole `missing`, <!-- trust:accrual-missing -->0<!-- /trust:accrual-missing --> riguardano soglie dei ratei delle mensilità aggiuntive la cui clausola firmata non è nel bundle. `assumed` include tutte le regole degli insiemi `source_type: "estimated"` (file settoriali 2026 per imposte e INPS e alcuni CCNL), valori CCNL estratti dall'AI (incluse <!-- trust:accrual-assumed -->0<!-- /trust:accrual-assumed --> soglie di ratei lette da testi firmati, con articolo e citazione), mensilità aggiuntive senza clausola individuata, proxy INPS dell'edilizia, valore provvisorio per apprendisti PA, esenzione PA sul tempo determinato e tabella delle addizionali regionali. `python scripts/provenance/check.py --rules` stampa gli stessi conteggi.
 
 ### Leggere la provenienza { #reading-provenance }
 
