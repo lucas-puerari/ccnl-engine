@@ -8,6 +8,12 @@ Trovi la tua quota INPS tra le trattenute. Nel [mese di esempio](index.md) è di
 
 La quota può dipendere dal tipo di rapporto, dal settore e dalle dimensioni dell'azienda. In alcuni casi un **massimale contributivo** limita i contributi pensionistici sopra una certa paga annua; non è un limite allo stipendio lordo. Anche la paga ricevuta da un altro datore nello stesso anno può contare. Se la trattenuta cambia, chiedi all'ufficio paghe quale importo e quale categoria ha usato.
 
+## Apprendistato
+
+Per i datori fino a nove dipendenti, l'aliquota IVS datoriale dell'apprendistato passa dall'1,5% al 3% e poi al 10%. Durante la formazione, se l'anniversario cade il primo del mese, la nuova aliquota vale da quel mese; se cade più avanti, vale dal mese successivo. È una lettura dichiarata: la circolare INPS 108/2018, par. 3.2, non indica come ripartire il mese dell'anniversario.
+
+Nei dodici mesi dopo la formazione si mantiene lo scaglione dell'ultimo mese di apprendistato, salvo le assunzioni escluse dall'art. 47, comma 4, del D.Lgs. 81/2015.
+
 ## Altre voci da distinguere
 
 Alcuni CCNL prevedono fondi contrattuali o sanitari, pagati da te, dal datore o da entrambi. Se hai scelto un fondo pensione, anche il TFR può esservi destinato. Controlla se sei iscritto: l'assenza di una voce nella stima non prova che il fondo non sia dovuto.

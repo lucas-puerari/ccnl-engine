@@ -12,6 +12,7 @@ circ. 108/2018 par. 3.2-3.3, p. 12); not for an apprentice hired under art.
 from __future__ import annotations
 
 from calendar import monthrange
+from dataclasses import replace
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
@@ -180,14 +181,18 @@ def contribution_contract(
     """Return the apprentice whose rates a qualified run still pays.
 
     Args:
-        apprentice: The apprenticeship of the employment.
+        apprentice: The apprenticeship with its elapsed count in competence.
         end: Last day of the training (:func:`training_end`).
         competence: First day of the competence month of the run.
 
     Returns:
-        ``apprentice`` for a month after the training that starts within
-        :data:`BENEFIT_MONTHS` of its end, unless the apprentice was hired
-        under art. 47 c. 4; ``None`` otherwise.
+        The apprentice with its count in the last training month, for a
+        month starting within :data:`BENEFIT_MONTHS` after the end, unless
+        hired under art. 47 c. 4; ``None`` otherwise.
+
+    At 24 elapsed months in November after an October end, retain month 23.
+    On EUR 1,570, the employer IVS is 1,570 x 3% = 47.10 rather than
+    1,570 x 10% = 157.00, a reduction of 109.90 before other charges.
     """
     if end is None or competence <= end:
         return None
@@ -195,7 +200,10 @@ def contribution_contract(
         return None
     if competence > _add_months(end, BENEFIT_MONTHS):
         return None
-    return apprentice
+    retained_months = (competence.year - end.year) * 12 + competence.month - end.month
+    return replace(
+        apprentice, months_elapsed=max(0, apprentice.months_elapsed - retained_months)
+    )
 
 
 def contribution_contract_of(ctx: RunContext) -> Permanent | FixedTerm | Apprentice:
