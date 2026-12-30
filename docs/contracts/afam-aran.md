@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 71 su 77 |
+| **Clausole con risposta** | 74 su 77 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -64,7 +64,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Orario, straordinari e turni: 2 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Orario di lavoro | Art. 12 c. 1 | non ancora calcolata |
+    | Orario di lavoro | Art. 12 c. 1 | non cambia la busta paga |
     | Straordinario | Art. 37 | calcolata |
 
 ??? note "Ferie, permessi e congedi: 15 clausole, 9 calcolate"
@@ -126,7 +126,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità professionale | Art. 177, Tabella E3.2 | calcolata |
     | Indennità professionale (2 clausole) | Art. 18, Tabelle D3-D6 | calcolata |
     | Indennità professionale | Tabella D3 | calcolata |
-    | Retribuzione in caso di trasferimento | Art. 9 c. 1 | non ancora calcolata |
+    | Retribuzione in caso di trasferimento | Art. 9 c. 1 | non cambia la busta paga |
     | Retribuzione in caso di trasferimento | Art. 9 c. 5 | calcolata, lettura da confermare |
 
 ??? note "Part-time e contratti a termine: 1 clausola, 1 calcolata"
@@ -142,7 +142,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Fine del rapporto e TFR: 5 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Cessazione del rapporto | Art. 17 | non ancora calcolata |
+    | Cessazione del rapporto | Art. 17 | non cambia la busta paga |
     | Preavviso | Art. 16 | calcolata |
     | Trattamento di fine rapporto | Art. 16 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf) | calcolata |
     | Trattamento di fine rapporto | Art. 17(2) | calcolata |

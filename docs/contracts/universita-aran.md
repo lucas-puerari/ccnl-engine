@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 140 su 143 |
+| **Clausole con risposta** | 141 su 143 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -207,7 +207,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Arretrati per reintegro | Art. 28 c. 4 | calcolata |
-    | Cessazione del rapporto | Art. 9 | non ancora calcolata |
+    | Cessazione del rapporto | Art. 9 | non cambia la busta paga |
     | Preavviso | Art. 105 c. 4 | calcolata |
     | Preavviso | Art. 35 c. 4 | calcolata |
     | Preavviso | Art. 42 c. 3 | calcolata |

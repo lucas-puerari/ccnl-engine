@@ -10,7 +10,7 @@
 | **Lavoratori** | 1.254.737 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 71 su 77 |
+| **Clausole con risposta** | 74 su 77 |
 
 [← Scheda del contratto](../afam-aran.md)
 
