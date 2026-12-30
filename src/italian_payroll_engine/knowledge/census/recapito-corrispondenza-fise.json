@@ -1,5 +1,20 @@
 {
   "schema_version": 1,
   "ccnl_id": "recapito-corrispondenza-fise",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "termination_notice_indefinite",
+      "institute": "termination_notice",
+      "variant": "indefinite",
+      "source": {
+        "document_id": "recapito-fise-2011",
+        "section": "Art. 58"
+      },
+      "discriminant": "Permanent staff by category, level, service and termination ground",
+      "rule": "Art. 58 (PDF pp. 55-56) sets a clerical ladder by level and service, and one month for operai, reduced to 15 calendar days for resignation or business closure. Pay for the unserved term.",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Confirm the boundary interpretation of metà o fine and support that start without compensating the intervening days. Also support the closure exception and the notice recipient's unilateral right to end notice without indemnity. The 2015 and 2023 renewal texts checked do not replace Art. 58."
+    }
+  ]
 }
