@@ -31,6 +31,9 @@ nav = [
     { "Calcolare la paga" = [
       { "Il motore" = "engine/index.md" },
       { "Periodo di lavoro" = "engine/employment-period.md" },
+      { "Paga mensile calcolata a ore" = "engine/employment-hourly-pay.md" },
+      { "Ratei delle mensilità aggiuntive" = "engine/extra-month-accrual.md" },
+      { "Medie nelle mensilità aggiuntive" = "engine/extra-month-averages.md" },
       { "Ricostruire una riga" = "engine/trace-a-line.md" },
       { "Usarlo in un programma" = "engine/integration.md" },
     ]},
