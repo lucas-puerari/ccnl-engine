@@ -46,6 +46,16 @@ Amounts and rules live in `src/italian_payroll_engine/knowledge/`, not in the co
 - Every change needs tests. New code is covered on every branch and typed.
 - Do not lower a threshold or widen a baseline to make a check pass.
 
+### Adding an input
+Declare and validate it in `PeriodInput` or its owning group (`Employment` or `PeriodFacts`).
+Declare it in `PeriodCalculationRequest`, forward it in `PeriodInput.calculation_request`, and classify its default in `default/`.
+
+### Adding a running total
+Declare the cash account field and wire the run's delta into the closing state.
+Declare and map its `OpeningBalances` field, then classify the default in `default/fact/policies.py`.
+Bump `PeriodState.SCHEMA_VERSION`, add a migration and freeze a state for the new version.
+Run `uv run pytest -q -n 0 -p no:cacheprovider --no-cov --tb=line tests/integration/italian_payroll_engine/default/test_declarations.py`.
+
 ## Open a pull request
 
 Work happens on your fork; only the maintainer writes to this repository.
