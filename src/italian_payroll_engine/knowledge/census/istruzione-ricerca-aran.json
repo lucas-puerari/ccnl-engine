@@ -2682,9 +2682,9 @@
       "discriminant": "retiree_pension_increases",
       "rule": "nei confronti del personale comunque cessato dal servizio, con diritto a pensione, nel periodo di vigenza del presente contratto.",
       "calculation": "termination",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "July 2026 renewal PDF pp. 7 and 16: the payroll run does not calculate pension revaluation for a qualifying former employee. For an entry-band ATA Collaboratore the A1 increment rises from EUR 59.87 to EUR 85.77 per instalment in 2027, a EUR 25.90 pensionable pay difference, not a pension or cash amount owed by payroll. Determine actual pension effects from the individual's pension record and applicable scheme; do not carry the later increment into TFR or notice."
+      "remediation": "Not payroll of the employer: the pension fund recalculates the pension of a former employee with the later increases. The increases enter the pay, the notice and the TFR of the rows of this article."
     },
     {
       "id": "termination_tfr_ata_cia",

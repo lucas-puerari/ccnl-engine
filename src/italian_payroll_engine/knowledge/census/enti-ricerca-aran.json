@@ -1788,9 +1788,9 @@
       "discriminant": "retiree_pension_increases",
       "rule": "nei confronti del personale comunque cessato dal servizio, con diritto a pensione, nel periodo di vigenza del presente contratto.",
       "calculation": "termination",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "July 2026 renewal PDF pp. 12 and 25: the payroll run does not calculate pension revaluation for a qualifying former employee. For level IV the C1 increment rises from EUR 129.69 to EUR 171.20 per instalment in 2027, a EUR 41.51 pensionable pay difference at that rung, not a pension or cash amount owed by payroll. Determine actual pension effects from the individual's pension record and applicable scheme; do not carry the later increment into TFR or notice."
+      "remediation": "Not payroll of the employer: the pension fund recalculates the pension of a former employee with the later increases. The increases enter the pay, the notice and the TFR of the rows of this article."
     },
     {
       "id": "termination_tfr_accrued_increases",

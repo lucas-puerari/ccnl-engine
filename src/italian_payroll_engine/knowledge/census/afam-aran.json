@@ -1069,9 +1069,9 @@
       "discriminant": "retiree_pension_increases",
       "rule": "nei confronti del personale comunque cessato dal servizio, con diritto a pensione, nel periodo di vigenza del presente contratto.",
       "calculation": "termination",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "July 2026 renewal PDF pp. 14 and 30: the payroll run does not calculate pension revaluation for a qualifying former employee. For an Operatore in the entry band the D1 increment rises from EUR 63.46 to EUR 91.31 per instalment in 2027, a EUR 27.85 pensionable pay difference, not a pension or cash amount owed by payroll. Determine actual pension effects from the individual's pension record and applicable scheme; do not carry the later increment into TFR or notice."
+      "remediation": "Not payroll of the employer: the pension fund recalculates the pension of a former employee with the later increases. The increases enter the pay, the notice and the TFR of the rows of this article."
     },
     {
       "id": "termination_tfr_afam",
@@ -1185,9 +1185,9 @@
       "discriminant": "secondment_host_pays_costs",
       "rule": "con oneri a carico dell’amministrazione utilizzatrice.",
       "calculation": "transfer_pay",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "AFAM 2010 PDF p. 6: payroll does not assign or recover the cost from the host administration. If the agreed charge is EUR 2,000, that cost belongs to the host, with EUR 0 change in employee gross from assigning the payer. Require the actual costs and inter-administration settlement inputs."
+      "remediation": "Not pay of the worker: a settlement between two administrations."
     },
     {
       "id": "transfer_pay_secondment_preserves_accruals",
@@ -1263,9 +1263,9 @@
       "discriminant": "minimum_frontline_teaching",
       "rule": "in 324 ore annue. Alla didattica frontale sono dedicate non meno di 250 ore complessive",
       "calculation": "work_hours",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "AFAM 2010 PDF p. 8: the fine cap's 324-hour denominator does not check the schedule for at least 250 frontline teaching hours. Verify the annual split from the institution; EUR 0 direct salary difference from the minimum itself. Do not value a shortfall as an automatic salary deduction."
+      "remediation": "No amount: the clause divides the annual hours of teaching. The pay does not change."
     },
     {
       "id": "work_injury_full_salary_until_recovery",
