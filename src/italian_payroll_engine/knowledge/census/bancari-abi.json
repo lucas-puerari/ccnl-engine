@@ -748,9 +748,9 @@
       "discriminant": "parental_leave_experience_credit",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 82, declaration, signed PDF p. 209: \"sono utili per un massimo di 5 mesi\". Track credited practical experience for the employer's progression plan; apply the five-month parental cap and the combined maternity and parental cap of half the required experience."
+      "remediation": "Art. 82, declaration, signed PDF p. 209: \"sono utili per un massimo di 5 mesi\". Apply the five-month parental cap and the combined half-experience cap in the employer progression plan, then supply the effective Employment.level_code. Payroll prices the certified level; it does not determine practical experience under that plan."
     },
     {
       "id": "career_professional_development",
@@ -2993,9 +2993,9 @@
       "discriminant": "serious_illness_recovery_time",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 66 c. 7, signed PDF p. 173: \"oltre 1 mese dalla fruizione di ciascun permesso\". Record certified reduced daily hours and the make-up schedule within one month. Do not treat the authorised reduction as immediately unpaid or the make-up as independent overtime."
+      "remediation": "Art. 66 c. 7, signed PDF p. 173: \"oltre 1 mese dalla fruizione di ciascun permesso\". Pair authorised reductions and make-up hours within one month in attendance. Do not send an unpaid AbsenceEvent for the authorised reduction or an OvertimeEvent for ordinary hours recovered. OvertimeEvent.hours is already classified overtime, not clocked time."
     },
     {
       "id": "sickness_severe_disability",
@@ -3846,9 +3846,9 @@
       "discriminant": "initial_induction",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 79 cc. 1-2, signed PDF p. 199: \"si svolge durante il normale orario di lavoro\". Track two or four weeks of in-shift induction in the first year for eligible permanent hires, not additional hourly pay. The existing extra-hours handler is not an induction entitlement."
+      "remediation": "Art. 79 cc. 1-2, signed PDF p. 199: \"si svolge durante il normale orario di lavoro\". Schedule the two or four weeks within ordinary paid time. Employment.weekly_hours is the contractual schedule; do not add a TrainingHoursEvent, whose hours are training outside the shift."
     },
     {
       "id": "training_paid_hours",
@@ -4435,9 +4435,9 @@
       "discriminant": "meal_interval",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 112 cc. 1-3, signed PDF p. 266: \"ha diritto ad un intervallo di 1 ora perla colazione\". Model the meal interval in roster-to-pay conversion, including the semi-holiday exception and approved local duration range; do not remove an hour from already net paid-hours input."
+      "remediation": "Art. 112 cc. 1-3, signed PDF p. 266: \"ha diritto ad un intervallo di 1 ora perla colazione\". Apply the semi-holiday exception and approved local meal interval before submitting payroll. OvertimeEvent.hours is certified overtime, not gross elapsed time; do not deduct a second interval from ordinary pay or from net overtime."
     },
     {
       "id": "working_time_multiperiod",
@@ -4482,9 +4482,9 @@
       "discriminant": "screen_operator_breaks",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 74 cc. 1-2, signed PDF p. 188: \"pausa di un quarto d'ora\". Model certified exclusive VDU work and shift duties, counting the interruption as working time rather than docking pay. Retain the distinct two ten-minute shift breaks."
+      "remediation": "Art. 74 cc. 1-2, signed PDF p. 188: \"pausa di un quarto d'ora\". Apply the quarter-hour or the alternative shift breaks in the roster and keep the paid breaks in normal pay. Employment.weekly_hours describes contracted hours and OvertimeEvent.hours describes overtime; neither is a clock span from which to deduct breaks."
     },
     {
       "id": "working_time_semiholiday_calendar",
@@ -4561,9 +4561,9 @@
       "discriminant": "switchboard_operator_breaks",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 75 cc. 1-3, signed PDF p. 189: \"mezz'ora nella giornata, divisibile anche in due periodi\". Represent the half-hour break for exclusive operators, including single-operator relief and offset against existing company concessions."
+      "remediation": "Art. 75 cc. 1-3, signed PDF p. 189: \"mezz'ora nella giornata, divisibile anche in due periodi\". Arrange service cover, relief and offsets for existing concessions in the roster. Keep the paid half-hour in normal pay; Employment.weekly_hours is the contractual schedule and OvertimeEvent.hours is already classified overtime."
     },
     {
       "id": "working_time_telework_schedule",
