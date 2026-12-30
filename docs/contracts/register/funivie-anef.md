@@ -184,6 +184,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     TERMINATION NOTICE (art. 34, derived): the CCNL bands of 60, 30 and 15 days, and for a dismissed impiegato or quadro the longer RDL 1825/1924 art. 10 terms by category and service, levels I super-I, II-III and IV-VII read as its three categories (maintainer decision of 2026-12-17, until the legal check). A dismissal needs Employment.category. The art. 34 c. 2 exemption of a resignation during a protected absence is the caller's: state NoticeIndemnityEvent.withheld_from_worker False.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/funivie-anef.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/funivie-anef.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/funivie-anef.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/funivie-anef.json).

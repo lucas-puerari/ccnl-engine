@@ -389,6 +389,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     BUILDING TASKS (arts. 20, 21, 23, 43, 46, 114, 115, 118; Tables A to A-quater and D): Employment.assigned_tasks states the units of each task entrusted in the month of the run, by code (parameters.task_allowances): lifts, stairs, cadastral rooms, square metres, units that produce waste, and so on. A stated mapping is complete: a task it does not name is not entrusted; without one no task is paid and the run says so. One exception: the on-call duty (EUR 12.52) is part of the full-time contract (art. 46 c. 1), so a full-time A2, A4, A7 or A9 is paid it, with a notice, unless on_call is stated as 0. Whoever stated these allowances as Employment.individual_elements removes them from there when stating the task, or they are paid twice; a run that pays both carries a notice. A part time takes whole the allowances art. 121 (PDF p. 74) lists and the others in proportion. Limits: the sum collected is stated by run, and in a month employed in part it is reduced by the days like the other allowances; a calculation of the whole year pays the same tasks in every month, so the boilers are stated run by run; two heating boilers in different rooms, on which the text is silent, are one unit, and what is agreed for the second is an individual element; the ad personam conditions of August 1991 (art. 23 c. 3) and of A5 before 2000 are Employment.individual_elements; the local agreements (arts. 23 c. 1, 118 c. 1) are the employer's second-level elements.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/portieri-fabbricati-confedilizia.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/portieri-fabbricati-confedilizia.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/portieri-fabbricati-confedilizia.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json).

@@ -207,6 +207,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     CNEL S305 da kitech.it per comparto Istruzione e Ricerca personale docente. Confermato coerente con S325 (area dirigenza IR).
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/istruzione-ricerca-aran.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/istruzione-ricerca-aran.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/istruzione-ricerca-aran.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json).

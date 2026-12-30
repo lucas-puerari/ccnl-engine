@@ -262,6 +262,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     APPRENTICE SENIORITY: art. 53 of the CCNL 7 September 2021 (PDF p. 23, https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf, sha256 dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4) grants the 15 biennial increments to the 'lavoratore qualificato' ('Per l'anzianità maturata presso la stessa farmacia il lavoratore qualificato ha diritto a 15 scatti biennali'), so no increment is paid during the apprenticeship (apprentice_amount 0). The service still runs from the hire (art. 51): the bienni of the apprenticeship count once the worker is qualified. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/farmacie-private-h121.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/farmacie-private-h121.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/farmacie-private-h121.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json).

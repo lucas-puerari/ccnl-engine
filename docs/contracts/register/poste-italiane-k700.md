@@ -259,6 +259,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     RIA (retribuzione individuale di anzianità, art. 63): the balance in godimento of the workers in service before the privatisation, frozen, no new seniority accruing (no scatti for the others). The worker states it as IndividualElement(code='legacy_ria', monthly=<balance>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True): arts. 67-68 put it in the 13th and 14th, art. 78 in the TFR, and art. 63 does not absorb it on a promotion. The differentiated economic positions of the ex categorie (CCNL 26/11/1994) are stated the same way, absorbable=False: art. 63 absorbs them only on a promotion to a higher level or pay position, which the caller states by restating the balance with the new level, not on the increases of the minimo. Maintainer decision of 2026-12-06 (general criterion: a rare or historical case is stated through the closest existing input; non-absorbable is the worker-favourable reading of the promotion-only absorption).
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/poste-italiane-k700.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/poste-italiane-k700.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/poste-italiane-k700.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json).

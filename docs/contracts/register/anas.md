@@ -217,6 +217,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     COMPORTO OF SEVERAL EPISODES (Art. 48 cc. 2 and 12, PDF pp. 78-79 of https://www.fitcisl.org/wp-content/uploads/2026/11/CCNL-ANAS-2025-2027.pdf, sha256 b4f0c9158b3c4e88f05a485c378063546d89803c9b0c518dbe357dc996fd9804): '2. Il diritto alla conservazione del posto cessa quando il lavoratore, anche per effetto di una pluralità di episodi morbosi, raggiunga il limite di 24 mesi di assenza entro l’arco massimo di 48 mesi consecutivi. I termini si computano dal primo giorno del primo periodo di assenza per malattia. [...] 12. Ai fini del comma 2 del presente articolo, per il computo del comporto, il periodo di un mese si intende convenzionalmente pari a 30 giorni.' Modelled as an anchored comporto window: 720 days summed over the episodes of an arc of 48 months from the first day of the first episode, the next arc opening on the first episode after it ends (maintainer decision of 2026-12-05).
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/anas.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/anas.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/anas.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/anas.json).

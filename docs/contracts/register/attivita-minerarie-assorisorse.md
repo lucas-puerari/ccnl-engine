@@ -216,6 +216,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     HEALTH FUND: from 11 July 2025 the employer pays the whole contribution of the BASE option for the worker alone; a higher option or the family is on the worker (p. 5). The yearly amount is not in the signed text, and the Piano sanitario 2026 of FASIE prints none for this sector (p. 12): the employer cost is not modelled and the worker owes nothing for the BASE option.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/attivita-minerarie-assorisorse.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/attivita-minerarie-assorisorse.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/attivita-minerarie-assorisorse.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json).

@@ -208,6 +208,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     WORK INJURY (arts. 44-45, PDF p. 57): 'le parti fanno riferimento alle norme di legge e alle disposizioni applicative dell’Istituto interessato': the CCNL adds nothing to the 60% of the law for the waiting days and to the INAIL indemnity. The company advances the indemnity only 'previa convenzione con l’Istituto' and when it is free of contributions and its refund is guaranteed: without a stated agreement INAIL pays the worker, declared; an advance would change who pays, not what the worker gets.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/panificazione-assipan.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/panificazione-assipan.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/panificazione-assipan.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json).

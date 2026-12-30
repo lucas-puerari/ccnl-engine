@@ -191,6 +191,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     IVC (art. 4 B cc. 5-8, p. 10): the 50% of c. 7 is modelled from 2025-07-01, six months of vacanza after the expiry of 31/12/2024, as the allowance IVC of each level: stipendio x 2.0% (ISTAT forecast of 12/06/2025, the last available in July 2025) x 50%. One amount until the renewal: the clause has no yearly update, and c. 8 absorbs it from the renewal's effective date. 'Stipendi' is the tabellare only, so no seniority or individual element enters the base. The 30% of c. 6 runs from three months after the expiry or after the platform if later: the platform date is not documented, and UIL FPL (circular 542/25 of 10/07/2025) says the companies pay the IVC from July 2025, so the 30% window before July is not modelled. The IVC is paid from July 2025 at 50%, the practice of the companies the signatory UIL FPL attests (circular 542/25 of 10/07/2025); no 30% window before it (maintainer decision of 2026-12-05).
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/federcasa.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/federcasa.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/federcasa.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/federcasa.json).

@@ -210,6 +210,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     HOLIDAYS ON A SUNDAY (testo definitivo of 26 March 2026, art. 45, PDF pp. 29-30, sha256 1546200b784416c11ca28857e3205e38150c808eac9888203be72ff7064db5f3): the article lists among the 'giorni festivi e retribuiti' the '4 ottobre' and the 'Santo Patrono del luogo in cui si svolge la prestazione lavorativa', and neither it nor art. 23 of the 2023 text gives a further pay for a holiday on a Sunday. The engine pays the quota of L. 260/1949 art. 5 for 25 April, 1 May and 2 June only: on a Sunday it pays none for 4 October, for the patron saint or for the other days of the list.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/ooss-unsic-confsal.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/ooss-unsic-confsal.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/ooss-unsic-confsal.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json).

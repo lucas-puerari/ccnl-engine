@@ -392,6 +392,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     HIGHER DUTIES (art. 8, PDF p. 44): 'al lavoratore sarà corrisposta la retribuzione relativa alle nuove mansioni se queste afferiscono a livello superiore'. The days are a stretch at the higher level (EmploymentChange.level_code from the first day, back to the level of the contract on the day after the last). READING: the words follow a case of reorganisation, and hold for every assignment, as art. 2103 of the civil code pays the higher duties in all of them. The minimo and the amount of art. 32 are of the higher level; the increments keep the amount matured, as on a promotion (art. 29); a superminimo is kept whole, as no words absorb it. The 13th is on the pay in force when it is paid (art. 33, 'retribuzione globale di fatto percepita'): a stretch that has ended is not in it. The days of ferie do not change, and those taken in the stretch are paid at its level. No notice when the level is acquired: the caller states it after 45 days of actual service (operai and intermedi) or three months (impiegati and quadri, periods added up within 8 months, 12 for F and G); the days in place of an absent worker who keeps the job do not count.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/chimica-affini-pmi-unionchimica.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/chimica-affini-pmi-unionchimica.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/chimica-affini-pmi-unionchimica.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json).

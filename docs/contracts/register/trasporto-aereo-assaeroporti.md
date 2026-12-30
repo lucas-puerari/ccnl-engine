@@ -249,6 +249,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     SICKNESS (Art. G34 points 6, 9 and 10, Parte specifica of 4 June 2025, https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf, sha256 a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de, PDF pp. 45-46): hospital days are left out of both counts; 'il periodo di convalescenza continuativa successiva al ricovero ospedaliero, anche se trascorso senza ricovero, parimenti non viene preso in considerazione per il periodo di comporto e per gli aspetti retributivi, purché debitamente certificato dal proprio medico di base e a condizione che non superi complessivamente la durata di 120 giorni' (point 6): the caller states the certified convalescence (SicknessEpisode.convalescence) and its first 120 days are left out, the days past them counted (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). Point 9 triples both limits for documented oncological illness, multiple sclerosis and muscular dystrophy (1095 days of comporto, 549 at full pay). Point 10: 'Ove, invece, le assenze siano riconducibili a condizioni qualificabili come disabilità ai sensi della normativa europea e nazionale di riferimento, i limiti complessivi di assenza di cui ai punti 6 e 8 sono aumentati del 30%, a condizione che la disabilità sia preventivamente attestata': an episode of SeriousIllnessKind.attested_disability has 238 days of full pay and 475 of comporto (183 and 365 plus 30%, rounded up). The 12-month unpaid aspettativa of point 12 pays nothing.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/trasporto-aereo-assaeroporti.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/trasporto-aereo-assaeroporti.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/trasporto-aereo-assaeroporti.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json).

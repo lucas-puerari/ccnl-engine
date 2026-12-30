@@ -216,6 +216,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     INPS CLASSIFICATION: INPS classifies an employer by the activity it carries out, not by the CCNL it applies: the ATECO table 'lascia impregiudicato il potere dell’Istituto di inquadrare i datori di lavoro in uno dei settori normativamente previsti in funzione dell’attività svolta' (INPS Manuale di classificazione dei datori di lavoro, May 2021 (https://www.inps.it/content/dam/inps-site/pdf/allegati/3212KEY-manuale_di_classificazione_dei_datori_di_lavoro_maggio_2021.pdf, sha256 ad8704fbb47ccf22b7f3728a2537351294a12b2aa031a7bb2cce88121d884678), PDF p. 3). The manual assigns 'Le imprese singole o associate che svolgono lavori di sistemazione e manutenzione agraria e forestale e di verde pubblico e privato' to the 'settore Agricoltura, CSC 50102, trattandosi di attività connesse all’agricoltura (Messaggio n. 5850 del 12.1.1990)' (PDF p. 47); it lists the CSC 50102 and 20102 for '02.10.00 Silvicoltura e altre attività forestali' and '02.40.00 Servizi di supporto per la silvicoltura' (pp. 49-50) and the CSC 11303 (industria, edilizia) and 41303 (artigianato) for '42.91.00 Costruzione di opere idrauliche' (p. 159). meta.inps_sectors lists agricoltura and edilizia; EmployerProfile.inps_sector chooses, and without it the run reads the agricoltura, the core activity of the CCNL, with a notice that does not block it. The employer's actual classification governs; not offered: the CSC 20102 (settore 2, enti pubblici: a region or public body employing the workers directly), whose rates no sector file holds, and the CSC 41303, since the artigianato file holds the generic artisan table, not the building one.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/sistemazioni-idraulico-forestali-operai.json): requisiti, regole, limiti e casi di prova.
+- Esame del testo: assente: testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/sistemazioni-idraulico-forestali-operai.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/sistemazioni-idraulico-forestali-operai.json).

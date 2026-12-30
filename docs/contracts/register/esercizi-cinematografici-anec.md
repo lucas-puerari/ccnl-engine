@@ -265,6 +265,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     ORDINARY HOURS OVER 8 A DAY (art. 60, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF p. 46, read on the page image): night work 20% up to 8 hours a day and 40% beyond, festivo (the weekly rest day) 80% and 100%, the festività of art. 61 55% and 65%, 'non cumulabili, intendendosi che la maggiore assorbe la minore'. The hours up to the 8th of the day are an event without a service, those beyond it an event of service beyond_8 (NightShiftEvent.service, HolidayWorkEvent.service), which takes the bands U_NIGHT_BEYOND_8, U_REST_DAY_BEYOND_8 and U_HOLIDAY_BEYOND_8.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/esercizi-cinematografici-anec.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/esercizi-cinematografici-anec.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/esercizi-cinematografici-anec.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/esercizi-cinematografici-anec.json).

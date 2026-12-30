@@ -683,6 +683,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     PART TIME, SUPPLEMENTARY HOURS (art. 3 D 10-11, pp. 23-24): 10%, then 50% past the share of the agreed yearly hours: 50% up to 4 hours a day, 30% up to 5, 20% up to 6, 10% beyond. The caller states the supplementary hours before the event and the agreed yearly hours. A vertical part time has the overtime of the full time (point 12).
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/chimica-farmaceutica-federchimica.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/chimica-farmaceutica-federchimica.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/chimica-farmaceutica-federchimica.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json).

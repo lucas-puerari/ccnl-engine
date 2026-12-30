@@ -1561,6 +1561,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     Art. 33 p. 50: if subsector is unstated, the August 15 quota is retained (EUR 71.28 at level 3 in August 2026); a firm of another sector of the agreement (cotone_e_lino, fotoincisione, lana, reti_da_pesca, seta, tessili_vari, tintoria_e_finitura) states it in EmployerProfile.subsector, and the quota is then inside the paid ROL hours. A continuous-cycle company arrangement or an employer-chosen substitute holiday requires an employer fact.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/tessile-smi.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/tessile-smi.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/tessile-smi.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/tessile-smi.json).

@@ -191,6 +191,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     TERMINATION NOTICE, special cases not read: the sugar industry (Disposizioni specifiche, point 24, p. 90: impiegati in months, operai 48, 88 or 120 working hours; discontinuous workers, p. 77) and the travelling salespeople (art. 14, pp. 66-67).
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/alimentaristi-cooperative-e016.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/alimentaristi-cooperative-e016.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/alimentaristi-cooperative-e016.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/alimentaristi-cooperative-e016.json).

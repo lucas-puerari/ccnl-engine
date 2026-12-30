@@ -529,6 +529,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     EXTRA AND SURROGA (arts. 104 and 164 of the CCNL of 8 February 2018, PDF pp. 90 and 119-120; table of the accordo integrativo of 26 June 2024, PDF p. 7): the caller states the role extra, the level (4 to 7) and the hours of each service, each paid at least four hours, at an all-inclusive rate: no extra month, no leave, no paid holiday and no TFR. A territorial or better rate is a fact of the employer (PeriodFacts.hourly_pay_elements).
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json).

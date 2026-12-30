@@ -268,6 +268,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     RENEWAL OF 2026, NOT MODELLED (sha256 fd12fd85...): welfare of 100.00 in April 2027 and April 2028 for who is in force that month, whole for part-timers, no sum of the payslip (p. 21); 100.00 of the employer to Fondapi for a first hiring or a first enrolment in 2027 (p. 22); from 1 January 2028 the new amounts of the scatti, for those matured from then, and Fondapi at 2.50% (pp. 6-7, 10); the hours of flexibility not compensated within 12 months of the end of the year, paid with the overtime premium less the one already paid (art. 17, p. 4); the meeting of May 2027 on the IPCA-NEI (p. 22). The minimo of October 2026 may be paid with the pay of November 'in caso di difficoltà operative', with every item it moves (p. 21): the engine pays it in October.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/materiali-costruzione-lapidei-confapi.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/materiali-costruzione-lapidei-confapi.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/materiali-costruzione-lapidei-confapi.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json).

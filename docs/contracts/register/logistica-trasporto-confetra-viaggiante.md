@@ -893,6 +893,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     Art. 71(5), section two, physical PDF p. 93: a letter (b) or (c) holiday in paid reduced sickness or injury is topped up to full actual daily remuneration for employers carried forward from the previous agreement (eligibility p. 92). EmployerProfile.legacy_section_applicable selects the sickness target; the section-two daily quota is still not modelled for travelling staff.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/logistica-trasporto-confetra-viaggiante.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/logistica-trasporto-confetra-viaggiante.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/logistica-trasporto-confetra-viaggiante.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json).

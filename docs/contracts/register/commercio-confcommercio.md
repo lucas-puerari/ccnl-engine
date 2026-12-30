@@ -1106,6 +1106,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     INPS pays the recalled impiegati directly (art. 182): its service page on the indemnity (updated 31 January 2025) says so; no clause of the CCNL and no article read of L. 653/1940 or L. 190/1985 does.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/commercio-confcommercio.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/commercio-confcommercio.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/commercio-confcommercio.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/commercio-confcommercio.json).

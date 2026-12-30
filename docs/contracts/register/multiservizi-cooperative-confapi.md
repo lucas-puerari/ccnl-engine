@@ -302,6 +302,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     MATERNITY (art. 52, CNEL 105782 p. 69): the impiegate have the whole pay for the first four months and the law for the fifth, less the INPS indemnity; the operaie have the law only. The quadri are read with the impiegati; on the other reading they have the law only. A run that does not state the category pays the law and asks for it.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/multiservizi-cooperative-confapi.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/multiservizi-cooperative-confapi.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/multiservizi-cooperative-confapi.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/multiservizi-cooperative-confapi.json).

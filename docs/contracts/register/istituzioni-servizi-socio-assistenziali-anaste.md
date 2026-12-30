@@ -336,6 +336,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     Evidence of the pay: no payslip, payroll program or official table outside the signed texts confirms the minimi of this CCNL. A second model read the table on the signed text on its own (review 2026-12-27-gpt-anaste-whole-reading). PagheOpen, an independent payroll program without a table of this CCNL, computed INPS, tax, net and TFR on a pay entered by us, so those four totals are compared and the base salary, the gross and the employer cost are not.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/istituzioni-servizi-socio-assistenziali-anaste.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/istituzioni-servizi-socio-assistenziali-anaste.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/istituzioni-servizi-socio-assistenziali-anaste.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json).

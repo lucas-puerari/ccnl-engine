@@ -1074,6 +1074,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     Art. 71(5), section two, PDF p. 93: a holiday listed in (b) or (c) during paid, reduced sickness or injury is topped up to the full daily actual remuneration only for employers covered by the carried-forward section (eligibility on p. 92). EmployerProfile.legacy_section_applicable selects the target; an unknown fact blocks the holiday top-up. The section-two daily quota and other section-specific treatment remain unmodelled.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/logistica-trasporto-confetra.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/logistica-trasporto-confetra.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/logistica-trasporto-confetra.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json).

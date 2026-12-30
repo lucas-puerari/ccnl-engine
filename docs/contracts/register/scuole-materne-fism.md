@@ -307,6 +307,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     SICKNESS (Art. 69): 100% of the net monthly pay ('retribuzione mensile netta') from the first day for 180 days of the calendar year, apprentices included, for the days INPS recognises. The text does not say how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate (the 'lordizzazione' of payroll practice, Ordine dei Consulenti del Lavoro di Salerno) and tops it up to the gross daily quota; IRPEF is left out, as it falls on both (maintainer decision of 2026-12-05). The continuous illness of more than 180 days that runs over two calendar years keeps the top-up in the second: the text counts such an illness 'secondo le indicazioni INPS'. The run says when the 180 days in a row which keep the job are over.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/scuole-materne-fism.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/scuole-materne-fism.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/scuole-materne-fism.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json).

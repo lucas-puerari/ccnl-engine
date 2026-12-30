@@ -203,6 +203,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     TERMINATION NOTICE, special cases: the notice of an operaio at the end of the contract (cessazione dell'appalto) may start on any day (art. 42 c. 1, p. 57) and the run starts it from the next 1st or 16th: the six working days and their pay are the same, only the dates move; art. 42 sets no term for the impiegati of level 5, whose termination reports notice_band_missing, nor for an impiegato of level 4 Super, which holds autisti only (art. 5, p. 17).
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/servizi-postali-appalto-fise.json): requisiti, regole, limiti e casi di prova.
+- Esame del testo: assente: testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/servizi-postali-appalto-fise.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/servizi-postali-appalto-fise.json).

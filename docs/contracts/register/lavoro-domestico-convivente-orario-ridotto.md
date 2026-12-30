@@ -426,6 +426,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     NOT MODELLED: students aged 16 to 40 (art. 14 c. 2) at levels other than C, B and B super, for whom Tabella B has no value. The 2026 monthly allowances of Tables H (BS, 97.06) and L (B and BS, 30.27) are encoded for caller-attested eligible roles; child age, certification validity and absorption by better individual pay cannot be inferred from the role alone. The regime of art. 14 c. 2 exists only for the levels of Tabella B (C, B, B super): a student of another level follows the ordinary regime of the lavoro-domestico-convivente file (maintainer decision of 2026-12-05).
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/lavoro-domestico-convivente-orario-ridotto.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/lavoro-domestico-convivente-orario-ridotto.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/lavoro-domestico-convivente-orario-ridotto.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json).

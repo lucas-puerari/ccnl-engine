@@ -654,6 +654,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     APPRENTICESHIP DURATIONS: 2012 accordo art. 2 c. 1, PDF p. 2, 'da qualsiasi azienda del settore Turismo, di qualsiasi dimensione'; art. 13 c. 1 PDF p. 7, '2, 3, 4, 5, 6s  36' and '6  24'; annex 4 PDF p. 42, '2° livello – durata massima 48 mesi', '3° livello – durata massima 48 mesi', '4° livello – durata massima 42 mesi'. https://www.lavoro.gov.it/temi-e-priorita/orientamento-e-formazione/focus-on/Apprendistato/Documents/turismo-assoturismo.pdf sha256 9785d1f8ad113da809ed760ddb4339fbfbe61e368c77307c15bc8be18f8db4ac. 2014 renewal art. 14 bis cc. 1-2 PDF p. 12, '2*, 3*  46  60', '4*  40  45', '2, 3  34  60', '4, 5, 6s  34  45', '6  22  30'; 'I valori indicati al comma 1 sono applicabili qualora ricorra almeno una delle seguenti condizioni'. https://www.federalberghi.it/download/download.aspx?file=240a858d-9cdd-492d-b6d0-c88cdc96e524&listId=d04a4141-fcf1-42a7-a41e-a14861df68d4 sha256 c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356. Asterisk denotes artisan-like profiles only. The 2017, 2018 and 2024 texts inspected do not replace these tables.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/turismo-federalberghi.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/turismo-federalberghi.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/turismo-federalberghi.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/turismo-federalberghi.json).

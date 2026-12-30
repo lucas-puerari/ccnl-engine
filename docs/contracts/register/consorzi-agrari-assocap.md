@@ -256,6 +256,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     INPS CLASSIFICATION: INPS classifies an employer by the activity it carries out, not by the CCNL it applies: the ATECO table 'lascia impregiudicato il potere dell’Istituto di inquadrare i datori di lavoro in uno dei settori normativamente previsti in funzione dell’attività svolta' (INPS Manuale di classificazione dei datori di lavoro, May 2021 (https://www.inps.it/content/dam/inps-site/pdf/allegati/3212KEY-manuale_di_classificazione_dei_datori_di_lavoro_maggio_2021.pdf, sha256 ad8704fbb47ccf22b7f3728a2537351294a12b2aa031a7bb2cce88121d884678), PDF p. 3). The manual has no rule for the consorzi agrari as a category, and its rule for the cooperatives of L. 240/1984 (PDF p. 38) is a different regime. The bundle reads the agricoltura (operaio OTI 25.453% employer with the CISOA 1.50%, apprentice 13.11% with it); the employer's actual classification governs: a consorzio classified in another sector owes no CISOA and other rates, which no source found names, so the bundle lists no other sector.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/consorzi-agrari-assocap.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/consorzi-agrari-assocap.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/consorzi-agrari-assocap.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json).

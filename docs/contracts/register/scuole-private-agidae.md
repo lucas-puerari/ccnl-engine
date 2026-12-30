@@ -201,6 +201,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     TERMINATION NOTICE: art. 87, 1 month for levels 1 to 3 and 2 months for levels 4 to 6, 4 months on a dismissal for the total closure of the school (DismissalGround closure); a documented sickness interrupts it. The one month of art. 87 c. 3 for apprentices is not distinguished: an apprentice on an open-ended contract takes the notice of the level.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/scuole-private-agidae.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/scuole-private-agidae.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/scuole-private-agidae.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/scuole-private-agidae.json).

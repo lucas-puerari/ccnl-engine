@@ -238,6 +238,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     PARAMETERS FROM 2025: the divisor 173 (art. 73, PDF p. 104 "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 173"), the 13th month (art. 111) and the increments of art. 50 (Base € 6,71 ... Consolidato € 11,88) are in the CCNL 2023 (CNEL 245795) as in the 2026 renewal: their periods start on 1 January 2025. The incentivo di modulo (Tabelle B and 2/B, e.g. 52,68 for A2 and 103,25 for C3 and D2) and the indennità di funzione of 130,00 are the same in the CCNL 2023.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/lavanderie-industriali-assosistema.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/lavanderie-industriali-assosistema.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/lavanderie-industriali-assosistema.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json).

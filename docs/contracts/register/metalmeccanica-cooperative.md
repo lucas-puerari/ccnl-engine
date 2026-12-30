@@ -240,6 +240,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
      Read on the OCR of the scanned page; later renewals were not read for a change of the article.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/metalmeccanica-cooperative.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/metalmeccanica-cooperative.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/metalmeccanica-cooperative.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/metalmeccanica-cooperative.json).

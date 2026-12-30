@@ -232,6 +232,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     TABLE B (art. 43, PDF p. 53): in the regions with a second-level agreement on the elemento di garanzia the increases are counted from the Tabella B of the CCNL 2017-2019 (level 4S 1397.86), the same table that held everywhere else from 1 January 2022: 1397.86 + 70.00 = 1467.86. The minimi of Tabella A 2024-2026 are therefore those of every region. Before the renewal a region with an agreement paid part of the same sum as an element of its own: the 5% tax is on 70.00, 120.00 and 145.00 at level 4S everywhere.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/uneba-uneba.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/uneba-uneba.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/uneba-uneba.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json).

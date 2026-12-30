@@ -224,6 +224,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     TERMINATION NOTICE (art. 49 of the coordinated text of 2014, as amended in 2020): operai 15 days; qualifiche speciali (role qualifica_speciale) C-D 1, 1.5, 2 months, E 1, 1, 1.5; impiegati and quadri A-B 2, 3, 4 months, C-D 1.5, 2, 3, up to 5, 10, over 10 years; resignation at half (22.5 days rounded down to 22); from the next 16th or 1st; indemnity in the TFR base. Impiegati of E and F have no band in the text.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/ceramica-sanitaria-stoviglieria-confindustria.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/ceramica-sanitaria-stoviglieria-confindustria.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/ceramica-sanitaria-stoviglieria-confindustria.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json).

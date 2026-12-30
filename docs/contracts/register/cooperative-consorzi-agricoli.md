@@ -225,6 +225,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     OVERTIME (art. 58, PDF p. 107, for the operai; art. 46, PDF p. 94, with art. 48, PDF pp. 95-96, for the impiegati; https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf, sha256 2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e): operai 25% weekday, 50% holiday, impiegati 30% and 60%, by worker category (the bands of a category need Employment.category). The operai hour is paid on the minimo and the salario integrativo, the maggiorazione on the minimo; the impiegati hour and maggiorazione on the minimo, the minimo di stipendio integrativo and the seniority (OvertimeBand.hour_base and premium_base). The text lists no overtime at night: 50%, the rate of the lavoro notturno; overtime on a holiday night 65%, the rate of the lavoro festivo notturno (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The earlier bands (20%, 15%, 40%) came from a secondary source and were corrected.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/cooperative-consorzi-agricoli.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/cooperative-consorzi-agricoli.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/cooperative-consorzi-agricoli.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json).

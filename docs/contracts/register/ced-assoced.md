@@ -412,6 +412,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     TERMINATION NOTICE: arts. 188 and 193, calendar days by level group and service from the 1st or the 16th; art. 194 adds days to a resignation after the training the employer gave in the 36 months before it (EmploymentPeriod.training_hours: 0 for none, unstated asks it). 'A partire dal 5° anno' of art. 194 is read as beyond five years; the Quadri and level 6, not named in art. 194, gain nothing.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/ced-assoced.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/ced-assoced.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/ced-assoced.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/ced-assoced.json).

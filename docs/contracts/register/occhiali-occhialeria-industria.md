@@ -201,6 +201,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     TERMINATION NOTICE (arts. 82, 89, 99 of the 2023 text, unchanged in 2026): operai 12 or 18 calendar days (4S, 4) from any day; intermedi (role intermedio) 5: 1, 1.5, 2 months, 4S and 4: 0.5, 1, 1.5, resignation at half; impiegati Quadro and 6 2, 3, 4 months, 5S and 5 1.5, 2, 2.5, the others 1, 1.5, 2, the same for resignation; up to 5, 10, over 10 years; intermedi and impiegati from the next 16th or 1st.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/occhiali-occhialeria-industria.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/occhiali-occhialeria-industria.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/occhiali-occhialeria-industria.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json).

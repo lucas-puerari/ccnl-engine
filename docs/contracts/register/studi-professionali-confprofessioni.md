@@ -717,6 +717,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     DECLARED READING, art. 141 bis c. 1, p. 16: 'Il TEM non può essere oggetto di compensazione, sostituzione o assorbimento con altri istituti retributivi né con strumenti di welfare'. The TEM is made of the minimi tabellari, with the contingenza and the EDR inside, 'e del valore medio degli scatti di anzianità': the increases of the minimi from 4 December 2026 on (first tranche 1 March 2027) add to an absorbable superminimo and do not reduce it; at level 3 EUR 70.35 a month from March 2027, EUR 201.00 at the end. The increases before that day keep absorbing. The other reading lets the superminimo shrink, because the individual agreement says so and the TEM itself is not cut. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/studi-professionali-confprofessioni.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/studi-professionali-confprofessioni.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/studi-professionali-confprofessioni.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/studi-professionali-confprofessioni.json).

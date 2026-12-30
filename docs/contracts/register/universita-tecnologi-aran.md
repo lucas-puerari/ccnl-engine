@@ -152,6 +152,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     Sequence art. 7(2), PDF p. 7: an absorbable IndividualElement for the reserved competition loses not only future tabular increases but also newly payable salary positions after the grant; the caller states both the personal difference and recognised seniority. The element never becomes negative.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/universita-tecnologi-aran.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/universita-tecnologi-aran.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/universita-tecnologi-aran.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/universita-tecnologi-aran.json).

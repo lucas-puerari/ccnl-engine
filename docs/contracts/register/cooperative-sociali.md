@@ -412,6 +412,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     Role allowances of the cooperative sociali: the role code is the worker fact (Employment.roles) and the data gates each by level and date: 'educatore_etdr' on D1 only, from 1 January to 31 December 2025, for an educatore of the servizi per l'infanzia (DM 378/2018) or socio-pedagogico (L. 205/2017 c. 597) (Art. 47); 'medico' on E2 and F1 (Art. 78 pays the indennità to the profile medico, which Art. 47 places in E2 and, with five years in the cooperative sector, in F1: the five years decide the level, not the allowance); 'reperibilita_struttura' for the standby with the duty to stay in a residential structure as programmed by the cooperative (Art. 57); 'affiancamento_inserimento' for the months of the assignment (Art. 78: 'riconoscerà' read over 'potrà', the worker-favourable reading). The caller states the role only when its condition holds: maintainer decision of 2026-12-07 (general criterion: ask the caller the least possible, the role is the fact).
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/cooperative-sociali.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/cooperative-sociali.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/cooperative-sociali.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json).

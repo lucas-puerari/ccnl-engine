@@ -200,6 +200,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     CONTINUITY PREMIUM (art. 20 bis, p. 22): a yearly 50 EUR from 5 years of seniority, 150 from 10, 180 from 15, the higher replacing the lower. The clause lets it be paid 'mese per mese o in cifra unica nel mese di settembre': the run pays a twelfth every month (4.17, 12.50, 15.00) and does not model the single sum of September, which pays the same year (50.04 against 50 at five years, by the rounding of the month) but the whole amount in the year a threshold is reached. Where a territorial agreement has its own premium only the difference is due: the run does not reduce it.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/contoterzismo-caiagromec.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/contoterzismo-caiagromec.json): testo esaminato, clausole ed esclusioni.
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/contoterzismo-caiagromec.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json).
