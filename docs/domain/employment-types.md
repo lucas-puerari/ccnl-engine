@@ -67,7 +67,7 @@ Il tempo parziale non è un tipo di contratto: si applica a tutti e tre i rappor
 - **Verticale**: giornate intere solo in alcuni giorni della settimana oppure solo in alcuni mesi. Imposta `Employment.work_pattern` con un `WorkPattern`: ore dei sette giorni, da lunedì, la cui somma è `weekly_hours`, e/o i `months` lavorati.
 - **Misto**: unisce i due schemi, per esempio 8 ore da lunedì a mercoledì da gennaio a giugno.
 
-Fuori da `WorkPattern.months` non c'è paga mensile né minimale INPS, perché il minimale orario dell'art. 11 c. 1 non ha ore da contare. Non maturano ratei di tredicesima o quattordicesima, ferie e permessi. Nei mesi lavorati si applica la proporzione delle ore settimanali. Le ore dei singoli giorni sono validate rispetto a `weekly_hours`, che da solo determina la proporzione. Vedi [Componenti della paga](../engine/pay-components.md#part-time) per i limiti del modello.
+Fuori da `WorkPattern.months` non c'è paga mensile né minimale INPS, perché il minimale orario dell'art. 11 c. 1 non ha ore da contare. Non maturano ratei di tredicesima o quattordicesima, ferie e permessi. Nei mesi lavorati si applica la proporzione delle ore settimanali. Le ore dei singoli giorni sono validate rispetto a `weekly_hours`, che da solo determina la proporzione. Vedi [Componenti della paga](../engine/pay-components-part-time.md#part-time) per i limiti del modello.
 
 **Riferimento API:** [`Permanent`](../api/inputs.md), [`FixedTerm`](../api/inputs.md), [`Apprentice`](../api/inputs.md), [`WeeklyHours`](../api/inputs.md), [`WorkPattern`](../api/inputs.md)
 
