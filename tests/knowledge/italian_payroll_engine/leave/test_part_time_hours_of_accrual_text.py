@@ -98,10 +98,10 @@ def _november(ccnl_id: str, level: str, held: int, hours: int, year: int) -> Dec
     [
         pytest.param(40, 20, 2025, "349.76", id="full-time-days-at-half-time"),
         pytest.param(20, 30, 2025, "-174.88", id="half-time-days-at-30-hours"),
-        pytest.param(20, 40, 2025, "-349.76", id="half-time-days-at-full-time"),
+        pytest.param(20, 40, 2025, "0", id="half-time-days-at-full-time"),
         pytest.param(20, 20, 2025, "0", id="the-same-hours"),
         pytest.param(40, 20, 2026, "349.76", id="full-time-days-of-the-year"),
-        pytest.param(20, 40, 2026, "-349.76", id="half-time-days-of-the-year"),
+        pytest.param(20, 40, 2026, "0", id="half-time-days-of-the-year"),
     ],
 )
 def test_ten_days_of_commercio(held: int, hours: int, year: int, paid: str) -> None:

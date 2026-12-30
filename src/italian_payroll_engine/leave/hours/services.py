@@ -1,18 +1,15 @@
 """What the leave of a run is worth at the hours it matured at.
 
-Ferie days retain the working time at accrual. An explicit CCNL clause can
-also govern day permits. Hour buckets already accrue scaled quantities and
-are paid by the hour: nothing is added to them.
+Ferie days keep at least the pay in force unless a CCNL clause applies.
+Such a clause can also govern day permits. Hour buckets already accrue
+scaled quantities and are paid by the hour: nothing is added to them.
 
-The monthly pay holds the days taken at the hours in force: the difference
-is an item of its own, positive after a passage to fewer hours and negative
-after one to more.  A balance whose hours are not kept (an import, a state of
-an earlier schema) is worth the pay in force.
+The monthly pay holds the days taken at the hours in force. Any difference
+is an item of its own. Days with unknown hours use the ordinary valuation.
 """
 
 from __future__ import annotations
 
-from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 from itertools import pairwise
@@ -21,9 +18,7 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.compensation.element.indemnity import in_tfr
 from italian_payroll_engine.decision.models import (
     CalculationDecision,
-    CalculationIssue,
     CalculationStatus,
-    IssueCause,
 )
 from italian_payroll_engine.employment.full_time.rules import part_time_ratio
 from italian_payroll_engine.leave.hours.rules import days_gap, hours_lots, split_hours
@@ -43,7 +38,6 @@ if TYPE_CHECKING:
     from italian_payroll_engine.leave.hours.models import PeriodHours
     from italian_payroll_engine.leave.settlement.models import SettlementTerms
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
-    from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = ["day_ratio", "hours_shares", "month_ratio", "taken_difference"]
 
@@ -92,6 +86,7 @@ def hours_shares(
     clause: PeriodHours | None,
     *,
     unknown_ferie_share: Decimal = _ONE,
+    payment_year: int | None = None,
 ) -> dict[LeaveBucket, Decimal]:
     """Return what a day left of each bucket is worth in days of the pay in force.
 
@@ -108,10 +103,9 @@ def hours_shares(
             continue
         left = balance.residual_twelfths
         portions = hours_lots(balance)
-        floored = (
-            not ferie
-            and clause is not None
-            and clause.floors(ratio, own_year=balance.year == year)
+        scope_year = (payment_year or year) if ferie else year
+        floored = clause is None or clause.floors(
+            ratio, own_year=balance.year == scope_year
         )
         fallback = unknown_ferie_share if ferie else _ONE
         gap = sum(
@@ -154,32 +148,24 @@ def _taken_gaps(
     accounts: tuple[tuple[LeaveAccount, Decimal], ...],
     terms: SettlementTerms,
     clause: PeriodHours | None,
-) -> tuple[Decimal, RuleProvenance | None]:
+) -> Decimal:
     """Value the leave taken in event order.
 
     Returns:
-        The full-time day adjustment and any rejected current-rate clause.
+        The adjustment in full-time day twelfths.
     """
-    rules = terms.leave.rules
-    current_rate = None if rules is None else rules.ferie_current_rate_taken
-    year = terms.competence_period.year
-    total, conflict = _ZERO, None
+    total = _ZERO
     for (before, _), (after, ratio) in pairwise(accounts):
         for balance in before.unsettled():
             ferie = balance.bucket is LeaveBucket.FERIE
             if not ferie and clause is None:
                 continue
-            current = ferie and ratio < 1 and current_rate is not None
-            floored = current or (
-                not ferie
-                and clause is not None
-                and clause.floors(ratio, own_year=balance.year == year)
+            year = terms.payment_date.year if ferie else terms.competence_period.year
+            floored = clause is None or clause.floors(
+                ratio, own_year=balance.year == year
             )
-            gap = _taken_gap(balance, after, ratio, floored=floored)
-            if current and gap > 0:
-                conflict = current_rate
-            total += ratio * gap
-    return total, conflict
+            total += ratio * _taken_gap(balance, after, ratio, floored=floored)
+    return total
 
 
 def taken_difference(
@@ -203,21 +189,11 @@ def taken_difference(
     basis = None if rules is None else rules.termination
     if basis is None or basis.ferie_divisor is None:
         return None
-    days, conflict = _taken_gaps(accounts, terms, clause)
+    days = _taken_gaps(accounts, terms, clause)
     full = terms.monthly_pay / (terms.part_time_ratio or _ONE)
     amount = money(days * full / (_TWELVE * basis.ferie_divisor))
-    if not amount and not conflict:
-        return None
-    decision = _hours_decision(terms, clause, days, full, amount)
-    issues = (
-        ()
-        if conflict is None
-        else (replace(_CURRENT_RATE_CONFLICT, source=conflict.location),)
-    )
     if not amount:
-        return LeaveSettlement(
-            account=accounts[-1][0], decision=decision, issues=issues
-        )
+        return None
     resolution = _require_resolution(terms.resolver, _KIND, terms.context)
     treatment = _treatment_from_resolution(resolution)
     item_id = f"leave_hours_{terms.tag}"
@@ -242,10 +218,9 @@ def taken_difference(
     tfr = in_tfr(amount, terms.monthly_pay, terms.outside_tfr)
     return LeaveSettlement(
         account=accounts[-1][0],
-        decision=decision,
+        decision=_hours_decision(terms, clause, days, full, amount),
         items=(item,),
         entries=(entry,),
-        issues=issues,
         inps_base=amount if treatment.inps else _ZERO,
         tfr_base=tfr if treatment.tfr else _ZERO,
         irpef_base=amount if treatment.irpef else _ZERO,
@@ -274,16 +249,3 @@ def _hours_decision(
         source=None if provenance is None else provenance.location,
         amount=amount,
     )
-
-
-_CURRENT_RATE_CONFLICT = CalculationIssue(
-    code="ferie_current_rate_less_favourable",
-    message=(
-        "the agreement's current rate would reduce accrued ferie pay; "
-        "the accrual rate was retained"
-    ),
-    status=CalculationStatus.PROVISIONAL,
-    cause=IssueCause.CONDITION,
-    capability="leave",
-    blocks=False,
-)

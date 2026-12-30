@@ -209,7 +209,7 @@ def test_the_ferie_of_an_earlier_year() -> None:
 
     Matured at full time and taken at half: 2.5 days more on the 1,976.84 of
     2027, 2.5 x 1,976.84 / 22 = 224.64. Matured at half time and
-    taken at full time: the same amount is subtracted.
+    taken at full time: the pay in force, whole.
     """
 
     def january(matured: str, hours: int) -> list[Decimal]:
@@ -225,7 +225,7 @@ def test_the_ferie_of_an_earlier_year() -> None:
         return _paid(_run(run, worker, state, taken), "leave_hours")
 
     assert january("60", 20) == [Decimal("224.64")]
-    assert january("30", 40) == [Decimal("-224.64")]
+    assert january("30", 40) == []
 
 
 def test_a_balance_without_its_hours_takes_the_pay_in_force() -> None:

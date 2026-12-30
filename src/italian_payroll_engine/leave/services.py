@@ -160,6 +160,7 @@ def _settlement_terms(
             ratio or Decimal(1),
             terms.period_hours,
             unknown_ferie_share=fallback.get(LeaveBucket.FERIE, Decimal(1)),
+            payment_year=ctx.contract.tctx.payment.year,
         ),
         competence_period=ctx.cp,
         payment_date=ctx.contract.tctx.payment,

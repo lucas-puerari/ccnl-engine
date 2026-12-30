@@ -30,10 +30,6 @@ from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.pay_item.loaders import load_policy_resolver
 from italian_payroll_engine.pay_item.policies import PolicyContext
 from italian_payroll_engine.pay_item.selection.policies import CompetencePeriod
-from italian_payroll_engine.provenance.source.rule.models import (
-    ProvenanceStatus,
-    RuleProvenance,
-)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
@@ -130,20 +126,24 @@ def test_cashout_combines_known_and_unknown_portions() -> None:
     ) == {_FERIE: _D("1.52")}
 
 
-def test_default_values_pre_change_days_even_if_the_current_rate_is_higher() -> None:
-    """A half-time accrual used after returning full time gets no uplift."""
-    balance = replace(_balance("8", None), hours_lots=((_D(48), _D("0.5")),))
-    paid = taken_difference(_taken(balance, days="5"), _terms(_BASIS), None)
+def test_default_floor_applies_to_each_lot() -> None:
+    """Two quarter-time and two full-time days at half time gain one full day."""
+    balance = replace(
+        _balance("4", None), hours_lots=((_D(24), _D("0.25")), (_D(24), _D(1)))
+    )
+    assert _shares(balance, ratio="0.5", clause=None) == {_FERIE: _D("1.5")}
+    paid = taken_difference(_taken(balance, ratio="0.5"), _terms(_BASIS, "0.5"), None)
     assert paid is not None
-    assert paid.items[0].amount == _D(-200)
+    assert paid.items[0].amount == _D(100)
     assert paid.decision.rule == "ferie_accrual_working_time"
+    assert taken_difference(_taken(balance), _terms(_BASIS), None) is None
 
 
 @pytest.mark.parametrize("year", [2025, 2026])
 def test_a_clause_on_the_part_time_workers(year: int) -> None:
     """Ten days matured at a quarter: 0.5 of a half-time day, in any year.
 
-    A worker now at full time keeps the accrual rate. Ten days matured at
+    A worker now at full time keeps the current rate. Ten days matured at
     full time are worth two of a half-time worker each.
     """
     few, whole = _balance("10", "2.5", year), _balance("10", "10", year)
@@ -151,7 +151,7 @@ def test_a_clause_on_the_part_time_workers(year: int) -> None:
     assert _shares(few, ratio="0.5", clause=_PART_TIMERS) == {_FERIE: _D("0.5")}
     permit = replace(few, bucket=LeaveBucket.GIORNATE_PERMESSO)
     assert _shares(few, permit, clause=_PART_TIMERS) == {
-        _FERIE: _D("0.25"),
+        _FERIE: _D(1),
         LeaveBucket.GIORNATE_PERMESSO: _D(1),
     }
     assert _shares(whole, ratio="0.5", clause=_PART_TIMERS) == {_FERIE: _D(2)}
@@ -164,12 +164,12 @@ def test_the_share_of_a_day_left() -> None:
 
 
 def test_the_share_over_two_years() -> None:
-    """Ferie keeps both weights; only day permits keep the older floor."""
+    """Five older days are worth five; ten of this year are worth 7.5."""
     old, own = _balance("5", "2.5", 2025), _balance("10", "7.5")
     permit = LeaveBucket.GIORNATE_PERMESSO
     shares = _shares(old, own, replace(old, bucket=permit), replace(own, bucket=permit))
 
-    assert shares == {_FERIE: 1 - _D(5) / _D(15), permit: 1 - _D("2.5") / _D(15)}
+    assert shares == dict.fromkeys((_FERIE, permit), 1 - _D("2.5") / _D(15))
 
 
 def test_no_share_without_days_or_hours() -> None:
@@ -211,23 +211,20 @@ def _terms(basis: LeaveTermination | None, ratio: str | None = None) -> Settleme
 _BASIS = LeaveTermination(ferie_divisor=_D(22), permits_hourly=True)
 
 
-def test_a_current_rate_conflict_is_reported_even_below_a_cent() -> None:
-    """The notice describes the clause even when the pay difference rounds away."""
-    terms = _terms(_BASIS, "0.5")
-    rules = LeaveRules(
-        default_annual_days=_D(22),
-        termination=_BASIS,
-        ferie_current_rate_taken=RuleProvenance(status=ProvenanceStatus.ASSUMED),
-    )
-    terms = replace(terms, leave=replace(terms.leave, rules=rules))
-    paid = taken_difference(
-        _taken(_balance("10", "10"), days="0.00001", ratio="0.5"), terms, None
-    )
+def test_ferie_uses_the_payment_year_for_calendar_year_clauses() -> None:
+    """A delayed payment floors ferie, without changing the permit scope."""
+    ferie = _balance("10", "5")
+    permit = LeaveBucket.GIORNATE_PERMESSO
+    account = LeaveAccount((ferie, replace(ferie, bucket=permit)))
+    terms = replace(_terms(_BASIS), payment_date=date(2027, 1, 1))
+    assert hours_shares(account, 2026, _D(1), _CLAUSE, payment_year=2027) == {
+        _FERIE: _D(1),
+        permit: _D("0.5"),
+    }
+    after = account.taken(_FERIE, 2026, _D(4)).taken(permit, 2026, _D(4))
+    paid = taken_difference(((account, _D(1)), (after, _D(1))), terms, _CLAUSE)
     assert paid is not None
-    assert paid.items == ()
-    assert paid.decision.amount == _D(0)
-    (issue,) = paid.issues
-    assert issue.code == "ferie_current_rate_less_favourable"
+    assert paid.items[0].amount == _D(-200)
 
 
 def _taken(
@@ -298,12 +295,10 @@ def test_each_event_counts_at_its_own_hours() -> None:
     assert even is None
 
 
-def test_only_day_permits_of_an_earlier_year_keep_the_contractual_floor() -> None:
+def test_days_of_an_earlier_year_keep_the_floor() -> None:
     """Four days of 2025 accrued at half time and taken at full time."""
     old = _balance("10", "5", 2025)
-    paid = taken_difference(_taken(old), _terms(_BASIS), _CLAUSE)
-    assert paid is not None
-    assert paid.items[0].amount == _D(-200)
+    assert taken_difference(_taken(old), _terms(_BASIS), _CLAUSE) is None
     permit = LeaveBucket.GIORNATE_PERMESSO
     before = LeaveAccount((replace(old, bucket=permit),))
     after = before.taken(permit, 2026, _D(4))
@@ -316,7 +311,7 @@ def test_only_day_permits_of_an_earlier_year_keep_the_contractual_floor() -> Non
 def test_the_days_taken_under_a_clause_on_the_part_time_workers() -> None:
     """Four days of 2025 matured at a quarter, 2,200 a month over 22.
 
-    At half time each day needs a deduction of 25; at full time, 75.
+    At half time each day needs a deduction of 25; at full time, none.
     """
     old, own = _balance("10", "2.5", 2025), _balance("10", "2.5")
     half = _terms(_BASIS, "0.5")
@@ -325,9 +320,7 @@ def test_the_days_taken_under_a_clause_on_the_part_time_workers() -> None:
     assert paid is not None
     assert paid.items[0].amount == _D(-100)
     for balance in (old, own):
-        paid = taken_difference(_taken(balance), _terms(_BASIS), _PART_TIMERS)
-        assert paid is not None
-        assert paid.items[0].amount == _D(-300)
+        assert taken_difference(_taken(balance), _terms(_BASIS), _PART_TIMERS) is None
 
 
 def test_days_in_advance_take_the_pay_in_force() -> None:

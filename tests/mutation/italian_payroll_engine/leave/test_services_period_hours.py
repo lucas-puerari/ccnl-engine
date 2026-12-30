@@ -146,12 +146,12 @@ def test_the_days_left_at_the_end() -> None:
     assert _paid(result, "leave_ferie") == [Decimal("442.46")]
 
 
-@pytest.mark.parametrize("year", [2026, 2025])
-def test_the_days_of_the_year_matured_at_half_time(year: int) -> None:
-    """Ten days accrued at half time are worth five full-time days in either year."""
+@pytest.mark.parametrize(("year", "paid"), [(2026, "442.46"), (2025, "884.93")])
+def test_the_days_of_the_year_matured_at_half_time(year: int, paid: str) -> None:
+    """Ten days at half time, with the current-rate floor outside the year."""
     result = _run(LeaveAccount((_days(year, "10", "5"),)), _FULL, ended_on=_ENDED)
 
-    assert _paid(result, "leave_ferie") == [Decimal("442.46")]
+    assert _paid(result, "leave_ferie") == [Decimal(paid)]
 
 
 def test_the_notice_of_days_without_their_hours() -> None:

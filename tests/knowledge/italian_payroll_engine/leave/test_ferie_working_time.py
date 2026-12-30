@@ -1,4 +1,4 @@
-"""Ferie keeps the value of the working time at accrual, not a blended rate."""
+"""Ferie preserves accrual lots and the applicable current-pay floor."""
 
 from __future__ import annotations
 
@@ -38,7 +38,6 @@ _JULY = date(2026, 7, 1)
 _TAKEN = LeaveTakenEvent(date(2026, 7, 6), _FERIE, _D(10))
 _FACTS = replace(RESIDENT_ALGHERO, events=(_TAKEN,))
 _HALF = WeeklyHours(_D(20))
-_FULL = WeeklyHours(_D(40))
 
 
 def _amount(result: PeriodResult, prefix: str) -> Decimal:
@@ -109,41 +108,5 @@ def test_reverse_change_at_exit_without_an_explicit_pay_clause() -> None:
             changes=(EmploymentChange(_JULY, weekly_hours=WeeklyHours(_D(37))),),
         )
     ).period_results
-    # Six half-time twelfths plus one full-time twelfth, at 2,742.34 x 13/360.
-    assert sum(_amount(r, "leave_ferie") for r in results) == _D("660.19")
-
-
-@pytest.mark.parametrize(("accrued_ratio", "delta"), [("1", "495.14"), ("0.25", "0")])
-def test_abi_current_rate_applies_only_if_favourable(
-    accrued_ratio: str, delta: str
-) -> None:
-    """Half-time current pay wins over quarter-time, but not full-time accrual."""
-    employee = replace(
-        commercio_l4(),
-        ccnl_id="bancari-abi",
-        level_code="3A1",
-        weekly_hours=WeeklyHours(_D("18.5")),
-        full_time_weekly_hours=WeeklyHours(_D(37)),
-    )
-    state = fresh_tax_year(2026)
-    balance = LeaveBalance(
-        _FERIE, 2026, _D(120), _D(0), hours_lots=((_D(120), _D(accrued_ratio)),)
-    )
-    request = replace(
-        period(employee, 7, facts=_FACTS),
-        opening_state=replace(
-            state, accrual=replace(state.accrual, leave=LeaveAccount((balance,)))
-        ),
-    )
-    result = ENGINE.calculate_period(request)
-    assert _amount(result, "leave_hours") == _D(delta)
-    notices = [
-        i for i in result.issues if i.code == "ferie_current_rate_less_favourable"
-    ]
-    if accrued_ratio == "1":
-        (notice,) = notices
-        assert not notice.blocks
-        assert notice.source is not None
-        assert notice.source.page == "57"
-    else:
-        assert notices == []
+    # Seven full-value twelfths at 2,742.34 x 13/360 per day.
+    assert sum(_amount(r, "leave_ferie") for r in results) == _D("1155.34")

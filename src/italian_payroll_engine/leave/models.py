@@ -161,7 +161,6 @@ class LeaveRules(BaseModel):
     flexibility: FlexibilityPermits | None = None
     banked_overtime: OvertimeBank | None = None
     period_hours: PeriodHours | None = None
-    ferie_current_rate_taken: RuleProvenance | None = None
     vertical_week_prorated: bool = False
     first_year_disabled_minimum: tuple[Decimal, Decimal] | None = None
 
