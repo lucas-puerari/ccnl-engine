@@ -188,6 +188,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-29 | claude-sonnet-5-6 (ai) | corrected |
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
 | 2026-12-30 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-30 | claude-opus-5-6 (ai) | corrected |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
@@ -923,6 +924,11 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
     - The 60-hour limit was described for a guard alone: it is of every discontinuous worker with housing of the employer.
     - Two examples at stone 5 did not say that they use the pay before October 2026.
     - The operai fine cap still described an office rule replaced by a separate entry.
+
+??? note "Controllo 2026-12-30: claude-opus-5-6"
+    **Ambito:** 2018 renewal art. 56(6)-(8) pp. 5-7: pay while the training is extended
+
+    - Manual apprentices whose training was extended by long suspensions moved to 100% although the printed rates stop at 90% or 95%: they now keep the last printed rate, as the office apprentices already did. At wood D the monthly pay is EUR 1557.72 instead of EUR 1590.05.
 
 ## Minimi con descrizione
 

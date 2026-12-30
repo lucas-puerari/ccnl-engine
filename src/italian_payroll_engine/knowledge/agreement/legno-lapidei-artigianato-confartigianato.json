@@ -3818,6 +3818,29 @@
           "The operai fine cap still described an office rule replaced by a separate entry."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-30-claude-opus-5-6-wood-stone-extension",
+        "date": "2026-12-30",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "apprenticeship",
+          "census.apprenticeship_extra_year_2018",
+          "census.apprenticeship_suspension_end_2018"
+        ],
+        "scope": "2018 renewal art. 56(6)-(8) pp. 5-7: pay while the training is extended",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+            "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+          }
+        ],
+        "findings": [
+          "Manual apprentices whose training was extended by long suspensions moved to 100% although the printed rates stop at 90% or 95%: they now keep the last printed rate, as the office apprentices already did. At wood D the monthly pay is EUR 1557.72 instead of EUR 1590.05."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -10392,13 +10415,8 @@
         },
         {
           "months_from": 48,
-          "months_until": 60,
-          "percentage": "0.90"
-        },
-        {
-          "months_from": 60,
           "months_until": null,
-          "percentage": "1.00"
+          "percentage": "0.90"
         }
       ],
       "provenance": {
@@ -10415,7 +10433,7 @@
           "section": "Art. 55(8), Settore Legno - OPERAI, group 1; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 6",
           "quote": "19 70% | 70% |73% |73% |80% 80% 85% 85% 90% | 90%"
         },
-        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The final 100% entry is the post-training amount. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
+        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The last printed rate holds while the training is extended: art. 56(8) sets the pay of the apprenticeship by these percentages and prints none above it. Qualified pay starts when the training ends. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -10461,13 +10479,8 @@
         },
         {
           "months_from": 48,
-          "months_until": 60,
-          "percentage": "0.95"
-        },
-        {
-          "months_from": 60,
           "months_until": null,
-          "percentage": "1.00"
+          "percentage": "0.95"
         }
       ],
       "provenance": {
@@ -10484,7 +10497,7 @@
           "section": "Art. 55(8), Settore Legno - OPERAI, group 2; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 6",
           "quote": "2° 70% | 70% |75% |75% |88% 88% 90% 90% 95% | 95%"
         },
-        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The final 100% entry is the post-training amount. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
+        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The last printed rate holds while the training is extended: art. 56(8) sets the pay of the apprenticeship by these percentages and prints none above it. Qualified pay starts when the training ends. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -10528,13 +10541,8 @@
         },
         {
           "months_from": 24,
-          "months_until": 30,
-          "percentage": "0.95"
-        },
-        {
-          "months_from": 30,
           "months_until": null,
-          "percentage": "1.00"
+          "percentage": "0.95"
         }
       ],
       "provenance": {
@@ -10551,7 +10559,7 @@
           "section": "Art. 55(8), Settore Legno - OPERAI, group 3; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 6",
           "quote": "3° 70% | 75% |80% |90% |95%"
         },
-        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The final 100% entry is the post-training amount. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
+        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The last printed rate holds while the training is extended: art. 56(8) sets the pay of the apprenticeship by these percentages and prints none above it. Qualified pay starts when the training ends. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -10772,13 +10780,8 @@
         },
         {
           "months_from": 48,
-          "months_until": 60,
-          "percentage": "0.90"
-        },
-        {
-          "months_from": 60,
           "months_until": null,
-          "percentage": "1.00"
+          "percentage": "0.90"
         }
       ],
       "provenance": {
@@ -10795,7 +10798,7 @@
           "section": "Art. 55(8), Settore Lapidei - OPERAI, group 1; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 6",
           "quote": "1° 710% {70% |73% |73% |80% |80% 85% 85% 90% _| 90%"
         },
-        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The final 100% entry is the post-training amount. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
+        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The last printed rate holds while the training is extended: art. 56(8) sets the pay of the apprenticeship by these percentages and prints none above it. Qualified pay starts when the training ends. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -10840,13 +10843,8 @@
         },
         {
           "months_from": 48,
-          "months_until": 60,
-          "percentage": "0.95"
-        },
-        {
-          "months_from": 60,
           "months_until": null,
-          "percentage": "1.00"
+          "percentage": "0.95"
         }
       ],
       "provenance": {
@@ -10863,7 +10861,7 @@
           "section": "Art. 55(8), Settore Lapidei - OPERAI, group 2; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 6",
           "quote": "2° 70% | 70% 175% |75% |88% |88% 90% 90% 95% | 95%"
         },
-        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The final 100% entry is the post-training amount. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
+        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The last printed rate holds while the training is extended: art. 56(8) sets the pay of the apprenticeship by these percentages and prints none above it. Qualified pay starts when the training ends. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -10907,13 +10905,8 @@
         },
         {
           "months_from": 24,
-          "months_until": 30,
-          "percentage": "0.95"
-        },
-        {
-          "months_from": 30,
           "months_until": null,
-          "percentage": "1.00"
+          "percentage": "0.95"
         }
       ],
       "provenance": {
@@ -10930,7 +10923,7 @@
           "section": "Art. 55(8), Settore Lapidei - OPERAI, group 3; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 6",
           "quote": "3° 70% | 75% |80% 190% |95%"
         },
-        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The final 100% entry is the post-training amount. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
+        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The last printed rate holds while the training is extended: art. 56(8) sets the pay of the apprenticeship by these percentages and prints none above it. Qualified pay starts when the training ends. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -11126,7 +11119,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "c9d273aeec2f1521f1b407cb34749c37f4a4735c3affe7fc6084d22275dd9548",
+    "source_hash": "2a83cf51f55f5746aa2f41d6db7e0cbf870573bf399960743e41c5bfb0a99eb7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

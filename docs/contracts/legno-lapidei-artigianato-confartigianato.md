@@ -93,8 +93,7 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
     | 12 | 24 | 73% del livello finale |
     | 24 | 36 | 80% del livello finale |
     | 36 | 48 | 85% del livello finale |
-    | 48 | 60 | 90% del livello finale |
-    | 60 | fine | 100% del livello finale |
+    | 48 | fine | 90% del livello finale |
 
 ??? note "Per i livelli CS, C, D: gruppo 2 legno"
     | Dal mese | Al mese | Paga |
@@ -103,8 +102,7 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
     | 12 | 24 | 75% del livello finale |
     | 24 | 36 | 88% del livello finale |
     | 36 | 48 | 90% del livello finale |
-    | 48 | 60 | 95% del livello finale |
-    | 60 | fine | 100% del livello finale |
+    | 48 | fine | 95% del livello finale |
 
 ??? note "Per il livello E: gruppo 3 legno"
     | Dal mese | Al mese | Paga |
@@ -113,8 +111,7 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
     | 6 | 12 | 75% del livello finale |
     | 12 | 18 | 80% del livello finale |
     | 18 | 24 | 90% del livello finale |
-    | 24 | 30 | 95% del livello finale |
-    | 30 | fine | 100% del livello finale |
+    | 24 | fine | 95% del livello finale |
 
 ??? note "Per i livelli AS, A, B: gruppo 1 legno impiegati"
     | Dal mese | Al mese | Paga |
@@ -147,8 +144,7 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
     | 12 | 24 | 73% del livello finale |
     | 24 | 36 | 80% del livello finale |
     | 36 | 48 | 85% del livello finale |
-    | 48 | 60 | 90% del livello finale |
-    | 60 | fine | 100% del livello finale |
+    | 48 | fine | 90% del livello finale |
 
 ??? note "Per i livelli 4, 5: gruppo 2 lapidei"
     | Dal mese | Al mese | Paga |
@@ -157,8 +153,7 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
     | 12 | 24 | 75% del livello finale |
     | 24 | 36 | 88% del livello finale |
     | 36 | 48 | 90% del livello finale |
-    | 48 | 60 | 95% del livello finale |
-    | 60 | fine | 100% del livello finale |
+    | 48 | fine | 95% del livello finale |
 
 ??? note "Per il livello 6: gruppo 3 lapidei"
     | Dal mese | Al mese | Paga |
@@ -167,8 +162,7 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
     | 6 | 12 | 75% del livello finale |
     | 12 | 18 | 80% del livello finale |
     | 18 | 24 | 90% del livello finale |
-    | 24 | 30 | 95% del livello finale |
-    | 30 | fine | 100% del livello finale |
+    | 24 | fine | 95% del livello finale |
 
 ??? note "Per i livelli 1, 2, 3: gruppo 1 lapidei impiegati"
     | Dal mese | Al mese | Paga |
