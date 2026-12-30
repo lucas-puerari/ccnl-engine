@@ -85,6 +85,13 @@ def _unstated(
         The ``incomplete`` issue of a CCNL without notice, or of an unstated
         regime, service or role the bands depend on; ``None`` otherwise.
     """
+    if terms.regime_unknown:
+        return _issue(
+            "notice_regime_unknown",
+            "the CCNL sets the notice by the regime the employer applies "
+            "(EmployerProfile.subsector), which is not stated",
+            fact="subsector",
+        )
     if terms.rules is None:
         return _issue(
             "notice_rule_missing",
@@ -112,15 +119,6 @@ def _unstated(
                 fact="term_ends_on",
             )
     questions = (
-        (
-            terms.regime_unknown,
-            "notice_regime_unknown",
-            (
-                "the CCNL sets the notice by the regime the employer applies "
-                "(EmployerProfile.subsector), which is not stated"
-            ),
-            "subsector",
-        ),
         (
             terms.seniority is None,
             "notice_seniority_unknown",
