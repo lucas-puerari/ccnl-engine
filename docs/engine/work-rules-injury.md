@@ -40,6 +40,10 @@ absence_integration_item 10.12
 
 ## Infortuni sul lavoro { #work-injuries }
 
+### Registrare l’infortunio { #workinjuryevent }
+
+Usa `injury_on` e `ended_on`. Dichiara `unjustified_absence_hours_before` se la clausola ne tiene conto. Per l’infortunio agricolo vedi anche [gli input per la paga annua e i giorni già integrati](work-rules-taxed-events.md#injury-of-a-florovivaista).
+
 Ripeti lo stesso evento nei cedolini ordinari interessati. Per un mese intero il motore trattiene tutta la paga ordinaria.
 
 D.P.R. 1124/1965 artt. 68, 73, 116-117: il giorno dell'infortunio resta pagato per intero e non viene trattenuto. I tre giorni seguenti sono pagati alla percentuale CCNL della carenza (60% per legge). Dal quarto al novantesimo giorno l'INAIL paga il 60% della base giornaliera, poi il 75%, come `work_injury_item` se il CCNL prevede l'anticipo del datore. Il CCNL può anticipare solo alcune quote (`advanced_shares`): `indemnity_paid_by_insurer` indica quanto paga direttamente l'INAIL. Il datore aggiunge l'integrazione prevista.

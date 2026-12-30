@@ -81,7 +81,7 @@ Il ruolo seleziona anche fasce di maggiorazione riservate, come `qualifica_nottu
 
 ## Paga oraria di base { #hourly-base }
 
-Se non passi la tariffa di un evento, il motore divide gli elementi mensili a tempo pieno indicati in `work_rules.time_supplements.hourly_base_method` per `parameters.hourly_divisor`. Per un part time usa la tariffa a tempo pieno, non la paga ridotta divisa per il divisore pieno. Per un apprendista applica la percentuale di apprendistato. La ricava solo per i CCNL con `hourly_base_provenance` verificata (gli 8 pilota). Gli elementi individuali, come i superminimi, non vi entrano automaticamente. Leggi [Regole di lavoro](work-rules.md#hourly-rate-supplements-and-absence-quota-from-the-ccnl).
+Se non passi la tariffa di un evento, il motore divide gli elementi mensili a tempo pieno indicati in `work_rules.time_supplements.hourly_base_method` per `parameters.hourly_divisor`. Per un part time usa la tariffa a tempo pieno, non la paga ridotta divisa per il divisore pieno. Per un apprendista applica la percentuale di apprendistato. La ricava solo per i CCNL con `hourly_base_provenance` verificata (gli 8 pilota). Gli elementi individuali, come i superminimi, non vi entrano automaticamente. Leggi [Regole di lavoro](work-rules-premiums.md#hourly-rate-supplements-and-absence-quota-from-the-ccnl).
 
 ## Elementi individuali (*superminimo*, *assegno ad personam*) { #individual-elements-superminimo-assegno-ad-personam }
 

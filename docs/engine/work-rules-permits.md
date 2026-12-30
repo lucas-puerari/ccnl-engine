@@ -37,6 +37,18 @@ maternity_item 83.01
 
 ## Permessi di legge { #statutory-permits }
 
+### Congedo straordinario { #extraordinaryleaveevent }
+
+Usa `ExtraordinaryLeaveEvent` con `started_on`, `ended_on` e `last_fixed_pay`.
+
+### Riposi per allattamento { #nursingrestevent }
+
+Usa `NursingRestEvent` con `hours` (`LeaveHours`) e `child_born_on`.
+
+### Assistenza o altro permesso { #disabilitypermitevent }
+
+Usa `DisabilityPermitEvent` con `days` o `hours` (`LeaveHours`). Per il permesso medico indica `kind` e `permit_base_pay`.
+
 Passa giorni o ore e tipo di permesso. Il risultato separa la trattenuta dall'indennità.
 
 * L. 104/1992 art. 33 c. 3: tre giorni al mese per ogni persona assistita. Trattenuta alla quota giornaliera CCNL, indennità INPS piena (D.Lgs. 151/2001 art. 43, `maternity_item`), fuori dall'imponibile INPS perché coperta da contributi figurativi (art. 44 c. 2). Restano ratei di tredicesima e ferie (art. 43 c. 2). Il TFR include i giorni secondo la prassi, con limite `disability_permit_tfr`. Per ore (`DisabilityPermitEvent.hours`) valgono al massimo tre giorni convertiti in ore: ore settimanali divise per i giorni lavorativi della settimana, per tre (INPS msg. 16866/2007), limite non verificato. La trattenuta e l'indennità usano la base oraria CCNL del giorno, quella dello straordinario senza aliquota passata dal chiamante. Se non è ricavabile, nessun importo e `incomplete` con `disability_permit_hours_underived`. Usa le ore anche per i due riposi giornalieri dell'art. 33 cc. 2 e 6 e dell'art. 42 c. 1 D.Lgs. 151/2001, cui l'art. 33 c. 4 applica gli artt. 43 e 44.

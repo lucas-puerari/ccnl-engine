@@ -43,7 +43,12 @@ nav = [
       { "Lavoro domestico" = "engine/domestic-work.md" },
     ]},
     { "Orario e assenze" = [
-      { "Straordinari, assenze e ferie" = "engine/work-rules.md" },
+      { "Straordinari" = "engine/work-rules.md" },
+      { "Maggiorazioni per orario" = "engine/work-rules-premiums.md" },
+      { "Cedolino di malattia" = "engine/work-rules-sick-pay.md" },
+      { "Copertura INPS della malattia" = "engine/work-rules-sick-coverage.md" },
+      { "Ferie e permessi retribuiti" = "engine/work-rules-leave.md" },
+      { "Voci occasionali" = "engine/work-rules-pay-events.md" },
       { "Malattia" = "engine/work-rules-sickness.md" },
       { "Maternità e paternità" = "engine/work-rules-events.md" },
       { "Congedo parentale" = "engine/work-rules-parental.md" },

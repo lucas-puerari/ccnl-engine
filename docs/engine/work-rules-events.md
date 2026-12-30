@@ -43,6 +43,14 @@ Passa lo stesso evento a ogni cedolino ordinario interessato. Il motore tratta s
 
 ## Congedo obbligatorio { #maternity-and-paternity-leave }
 
+### Paternità { #paternityleaveevent }
+
+Indica `days` e `paternity_base_pay`.
+
+### Maternità { #maternityleaveevent }
+
+Indica `started_on`, `ended_on`, `maternity_base_pay` e, per la continuazione, `first_day_of_leave`.
+
 | Evento | Dati | Indennità |
 | --- | --- | --- |
 | `MaternityLeaveEvent` | Intervallo e `maternity_base_pay` | L'INPS paga l'80% per ogni giorno di calendario. Il datore anticipa `maternity_item`, fuori dagli imponibili INPS e TFR. Può aggiungere `absence_integration_item` secondo il CCNL. |

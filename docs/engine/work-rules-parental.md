@@ -43,6 +43,10 @@ maternity_item 57.78
 
 ## Congedo parentale { #parental-leave }
 
+### Evento a giorni { #parentalleaveevent }
+
+Usa `ParentalLeaveEvent` con `started_on`, `ended_on`, `child_born_on` e `taken`. Indica la paga precedente in `parental_base_pay`.
+
 Passa l'intervallo e la data di nascita del figlio. Il motore trattiene l'assenza e paga la quota INPS spettante. Nel part-time verticale con orario settimanale indicato, le pause contrattuali non sono congedo, ma i riposi interni al periodo sì (INPS, circolare 130/2026, §6).
 
 * D.Lgs. 151/2001 artt. 32 e 34: fuori dalle pause contrattuali contano i giorni del periodo, inclusi sabati, domeniche e festivi. Anche i giorni tra due periodi senza ripresa del lavoro appartengono a un periodo. La trattenuta `absence_deduction` resta fuori dagli imponibili INPS e TFR (art. 2120 c. 3 c.c. non include il congedo); l'indennità sulla base dell'art. 23 è `maternity_item`.
