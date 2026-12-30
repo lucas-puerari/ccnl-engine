@@ -3,6 +3,36 @@
   "ccnl_id": "bancari-abi",
   "requirements": [
     {
+      "id": "agreement_scope_controlled_entities",
+      "institute": "worker_category",
+      "variant": "controlled_entities",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 5 cc. 1-2, signed PDF p. 14"
+      },
+      "discriminant": "controlled_entities",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 5 cc. 1-2, signed PDF p. 14: \"È altresi da riconoscere come controllata la\". Corporate control and economic dependence determine the employer's scope, not a payroll amount. Establish control outside payroll before setting the agreement."
+    },
+    {
+      "id": "agreement_scope_employer_selection",
+      "institute": "worker_category",
+      "variant": "employer_selection",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 1 c. 7, signed PDF p. 8"
+      },
+      "discriminant": "employer_selection",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 1 c. 7, signed PDF p. 8: \"continuerà ad applicarsi la disciplina dello\". The employer must select the ABI agreement for transferred NPL or UTP staff to whom it still applies. The engine does not classify transfers or select the applicable agreement."
+    },
+    {
       "id": "annual_leave_areas",
       "institute": "annual_leave",
       "variant": "areas",
@@ -437,6 +467,23 @@
       "remediation": "Art. 92(3), p. 225: employer states assignment dates; seven weekdays at QD3 add EUR 137.26 to QD2; six-month permanence untested."
     },
     {
+      "id": "base_salary_telework_parity",
+      "institute": "base_salary",
+      "variant": "telework_parity",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 39 c. 12, signed PDF p. 104"
+      },
+      "discriminant": "telework_parity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#levels",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_company_elements_text.py::test_telework_does_not_change_pay_for_the_same_grade_and_hours"
+      ],
+      "remediation": "Art. 39 c. 12, signed PDF p. 104: \"con il medesimo inquadramento\". The same supplied grade and hours pay the same minimum; no telework discount or premium. The test does not infer a schedule or validate local arrangements."
+    },
+    {
       "id": "base_salary_temporary_higher_area",
       "institute": "base_salary",
       "variant": "temporary_higher_area",
@@ -469,6 +516,23 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[appendix 1 transition-transition_excess-65-True]"
       ],
       "remediation": "Appendix 1: IndividualElement monthly=65, absorbable=True pays the employer-stated transition excess."
+    },
+    {
+      "id": "bilateral_fund_enbicredito_funding",
+      "institute": "bilateral_fund",
+      "variant": "enbicredito_funding",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Appendix 3 cc. 1-2, signed PDF p. 337"
+      },
+      "discriminant": "enbicredito_funding",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#parameters.health_funds",
+      "calculation": "contractual_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_abi_enbicredito_text.py::test_enbicredito_charges_one_euro_to_the_employer_only_when_named"
+      ],
+      "remediation": "Appendix 3 cc. 1-2, signed PDF p. 337: \"ferma la misura di 1 euro pro-capite\". Name enbicredito in EmployerProfile.contractual_funds only for an eligible head and the due run. Confirm the mandate, exhausted prior funding and an eligible further project not funded or fundable with priority from public resources. Preserve other due fund codes. There is no worker deduction or inferred annual charge."
     },
     {
       "id": "blind_switchboard_five_days",
@@ -542,6 +606,21 @@
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplied_award_enters_the_period[art. 37 agency worker negotiated award-300-productivity_bonus]"
       ],
       "remediation": "Art. 37(2): EUR 300 BonusEvent is paid; company-defined agency worker eligibility is not verified."
+    },
+    {
+      "id": "bonus_pdr_commercial_policy_safeguards",
+      "institute": "bonus_pdr",
+      "variant": "commercial_policy_safeguards",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 58, point 8, signed PDF p. 148"
+      },
+      "discriminant": "commercial_policy_safeguards",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 58, point 8, signed PDF p. 148: \"devono essere fondati su criteri \"realistici\", equi e\". The safeguard concerns design and compliance of incentive criteria. Use the resulting approved award under the relevant bonus rule; this provision adds no amount or formula."
     },
     {
       "id": "bonus_pdr_company",
@@ -646,6 +725,156 @@
       "remediation": "Art. 56(1): EUR 420 BonusEvent is paid; the firm must not send superseded bonuses."
     },
     {
+      "id": "career_duty_rotation",
+      "institute": "working_conditions",
+      "variant": "duty_rotation",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 105 c. 4, signed PDF p. 251"
+      },
+      "discriminant": "duty_rotation",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 105 c. 4, signed PDF p. 251: \"dopo 8 anni di adibizione alle medesime\". The eight-year right concerns rotation within the worker's own duties on request. The employer's rotation timeline is not termination notice or an automatic pay step."
+    },
+    {
+      "id": "career_parental_leave_experience_credit",
+      "institute": "seniority_progression",
+      "variant": "parental_leave_experience_credit",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 82, declaration, signed PDF p. 209"
+      },
+      "discriminant": "parental_leave_experience_credit",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 82, declaration, signed PDF p. 209: \"sono utili per un massimo di 5 mesi\". Apply the five-month parental cap and the combined half-experience cap in the employer progression plan, then supply the effective Employment.level_code. Payroll prices the certified level; it does not determine practical experience under that plan."
+    },
+    {
+      "id": "career_professional_development",
+      "institute": "training",
+      "variant": "professional_development",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 104 c. 3, signed PDF p. 250"
+      },
+      "discriminant": "professional_development",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 104 c. 3, signed PDF p. 250: \"bilità di accesso a ruoli di maggior rilievo\". Development improves access to senior roles but does not award a grade or automatic progression date. Supply the actual effective grade change if one occurs."
+    },
+    {
+      "id": "collective_bargaining_collective_dismissal_scope",
+      "institute": "termination",
+      "variant": "collective_dismissal_scope",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 98, signed PDF p. 239"
+      },
+      "discriminant": "collective_dismissal_scope",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 98, signed PDF p. 239: \"Resta chiarita l'applicabilità della legge n. 223 del\". Extends the statutory collective-dismissal process to all four quadri levels. Determine the applicable procedure outside payroll; calculate individual notice under its own rules."
+    },
+    {
+      "id": "collective_bargaining_employment_tensions",
+      "institute": "guaranteed_employment",
+      "variant": "employment_tensions",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 23 c. 2, signed PDF p. 48"
+      },
+      "discriminant": "employment_tensions",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 23 c. 2, signed PDF p. 48: \"il contenimento del lavoro straordinario e delle assunzioni\". Overtime restraint and part-time are options to discuss before redundancies, not changes to an individual schedule or pay rate unless adopted separately."
+    },
+    {
+      "id": "collective_bargaining_group_restructuring",
+      "institute": "working_conditions",
+      "variant": "group_restructuring",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 24 c. 4, signed PDF p. 50"
+      },
+      "discriminant": "group_restructuring",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 24 c. 4, signed PDF p. 50: \"che non riguarda gli assetti\". The group procedure expressly excludes pay structures. Its deadline is for collective consultation, not individual notice; supply any actual reassignment separately."
+    },
+    {
+      "id": "collective_bargaining_prior_terms_precedence",
+      "institute": "protected_pay",
+      "variant": "prior_terms_precedence",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 33 cc. 1-3, signed PDF p. 67"
+      },
+      "discriminant": "prior_terms_precedence",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 33 cc. 1-3, signed PDF p. 67: \"condizioni più favorevoli stabilite da contratti individuali\". The employer must resolve which individual terms and unrevoked options survive before supplying them. This clause sets precedence without granting a uniform supplement."
+    },
+    {
+      "id": "collective_bargaining_restructuring_transfer",
+      "institute": "transfer",
+      "variant": "restructuring_transfer",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 20 c. 3, signed PDF p. 43"
+      },
+      "discriminant": "restructuring_transfer",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 20 c. 3, signed PDF p. 43: \"procedura di contrattazione prima dell'attuazione\". This sets the pre-implementation negotiation procedure, not individual notice or the monetary terms of a transfer. Obtain the resulting agreement before calculating any negotiated amounts."
+    },
+    {
+      "id": "collective_bargaining_second_level_effectiveness",
+      "institute": "second_level_pay",
+      "variant": "second_level_effectiveness",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 32 c. 1, signed PDF p. 66"
+      },
+      "discriminant": "second_level_effectiveness",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 32 c. 1, signed PDF p. 66: \"esplicano efficacia nei confronti di tutto il personale dipendente\". Determine majority and agreement effectiveness before supplying the company plan. This clause does not calculate the plan or replace the separate no-second-level guarantee."
+    },
+    {
+      "id": "collective_bargaining_working_time_consultation",
+      "institute": "working_time",
+      "variant": "working_time_consultation",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 26 cc. 1-2, signed PDF p. 53"
+      },
+      "discriminant": "working_time_consultation",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 26 cc. 1-2, signed PDF p. 53: \"comunica preventivamente agli organismi sindacali\". The advance communication is of the employer's schedule plan. Calculate shifts and multiperiod time under their substantive articles using actual schedules, not the consultation date."
+    },
+    {
       "id": "company_supplement_ex_performance",
       "institute": "company_supplement",
       "variant": "ex_performance",
@@ -692,7 +921,7 @@
       "calculation": "contract_expiry_allowance",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Arts. 7-8 pp. 18,20: '30% del tasso di inflazione previsto'; signed texts give no forecast or proof of procedural condition. Do not guess."
+      "remediation": "Art. 8 c. 1, signed PDF p. 20. ABI notice of 21 December 2026: \"prorogare la sospensione, fino al 31 gennaio 2027 dei termini fissati al 31 marzo 2026 dal CCNL\". No expiry to count from until then; look again when the suspension ends."
     },
     {
       "id": "disability_allowance_dependent_child",
@@ -809,7 +1038,7 @@
       "calculation": "equalisation_element",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 8 p. 20: '30% del tasso di inflazione previsto'; forecast and art. 7(5) condition are not supplied by signed texts. No amount inferred."
+      "remediation": "Art. 8 cc. 1-2, signed PDF p. 20: the same payment, not a second one. ABI notice of 21 December 2026: \"la piena applicazione dei trattamenti economici e normativi previsti dal contratto vigente\" until 31 January 2027."
     },
     {
       "id": "family_leave_violence_four_months",
@@ -922,6 +1151,21 @@
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplied_award_enters_the_period[art. 55 company incentive-120-bonus]"
       ],
       "remediation": "Art. 55(1-2): EUR 120 BonusEvent pays the company award; company determines eligibility."
+    },
+    {
+      "id": "insurance_third_party_liability",
+      "institute": "insurance",
+      "variant": "third_party_liability",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 48, signed PDF p. 122"
+      },
+      "discriminant": "third_party_liability",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 48, signed PDF p. 122: \"spese legali - conseguente allo svolgimento delle man-\". Manage insurance cover and related third-party legal costs outside wage calculation. This is separate from the employee legal-cost rights in the adjacent article."
     },
     {
       "id": "leave_annual_reduction",
@@ -1464,6 +1708,21 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_overtime_yearly_bank_text.py::test_final_fifty_hours_are_paid_and_cannot_be_banked"
       ],
       "remediation": "Art. 114(4-5), p. 269: hours 101-150 paid, not banked; 50 weekday hours at 3A1 earn EUR 836.41 at 25%."
+    },
+    {
+      "id": "overtime_next_month_payment",
+      "institute": "overtime",
+      "variant": "next_month_payment",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 114 c. 16, signed PDF p. 271"
+      },
+      "discriminant": "next_month_payment",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Art. 114 c. 16, signed PDF p. 271: \"nel mese successivo a quello di effettuazione della pre-\". Price payable overtime against work-month facts and carry only that payable amount to the next payroll. Preserve the earning date for contribution attribution and the actual payment date for withholding; test the year boundary and prevent duplicate accrual or payment."
     },
     {
       "id": "overtime_night_55",
@@ -2082,6 +2341,23 @@
       "remediation": "Art. 91(6): EUR 120 IndividualElement pays the assigned key role; assignment is employer-certified."
     },
     {
+      "id": "role_allowance_discretionary_career_pay",
+      "institute": "role_allowance",
+      "variant": "discretionary_career_pay",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 95 c. 2, signed PDF p. 229"
+      },
+      "discriminant": "discretionary_career_pay",
+      "rule": "ccnl/bancari-abi:role_allowance",
+      "calculation": "role_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_company_elements_text.py::test_a_quadro_receives_the_agreed_key_role_pay"
+      ],
+      "remediation": "Art. 95 c. 2, signed PDF p. 229: \"il superamento del trattamento tabellare fissato in\". Same caller-certified key-role amount as the existing Art. 91 row; the contractual text does not specify a national figure or automatic assignment."
+    },
+    {
       "id": "role_allowance_qd3_pre_2008_legacy",
       "institute": "role_allowance",
       "variant": "qd3_pre_2008_legacy",
@@ -2532,6 +2808,23 @@
       "remediation": "Employer states qualifying duty through event.service and one actual turn via shifts=1; the test does not check the schedule or companion time-bank credit."
     },
     {
+      "id": "shift_work_individual_flexibility_exclusion",
+      "institute": "shift_work",
+      "variant": "individual_flexibility_exclusion",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 116 c. 2, signed PDF p. 275"
+      },
+      "discriminant": "individual_flexibility_exclusion",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_annex_three_duties_text.py::test_approved_individual_flexibility_does_not_remove_overtime"
+      ],
+      "remediation": "Art. 116 c. 2, signed PDF p. 275: \"le relative indennità\". For a late finish solely due to approved individual flexibility, omit the corresponding scheduling allowance event. Report separately payable overtime with OvertimeEvent."
+    },
+    {
       "id": "shift_work_late_exit",
       "institute": "shift_work",
       "variant": "late_exit",
@@ -2547,6 +2840,40 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_annex_three_duties_text.py::test_the_daytime_duty_allowances[late-exit]"
       ],
       "remediation": "Employer states qualifying duty through event.service and one actual turn via shifts=1; the test does not check the schedule or companion time-bank credit."
+    },
+    {
+      "id": "shift_work_locally_negotiated_flexibility",
+      "institute": "shift_work",
+      "variant": "locally_negotiated_flexibility",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 28 c. 2, signed PDF p. 55"
+      },
+      "discriminant": "locally_negotiated_flexibility",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_annex_three_duties_text.py::test_local_flexibility_adopts_the_certified_national_amount"
+      ],
+      "remediation": "Art. 28 c. 2, signed PDF p. 55: \"con indennità già stabilite a livello\". The employer selects the national rate incorporated in the operative local agreement and certifies the eligible quantity and resulting ShiftWorkEvent.supplement_amount. No local entitlement or amount is inferred."
+    },
+    {
+      "id": "shift_work_shopping_centre_late_close",
+      "institute": "shift_work",
+      "variant": "shopping_centre_late_close",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 111 c. 9, signed PDF p. 263"
+      },
+      "discriminant": "shopping_centre_late_close",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_annex_three_duties_text.py::test_mall_branch_after_1915_uses_the_late_exit_band"
+      ],
+      "remediation": "Art. 111 c. 9, signed PDF p. 263: \"termini oltre le ore 18.15, compete l'indennità di cui\". Certify an eligible shopping-centre branch finish after 18:15 with ShiftWorkEvent.service=abi_late_exit, even after 19:15. Do not select abi_day_shift merely because of the finish time."
     },
     {
       "id": "sickness_apprentice",
@@ -2581,6 +2908,38 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_abi_comporto_text.py::test_dialysis_days_do_not_exhaust_the_sickness_pay"
       ],
       "remediation": "Only ten stated dialysis dates are exercised; the medical necessity and 48-month aggregate counting are caller facts."
+    },
+    {
+      "id": "sickness_old_age_pension_cutoff",
+      "institute": "sickness",
+      "variant": "old_age_pension_cutoff",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 66 c. 8, signed PDF p. 173"
+      },
+      "discriminant": "old_age_pension_cutoff",
+      "rule": "",
+      "calculation": "",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_abi_last_illness_text.py::test_the_sick_pay_ends_six_months_after_the_pension_age"
+      ],
+      "remediation": "Art. 66 c. 8, signed PDF p. 173: \"non può comunque scadere oltre il sesto\". The engine does not know the pension date: the firm declares the days after the sixth month as leave without pay."
+    },
+    {
+      "id": "sickness_old_age_pension_unpaid_leave",
+      "institute": "sickness",
+      "variant": "old_age_pension_unpaid_leave",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 66 c. 13, signed PDF p. 174"
+      },
+      "discriminant": "old_age_pension_unpaid_leave",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 66 c. 13, signed PDF p. 174: \"periodo di aspettativa non può durare oltre la data\". The leave is already without pay (art. 66(12)); this term ends the protection of the job, which the firm records as the end of the leave."
     },
     {
       "id": "sickness_oncology",
@@ -2634,6 +2993,21 @@
       "remediation": "Art. 66 c. 1: the first seniority band is tested; the bands above five years have to be read again."
     },
     {
+      "id": "sickness_serious_illness_recovery_time",
+      "institute": "sickness",
+      "variant": "serious_illness_recovery_time",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 66 c. 7, signed PDF p. 173"
+      },
+      "discriminant": "serious_illness_recovery_time",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 66 c. 7, signed PDF p. 173: \"oltre 1 mese dalla fruizione di ciascun permesso\". Pair authorised reductions and make-up hours within one month in attendance. Do not send an unpaid AbsenceEvent for the authorised reduction or an OvertimeEvent for ordinary hours recovered. OvertimeEvent.hours is already classified overtime, not clocked time."
+    },
+    {
       "id": "sickness_severe_disability",
       "institute": "sickness",
       "variant": "severe_disability",
@@ -2666,6 +3040,23 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_abi_last_illness_text.py::test_last_episode_keeps_the_statutory_minimum_after_rolling_comporto"
       ],
       "remediation": "Art. 66(3), p. 172: 30 full and 60 half-pay days at under 10 years pass; a real multi-episode ledger remains untested."
+    },
+    {
+      "id": "sickness_tuberculosis",
+      "institute": "sickness",
+      "variant": "tuberculosis",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 66 c. 4, signed PDF p. 172"
+      },
+      "discriminant": "tuberculosis",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_abi_comporto_text.py::test_certified_tuberculosis_uses_the_minimum_and_maximum"
+      ],
+      "remediation": "Art. 66 c. 4, signed PDF pp. 172-173: \"cura, in ambedue le circostanze per tbc\". Certify the sanatorium stay or need for care with SicknessEpisode.serious_illness_kind=tuberculosis_care. The serious-illness bands extend the ordinary period by 50 percent with a 12-month floor and 30-month cap."
     },
     {
       "id": "sickness_unpaid_extension",
@@ -3433,7 +3824,10 @@
       "rule": "ccnl/bancari-abi:time_bank",
       "calculation": "time_bank",
       "state": "implemented",
-      "scenarios": [],
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_bank_cashout_text.py::test_exit_or_elected_long_absence_settles_unspent_overtime[True-False]",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_bank_cashout_text.py::test_exit_or_elected_long_absence_settles_unspent_overtime[False-True]"
+      ],
       "remediation": "Art. 114(10), p. 270: unspent hours pay at the overtime rate on exit or certified elective prolonged absence."
     },
     {
@@ -3452,6 +3846,21 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_time_bank_choice_text.py::test_worker_election_replaces_supplementary_cash_with_two_hours_rest"
       ],
       "remediation": "Art. 38(16)(e), pp. 99-100: two supplementary hours elected for rest bank two hours and pay EUR 0 instead of EUR 26.76."
+    },
+    {
+      "id": "training_initial_induction",
+      "institute": "training",
+      "variant": "initial_induction",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 79 cc. 1-2, signed PDF p. 199"
+      },
+      "discriminant": "initial_induction",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 79 cc. 1-2, signed PDF p. 199: \"si svolge durante il normale orario di lavoro\". Schedule the two or four weeks within ordinary paid time. Employment.weekly_hours is the contractual schedule; do not add a TrainingHoursEvent, whose hours are training outside the shift."
     },
     {
       "id": "training_paid_hours",
@@ -3796,7 +4205,7 @@
       "calculation": "wage_bridge",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Arts. 7-8 pp. 18, 20: 'è condizionata l'applicazione del meccanismo'; no signed forecast or confirmation of conditions. No guessed bridge."
+      "remediation": "Art. 8 c. 1, signed PDF p. 20: \"dopo 3 mesi dalla data di scadenza del contratto\". The term is suspended until 31 January 2027 (ABI notice of 21 December 2026), so the three months have not started."
     },
     {
       "id": "wage_bridge_generational_25",
@@ -3814,6 +4223,21 @@
         "tests/knowledge/italian_payroll_engine/fund/test_abi_generational_bridge_text.py::test_approved_half_time_generational_bridge_enters_gross"
       ],
       "remediation": "BonusEvent.amount=342.79 at 3A1 half-time: employer verifies FOC approval, pension cutoff and 36-month maximum before sending the event."
+    },
+    {
+      "id": "wage_bridge_inflation_reconciliation",
+      "institute": "wage_bridge",
+      "variant": "inflation_reconciliation",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Appendix 11 art. 2, signed PDF p. 399"
+      },
+      "discriminant": "inflation_reconciliation",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Appendix 11 art. 2, signed PDF p. 399: \"L'eventuale recupero di detti significativi\". Nothing is due before the parties decide it, and no decision is published at 30 December 2026. The limitation inflation_reconciliation marks the runs from 1 January 2027; past 31 January 2027 it is open work again and the census takes a row for it."
     },
     {
       "id": "wage_deduction_cash_deficit",
@@ -3863,6 +4287,24 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_classification_text.py::test_a_stably_assigned_higher_level_pays_the_new_grade"
       ],
       "remediation": "Art. 99(7), p. 242: employer supplies assigned level_code or MonthSegment; test pays grade, not the 3h/day and 10-day threshold."
+    },
+    {
+      "id": "worker_category_part_time_duties_prevalence",
+      "institute": "worker_category",
+      "variant": "part_time_duties_prevalence",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 38 c. 11, signed PDF p. 97"
+      },
+      "discriminant": "part_time_duties_prevalence",
+      "rule": "",
+      "calculation": "",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_company_elements_text.py::test_a_part_timer_is_paid_at_the_prevailing_level[1e2A-1239.73]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_company_elements_text.py::test_a_part_timer_is_paid_at_the_prevailing_level[3A1-1371.17]"
+      ],
+      "remediation": "Art. 38 c. 11, signed PDF p. 97: \"superiore alla metà dell'orario mensile\". The firm counts the hours of the month in each duty and states the level that prevails, as for full-time staff under art. 99(7); the engine pays that level and does not check the count."
     },
     {
       "id": "worker_category_quadri_branch_staffing",
@@ -3921,6 +4363,36 @@
       "remediation": "Art. 101(4), p. 246: employer supplies level_code=3A1 for cashier; test does not infer job profile from an unverified role."
     },
     {
+      "id": "working_time_agile_schedule",
+      "institute": "working_time",
+      "variant": "agile_schedule",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 40, Modalità di svolgimento, signed PDF p. 109"
+      },
+      "discriminant": "agile_schedule",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 40, Modalità di svolgimento, signed PDF p. 109: \"proprio orario di lavoro\". Contactability is within working hours. The cap of ten remote days, subject to local agreement, governs where work is performed and is not a leave quota or additional paid availability."
+    },
+    {
+      "id": "working_time_branch_service_schedule",
+      "institute": "working_time",
+      "variant": "branch_service_schedule",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 111 cc. 4-8, 10-13, signed PDF p. 263"
+      },
+      "discriminant": "branch_service_schedule",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 111 cc. 4-8, 10-13, signed PDF p. 263: \"Il lavoro domenicale e l'apertura degli sportelli\". Counter permits, staffing limits and Saturday or Sunday scheduling restrictions concern roster compliance, not a standalone wage or leave entitlement. Keep the separately counted late-close and tourist pay rules."
+    },
+    {
       "id": "working_time_complementary_post_2012",
       "institute": "working_time",
       "variant": "complementary_post_2012",
@@ -3936,6 +4408,51 @@
         "tests/knowledge/italian_payroll_engine/leave/test_abi_complementary_weekly_text.py::test_weekly_credit"
       ],
       "remediation": "Art. 3 c. 2, pp. 11-12: employer-certified reassigned complementary staff earn 2.5 ROL hours per week worked, in addition to the ordinary 7.4 annual hours; four weeks add 10 hours (EUR 133.82 at 3A1)."
+    },
+    {
+      "id": "working_time_disconnection",
+      "institute": "working_time",
+      "variant": "disconnection",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 45 c. 2, signed PDF p. 117"
+      },
+      "discriminant": "disconnection",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 45 c. 2, signed PDF p. 117: \"fuori dell'orario di lavoro e nei casi di legittimi titoli\". The right not to connect protects existing rest and leave. It grants no additional leave hours, pay or notice; record actual work if separately required."
+    },
+    {
+      "id": "working_time_hardship_schedule",
+      "institute": "working_time",
+      "variant": "hardship_schedule",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 73, signed PDF p. 187"
+      },
+      "discriminant": "hardship_schedule",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 73, signed PDF p. 187: \"non modificare il suo precedente orario di lavoro\". A qualifying request is considered against the operating requirements and the employee's suitability; the article exempts schedule quotas, not pay or leave. Record the approved schedule before applying any shift allowance."
+    },
+    {
+      "id": "working_time_meal_interval",
+      "institute": "working_time",
+      "variant": "meal_interval",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 112 cc. 1-3, signed PDF p. 266"
+      },
+      "discriminant": "meal_interval",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 112 cc. 1-3, signed PDF p. 266: \"ha diritto ad un intervallo di 1 ora perla colazione\". Apply the semi-holiday exception and approved local meal interval before submitting payroll. OvertimeEvent.hours is certified overtime, not gross elapsed time; do not deduct a second interval from ordinary pay or from net overtime."
     },
     {
       "id": "working_time_multiperiod",
@@ -3970,6 +4487,53 @@
       "remediation": "Art. 37(2)(a), p. 94: \"la durata della prestazione lavorativa non può eccedere le 5 ore nella giornata.\" Scheduling cap only; no extra pay."
     },
     {
+      "id": "working_time_screen_operator_breaks",
+      "institute": "working_time",
+      "variant": "screen_operator_breaks",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 74 cc. 1-2, signed PDF p. 188"
+      },
+      "discriminant": "screen_operator_breaks",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 74 cc. 1-2, signed PDF p. 188: \"pausa di un quarto d'ora\". Apply the quarter-hour or the alternative shift breaks in the roster and keep the paid breaks in normal pay. Employment.weekly_hours describes contracted hours and OvertimeEvent.hours describes overtime; neither is a clock span from which to deduct breaks."
+    },
+    {
+      "id": "working_time_semiholiday_calendar",
+      "institute": "working_time",
+      "variant": "semiholiday_calendar",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 59 cc. 2-3, signed PDF p. 152"
+      },
+      "discriminant": "semiholiday_calendar",
+      "rule": "",
+      "calculation": "",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_guard_rest_semiholiday_text.py::test_guard_extra_semiholiday_hours_are_paid_at_thirty_percent"
+      ],
+      "remediation": "Art. 59 cc. 2-3, signed PDF p. 152: \"Sono considerati giorni semifestivi: la vigilia di\". A half holiday changes pay only through the extra hours of art. 115(6), and the firm declares them with their own category. The engine does not look for the eve or the patron day by itself."
+    },
+    {
+      "id": "working_time_semiholiday_cap",
+      "institute": "working_time",
+      "variant": "semiholiday_cap",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 115 cc. 6-7, signed PDF p. 273"
+      },
+      "discriminant": "semiholiday_cap",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 115 cc. 6-7, signed PDF p. 273: \"la prestazione di lavoro non può superare\". The five hours of work and four and a half of counter are limits of the shift. The month is paid whole for a shorter half holiday; hours beyond the limit are paid under art. 115(6), a separate row."
+    },
+    {
       "id": "working_time_special_36h",
       "institute": "working_time",
       "variant": "special_36h",
@@ -4002,6 +4566,36 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_tables_and_hours_text.py::test_a_standard_week_since_july_2024_uses_a_seven_point_four_hour_day"
       ],
       "remediation": "Art. 108 c. 3: 37 hours from July 2024; check the week of the renewal."
+    },
+    {
+      "id": "working_time_switchboard_operator_breaks",
+      "institute": "working_time",
+      "variant": "switchboard_operator_breaks",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 75 cc. 1-3, signed PDF p. 189"
+      },
+      "discriminant": "switchboard_operator_breaks",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 75 cc. 1-3, signed PDF p. 189: \"mezz'ora nella giornata, divisibile anche in due periodi\". Arrange service cover, relief and offsets for existing concessions in the roster. Keep the paid half-hour in normal pay; Employment.weekly_hours is the contractual schedule and OvertimeEvent.hours is already classified overtime."
+    },
+    {
+      "id": "working_time_telework_schedule",
+      "institute": "working_time",
+      "variant": "telework_schedule",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 39 cc. 8-9, signed PDF p. 104"
+      },
+      "discriminant": "telework_schedule",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 39 cc. 8-9, signed PDF p. 104: \"nelle fasce orarie giornaliere prestabilite\". Telework availability is agreed within the declared schedule, not a separate paid standby entitlement. Supply the agreed schedule as the working-time fact."
     },
     {
       "id": "workplace_injury_inail_offset",

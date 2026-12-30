@@ -10,7 +10,7 @@
 | **Lavoratori** | 291.295 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 233 su 233 |
+| **Clausole con risposta** | 270 su 271 |
 
 [← Scheda del contratto](../bancari-abi.md)
 
@@ -37,7 +37,7 @@ Dal registro delle capacità del motore. Le funzioni che dipendono da un evento 
 | **Calcolo di base** | ⚠️ |
 | **Limiti di questo contratto** | base_salary, sunday_holiday |
 
-Semplificazioni documentate: 1. Funzioni mancanti: 2. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
+Semplificazioni documentate: 2. Funzioni mancanti: 2. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
 
 ## Affidabilità
 
@@ -1395,6 +1395,13 @@ Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli 
 
     **Come si risolve:** Resolved as a duplicate of bancari-abi/inps_sector_rates_unsourced (review of 2026-10-30), itself closed on 2026-12-06 by maintainer decision: both say the credito employer rate is not confirmed by a 2026 INPS source. contribution/2026/credito.json now takes 26.76 from the INPS 2012 table and keeps the Fondo di solidarietà out of the totals, in parameters.solidarity_fund.
 
+!!! warning "bancari-abi/inflation_reconciliation · base_salary · effetto sugli importi: unknown · awaiting_publication"
+    Signed coordinated CCNL, Appendix 11 art. 2, PDF p. 399: 'L'eventuale recupero di detti significativi' is contingent on the parties assessing the gap. No amount is established by the text and no automatic index uplift is applied.
+
+    **Quando:** si applica `base_salary`; dal 2027-01-01.
+
+    **Come si risolve:** Read the parties’ decision, then model any agreed amounts and the operative date, including arrears if due. Do not infer the decision from an index.
+
 ### Di tutto il motore
 
 I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a-result.md#model-limitations).
@@ -1403,6 +1410,9 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 
 | Documento | Tipo | Data | Collegamento |
 |---|---|---|---|
+| Signed coordinated CCNL of 14 July 2025, CNEL 221747 | cnel | 2025-07-14 | [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) |
+| Signed renewal of 23 November 2023, CNEL 173022 | cnel | 2023-11-23 | [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/173022) |
+| ABI notice of 21 December 2026 on the suspension of the terms | altro | 2026-12-21 | [↗](https://www.abi.it/rinnovo-del-contratto-nazionale-del-credito-prosegue-il-confronto-tra-abi-e-organizzazioni-sindacali/) |
 | https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/ | altro | 2023-11-23 | [↗](https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/) |
 | https://www.ccnlbancari.it/ | tabella_retributiva | — | [↗](https://www.ccnlbancari.it/) |
 
@@ -1415,7 +1425,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     Importo ex ristrutturazione tabellare (artt. 93, 102; Allegato 2 p. 165): owed for each scatto matured, 14.30 (QD3, QD4), 7.99 (QD1, QD2, 3a Area), 5.59 (Area Unificata) a month on 13 payments, in the TFR base (art. 90), frozen with the scatti from 1 January 2013 to 31 July 2014 (art. 103): it is part of the amount of each scatto (parameters.seniority_increments). Art. 68 c. 7 (PDF p. 104) leaves it out in the case of that article ('con l'esclusione pertanto dell'importo ex ristrutturazione tabellare'). The staff in service on 19 December 1994 keep up to 12 scatti (art. 103 c. 2) and the former 1a and 2a areas keep the 'Integrazione stipendio ex ccnl 2019' (art. 100): see the limitations on the scatti.
     
-    WARNING, DECLARED READING: Signed coordinated arts. 7(5) and 8(1-2), PDF pp. 18, 20, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'Al rispetto dei tempi e delle procedure definite è condizionata l'applicazione del meccanismo di cui all'art. 8 che segue'; 'dopo 3 mesi dalla data di scadenza del contratto verrà corrisposto ... un apposito elemento della retribuzione pari al 30% del tasso di inflazione previsto applicato alla voce stipendio'. Transformation: expiry is 31 March 2026; if the art. 7 condition is met, the earliest payable month is July 2026, ending on renewal's effective date. The signed texts supply neither the projected inflation rate nor confirmation of art. 7 compliance. No euro amount is determinable from the supplied texts (at 3A1, each 1% of forecast rate would mean 2742.34 x 0.30 x 0.01 = EUR 8.23 a month). Do not assume a zero statutory entitlement: the conditional bridge remains a manual payroll input until a verified forecast and eligibility are supplied.
+    WARNING, DECLARED READING: Signed coordinated arts. 7(5) and 8(1-2), PDF pp. 18, 20, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'Al rispetto dei tempi e delle procedure definite è condizionata l'applicazione del meccanismo di cui all'art. 8 che segue'; 'dopo 3 mesi dalla data di scadenza del contratto verrà corrisposto ... un apposito elemento della retribuzione pari al 30% del tasso di inflazione previsto applicato alla voce stipendio'. The term of 31 March 2026 is suspended. Notice of ABI, 21 December 2026, https://www.abi.it/rinnovo-del-contratto-nazionale-del-credito-prosegue-il-confronto-tra-abi-e-organizzazioni-sindacali/: 'prorogare la sospensione, fino al 31 gennaio 2027 dei termini fissati al 31 marzo 2026 dal CCNL' and, until that date, 'la piena applicazione dei trattamenti economici e normativi previsti dal contratto vigente'. Until 31 January 2027 the last tables stay in force and the three months of art. 8 do not run, so no allowance is due. The signed text of the suspension is not public: the notice of ABI, a signatory, is the source. If the terms end without a renewal, the allowance needs the forecast of inflation (at 3A1 each percentage point is 2742.34 x 0.30 x 0.01 = EUR 8.23 a month) and stays a manual input.
     
     WARNING, preserved legacy claims are not zero: signed coordinated art. 87(6) p. 216, art. 90(5) pp. 219-220 and art. 94 transitory rule p. 228, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'continueranno a trovare applicazione, limitatamente alle lavoratrici/lavoratori in servizio alla data del 1° novembre 1999, i corrispondenti trattamenti previsti dagli artt. 132 e 89'; 'continua ad applicarsi, in luogo del presente articolo, l'art. 45 del predetto ccnl'; 'Per i passaggi dal 2° al 3° livello ... avvenuti fino al 31 dicembre 2007, resta in vigore la previsione relativa all’assegno ex intesa 11 luglio 1999'. Transformation: these cohorts' old notice, TFR basis and vested promotion amount must be stated and settled by the employer under the predecessor agreement; the signed current text does not print their amounts or the old TFR component list. The ordinary 2026 notice/TFR calculation is not a substitute for this legacy settlement.
     
