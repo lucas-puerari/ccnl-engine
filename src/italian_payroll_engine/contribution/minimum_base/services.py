@@ -164,6 +164,7 @@ def _position(ctx: RunContext, totals: _EventTotals) -> MonthPosition:
         end_pay=totals.end_inps_base,
         hourly=hourly is not None and counted is None,
         counted_hours=counted,
+        supplementary_hours=totals.paid_supplementary_hours,
         by_days=hourly is not None and hourly.by_piece,
         presence_days=request.presence_days,
         apprentice=isinstance(request.contract_type, Apprentice),

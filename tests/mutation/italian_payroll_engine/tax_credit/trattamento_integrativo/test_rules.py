@@ -193,6 +193,35 @@ def test_two_slots_left_share_the_credit_still_due() -> None:
 
 
 @pytest.mark.parametrize(
+    ("adjustment", "remaining", "paid", "amount"),
+    [
+        (False, 4, "342.21", "50.00"),  # 200 due over the four slots left.
+        (True, 4, "342.21", "0"),  # Left to the four regular runs.
+        (True, 2, "342.21", "0"),
+        (True, 1, "342.21", "200.00"),  # The conguaglio settles the balance.
+        (True, 4, "582.21", "-40.00"),  # An excess comes back at once.
+    ],
+)
+def test_an_adjustment_takes_no_share_while_regular_runs_are_left(
+    *, adjustment: bool, remaining: int, paid: str, amount: str
+) -> None:
+    """Of an annual credit of 542.21, a run that has no slot pays no share."""
+    period, _, plan, decisions = resolve_trattamento(
+        _INCOME,
+        _annual(_D(2500), _D(0)),
+        _RULES,
+        _D(paid),
+        remaining,
+        run=InstallmentRun(adjustment=adjustment),
+    )
+
+    assert period == _D(amount)
+    assert plan is None
+    assert decisions[0].amount == _D("542.21")
+    assert decisions[0].inputs["period_amount"] == _D(amount)
+
+
+@pytest.mark.parametrize(
     ("paid", "period", "plan"),
     [(_D("60.00"), _D("-60.00"), False), (_D("240.00"), _D("-30.00"), True)],
 )

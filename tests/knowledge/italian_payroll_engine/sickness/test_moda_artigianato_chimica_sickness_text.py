@@ -129,8 +129,8 @@ def test_ceramica_stops_at_the_150th_day() -> None:
 @pytest.mark.parametrize(
     ("hired", "top_ups"),
     [
-        (date(2025, 1, 1), ["810.87", "124.75", "0.00"]),
-        (date(2010, 1, 1), ["1533.90", "830.87", "95.87"]),
+        (date(2025, 1, 1), ["873.24", "124.75", "0.00"]),
+        (date(2010, 1, 1), ["1661.73", "830.87", "95.87"]),
     ],
     ids=["one-year", "sixteen-years"],
 )
@@ -139,7 +139,8 @@ def test_the_impiegati_of_ceramica_have_the_pay_of_the_law(
 ) -> None:
     """From 5 January the 30th day is 3 February, the 90th 4 April.
 
-    One year: February two days whole, 124.75, and 22 at half, 686.12; April four
+    One year: February two days whole, 124.75, and the rest of the month at
+    half, (1,621.73 - 124.75) / 2 = 748.49; April four
     at half.  Sixteen years, five steps, 1,661.73: two months whole to 5 March,
     then half, the whole of April and
     three days to 3 July, 95.87.  No waiting day is unpaid.

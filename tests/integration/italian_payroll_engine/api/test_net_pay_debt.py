@@ -160,12 +160,12 @@ def test_adjustment_paid_after_employment_end_reports_residual_debt() -> None:
             opening_state=final.closing_state,
         )
     )
-    assert (result.period_net, result.net_pay_debt) == (_D(0), _D("1953.33"))
-    assert _debt_lines(result) == [(AccountKind.NET_PAY_SHORTFALL, _D("1953.33"))]
+    assert (result.period_net, result.net_pay_debt) == (_D(0), _D("1951.33"))
+    assert _debt_lines(result) == [(AccountKind.NET_PAY_SHORTFALL, _D("1951.33"))]
     assert result.closing_state.cash.obligations.net_pay_debt == 0
     (issue,) = (i for i in result.issues if i.code.startswith("net_pay_debt_"))
     assert issue.code == "net_pay_debt_residual"
-    assert "1953.33" in issue.message
+    assert "1951.33" in issue.message
 
 
 def test_opening_amount_and_serialized_state_recover_without_duplication() -> None:

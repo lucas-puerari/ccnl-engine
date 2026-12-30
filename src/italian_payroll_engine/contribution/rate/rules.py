@@ -21,6 +21,7 @@ from italian_payroll_engine.decision.models import (
 )
 from italian_payroll_engine.employment.apprentice.inputs import ApprenticeshipProgramme
 from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
     from decimal import Decimal
@@ -163,18 +164,38 @@ def resolve_rates(
     )
 
 
-def with_employer_facts(
-    rates: InpsRates, employer: EmployerProfile, headcount: int
-) -> InpsRates:
-    """Return ``rates`` with the cuts and charges the employer's facts select.
+def with_employer_facts(rules: YearRules, employer: EmployerProfile) -> YearRules:
+    """Return ``rules`` with the cuts and charges the employer's facts select.
 
-    The FIS cut of the smallest employers, the CUAF exemption, the
-    agricultural zone cut and the CIGS of a craft firm of an indotto.
+    INPS circ. 5/2025 par. 2.1 includes apprentices in ordinary FIS, which
+    eligible employers pay at 0.30% rather than 0.50%. On EUR 1,570 the
+    reduced shares are 3.14 and 1.57 instead of 5.23 and 2.62; IVS is unchanged.
+    CUAF, agricultural zone and CIGS of an indotto use the ordinary rates.
 
     Returns:
-        The rates of the employer, flagged where a fact is unknown.
+        The adjusted rules, flagged where a fact is unknown, or ``rules``
+        itself for the domestic model without standard INPS rates.
     """
-    rates = with_fis_reduction(rates, employer.fis_reduction, headcount)
+    inps = rules.inps
+    if inps is None:
+        return rules
+    headcount = employer.headcount.value
+    rates = with_fis_reduction(inps, employer.fis_reduction, headcount)
+    apprentice = rules.apprentice
+    if rates is not inps and employer.fis_reduction is True and apprentice is not None:
+        cut = present(inps.fis_reduction)
+        apprentice = apprentice.model_copy(
+            update={
+                "employee_rate": apprentice.employee_rate - cut.employee_rate,
+                "employer_rate_months_0_11": apprentice.employer_rate_months_0_11
+                - cut.employer_rate,
+                "employer_rate_months_12_23": apprentice.employer_rate_months_12_23
+                - cut.employer_rate,
+                "employer_rate_after": apprentice.employer_rate_after
+                - cut.employer_rate,
+            }
+        )
     rates = with_cuaf_exemption(rates, employer.cuaf_exemption)
     rates = with_zone_reduction(rates, employer.agricultural_zone)
-    return with_cigs_indotto(rates, employer.cigs_indotto, headcount)
+    rates = with_cigs_indotto(rates, employer.cigs_indotto, headcount)
+    return rules.model_copy(update={"inps": rates, "apprentice": apprentice})

@@ -46,6 +46,7 @@ from italian_payroll_engine.absence.part_time.hours.rules import (
 )
 from italian_payroll_engine.absence.policies import resolve_absence
 from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
@@ -155,7 +156,7 @@ def last_suspension(
 
     Returns:
         The event index, or ``None`` for no suspension or an unchanged month
-        with one suspension that was not already a closing unpaid leave.
+        with one suspension other than sickness or a closing unpaid leave.
     """
     leaves = [
         (deduction_order(e) or 0, min(held), i)
@@ -168,7 +169,7 @@ def last_suspension(
     if (
         not stretches
         and len(leaves) == 1
-        and not isinstance(events[last], UNPAID_LEAVES)
+        and not isinstance(events[last], (SicknessEpisode, *UNPAID_LEAVES))
     ):
         return None
     return last
