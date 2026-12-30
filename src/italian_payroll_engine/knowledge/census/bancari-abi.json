@@ -3505,7 +3505,7 @@
         "tests/knowledge/italian_payroll_engine/termination/test_abi_disability_notice_text.py::test_incapacity_notice_by_area_service_and_company_pension[3A1-8-partial-3]",
         "tests/knowledge/italian_payroll_engine/termination/test_abi_disability_notice_text.py::test_incapacity_without_company_pension_owes_two_months"
       ],
-      "remediation": "Annex 6(1): service years count completed years; company pension maximum/partial status must be certified; revisit fractional years."
+      "remediation": "Annex 6(1): service years count completed years; company pension maximum/partial status must be certified; revisit fractional years. Art. 86(1)(a) also covers expiry of job protection and any applicable leave. For the unified area with maximum improved pension, retain 45 calendar days of notice and 1.5 monthly pays in lieu."
     },
     {
       "id": "termination_notice_employer_pension",
@@ -3523,7 +3523,7 @@
         "tests/knowledge/italian_payroll_engine/termination/test_abi_pension_notice_text.py::test_retirement_notice_depends_on_area_tenure_and_improved_pension[QD3-12-False-6]",
         "tests/knowledge/italian_payroll_engine/termination/test_abi_pension_notice_text.py::test_retirement_without_improved_pension_pays_four_months"
       ],
-      "remediation": "Annex 6(2): retirement eligibility and improved company pension are certified by employer; revisit the 5/10-year boundaries on renewal."
+      "remediation": "Annex 6(2): retirement eligibility and improved company pension are certified by employer; revisit the 5/10-year boundaries on renewal. With improved company pension the unified-area band gives 45 calendar days of notice and 1.5 monthly pays in lieu."
     },
     {
       "id": "termination_notice_esodo_difference",

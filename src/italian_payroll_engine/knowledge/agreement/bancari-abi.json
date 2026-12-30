@@ -18877,7 +18877,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "174160411f91d90486226a91b4b4349ca9982e8359a63e9ae7d4c608772546f5",
+    "source_hash": "9a89616926a0b9fa5b7f7430e4a090d0d8bcf9503e62d8a53b76f54b5837f18d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -21371,11 +21371,12 @@
           "grounds": [
             "incapacity"
           ],
-          "months": 1,
+          "months": 0,
           "indemnity_months": "1.5",
           "roles": [
             "maximum_improved_company_pension"
-          ]
+          ],
+          "days": 45
         },
         {
           "levels": [
@@ -23414,11 +23415,12 @@
           "grounds": [
             "retirement"
           ],
-          "months": 1,
+          "months": 0,
           "indemnity_months": "1.5",
           "roles": [
             "improved_company_pension"
-          ]
+          ],
+          "days": 45
         },
         {
           "levels": [
@@ -24094,7 +24096,7 @@
           "section": "Art. 87 cc. 4-5; annex 6 points 1-4",
           "quote": "In caso di risoluzione del rapporto di lavoro per morte della lavoratrice/lavoratore (art. 86, lett. g), oltre al trattamento economico fino al termine del mese in corso, l'indennità di mancato preavviso compete agli aventi causa nelle misure riportate nel medesimo allegato n. 6.\n4. In caso di risoluzione del rapporto di lavoro ai sensi della lett. g) dell'art. 86, l'indennità di mancato preavviso compete nelle seguenti misure: [quadri direttivi] 5 mesi; [3a area professionale] 3 mesi; [area unificata] 2 mesi e 1/2.\n2. In caso di risoluzione del rapporto di lavoro ai sensi della lett. b) dell'art. 86, il preavviso - o in difetto la corrispondente indennità - compete nelle seguenti misure: [quadri direttivi] 4 mesi; [3a area] 2 mesi; [area unificata] 45 giorni [con trattamento di previdenza migliorativo].\n1. In caso di risoluzione del rapporto di lavoro ai sensi della lett. a) dell'art. 86, l'indennità di mancato preavviso compete nelle seguenti misure: [quadri direttivi] 4 mesi; trattamento sub c) ridotto del 25%; 5 mensilità con anzianità non superiore a 6 anni ed un ulteriore 1/2 mese per ogni successivo anno di anzianità, con un massimo di altri 5 mesi. [3a area] 2 mesi; trattamento sub c) ridotto del 25%; 1/2 mensilità per ogni anno, con il minimo di 2 e con il massimo di 8 mensilità. [area unificata] 45 giorni; trattamento sub c) ridotto del 25%; 1/3 di mensilità per ogni anno, con il minimo di 1 e 1/2 e con il massimo di 6."
         },
-        "transformation": "For employer dismissal on justified grounds, apply annex 6 point 3 by area and service: quadro 5/6/7/8 months, third area 3/4/5/6 months, unified area 2 months/2 months and 8 days/3/4 months. Calendar months, not thirty-day periods. Other causes are separate. Ordinary written resignation requires one calendar month of notice. If the employer releases the worker earlier, pay the whole compensation until its expiry (art. 88 cc. 1-2); this does not change just-cause resignation. When the employer ends resignation notice early, pay the full remuneration of the remaining period. At death, annex 6 point 4 grants survivors the stated area-specific notice in addition to pay through month-end. The employer states improved_company_pension only if the company pension exceeds compulsory social insurance; otherwise use the longer service-dependent column (QD 5 to 10, area 3 2 to 4, unified 1 to 3 monthly pays). For QD after six years each completed extra year adds half a month. For employer-certified retirement under art. 86(b), annex 6 point 2 selects the improved-company-pension column: four, two, or one and a half monthly pays; without it, select the three tenure bands (QD four/five/six, third area two/three/four, unified one/two/three). This is not the justified-reason dismissal table. Annex 6 point 1: dismissal for certified incapacity is not the retirement or justified-reason band. Without enhanced pension pay the tenure-derived monthly amount, with enhanced maximum pay 4/2/1.5, with enhanced partial pay 75% of the no-enhancement amount. One-third of a month is retained as a repeating decimal until final cent rounding; count completed service years only. The agreement specifies payments per year of service; the current band steps at each completed year and should be rechecked for fractional service years.",
+        "transformation": "For employer dismissal on justified grounds, apply annex 6 point 3 by area and service: quadro 5/6/7/8 months, third area 3/4/5/6 months, unified area 2 months/2 months and 8 days/3/4 months. Calendar months, not thirty-day periods. Other causes are separate. Ordinary written resignation requires one calendar month of notice. If the employer releases the worker earlier, pay the whole compensation until its expiry (art. 88 cc. 1-2); this does not change just-cause resignation. When the employer ends resignation notice early, pay the full remuneration of the remaining period. At death, annex 6 point 4 grants survivors the stated area-specific notice in addition to pay through month-end. The employer states improved_company_pension only if the company pension exceeds compulsory social insurance; otherwise use the longer service-dependent column (QD 5 to 10, area 3 2 to 4, unified 1 to 3 monthly pays). For QD after six years each completed extra year adds half a month. For employer-certified retirement under art. 86(b), annex 6 point 2 selects the improved-company-pension column: four, two, or one and a half monthly pays; without it, select the three tenure bands (QD four/five/six, third area two/three/four, unified one/two/three). This is not the justified-reason dismissal table. Annex 6 point 1: dismissal for certified incapacity is not the retirement or justified-reason band. Without enhanced pension pay the tenure-derived monthly amount, with enhanced maximum pay 4/2/1.5, with enhanced partial pay 75% of the no-enhancement amount. One-third of a month is retained as a repeating decimal until final cent rounding; count completed service years only. The agreement specifies payments per year of service; the current band steps at each completed year and should be rechecked for fractional service years. Retain the unified-area 45 calendar days in annex 6(1)(a) and (2)(a), with 45/30 monthly pays in lieu. The quarter fraction in annex 6(3) is legible in the parallel typeset annex, printed p. 170.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",

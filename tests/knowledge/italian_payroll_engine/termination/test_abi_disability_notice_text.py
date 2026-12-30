@@ -65,6 +65,31 @@ def test_incapacity_notice_by_area_service_and_company_pension(
     assert paid_months == Decimal(months)
 
 
+@pytest.mark.parametrize(
+    ("ground", "role"),
+    [
+        (DismissalGround.INCAPACITY, "maximum_improved_company_pension"),
+        (DismissalGround.RETIREMENT, "improved_company_pension"),
+    ],
+)
+def test_unified_area_pension_column_uses_45_calendar_days(
+    ground: DismissalGround, role: str
+) -> None:
+    """The worked notice is 45 days, while substitution pays 45/30 months."""
+    work = load_ccnl("bancari-abi").work_rules
+    assert work is not None and work.notice is not None
+    band = work.notice.band(
+        "1e2A",
+        TerminationCause.DISMISSAL,
+        96,
+        WorkerCategory.IMPIEGATO,
+        ground=ground,
+        roles=frozenset({role}),
+    )
+    assert band is not None
+    assert (band.months, band.days, band.indemnity_months) == (0, 45, Decimal("1.5"))
+
+
 def test_incapacity_without_company_pension_owes_two_months() -> None:
     """3A1 after two years: minimum two months, 2 x 2742.34 x 13/12 = EUR 5941.74."""
     result = terminate(
