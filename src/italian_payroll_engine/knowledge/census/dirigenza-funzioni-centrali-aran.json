@@ -1308,6 +1308,21 @@
       "remediation": "Non-shift weekly rest worked: extra 50% hourly + compensatory rest for non-complex healthcare managers, test."
     },
     {
+      "id": "sunday_holiday_statutory_quota",
+      "institute": "sunday_holiday",
+      "variant": "statutory_quota",
+      "source": {
+        "document_id": "l-266-2005-art1-c224",
+        "section": "Art. 1 c. 224"
+      },
+      "discriminant": "statutory_quota",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "No extra daily quota under L. 260/1949 art. 5 c. 3. Contractual entitlements for holiday work or compensatory rest are separate."
+    },
+    {
       "id": "termination_notice_medical_unfitness",
       "institute": "termination_notice",
       "variant": "medical_unfitness",

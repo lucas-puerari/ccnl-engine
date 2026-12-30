@@ -2586,6 +2586,21 @@
       "remediation": "Art. 80 c. 3 p. 94 (2024): \"indennità di lavoro notturno e/o festivo\" uses Table E1.8, paid by authorised shifts, not ordinary school work."
     },
     {
+      "id": "sunday_holiday_statutory_quota",
+      "institute": "sunday_holiday",
+      "variant": "statutory_quota",
+      "source": {
+        "document_id": "l-266-2005-art1-c224",
+        "section": "Art. 1 c. 224"
+      },
+      "discriminant": "statutory_quota",
+      "rule": "ccnl/istruzione-ricerca-aran:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "No extra daily quota under L. 260/1949 art. 5 c. 3. Contractual entitlements for holiday work or compensatory rest are separate."
+    },
+    {
       "id": "suspension_allowance_criminal_case",
       "institute": "suspension_allowance",
       "variant": "criminal_case",

@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 27 ottobre 2025 |
 | **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 115 su 132 |
+| **Clausole con risposta** | 116 su 133 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -88,9 +88,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 47(8), PDF p. 70; art. 106(4)(5), PDF p. 150 | calcolata |
     | Straordinario | Art. 48 cc. 1-3 | calcolata |
 
-??? note "Domeniche e festività: 2 clausole, 1 calcolata"
+??? note "Domeniche e festività: 3 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Domeniche e festività | Art. 1 c. 224 | non cambia la busta paga |
     | Domeniche e festività | Art. 45 c. 1 | non cambia la busta paga |
     | Domeniche e festività | Art. 67 c. 4 | calcolata |
 

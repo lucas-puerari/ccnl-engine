@@ -1606,6 +1606,21 @@
       "remediation": "Art. 17 c. 9, pp. 66-67: \"primi 9 mesi\", then 90% for three and 50% for six; rolling three-year boundaries pay at those rates."
     },
     {
+      "id": "sunday_holiday_statutory_quota",
+      "institute": "sunday_holiday",
+      "variant": "statutory_quota",
+      "source": {
+        "document_id": "l-266-2005-art1-c224",
+        "section": "Art. 1 c. 224"
+      },
+      "discriminant": "statutory_quota",
+      "rule": "ccnl/enti-ricerca-aran:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "No extra daily quota under L. 260/1949 art. 5 c. 3. Contractual entitlements for holiday work or compensatory rest are separate."
+    },
+    {
       "id": "termination_notice_accrued_increases",
       "institute": "termination_notice",
       "variant": "accrued_increases",

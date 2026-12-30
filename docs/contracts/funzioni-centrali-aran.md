@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 6 agosto 2026 |
 | **Scadenza** | 31 dicembre 2027 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 14 su 166 |
+| **Clausole con risposta** | 15 su 167 |
 | **Ultimo controllo** | 25 dicembre 2026 |
 
 ## Minimo per livello
@@ -101,9 +101,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 25(5)(c) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata, lettura da confermare |
     | Straordinario | Art. 25(5), PDF p. 31; art. 29(1), PDF p. 35 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
 
-??? note "Domeniche e festività: 2 clausole, 2 calcolate"
+??? note "Domeniche e festività: 3 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Domeniche e festività | Art. 1 c. 224 | non cambia la busta paga |
     | Domeniche e festività | Art. 29(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata, lettura da confermare |
     | Riposo settimanale | Art. 21(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata, lettura da confermare |
 

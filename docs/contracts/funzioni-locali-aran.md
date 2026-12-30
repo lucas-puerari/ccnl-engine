@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 23 febbraio 2026 |
 | **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 12 su 169 |
+| **Clausole con risposta** | 13 su 170 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -103,9 +103,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 55(6) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
     | Straordinario | Art. 55(7) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
 
-??? note "Domeniche e festività: 3 clausole, 2 calcolate"
+??? note "Domeniche e festività: 4 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Domeniche e festività | Art. 1 c. 224 | non cambia la busta paga |
     | Domeniche e festività | Art. 25(5)(d) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
     | Domeniche e festività | Art. 26(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata, lettura da confermare |
     | Domeniche e festività | Art. 26(5) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata, lettura da confermare |

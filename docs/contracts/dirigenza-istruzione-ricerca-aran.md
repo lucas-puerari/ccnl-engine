@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 6 agosto 2026 |
 | **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 6 su 40 |
+| **Clausole con risposta** | 7 su 41 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -50,6 +50,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Retribuzione di risultato | Art. 21 c. 3 CCNL 7/8/2024 | non ancora calcolata |
     | Retribuzione di risultato | Art. 43 c. 1 CCNL 8/7/2019 | non ancora calcolata |
     | Tredicesima | Artt. 7, 11, 15 c. 1 | calcolata, lettura da confermare |
+
+??? note "Domeniche e festività: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Art. 1 c. 224 | non cambia la busta paga |
 
 ??? note "Ferie, permessi e congedi: 12 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |

@@ -1358,7 +1358,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "8b55effb38483da71240007a63830a40b82bbe000ef107c8e47987b498414e4a",
+    "source_hash": "fed7cc8f6c29ad5332d44f6889f94aad8f9cea472649224e8be769441e1cfdbc",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2147,25 +2147,21 @@
       }
     },
     "sunday_holidays": {
-      "holidays": [
-        "04-25",
-        "05-01",
-        "06-02"
-      ],
+      "holidays": [],
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "l-260-1949-art5",
-            "title": "L. 27 maggio 1949 n. 260, art. 5 (testo vigente)",
+            "document_id": "l-266-2005-art1-c224",
+            "title": "L. 23 dicembre 2005 n. 266, art. 1 c. 224",
             "kind": "legge",
-            "url": "https://www.normattiva.it/atto/caricaArticolo?art.versione=2&art.idGruppo=0&art.flagTipoArticolo=0&art.codiceRedazionale=049U0260&art.idArticolo=5&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1949-05-31&art.progressivo=0",
-            "sha256": "ed0f71cdb9682a60e84f95ac8229ce1f608faf5a9e2ecd2fb261dc047a457426"
+            "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.versione=1&art.idGruppo=0&art.flagTipoArticolo=0&art.codiceRedazionale=005G0293&art.idArticolo=1&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=2005-12-29&art.progressivo=3",
+            "sha256": "f8dedc9457bb1dd52703044e6be45bd2de332ae0dc56542c95f9837dc1d455ee"
           },
-          "quote": "Qualora la festivita' ricorra nel giorno di domenica, spettera' ai lavoratori stessi, oltre la normale retribuzione globale di fatto giornaliera, compreso ogni elemento accessorio, anche una ulteriore retribuzione corrispondente all'aliquota giornaliera",
-          "section": "Art. 5"
+          "quote": "in materia di retribuzione nelle festivita' civili nazionali ricadenti di domenica.",
+          "section": "Art. 1 c. 224"
         },
-        "transformation": "The CCNL text read is silent on the holidays falling on a Sunday: the law pays the civil holidays only; art. 5 names the 'Stato, enti pubblici e datori privati', and the maintainer decided on 2026-11-15 that it applies to public employment (documents read: https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf, sha256 145dca441a06b77763fa7fe5915113bd71c0105b296ccae22a87a502b0db189e; https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf, sha256 b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08; https://www.aranagenzia.it/wp-content/uploads/2023/10/CCNL-Comparto-Funzioni-Locali-2019-2021-16.11.2022.pdf, sha256 8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d)"
+        "transformation": "No statutory extra daily quota under L. 260/1949 art. 5 c. 3. This does not change contractual holidays, pay for work performed, or compensatory rest. Final judgments already formed when L. 266/2005 took effect are saved and are outside the bundled calculation."
       }
     },
     "capability_basis": {

@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 23 febbraio 2026 |
 | **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 9 su 142 |
+| **Clausole con risposta** | 10 su 143 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -81,9 +81,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Reperibilità | Art. 29 c. 1 lett. k | non ancora calcolata |
     | Reperibilità (2 clausole) | Art. 92 c. 6 | non ancora calcolata |
 
-??? note "Domeniche e festività: 1 clausola, 0 calcolate"
+??? note "Domeniche e festività: 2 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Domeniche e festività | Art. 1 c. 224 | non cambia la busta paga |
     | Domeniche e festività | Art. 10 c. 10 | non ancora calcolata |
 
 ??? note "Ferie, permessi e congedi: 21 clausole, 5 calcolate"

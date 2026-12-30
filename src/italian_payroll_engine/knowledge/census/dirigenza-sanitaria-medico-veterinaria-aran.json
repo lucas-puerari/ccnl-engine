@@ -1535,6 +1535,21 @@
       "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
     },
     {
+      "id": "sunday_holiday_statutory_quota",
+      "institute": "sunday_holiday",
+      "variant": "statutory_quota",
+      "source": {
+        "document_id": "l-266-2005-art1-c224",
+        "section": "Art. 1 c. 224"
+      },
+      "discriminant": "statutory_quota",
+      "rule": "ccnl/dirigenza-sanitaria-medico-veterinaria-aran:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "No extra daily quota under L. 260/1949 art. 5 c. 3. Contractual entitlements for holiday work or compensatory rest are separate."
+    },
+    {
       "id": "supplemental_work_part_time_15_percent",
       "institute": "supplemental_work",
       "variant": "part_time_15_percent",

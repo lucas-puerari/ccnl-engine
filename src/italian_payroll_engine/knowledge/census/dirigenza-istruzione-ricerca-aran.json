@@ -515,6 +515,21 @@
       "remediation": "Compute 50% tabellare plus retained individual seniority and family allowances, with acquittal reconciliation; add a collected test exercising exactly this CCNL and clause."
     },
     {
+      "id": "sunday_holiday_statutory_quota",
+      "institute": "sunday_holiday",
+      "variant": "statutory_quota",
+      "source": {
+        "document_id": "l-266-2005-art1-c224",
+        "section": "Art. 1 c. 224"
+      },
+      "discriminant": "statutory_quota",
+      "rule": "ccnl/dirigenza-istruzione-ricerca-aran:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "No extra daily quota under L. 260/1949 art. 5 c. 3. Contractual entitlements for holiday work or compensatory rest are separate."
+    },
+    {
       "id": "termination_notice_inability_indemnity",
       "institute": "termination_notice",
       "variant": "inability_indemnity",

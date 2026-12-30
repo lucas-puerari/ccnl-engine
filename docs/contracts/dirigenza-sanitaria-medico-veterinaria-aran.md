@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 27 febbraio 2026 |
 | **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 8 su 117 |
+| **Clausole con risposta** | 9 su 118 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -69,9 +69,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario (3 clausole) | Art. 8 c. 3 | calcolata, lettura da confermare |
     | Straordinario | Art. 8(3), PDF p. 13 | calcolata |
 
-??? note "Domeniche e festività: 4 clausole, 2 calcolate"
+??? note "Domeniche e festività: 5 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Domeniche e festività | Art. 1 c. 224 | non cambia la busta paga |
     | Domeniche e festività | Art. 77 c. 2 | calcolata, lettura da confermare |
     | Maggiorazione notturna e festiva | Art. 98.1 | calcolata, lettura da confermare |
     | Maggiorazione notturna e festiva (2 clausole) | Art. 98.2 | non ancora calcolata |

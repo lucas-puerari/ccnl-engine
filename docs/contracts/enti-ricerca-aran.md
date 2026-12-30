@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 140 su 140 |
+| **Clausole con risposta** | 141 su 141 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -96,6 +96,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 19, comma 15 | calcolata |
     | Straordinario | Art. 34, comma 3(o) | calcolata |
     | Straordinario | Art. 49, commi 1-3 | calcolata |
+
+??? note "Domeniche e festività: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Art. 1 c. 224 | non cambia la busta paga |
 
 ??? note "Ferie, permessi e congedi: 32 clausole, 22 calcolate"
     | Argomento | Articolo | Nel calcolo |

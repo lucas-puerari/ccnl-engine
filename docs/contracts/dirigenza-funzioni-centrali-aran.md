@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 28 ottobre 2025 |
 | **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 7 su 107 |
+| **Clausole con risposta** | 8 su 108 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -81,9 +81,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 71 cc. 1, 3-4 | calcolata, lettura da confermare |
     | Straordinario | Art. 71(3), PDF p. 71; art. 72(4), PDF p. 72 | calcolata |
 
-??? note "Domeniche e festività: 2 clausole, 0 calcolate"
+??? note "Domeniche e festività: 3 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Domeniche e festività | Art. 1 c. 224 | non cambia la busta paga |
     | Domeniche e festività | Art. 73 c. 1 | non ancora calcolata |
     | Domeniche e festività | Art. 73 c. 2 | non ancora calcolata |
 

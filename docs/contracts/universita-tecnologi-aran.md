@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 132 su 132 |
+| **Clausole con risposta** | 133 su 133 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -73,6 +73,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Orario di lavoro | Art. 3 c. 3 | non cambia la busta paga |
     | Riposo compensativo (2 clausole) | Art. 3 c. 2 b | non cambia la busta paga |
     | Straordinario | Art. 3 c. 2 d | non cambia la busta paga |
+
+??? note "Domeniche e festività: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Art. 1 c. 224 | non cambia la busta paga |
 
 ??? note "Ferie, permessi e congedi: 31 clausole, 20 calcolate"
     | Argomento | Articolo | Nel calcolo |
