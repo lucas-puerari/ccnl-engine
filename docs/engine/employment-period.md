@@ -6,11 +6,14 @@ Usa le date del rapporto per calcolare solo i cedolini dei mesi in cui il lavora
 
 ## Mese lavorato in parte { #partial-month }
 
-Se assumi il 15 o il rapporto termina prima della fine del mese, `calculate_period` e il piano annuale pagano le quote dei giorni nel rapporto. Usa il divisore del CCNL per le assenze non retribuite, `work_rules.absence_rules.daily_divisor_method`, e ne registra la provenienza.
+Per chi è pagato a mese, la mensilità è intera se il rapporto copre tutti i giorni di lavoro previsti. Vale sia per l'assunzione sia per la cessazione. Riposi, altri giorni liberi, giorni fuori dall'orario del part time verticale e festività (compreso il patrono, se previsto) non sono giorni di lavoro persi. Se non indichi la settimana, il motore usa cinque giorni. Se con sei giorni cambierebbe la paga, emette un avviso non bloccante: indica `Employment.full_time_week_days`.
+
+Se resta fuori anche un solo giorno di lavoro, il motore mantiene il calcolo a quote del CCNL per le assenze non retribuite. Con `Employment.rota` mantiene le quote anche se la settimana ordinaria sembra coperta: usa il calendario settimanale solo se sono indicate le ore per giorno in `WorkPattern.weekday_hours`. Il metodo `by_30` mantiene sempre i trentesimi di calendario sia all'assunzione sia alla cessazione, compresi riposi e festività. Le clausole specifiche del CCNL, compresa la paga fino alla data prevista in caso di recesso in prova, restano valide.
 
 | Metodo | Quota pagata |
 |---|---|
 | `by_22` | Un ventiduesimo per ogni lunedì fino a venerdì nel rapporto. |
+| `by_25` | Un venticinquesimo per ogni lunedì fino a sabato. |
 | `by_26` | Un ventiseiesimo per ogni lunedì fino a sabato. Domenica non si paga, una festività feriale sì. |
 | `by_30` | Un trentesimo per giorno del mese commerciale: a fine mese si arriva al giorno 30; il 31 vale come il 30. |
 | `by_hourly` | `daily_hours / hourly_divisor` per ogni lunedì fino a venerdì. Con `absence_rules.part_month_less_hours`, si parte dal mese intero e si sottrae la quota per ogni giorno feriale fuori dal rapporto. Quando oltre metà mese è fuori dal rapporto, non si scende sotto le ore lavorate (Chimica art. 16 punto 1 b). |
@@ -18,7 +21,7 @@ Se assumi il 15 o il rapporto termina prima della fine del mese, `calculate_peri
 
 Di norma la settimana termina con la domenica di riposo. Se `Employment.weekly_rest_day` indica un altro giorno, termina con quel giorno. Se è lunedì, lunedì fino a sabato diventa martedì fino a domenica; lunedì fino a venerdì diventa martedì fino a sabato. Nessun testo CCNL indica il secondo giorno libero: il motore sceglie quello prima del riposo. Gli stessi giorni valgono per assunzione, cessazione, passaggio di livello, malattia, infortunio e permessi pagati da un ente.
 
-Il motore applica prima la quota part time, poi riproporziona e arrotonda ogni voce separatamente. Non supera una mensilità: il 2 marzo 2026, lunedì dopo domenica 1, paga tutto marzo. La decisione `base_salary` ha motivo `pay_chain_prorated` e registra `employed_from`, `employed_until`, `divisor_method`, `payable_days`, `divisor`. Le sue regole comprendono la regola di assenza e, per `by_hourly`, il divisore orario.
+Il motore applica prima la quota part time. La paga del mese non supera una mensilità. Per esempio, con `by_26` e riposo domenicale, un'assunzione lunedì 2 febbraio 2026 dà diritto a tutta la mensilità. In questo caso `base_salary` usa `pay_chain_applied` e registra `scheduled_working_days_covered`. Quando paga a quote, usa `pay_chain_prorated` e registra il periodo, i giorni e il divisore usato.
 
 ## Cedolini e variazioni { #runs-and-changes }
 

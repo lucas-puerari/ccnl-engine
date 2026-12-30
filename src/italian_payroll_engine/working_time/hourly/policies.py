@@ -115,6 +115,7 @@ class HourlyTerms:
             the run settles it (:mod:`~italian_payroll_engine.absence.month.services`).
         holiday_paid: Whether the month pays a holiday quota of its own.
         absences: The unpaid absences of the run without the caller's rate.
+        schedule_covered: A short employment span earns the full monthly pay.
     """
 
     ccnl: CCNL | None = None
@@ -142,6 +143,7 @@ class HourlyTerms:
     deduction: MonthDeduction | None = None
     holiday_paid: bool = False
     absences: tuple[AbsenceEvent, ...] = ()
+    schedule_covered: bool = False
 
     @property
     def supplements(self) -> TimeSupplements | None:

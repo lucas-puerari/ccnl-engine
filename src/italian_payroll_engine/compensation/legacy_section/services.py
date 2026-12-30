@@ -92,14 +92,14 @@ def _uses_quota(ctx: RunContext) -> bool:
     """Whether the run divides the month by the days of the CCNL.
 
     Returns:
-        True for a month partly employed or with a change of level or hours,
+        True for a prorated month or one with a change of level or hours,
         and for an event paid or deducted by the day.  An absence at the rate
         of the caller, and a month without pay for a firm of either section,
         divide nothing.
     """
     request, ccnl = ctx.request, ctx.contract.ccnl
     if (
-        ctx.proration.span is not None
+        (ctx.proration.span is not None and not ctx.proration.schedule_covered)
         or request.month_segments
         or month_change(request, ccnl, ctx.run_kind) is not None
     ):
