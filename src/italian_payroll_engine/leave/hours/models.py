@@ -36,7 +36,9 @@ class PeriodHours(BaseModel):
     provenance: RuleProvenance | None = None
 
     def floors(self, ratio: Decimal, *, own_year: bool) -> bool:
-        """Return whether a day is worth at least the pay in force.
+        """Return whether a contractual day permit keeps the current-rate floor.
+
+        Ferie outside the clause keeps its statutory accrual ratio instead.
 
         Args:
             ratio: Part-time ratio in force on the day.

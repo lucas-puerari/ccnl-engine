@@ -146,14 +146,21 @@ def _settlement_terms(
     monthly, mean = (_monthly_pay(ctx, c) for c in (chains.closing, chains.month))
     ratio = part_time_ratio(ctx.request)
     kept = LeaveAccount() if account is None else account
+    fallback = ferie_share(kept, monthly, mean, pays)
     return SettlementTerms(
         leave=terms,
         monthly_pay=monthly,
         hourly_divisor=None if divisor is None else divisor.value,
         hourly_pay_elements=ctx.request.hourly_pay_elements,
         part_time_ratio=ratio,
-        hours_shares=ferie_share(kept, monthly, mean, pays)
-        | hours_shares(kept, competence.year, ratio or Decimal(1), terms.period_hours),
+        hours_shares=fallback
+        | hours_shares(
+            kept,
+            competence.year,
+            ratio or Decimal(1),
+            terms.period_hours,
+            unknown_ferie_share=fallback.get(LeaveBucket.FERIE, Decimal(1)),
+        ),
         competence_period=ctx.cp,
         payment_date=ctx.contract.tctx.payment,
         tag=ctx.run_id,
@@ -190,7 +197,7 @@ def _taken(
             account = account.taken(event.bucket, year, event.quantity)
             after.append((account, day_ratio(ctx.request, event.event_date)))
     clause = terms.period_hours
-    if clause is None:
+    if len(after) == 1:
         return account, None
     now = _settlement_terms(ctx, terms)
     return account, taken_difference(tuple(after), now, clause)
@@ -231,8 +238,7 @@ def run_leave(
     if rules is not None and rules.flexibility is not None:
         account = accrue_weeks(account, rules.flexibility, ctx.request.events, month)
     run = _paid(ctx, account, terms, bank_pay_change, year_end_change)
-    if terms.period_hours is not None:
-        notices += hours_notice(ctx.request, account, run.account)
+    notices += hours_notice(ctx.request, account, run.account)
     return replace(run, issues=notices)
 
 

@@ -11,10 +11,92 @@ one.  The number of days off does not change, only what each is worth.
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import require_decimal
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.leave.balance.models import LeaveBalance
+
+HoursLots = tuple[tuple[Decimal, Decimal | None], ...]
 
 __all__ = ["days_gap", "hours_credited", "hours_left"]
 
 _ZERO = Decimal(0)
+
+
+def check_hours_lots(balance: LeaveBalance) -> None:
+    """Validate the ordered portions of the unspent ferie balance.
+
+    Raises:
+        InvalidInputError: When a ratio or the total is out of bounds.
+    """
+    field = "LeaveBalance.hours_lots"
+    total = _ZERO
+    for days, ratio in balance.hours_lots or ():
+        require_decimal(days, field, feature="leave", positive=True)
+        require_decimal(ratio, field, feature="leave", positive=True, optional=True)
+        if ratio is not None and ratio > 1:
+            msg = "the working-time ratio cannot exceed one"
+            raise InvalidInputError(msg, field=field, feature="leave")
+        total += days
+    residual = balance.accrued_twelfths - balance.taken_twelfths
+    if total - max(residual, _ZERO) > Decimal("1e-20"):
+        msg = "working-time portions exceed the remaining leave"
+        raise InvalidInputError(msg, field=field, feature="leave")
+
+
+def hours_lots(balance: LeaveBalance) -> HoursLots:
+    """Return the unspent portions, filling any unlabelled remainder.
+
+    Returns:
+        Oldest portions first, converting a legacy weighted balance to a
+        single portion at its mean ratio, or leaving its ratio unknown.
+    """
+    days = balance.residual_twelfths
+    if days <= 0:
+        return ()
+    if not balance.hours_lots:
+        held = balance.hours_twelfths
+        return ((days, None if held is None else held / days),)
+    rest = days - sum((size for size, _ in balance.hours_lots), _ZERO)
+    return (*balance.hours_lots, (rest, None)) if rest > 0 else balance.hours_lots
+
+
+def split_hours(lots: HoursLots, used: Decimal) -> tuple[HoursLots, HoursLots]:
+    """Split portions for an oldest-first debit.
+
+    Returns:
+        The consumed and remaining portions, in order.
+    """
+    taken, kept = [], []
+    for days, ratio in lots:
+        count = min(days, used)
+        if count:
+            taken.append((count, ratio))
+        if days > count:
+            kept.append((days - count, ratio))
+        used -= count
+    return tuple(taken), tuple(kept)
+
+
+def credited_hours(
+    balance: LeaveBalance, credited: Decimal, ratio: Decimal | None
+) -> HoursLots | None:
+    """Apply a credit or a reversal to a ferie balance.
+
+    Returns:
+        The lots left, after covering advances or reversing newest first.
+    """
+    if ratio is None:
+        return balance.hours_lots
+    lots = hours_lots(balance)
+    residual = balance.residual_twelfths
+    if credited < 0:
+        return split_hours(lots, max(residual + credited, _ZERO))[0]
+    left = min(credited, max(residual + credited, _ZERO))
+    return (*lots, (left, ratio)) if left else lots
 
 
 def hours_credited(

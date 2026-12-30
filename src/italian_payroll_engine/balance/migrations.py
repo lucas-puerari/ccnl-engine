@@ -295,6 +295,20 @@ def _no_bank_premiums(tree: object) -> object:
     return migrated
 
 
+def _no_ferie_lots(tree: object) -> object:
+    """Introduce ferie portions without changing an existing weighted balance.
+
+    Returns:
+        A schema 31 copy with no ordered portions or declared hours change.
+    """
+    migrated: Any = copy.deepcopy(tree)
+    leave = migrated["fields"]["accrual"]["fields"]["leave"]["fields"]
+    for balance in leave["balances"]["$tuple"]:
+        balance["fields"]["hours_lots"] = None
+        balance["fields"]["hours_changed"] = False
+    return migrated
+
+
 #: The step from each schema version to the next, keyed by the version it reads.
 #: A bump of :attr:`PeriodState.SCHEMA_VERSION` comes with the step from the previous
 #: one, so a stored state stays readable (a test holds every version from the first).
@@ -315,4 +329,5 @@ STATE_MIGRATIONS: Mapping[int, StateMigration] = MappingProxyType({
     27: _no_renewal_taxed,
     28: _leave_hours_unknown,
     29: _no_bank_premiums,
+    30: _no_ferie_lots,
 })

@@ -146,21 +146,17 @@ def test_the_days_left_at_the_end() -> None:
     assert _paid(result, "leave_ferie") == [Decimal("442.46")]
 
 
-@pytest.mark.parametrize(("year", "paid"), [(2026, "442.46"), (2025, "884.93")])
-def test_the_days_of_the_year_matured_at_half_time(year: int, paid: str) -> None:
-    """Ten days, half time when they matured, full time at the end.
-
-    Five days of pay for those of the year ("nel relativo anno solare"), ten
-    at the pay in force for those of the year before.
-    """
+@pytest.mark.parametrize("year", [2026, 2025])
+def test_the_days_of_the_year_matured_at_half_time(year: int) -> None:
+    """Ten days accrued at half time are worth five full-time days in either year."""
     result = _run(LeaveAccount((_days(year, "10", "5"),)), _FULL, ended_on=_ENDED)
 
-    assert _paid(result, "leave_ferie") == [Decimal(paid)]
+    assert _paid(result, "leave_ferie") == [Decimal("442.46")]
 
 
 def test_the_notice_of_days_without_their_hours() -> None:
     """A balance that does not say its hours: named when paid, not when kept."""
-    account = LeaveAccount((_days(2025, "10", None),))
+    account = LeaveAccount((replace(_days(2025, "10", None), hours_changed=True),))
 
     assert "leave_hours_unstated" in _codes(_run(account, _HALF, _five(10)))
     assert "leave_hours_unstated" in _codes(_run(account, _HALF, ended_on=_ENDED))

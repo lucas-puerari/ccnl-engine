@@ -20,7 +20,15 @@ from typing import final
 from italian_payroll_engine.amount.policies import in_engine_context
 from italian_payroll_engine.collection.validators import items_of_type, tuple_of
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.leave.hours.rules import hours_credited, hours_left
+from italian_payroll_engine.leave.hours.rules import (
+    HoursLots,
+    check_hours_lots,
+    credited_hours,
+    hours_credited,
+    hours_left,
+    hours_lots,
+    split_hours,
+)
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.validators import (
     parse_enum,
@@ -66,6 +74,12 @@ class LeaveBalance:
             ``None`` when the bank does not price its hours by kind.
         premium_lots: Twelve times the hours banked and their premium, in the
             order they were banked; the hours taken leave from the first.
+        hours_lots: Ferie remaining at each working time, oldest first as
+            (twelfths of days, weekly hours / full-time weekly hours). A ratio
+            of ``None`` or an unlabelled remainder uses current pay. With
+            ``None`` the legacy ``hours_twelfths`` is used when present.
+        hours_changed: An imported balance may flag a change of hours when
+            some of its accrual ratios are not known.
 
     Raises:
         InvalidInputError: When a field is not of its type, the year is not
@@ -82,6 +96,8 @@ class LeaveBalance:
     hours_twelfths: Decimal | None = None
     premium_twelfths: Decimal | None = None
     premium_lots: tuple[tuple[Decimal, Decimal], ...] = ()
+    hours_lots: HoursLots | None = None
+    hours_changed: bool = False
 
     def __post_init__(self) -> None:  # noqa: D105
         bucket = parse_enum(
@@ -114,6 +130,8 @@ class LeaveBalance:
             require_decimal(
                 rate, "LeaveBalance.premium_lots.rate", feature=_FEATURE, minimum=_ZERO
             )
+        check_hours_lots(self)
+        require_bool(self.hours_changed, "LeaveBalance.hours_changed", feature=_FEATURE)
         require_bool(self.settled, "LeaveBalance.settled", feature=_FEATURE)
         require_bool(self.exact, "LeaveBalance.exact", feature=_FEATURE)
         require_int(
@@ -240,6 +258,7 @@ class LeaveAccount:
         fraction_days: int | None = None,
         ratio: Decimal | None = None,
         premium: Decimal | None = None,
+        ferie_ratio: Decimal | None = None,
     ) -> LeaveAccount:
         """Return the account with ``twelfths`` accrued on ``bucket`` in ``year``.
 
@@ -258,6 +277,7 @@ class LeaveAccount:
                 fraction_days=(
                     current.fraction_days if fraction_days is None else fraction_days
                 ),
+                hours_lots=credited_hours(current, twelfths, ferie_ratio),
                 hours_twelfths=hours_credited(
                     current.residual_twelfths, held, twelfths, ratio
                 ),
@@ -325,6 +345,13 @@ class LeaveAccount:
 
 def _less(balance: LeaveBalance, used: Decimal) -> LeaveBalance:
     held = hours_left(balance.residual_twelfths, balance.hours_twelfths, used)
+    kept_hours = (
+        split_hours(hours_lots(balance), used)[1] if balance.hours_lots else None
+    )
+    if kept_hours is not None and held is not None:
+        held = sum(
+            (days * ratio for days, ratio in kept_hours if ratio is not None), _ZERO
+        )
     bonus = hours_left(balance.residual_twelfths, balance.premium_twelfths, used)
     lots = balance.premium_lots
     if lots:
@@ -342,6 +369,7 @@ def _less(balance: LeaveBalance, used: Decimal) -> LeaveBalance:
         balance,
         taken_twelfths=taken,
         hours_twelfths=held,
+        hours_lots=kept_hours,
         premium_twelfths=bonus,
         premium_lots=lots,
     )
