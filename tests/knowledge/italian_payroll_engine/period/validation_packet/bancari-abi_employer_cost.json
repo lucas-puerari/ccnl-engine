@@ -1,0 +1,88 @@
+{
+  "_description": "bancari-abi level 3A1, 2026: employer cost; synthetic worker and employer.",
+  "artifact": {
+    "id": "engine-provisional/bancari-abi/employer_cost",
+    "kind": "engine_provisional",
+    "sha256": null
+  },
+  "provenance": {
+    "source": "Snapshot computed by italian-payroll-engine with synthetic inputs; awaiting payroll provider output.",
+    "obtained_on": "2026-12-30",
+    "independence": "None. Engine output only.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "Kept in the repository under its licence."
+  },
+  "inputs": {
+    "scenario": "employer_cost",
+    "ccnl_id": "bancari-abi",
+    "level_code": "3A1",
+    "year": 2026,
+    "month": 3,
+    "headcount": 60,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2026-01-01",
+    "weekly_hours": 37,
+    "full_time_weekly_hours": 37,
+    "regione": "IT-25",
+    "comune_belfiore": "F205",
+    "prior_year_employment_income": "0.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": true,
+    "pension_fund": "none",
+    "seniority_months": 2,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [
+      "prosolidar",
+      "enbicredito"
+    ],
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "0.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january",
+    "inail_rate": "5.00",
+    "leave_carried": "none",
+    "second_level_premium": false
+  },
+  "outputs": [
+    {
+      "output": "employer_contributions",
+      "value": "743.88",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "tfr",
+      "value": "189.32",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "employer_cost",
+      "value": "3698.04",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    }
+  ],
+  "review": {
+    "reviewer": "automated-validation",
+    "date": "2026-12-30",
+    "owner": "maintainer",
+    "review_by": "2027-06-30"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled"
+  }
+}
