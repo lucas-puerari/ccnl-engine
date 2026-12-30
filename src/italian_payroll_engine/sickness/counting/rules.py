@@ -15,6 +15,7 @@ from italian_payroll_engine.sickness.comporto.models import ComportoBand
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 __all__ = ["with_window_counting"]
 
@@ -46,6 +47,28 @@ def with_window_counting(ccnl: CCNL, chosen: bool) -> CCNL:
         raise InvalidInputError(
             msg, field="EmployerProfile.sickness_window_counting", feature="sickness"
         )
+    return ccnl.model_copy(
+        update={
+            "work_rules": work.model_copy(
+                update={
+                    "sickness_rules": _with_alternative(rules),
+                    "apprentice_sickness_rules": _with_alternative(
+                        work.apprentice_sickness_rules
+                    ),
+                }
+            )
+        }
+    )
+
+
+def _with_alternative(rules: SicknessRules | None) -> SicknessRules | None:
+    """Use a track's own aggregate counting rules.
+
+    Returns:
+        The track with its alternative activated, or the unchanged input.
+    """
+    if rules is None or not rules.window_alternative:
+        return rules
     windows = rules.window_alternative
     bands = tuple(
         ComportoBand(
@@ -56,9 +79,6 @@ def with_window_counting(ccnl: CCNL, chosen: bool) -> CCNL:
         )
         for w in windows
     )
-    sickness = rules.model_copy(
+    return rules.model_copy(
         update={"comporto_windows": windows, "comporto_bands": bands}
-    )
-    return ccnl.model_copy(
-        update={"work_rules": work.model_copy(update={"sickness_rules": sickness})}
     )

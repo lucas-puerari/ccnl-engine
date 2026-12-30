@@ -30,6 +30,7 @@ from italian_payroll_engine.leave.accrual.credit.rules import (
     month_credit,
     paid_month_credit,
 )
+from italian_payroll_engine.leave.accrual.ferie.hire.rules import hire_year_credit
 from italian_payroll_engine.leave.accrual.ferie.rules import leave_year
 from italian_payroll_engine.leave.accrual.models import MonthService
 from italian_payroll_engine.leave.accrual.ramp import ramp_factor
@@ -150,7 +151,7 @@ def _ferie(
     )
     day = facts.last_day
     days = rules.annual_days(ferie_months(rules, facts), day, facts.roles)
-    days, credited, exact = _disabled_first_year(rules, facts, days, credited, exact)
+    days, credited, exact = hire_year_credit(rules, facts, days, credited, exact)
     if rules.vertical_week_prorated and facts.vertical_week_ratio is not None:
         days *= facts.vertical_week_ratio
     known = facts.seniority_months is not None or not rules.days_depend_on_seniority(
@@ -166,35 +167,6 @@ def _ferie(
     twelfths = legal * credited + (days - legal) * within
     twelfths += days * facts.sick_twelfths
     return twelfths, exact and known and (sure or not own.served), summed
-
-
-def _disabled_first_year(
-    rules: LeaveRules,
-    facts: AccrualFacts,
-    days: Decimal,
-    credited: Decimal,
-    exact: bool,
-) -> tuple[Decimal, Decimal, bool]:
-    """Apply the disabled new hire's first-year minimum to ferie.
-
-    Returns:
-        The yearly days, month credit, and certainty of the credit.
-    """
-    minimum = rules.first_year_disabled_minimum
-    hired = facts.hired_on
-    if (
-        minimum is not None
-        and hired is not None
-        and hired.year == facts.year
-        and facts.roles is not None
-        and "disabled_law_68" in facts.roles
-    ):
-        entitled = minimum[0 if hired.month <= 6 else 1]
-        days = max(days, entitled * _TWELVE / Decimal(13 - hired.month))
-        # Art. 60 c. 2 counts even a hiring fraction as a full month.
-        if facts.month == hired.month and facts.service.served and facts.service.known:
-            credited, exact = Decimal(1), True
-    return days, credited, exact
 
 
 def _month(

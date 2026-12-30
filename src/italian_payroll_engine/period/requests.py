@@ -150,6 +150,8 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
             as extra-month earnings; ``None`` derives them
             (:mod:`~italian_payroll_engine.extra_month.liquidation.services`).
         sector: Private or public sector, ``None`` unknown; read by one-sector regimes.
+        private_nurse_overtime: Declaration of nursing employment at an accredited
+            private facility; ``None`` when unknown.
         prior_year: Prior-year income and written waivers, for the tax regimes.
         current_year: Income of the tax year beyond this employment (family
             deductions, somma esente); ``None`` unknown.  When its tax year is the
@@ -243,6 +245,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
     withholding_schedule: WithholdingSchedule | None = None
     planned_payments: tuple[PaymentId, ...] | None = None
     sector: EmploymentSector | None = None
+    private_nurse_overtime: bool | None = None
     prior_year: PriorYearTaxFacts = field(default_factory=PriorYearTaxFacts)
     current_year: CurrentYearTaxFacts | None = None
     pension_fund: PensionFundEnrolment | NoPensionFund | None = None

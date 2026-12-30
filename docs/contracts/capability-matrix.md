@@ -58,13 +58,13 @@ incluse: calcola con le formule del motore o gli importi dichiarati.
 
 | Ambito | native | caller_supplied | partial | unsupported |
 |---|---:|---:|---:|---:|
-| core | 33 | 0 | 0 | 0 |
+| core | 34 | 0 | 0 | 0 |
 | scenario | 28 | 11 | 0 | 0 |
 | outside_input | 0 | 0 | 0 | 0 |
 
 | Funzione | Descrizione | Ambito | Livello | Attuazione | Quando si applica | Gestore | Dati | Varianti | Etichetta | Regole (v / d / a / m) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `base_salary` | Paga base contrattuale | core | gross | native | always | pipeline | nessuno | nessuna | attuato | 7729 / 2185 / 0 / 0 |
+| `base_salary` | Paga base contrattuale | core | gross | native | always | pipeline | nessuno | nessuna | attuato | 7759 / 2194 / 0 / 0 |
 | `seniority` | Scatti di anzianità | core | gross | native | decided | decision | `employment.seniority` | nessuna | attuato | 64 / 73 / 0 / 0 |
 | `worker_category` | Categoria lavoratore (dichiarata o fissata dal livello) | core | gross | native | decided | decision | `employment.category` | nessuna | attuato | nessuna regola inclusa |
 | `inps_employee` | Contributi INPS a carico dipendente | core | net | native | always | pipeline | nessuno | nessuna | semplificato | 57 / 29 / 61 / 0 |
@@ -132,6 +132,7 @@ incluse: calcola con le formule del motore o gli importi dichiarati.
 | `bonus_pdr` | Premio di risultato PDR (informativo) | core | net | native | decided | decision | nessuno | nessuna | semplificato | 0 / 1 / 1 / 0 |
 | `rinnovo_substitute_tax` | Imposta sostitutiva aumenti da rinnovo L. 199/2025 art. 1 c. 7 | core | net | native | decided | decision | `prior_year` | nessuna | semplificato | 0 / 1 / 1 / 0 |
 | `notte_festivi_turni_substitute_tax` | Imposta sostitutiva notturno, festivo e turni L. 199/2025 art. 1 cc. 10-11 | core | net | native | decided | decision | `prior_year` | nessuna | semplificato | 0 / 1 / 1 / 0 |
+| `nurse_overtime_substitute_tax` | Imposta sostitutiva straordinari infermieri L. 207/2024 art. 1 c. 354 e L. 199/2025 art. 1 cc. 944-945 | core | net | native | decided | decision | `employment.private_nurse_overtime` | nessuna | attuato | nessuna regola inclusa |
 | `bilateral_funds` | Fondi bilaterali (importi dal chiamante) | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | nessuna regola inclusa |
 | `contractual_funds` | Fondi sanitari e bilaterali del CCNL, o l'elemento distinto dovuto al lavoratore in loro vece | core | net | native | decided | decision | `employer.contractual_funds` | nessuna | verificato | 175 / 0 / 0 / 0 |
 | `pension_fund_contribution` | Previdenza complementare CCNL su adesione e contributo contrattuale | core | net | native | decided | decision | `employment.pension_fund` | ccnl_fund_on_enrolment, ccnl_contractual_contribution | semplificato | 293 / 120 / 10 / 0 |

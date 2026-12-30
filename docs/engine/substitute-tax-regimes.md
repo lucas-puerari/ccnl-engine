@@ -39,12 +39,13 @@ Risultato:
 
 ## Quale regola usare { #the-regime-model }
 
-Usa l’anno fiscale del pagamento, non il mese a cui si riferisce la paga. Nel 2026 tre regimi possono interessare il cedolino:
+Usa l’anno fiscale del pagamento, non il mese a cui si riferisce la paga. Nel 2026 questi regimi possono interessare il cedolino:
 
 | Voce | Dove leggere la regola |
 |---|---|
 | Incremento da rinnovo | <span id="contract-renewal-increments-rinnovo"></span>[Incrementi da rinnovo contrattuale](substitute-tax-renewal.md#contract-renewal-increments-rinnovo) · <span id="increments-paid-inside-the-minimo"></span>[Incrementi nel minimo](substitute-tax-renewal.md#increments-paid-inside-the-minimo) |
 | Maggiorazioni di orario | [Notturno, festivi e turni](#night-holiday-and-shift-supplements) |
+| Straordinario degli infermieri | [Straordinario degli infermieri](#nurse-overtime) |
 | Premio di risultato | [Altri regimi](#other-regimes) |
 
 ## Dati del lavoratore { #worker-facts }
@@ -99,6 +100,16 @@ Il conto rifiuta importi usati negativi. Ogni decisione con limite include `annu
 - Il c. 11 esclude le maggiorazioni che sostituiscono la paga ordinaria: spetta a chi chiama non dichiararle come eventi notturni, festivi o di turno.
 - Se la CU 2025 proviene da un altro datore, chi chiama deve procurare la dichiarazione scritta del reddito 2025. Il motore legge `PriorYearTaxFacts.employment_income`.
 - Il trattamento integrativo speciale del c. 18 non è calcolato.
+
+## Straordinario degli infermieri { #nurse-overtime }
+
+A marzo 2026 un infermiere del SSN, area `PROFESSIONISTI` del CCNL `sanita-aran`, fa 10 ore di straordinario feriale. Con `Employment.roles=frozenset({"infermiere"})` e un `OvertimeEvent` di 10 ore, su 165,84 € lordi restano 150,58 € dopo i contributi del lavoratore. La ritenuta è 7,53 €, invece di 35,80 € di IRPEF ordinaria sullo straordinario in questo esempio.
+
+Il 5% sostituisce IRPEF e addizionali senza limiti di reddito o di importo: dal 2025 per il SSN (L. 207/2024, art. 1 c. 354) e dal 2026 per le strutture sanitarie e socio-sanitarie private accreditate, comprese le RSA che rispettano questi requisiti (L. 199/2025, art. 1 cc. 944-945). Conta l’anno fiscale del pagamento, con la regola del 12 gennaio, non la data delle ore lavorate. I dati fiscali forniti con il motore partono dal 2026.
+
+Per i CCNL privati coperti, imposta `Employment.private_nurse_overtime=True` solo se il lavoratore è infermiere dipendente della struttura privata accreditata. Usa `False` se manca uno dei requisiti; con `None` il motore applica l’IRPEF ordinaria senza bloccare il pagamento. L’avviso indica cosa dichiarare e non compare fuori dai livelli infermieristici, se il CCNL li identifica. Una dichiarazione `True` vale anche fuori da questi livelli. Indica solo lo straordinario contrattuale autorizzato e pagato: turni ordinari e relative maggiorazioni, ore supplementari del part-time e ore accantonate in banca non prendono il 5%.
+
+La decisione `nurse_overtime_substitute_tax` indica la quota netta, i contributi attribuiti e il codice `1069` per F24 ordinario (`176E` per F24 EP nella decisione SSN). Non è stata trovata una regola specifica per le soglie fiscali: come per il premio di risultato, la quota conta nella prova di capienza del trattamento integrativo, ma non nelle soglie di reddito, nelle detrazioni ordinarie o nei limiti familiari.
 
 ## Altri regimi { #other-regimes }
 

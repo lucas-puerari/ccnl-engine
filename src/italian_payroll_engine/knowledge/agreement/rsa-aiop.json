@@ -110,6 +110,11 @@
     ]
   },
   "parameters": {
+    "nurse_overtime": "accredited_private",
+    "nurse_overtime_levels": [
+      "E1",
+      "E2"
+    ],
     "additional_months": {
       "periods": [
         {
@@ -5276,7 +5281,7 @@
     "effective_from": "2012-04-01",
     "effective_until": null,
     "source": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
-    "source_hash": "d132b96c6d8ec315da521d6519ed4913a97e418bcb0300d398320d6575968673",
+    "source_hash": "6c397bb08c437029dc1d97a4d12da493fbceb662e485ebe8e1d4048d5c800118",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

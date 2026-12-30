@@ -39,13 +39,12 @@ def test_cash_desk_annex_profiles(
 
 
 @pytest.mark.parametrize(
-    ("hours", "expected"), [("over5", "151.94"), ("over6", "169.67")]
+    ("hours", "expected"), [("over5", "151.94"), ("over6", "173.22")]
 )
 def test_long_teller_shift_raises_monthly_cash_risk(hours: str, expected: str) -> None:
-    """Annex 5 p. 301: busy desk a above five hours adds 20%, above six 34%.
+    """A certified 20% ceiling and a further 14% above six hours.
 
-    EUR 126.62 x 1.20 = EUR 151.94; x 1.34 = EUR 169.67.
-    The employer states average assigned window hours as one role tier.
+    EUR 126.62 x 1.20 = EUR 151.94; x 1.20 x 1.14 = EUR 173.22.
     """
     ordinary = commercio_run(ccnl_id="bancari-abi", level_code="3A1")
     desk = commercio_run(
@@ -54,6 +53,41 @@ def test_long_teller_shift_raises_monthly_cash_risk(hours: str, expected: str) -
         roles=frozenset({f"cash_a_busy_{hours}"}),
     )
     assert desk.period_gross - ordinary.period_gross == Decimal(expected)
+
+
+@pytest.mark.parametrize(
+    ("profile", "busy", "other", "long_busy", "long_other"),
+    [
+        ("a", "126.62", "94.95", "173.22", "129.89"),
+        ("b", "126.62", "94.95", "173.22", "129.89"),
+        ("c", "90.24", "67.67", "123.45", "92.57"),
+        ("d", "64.21", "48.11", None, None),
+        ("e", "62.52", "46.85", "85.53", "64.09"),
+        ("f", "55.06", "41.31", None, None),
+        ("g", "48.60", "36.38", None, None),
+    ],
+)
+def test_unified_area_requires_certified_cash_duties(
+    profile: str, busy: str, other: str, long_busy: str | None, long_other: str | None
+) -> None:
+    """Pay Annex 5 table rates, and 1.368 times base after six hours."""
+    for suffix, amount in (
+        ("busy", busy),
+        ("other", other),
+        ("busy_over6", long_busy),
+        ("other_over6", long_other),
+    ):
+        if amount is not None:
+            role = f"cash_{profile}_{suffix}"
+            ordinary = commercio_run(
+                ccnl_id="bancari-abi", level_code="1e2A", roles=frozenset({role})
+            )
+            desk = commercio_run(
+                ccnl_id="bancari-abi",
+                level_code="1e2A",
+                roles=frozenset({role, "unified_area_cash_duties"}),
+            )
+            assert desk.period_gross - ordinary.period_gross == Decimal(amount)
 
 
 def test_risk_stops_when_the_cash_assignment_stops() -> None:

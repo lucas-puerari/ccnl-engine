@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import Self
+from typing import Annotated, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -30,6 +30,10 @@ class ParentalHourlyClause(BaseModel):
     Attributes:
         day_hours: Hours of a full-time worker that make one day of leave;
             ``None`` when the CCNL does not set them.
+        day_hours_by_role: National day equivalents for specified roles.
+        minimum_daily_hours: Minimum duration of a daily leave period.
+        local_agreement_optional: Apply the national schedule without asking
+            whether a local agreement exists.
         month_hours: Hours that make a month of leave, thirty days (Studi
             art. 114: "per ogni mese di congedo parentale [...] 174 ore di
             congedo"), in place of ``day_hours``; INPS pays each hour, so
@@ -57,6 +61,11 @@ class ParentalHourlyClause(BaseModel):
 
     day_hours: Decimal | None = Field(default=None, gt=0)
     month_hours: Decimal | None = Field(default=None, gt=0)
+    day_hours_by_role: dict[str, Annotated[Decimal, Field(gt=0)]] = Field(
+        default_factory=dict
+    )
+    minimum_daily_hours: Decimal | None = Field(default=None, gt=0)
+    local_agreement_optional: bool = False
     part_time_scaled: bool = False
     regulated: bool = False
     daily_quota_hours: bool = False
@@ -69,6 +78,17 @@ class ParentalHourlyClause(BaseModel):
             msg = "the hours of a day of leave or of a month of it, not both"
             raise ValueError(msg)
         return self
+
+    def equivalent_day(self, roles: frozenset[str]) -> Decimal | None:
+        """Return the role's national day equivalent, otherwise the standard one.
+
+        Returns:
+            The highest stated equivalent among matching roles, or ``day_hours``.
+        """
+        return max(
+            (hours for role, hours in self.day_hours_by_role.items() if role in roles),
+            default=self.day_hours,
+        )
 
     def sets_hours_on(self, day: date) -> bool:
         """Return whether the CCNL's own hours to a day of leave apply on ``day``.

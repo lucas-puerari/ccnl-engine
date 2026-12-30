@@ -78,6 +78,7 @@ class EarningsYtd:
         pension_deducted: Employee and employer pension fund contributions
             already deducted from the taxable income YTD, against the annual
             cap of D.Lgs. 252/2005 art. 8 c. 4.
+        nurse_overtime_taxed: Net nurses' overtime taxed at 5% YTD.
         renewal_taxed: Renewal increments taxed at 5% YTD (L. 199/2025
             art. 1 c. 7), outside ``taxable``: the gross tax the trattamento
             integrativo compares with the deduction counts them.
@@ -88,6 +89,7 @@ class EarningsYtd:
     inps_employee: Decimal = _ZERO
     pension_deducted: Decimal = _ZERO
     renewal_taxed: Decimal = _ZERO
+    nurse_overtime_taxed: Decimal = _ZERO
 
     def __post_init__(self) -> None:
         """Validate that every total but ``inps_employee`` is non-negative.

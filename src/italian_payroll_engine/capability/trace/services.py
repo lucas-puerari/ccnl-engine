@@ -65,6 +65,7 @@ _DECISION_FEATURES: dict[str, TraceState] = {
     "bonus_pdr": TraceState.SKIPPED,
     "rinnovo_substitute_tax": TraceState.NOT_APPLICABLE,
     "notte_festivi_turni_substitute_tax": TraceState.NOT_APPLICABLE,
+    "nurse_overtime_substitute_tax": TraceState.NOT_APPLICABLE,
     "pension_fund_contribution": TraceState.NOT_APPLICABLE,
     "assistance_contribution": TraceState.NOT_APPLICABLE,
     "contractual_funds": TraceState.NOT_APPLICABLE,

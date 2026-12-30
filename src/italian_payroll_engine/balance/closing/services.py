@@ -265,6 +265,9 @@ def _closing_cash(
             pension_deducted=op.earnings.pension_deducted
             + (_ZERO if amounts.pension is None else amounts.pension.deductible),
             renewal_taxed=op.earnings.renewal_taxed + events.renewal_taxed,
+            nurse_overtime_taxed=(
+                op.earnings.nurse_overtime_taxed + events.nurse_overtime_taxed
+            ),
         ),
         fringe=FringeYtd(
             value=op.fringe.value + events.fringe_value,
