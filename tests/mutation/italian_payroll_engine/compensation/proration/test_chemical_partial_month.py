@@ -1,10 +1,13 @@
 """Hourly deductions for a partly worked chemical-industry month."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
+from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.proration.services import run_proration
@@ -32,6 +35,10 @@ def test_chemical_hire_deducts_unworked_hours() -> None:
             roles=None,
             level_code="1",
             work_pattern=None,
+            employer=EmployerProfile(headcount=Headcount(50)),
+            weekly_hours=None,
+            full_time_weekly_hours=None,
+            full_time_week_days=None,
             service_percentage_pay=None,
             home_work=None,
         ),

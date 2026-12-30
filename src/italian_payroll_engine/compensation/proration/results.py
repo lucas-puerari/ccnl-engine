@@ -63,6 +63,8 @@ class RunProration:
         paid_until: Day the pay of an exit during the probation runs to,
             past the last day of ``span``; ``None`` for any other run.
         notice: What the run should know of the probation of an early exit.
+        schedule_covered: The span earns the monthly pay because it misses no
+            scheduled working day, even though its daily quotas are smaller.
     """
 
     span: tuple[date, date] | None
@@ -74,6 +76,7 @@ class RunProration:
     idle: bool = False
     paid_until: date | None = None
     notice: CalculationIssue | None = None
+    schedule_covered: bool = False
 
     @property
     def posts_pay(self) -> bool:
@@ -105,7 +108,7 @@ class RunProration:
             return MONTH_NOT_WORKED
         if self.hourly is not None:
             return self.hourly.reason
-        if not self.partial:
+        if not self.partial or self.schedule_covered:
             return None
         return RULE_MISSING if self.missing else PRORATED
 
@@ -123,7 +126,7 @@ class RunProration:
             return chain.scaled(Decimal(0))
         if self.hourly is not None:
             return self.hourly.apply(chain)
-        if not self.partial:
+        if not self.partial or self.schedule_covered:
             return chain
         proration = self.proration
         if proration is None:
@@ -150,6 +153,12 @@ class RunProration:
         if self.span is None:
             return {}
         first, last = self.span
+        if self.schedule_covered:
+            return {
+                "employed_from": first.isoformat(),
+                "employed_until": last.isoformat(),
+                "scheduled_working_days_covered": "true",
+            }
         proration = self.proration
         until = self.paid_until
         probation = {} if until is None else {"paid_until": until.isoformat()}

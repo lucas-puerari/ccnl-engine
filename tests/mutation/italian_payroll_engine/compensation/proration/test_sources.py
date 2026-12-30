@@ -14,6 +14,8 @@ from typing import TYPE_CHECKING, Any, cast
 
 import pytest
 
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.proration.results import RULE_MISSING
@@ -29,6 +31,7 @@ from italian_payroll_engine.employment.rest_day.inputs import Weekday
 from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
 from italian_payroll_engine.event.facade import AbsenceEvent
 from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
@@ -68,10 +71,11 @@ def _prorate(
         "ordinary_hours_worked": None,
         "weekly_hours": None,
         "full_time_weekly_hours": None,
+        "full_time_week_days": None,
         "hourly_pay_elements": None,
         "paid_holiday_days": None,
         "events": (),
-        "employer": SimpleNamespace(subsector=None),
+        "employer": EmployerProfile(headcount=Headcount(50)),
         **fields,
     }
     request = cast("Any", SimpleNamespace(**values))
@@ -95,6 +99,74 @@ def _renamed(ccnl: CCNL) -> CCNL:
 
 def _bare(ccnl: CCNL) -> CCNL:
     return ccnl.model_copy(update={"ruleset": None})
+
+
+@pytest.mark.parametrize("method", list(DailyDivisorMethod))
+@pytest.mark.parametrize("week_days", [5, 6])
+def test_first_scheduled_day_after_holiday_pays_the_month(
+    method: DailyDivisorMethod, week_days: int
+) -> None:
+    """May 1 is a holiday; May 2 is missed only in the six-day week.
+
+    From May 4, count 20 weekdays, 24 Mon-Sat days and 27 commercial days.
+    For six days the factors stay 20/22, 24/25, 24/26, 27/30, 160/173
+    and 20/21 respectively. For five days all methods pay the full 1,509.81.
+    """
+    ccnl = load_ccnl("metalmeccanico-federmeccanica")
+    work = present(ccnl.work_rules)
+    rules = present(work.absence_rules).model_copy(
+        update={"daily_divisor_method": method, "daily_hours": Decimal(8)}
+    )
+    ccnl = ccnl.model_copy(
+        update={"work_rules": work.model_copy(update={"absence_rules": rules})}
+    )
+    run = _prorate(
+        ccnl,
+        EmploymentPeriod(date(2026, 5, 4)),
+        (2026, 5),
+        full_time_week_days=week_days,
+    )
+    quotas = {
+        DailyDivisorMethod.BY_22: (20, 22),
+        DailyDivisorMethod.BY_25: (24, 25),
+        DailyDivisorMethod.BY_26: (24, 26),
+        DailyDivisorMethod.BY_30: (27, 30),
+        DailyDivisorMethod.BY_HOURLY: (160, 173),
+        DailyDivisorMethod.BY_MONTH_HOURS: (20, 21),
+    }
+    units, divisor = quotas[method]
+    expected = (
+        _CHAIN.base
+        if week_days == 5
+        else (_CHAIN.base * units / divisor).quantize(Decimal("0.01"))
+    )
+    assert run.apply(_CHAIN).base == expected
+    assert run.span == (date(2026, 5, 4), date(2026, 5, 31))
+    assert run.schedule_covered is (week_days == 5)
+
+
+def test_agreement_half_month_clause_takes_precedence() -> None:
+    """May 4 hire, Minerarie operaio: 23/25 of 1,509.81 is 1,389.03."""
+    run = _prorate(
+        load_ccnl("attivita-minerarie-assorisorse"),
+        EmploymentPeriod(date(2026, 5, 4)),
+        (2026, 5),
+        WorkerCategory.OPERAIO,
+    )
+    assert run.apply(_CHAIN).base == Decimal("1389.03")
+    assert not run.schedule_covered
+
+
+def test_patron_saint_is_not_a_missed_working_day() -> None:
+    """Feb 3 hire: only Feb 2 would be missed, but it is the patron holiday."""
+    run = _prorate(
+        load_ccnl("aziende-termali-federterme"),
+        EmploymentPeriod(date(2026, 2, 3)),
+        (2026, 2),
+        employer=EmployerProfile(headcount=Headcount(50), patron_saint_day="02-02"),
+    )
+    assert run.apply(_CHAIN).base == Decimal("1509.81")
+    assert run.schedule_covered
 
 
 def test_a_hire_is_not_an_exit_in_probation() -> None:
@@ -125,6 +197,25 @@ def test_an_exit_in_the_second_half_pays_the_whole_month() -> None:
     proration = _prorate(_AUTOSCUOLE, period, (2026, 2))
     assert proration.paid_until == date(2026, 2, 28)
     assert proration.apply(_CHAIN).base == Decimal("1509.81")
+
+
+def test_an_exit_in_probation_names_the_day_paid_to() -> None:
+    """Autoscuole art. 5 c. 5: an end on 10 June is paid to the 15th."""
+    period = EmploymentPeriod(
+        date(2026, 5, 4), date(2026, 6, 10), probation_until=date(2026, 8, 3)
+    )
+    proration = _prorate(_AUTOSCUOLE, period, (2026, 6))
+
+    assert proration.span == (date(2026, 6, 1), date(2026, 6, 10))
+    assert proration.paid_until == date(2026, 6, 15)
+    assert proration.inputs()["paid_until"] == "2026-06-15"
+    assert proration.inputs()["employed_until"] == "2026-06-10"
+    assert proration.inputs()["payable_days"] == "11"
+    assert _names(proration) == [
+        "ccnl/autoscuole-unasca:work_rules.absence_rules",
+        "ccnl/autoscuole-unasca:work_rules.probation_exit",
+    ]
+    assert proration.issue() is None
 
 
 def _hour_divided() -> CCNL:

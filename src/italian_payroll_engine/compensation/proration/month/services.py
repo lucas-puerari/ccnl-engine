@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import calendar
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -32,7 +32,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.compensation.hourly.month.models import MonthHours
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
-__all__ = ["counted_month"]
+__all__ = ["counted_month", "covers_working_days"]
 
 _LEGAL_WEEK = Decimal(40)
 
@@ -68,6 +68,31 @@ def _weekly(request: PeriodCalculationRequest) -> Decimal:
     """
     stated = request.weekly_hours or request.full_time_weekly_hours
     return _LEGAL_WEEK if stated is None else stated.value
+
+
+def covers_working_days(
+    request: PeriodCalculationRequest, ccnl: CCNL, span: tuple[date, date]
+) -> bool:
+    """Check the dates before and after the employed span of the month.
+
+    Returns:
+        Whether all scheduled non-holiday days are in ``span``.
+    """
+    first, last = span
+    start = first.replace(day=1)
+    end = calendar.monthrange(first.year, first.month)[1]
+    week = worker_week(
+        request.work_pattern,
+        _weekly(request),
+        request.full_time_week_days,
+        request.weekly_rest_day.number,
+    )
+    holidays = _holidays(request, ccnl)
+    outside = (*range(first.day - 1), *range(last.day, end))
+    return not any(
+        day.weekday() in week.hours and day not in holidays
+        for day in (start + timedelta(days=offset) for offset in outside)
+    )
 
 
 def _reject_rate(request: PeriodCalculationRequest) -> None:

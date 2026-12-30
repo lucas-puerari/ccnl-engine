@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.home_work.inputs import HomeWorkFacts
@@ -53,7 +54,7 @@ def _request(
         "work_pattern": None,
         "roles": frozenset(),
         "level_code": "4",
-        "employer": SimpleNamespace(subsector=None),
+        "employer": EmployerProfile(headcount=Headcount(50)),
         "contract_type": None,
         "full_time_week_days": None,
         "weekly_hours": None,

@@ -10,8 +10,9 @@ closes the month first:
   posts no monthly pay;
 - never an adjustment run, which corrects a run already closed.
 
-The run that posts it for a month the employment covers only in part pays
-the daily quotas of its employed days
+When a monthly paid worker misses no scheduled working day at either end
+of the month, the run pays the whole month. Otherwise it pays
+the daily quotas of the employed days
 (:mod:`~italian_payroll_engine.compensation.proration.rules`), read from the
 unpaid-absence
 rule of the CCNL (``work_rules.absence_rules``) and, for ``by_hourly``, its
@@ -61,7 +62,10 @@ from italian_payroll_engine.compensation.proration.hourly_rules import (
 from italian_payroll_engine.compensation.proration.hourly_rules import (
     hourly_rule as _hourly_rule,
 )
-from italian_payroll_engine.compensation.proration.month.services import counted_month
+from italian_payroll_engine.compensation.proration.month.services import (
+    counted_month,
+    covers_working_days,
+)
 from italian_payroll_engine.compensation.proration.policies import (
     PAYING_KINDS,
     partial_span,
@@ -199,6 +203,35 @@ def _whole_month(span: tuple[date, date]) -> bool:
     return first.day == 1 and (last + timedelta(days=1)).day == 1
 
 
+def _scheduled_month(
+    table: RunProration,
+    request: PeriodCalculationRequest,
+    ccnl: CCNL,
+    worker_category: WorkerCategory | None,
+) -> RunProration:
+    """Keep the monthly pay if only non-working dates lie outside employment.
+
+    Returns:
+        The proration with full pay for a covered schedule, or the unchanged
+        quota, including any specific agreement treatment.
+    """
+    span, quota = table.span, table.proration
+    if (
+        span is None
+        or quota is None
+        or quota.full
+        or table.paid_until is not None
+        or table.notice is not None
+    ):
+        return table
+    rules = present(present(ccnl.work_rules).absence_rules)
+    if worker_category in rules.half_month_categories:
+        return table
+    if covers_working_days(request, ccnl, span):
+        return replace(table, schedule_covered=True)
+    return table
+
+
 def run_proration(
     request: PeriodCalculationRequest,
     ccnl: CCNL,
@@ -221,7 +254,7 @@ def run_proration(
     home = home_work_basis(request, ccnl, day, worker_category)
     basis = home or percentage_basis(request, ccnl, day, table.apply)
     if basis is None:
-        return table
+        return _scheduled_month(table, request, ccnl, worker_category)
     clause = "service_percentage" if home is None else "home_work"
     provenance = present(getattr(ccnl.parameters, clause)).provenance
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
