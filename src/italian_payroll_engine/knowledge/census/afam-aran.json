@@ -1204,9 +1204,11 @@
       "discriminant": "secondment_preserves_accruals",
       "rule": "Il comando non pregiudica la posizione del dipendente agli effetti della maturazione dell’anzianità lavorativa, dei trattamenti di fine lavoro e di pensione e dello sviluppo professionale",
       "calculation": "transfer_pay",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "AFAM 2010 PDF p. 6: no secondment-specific evidence proves continuous service, pension and end-of-service accrual. Record the continuous employment facts instead of treating secondment as a break. On an eligible monthly TFR base of EUR 2,000, counting the month preserves EUR 138.20 at 6.91 percent; TFS and pension effects depend on the enrolled scheme."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/severance/test_afam_tfr_text.py::test_secondment_preserves_accruals_as_continuous_employment"
+      ],
+      "remediation": "AFAM 2010 PDF p. 6: record continuous employment and actual scheme facts; do not record a termination or unpaid suspension. This preserves credited service, pensionable pay and TFR accrual, not a separate payment or a pension award."
     },
     {
       "id": "travel_allowance_historic_domestic_daily_and_meals",
