@@ -13,6 +13,7 @@ from italian_payroll_engine.employment.period.inputs import (
     DismissalGround,
     TerminationCause,
 )
+from italian_payroll_engine.termination.notice.service.steps import AnnualNoticeSteps
 from italian_payroll_engine.termination.notice.types import NoticeStart
 
 __all__ = ["NoticeBand"]
@@ -92,6 +93,9 @@ class NoticeBand(BaseModel):
         minimum_days: With :attr:`days_per_year`, the shortest notice in
             days, a month counting 30 (art. G38: "un minimo di 2 mesi", 60).
         maximum_days: With :attr:`days_per_year`, the longest notice in days.
+        annual_steps: Capped annual increments added to the base calendar term.
+        notice_divisor: Divide the base term and increments by this number;
+            one keeps the full term, four gives a quarter.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -121,6 +125,8 @@ class NoticeBand(BaseModel):
     days_per_year: int | None = Field(default=None, ge=1)
     minimum_days: int | None = Field(default=None, ge=1)
     maximum_days: int | None = Field(default=None, ge=1)
+    annual_steps: AnnualNoticeSteps | None = None
+    notice_divisor: int = Field(default=1, ge=1)
 
     @property
     def hours(self) -> tuple[int | None, int | None]:
@@ -147,5 +153,14 @@ class NoticeBand(BaseModel):
             raise ValueError(msg)
         if self.saturday_counts and (self.six_day_week or not self.working_days):
             msg = "saturday_counts is a count of working days, not converted"
+            raise ValueError(msg)
+        if (self.annual_steps is not None or self.notice_divisor != 1) and (
+            self.working_days
+            or self.days_per_year is not None
+            or self.indemnity_months is not None
+        ):
+            msg = (
+                "annual steps and divisors require a calendar term without an override"
+            )
             raise ValueError(msg)
         return self
