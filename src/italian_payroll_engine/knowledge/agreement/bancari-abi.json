@@ -178,7 +178,7 @@
       },
       {
         "kind": "info",
-        "text": "WARNING, DECLARED READING: Signed coordinated arts. 7(5) and 8(1-2), PDF pp. 18, 20, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'Al rispetto dei tempi e delle procedure definite è condizionata l'applicazione del meccanismo di cui all'art. 8 che segue'; 'dopo 3 mesi dalla data di scadenza del contratto verrà corrisposto ... un apposito elemento della retribuzione pari al 30% del tasso di inflazione previsto applicato alla voce stipendio'. Transformation: expiry is 31 March 2026; if the art. 7 condition is met, the earliest payable month is July 2026, ending on renewal's effective date. The signed texts supply neither the projected inflation rate nor confirmation of art. 7 compliance. No euro amount is determinable from the supplied texts (at 3A1, each 1% of forecast rate would mean 2742.34 x 0.30 x 0.01 = EUR 8.23 a month). Do not assume a zero statutory entitlement: the conditional bridge remains a manual payroll input until a verified forecast and eligibility are supplied."
+        "text": "WARNING, DECLARED READING: Signed coordinated arts. 7(5) and 8(1-2), PDF pp. 18, 20, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'Al rispetto dei tempi e delle procedure definite è condizionata l'applicazione del meccanismo di cui all'art. 8 che segue'; 'dopo 3 mesi dalla data di scadenza del contratto verrà corrisposto ... un apposito elemento della retribuzione pari al 30% del tasso di inflazione previsto applicato alla voce stipendio'. The scheduled term ends on 31 March 2026 under art. 6. July 2026 is the earliest possible month only if that is the operative expiry, non-renewal is established and the art. 7 condition is met. Signed suspension or renewal terms, art. 7 compliance and an applicable forecast are not established by the available source texts. Carry-forward of the last salary table in the engine does not establish continued contractual force or exclusion of the art. 8 allowance. No automatic allowance is computed; at 3A1 each hypothetical percentage point would mean 2742.34 x 0.30 x 0.01 = EUR 8.23 a month. Do not treat missing evidence as a zero entitlement or pay an amount without verified dates, eligibility and forecast."
       },
       {
         "kind": "info",
@@ -17525,7 +17525,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "0734b26f0c819837ce0f5c38f729824929f82f63b4e4e32a8618236d7a9e4d62",
+    "source_hash": "89e23eddc6dc8db6658076dc0bd008c0d24b1411eca4de62f498172d8187ee4b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -690,9 +690,9 @@
       "discriminant": "three_months_inflation",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#coverage.notes.22",
       "calculation": "contract_expiry_allowance",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Arts. 7-8 pp. 18,20: '30% del tasso di inflazione previsto'; signed texts give no forecast or proof of procedural condition. Do not guess."
+      "remediation": "Art. 7 c. 5, signed PDF p. 18: \"Al rispetto dei tempi e delle procedure definite\". Confirm compliance with the bargaining procedure and the applicable forecast before applying the three-month rule. No native calculation."
     },
     {
       "id": "disability_allowance_dependent_child",
@@ -807,9 +807,9 @@
       "discriminant": "post_expiry",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#coverage.notes.22",
       "calculation": "equalisation_element",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 8 p. 20: '30% del tasso di inflazione previsto'; forecast and art. 7(5) condition are not supplied by signed texts. No amount inferred."
+      "remediation": "Art. 8 cc. 1-2, signed PDF p. 20: \"pari al 30% del tasso di inflazione previsto\". This is the same Art. 8 payment, not a second equalisation element. Confirm its applicability and rate; do not infer zero. No native calculation."
     },
     {
       "id": "family_leave_violence_four_months",
@@ -3797,9 +3797,9 @@
       "discriminant": "expired_ccnl",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#coverage.notes.22",
       "calculation": "wage_bridge",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Arts. 7-8 pp. 18, 20: 'è condizionata l'applicazione del meccanismo'; no signed forecast or confirmation of conditions. No guessed bridge."
+      "remediation": "Art. 8 c. 1, signed PDF p. 20: \"dopo 3 mesi dalla data di scadenza del contratto\". Confirm whether the operative expiry is suspended or the allowance is excluded by a signed agreement before assigning the start month. No native calculation."
     },
     {
       "id": "wage_bridge_generational_25",

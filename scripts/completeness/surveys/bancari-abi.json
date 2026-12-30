@@ -472,10 +472,10 @@
     {
       "id": "contract_expiry_allowance",
       "variant": "three_months_inflation",
-      "clause": "PDF page 364",
-      "text": 2,
-      "page": 364,
-      "quote": "apposito elemento della retribuzione pari al 30% del",
+      "clause": "Art. 7 c. 5",
+      "text": 5,
+      "page": 18,
+      "quote": "Al rispetto dei tempi e delle procedure definite",
       "requirement_ids": [
         "contract_expiry_allowance_three_months_inflation"
       ]
@@ -538,10 +538,10 @@
     {
       "id": "equalisation_element",
       "variant": "post_expiry",
-      "clause": "Art. 8",
-      "text": 0,
-      "page": 22,
-      "quote": "rà corrisposto alle lavoratrici/lavoratori un apposito elemento della retribuzione pari al\n              30% del tasso di inflazione previsto applicato alla voce stipendio.",
+      "clause": "Art. 8 cc. 1-2",
+      "text": 5,
+      "page": 20,
+      "quote": "pari al 30% del tasso di inflazione previsto",
       "requirement_ids": [
         "equalisation_element_post_expiry"
       ]
@@ -2397,10 +2397,10 @@
     {
       "id": "wage_bridge",
       "variant": "expired_ccnl",
-      "clause": "Art. 8",
-      "text": 2,
-      "page": 21,
-      "quote": "In caso di mancato accordo, dopo 3 mesi dalla\ndata di scadenza del contratto verrà corrisposto alle\nlavoratrici/lavoratori un apposito elemento della\nretribuzione pari al 30% del tasso di inflazione previsto\napplicato alla voce stipendio.",
+      "clause": "Art. 8 c. 1",
+      "text": 5,
+      "page": 20,
+      "quote": "dopo 3 mesi dalla data di scadenza del contratto",
       "requirement_ids": [
         "wage_bridge_expired_ccnl"
       ]
