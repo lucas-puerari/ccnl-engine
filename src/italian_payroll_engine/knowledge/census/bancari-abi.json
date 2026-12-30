@@ -3046,11 +3046,13 @@
         "section": "Art. 66 c. 4, signed PDF p. 172"
       },
       "discriminant": "tuberculosis",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 66 c. 4, signed PDF p. 172: \"cura, in ambedue le circostanze per tbc\". Accept a certified qualifying TB case and apply the existing 50 percent extension with the contractual minimum and cap; do not make a disability declaration a proxy for TB."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_abi_comporto_text.py::test_certified_tuberculosis_uses_the_minimum_and_maximum"
+      ],
+      "remediation": "Art. 66 c. 4, signed PDF pp. 172-173: \"cura, in ambedue le circostanze per tbc\". Certify the sanatorium stay or need for care with SicknessEpisode.serious_illness_kind=tuberculosis_care. The serious-illness bands extend the ordinary period by 50 percent with a 12-month floor and 30-month cap."
     },
     {
       "id": "sickness_unpaid_extension",

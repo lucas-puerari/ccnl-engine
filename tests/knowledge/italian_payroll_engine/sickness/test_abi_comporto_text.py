@@ -107,6 +107,20 @@ def test_severe_disability_one_and_a_half_times() -> None:
     )
 
 
+def test_certified_tuberculosis_uses_the_minimum_and_maximum() -> None:
+    """Art. 66(4), pp. 172-173: 150% with bounds of 12 and 30 months.
+
+    At EUR 100/day, the last ten protected days pay EUR 1,000 instead of
+    zero: days 351-360 for six ordinary months, and 891-900 for 22 months.
+    The next ten days pay zero even with the certificate.
+    """
+    kind = SeriousIllnessKind.TUBERCULOSIS_CARE
+    for seniority, first in ((0, 351), (132, 531), (312, 891)):
+        assert _ten_days(seniority, first) == Decimal(0)
+        assert _ten_days(seniority, first, kind=kind) == Decimal(1000)
+        assert _ten_days(seniority, first + 10, kind=kind) == Decimal(0)
+
+
 def test_dialysis_days_do_not_exhaust_the_sickness_pay() -> None:
     """Art. 66 c. 6, PDF p. 173: ten dialysis days do not count.
 
