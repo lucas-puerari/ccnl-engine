@@ -146,11 +146,13 @@
         "section": "Art. 76 cc. 2, 4"
       },
       "discriminant": "all",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#parameters.fourteenth_accrual",
       "calculation": "fourteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The collected Federcasa loader test checks only additional_months=14, not June payment, its global-pay amount or accrual. Missing a Federcasa June run testing all three."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_calendar_year_fourteenth_text.py::test_calendar_year_payment_and_settlement[federcasa]"
+      ],
+      "remediation": "Recheck the advance, the calendar-year instalments and their reconciliation if the signed clause changes."
     },
     {
       "id": "hourly_base_fourteen_months",

@@ -8,7 +8,7 @@
 | **Codice CNEL** | I022 |
 | **Ultimo rinnovo** | 11 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 19 su 167 |
+| **Clausole con risposta** | 20 su 167 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -168,7 +168,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Categoria di inquadramento | CCNL 2000 art. 2 | non ancora calcolata |
     | Differenza retributiva per reggenza | R.D. 148/1931 allegato A art. 18 | non ancora calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 8 clausole, 0 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 8 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Incentivo vendita biglietti (2 clausole) | Art. 36 comma 5 | non ancora calcolata |
@@ -176,7 +176,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Premio di risultato | Art. 4 comma 2 | non ancora calcolata |
     | Premio di risultato | CCNL 1997 art. 6 | non ancora calcolata |
     | Premio per guida senza incidenti | Art. 13 | non ancora calcolata |
-    | Quattordicesima | Art. 19 | non ancora calcolata |
+    | Quattordicesima | Art. 19 | calcolata |
     | Tredicesima | Art. 18 | non ancora calcolata |
 
 ??? note "Orario, straordinari e turni: 9 clausole, 2 calcolate"

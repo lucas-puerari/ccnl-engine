@@ -28,7 +28,10 @@ from italian_payroll_engine.extra_month.models import (
 )
 from italian_payroll_engine.extra_month.offset.services import offset_fourteenth
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
-from italian_payroll_engine.extra_month.schedule.rules import extra_payment_date
+from italian_payroll_engine.extra_month.schedule.rules import (
+    extra_payment_date,
+    settlement_payment_date,
+)
 from italian_payroll_engine.extra_month.services import run_schedule
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.pay_item.services import _apply_extra_month_policy
@@ -44,6 +47,7 @@ if TYPE_CHECKING:
         FourteenthPriorExtraOffset,
     )
     from italian_payroll_engine.extra_month.parental.services import KindDays
+    from italian_payroll_engine.extra_month.schedule.models import ExtraMonthSchedule
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
     from italian_payroll_engine.run.models import PayrollRunId
     from italian_payroll_engine.withholding.schedule.models import WithholdingSlot
@@ -89,7 +93,7 @@ def resolve_withholding_schedule(
     if request.withholding_schedule is not None:
         return request.withholding_schedule
     tax_year = payment.tax_year
-    calendar = standard_calendar(ccnl, tax_year, competence)
+    calendar = standard_calendar(ccnl, tax_year, competence, request.employment_period)
     paid = request.opening_state.cash.payments
     planned = request.planned_payments
     if planned is None:
@@ -133,8 +137,13 @@ def _projected(
         p
         for p in projected
         if (kind := p.run_id.kind.value) not in extra
-        or extra_payment_date(
-            ccnl, kind, p.run_id.year, p.run_id.month, p.payment_date.day
+        or settlement_payment_date(
+            ccnl,
+            kind,
+            p.run_id.month,
+            extra_payment_date(
+                ccnl, kind, p.run_id.year, p.run_id.month, p.payment_date.day
+            ),
         )
         <= ended_on
     )
@@ -208,6 +217,8 @@ def upcoming_recurring_gross(
     fourteenth_offset: FourteenthPriorExtraOffset | None = None,
     prior_extra_month_amount: Decimal | None = None,
     paid_days: KindDays | None = None,
+    *,
+    extra_months: tuple[ExtraMonthSchedule, ...] = (),
 ) -> Decimal:
     """Project the recurring gross of the slots after the current one.
 
@@ -231,6 +242,7 @@ def upcoming_recurring_gross(
             month worked.
         fourteenth_offset: Contract clause crediting a pre-existing extra month.
         paid_days: Days whose ratei the months already paid, by extra month.
+        extra_months: Effective schedules for extra months paid in advance.
         prior_extra_month_amount: Full historical extra monthly amount, excluding
             merit awards; ``None`` when unknown.
 
@@ -240,7 +252,7 @@ def upcoming_recurring_gross(
     total = _ZERO
     paid = {} if paid_days is None else paid_days
     for slot in upcoming:
-        fraction = _slot_fraction(slot, employment, rule, pattern, paid)
+        fraction = _slot_fraction(slot, employment, rule, pattern, paid, extra_months)
         chain = _apply_extra_month_policy(
             regular_chain,
             slot.run.run_kind,
@@ -264,6 +276,7 @@ def _slot_fraction(
     rule: MonthAccrualRule,
     pattern: WorkPattern | None,
     paid: KindDays,
+    extra_months: tuple[ExtraMonthSchedule, ...] = (),
 ) -> Decimal:
     """Return the share of a monthly pay the run of ``slot`` will pay.
 
@@ -276,7 +289,14 @@ def _slot_fraction(
     if kind not in {k.value for k in ExtraMonthKind}:
         idle = pattern is not None and not pattern.works_in(slot.run.month)
         return _ZERO if idle else slot.pay_fraction
-    extra = run_schedule(ExtraMonthKind(kind), slot.run.month, slot.pay_fraction)
+    extra = next(
+        (
+            s
+            for s in extra_months
+            if s.advances and s.kind.value == kind and s.payment_month == slot.run.month
+        ),
+        None,
+    ) or run_schedule(ExtraMonthKind(kind), slot.run.month, slot.pay_fraction)
     return ExtraMonthAccrual.of(
         extra,
         slot.run.year,

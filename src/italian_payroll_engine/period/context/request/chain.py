@@ -11,6 +11,7 @@ from italian_payroll_engine.compensation.change.stretch.models import MonthChain
 from italian_payroll_engine.compensation.duties.rules import terms_day, with_duties
 from italian_payroll_engine.compensation.element.services import _resolve_chain
 from italian_payroll_engine.compensation.entry.step.rules import step_started_on
+from italian_payroll_engine.compensation.payment_day.rules import service_pay_date
 from italian_payroll_engine.compensation.seasonal.rules import with_seasonal_supplement
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.lodging.chain import with_lodging
@@ -103,9 +104,12 @@ def _category_chain(
         scaling applied to it.
     """
     hired_on = getattr(request.employment_period, "started_on", None)
+    service_on = service_pay_date(
+        contract.tctx.pay, contract.ccnl, request.employment_period
+    )
     months = seniority_months_at(
         request.seniority,
-        contract.tctx.pay,
+        service_on,
         contract.ccnl.parameters.seniority_increments.mid_month_days,
     )
     if months is not None and seniority_conversion(contract.ccnl, request):
@@ -118,21 +122,21 @@ def _category_chain(
                 age_rule(increments.counted_from_age, worker_category),
                 request.seniority.birth_date,
                 hired_on,
-                contract.tctx.pay,
+                service_on,
             ),
             freezes_of_hire(
                 freezes_at(increments, request.level_code),
                 months,
-                contract.tctx.pay,
+                service_on,
                 hired_on,
             ),
             request.seniority.as_of,
-            contract.tctx.pay,
+            service_on,
         )
         months = months_in_cohort(
             months,
             increments.hired_until,
-            contract.tctx.pay,
+            service_on,
             hired_on,
         )
     # An unknown apprenticeship duration counts the service alone (a lower

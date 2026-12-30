@@ -1,5 +1,8 @@
 """When the CCNL pays an extra month, and the twelve months it accrues over."""
 
+from __future__ import annotations
+
+from datetime import date
 from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -21,6 +24,12 @@ class AccrualYear(BaseModel):
         pay_month: Month whose pay the extra month is, when it is paid from
             then on and the clause names no other: the pay in force on the day
             of the payment.  ``None`` for that of the last of the twelve.
+        advance_payment_month: Competence month of a payment before accrual ends.
+        late_hire_cutoff: Last eligible hire date (month, day) for the advance;
+            later hires are paid when the window closes. Defaults to the last
+            day of the advance competence month.
+        advance_requires_month_end: Settle earlier departures in the final
+            pay rather than the ordinary extra run, even if it is paid early.
         provenance: Source of the clause.
     """
 
@@ -28,7 +37,20 @@ class AccrualYear(BaseModel):
 
     first_month: int = Field(ge=1, le=12)
     pay_month: int | None = Field(default=None, ge=1, le=12)
+    advance_payment_month: int | None = Field(default=None, ge=1, le=12)
+    late_hire_cutoff: tuple[int, int] | None = None
+    advance_requires_month_end: bool = False
     provenance: RuleProvenance
+
+    @model_validator(mode="after")
+    def _check_advance(self) -> Self:
+        advance = self.advance_payment_month
+        if advance is not None and (self.first_month != 1 or advance == 12):
+            msg = "advance requires a calendar-year window and payment before December"
+            raise ValueError(msg)
+        if self.late_hire_cutoff is not None:
+            date(2001, *self.late_hire_cutoff)
+        return self
 
     @property
     def last_month(self) -> int:

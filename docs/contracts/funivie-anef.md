@@ -8,7 +8,7 @@
 | **Codice CNEL** | I911 |
 | **Ultimo rinnovo** | 16 maggio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 6 su 102 |
+| **Clausole con risposta** | 8 su 102 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -110,8 +110,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio di risultato | Art. 2.3 B c. 1 | non ancora calcolata |
-    | Quattordicesima | Art. 11 c. 15 | calcolata, lettura da confermare |
-    | Quattordicesima | Art. 21 | calcolata, lettura da confermare |
+    | Quattordicesima | Art. 11 c. 15 | calcolata |
+    | Quattordicesima | Art. 21 | calcolata |
     | Tredicesima | Art. 11 c. 15 | calcolata, lettura da confermare |
     | Tredicesima | Art. 20 | calcolata, lettura da confermare |
 

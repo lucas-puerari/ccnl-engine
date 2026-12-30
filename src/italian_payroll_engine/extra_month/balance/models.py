@@ -85,6 +85,8 @@ class ExtraMonthWindow:
             months for its ratei, which a CCNL may withhold when it pays them
             (Autoscuole art. 23 D c. 5); ``None`` when not known: a state of
             an earlier schema, an import without it, months not recorded.
+        advance: Weighted twelfths, gross, and TFR-eligible gross actually
+            paid before the window closed, for year-end or termination true-up.
 
     Raises:
         InvalidInputError: When a value is out of range or a list of days is
@@ -104,6 +106,7 @@ class ExtraMonthWindow:
     liquidated_weighted: Decimal | None = None
     kind_non_accruing_days: tuple[date, ...] = ()
     insurer_ratei: Decimal | None = None
+    advance: tuple[Decimal, Decimal, Decimal] | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         path = "ExtraMonthWindow"

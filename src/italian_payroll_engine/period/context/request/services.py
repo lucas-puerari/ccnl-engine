@@ -14,6 +14,7 @@ from italian_payroll_engine.apprenticeship.completion import (
     contribution_contract,
     training_end,
 )
+from italian_payroll_engine.calendar.services import advance_schedules
 from italian_payroll_engine.catalog.services import resolve_ccnl
 from italian_payroll_engine.compensation.duties.rules import split_month
 from italian_payroll_engine.compensation.entry.term.rules import on_term_level
@@ -237,6 +238,9 @@ def build_context(
         contract.ccnl.parameters.fourteenth_prior_extra_offset,
         request.prior_extra_month_amount,
         paid_days(request),
+        extra_months=advance_schedules(
+            contract.ccnl, payment.run_id.year, competence, request.employment_period
+        ),
     )
     accrual = run_accrual(request, contract.ccnl, competence)
     if basis is not None:

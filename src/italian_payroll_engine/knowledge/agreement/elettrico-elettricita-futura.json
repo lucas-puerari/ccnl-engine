@@ -1443,7 +1443,49 @@
           }
         }
       }
-    ]
+    ],
+    "fourteenth_accrual": {
+      "first_month": 1,
+      "advance_payment_month": 6,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "filctem-ccnl-elettrico-2025",
+            "title": "CCNL settore elettrico 2025-2027, testo integrale (FILCTEM-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/elettrico/251223_%20ELETTRICO_CCNL%202025-2027%20-%20TESTO%20INTEGRALE.pdf",
+            "sha256": "ed6009cfc644dddfb5836b427f4c2cbf5bf6d9c0c53bfe90afecaa7a20aebec9"
+          },
+          "page": "132",
+          "section": "Art. 40",
+          "quote": "Queste due mensilità aggiuntive sono riferite ad anno solare"
+        },
+        "transformation": "June advances the calendar year. Use the June close as the hire cut-off and settle later hires at year end. Limit entitlement to qualifying service, reconciling the advance at the window close or termination."
+      }
+    },
+    "probation_exit_exclusion": {
+      "kinds": [
+        "fourteenth"
+      ],
+      "valid_from": "2025-04-01",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "filctem-ccnl-elettrico-2025",
+            "title": "CCNL settore elettrico 2025-2027, testo integrale (FILCTEM-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/elettrico/251223_%20ELETTRICO_CCNL%202025-2027%20-%20TESTO%20INTEGRALE.pdf",
+            "sha256": "ed6009cfc644dddfb5836b427f4c2cbf5bf6d9c0c53bfe90afecaa7a20aebec9"
+          },
+          "page": "132",
+          "section": "Art. 40",
+          "quote": "non in prova, ha diritto a tanti"
+        },
+        "transformation": "On an exit during probation, do not pay partial fourteenth-month instalments."
+      }
+    }
   },
   "levels": [
     {
@@ -4354,7 +4396,7 @@
     "effective_from": "2025-04-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216334",
-    "source_hash": "d11e4c68e6dae434334169438164b4a295cb0c2a56bc6ab23165b74779a59472",
+    "source_hash": "77c2c9b12c07b83f17df7fa2d9e1fe120c2f331b70696e241699da91ed3c5f40",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
