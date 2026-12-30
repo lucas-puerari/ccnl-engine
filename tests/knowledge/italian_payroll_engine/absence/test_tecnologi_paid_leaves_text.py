@@ -3,8 +3,11 @@
 2024 Arts. 95, 101 pp. 113, 119-120. Only the sequence fixes salary.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -15,7 +18,6 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from italian_payroll_engine.event.types import WorkEvent
 from italian_payroll_engine.events import (
     AbsenceEvent,
     LeaveTakenEvent,
@@ -31,8 +33,14 @@ from italian_payroll_engine.inputs import (
     WorkerCategory,
 )
 from italian_payroll_engine.leave.types import LeaveBucket
-from italian_payroll_engine.period.results import PeriodResult
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    gross_before_public_tfr,
+)
 from tests.knowledge.italian_payroll_engine.support import EMPLOYER
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("universita-tecnologi-aran")
 
@@ -84,7 +92,11 @@ def test_four_suppressed_holiday_days() -> None:
             regular.closing_state.accrual.leave.balance(LeaveBucket.FERIE, 2026).accrued
             == ferie / 12
         )
-        assert taken.period_gross == regular.period_gross == Decimal("2878.15")
+        assert (
+            gross_before_public_tfr(taken)
+            == gross_before_public_tfr(regular)
+            == Decimal("2878.15")
+        )
 
 
 def test_maternity_leave() -> None:
@@ -92,8 +104,8 @@ def test_maternity_leave() -> None:
     regular = _run()
     leave = _run(MaternityLeaveEvent(date(2026, 3, 1), date(2026, 3, 31)))
     assert (
-        leave.period_gross - leave.unpaid_absence_deduction
-        == regular.period_gross
+        gross_before_public_tfr(leave) - leave.unpaid_absence_deduction
+        == gross_before_public_tfr(regular)
         == Decimal("2878.15")
     )
 
@@ -118,11 +130,13 @@ def test_child_sickness() -> None:
     paid = _run(child(25))
     unpaid = _run(child(30))
     assert (
-        paid.period_gross - paid.unpaid_absence_deduction
-        == regular.period_gross
+        gross_before_public_tfr(paid) - paid.unpaid_absence_deduction
+        == gross_before_public_tfr(regular)
         == Decimal("2878.15")
     )
-    assert unpaid.period_gross - unpaid.unpaid_absence_deduction == Decimal("2398.46")
+    assert gross_before_public_tfr(unpaid) - unpaid.unpaid_absence_deduction == Decimal(
+        "2398.46"
+    )
 
 
 def test_medical_visits() -> None:
@@ -139,9 +153,9 @@ def test_medical_visits() -> None:
     )
     hourly = _run(MedicalVisitEvent(date(2026, 3, 2), Decimal(2), Decimal(12)))
     for result in (daily, hourly):
-        assert result.period_gross - result.unpaid_absence_deduction == Decimal(
-            "2878.15"
-        )
+        assert gross_before_public_tfr(
+            result
+        ) - result.unpaid_absence_deduction == Decimal("2878.15")
         assert not any(i.code.startswith("medical_visit_hours_") for i in result.issues)
     assert sum(
         (i.amount for i in daily.pay_items if i.kind == "absence_deduction"), Decimal(0)

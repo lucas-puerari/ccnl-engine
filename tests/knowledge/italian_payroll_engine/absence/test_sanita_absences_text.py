@@ -35,6 +35,9 @@ from italian_payroll_engine.events import (
     StudyPermitKind,
     WorkInjuryEvent,
 )
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    gross_before_public_tfr,
+)
 from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid
 from tests.knowledge.italian_payroll_engine.sanita_cases import run
 
@@ -54,7 +57,7 @@ def _kept(result: PeriodResult) -> Decimal:
     Returns:
         The gross less the days off, once.
     """
-    return result.period_gross - paid(result, "_abs")
+    return gross_before_public_tfr(result) - paid(result, "_abs")
 
 
 @pytest.mark.parametrize(
@@ -126,6 +129,6 @@ def test_the_150_hours_of_study() -> None:
             _WEEK[0], StudyPermitKind.RIGHT_TO_STUDY, Decimal(1), Decimal(before)
         )
 
-    assert run(3, study(149)).period_gross == _PAY
+    assert gross_before_public_tfr(run(3, study(149))) == _PAY
     with pytest.raises(InvalidInputError, match="of the 150 the CCNL pays"):
         run(3, study(150))

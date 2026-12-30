@@ -15,6 +15,8 @@ from italian_payroll_engine.absence.insured.public.handlers import by_payer
 from italian_payroll_engine.absence.insured.public.rules import PublicPay, PublicPayer
 from italian_payroll_engine.absence.insured.public.services import post_public_leave
 from italian_payroll_engine.absence.payer.models import DayCover
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.event.handlers import EventEffect
 from italian_payroll_engine.events import (
     AbsenceEvent,
@@ -222,3 +224,52 @@ def test_the_notice_on_a_day_no_clause_prices(
         (i.code, i.message, i.status.value, i.capability, str(i.cause), i.blocks)
         for i in effect.issues
     ] == ([expected] if said else [])
+
+
+@pytest.mark.parametrize(
+    ("case", "expected"),
+    [
+        ("school", "34.17"),
+        ("protected", "0"),
+        ("no-pay-terms", "0"),
+        ("no-agreement", "0"),
+        ("zero-month", "0"),
+        ("not-in-quota", "0"),
+        ("in-kind", "0"),
+    ],
+)
+def test_only_noncreditable_leave_removes_tfr_only_pay(
+    case: str, expected: str
+) -> None:
+    """Five days deduct 385.11, including 205.00 x 5/30 = 34.17 RPD."""
+    ctx = context()
+    insured = present(ctx.insured)
+    ccnl = load_ccnl("istruzione-ricerca-aran")
+    teacher = ccnl.level_by_code("DOCENTE_SECONDARIA")
+    rpd = next(a for a in teacher.fixed_allowances if a.code == "RPD_0")
+    if case == "not-in-quota":
+        rpd = rpd.model_copy(update={"absence_relevant": False})
+    if case == "in-kind":
+        rpd = rpd.model_copy(update={"in_kind": True})
+    chain = MonthlyPayChain(Decimal("2105.69"), Decimal(0), ((rpd, Decimal(205)),))
+    if case == "zero-month":
+        chain = chain.scaled(Decimal(0))
+    month = replace(present(insured.pay), chain=chain)
+    effect = post_public_leave(
+        "child_sickness",
+        PublicPay(
+            Decimal(5),
+            Decimal("385.11"),
+            Decimal(0),
+            Decimal(5),
+            outside_tfs=Decimal(0) if case == "protected" else Decimal("385.11"),
+        ),
+        (_WEEK[0], _WEEK[-1]),
+        None,
+        replace(insured, pay=None if case == "no-pay-terms" else month),
+        replace(
+            ctx,
+            hourly=replace(ctx.hourly, ccnl=None if case == "no-agreement" else ccnl),
+        ),
+    )
+    assert effect.tfr_only_lost == Decimal(expected)

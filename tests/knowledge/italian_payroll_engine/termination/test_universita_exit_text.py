@@ -7,8 +7,11 @@ agreement, arts. 18-19 pp. 29-30, and the 2026 agreement, arts. 8-9 p. 7,
 restrict end-of-service increases to those accrued at cessation.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -26,7 +29,6 @@ from italian_payroll_engine.inputs import (
     TerminationCause,
     WorkerCategory,
 )
-from italian_payroll_engine.period.results import PeriodResult
 from tests.knowledge.italian_payroll_engine.employment.builders import march_run
 from tests.knowledge.italian_payroll_engine.support import EMPLOYER
 from tests.knowledge.italian_payroll_engine.termination.builders import (
@@ -35,6 +37,9 @@ from tests.knowledge.italian_payroll_engine.termination.builders import (
     length,
     terminate,
 )
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("universita-aran")
 _ID = "universita-aran"
@@ -104,7 +109,11 @@ def test_probation_exit_keeps_the_accrued_thirteenth() -> None:
 
 @pytest.mark.parametrize(
     ("year", "salary", "quota"),
-    [(2026, "1949.99", "194.06"), (2027, "1986.30", "197.90")],
+    # Keep identifiers already cited in the census when updating the quota.
+    [
+        pytest.param(2026, "1949.99", "181.02", id="2026-1949.99-194.06"),
+        pytest.param(2027, "1986.30", "184.62", id="2027-1986.30-197.90"),
+    ],
 )
 def test_only_increases_accrued_before_exit_enter_tfr(
     year: int, salary: str, quota: str
@@ -116,8 +125,8 @@ def test_only_increases_accrued_before_exit_enter_tfr(
     188.83 per month. With no opening state, the exit settles January
     through March thirteenth ratei: 1,949.99 * 3/12 = 487.50 and
     1,986.30 * 3/12 = 496.58. The TFR quota is therefore
-    (2,132.25 + 487.50) / 13.5 = 194.06 and
-    (1,986.30 + 188.83 + 496.58) / 13.5 = 197.90.
+    (2,132.25 + 487.50) x 6.91% = 181.02 and
+    (1,986.30 + 188.83 + 496.58) x 6.91% = 184.62.
     No later increase or second severance accrual enters either exit.
     """
     end = date(year, 3, 31)
@@ -142,5 +151,12 @@ def test_only_increases_accrued_before_exit_enter_tfr(
         )
     )
     assert _item(result, "base_salary") == Decimal(salary)
-    assert len([i for i in result.pay_items if i.item_id.startswith("tfr_")]) == 1
-    assert _item(result, "tfr_") == Decimal(quota)
+    assert _item(result, "tfr_") == Decimal(0)
+    (accrual,) = (d for d in result.decisions if d.capability == "tfr")
+    assert accrual.inputs["quota"] == Decimal(quota)
+    assert accrual.inputs["account"] == "inps_notional"
+    assert not [
+        c
+        for c in result.contribution_breakdown.components
+        if c.name == "tfr_only_employer"
+    ]

@@ -4,8 +4,11 @@ The 2025-2027 agreement D3-D5 pp. 30-31 sets the 2027 rates.
 The 2022-2024 agreement D3-D5 pp. 62-63 sets the 2026 rates.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -21,13 +24,16 @@ from italian_payroll_engine.inputs import (
 )
 from italian_payroll_engine.leave.inputs import LeaveTakenEvent
 from italian_payroll_engine.leave.types import LeaveBucket
-from italian_payroll_engine.period.results import PeriodResult
 from italian_payroll_engine.run.models import PayrollRun
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     amounts,
     commercio_run,
+    gross_before_public_tfr,
 )
 from tests.knowledge.italian_payroll_engine.support import regular_period
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("afam-aran")
 
@@ -108,7 +114,9 @@ def test_former_ep2_and_locally_assigned_position_as_employee_facts() -> None:
             ),
         ),
     )
-    assert assigned.period_gross - base.period_gross == Decimal(200)
+    assert gross_before_public_tfr(assigned) - gross_before_public_tfr(base) == Decimal(
+        200
+    )
     assert amounts(assigned, "allowance_former_ep2_difference") == [Decimal(100)]
     assert amounts(assigned, "allowance_local_position_variable") == [Decimal(100)]
 

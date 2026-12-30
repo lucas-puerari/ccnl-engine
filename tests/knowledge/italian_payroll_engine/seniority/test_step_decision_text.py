@@ -1,29 +1,40 @@
 """Documented decisions moving a pay-step eligibility date."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
 import pytest
 
 from italian_payroll_engine.inputs import SeniorityFact, SenioritySource, WorkerCategory
-from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    commercio_run,
+    gross_before_public_tfr,
+)
 
 pytestmark = [pytest.mark.census("afam-aran"), pytest.mark.census("enti-ricerca-aran")]
 
 
 def _gross(agreement: str, level: str, months: int, adjustment: int) -> Decimal:
+    """Price the seniority step for comparison with the signed table.
+
+    Returns:
+        The gross before the statutory reduction.
+    """
     seniority = SeniorityFact(
         months=months,
         as_of=date(2026, 3, 1),
         source=SenioritySource.EMPLOYER_RECORDS,
         step_months_adjustment=adjustment,
     )
-    return commercio_run(
+    result = commercio_run(
         ccnl_id=agreement,
         level_code=level,
         category=WorkerCategory.IMPIEGATO,
         seniority=seniority,
-    ).period_gross
+    )
+    return gross_before_public_tfr(result)
 
 
 def test_no_seniority_fact_keeps_existing_pay() -> None:

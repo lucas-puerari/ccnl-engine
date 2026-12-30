@@ -64,7 +64,31 @@
     },
     "workers_estimate": "1254737",
     "public_pension_fund": "ctps",
-    "public_life_insurance": false
+    "public_life_insurance": false,
+    "public_end_of_service_items": [
+      {
+        "codes": [
+          "IND_ATENEO"
+        ],
+        "tfr_only": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-universita-2006-2009",
+              "title": "CCNL Università 2006-2009",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+              "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f"
+            },
+            "section": "Art. 85(2)",
+            "page": "61",
+            "quote": "è considerata utile ai fini del calcolo della base per l’indennità di buonuscita."
+          },
+          "transformation": "Useful for TFS and therefore also TFR under CCNQ art. 4(1)(e)."
+        }
+      }
+    ]
   },
   "parameters": {
     "hourly_divisor": {
@@ -1684,7 +1708,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "4f752f184300776d4b90a8cb74c6b28c05a0e8d7a314d9199378df809203044b",
+    "source_hash": "c3e9ad86ba22a258b835ce9b312700de262269142995cd290ff5d91cea8008e7",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

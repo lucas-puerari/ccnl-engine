@@ -27,6 +27,7 @@ from italian_payroll_engine.contribution.rate.models import (
     PublicEnamRate,
     PublicFundRates,
     PublicLifeInsuranceRates,
+    PublicNaspiRate,
 )
 from italian_payroll_engine.contribution.sick_pay_supplement.models import (
     SickPaySupplement,
@@ -132,6 +133,7 @@ class InpsRawRates(BaseModel):
     public_funds: dict[PublicPensionFund, PublicFundRates] = {}
     end_of_service: EndOfServiceRates | None = None
     public_credit: PublicCreditRate | None = None
+    public_naspi: PublicNaspiRate | None = None
     public_life_insurance: PublicLifeInsuranceRates | None = None
     public_enam: PublicEnamRate | None = None
     ceiling_provenance: RuleProvenance | None = None

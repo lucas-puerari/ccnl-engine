@@ -42,13 +42,13 @@ def _first_month(hired: date) -> PeriodResult:
 
 
 def test_a_hire_on_the_first_day_of_the_table_is_paid_its_days() -> None:
-    """Six thirtieths of 2,750.00, with the divisor in the decision."""
+    """Six thirtieths give 550.00; less 550.00 x .80 x .025 gives 539.00."""
     result = _first_month(date(2026, 2, 25))
     (decision,) = [d.inputs for d in result.decisions if d.capability == "base_salary"][
         :1
     ]
 
-    assert result.period_gross == Decimal("550.00")
+    assert result.period_gross == Decimal("539.00")
     assert (decision["divisor_method"], decision["payable_days"]) == ("by_30", "6")
 
 

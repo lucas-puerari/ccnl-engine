@@ -4,8 +4,11 @@ The sequence alone fixes pay: EUR 2,878.15 per month from 1 March 2026.
 The 2024 university leave provisions govern legal entitlement, not salary.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -16,7 +19,6 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from italian_payroll_engine.event.types import WorkEvent
 from italian_payroll_engine.events import LeaveTakenEvent, SicknessEpisode
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
@@ -29,8 +31,14 @@ from italian_payroll_engine.inputs import (
     WorkPattern,
 )
 from italian_payroll_engine.leave.types import LeaveBucket
-from italian_payroll_engine.period.results import PeriodResult
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    gross_before_public_tfr,
+)
 from tests.knowledge.italian_payroll_engine.support import EMPLOYER
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("universita-tecnologi-aran")
 
@@ -125,8 +133,8 @@ def test_paid_leave_preserves_sequence_salary() -> None:
         hired,
         events=(LeaveTakenEvent(date(2026, 3, 10), LeaveBucket.FERIE, Decimal(1)),),
     )
-    assert ordinary.period_gross == Decimal("2878.15")
-    assert taken.period_gross == ordinary.period_gross
+    assert gross_before_public_tfr(ordinary) == Decimal("2878.15")
+    assert gross_before_public_tfr(taken) == gross_before_public_tfr(ordinary)
     assert taken.closing_state.accrual.leave.balance(
         LeaveBucket.FERIE, 2026
     ).taken == Decimal(1)

@@ -7,6 +7,8 @@ After acquittal under art. 27(8), a caller-determined settlement for a
 whole month with no other earnings is 2,878.15 - 1,439.08 = EUR 1,439.07.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 from typing import Any
@@ -42,7 +44,7 @@ def _worker() -> dict[str, Any]:
 
 
 def test_half_of_sequence_table_during_criminal_case() -> None:
-    """The suspension indemnity replaces pay, not merely the deduction."""
+    """Indemnity of 1,439.08 x .80 x .025 = 28.78; paid gross is 1,410.30."""
     result = commercio_run(
         AbsenceEvent(
             date(2026, 3, 1),
@@ -53,11 +55,11 @@ def test_half_of_sequence_table_during_criminal_case() -> None:
         ),
         **_worker(),
     )
-    assert result.paid_gross == Decimal("1439.08")
+    assert result.paid_gross == Decimal("1410.30")
 
 
 def test_custody_still_receives_half_table_indemnity() -> None:
-    """Art. 27(1),(7): detention suspends salary, not the half-table indemnity."""
+    """Detention keeps the 1,439.08 indemnity; less 28.78 gives 1,410.30."""
     result = commercio_run(
         AbsenceEvent(
             date(2026, 3, 1),
@@ -68,7 +70,7 @@ def test_custody_still_receives_half_table_indemnity() -> None:
         ),
         **_worker(),
     )
-    assert result.paid_gross == Decimal("1439.08")
+    assert result.paid_gross == Decimal("1410.30")
 
 
 def test_acquittal_settlement_is_not_a_second_full_salary() -> None:

@@ -7,6 +7,8 @@ Five and six working days both total 36 hours, but this test does not
 pretend to implement the separate day-credit / quadrimester rules.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 from typing import Any
@@ -19,7 +21,10 @@ from italian_payroll_engine.inputs import (
     SenioritySource,
     WeeklyHours,
 )
-from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    commercio_run,
+    gross_before_public_tfr,
+)
 
 pytestmark = pytest.mark.census("universita-tecnologi-aran")
 
@@ -39,5 +44,5 @@ def test_normal_week_proportions_entry_salary() -> None:
         full_time_weekly_hours=WeeklyHours(Decimal(36)),
         **worker,
     )
-    assert full.period_gross == Decimal("2878.15")
-    assert half.period_gross == Decimal("1439.08")
+    assert gross_before_public_tfr(full) == Decimal("2878.15")
+    assert gross_before_public_tfr(half) == Decimal("1439.08")

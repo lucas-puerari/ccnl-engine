@@ -1,14 +1,19 @@
 """University welfare and workplace injury in the signed agreements."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
 from italian_payroll_engine.events import WelfareEvent, WorkInjuryEvent
 from italian_payroll_engine.inputs import WorkerCategory
-from italian_payroll_engine.period.results import PeriodResult
 from tests.knowledge.italian_payroll_engine.employment.builders import march_run
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("universita-aran")
 
@@ -39,10 +44,12 @@ def test_workplace_injury_preserves_fundamental_not_accessory_pay() -> None:
     Collaboratore tabellare is EUR 23,399.88 / 12 = 1,949.99 (B2 PDF
     p. 22); Ateneo is accessory under art. 83 PDF p. 60: EUR 182.26.
     The injury day itself retains normal pay; March 3-20 loses Ateneo:
+    Full virtual pay of 2,132.25 x .80 x .025 gives 42.65 in both runs.
+    Paid gross with injury is 2,022.89 - 42.65 = 1,980.24.
     18 x EUR 182.26 / 30 = EUR 109.36. No separate INAIL advance is
     payable for this state employee.
     """
     ordinary = _run()
     injured = _run(WorkInjuryEvent(date(2026, 3, 2), date(2026, 3, 20)))
-    assert ordinary.period_gross == Decimal("2132.25")
-    assert injured.period_gross - injured.unpaid_absence_deduction == Decimal("2022.89")
+    assert ordinary.period_gross == Decimal("2089.60")
+    assert injured.period_gross - injured.unpaid_absence_deduction == Decimal("1980.24")

@@ -15,6 +15,7 @@ from italian_payroll_engine.capability.rule.services import (
 )
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.proration.results import FULL_MONTH
+from italian_payroll_engine.employment.fact.inputs import PublicEndOfService
 from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm, Permanent
 from italian_payroll_engine.period.repositories import (
     BundledKnowledgeRepository,
@@ -48,6 +49,7 @@ def _ctx(
     repo: BundledKnowledgeRepository = _REPO,
     regione: str | None = None,
     comune: str | None = None,
+    end_of_service: PublicEndOfService | None = None,
 ) -> RunContext:
     level = _CCNL.level_by_code("C3")
     fake = SimpleNamespace(
@@ -62,6 +64,7 @@ def _ctx(
             contract_type=contract or Permanent(),
             regione=regione,
             comune_belfiore=comune,
+            public_end_of_service=end_of_service,
         ),
         accrual=None,
         settlements=(),
@@ -131,6 +134,17 @@ def test_regimes_report_their_source_status() -> None:
     rules = tax_rules(_ctx())
     ((_, status),) = rules["rinnovo_substitute_tax"]
     assert status is ProvenanceStatus.DERIVED
+
+
+def test_public_tfr_at_inps_reads_its_own_rate() -> None:
+    """The 6.91% rate replaces the divisor only under the TFR at INPS."""
+    public = TaxSector.PUBBLICA_AMMINISTRAZIONE
+    at_inps = tax_rules(_ctx(sector=public, end_of_service=PublicEndOfService.TFR_INPS))
+    ((name, status),) = at_inps["tfr"]
+    assert name.endswith(":tfr.public_rate")
+    assert status is not None
+    other = tax_rules(_ctx(sector=public, end_of_service=PublicEndOfService.TFS))
+    assert not any(rule.endswith("public_rate") for rule, _ in other["tfr"])
 
 
 def test_surtax_rules_follow_the_jurisdiction() -> None:

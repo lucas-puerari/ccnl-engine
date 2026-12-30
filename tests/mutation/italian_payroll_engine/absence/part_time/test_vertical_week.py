@@ -293,14 +293,18 @@ def test_five_workdays_keep_five_units(
 @pytest.mark.parametrize(
     ("ccnl", "level", "deduction", "net"),
     [
-        ("funzioni-centrali-aran", "ASSISTENTI", "110.07", "1076.01"),
+        ("funzioni-centrali-aran", "ASSISTENTI", "110.07", "1057.89"),
         ("aziende-termali-federterme", "4", "137.19", "981.25"),
     ],
 )
 def test_other_divisors_keep_their_cents(
     ccnl: str, level: str, deduction: str, net: str
 ) -> None:
-    """The by-30 and hourly-quota methods do not expand complete weeks."""
+    """The by-30 and hourly-quota methods do not expand complete weeks.
+
+    Public paid gross is 1,100.74 - 22.01 (80% x 2.5%); net is
+    1,078.73 - 100.72 - 64.26 + 92.31 + 51.83 = 1,057.89.
+    """
     result = _pay(_sick(10, first=8), ccnl=ccnl, level=level)
     assert result.unpaid_absence_deduction == Decimal(deduction)
     assert result.period_net == Decimal(net)
