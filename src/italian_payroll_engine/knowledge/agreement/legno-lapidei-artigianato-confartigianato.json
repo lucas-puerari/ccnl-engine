@@ -125,7 +125,7 @@
       },
       {
         "kind": "info",
-        "text": "DISCONTINUOUS WOOD WORK (2014 art. 38, PDF pp. 36–37): normal maximum 10 hours/day, 50/week; only a resident guard housed in or immediately near the plant in employer-provided accommodation may work 12/day, 60/week. Hours above the applicable 50 or 60 weekly limit are overtime with 28% on actual global hourly pay. The caller must attest both the discontinuous nature of the work and, for the 60-hour limit, qualifying accommodation; supply hours beyond that limit as overtime at 28%, not as normal hours. If the combined duties in fact remove the discontinuity, classify as an ordinary operaio. The signed conversion prints only 50 hours: wood D January 2026 EUR 1,639.71 x 217.5/174 = EUR 2,049.64 monthly; one excess hour at EUR 1,639.71/174 x 1.28 = EUR 12.06. Scaling a 60-hour month by 60/40 is a declared, unprinted reading: EUR 2,459.57 rather than EUR 2,049.64 (+EUR 409.93), not an automatic award to a nonresident worker."
+        "text": "DISCONTINUOUS WOOD WORK (2014 art. 38, PDF pp. 36–37): normal maximum 10 hours/day, 50/week; a discontinuous worker housed in or immediately near the plant, in accommodation that belongs to the employer, may work 12/day, 60/week. Hours above the applicable 50 or 60 weekly limit are overtime with 28% on actual global hourly pay. The caller must attest both the discontinuous nature of the work and, for the 60-hour limit, qualifying accommodation; supply hours beyond that limit as overtime at 28%, not as normal hours. If the combined duties in fact remove the discontinuity, classify as an ordinary operaio. The signed conversion prints only 50 hours: wood D January 2026 EUR 1,639.71 x 217.5/174 = EUR 2,049.64 monthly; one excess hour at EUR 1,639.71/174 x 1.28 = EUR 12.06. Scaling a 60-hour month by 60/40 is a declared, unprinted reading: EUR 2,459.57 rather than EUR 2,049.64 (+EUR 409.93), not an automatic award to a nonresident worker."
       },
       {
         "kind": "info",
@@ -162,7 +162,7 @@
       },
       {
         "kind": "info",
-        "text": "CATEGORY (2018 art. 24 pp. 14–19; 2014 stone art. 24 bis pp. 26–29): wood AS and stone 1 are only quadri, wood A and stone 2 only impiegati, wood F and stone 7 only operai. Those six levels supply their own category, including when the caller omits it; an incompatible declared category is invalid. Wood B, CS, C, D, E and stone 3–6 may hold both categories; for these the caller must state operaio or impiegato for the right category-specific INPS and sickness treatment. Before this correction an omitted category on A/2 was provisionally treated as operaio: on EUR 1,718.71 at stone 5 the two artisan employer rates 26.93% vs 24.71% differ by EUR 38.16 (illustration only; stone 5 itself still needs an explicit category).",
+        "text": "CATEGORY (2018 art. 24 pp. 14–19; 2014 stone art. 24 bis pp. 26–29): wood AS and stone 1 are only quadri, wood A and stone 2 only impiegati, wood F and stone 7 only operai. Those six levels supply their own category, including when the caller omits it; an incompatible declared category is invalid. Wood B, CS, C, D, E and stone 3–6 may hold both categories; for these the caller must state operaio or impiegato for the right category-specific INPS and sickness treatment. Before this correction an omitted category on A/2 was provisionally treated as operaio: on EUR 1,718.71 at stone 5, the pay before October 2026, the two artisan employer rates 26.93% vs 24.71% differ by EUR 38.16 (illustration only; stone 5 itself still needs an explicit category).",
         "provenance": {
           "status": "verified",
           "location": {
@@ -195,7 +195,7 @@
       },
       {
         "kind": "source",
-        "text": "INPS RATES: the employer and worker rates of the artigianato come from the INPS tables of 2007 (circ. 136/2007, allegato 2) and 2014 (circ. 194/2014, allegato 1, Tabella 4.1), with the Fondo di garanzia TFR at the 0.20% of circ. 70/2023. No INPS table of the sector later than 2014 was found: that the same rates hold in 2026 is a maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). The base contributions of every run rest on them. INPS circ. 76/2022 p. 7 charges CIGO at 3.30% for stone operai (1.70%/2.00% for stone impiegati/quadri at up to/over 50 workers) when the employer attests covered CIGO activity; FSBA is then excluded. Its p. 23 expressly directs apprentices of ANY type in lapidei to art. 13(1)(d), the 3.30% operaio rate, even where an apprentice's duties are clerical: on EUR 1,203.10 stone 5 first-semester pay that adds EUR 39.70 to employer contributions compared with no CIGO, against EUR 20.45 at 1.70% (+EUR 19.25). The circular alone does not establish whether an individual firm satisfies art. 10(o): caller attests actual CIGO eligibility and headcount separately."
+        "text": "INPS RATES: the employer and worker rates of the artigianato come from the INPS tables of 2007 (circ. 136/2007, allegato 2) and 2014 (circ. 194/2014, allegato 1, Tabella 4.1), with the Fondo di garanzia TFR at the 0.20% of circ. 70/2023. No INPS table of the sector later than 2014 was found: that the same rates hold in 2026 is a maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). The base contributions of every run rest on them. INPS circ. 76/2022 p. 7 charges CIGO at 3.30% for stone operai (1.70%/2.00% for stone impiegati/quadri at up to/over 50 workers) when the employer attests covered CIGO activity; FSBA is then excluded. Its p. 23 expressly directs apprentices of ANY type in lapidei to art. 13(1)(d), the 3.30% operaio rate, even where an apprentice's duties are clerical: on EUR 1,203.10 stone 5 first-semester pay (70% of EUR 1,718.71, before October 2026) that adds EUR 39.70 to employer contributions compared with no CIGO, against EUR 20.45 at 1.70% (+EUR 19.25). The circular alone does not establish whether an individual firm satisfies art. 10(o): caller attests actual CIGO eligibility and headcount separately."
       },
       {
         "kind": "info",
@@ -3785,6 +3785,362 @@
         "findings": [
           "The start of the increments is confirmed for wood and stone; EUR 14.30 is the rounding of 14.296 and is due for service after the eighteenth birthday."
         ]
+      },
+      {
+        "id": "2026-12-30-claude-opus-5-6-wood-stone-texts",
+        "date": "2026-12-30",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "parameters.una_tantum",
+          "coverage.notes.4",
+          "coverage.notes.13",
+          "coverage.notes.15",
+          "work_rules.subsector_rules.legno.fine_caps",
+          "work_rules.subsector_rules.legno_pmi.fine_caps"
+        ],
+        "scope": "Texts disputed by a second model: 2022 renewal pp. 7-8, 2014 agreement pp. 36, 68 and 70",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
+            "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "The readings of the 2022 one-off payment quoted the 2024 clause; they now quote the 2022 one. The amounts paid were already right.",
+          "The 60-hour limit was described for a guard alone: it is of every discontinuous worker with housing of the employer.",
+          "Two examples at stone 5 did not say that they use the pay before October 2026.",
+          "The operai fine cap still described an office rule replaced by a separate entry."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-30-claude-opus-5-6-wood-stone-extension",
+        "date": "2026-12-30",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "apprenticeship",
+          "census.apprenticeship_extra_year_2018",
+          "census.apprenticeship_suspension_end_2018"
+        ],
+        "scope": "2018 renewal art. 56(6)-(8) pp. 5-7: pay while the training is extended",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+            "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+          }
+        ],
+        "findings": [
+          "Manual apprentices whose training was extended by long suspensions moved to 100% although the printed rates stop at 90% or 95%: they now keep the last printed rate, as the office apprentices already did. At wood D the monthly pay is EUR 1557.72 instead of EUR 1590.05."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-30-deepseek-v4-1-flash-wood-stone-recheck",
+        "date": "2026-12-30",
+        "reviewer": "deepseek-v4.1-flash",
+        "reviewer_kind": "ai",
+        "independence": "separate_model",
+        "checked": [
+          "census.annual_leave_first_year",
+          "census.annual_leave_standard_160_hours",
+          "census.annual_leave_termination_accrual",
+          "census.cash_allowance_stone_impiegati",
+          "census.cash_allowance_wood_impiegati",
+          "census.death_notice_heirs",
+          "census.digital_training_paid_2022",
+          "census.disciplinary_fine_lapidei_three_hours",
+          "census.disciplinary_suspension_stone_three_days",
+          "census.disciplinary_suspension_wood_impiegato_five_days",
+          "census.entry_pay_lapidei_art22_trainee",
+          "census.entry_pay_lapidei_reinsertion_2018",
+          "census.entry_pay_legno_art22_trainee",
+          "census.entry_pay_legno_reinsertion_2018",
+          "census.health_fund_sanarti_unstated",
+          "census.holiday_schedule_patron",
+          "census.home_worker_indemnities",
+          "census.home_worker_night_holiday",
+          "census.marriage_leave_all",
+          "census.overtime_wood_discontinuous",
+          "census.overtime_wood_weekday",
+          "census.paid_leave_abolished_holidays",
+          "census.paid_leave_wood_rol_16_hours",
+          "census.piecework_home_full_tariff",
+          "census.seniority_apprentice_from_2025",
+          "census.seniority_stone_frozen_1995",
+          "census.seniority_stone_maxed_2024",
+          "census.seniority_stone_other_post_2025",
+          "census.seniority_stone_promotion_reprice",
+          "census.seniority_wood_f_excluded",
+          "census.seniority_wood_operaio_office",
+          "census.seniority_wood_other_post_2025",
+          "census.termination_notice_wood_manual_just_cause",
+          "census.travel_allowance_wood_home_visit",
+          "census.travel_wood_two_day_work",
+          "census.wood_damage_ten_percent_normal_pay",
+          "census.wood_office_fine_normal_three_hours",
+          "census.wood_office_transfer_notice_seniority",
+          "census.wood_office_transfer_settlement",
+          "census.wood_unreturned_equipment_settlement",
+          "coverage.notes.0",
+          "coverage.notes.13",
+          "coverage.notes.14",
+          "coverage.notes.15",
+          "coverage.notes.17",
+          "coverage.notes.18",
+          "coverage.notes.21",
+          "coverage.notes.22",
+          "coverage.notes.23",
+          "coverage.notes.24",
+          "coverage.notes.25",
+          "coverage.notes.3",
+          "coverage.notes.4",
+          "coverage.notes.5",
+          "coverage.notes.6",
+          "parameters.additional_months",
+          "parameters.health_funds",
+          "parameters.seniority_increments",
+          "parameters.seniority_increments.amount_by_level.F",
+          "parameters.seniority_increments.maxed_bonus",
+          "parameters.seniority_increments.on_promotion",
+          "parameters.seniority_increments.pay_after_completion_month",
+          "parameters.solidarity_fund",
+          "parameters.una_tantum",
+          "parameters.una_tantum.1.provenance.transformation",
+          "seniority_wood_maxed_2024",
+          "seniority_wood_next_month",
+          "seniority_wood_office_1980",
+          "work_rules.absence_rules.reasons",
+          "work_rules.damage_instalments",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.injury.provenance.transformation",
+          "work_rules.leave_rules",
+          "work_rules.leave_rules.ferie_accrual",
+          "work_rules.leave_rules.permit_deadline",
+          "work_rules.leave_rules.termination",
+          "work_rules.notice",
+          "work_rules.notice.early_end_categories",
+          "work_rules.notice.early_end_indemnity",
+          "work_rules.notice.prior_operaio_share",
+          "work_rules.sickness_rules_by_category",
+          "work_rules.subsector_rules",
+          "work_rules.subsector_rules.lapidei.seniority_on_promotion",
+          "work_rules.subsector_rules.lapidei.time_supplements.overtime_bands",
+          "work_rules.subsector_rules.lapidei.travel_allowance",
+          "work_rules.subsector_rules.lapidei_pmi.time_supplements.overtime_bands",
+          "work_rules.subsector_rules.legno.fine_caps",
+          "work_rules.subsector_rules.legno.home_work",
+          "work_rules.subsector_rules.legno.home_work.expenses_share",
+          "work_rules.subsector_rules.legno.home_work.holiday_share",
+          "work_rules.subsector_rules.legno.home_work.night_holiday_share",
+          "work_rules.subsector_rules.legno.home_work.night_share",
+          "work_rules.subsector_rules.legno.home_work.tfr_share",
+          "work_rules.subsector_rules.legno_pmi.fine_caps",
+          "work_rules.subsector_rules.legno_pmi.home_work",
+          "work_rules.sunday_holidays.holidays",
+          "work_rules.time_supplements.annual_limits"
+        ],
+        "rechecks": [
+          "2026-11-08-ai-legno-lapidei-artigianato-confartigianato-fsba",
+          "2026-12-16-ai-legno-lapidei-notice",
+          "2026-12-23-ai-legno-lapidei-artigianato-confartigianato-work-injury-pay",
+          "2026-12-27-ai-wood-stone-death-notice",
+          "2026-12-27-ai-wood-stone-ferie",
+          "2026-12-27-ai-wood-stone-home-work",
+          "2026-12-27-ai-wood-stone-just-cause",
+          "2026-12-27-ai-wood-stone-marriage-settlement",
+          "2026-12-27-ai-wood-stone-one-off-2018",
+          "2026-12-27-ai-wood-stone-one-off-2022",
+          "2026-12-27-ai-wood-stone-one-off-2024",
+          "2026-12-27-ai-wood-stone-one-off-exit-2018",
+          "2026-12-27-ai-wood-stone-one-off-exit-2022",
+          "2026-12-27-ai-wood-stone-probation-notice",
+          "2026-12-27-ai-wood-stone-probation-settlement",
+          "2026-12-27-ai-wood-stone-reinsertion",
+          "2026-12-27-ai-wood-stone-sanarti",
+          "2026-12-27-ai-wood-stone-scatto-precision",
+          "2026-12-27-ai-wood-stone-step-cohorts",
+          "2026-12-27-ai-wood-stone-stone-permit-source",
+          "2026-12-27-ai-wood-stone-traineeship",
+          "2026-12-27-ai-wood-stone-unpaid-leave",
+          "2026-12-28-ai-wood-stone-payroll-perimeter",
+          "2026-12-28-gpt-6-sol-final-reading",
+          "2026-12-29-ai-wood-stone-maxed-raise"
+        ],
+        "scope": "Values and notes read against the pages of the signed texts, in groups of three",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+            "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
+            "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+            "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+          },
+          {
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+            "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+          }
+        ],
+        "findings": [
+          "The readings of the 2022 one-off payment quoted the 2024 clause: corrected.",
+          "Notes 13 and 15 used the stone pay before October 2026 without saying so, note 4 limited the 60-hour week to a guard, and the operai fine cap still described the office rule: corrected.",
+          "It read EUR 71.48 for the five steps of an operaio who becomes impiegato: not followed, the amounts of 2025 are only for steps maturing from 1 January 2025.",
+          "It asked to remove 4 November from the Sunday holidays: not followed, art. 36 gives that day the Sunday treatment.",
+          "It read note 24 against the first paragraph of art. 26: not followed, the note is on temporary duties, which the next paragraph rules.",
+          "It gave 22% and 35% for home work at night and on holidays: not followed, 22% replaces leave and holidays, and of 35% and 40% the higher is taken.",
+          "Overtime rates dated 2022 are already in the 2014 text with the same values: the start dates were left as they are.",
+          "Many examples in euros are not on the pages and were not confirmed by this reading.",
+          "It read the one-off payments, notes 4, 13 and 15 and the fine caps before their correction of the same day."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-30-claude-opus-5-6-wood-stone-recheck",
+        "date": "2026-12-30",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "separate_model",
+        "checked": [
+          "census.annual_leave_eight_hour_day",
+          "census.annual_leave_factual_pay",
+          "census.base_salary_wood_definitions",
+          "census.bilateral_alternative_full_time",
+          "census.seniority_wood_maxed_2024",
+          "census.seniority_wood_office_1980",
+          "census.termination_notice_wood_office_recipient_waiver",
+          "census.termination_tfr_wood_office_earned_pay",
+          "census.termination_tfr_wood_office_paid_notice",
+          "census.thirteenth_month_stone_justified_absences",
+          "census.thirteenth_month_stone_partial_year",
+          "census.thirteenth_month_wood_justified_absences",
+          "census.thirteenth_month_wood_partial_year",
+          "census.travel_allowance_stone_offshift_journey",
+          "census.travel_allowance_wood_day_journey",
+          "coverage.notes.10",
+          "coverage.notes.11",
+          "coverage.notes.12",
+          "coverage.notes.19",
+          "coverage.notes.2",
+          "coverage.notes.20",
+          "coverage.notes.7",
+          "coverage.notes.8",
+          "coverage.notes.9",
+          "levels.fixed_allowances",
+          "work_rules.time_supplements.individual_elements",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.role_overtime_bands",
+          "work_rules.time_supplements.role_week",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.travel_allowance",
+          "work_rules.travel_allowance.daily_share.second_day_hour_rate"
+        ],
+        "rechecks": [
+          "2026-12-27-ai-wood-stone-f-language-settlement"
+        ],
+        "scope": "Values written by gpt-6-sol read against the 2014 agreement and the renewals of 2018, 2022 and 2024; the 30 euro of the craft fund on p. 31 of the EBNA text",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+            "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
+            "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+            "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+          },
+          {
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+            "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+          },
+          {
+            "url": "https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf",
+            "sha256": "f8cd3c42582324aa4484bb2bb9465a5a0a442467aae64e3ea3a1c57e089f3151"
+          }
+        ],
+        "findings": [
+          "Note 12 says that an extended training keeps the last printed rate, but manual apprentices were paid 100%: corrected.",
+          "The euro examples of tables, shares and twelfths were computed again; the sums that come from a whole payroll run rest on the tests."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-30-gpt-6-sol-wood-stone-recheck",
+        "date": "2026-12-30",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
+          "census.apprenticeship_extra_year_2018",
+          "census.apprenticeship_suspension_end_2018",
+          "census.seniority_wood_next_month",
+          "coverage.notes.13",
+          "coverage.notes.15",
+          "coverage.notes.4",
+          "parameters.accrual_rule",
+          "parameters.una_tantum",
+          "work_rules.subsector_rules.legno.fine_caps",
+          "work_rules.subsector_rules.legno_pmi.fine_caps"
+        ],
+        "rechecks": [
+          "2026-11-15-ai-lapidei-apprenticeship",
+          "2026-12-29-ai-wood-stone-increment-start",
+          "2026-12-30-claude-opus-5-6-wood-stone-texts",
+          "2026-12-30-claude-opus-5-6-wood-stone-extension"
+        ],
+        "scope": "Values written or corrected by claude read against the 2014 agreement and the renewals of 2018, 2022 and 2024",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+            "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
+            "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+            "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+          },
+          {
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+            "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+          }
+        ],
+        "findings": [
+          "The printed apprentice rates are right; keeping the last one while the training is extended is a choice, because no rate is printed for those months.",
+          "Full credit of a worked fraction of a month and the early payment on exit in the one-off payments are choices, declared as such.",
+          "It did not find the EUR 14.296 step of wood D in the 2014 pages: the amount is on p. 4 of the 2024 renewal, which it was not given.",
+          "INPS circulars were not among the pages."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -4811,75 +5167,75 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "legno-lapidei-artigiani-rinnovo-2024",
-                "title": "Rinnovo Area Legno Lapidei 5 marzo 2024",
+                "document_id": "cnel-151126-legno-lapidei-2022",
+                "title": "Rinnovo CCNL Area Legno Lapidei, 3 maggio 2022 (CNEL 151126)",
                 "kind": "cnel",
-                "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
-                "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
+                "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88"
               },
               "page": "7",
-              "section": "Nuovo art. 44 Salario Minimo Contrattuale Nazionale",
-              "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 130 euro. L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024."
+              "section": "Art. 44, una tantum",
+              "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150 euro."
             },
-            "transformation": "DECLARED READING: the vacancy begins January 2023 and ends February 2024; any worked fraction counts as a month. One month earns EUR 4.64 of an installment.",
+            "transformation": "DECLARED READING: the vacancy begins January 2019 and ends April 2022, the month before the first tranche; any worked fraction counts as a month. One month of 40 earns EUR 1.88 of an installment of EUR 75.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-27T15:07:03+01:00",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-27T15:07:03+01:00",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-30T03:54:00+01:00",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-30T03:54:00+01:00",
               "verification_status": "verified",
-              "review_id": "2026-12-27-ai-wood-stone-one-off-2024"
+              "review_id": "2026-12-30-claude-opus-5-6-wood-stone-texts"
             }
           },
           "part_time": {
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "legno-lapidei-artigiani-rinnovo-2024",
-                "title": "Rinnovo Area Legno Lapidei 5 marzo 2024",
+                "document_id": "cnel-151126-legno-lapidei-2022",
+                "title": "Rinnovo CCNL Area Legno Lapidei, 3 maggio 2022 (CNEL 151126)",
                 "kind": "cnel",
-                "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
-                "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
+                "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88"
               },
               "page": "7",
-              "section": "Nuovo art. 44 Salario Minimo Contrattuale Nazionale",
-              "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 130 euro. L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024."
+              "section": "Art. 44, una tantum",
+              "quote": "L'importo di \"una tantum\" sarà inoltre ridotto proporzionalmente per i casi di servizio militare, assenza facoltativa \"post-partum\", part-time, sospensioni per mancanza di lavoro concordate."
             },
-            "transformation": "The clause explicitly reduces the payment proportionally for part-time and agreed suspension; the caller states reduced months.",
+            "transformation": "Part time reduces the full-time installment by contractual hours / 40. Reduced covered months are stated by the caller.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-27T15:07:03+01:00",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-27T15:07:03+01:00",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-30T03:54:00+01:00",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-30T03:54:00+01:00",
               "verification_status": "verified",
-              "review_id": "2026-12-27-ai-wood-stone-one-off-2024"
+              "review_id": "2026-12-30-claude-opus-5-6-wood-stone-texts"
             }
           },
           "taxation": {
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "legno-lapidei-artigiani-rinnovo-2024",
-                "title": "Rinnovo Area Legno Lapidei 5 marzo 2024",
+                "document_id": "cnel-151126-legno-lapidei-2022",
+                "title": "Rinnovo CCNL Area Legno Lapidei, 3 maggio 2022 (CNEL 151126)",
                 "kind": "cnel",
-                "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
-                "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
+                "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88"
               },
-              "page": "7",
-              "section": "Nuovo art. 44 Salario Minimo Contrattuale Nazionale",
-              "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 130 euro. L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024."
+              "page": "8",
+              "section": "Art. 44, una tantum",
+              "quote": "L'una tantum è esclusa dalla base di calcolo del t.f.r."
             },
-            "transformation": "The 2024 renewal does not prescribe a tax mechanism; use the existing one-off taxation handling.",
+            "transformation": "The wage refers to earlier covered months and is excluded from TFR; the 2022 renewal prescribes no tax mechanism, so the existing one-off taxation handling applies.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-27T15:07:03+01:00",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-27T15:07:03+01:00",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-30T03:54:00+01:00",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-30T03:54:00+01:00",
               "verification_status": "verified",
-              "review_id": "2026-12-27-ai-wood-stone-one-off-2024"
+              "review_id": "2026-12-30-claude-opus-5-6-wood-stone-texts"
             }
           }
         }
@@ -10359,13 +10715,8 @@
         },
         {
           "months_from": 48,
-          "months_until": 60,
-          "percentage": "0.90"
-        },
-        {
-          "months_from": 60,
           "months_until": null,
-          "percentage": "1.00"
+          "percentage": "0.90"
         }
       ],
       "provenance": {
@@ -10382,7 +10733,7 @@
           "section": "Art. 55(8), Settore Legno - OPERAI, group 1; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 6",
           "quote": "19 70% | 70% |73% |73% |80% 80% 85% 85% 90% | 90%"
         },
-        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The final 100% entry is the post-training amount. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
+        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The last printed rate holds while the training is extended: art. 56(8) sets the pay of the apprenticeship by these percentages and prints none above it. Qualified pay starts when the training ends. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -10428,13 +10779,8 @@
         },
         {
           "months_from": 48,
-          "months_until": 60,
-          "percentage": "0.95"
-        },
-        {
-          "months_from": 60,
           "months_until": null,
-          "percentage": "1.00"
+          "percentage": "0.95"
         }
       ],
       "provenance": {
@@ -10451,7 +10797,7 @@
           "section": "Art. 55(8), Settore Legno - OPERAI, group 2; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 6",
           "quote": "2° 70% | 70% |75% |75% |88% 88% 90% 90% 95% | 95%"
         },
-        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The final 100% entry is the post-training amount. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
+        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The last printed rate holds while the training is extended: art. 56(8) sets the pay of the apprenticeship by these percentages and prints none above it. Qualified pay starts when the training ends. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -10495,13 +10841,8 @@
         },
         {
           "months_from": 24,
-          "months_until": 30,
-          "percentage": "0.95"
-        },
-        {
-          "months_from": 30,
           "months_until": null,
-          "percentage": "1.00"
+          "percentage": "0.95"
         }
       ],
       "provenance": {
@@ -10518,7 +10859,7 @@
           "section": "Art. 55(8), Settore Legno - OPERAI, group 3; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 6",
           "quote": "3° 70% | 75% |80% |90% |95%"
         },
-        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The final 100% entry is the post-training amount. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
+        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The last printed rate holds while the training is extended: art. 56(8) sets the pay of the apprenticeship by these percentages and prints none above it. Qualified pay starts when the training ends. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -10739,13 +11080,8 @@
         },
         {
           "months_from": 48,
-          "months_until": 60,
-          "percentage": "0.90"
-        },
-        {
-          "months_from": 60,
           "months_until": null,
-          "percentage": "1.00"
+          "percentage": "0.90"
         }
       ],
       "provenance": {
@@ -10762,7 +11098,7 @@
           "section": "Art. 55(8), Settore Lapidei - OPERAI, group 1; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 6",
           "quote": "1° 710% {70% |73% |73% |80% |80% 85% 85% 90% _| 90%"
         },
-        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The final 100% entry is the post-training amount. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
+        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The last printed rate holds while the training is extended: art. 56(8) sets the pay of the apprenticeship by these percentages and prints none above it. Qualified pay starts when the training ends. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -10807,13 +11143,8 @@
         },
         {
           "months_from": 48,
-          "months_until": 60,
-          "percentage": "0.95"
-        },
-        {
-          "months_from": 60,
           "months_until": null,
-          "percentage": "1.00"
+          "percentage": "0.95"
         }
       ],
       "provenance": {
@@ -10830,7 +11161,7 @@
           "section": "Art. 55(8), Settore Lapidei - OPERAI, group 2; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 6",
           "quote": "2° 70% | 70% 175% |75% |88% |88% 90% 90% 95% | 95%"
         },
-        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The final 100% entry is the post-training amount. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
+        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The last printed rate holds while the training is extended: art. 56(8) sets the pay of the apprenticeship by these percentages and prints none above it. Qualified pay starts when the training ends. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -10874,13 +11205,8 @@
         },
         {
           "months_from": 24,
-          "months_until": 30,
-          "percentage": "0.95"
-        },
-        {
-          "months_from": 30,
           "months_until": null,
-          "percentage": "1.00"
+          "percentage": "0.95"
         }
       ],
       "provenance": {
@@ -10897,7 +11223,7 @@
           "section": "Art. 55(8), Settore Lapidei - OPERAI, group 3; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 6",
           "quote": "3° 70% | 75% |80% 190% |95%"
         },
-        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The final 100% entry is the post-training amount. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
+        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The last printed rate holds while the training is extended: art. 56(8) sets the pay of the apprenticeship by these percentages and prints none above it. Qualified pay starts when the training ends. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -11093,7 +11419,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "b8041661180c8003c833eefcae95d3bc32f75d3dd83a7cb65db95db140a29639",
+    "source_hash": "0c96adc0307cae35a50e123d26d534b1d50dd8301687a8cf1936be706d2ea40a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -15497,7 +15823,7 @@
                 "section": "Art. 89 - Provvedimenti disciplinari (legno)",
                 "quote": "c) con la multa fino all'importo di tre quote orarie della retribuzione base;"
               },
-              "transformation": "Wood operai art. 89 limits the fine to three hours of base salary /174. Wood impiegati art. 85 p. 68 instead says 'tre ore di retribuzione' without 'base': DECLARED worker-favourable choice keeps the lower base cap, rather than a full-pay cap. D with EUR 46.48 seniority: EUR 28.27 retained versus EUR 29.07 including seniority. Fines withhold net pay; the suspension limit is distinct (five days for impiegati in art. 85, three for operai in art. 89).",
+              "transformation": "Wood operai art. 89 limits the fine to three hours of base salary /174. Wood impiegati art. 85 p. 68 instead says 'tre ore di retribuzione' without 'base': they have their own entry, on full hourly pay. For the operai the base cap is lower. D with EUR 46.48 seniority: EUR 28.27 retained versus EUR 29.07 including seniority. Fines withhold net pay; the suspension limit is distinct (five days for impiegati in art. 85, three for operai in art. 89).",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
@@ -15783,7 +16109,7 @@
                 "section": "Art. 89 - Provvedimenti disciplinari (legno)",
                 "quote": "c) con la multa fino all'importo di tre quote orarie della retribuzione base;"
               },
-              "transformation": "Wood operai art. 89 limits the fine to three hours of base salary /174. Wood impiegati art. 85 p. 68 instead says 'tre ore di retribuzione' without 'base': DECLARED worker-favourable choice keeps the lower base cap, rather than a full-pay cap. D with EUR 46.48 seniority: EUR 28.27 retained versus EUR 29.07 including seniority. Fines withhold net pay; the suspension limit is distinct (five days for impiegati in art. 85, three for operai in art. 89).",
+              "transformation": "Wood operai art. 89 limits the fine to three hours of base salary /174. Wood impiegati art. 85 p. 68 instead says 'tre ore di retribuzione' without 'base': they have their own entry, on full hourly pay. For the operai the base cap is lower. D with EUR 46.48 seniority: EUR 28.27 retained versus EUR 29.07 including seniority. Fines withhold net pay; the suspension limit is distinct (five days for impiegati in art. 85, three for operai in art. 89).",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",

@@ -19,8 +19,8 @@ def test_impiegato_group_3_sixth_semester_vs_operaio_completion() -> None:
     """Compare the third-year impiegato against the operai track.
 
     Month 31: E base EUR 1,585.97 x 95% = EUR 1,506.67 for the impiegato;
-    the operai track has ended its fifth semester and returns 100%,
-    EUR 1,585.97. The difference is EUR 79.30.
+    the operai track has no sixth semester and keeps its last rate, 95%,
+    until the training ends.
     """
     ccnl = load_ccnl(_SLUG)
     level = ccnl.level_by_code("E")
@@ -36,9 +36,9 @@ def test_impiegato_group_3_sixth_semester_vs_operaio_completion() -> None:
         ccnl, level, Apprentice(30, track="gruppo_3_legno"), 1, frozenset(), _AS_OF
     )
     assert clerical_pct == Decimal("0.95")
-    assert manual_pct == Decimal("1.00")
+    assert manual_pct == Decimal("0.95")
     assert money(clerical.base * clerical_pct) == Decimal("1506.67")
-    assert money(manual.base * manual_pct) == Decimal("1585.97")
+    assert money(manual.base * manual_pct) == Decimal("1506.67")
 
 
 @pytest.mark.parametrize(

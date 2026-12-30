@@ -55,7 +55,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2024-03-05 |
-| **Ultimo controllo** | 2026-12-29 |
+| **Ultimo controllo** | 2026-12-30 |
 | **Ultimo aumento noto** | 2026-10-01 |
 
 ## Storia dei controlli
@@ -187,6 +187,11 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-29 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-29 | claude-sonnet-5-6 (ai) | corrected |
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-30 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-30 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-30 | deepseek-v4.1-flash (ai) | corrected |
+| 2026-12-30 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-30 | gpt-6-sol (ai) | confirmed |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
@@ -915,6 +920,46 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 
     - The start of the increments is confirmed for wood and stone; EUR 14.30 is the rounding of 14.296 and is due for service after the eighteenth birthday.
 
+??? note "Controllo 2026-12-30: claude-opus-5-6"
+    **Ambito:** Texts disputed by a second model: 2022 renewal pp. 7-8, 2014 agreement pp. 36, 68 and 70
+
+    - The readings of the 2022 one-off payment quoted the 2024 clause; they now quote the 2022 one. The amounts paid were already right.
+    - The 60-hour limit was described for a guard alone: it is of every discontinuous worker with housing of the employer.
+    - Two examples at stone 5 did not say that they use the pay before October 2026.
+    - The operai fine cap still described an office rule replaced by a separate entry.
+
+??? note "Controllo 2026-12-30: claude-opus-5-6"
+    **Ambito:** 2018 renewal art. 56(6)-(8) pp. 5-7: pay while the training is extended
+
+    - Manual apprentices whose training was extended by long suspensions moved to 100% although the printed rates stop at 90% or 95%: they now keep the last printed rate, as the office apprentices already did. At wood D the monthly pay is EUR 1557.72 instead of EUR 1590.05.
+
+??? note "Controllo 2026-12-30: deepseek-v4.1-flash"
+    **Ambito:** Values and notes read against the pages of the signed texts, in groups of three
+
+    - The readings of the 2022 one-off payment quoted the 2024 clause: corrected.
+    - Notes 13 and 15 used the stone pay before October 2026 without saying so, note 4 limited the 60-hour week to a guard, and the operai fine cap still described the office rule: corrected.
+    - It read EUR 71.48 for the five steps of an operaio who becomes impiegato: not followed, the amounts of 2025 are only for steps maturing from 1 January 2025.
+    - It asked to remove 4 November from the Sunday holidays: not followed, art. 36 gives that day the Sunday treatment.
+    - It read note 24 against the first paragraph of art. 26: not followed, the note is on temporary duties, which the next paragraph rules.
+    - It gave 22% and 35% for home work at night and on holidays: not followed, 22% replaces leave and holidays, and of 35% and 40% the higher is taken.
+    - Overtime rates dated 2022 are already in the 2014 text with the same values: the start dates were left as they are.
+    - Many examples in euros are not on the pages and were not confirmed by this reading.
+    - It read the one-off payments, notes 4, 13 and 15 and the fine caps before their correction of the same day.
+
+??? note "Controllo 2026-12-30: claude-opus-5-6"
+    **Ambito:** Values written by gpt-6-sol read against the 2014 agreement and the renewals of 2018, 2022 and 2024; the 30 euro of the craft fund on p. 31 of the EBNA text
+
+    - Note 12 says that an extended training keeps the last printed rate, but manual apprentices were paid 100%: corrected.
+    - The euro examples of tables, shares and twelfths were computed again; the sums that come from a whole payroll run rest on the tests.
+
+??? note "Controllo 2026-12-30: gpt-6-sol"
+    **Ambito:** Values written or corrected by claude read against the 2014 agreement and the renewals of 2018, 2022 and 2024
+
+    - The printed apprentice rates are right; keeping the last one while the training is extended is a choice, because no rate is printed for those months.
+    - Full credit of a worked fraction of a month and the early payment on exit in the one-off payments are choices, declared as such.
+    - It did not find the EUR 14.296 step of wood D in the 2014 pages: the amount is on p. 4 of the 2024 renewal, which it was not given.
+    - INPS circulars were not among the pages.
+
 ## Minimi con descrizione
 
 Ultimo minimo noto di ogni livello, lordo e mensile.
@@ -968,7 +1013,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     HOURLY DIVISOR: 174 (2014 text, PDF p. 37: "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 174").
     
-    DISCONTINUOUS WOOD WORK (2014 art. 38, PDF pp. 36–37): normal maximum 10 hours/day, 50/week; only a resident guard housed in or immediately near the plant in employer-provided accommodation may work 12/day, 60/week. Hours above the applicable 50 or 60 weekly limit are overtime with 28% on actual global hourly pay. The caller must attest both the discontinuous nature of the work and, for the 60-hour limit, qualifying accommodation; supply hours beyond that limit as overtime at 28%, not as normal hours. If the combined duties in fact remove the discontinuity, classify as an ordinary operaio. The signed conversion prints only 50 hours: wood D January 2026 EUR 1,639.71 x 217.5/174 = EUR 2,049.64 monthly; one excess hour at EUR 1,639.71/174 x 1.28 = EUR 12.06. Scaling a 60-hour month by 60/40 is a declared, unprinted reading: EUR 2,459.57 rather than EUR 2,049.64 (+EUR 409.93), not an automatic award to a nonresident worker.
+    DISCONTINUOUS WOOD WORK (2014 art. 38, PDF pp. 36–37): normal maximum 10 hours/day, 50/week; a discontinuous worker housed in or immediately near the plant, in accommodation that belongs to the employer, may work 12/day, 60/week. Hours above the applicable 50 or 60 weekly limit are overtime with 28% on actual global hourly pay. The caller must attest both the discontinuous nature of the work and, for the 60-hour limit, qualifying accommodation; supply hours beyond that limit as overtime at 28%, not as normal hours. If the combined duties in fact remove the discontinuity, classify as an ordinary operaio. The signed conversion prints only 50 hours: wood D January 2026 EUR 1,639.71 x 217.5/174 = EUR 2,049.64 monthly; one excess hour at EUR 1,639.71/174 x 1.28 = EUR 12.06. Scaling a 60-hour month by 60/40 is a declared, unprinted reading: EUR 2,459.57 rather than EUR 2,049.64 (+EUR 409.93), not an automatic award to a nonresident worker.
     
     ADDITIONAL MONTHS: thirteen payments, the gratifica natalizia of arts. 47 (wood) and 47 bis (stone), PDF p. 45. No fourteenth in the texts. DECLARED PROGRAM READING for an exit during probation: both arts. 47 and 47 bis say 'il lavoratore non in prova' for a pro-rata thirteenth; art. 47 bis also restricts its Christmas payment to non-probation workers. A strict reading pays zero on probation exit; the program follows its other agreements and keeps accruing and paying the pro-rata amount, favouring the worker. On one fully accrued month at January 2026 minimum: wood D EUR 1,639.71/12 = EUR 136.64 instead of EUR 0; stone 5 EUR 1,718.71/12 = EUR 143.23 instead of EUR 0. Probation followed by confirmation expressly counts towards the twelfths in both sectors.
     
@@ -986,7 +1031,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     APPRENTICESHIP: Art. 55 sections 6 and 8 of the signed 2014 CCNL (PDF pp. 55–56) distinguish operai and impiegati in the wood sector. Impiegati use three-year tracks: group 1 pays 70%, 73%, 80% by year; group 2 pays 70%, 75%, 88% by year; group 3 pays 70%, 75%, 80%, 90%, 95%, 95% by semester. For overlapping destination levels set Apprentice.track to gruppo_1_legno_impiegati, gruppo_2_legno_impiegati or gruppo_3_legno_impiegati for clerical apprentices; use the existing gruppo_*_legno tracks for operai. At the agreed end of the apprenticeship, including any documented extension, the caller changes employment to Permanent if neither party withdraws; the 2018 art. 56 continuation rule on p. 9 does not require a separate qualification act, and 30 or 60 elapsed months alone do not prove the agreed end was reached. DECLARED READING for a valid extension: keep the last printed band (wood E at 95% of EUR 1,552.82 = EUR 1,475.18), rather than treating expiry of the printed bands as automatic qualification (EUR 1,552.82; difference EUR 77.64). Document qualifying suspension of at least 60 calendar days (individual cumulative events longer than 15 days), pre-expiry notice and any crisis agreement; suspended time still advances pay progression. The six-month reduction for relevant post-compulsory qualifications and the PMI three-year maximum (including pay) change the caller's completion date, not the elapsed-month input. See coverage.notes.9.
     
-    CATEGORY (2018 art. 24 pp. 14–19; 2014 stone art. 24 bis pp. 26–29): wood AS and stone 1 are only quadri, wood A and stone 2 only impiegati, wood F and stone 7 only operai. Those six levels supply their own category, including when the caller omits it; an incompatible declared category is invalid. Wood B, CS, C, D, E and stone 3–6 may hold both categories; for these the caller must state operaio or impiegato for the right category-specific INPS and sickness treatment. Before this correction an omitted category on A/2 was provisionally treated as operaio: on EUR 1,718.71 at stone 5 the two artisan employer rates 26.93% vs 24.71% differ by EUR 38.16 (illustration only; stone 5 itself still needs an explicit category).
+    CATEGORY (2018 art. 24 pp. 14–19; 2014 stone art. 24 bis pp. 26–29): wood AS and stone 1 are only quadri, wood A and stone 2 only impiegati, wood F and stone 7 only operai. Those six levels supply their own category, including when the caller omits it; an incompatible declared category is invalid. Wood B, CS, C, D, E and stone 3–6 may hold both categories; for these the caller must state operaio or impiegato for the right category-specific INPS and sickness treatment. Before this correction an omitted category on A/2 was provisionally treated as operaio: on EUR 1,718.71 at stone 5, the pay before October 2026, the two artisan employer rates 26.93% vs 24.71% differ by EUR 38.16 (illustration only; stone 5 itself still needs an explicit category).
     
     INPS SECTOR: the CCNL covers craft firms and small and medium firms (PMI). A run that states no EmployerProfile.inps_sector takes the artigianato rates and the FSBA; a PMI that INPS puts in the industria states inps_sector=industria, takes the industria rates with their wage integration and pays no FSBA. Stating the PMI pay table (legno_pmi, lapidei_pmi) does not change the INPS sector. For a stone employer under CIGO state EmployerProfile.activity=stone_working: the CIGO replaces the FSBA. The headcount to give is the average of the previous semester.
     
@@ -1004,7 +1049,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     DECLARED READING for stone art. 34 bis p. 35: 'maggiorazioni spettanti secondo le modalità di cui all'articolo 30 bis' names the flexibility article with a 10% premium, but the garbled sentence also says 'ore di straordinario'; applying the worker-favourable overtime premium of art. 29 bis credits 1.3312 rather than 1.144 bank hours for one 28% weekday hour (EUR 1.85 more at stone level 5, EUR 1,718.71 / 174 in January 2026), and 1.56 rather than 1.144 for a 50% sixth-day hour (EUR 4.11 more).
     
-    INPS RATES: the employer and worker rates of the artigianato come from the INPS tables of 2007 (circ. 136/2007, allegato 2) and 2014 (circ. 194/2014, allegato 1, Tabella 4.1), with the Fondo di garanzia TFR at the 0.20% of circ. 70/2023. No INPS table of the sector later than 2014 was found: that the same rates hold in 2026 is a maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). The base contributions of every run rest on them. INPS circ. 76/2022 p. 7 charges CIGO at 3.30% for stone operai (1.70%/2.00% for stone impiegati/quadri at up to/over 50 workers) when the employer attests covered CIGO activity; FSBA is then excluded. Its p. 23 expressly directs apprentices of ANY type in lapidei to art. 13(1)(d), the 3.30% operaio rate, even where an apprentice's duties are clerical: on EUR 1,203.10 stone 5 first-semester pay that adds EUR 39.70 to employer contributions compared with no CIGO, against EUR 20.45 at 1.70% (+EUR 19.25). The circular alone does not establish whether an individual firm satisfies art. 10(o): caller attests actual CIGO eligibility and headcount separately.
+    INPS RATES: the employer and worker rates of the artigianato come from the INPS tables of 2007 (circ. 136/2007, allegato 2) and 2014 (circ. 194/2014, allegato 1, Tabella 4.1), with the Fondo di garanzia TFR at the 0.20% of circ. 70/2023. No INPS table of the sector later than 2014 was found: that the same rates hold in 2026 is a maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). The base contributions of every run rest on them. INPS circ. 76/2022 p. 7 charges CIGO at 3.30% for stone operai (1.70%/2.00% for stone impiegati/quadri at up to/over 50 workers) when the employer attests covered CIGO activity; FSBA is then excluded. Its p. 23 expressly directs apprentices of ANY type in lapidei to art. 13(1)(d), the 3.30% operaio rate, even where an apprentice's duties are clerical: on EUR 1,203.10 stone 5 first-semester pay (70% of EUR 1,718.71, before October 2026) that adds EUR 39.70 to employer contributions compared with no CIGO, against EUR 20.45 at 1.70% (+EUR 19.25). The circular alone does not establish whether an individual firm satisfies art. 10(o): caller attests actual CIGO eligibility and headcount separately.
     
     APPRENTICE SICKNESS (2014 art. 55 sections 4 and 13, PDF pp. 54, 58): qualified-category sickness pay through day 180 also in probation; only job preservation says 'non in prova'. During probation the job is kept for one month, not nine; caller monitors it. Outside probation job is preserved nine months (nine in twelve in wood, nine in eighteen in stone). The 2022 serious oncology renewal is treated separately.
     

@@ -120,7 +120,7 @@
       "level_code": "AS",
       "track_name": "gruppo_1_legno",
       "months_elapsed": 61,
-      "expected_pct": "1.00"
+      "expected_pct": "0.90"
     },
     {
       "level_code": "CS",
@@ -156,7 +156,7 @@
       "level_code": "CS",
       "track_name": "gruppo_2_legno",
       "months_elapsed": 61,
-      "expected_pct": "1.00"
+      "expected_pct": "0.95"
     },
     {
       "level_code": "E",
@@ -192,7 +192,7 @@
       "level_code": "E",
       "track_name": "gruppo_3_legno",
       "months_elapsed": 31,
-      "expected_pct": "1.00"
+      "expected_pct": "0.95"
     }
   ]
 }
