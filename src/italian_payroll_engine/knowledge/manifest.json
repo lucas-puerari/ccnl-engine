@@ -864,7 +864,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/enti-ricerca-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "ed2c5fbe4749f91afd56438d676a1ef2bc21a6d49d520a161a88bdcd3e94e37b",
+      "source_hash": "ecd833f86f52cd1f2458c8301896480d893b6f7ba73167735f2d9e10562eef06",
       "source_type": "official_primary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/enti-ricerca-aran.json.gz"
@@ -2261,7 +2261,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/universita-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "3c5125bfa753127a778779c8a9223958a619376c05e944a12b75e35418c3f188",
+      "source_hash": "df5a634476dde64e1337ef9cc0d7b264d3ea2770ec9728a8b2afb394dca07251",
       "source_type": "official_primary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/universita-aran.json.gz"
@@ -2278,7 +2278,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/universita-tecnologi-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "75c2164f05b71400429cf9402221db9a4884134d84c5ab54b6f4a4ba77dec5e5",
+      "source_hash": "98c4f8b67c4647fa3b901aadea98b0ae7e6930a384591edba1d8617a260f182f",
       "source_type": "official_primary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/universita-tecnologi-aran.json.gz"

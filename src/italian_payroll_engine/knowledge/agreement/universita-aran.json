@@ -48,7 +48,7 @@
       },
       {
         "document_id": "aranagenzia-it-wp-content-uploads-2024-07-ccnl-scuola-2006-2009-pdf",
-        "title": "CCNL Scuola 2006-2009, still in force for ferie (art. 13), malattia (art. 17) and tredicesima (art. 80).",
+        "title": "CCNL Scuola 2006-2009 (School section; comparator only for the thirteenth-month cutoff).",
         "kind": "altro",
         "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
         "pages": [],
@@ -216,28 +216,20 @@
       "min_days": 15,
       "comparison": "more_than",
       "provenance": {
-        "status": "derived",
+        "status": "assumed",
         "location": {
           "source_document": {
-            "document_id": "ccnl-scuola-2006-2009",
-            "title": "CCNL Comparto Scuola 2006-2009, 29 novembre 2007",
-            "kind": "associazione",
-            "url": "https://usrfvg.regione.fvg.it/export/sites/default/USRFVG/allegati/archivio_file/TS/2016/CCNL_scuola_2006_2009.pdf",
-            "published_on": "2007-11-29",
-            "sha256": "4c7b272d8a2987c239d5f77e27af429c55096b71c8fa198265bac549f348dbf6"
+            "document_id": "ccnl-ir-2025-2027",
+            "title": "CCNL Comparto Istruzione e Ricerca 2025-2027, 1 luglio 2026",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
+            "published_on": "2026-07-01"
           },
-          "section": "Art. 80 c. 4 (tredicesima mensilità)",
-          "quote": "la tredicesima è dovuta in ragione di un dodicesimo per ogni mese di servizio prestato o frazione di mese superiore a 15 giorni.",
-          "page": "52"
+          "section": "Tabella B2",
+          "page": "22",
+          "quote": "Valori in Euro per 12 mensilità cui aggiungere la 13^ mensilità"
         },
-        "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-12T07:59:31Z",
-          "verification_status": "unverified",
-          "effective_from": "2007-11-29"
-        },
-        "note": "Kept in force by the CCNL Istruzione e Ricerca 2022-2024 of 23 December 2025, art. 1 c. 13 ('continuano a trovare applicazione [...] i CCNL dei precedenti comparti'). Copy of the ARAN text hosted by the USR Friuli Venezia Giulia. Scuola section only."
+        "note": "Declared reading: one twelfth for a full month or a fraction of more than 15 days. This table establishes the thirteenth, not the threshold. No applicable older subsector clause or uniform public-employment threshold was found in the local texts. The cutoff is an analogy to the School CCNL of 29 November 2007, art. 80(4), PDF p. 73, not an extension of that clause or of the public TFR rule."
       }
     },
     "foreign_iis_deduction": {
@@ -1708,7 +1700,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "3c5125bfa753127a778779c8a9223958a619376c05e944a12b75e35418c3f188",
+    "source_hash": "df5a634476dde64e1337ef9cc0d7b264d3ea2770ec9728a8b2afb394dca07251",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
