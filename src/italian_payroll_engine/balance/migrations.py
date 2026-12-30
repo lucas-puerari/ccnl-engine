@@ -295,6 +295,18 @@ def _no_bank_premiums(tree: object) -> object:
     return migrated
 
 
+def _no_net_pay_debt(tree: object) -> object:
+    """Add payroll debt to a schema 30 state.
+
+    Returns:
+        A copy of the state with a zero payroll debt balance.
+    """
+    migrated: Any = copy.deepcopy(tree)
+    obligations = migrated["fields"]["cash"]["fields"]["obligations"]
+    obligations["fields"]["net_pay_debt"] = {"$decimal": "0"}
+    return migrated
+
+
 #: The step from each schema version to the next, keyed by the version it reads.
 #: A bump of :attr:`PeriodState.SCHEMA_VERSION` comes with the step from the previous
 #: one, so a stored state stays readable (a test holds every version from the first).
@@ -315,4 +327,5 @@ STATE_MIGRATIONS: Mapping[int, StateMigration] = MappingProxyType({
     27: _no_renewal_taxed,
     28: _leave_hours_unknown,
     29: _no_bank_premiums,
+    30: _no_net_pay_debt,
 })

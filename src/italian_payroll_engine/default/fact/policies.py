@@ -245,6 +245,9 @@ FACT_DEFAULTS: Mapping[str, FieldDefault] = {
         "the employment pays no residual leave and has a missing_fact "
         "leave_balances blocker",
     ),
+    "OpeningBalances.net_pay_debt": absence_is_fact(
+        "the previous provider left no debt of the worker to recover"
+    ),
     "OpeningBalances.extra_month_windows": absence_is_fact(
         "the windows of the previous provider are not known: they are known "
         "from the month after the import, an older one with a notice"

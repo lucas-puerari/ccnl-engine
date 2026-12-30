@@ -85,6 +85,7 @@ def check_net_identity(
 
     CASH_EARNINGS + CREDITS + TAX_REFUNDS + SURTAX_REFUNDS
     + CREDIT_RECOVERY_SHORTFALL + TFR_SETTLEMENT
+    + NET_PAY_SHORTFALL - NET_PAY_DEBT_RECOVERY
     - CREDIT_RECOVERIES - EMPLOYEE_CONTRIBUTIONS
     - BILATERAL_FUND_EMPLOYEE - PENSION_FUND_EMPLOYEE
     - EMPLOYEE_DEDUCTIONS - SUBSTITUTE_TAX
@@ -116,6 +117,8 @@ def check_net_identity(
         cash
         + period_credits
         + tfr_settle
+        + _sum_account(result, AccountKind.NET_PAY_SHORTFALL)
+        - _sum_account(result, AccountKind.NET_PAY_DEBT_RECOVERY)
         - contributions
         - bilateral_emp
         - pension_emp

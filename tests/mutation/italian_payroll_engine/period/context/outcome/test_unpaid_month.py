@@ -26,7 +26,6 @@ from italian_payroll_engine import (
     PeriodInput,
     PeriodResult,
 )
-from italian_payroll_engine.errors import OutOfScopeError
 from italian_payroll_engine.events import (
     AbsenceEvent,
     FringeEvent,
@@ -166,20 +165,15 @@ def test_the_contributions_on_a_benefit_in_kind_stay_owed() -> None:
     """Commercio, a car worth 1,500 in a month without pay.
 
     INPS of the worker on it: 9.19%, 0.30% for the CIGS and a third of the
-    0.80% of the FIS, 9.7567% of 1,500.00 = 146.35, which no pay covers: the
-    run stops and says so.
+    0.80% of the FIS, 9.7567% of 1,500.00 = 146.35, which no pay covers.
     """
     car = FringeEvent(date(2026, 7, 10), _D(1500))
-    with pytest.raises(OutOfScopeError) as error:
-        _run(_COMMERCIO, _FUNDS, _off(), car)
-    assert (
-        "the net pay of the run is -146.35 after unpaid absences of 1843.66: the "
-        "deductions other than IRPEF and surtax (employee contributions 146.35, "
-        "those due on the benefits in kind of 1500 included) exceed the pay of "
-        "the run; the worker still owes 146.35, and carrying it to a later "
-        "payslip is not modelled"
-    ) in str(error.value)
-    assert error.value.reason == "negative_net"
+    result = _run(_COMMERCIO, _FUNDS, _off(), car)
+    assert result.period_net == 0
+    assert result.net_pay_debt == _D("146.35")
+    assert result.closing_state.cash.obligations.net_pay_debt == _D("146.35")
+    assert _sum(result, AccountKind.EMPLOYEE_CONTRIBUTIONS) == _D("146.35")
+    assert _sum(result, AccountKind.NET_PAY_SHORTFALL) == _D("146.35")
 
 
 def test_a_holiday_paid_in_the_leave_has_its_ebt() -> None:

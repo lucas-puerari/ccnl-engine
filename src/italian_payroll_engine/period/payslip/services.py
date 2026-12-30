@@ -1,15 +1,4 @@
-"""Checks of a period calculation that reject what no payslip can carry.
-
-The run must be able to close next in its competence year and its
-payment in its tax year.  Unpaid absences are
-validated against the pay of the run before the run is computed.  IRPEF
-and surtax are withheld only up to the pay left, the rest carried to the
-next runs; a run whose other deductions (contributions, substitute tax,
-recovery installments) still exceed its pay, for example the INPS share
-of a large fringe benefit on a part-time salary, is rejected after it.
-Both are caller-facing errors, raised before the reconciliation
-invariants, whose violations are engine errors.
-"""
+"""Checks on payment order and deductions upstream of net pay."""
 
 from __future__ import annotations
 
@@ -29,29 +18,17 @@ if TYPE_CHECKING:
     from italian_payroll_engine.ledger.models import LedgerEntry
     from italian_payroll_engine.pay_item.facade import PayItem
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
-    from italian_payroll_engine.period.results import PeriodResult
     from italian_payroll_engine.sector.models import YearRules
 
 __all__ = [
     "check_absences_within_pay",
     "check_excess_leave_within_pay",
-    "check_net_covered",
     "resolve_payment",
     "run_facts",
 ]
 
 _ZERO = Decimal(0)
 _FEATURE = "absence"
-#: Deductions no cap limits to the pay of the run, as the message names them.
-_UNCAPPED = {
-    AccountKind.EMPLOYEE_CONTRIBUTIONS: "employee contributions",
-    AccountKind.BILATERAL_FUND_EMPLOYEE: "contractual funds",
-    AccountKind.PENSION_FUND_EMPLOYEE: "pension fund",
-    AccountKind.SUBSTITUTE_TAX: "substitute tax",
-    AccountKind.SEPARATE_TAX: "separate tax",
-    AccountKind.CREDIT_RECOVERIES: "recovery installments",
-    AccountKind.PERSONAL_WITHHOLDINGS: "personal withholdings",
-}
 
 
 def resolve_payment(request: PeriodCalculationRequest) -> PaymentId:
@@ -153,62 +130,6 @@ def check_excess_leave_within_pay(
         remediation=(
             "agree with the worker how the uncovered amount is settled, or state "
             "EmploymentPeriod.recover_excess_ferie False to waive it"
-        ),
-    )
-
-
-def _deductions(result: PeriodResult) -> str:
-    """Name the deductions of the run other than IRPEF and surtax.
-
-    Returns:
-        Each with its amount, and the benefits in kind whose contributions
-        the cash pay has to cover.
-    """
-    entries = result.ledger_entries
-    amounts = {n: _sum_ledger(entries, a) for a, n in _UNCAPPED.items()}
-    named = ", ".join(f"{n} {v}" for n, v in amounts.items() if v > _ZERO)
-    kind = _sum_ledger(entries, AccountKind.NON_CASH_BENEFITS)
-    if kind <= _ZERO:
-        return named
-    return f"{named}, those due on the benefits in kind of {kind} included"
-
-
-def check_net_covered(result: PeriodResult) -> None:
-    """Reject a run whose pay does not cover its deductions.
-
-    IRPEF and surtax are already capped at the pay left and carried, so a
-    negative net comes from the other deductions of the run: the employee
-    INPS share, which the employer withholds "sulla retribuzione
-    corrisposta al lavoratore stesso alla scadenza del periodo di paga cui
-    il contributo si riferisce" (L. 218/1952 art. 19), a substitute tax or
-    a recovery installment.  The message names those of the run and what the
-    worker still owes.  Carrying it to a later payslip, or collecting it from
-    the worker, is not modelled.
-
-    Raises:
-        OutOfScopeError: When the net pay is negative, with reason
-            ``negative_net``.
-    """
-    if result.period_net >= _ZERO:
-        return
-    absences = (
-        f" after unpaid absences of {result.unpaid_absence_deduction}"
-        if result.unpaid_absence_deduction > _ZERO
-        else ""
-    )
-    msg = (
-        f"the net pay of the run is {result.period_net}{absences}: the "
-        f"deductions other than IRPEF and surtax ({_deductions(result)}) exceed "
-        f"the pay of the run; the worker still owes {-result.period_net}, and "
-        "carrying it to a later payslip is not modelled"
-    )
-    raise OutOfScopeError(
-        msg,
-        reason="negative_net",
-        feature="net_pay",
-        remediation=(
-            "compute the deductions of this payslip manually and agree with "
-            "the worker how the uncovered amount is settled"
         ),
     )
 

@@ -19,14 +19,12 @@ from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.errors import (
     DataIntegrityError,
     InvalidInputError,
-    OutOfScopeError,
 )
 from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.schedule.models import (
     AccrualWindow,
     ExtraMonthKind,
 )
-from italian_payroll_engine.period.payslip.services import check_net_covered
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import (
     bundled_policies,
@@ -208,12 +206,11 @@ class TestYtdContinuity:
 
 
 class TestNetPayNonNegative:
-    """A negative net is refused before the invariant, which stays as a guard."""
+    """A negative net in an assembled result is an engine error."""
 
     def test_real_run_passes(self) -> None:
         """A real run has a non-negative net."""
         assert check_signs(_run()) == []
-        check_net_covered(_run())
 
     def test_negative_net_is_reported(self) -> None:
         """A negative period_net is a violation."""
@@ -221,24 +218,6 @@ class TestNetPayNonNegative:
         (violation,) = check_signs(bad)
         assert violation.invariant_id == "net_pay_non_negative"
         assert violation.actual == Decimal("-19.08")
-
-    def test_negative_net_with_absences_is_out_of_scope(self) -> None:
-        """Deductions other than the capped taxes above the pay left raise."""
-        bad = replace(
-            _run(),
-            period_net=Decimal("-5.00"),
-            unpaid_absence_deduction=Decimal(2000),
-        )
-        with pytest.raises(OutOfScopeError, match=r"absences of 2000") as exc:
-            check_net_covered(bad)
-        assert exc.value.reason == "negative_net"
-
-    def test_negative_net_without_absences_is_out_of_scope(self) -> None:
-        """Without absences a negative net is out of scope too, not an invariant."""
-        bad = replace(_run(), period_net=Decimal("-1.00"))
-        with pytest.raises(OutOfScopeError, match=r"is -1\.00: the") as exc:
-            check_net_covered(bad)
-        assert (exc.value.reason, exc.value.feature) == ("negative_net", "net_pay")
 
 
 class TestClosingStateRejected:
