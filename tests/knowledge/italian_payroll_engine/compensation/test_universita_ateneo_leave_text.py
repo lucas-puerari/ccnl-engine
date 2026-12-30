@@ -16,7 +16,10 @@ from italian_payroll_engine.period.services import (
     calculate_period,
 )
 from italian_payroll_engine.run.types import PeriodId
-from tests.knowledge.italian_payroll_engine.employment.builders import march_run
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    gross_before_public_tfr,
+    march_run,
+)
 
 pytestmark = pytest.mark.census("universita-aran")
 _ID = "universita-aran"
@@ -89,7 +92,9 @@ def test_ep_personal_excess_above_ateneo_floor() -> None:
         ),
     )
     assert _allowance(plain) == [Decimal("298.10")]
-    assert excess.period_gross - plain.period_gross == Decimal("50.00")
+    assert gross_before_public_tfr(excess) - gross_before_public_tfr(plain) == Decimal(
+        "50.00"
+    )
 
 
 @pytest.mark.parametrize("reason", ["other_employment", "spouse_abroad"])
@@ -112,4 +117,6 @@ def test_approved_unpaid_leave_deducts_ordinary_pay(reason: str) -> None:
     )
     result = march_run(_ID, "COLLABORATORE", _CATEGORY, leave)
     assert result.unpaid_absence_deduction == Decimal("142.15")
-    assert result.period_gross == Decimal("2132.25")
+    # The paid common pay is 2,132.25 - 142.15 = 1,990.10;
+    # 1,990.10 * 80% * 2.5% rounds to 39.80 off the period gross.
+    assert result.period_gross == Decimal("2132.25") - Decimal("39.80")
