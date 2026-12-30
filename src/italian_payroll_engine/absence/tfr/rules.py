@@ -10,16 +10,53 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.absence.criminal.rules import named, suspension_share
+from italian_payroll_engine.absence.named.rules import tfr_goes_on
 from italian_payroll_engine.absence.policies import resolve_absence
 from italian_payroll_engine.absence.unit.rules import DAILY_DIVISORS
 from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.severance.public.base import tfr_only_codes, tfr_only_pay
 from italian_payroll_engine.working_time.hourly.components import in_kind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.absence.inputs import AbsenceEvent
     from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
-__all__ = ["tfr_beside_deduction"]
+__all__ = ["tfr_beside_deduction", "tfr_only_deducted"]
+
+
+def tfr_only_deducted(
+    event: AbsenceEvent, priced: AbsenceEvent, terms: HourlyTerms
+) -> Decimal:
+    """Return TFR-only allowances removed by an ordinary absence.
+
+    An indemnity replaces the allowance entirely for the suspended dates.
+    A standard deduction removes only the allowance share of its quota.
+    An explicit caller rate does not identify any allowance component.
+
+    Returns:
+        Only the allowance removed, or zero when none is identified.
+    """
+    ccnl, chain = terms.ccnl, terms.pay_chain
+    if ccnl is None or chain is None or tfr_goes_on(ccnl, event):
+        return Decimal(0)
+    only = tfr_only_pay(chain, ccnl.meta)
+    if not only or event.hourly_rate is not None:
+        return Decimal(0)
+    if named(event, terms):
+        share, _ = suspension_share(event, terms.employed)
+        return min(
+            only, money(tfr_only_pay(terms.month_chain or chain, ccnl.meta) * share)
+        )
+    if terms.deduction is not None and terms.deduction.whole_month:
+        return only
+    base = resolve_absence(event, terms).base
+    codes = tfr_only_codes(ccnl.meta) & {
+        a.code for a, _ in chain.allowances if a.tfr_relevant
+    }
+    included = sum((v for code, v in base.components if code in codes), Decimal(0))
+    deduction = priced.hours * (priced.hourly_rate or Decimal(0))
+    return money(deduction * included / base.monthly) if included else Decimal(0)
 
 
 def _never_in_tfr(

@@ -49,8 +49,11 @@ _EXTRA = frozenset({RunKind.THIRTEENTH, RunKind.FOURTEENTH})
 def public_tfr_reduction(ctx: RunContext, totals: _EventTotals) -> ExtraMonthSettlement:
     """Return the reduction of the gross the run posts, if any.
 
-    The TFR-only base stays out, and no reduction is taken from notional
-    pay when there are no wages available.
+    INPS message 2968 of 27 July 2020 uses full virtual pay for reduced
+    parental leave ("retribuzione “virtuale” intera"). Protected absences
+    retain this base for contributions
+    and the reduction, limited to available wages. A non-creditable absence
+    removes its own pay; only the remaining TFR-only pay is excluded.
 
     Returns:
         A negative earning of 2.50% of the end-of-service base under the TFR
@@ -59,7 +62,8 @@ def public_tfr_reduction(ctx: RunContext, totals: _EventTotals) -> ExtraMonthSet
     regime = ctx.request.public_end_of_service
     inps = ctx.contract.year_rules.inps
     rates = None if inps is None else inps.end_of_service
-    pay = ctx.tfr_pay + totals.tfr_base - ctx.tfr_only_pay
+    only = max(_ZERO, ctx.tfr_only_pay - totals.tfr_only_lost)
+    pay = ctx.tfr_pay + totals.tfr_base - only
     extra = ctx.run_kind in _EXTRA
     base = end_of_service_base(rates, regime, pay, extra=extra)
     if rates is None or base is None or regime is not PublicEndOfService.TFR_INPS:

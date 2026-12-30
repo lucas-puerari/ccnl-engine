@@ -107,7 +107,7 @@ def _components(
     """
     rates = None if inp.rules.inps is None else inp.rules.inps.end_of_service
     regime = inp.public.end_of_service
-    only = inp.public.tfr_only_pay
+    only = max(_ZERO, inp.public.tfr_only_pay - inp.public.tfr_only_lost)
     base = end_of_service_base(
         rates, regime, inp.tfr_pay - only, extra=inp.additional_month
     )

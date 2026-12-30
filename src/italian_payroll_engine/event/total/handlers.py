@@ -110,6 +110,7 @@ class _EventTotals:
     fringe_inps: Decimal
     fringe_irpef: Decimal
     substitute_base: Decimal
+    tfr_only_lost: Decimal = _ZERO
     work_time_cap_used: Decimal = _ZERO
     figurative_pay: Decimal = _ZERO
     separate_irpef_base: Decimal = _ZERO
@@ -147,6 +148,7 @@ class _EventAccumulator:
     work_time_cap: RegimeCapAccount
     inps: Decimal = _ZERO
     tfr: Decimal = _ZERO
+    tfr_only_lost: Decimal = _ZERO
     irpef: Decimal = _ZERO
     figurative_pay: Decimal = _ZERO
     separate_irpef: Decimal = _ZERO
@@ -187,7 +189,10 @@ class _EventAccumulator:
         if feature is not None and _has_effect(result):
             self.executed.add(feature)
         self.inps += result.inps_delta
-        self.tfr += result.tfr_delta
+        self.tfr, self.tfr_only_lost = (
+            self.tfr + result.tfr_delta,
+            self.tfr_only_lost + result.tfr_only_lost,
+        )
         self.work_tfr += result.work_tfr
         self.irpef += result.irpef_delta
         self.figurative_pay += result.figurative_pay
@@ -246,6 +251,7 @@ class _EventAccumulator:
         return _EventTotals(
             inps_base=self.inps,
             tfr_base=self.tfr,
+            tfr_only_lost=self.tfr_only_lost,
             irpef_base=self.irpef,
             figurative_pay=self.figurative_pay,
             fringe_value=self.fringe_value,
