@@ -163,13 +163,14 @@ def commercio_run(
     )
 
 
-def gross_before_public_tfr(result: PeriodResult) -> Decimal:
+def gross_before_public_tfr(result: PeriodResult, *, paid: bool = False) -> Decimal:
     """Compare a run with the agreement's unreduced pay figures.
 
     Returns:
-        The period gross without the statutory public TFR reduction.
+        The period gross, or the paid gross if requested, before the reduction.
     """
-    return result.period_gross - sum(
+    gross = result.paid_gross if paid else result.period_gross
+    return gross - sum(
         (
             item.amount
             for item in result.pay_items
