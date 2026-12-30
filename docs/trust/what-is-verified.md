@@ -10,7 +10,7 @@ I test e i controlli di rilascio verificano che il motore applichi le regole mod
 
 ## Correttezza delle fonti { #layer-2-source-correctness }
 
-Le regole modellate corrispondono alle fonti autorevoli correnti: anche una tabella vecchia applicata senza errori resta scorretta rispetto alle fonti. Solo gli insiemi di regole CCNL hanno uno [stato di verifica](#the-three-levels). Fisco, INPS e addizionali dichiarano la [provenienza](provenance.md) per singola regola. Il bundle contiene <!-- trust:readiness-ai -->39<!-- /trust:readiness-ai --> CCNL verificati dall'AI, <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> da una persona e <!-- trust:rules-verified -->11217<!-- /trust:rules-verified --> regole pagabili verificate. In `simulation` il livello è visibile ma non vincolante; in `operational` una bozza impedisce la pagabilità.
+Le regole modellate corrispondono alle fonti autorevoli correnti: anche una tabella vecchia applicata senza errori resta scorretta rispetto alle fonti. Solo gli insiemi di regole CCNL hanno uno [stato di verifica](#the-three-levels). Fisco, INPS e addizionali dichiarano la [provenienza](provenance.md) per singola regola. Il bundle contiene <!-- trust:readiness-ai -->40<!-- /trust:readiness-ai --> CCNL verificati dall'AI, <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> da una persona e <!-- trust:rules-verified -->11217<!-- /trust:rules-verified --> regole pagabili verificate. In `simulation` il livello è visibile ma non vincolante; in `operational` una bozza impedisce la pagabilità.
 
 ---
 
@@ -49,8 +49,8 @@ Prima si completa il contratto. Anche un contratto completo resta una bozza finc
 
 | Livello | `readiness` | Requisiti | CCNL |
 |---|---|---|---:|
-| 📝 Bozza | `draft` | Valori letti dal testo, ognuno con la propria fonte | <!-- trust:readiness-draft -->98<!-- /trust:readiness-draft --> |
-| 🤖 Verificato dall'AI | `ai_verified` | Modello completo, revisione AI separata dall'estrazione sul testo firmato, almeno un cedolino confrontato con un risultato non prodotto dal motore | <!-- trust:readiness-ai -->39<!-- /trust:readiness-ai --> |
+| 📝 Bozza | `draft` | Valori letti dal testo, ognuno con la propria fonte | <!-- trust:readiness-draft -->97<!-- /trust:readiness-draft --> |
+| 🤖 Verificato dall'AI | `ai_verified` | Modello completo, revisione AI separata dall'estrazione sul testo firmato, almeno un cedolino confrontato con un risultato non prodotto dal motore | <!-- trust:readiness-ai -->40<!-- /trust:readiness-ai --> |
 | 🧑 Verificato da una persona | `human_verified` | Gli stessi controlli e un nuovo controllo degli stessi valori da parte di una persona | <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> |
 
 Il bundle comprende <!-- trust:ccnl-total -->137<!-- /trust:ccnl-total --> CCNL. Ogni [pagina del contratto](../contracts/index.md) mostra livello e clausole. I [criteri di promozione](../contributing/quality-and-review.md#promotion-criteria) elencano tutti i requisiti; la CI rifiuta i file che dichiarano un livello non raggiunto.
@@ -154,7 +154,7 @@ La [matrice di validazione](validation-matrix.md) registra risultati indipendent
 
 ## Cosa non viene verificato { #what-is-not-verified }
 
-Il bundle contiene <!-- trust:reference-cases -->76<!-- /trust:reference-cases --> casi tabellari: <!-- trust:reference-cases-verified -->17<!-- /trust:reference-cases-verified --> confrontati con cedolino o esempio ufficiale, <!-- trust:reference-cases-generated -->27<!-- /trust:reference-cases-generated --> con cedolino di un altro programma su dati fittizi e <!-- trust:reference-cases-source-linked -->32<!-- /trust:reference-cases-source-linked --> collegati solo alle tabelle modellate. Non verificano un cedolino completo. Vedi i [criteri delle prove](../contributing/quality-and-review.md#reference-case-verification-status).
+Il bundle contiene <!-- trust:reference-cases -->77<!-- /trust:reference-cases --> casi tabellari: <!-- trust:reference-cases-verified -->17<!-- /trust:reference-cases-verified --> confrontati con cedolino o esempio ufficiale, <!-- trust:reference-cases-generated -->28<!-- /trust:reference-cases-generated --> con cedolino di un altro programma su dati fittizi e <!-- trust:reference-cases-source-linked -->32<!-- /trust:reference-cases-source-linked --> collegati solo alle tabelle modellate. Non verificano un cedolino completo. Vedi i [criteri delle prove](../contributing/quality-and-review.md#reference-case-verification-status).
 
 Stato di verifica e risultato pagabile non certificano ogni caso o totale rispetto a un cedolino indipendente. Il confronto copre soltanto le [varianti](#comparison-scope-by-variant) e gli importi con prove nella [matrice](validation-matrix.md). Fatti non modellati e limiti aperti restano a tuo carico.
 

@@ -99,7 +99,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | [`chimica-farmaceutica-federchimica`](../contracts/chimica-farmaceutica-federchimica.md) | 215 950 | ai_verified | 0 | 3 | 429 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
 | [`alimentari-federalimentare`](../contracts/alimentari-federalimentare.md) | 210 296 | draft | 0 | 10 | 290 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
 | [`gomma-plastica-federazione-gomma-plastica`](../contracts/gomma-plastica-federazione-gomma-plastica.md) | 161 320 | ai_verified | 0 | 0 | 134 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
-| [`tessile-smi`](../contracts/tessile-smi.md) | 157 917 | draft | 0 | 1 | 297 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`tessile-smi`](../contracts/tessile-smi.md) | 157 917 | ai_verified | 0 | 1 | 297 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`telecomunicazioni-asstel`](../contracts/telecomunicazioni-asstel.md) | 132 714 | draft | 0 | 40 | 29 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`igiene-ambientale-utilitalia`](../contracts/igiene-ambientale-utilitalia.md) | 123 298 | draft | 0 | 41 | 140 | aggregatore | nessuno | nessuno |
 | [`legno-arredamento-federlegno`](../contracts/legno-arredamento-federlegno.md) | 112 376 | draft | 0 | 98 | 36 | aggregatore | nessuno | nessuno |

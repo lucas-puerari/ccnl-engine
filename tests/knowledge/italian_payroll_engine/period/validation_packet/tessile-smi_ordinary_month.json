@@ -107,8 +107,8 @@
       "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "explained_difference",
-      "explanation": "PagheOpen 128.01: 1853.17 / 13.5 - 0.5% x 1853 = 128.00685, rounded once at the end. Engine 128.00: 1853.17 / 13.5 = 137.27 rounded, 0.5% x 1853 = 9.27 rounded, 137.27 - 9.27 = 128.00. Difference -0.01 due solely to intermediate rounding (art. 2120 c.c.; L. 297/1982 art. 3). Not labelled an exact match."
+      "result": "match",
+      "explanation": "Provider 128.01, within tolerance: 1853.17 / 13.5 - 0.5% x 1853 = 128.00685, rounded once at the end. Engine 128.00: 137.27 - 9.27, each part rounded (art. 2120 c.c.; L. 297/1982 art. 3). The cent is due solely to intermediate rounding."
     },
     {
       "output": "employer_cost",

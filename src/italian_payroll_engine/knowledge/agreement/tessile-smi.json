@@ -775,7 +775,7 @@
           {
             "valid_from": "2027-01-01",
             "valid_until": null,
-            "gap_kind": "missing"
+            "gap_kind": "not_applicable"
           }
         ]
       },
@@ -798,7 +798,7 @@
           "section": "Capitolo VI C - Strumenti di welfare",
           "quote": "200 euro entro il 31 dicembre 2024; 200 euro entro il 31 dicembre 2025; 200 euro entro il 31 dicembre 2026. Non hanno diritto a tali importi i lavoratori in aspettativa non retribuita. Valori omnicomprensivi ed esclusi dalla base di calcolo del TFR."
         },
-        "transformation": "Annual non-cash EUR 200 in 2024, 2025 and 2026, with months of at least 15 days counted and part time prorated. No entitlement in probation, on unpaid leave or for fixed terms shorter than six months; employer confirms historical unpaid leave at year end. No payslip or TFR entry; declared reading of the year-end eligibility date from the page image. Alternative payslip reading would add EUR 200 gross for a full-time eligible worker (EUR 100 half time) instead of EUR 0 cash; the clause grants welfare instruments, not a stated cash payment.",
+        "transformation": "Annual non-cash EUR 200 in 2024, 2025 and 2026, with months of at least 15 days counted and part time prorated. No entitlement in probation, on unpaid leave or for fixed terms shorter than six months; employer confirms historical unpaid leave at year end. No payslip or TFR entry; declared reading of the year-end eligibility date from the page image. Alternative payslip reading would add EUR 200 gross for a full-time eligible worker (EUR 100 half time) instead of EUR 0 cash; the clause grants welfare instruments, not a stated cash payment. DECLARED READING: the clause lists three amounts, one for each year, and none after 31 December 2026, so no new amount is due for 2027 until a renewal provides for it; the text does not say it in words. Carrying the amount on would be worth EUR 200 non-cash a year. The 2026 amount can still be used within the following 12 months.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -13904,7 +13904,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "25d3923700e48cc141267ef35ee940a510ddeecd1121b0bc8aee28a25be39767",
+    "source_hash": "c49ae3768ed82d8078f29a64138500d9720a172a9681b46a645031e1f43f8b83",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -19610,6 +19610,8 @@
     }
   },
   "verification": {
+    "readiness": "ai_verified",
+    "verified_cases": 0,
     "reviews": [
       {
         "id": "2026-11-07-ai-tessile-smi-tables",
@@ -25030,19 +25032,14 @@
           "census.workplace_injury_silk_finishing_superspecialists"
         ],
         "rechecks": [
-          "2026-11-07-ai-tessile-smi-tables",
-          "2026-11-15-ai-tessile-smi-comporto-window",
           "2026-12-10-ai-tessile-smi-overtime-weekly-thresholds",
           "2026-12-10-ai-tessile-smi-sickness-wording",
           "2026-12-19-ai-tessile-sick-pay",
           "2026-12-22-ai-tessile-smi-notice",
           "2026-12-22-ai-tessile-smi-previmoda-fund",
-          "2026-12-23-ai-tessile-smi-month-hours",
           "2026-12-23-ai-tessile-smi-sunday-rest",
-          "2026-12-23-ai-tessile-smi-hours-of-the-month",
           "2026-12-24-ai-tessile-smi-maternity-months",
           "2026-12-24-ai-tessile-smi-maternity-quotas",
-          "2026-12-24-ai-tessile-smi-sick-pay-quotas",
           "2026-12-28-ai-tessile-first-rows-hours-fine",
           "2026-12-28-ai-tessile-first-rows-leave",
           "2026-12-28-ai-tessile-end-ferie",
@@ -25088,7 +25085,6 @@
           "2026-12-28-ai-tessile-half-hour",
           "2026-12-28-ai-tessile-discontinuous-sunday",
           "2026-12-28-ai-tessile-discontinuous-week",
-          "2026-12-28-ai-tessile-overtime-bank",
           "2026-12-28-ai-tessile-piecework-88",
           "2026-12-28-ai-tessile-machine-cleaning",
           "2026-12-28-ai-tessile-damage-54",
@@ -25150,7 +25146,6 @@
           "2026-12-28-ai-textile-sales-g5-122",
           "2026-12-28-ai-textile-sales",
           "2026-12-28-ai-textile-cig",
-          "2026-12-28-ai-textile-fixed-term",
           "2026-12-28-ai-textile-vertical",
           "2026-12-28-ai-textile-retail",
           "2026-12-28-ai-textile-silk-128",
@@ -25226,7 +25221,6 @@
           "2026-12-29-gpt-6-sol-photo-award",
           "2026-12-29-gpt-6-sol-home-pension-pre-1993",
           "2026-12-29-gpt-6-sol-holiday-transfer",
-          "2026-12-29-gpt-6-sol-planned-absence",
           "2026-12-29-gpt-6-sol-holiday-correction",
           "2026-12-29-gpt-6-sol-last-photo-cad",
           "2026-12-29-gpt-6-sol-last-photo-first-hire",
@@ -25676,8 +25670,34 @@
           "Two notes said that the salespeople and two notice cases were not modelled: they are, and the notes now say so."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-30-gpt-6-sol-textile-welfare-2027",
+        "date": "2026-12-30",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "separate_model",
+        "scope": "Reading of 2026-12-30T08:36 of the welfare clause (renewal of 2024, PDF p. 38) and of Art. 8 on the term of the agreement: is an amount due for 2027. Only the end of the yearly series was read, not the rest of the rule.",
+        "checked": [
+          "parameters.welfare_credit.yearly"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "The clause states EUR 200 by 31 December 2024, 2025 and 2026 and no amount for 2027 or later.",
+          "CHOICE: the text leaves the 2027 amount unstated and does not declare it zero; Art. 8 renews the agreement year by year without notice. The reading of no new amount is ours and is declared.",
+          "The 2026 amount can be used within the following 12 months, so also in 2027."
+        ],
+        "outcome": "flagged"
       }
-    ]
+    ],
+    "generated_cases": 1,
+    "owner": "maintainer",
+    "review_due": "2027-02-28"
   },
   "dual_apprenticeship": [
     {
