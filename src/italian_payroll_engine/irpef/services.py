@@ -140,15 +140,19 @@ def _substitute_income(inp: _AmountsInput, pdr: Decimal) -> Decimal:
     """Return the pay of the tax year taxed at a substitute rate.
 
     The renewal increments (L. 199/2025 art. 1 c. 7), the night, holiday and
-    shift supplements (c. 10) and the premi di risultato, ``pdr`` those of the
-    run: what the state holds, what the run pays and the increments still to
-    come.
+    shift supplements (c. 10), nurses' overtime and premi di risultato
+    (``pdr`` is this run's share): what the state holds, what the run pays
+    and the increments still to come.
 
     Returns:
         The income only the test of the trattamento integrativo counts.
     """
     opening = inp.opening
-    paid = opening.earnings.renewal_taxed + opening.work_time_regime.used
+    paid = (
+        opening.earnings.renewal_taxed
+        + opening.earnings.nurse_overtime_taxed
+        + opening.work_time_regime.used
+    )
     return (
         paid + opening.fringe.pdr + pdr + inp.substitute_pay + inp.upcoming_substitute
     )

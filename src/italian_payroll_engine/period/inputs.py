@@ -237,6 +237,7 @@ class PeriodInput:
             individual_elements=employment.individual_elements,
             category=employment.category,
             sector=employment.sector,
+            private_nurse_overtime=employment.private_nurse_overtime,
             pension_fund=employment.pension_fund,
             tfr_fund=employment.tfr_fund,
             tfr_treasury_fund=employment.tfr_treasury_fund,

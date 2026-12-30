@@ -842,6 +842,19 @@
       "description": "Imposta sostitutiva notturno, festivo e turni L. 199/2025 art. 1 cc. 10-11"
     },
     {
+      "feature": "nurse_overtime_substitute_tax",
+      "layer": "net",
+      "implementation": "native",
+      "applies_when": "decided",
+      "handler": "decision",
+      "evidence": "derived",
+      "variants": [],
+      "required_facts": [
+        "employment.private_nurse_overtime"
+      ],
+      "description": "Imposta sostitutiva straordinari infermieri L. 207/2024 art. 1 c. 354 e L. 199/2025 art. 1 cc. 944-945"
+    },
+    {
       "feature": "bilateral_funds",
       "layer": "work_rules",
       "implementation": "caller_supplied",
