@@ -13,10 +13,7 @@ from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
 from italian_payroll_engine.absence.insured.inputs import MaternityLeaveEvent
 from italian_payroll_engine.absence.insured.parental.inputs import ParentalLeaveEvent
 from italian_payroll_engine.absence.part_time.weeks import dates, equivalent_days
-from italian_payroll_engine.employment.full_time.rules import (
-    is_vertical,
-    part_time_ratio,
-)
+from italian_payroll_engine.employment.full_time.rules import part_time_ratio
 from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
@@ -25,6 +22,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
     from italian_payroll_engine.sickness.term.rules import DailyQuota
 
+_FIVE_DAYS = 5
 _SPANS = (
     SicknessEpisode,
     MaternityLeaveEvent,
@@ -51,10 +49,12 @@ def with_equivalent_weeks(
         or pattern is None
     ):
         return quota
-    week = pattern.weekday_hours
+    roster = frozenset(
+        i for i, hours in enumerate(pattern.weekday_hours or ()) if hours
+    )
     if (
-        week is None
-        or not is_vertical(pattern, ctx.request.full_time_week_days)
+        not roster
+        or len(roster) >= _FIVE_DAYS
         or (pattern.months is None and part_time_ratio(ctx.request) is None)
     ):
         return quota
@@ -64,7 +64,6 @@ def with_equivalent_weeks(
     end = last + timedelta(days=6 - last.weekday())
     absent, protected = _spans(ctx.request.events, start, end)
     holidays = ctx.repo.load_national_holidays().between(start, end)
-    roster = frozenset(i for i, hours in enumerate(week) if hours)
     allocation, equivalent = equivalent_days(
         quota,
         employed,

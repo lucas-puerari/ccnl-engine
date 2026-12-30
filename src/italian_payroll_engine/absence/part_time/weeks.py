@@ -70,7 +70,8 @@ def equivalent_days(
         for d in sorted(period | expanded)
         if payable_days(quota.method, d, d, quota.rest_day)
     ]
-    limit = min(int(quota.divisor), len(debit))
+    # Keep one quota of pay unless the roster is absent for the whole month.
+    limit = min(int(quota.divisor) - int(not full), len(debit))
     for day in debit[:limit]:
         same_week = period & set(dates(_monday(day), _monday(day) + timedelta(days=6)))
         anchor = min(same_week, key=lambda d: (abs((d - day).days), d))

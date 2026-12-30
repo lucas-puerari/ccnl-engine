@@ -164,7 +164,7 @@ def waiting_pay(
         pay: The pay of the month.
         injury_on: Day of the injury.
         span: First and last waiting day in the month; empty when reversed.
-        off: Days of ``span`` that are not paid.
+        off: Reported and equivalent waiting days that are not paid.
 
     Returns:
         The share of each day on its pay, not rounded.
@@ -174,5 +174,5 @@ def waiting_pay(
         _days(span), key=lambda day: _share_on(rules, statutory, injury_on, day)
     ):
         held = list(same)
-        total += share * pay.owed(held[0], held[-1], off.intersection(held))
+        total += share * pay.owed(held[0], held[-1], off, equivalent=share == 1)
     return total

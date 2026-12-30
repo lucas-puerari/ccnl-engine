@@ -198,10 +198,11 @@ class MonthPay:
             The pay :meth:`deducted` with the agreed share of its units and the
             average piecework of its days.
         """
-        units, pay = self.deducted(first, last, off)
-        if equivalent:
+        reported_off = frozenset(day for day in off if first <= day <= last)
+        units, pay = self.deducted(first, last, reported_off)
+        if equivalent and first in self.quota.ordinary_days:
             _, pay = self.ordinary(first, last, off)
-        profit = profit_between(self.piecework, first, last, off)
+        profit = profit_between(self.piecework, first, last, reported_off)
         return pay + self.agreed_share * units / self.quota.divisor + profit
 
     def limit_ordinary_top_up(

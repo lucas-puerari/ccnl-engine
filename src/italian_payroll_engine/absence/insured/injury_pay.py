@@ -82,14 +82,14 @@ def injury_pay(
     law = rates.carenza_rate
     off = waiting_days_off(rules, law, pay, injury_on, waiting, holidays)
     deduction_off = off
-    if pay.quota.ordinary_days:
+    if after in pay.quota.ordinary_days:
         deduction_off = waiting_days_off(
             rules, law, pay, injury_on, (after, waiting_end), holidays
         )
     units, deduction = pay.ordinary(after, last, deduction_off)
     carenza_units, _ = pay.deducted(*waiting, off)
     owed_waiting = pay.owed(*waiting, equivalent=True)
-    carenza = money(waiting_pay(rules, law, pay, injury_on, waiting, off))
+    carenza = money(waiting_pay(rules, law, pay, injury_on, waiting, deduction_off))
     indemnified_from = max(after, waiting_end + timedelta(days=1))
     basis = (
         pay.monthly / Decimal(rules.insurer_daily_divisor)

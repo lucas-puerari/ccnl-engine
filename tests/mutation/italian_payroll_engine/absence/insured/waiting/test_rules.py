@@ -81,6 +81,18 @@ def test_the_waiting_days(rules: InjuryRules | None, paid: str) -> None:
     assert _paid(rules) == Decimal(paid)
 
 
+def test_full_waiting_share_excludes_unpaid_equivalent_dates() -> None:
+    """Tuesday takes 200; an excluded equivalent date adds nothing to it."""
+    tue, wed, thu = (date(2026, 3, day) for day in (10, 11, 12))
+    fri = date(2026, 3, 13)
+    pay = _pay()
+    quota = replace(pay.quota, ordinary_days={tue: (tue, thu, fri), wed: (wed,)})
+    rules = _rules(waiting_shares=("1", "0.60"))
+    assert waiting_pay(
+        rules, _LAW, replace(pay, quota=quota), _INJURED, (tue, wed), frozenset({thu})
+    ) == Decimal(260)
+
+
 def test_the_day_is_counted_from_the_injury() -> None:
     """A month that opens on the second waiting day starts from its share."""
     assert _paid(_rules(waiting_shares=("1", "0.90", "0.80")), first=1) == Decimal(170)

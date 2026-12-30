@@ -87,14 +87,22 @@ def test_no_roster_days_held_or_no_report_in_period() -> None:
     ) == ({}, frozenset())
 
 
-def test_whole_month_caps_at_divisor() -> None:
-    """A 27-day July still deducts only 26 units."""
+@pytest.mark.parametrize("keep_day", [False, True])
+def test_july_reaches_the_divisor_only_without_work(*, keep_day: bool) -> None:
+    """The divisor caps a 27-day July and reserves one unit for Monday if worked."""
     july = (date(2026, 7, 1), date(2026, 7, 31))
+    reported = set(dates(*july))
+    monday = date(2026, 7, 6)
+    if keep_day:
+        reported.remove(monday)
     found, expanded = equivalent_days(
-        _QUOTA, july, _ROSTER, set(dates(*july)), frozenset(), set(), whole_month=True
+        _QUOTA, july, _ROSTER, reported, frozenset(), set(), whole_month=True
     )
-    assert deduction_bounds(found, *july) == (Decimal(0), Decimal(26))
-    assert expanded == frozenset(dates(*july))
+    assert deduction_bounds(found, *july) == (
+        Decimal(0),
+        Decimal(25 if keep_day else 26),
+    )
+    assert (monday in expanded) is not keep_day
 
 
 def test_protected_and_overlapping_spans() -> None:

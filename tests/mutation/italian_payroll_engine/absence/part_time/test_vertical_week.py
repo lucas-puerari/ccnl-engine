@@ -33,6 +33,9 @@ _MON_WED = ("8", "8", "8", "0", "0", "0", "0")
 _TUE_THU_SAT = ("0", "8", "0", "8", "0", "8", "0")
 _HORIZONTAL = ("4.8", "4.8", "4.8", "4.8", "4.8", "0", "0")
 _COMPRESSED_FULL_TIME = ("14", "13", "13", "0", "0", "0", "0")
+_FOUR_TENS = ("10", "10", "10", "10", "0", "0", "0")
+_COMMERCE = "commercio-confcommercio"
+_MULTISERVIZI = "multiservizi-anip"
 _MONTHLY = Decimal("1093.80")
 
 
@@ -40,20 +43,26 @@ def _pay(
     *events: WorkEvent,
     month: int = 6,
     week: tuple[str, ...] | None = _MON_WED,
-    ccnl: str = "commercio-confcommercio",
+    ccnl: str = _COMMERCE,
+    level: str = "4",
     category: WorkerCategory | None = None,
+    months: frozenset[int] | None = None,
+    full_time_week_days: int | None = None,
 ) -> PeriodResult:
     """Calculate an isolated payslip.
 
     Returns:
         The result for the specified monthly pay period and schedule.
     """
-    employment: dict[str, Any] = {}
+    employment: dict[str, Any] = {
+        "level_code": level,
+        "full_time_week_days": full_time_week_days,
+    }
     if week is not None:
-        employment = {
+        employment |= {
             "weekly_hours": WeeklyHours(sum(map(Decimal, week), Decimal(0))),
             "full_time_weekly_hours": WeeklyHours(Decimal(40)),
-            "work_pattern": WorkPattern(tuple(map(Decimal, week))),
+            "work_pattern": WorkPattern(tuple(map(Decimal, week)), months),
         }
     if category is not None:
         employment["category"] = category
@@ -116,18 +125,41 @@ def test_week_split_between_pay_periods(end: int) -> None:
 def test_whole_february(kind: str, *, roster_only: bool) -> None:
     """Twenty-four payable dates in February still cost the whole month."""
     spans = [(2, 4), (9, 11), (16, 18), (23, 25)] if roster_only else [(1, 28)]
-    events: list[WorkEvent] = []
-    for first, last in spans:
-        a, b = date(2026, 2, first), date(2026, 2, last)
-        if kind == "sickness":
-            events.append(SicknessEpisode(str(first), a, b))
-        elif kind == "maternity":
-            events.append(MaternityLeaveEvent(a, b))
-        else:
-            events.append(
-                ParentalLeaveEvent(a, b, date(2025, 1, 1), ParentalLeaveTaken(0, 0, 0))
-            )
+    events = (_leave(kind, 2, first, last) for first, last in spans)
     assert _pay(*events, month=2).unpaid_absence_deduction == _MONTHLY
+
+
+def _leave(kind: str, month: int, first: int, last: int) -> WorkEvent:
+    """Build the specified kind of absence on calendar days.
+
+    Returns:
+        A whole-day event bounded by those dates.
+    """
+    a, b = date(2026, month, first), date(2026, month, last)
+    if kind == "sickness":
+        return SicknessEpisode(str(first), a, b)
+    if kind == "maternity":
+        return MaternityLeaveEvent(a, b)
+    if kind == "parental":
+        return ParentalLeaveEvent(a, b, date(2025, 1, 1), ParentalLeaveTaken(0, 0, 0))
+    return ExtraordinaryLeaveEvent(
+        a, b, last_fixed_pay=_MONTHLY, last_month_paid_days=13
+    )
+
+
+@pytest.mark.parametrize("kind", ["sickness", "maternity", "parental", "extraordinary"])
+@pytest.mark.parametrize(
+    ("ccnl", "level", "deduction"),
+    [(_COMMERCE, "4", "1051.73"), (_MULTISERVIZI, "2", "746.56")],
+)
+def test_july_leaves_one_worked_day(
+    kind: str, ccnl: str, level: str, deduction: str
+) -> None:
+    """Deduct 25/26 or 21/22 when July 6 is the only day worked."""
+    events = (_leave(kind, 7, 1, 5), _leave(kind, 7, 7, 31))
+    assert _pay(
+        *events, month=7, ccnl=ccnl, level=level
+    ).unpaid_absence_deduction == Decimal(deduction)
 
 
 def test_holiday_need_not_be_reported_as_a_sick_day() -> None:
@@ -177,6 +209,29 @@ def test_injury_keeps_accident_day_and_waiting_pay(end: int) -> None:
     assert "ordinary_deduction_reading" in decision.inputs
 
 
+@pytest.mark.parametrize(
+    ("ccnl", "level", "category", "deduction", "net"),
+    [
+        ("metalmeccanico-federmeccanica", "C3", None, "265.43", "1267.34"),
+        (_MULTISERVIZI, "2", WorkerCategory.IMPIEGATO, "163.12", "911.39"),
+        ("autoscuole-unasca", "3", None, "161.69", "905.44"),
+    ],
+)
+def test_fully_paid_injury_waiting_days_restore_the_worked_month(
+    ccnl: str, level: str, category: WorkerCategory | None, deduction: str, net: str
+) -> None:
+    """Waiting pay restores five of 26 units, or four of 22."""
+    event = WorkInjuryEvent(_JUNE.replace(day=8), _JUNE.replace(day=10))
+    result = _pay(event, ccnl=ccnl, level=level, category=category)
+    worked = _pay(ccnl=ccnl, level=level, category=category)
+    assert (
+        result.unpaid_absence_deduction
+        == amount(result, "_evt0_crnz")
+        == Decimal(deduction)
+    )
+    assert result.period_net == worked.period_net == Decimal(net)
+
+
 @pytest.mark.parametrize("end", [3, 7])
 def test_parental_keeps_its_inps_allocation(end: int) -> None:
     """Pauses are still excluded from the employer's INPS advance."""
@@ -201,10 +256,51 @@ def test_extraordinary_leave_keeps_its_inps_days(end: int, inps: str) -> None:
 
 @pytest.mark.parametrize(
     ("week", "expected"),
-    [(None, "210.35"), (_HORIZONTAL, "126.21"), (_COMPRESSED_FULL_TIME, "210.35")],
+    [
+        (None, "210.35"),
+        (_HORIZONTAL, "126.21"),
+        (_COMPRESSED_FULL_TIME, "210.35"),
+        (_FOUR_TENS, "210.35"),
+    ],
 )
 def test_full_time_and_horizontal_keep_their_cents(
     week: tuple[str, ...] | None, expected: str
 ) -> None:
     """The full-time and horizontal workers still deduct three of 26."""
     assert _pay(_sick(3), week=week).unpaid_absence_deduction == Decimal(expected)
+
+
+@pytest.mark.parametrize(
+    ("hours", "months", "full_time_week_days", "deduction"),
+    [("8", frozenset({6, 7}), None, "350.58"), ("6", None, 6, "262.94")],
+)
+def test_five_workdays_keep_five_units(
+    hours: str,
+    months: frozenset[int] | None,
+    full_time_week_days: int | None,
+    deduction: str,
+) -> None:
+    """Five days are not an equivalent week, even with a vertical pattern."""
+    result = _pay(
+        _sick(12, first=8),
+        week=(hours,) * 5 + ("0", "0"),
+        months=months,
+        full_time_week_days=full_time_week_days,
+    )
+    assert result.unpaid_absence_deduction == Decimal(deduction)
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "level", "deduction", "net"),
+    [
+        ("funzioni-centrali-aran", "ASSISTENTI", "110.07", "1076.01"),
+        ("aziende-termali-federterme", "4", "137.19", "981.25"),
+    ],
+)
+def test_other_divisors_keep_their_cents(
+    ccnl: str, level: str, deduction: str, net: str
+) -> None:
+    """The by-30 and hourly-quota methods do not expand complete weeks."""
+    result = _pay(_sick(10, first=8), ccnl=ccnl, level=level)
+    assert result.unpaid_absence_deduction == Decimal(deduction)
+    assert result.period_net == Decimal(net)
