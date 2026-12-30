@@ -156,6 +156,12 @@ Le elaborazioni di competenza di dicembre, del mese di cessazione e quella di ch
 
 `InpsBaseYtd.additional_ivs` conserva le trattenute per anno di competenza. Gli imponibili degli altri datori concorrono alla fascia: importa dalla CU anche quanto hanno trattenuto in `InpsBaseYtd.other_employers_additional_ivs`. Se ci sono imponibili di altri datori ma il campo è `None`, il conguaglio non può detrarre la trattenuta: `other_employers_additional_ivs_unknown` (`incomplete`, `fact="other_employers_additional_ivs"`) crea un blocco `missing_fact` e impedisce il pagamento.
 
+## Contributi degli apprendisti { #apprentice-contributions }
+
+Per i datori fino a nove dipendenti, l'aliquota IVS datoriale dell'apprendistato passa dall'1,5% al 3% e poi al 10%. Durante la formazione, se l'anniversario cade il primo del mese, la nuova aliquota vale da quel mese; se cade più avanti, vale dal mese successivo. È una lettura dichiarata: la circolare INPS 108/2018, par. 3.2, non indica come ripartire il mese dell'anniversario.
+
+Nei dodici mesi dopo la formazione si mantiene lo scaglione dell'ultimo mese di apprendistato, salvo le assunzioni escluse dall'art. 47, comma 4, del D.Lgs. 81/2015. Se al datore spetta la riduzione del FIS dallo 0,50% allo 0,30%, si riducono anche le quote FIS dell'apprendista e del suo datore (circolare INPS 5/2025, par. 2.1).
+
 ## Imponibile minimo INPS { #minimum-inps-base }
 
 Per calcolare i contributi INPS, confronta l'imponibile con due minimi (circ. INPS 6/2026 par. 1):
@@ -203,6 +209,10 @@ Il minimo resta incerto, sotto il massimo possibile del mese, anche quando:
 - manca una fonte per il minimo orario del part time (sono pubblicati solo quello per 40 ore e quello per 36 della Gestione pubblica), per i giorni mensili della Gestione pubblica o per la categoria di un livello agricolo.
 
 Il massimo minimo usa 26 giorni, oppure 27 se non esiste una fonte per il conteggio, proporzionati alle ore part time. Per un risultato rifiutato, `inps_employee` e `inps_employer` sono `incomplete`, con ragione `minimum_base_undetermined` e senza importo; l'issue `inps_minimum_base_undetermined` indica la causa. Vedi [Lettura di un risultato](../trust/reading-a-result.md) per i codici. Se l'imponibile supera il massimo minimo, non serve contare i giorni e il risultato è definitivo.
+
+### Part-time: ore supplementari { #minimum-of-part-timers }
+
+Il minimo orario si moltiplica per le ore retribuite nel periodo (circolare INPS 68/1989, par. 2). Si contano le ore supplementari pagate, non quelle accantonate e non pagate nel mese. Per lettura dichiarata, la paga dello straordinario concorre all'imponibile da confrontare con il minimo, ma le ore di straordinario non si sommano al moltiplicatore.
 
 ### Mensilità aggiuntive e fine rapporto { #the-extra-months-and-the-end-of-the-employment }
 
