@@ -6,6 +6,11 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING, TypeGuard
 
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 from italian_payroll_engine.event.facade import (
     BonusEvent,
     HolidayWorkEvent,
@@ -23,14 +28,14 @@ from italian_payroll_engine.regime.eligibility.rules import (
 )
 from italian_payroll_engine.regime.models import EmploymentSector
 from italian_payroll_engine.regime.nurse import NURSE_OVERTIME
+from italian_payroll_engine.regime.requirement.rules import (
+    PRIVATE_NURSE_OVERTIME_UNKNOWN,
+)
 from italian_payroll_engine.working_time.event_kinds import OvertimeKind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.balance.cash.account.models import RegimeCapAccount
-    from italian_payroll_engine.decision.models import (
-        CalculationDecision,
-        CalculationIssue,
-    )
+    from italian_payroll_engine.decision.models import CalculationDecision
     from italian_payroll_engine.event.handlers import _EventHandlerCtx
     from italian_payroll_engine.regime.models import PreferentialTaxRegime
 
@@ -44,7 +49,21 @@ _WORK_TIME_EVENTS = (NightShiftEvent, HolidayWorkEvent, ShiftWorkEvent)
 
 @dataclass(frozen=True, slots=True)
 class RegimeOutcome:
-    """The tax posting, ordinary base delta, decisions and regime counters."""
+    """Postings and records of a regime applied to one pay item.
+
+    Attributes:
+        intents: Substitute-tax posting, empty when nothing is eligible.
+        ordinary_amount: Part of the pay item left to ordinary IRPEF.
+        cap_used: Part of the annual cap this pay item consumed; zero for an
+            uncapped regime.
+        renewal_taxed: Renewal increment taxed at the substitute rate: the
+            eligible amount of the uncapped regime.
+        decision: The eligibility decision taken.
+        issue: Provisional issue when the eligibility is unknown, or a
+            non-blocking notice when a nursing declaration is unstated.
+        nurse_overtime_gross: Gross cash overtime eligible for the nurse regime.
+        nurse_overtime_taxed: Net overtime taxed at the nurse substitute rate.
+    """
 
     intents: tuple[PostingIntent, ...]
     ordinary_amount: Decimal
@@ -86,10 +105,16 @@ def _paid_overtime(event: object, gross: Decimal) -> TypeGuard[OvertimeEvent]:
 def _coverage(
     event: object, kind: str, substitute: bool, ctx: _EventHandlerCtx, gross: Decimal
 ) -> _Coverage | None:
-    """Match an event to a substitute regime.
+    """Return the regime covering ``event``, if any.
+
+    A contract-renewal increment is covered when its accounting policy
+    routes it to a substitute tax.  A night, holiday or shift supplement is
+    covered by the work-time regime whatever the ordinary policy of the
+    supplement kind, and draws on the work-time cap account. Only positive
+    contractual cash overtime can enter the nurse regime.
 
     Returns:
-        The coverage for this event and pay item kind, or ``None``.
+        The coverage, or ``None`` when no regime covers the event.
     """
     coverage: _Coverage | None = None
     if isinstance(event, BonusEvent) and substitute and ctx.rinnovo_regime is not None:
@@ -104,10 +129,15 @@ def _coverage(
 
 
 def regime_facts(event: _RegimeEvent, ctx: _EventHandlerCtx) -> RegimeFacts:
-    """Collect worker and event facts.
+    """Return the worker facts a regime is checked against.
+
+    Every regime reads the same worker facts, declared once for the run:
+    the prior-year employment income, the written waivers, the sector and
+    the employer activity.  A renewal increment adds the signing date of
+    its agreement.  Overtime also reads the worker's nursing eligibility.
 
     Returns:
-        The worker facts, with the signing date for a renewal event.
+        The facts of ``event``.
     """
     signed_on = event.agreement_signed_on if isinstance(event, BonusEvent) else None
     return replace(ctx.worker_facts, agreement_signed_on=signed_on)
@@ -121,10 +151,23 @@ def apply_preferential_regime(
     gross: Decimal,
     policy_id: str,
 ) -> RegimeOutcome | None:
-    """Assess a pay item and post its substitute tax.
+    """Assess the pay item of ``event`` and post its substitute tax.
+
+    A capped regime only takes the substitute rate on the part of its annual
+    cap not yet used this tax year; the excess is ordinary income.
+    The nurse regime taxes overtime net of employee contributions.
+
+    Args:
+        event: The event being handled.
+        kind: Pay item kind resolved for the event.
+        substitute: Whether the accounting policy routes the kind to a
+            substitute tax.
+        ctx: Handler context carrying the regimes and the cap account.
+        gross: Amount of the pay item.
+        policy_id: Accounting policy of the pay item, cited by the posting.
 
     Returns:
-        The applied regime's outcome, or ``None`` for uncovered events.
+        The outcome, or ``None`` when no regime covers the event.
     """
     coverage = _coverage(event, kind, substitute, ctx, gross)
     if coverage is None:
@@ -185,10 +228,15 @@ def _nurse_outcome(
     codes = {"f24_code": REGIME_CODES[NURSE_OVERTIME]}
     if regime.required_sector is EmploymentSector.PUBLIC:
         codes["f24_ep_code"] = "176E"
-    issue = assessment.issue()
-    if issue is not None:
-        issue = replace(
-            issue,
+    issue = None
+    if assessment.reason_code == PRIVATE_NURSE_OVERTIME_UNKNOWN:
+        issue = CalculationIssue(
+            code="nurse_overtime_eligibility_unknown",
+            status=CalculationStatus.PROVISIONAL,
+            capability=decision.capability,
+            cause=IssueCause.CONDITION,
+            source=regime.source,
+            blocks=False,
             message=(
                 "Ordinary tax used. Declare Employment.private_nurse_overtime: whether "
                 "the worker is a nurse employed by an accredited private health or "

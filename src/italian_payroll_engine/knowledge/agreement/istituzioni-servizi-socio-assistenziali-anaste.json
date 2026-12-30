@@ -917,6 +917,11 @@
   },
   "parameters": {
     "nurse_overtime": "accredited_private",
+    "nurse_overtime_levels": [
+      "6",
+      "7",
+      "8"
+    ],
     "hourly_divisor": {
       "periods": [
         {
@@ -4059,7 +4064,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://snalv.it/docs/anaste25/pdf6.pdf",
-    "source_hash": "eed00375522f80a667845f3b022702baa3512e93cccaacd8f519d20ecb05f792",
+    "source_hash": "4eefe1b8c31c47e4db02426295f103d89046d9dfcf2c8921899d61b57733b364",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

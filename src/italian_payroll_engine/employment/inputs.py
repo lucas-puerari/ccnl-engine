@@ -120,7 +120,8 @@ class Employment(EntrustedWork, WithheldSums):
             run whose INPS base crosses it has a ``missing_fact`` blocker.
         private_nurse_overtime: Whether this worker is a nurse employed by an
             accredited private health or social-health facility. ``None`` leaves
-            overtime ordinarily taxed with a notice when the regime could apply.
+            overtime ordinarily taxed, with a non-blocking notice when the regime
+            could apply at this level. ``True`` applies regardless of level.
         sector: Private or public sector, for the regimes restricted to one.  ``None``,
             not known: those regimes are ``unknown`` and the result provisional; not
             derived from the CCNL (a public employer may apply a private one).

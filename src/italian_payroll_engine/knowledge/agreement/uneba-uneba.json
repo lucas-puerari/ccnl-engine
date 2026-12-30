@@ -617,6 +617,10 @@
   },
   "parameters": {
     "nurse_overtime": "accredited_private",
+    "nurse_overtime_levels": [
+      "3",
+      "3S"
+    ],
     "hourly_divisor": {
       "periods": [
         {
@@ -3407,7 +3411,7 @@
     "effective_from": "2024-10-01",
     "effective_until": null,
     "source": "https://www.uneba.org/wp-content/uploads/2025/01/contratto-uneba-2025-testo-firmato.pdf",
-    "source_hash": "a9779358611d8b990f3d26702d90a78b97f7904f5b96dbbbc5840ed5578a97fb",
+    "source_hash": "d93355294077a569c30bf3cf8947ff7a07bc4799cf3b31627b0f0cbda8ce98b9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

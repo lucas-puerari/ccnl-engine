@@ -20,6 +20,7 @@ from italian_payroll_engine import (
 )
 from italian_payroll_engine.balance.cash.account.models import RegimeCapAccount
 from italian_payroll_engine.balance.migrations import STATE_MIGRATIONS
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.event.handlers import (
     EventEffect,
     FringeThreshold,
@@ -47,7 +48,10 @@ from italian_payroll_engine.regime.nurse import (
     nurse_regime,
 )
 from italian_payroll_engine.regime.requirement.rules import RegimeFacts
+from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 from italian_payroll_engine.working_time.event_kinds import OvertimeKind
+from tests.integration.italian_payroll_engine.default.builders import _january
+from tests.knowledge.italian_payroll_engine.period.builders import CONCIA_D2
 
 if TYPE_CHECKING:
     from italian_payroll_engine.decision.models import CalculationDecision
@@ -166,12 +170,48 @@ def test_private_employment_declaration(declaration: bool | None, reason: str) -
     assert bool(result.closing_state.cash.earnings.nurse_overtime_taxed) is bool(
         declaration
     )
-    issues = [
-        i for i in result.issues if i.code == "nurse_overtime_eligibility_unknown"
+    notices = [
+        i for i in result.notices if i.code == "nurse_overtime_eligibility_unknown"
     ]
-    assert [i.fact for i in issues] == (
-        ["private_nurse_overtime"] if declaration is None else []
+    assert len(notices) == (1 if declaration is None else 0)
+    assert all(
+        i.fact is None and "Employment.private_nurse_overtime" in i.message
+        for i in notices
     )
+    assert all(b.detail != "private_nurse_overtime" for b in result.assurance.blockers)
+
+
+@pytest.mark.parametrize(
+    ("level", "declaration", "notice", "substitute_tax", "irpef"),
+    [
+        ("D3", None, False, "0.00", "93.37"),
+        ("D2", None, True, "0.00", "59.58"),
+        ("D2", False, False, "0.00", "59.58"),
+        ("D3", True, False, "1.16", "87.87"),
+    ],
+)
+def test_cooperative_overtime_is_payable(
+    level: str, declaration: bool | None, notice: bool, substitute_tax: str, irpef: str
+) -> None:
+    """The signed levels limit notices, and a declaration takes precedence."""
+    employment = replace(
+        CONCIA_D2,
+        ccnl_id="cooperative-sociali",
+        level_code=level,
+        roles=frozenset(),
+        private_nurse_overtime=declaration,
+    )
+    result = PayrollEngine.bundled().calculate_period(
+        _january(employment, events=(OvertimeEvent(date(2026, 1, 15), D(2)),))
+    )
+    assert result.is_payable
+    assert (
+        any(n.code == "nurse_overtime_eligibility_unknown" for n in result.notices)
+        is notice
+    )
+    (decision,) = _decisions(result)
+    assert decision.amount == D(substitute_tax)
+    assert result.closing_state.cash.tax.irpef == D(irpef)
 
 
 @pytest.mark.parametrize(
@@ -241,7 +281,15 @@ def test_statutory_year_and_roles(
     request = replace(
         _REQUEST, employment=replace(_PUBLIC, roles=roles)
     ).calculation_request()
-    regime, facts = nurse_regime(coverage, request, RegimeFacts())
+    regimes = load_variable_pay_rules(max(year, 2026)).nurse_overtime
+    regime, facts = nurse_regime(
+        load_ccnl(_PUBLIC.ccnl_id).parameters.model_copy(
+            update={"nurse_overtime": coverage}
+        ),
+        regimes,
+        request,
+        RegimeFacts(),
+    )
     if coverage is None:
         assert regime is None
         assert reason == "not_covered"
@@ -253,6 +301,40 @@ def test_statutory_year_and_roles(
     assert assessment.eligible_amount == (
         D(10_000) if reason == "requirements_met" else D(0)
     )
+
+
+@pytest.mark.parametrize(
+    ("regime_loaded", "levels", "declared", "expected"),
+    [
+        (False, ("D",), True, None),
+        (True, (), None, None),
+        (True, ("D",), None, None),
+        (True, ("C",), None, False),
+        (True, ("C",), False, False),
+        (True, ("C",), True, True),
+    ],
+)
+def test_private_regime_selection(
+    regime_loaded: bool,
+    levels: tuple[str, ...],
+    declared: bool | None,
+    expected: bool | None,
+) -> None:
+    """The level restricts only notices, never an explicit declaration."""
+    request = replace(
+        _REQUEST, employment=replace(_PRIVATE, private_nurse_overtime=declared)
+    ).calculation_request()
+    regimes = load_variable_pay_rules(2026).nurse_overtime if regime_loaded else {}
+    regime, facts = nurse_regime(
+        load_ccnl(_PRIVATE.ccnl_id).parameters.model_copy(
+            update={"nurse_overtime_levels": levels}
+        ),
+        regimes,
+        request,
+        RegimeFacts(),
+    )
+    assert regime is regimes.get("accredited_private")
+    assert facts.nurse_overtime is expected
 
 
 def test_net_basis_rounds_contributions_before_subtracting() -> None:
@@ -285,7 +367,12 @@ def test_contribution_rate(
 
 def test_direct_assessment_defers_tax_until_contributions_are_known() -> None:
     """The first pass identifies the gross; only the second can post tax."""
-    regime, facts = nurse_regime("ssn", _REQUEST.calculation_request(), RegimeFacts())
+    regime, facts = nurse_regime(
+        load_ccnl(_PUBLIC.ccnl_id).parameters,
+        load_variable_pay_rules(2026).nurse_overtime,
+        _REQUEST.calculation_request(),
+        RegimeFacts(),
+    )
     assert regime is not None
     ctx = _EventHandlerCtx(
         evt_id="overtime",

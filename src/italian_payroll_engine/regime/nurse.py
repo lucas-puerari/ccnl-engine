@@ -7,62 +7,22 @@ from decimal import Decimal
 from typing import TYPE_CHECKING, Literal
 
 from italian_payroll_engine.pay_item.rounding.policies import contribution_base, money
-from italian_payroll_engine.regime.models import PreferentialTaxRegime
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
+    from italian_payroll_engine.compensation.models import CCNLParameters
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.regime.models import PreferentialTaxRegime
     from italian_payroll_engine.regime.requirement.rules import RegimeFacts
 
 NURSE_OVERTIME = "nurse_overtime"
 type NurseOvertimeCoverage = Literal["ssn", "accredited_private"]
 
-_COMMON = {
-    "regime_id": NURSE_OVERTIME,
-    "eligible_kinds": ["overtime_earning"],
-    "valid_until_year": 9999,
-    "flat_tax_rate": "0.05",
-    "waivable": False,
-    "source_status": "derived",
-}
-_SSN = PreferentialTaxRegime.model_validate({
-    **_COMMON,
-    "valid_from_year": 2025,
-    "required_sector": "public",
-    "source": {
-        "source_document": {
-            "document_id": "ade-circ-4e-2025",
-            "title": "Agenzia delle Entrate, circolare 4/E del 16 maggio 2025",
-            "kind": "amministrazione",
-        },
-        "page": "35",
-        "section": "art. 1 comma 354",
-        "quote": (
-            "erogati agli infermieri dipendenti dalle aziende e dagli enti "
-            "del Servizio sanitario nazionale"
-        ),
-    },
-})
-_PRIVATE = PreferentialTaxRegime.model_validate({
-    **_COMMON,
-    "valid_from_year": 2026,
-    "required_sector": "private",
-    "source": {
-        "source_document": {
-            "document_id": "l-199-2025",
-            "title": "L. 199/2025, legge di bilancio 2026",
-            "kind": "legge",
-        },
-        "page": "163",
-        "section": "art. 1 commi 944-945",
-        "quote": (
-            "dipendenti delle strutture sanitarie e socio-sanitarie private accreditate"
-        ),
-    },
-})
-
 
 def nurse_regime(
-    coverage: NurseOvertimeCoverage | None,
+    parameters: CCNLParameters,
+    regimes: Mapping[NurseOvertimeCoverage, PreferentialTaxRegime],
     request: PeriodCalculationRequest,
     facts: RegimeFacts,
 ) -> tuple[PreferentialTaxRegime | None, RegimeFacts]:
@@ -71,17 +31,18 @@ def nurse_regime(
     Returns:
         The applicable regime, if configured, and the worker facts for assessment.
     """
-    if coverage is None:
+    coverage = parameters.nurse_overtime
+    regime = regimes.get(coverage) if coverage is not None else None
+    if regime is None:
         return None, facts
     if coverage == "ssn":
-        return _SSN, replace(
-            facts,
-            nurse_overtime="infermiere" in request.held_roles,
-        )
-    return _PRIVATE, replace(
-        facts,
-        nurse_overtime=request.private_nurse_overtime,
-    )
+        declaration: bool | None = "infermiere" in request.held_roles
+    else:
+        declaration = request.private_nurse_overtime
+        levels = parameters.nurse_overtime_levels
+        if declaration is None and levels and request.level_code not in levels:
+            declaration = False
+    return regime, replace(facts, nurse_overtime=declaration)
 
 
 def nurse_contribution_rate(

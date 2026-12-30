@@ -609,7 +609,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/cooperative-sociali",
       "ruleset_version": "2026.2",
-      "source_hash": "0bc26fcb646a0e7dc05fc4fc606c379b345834e9b6de428fa1189547d0a5945e",
+      "source_hash": "32e6994bc9206bf424fed8481e0e0dcaa838bcc9590e2d9ef1d4aa3fd80962d4",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/cooperative-sociali.json.gz"
@@ -1224,7 +1224,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/istituzioni-servizi-socio-assistenziali-anaste",
       "ruleset_version": "2026.2",
-      "source_hash": "eed00375522f80a667845f3b022702baa3512e93cccaacd8f519d20ecb05f792",
+      "source_hash": "4eefe1b8c31c47e4db02426295f103d89046d9dfcf2c8921899d61b57733b364",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/istituzioni-servizi-socio-assistenziali-anaste.json.gz"
@@ -1887,7 +1887,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/rsa-aiop",
       "ruleset_version": "2026.2",
-      "source_hash": "293e6eaa3cfad78878f44364ccb6ed237899ecd826f50adc8e33bf0ed6f85f19",
+      "source_hash": "6c397bb08c437029dc1d97a4d12da493fbceb662e485ebe8e1d4048d5c800118",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/rsa-aiop.json.gz"
@@ -1921,7 +1921,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sanita-privata-aiop-aris",
       "ruleset_version": "2026.2",
-      "source_hash": "1dad6d8394cb85d3222268ef954d797f479009987ca690b7acf16663fd50c1f8",
+      "source_hash": "a1f22afea78a21873d7885de1cd7cf71c25cbc885a05f186450b1870ff0001fa",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/sanita-privata-aiop-aris.json.gz"
@@ -2244,7 +2244,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/uneba-uneba",
       "ruleset_version": "2026.2",
-      "source_hash": "a9779358611d8b990f3d26702d90a78b97f7904f5b96dbbbc5840ed5578a97fb",
+      "source_hash": "d93355294077a569c30bf3cf8947ff7a07bc4799cf3b31627b0f0cbda8ce98b9",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/uneba-uneba.json.gz"
@@ -7429,7 +7429,7 @@
       "valid_to": "2026-12-31",
       "ruleset_id": "tax/variable-pay-rules/2026",
       "ruleset_version": "2026.1",
-      "source_hash": "0b864df9db4ee23424156d64a309ba019d61369e378ddd5c206398843988f2fa",
+      "source_hash": "c1ef7bb3fcf68065f28ab0badfc99d1a81f28ddb849c241503d4bcbd8c891ce2",
       "source_type": "official_primary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "variable_pay/2026.json.gz",
@@ -7447,7 +7447,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "tax/variable-pay-rules/2027",
       "ruleset_version": "2026.1",
-      "source_hash": "470246d5691bad169f2410fc2e60abf69291e18a48136643806c5a650934f5d1",
+      "source_hash": "fe2e36792b930b07781b0b0d71badf87226a89bc8c7a1c1d42dc82c9efef7e8d",
       "source_type": "estimated",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "variable_pay/2027.json.gz",

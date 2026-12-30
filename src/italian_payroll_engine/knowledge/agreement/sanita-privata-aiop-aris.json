@@ -52,6 +52,23 @@
   },
   "parameters": {
     "nurse_overtime": "accredited_private",
+    "nurse_overtime_levels": [
+      "C",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "D",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "DS",
+      "DS1",
+      "DS2",
+      "DS3",
+      "DS4"
+    ],
     "daily_presence_allowances": [
       {
         "code": "ROTATION_THREE_AUX_DAILY",
@@ -3376,7 +3393,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "1dad6d8394cb85d3222268ef954d797f479009987ca690b7acf16663fd50c1f8",
+    "source_hash": "a1f22afea78a21873d7885de1cd7cf71c25cbc885a05f186450b1870ff0001fa",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

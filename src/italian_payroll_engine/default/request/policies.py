@@ -226,12 +226,9 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         "has a missing_fact contribution_history blocker, and so has a member of "
         "a fund with a rate for workers insured before 1996 (Fondenergia)",
     ),
-    "Employment.private_nurse_overtime": requires_fact(
-        "nurse_overtime_substitute_tax",
-        "employment.private_nurse_overtime",
-        _REPORTED,
-        "declare whether the worker is a nurse employed by an accredited private "
-        "health or social-health facility; unknown leaves overtime ordinary",
+    "Employment.private_nurse_overtime": absence_is_fact(
+        "no claim for the private nurses' substitute tax: overtime is ordinary, "
+        "with a non-blocking notice at levels that can include nurses"
     ),
     "Employment.sector": requires_fact(
         "rinnovo_substitute_tax",

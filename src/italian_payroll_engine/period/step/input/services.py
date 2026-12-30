@@ -100,7 +100,8 @@ def variable_events(
     """
     request, opening, var_pay = ctx.request, ctx.opening, ctx.var_pay_rules
     nurse, facts = nurse_regime(
-        ctx.contract.ccnl.parameters.nurse_overtime,
+        ctx.contract.ccnl.parameters,
+        var_pay.nurse_overtime,
         request,
         worker_facts_of(
             request, ctx.withholding_agent, ctx.contract.year_rules.irpef_brackets
