@@ -257,8 +257,9 @@ def resolve_minimum_base(
     days of a fully paid month (27, the most days of a six-day week a month
     holds, when the count is not sourced; the days of a six-day week in the
     employed span when fewer), scaled to the part-time ratio with paid
-    supplementary hours added: fewer paid days only lower it.  A base at or above it needs no day count.  A run that adds
-    pay to a month is compared on the monthly pay of the worker instead.
+    supplementary hours added: fewer paid days only lower it. A base at or
+    above it needs no day count. A run that adds pay to a month is compared
+    on the monthly pay of the worker instead.
 
     Args:
         rule: Minimum base rule of the year and sector.

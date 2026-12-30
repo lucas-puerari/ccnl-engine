@@ -20,6 +20,7 @@ from italian_payroll_engine.apprenticeship.completion import (
 )
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.apprentice.rules import on_month
 from italian_payroll_engine.employment.inputs import Apprentice, Permanent
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.errors import InvalidInputError
@@ -136,15 +137,19 @@ def test_retained_count_stops_in_the_last_training_month(
 
 
 @pytest.mark.parametrize("dated", [False, True])
-def test_small_employer_retains_the_second_year_tier(*, dated: bool) -> None:
+@pytest.mark.parametrize(("months", "employer"), [(24, "83.50"), (12, "58.16")])
+def test_small_employer_retains_the_last_training_tier(
+    months: int, employer: str, *, dated: bool
+) -> None:
     """EUR 1,570 x 4.94333% = 77.61, not 187.51 at 10% IVS.
 
     This run adds November holiday pay: on EUR 1,689, 3% IVS (50.67) plus
-    1.94333% (32.83) gives 83.50 instead of 201.73. The worker pays 101.45.
+    1.94333% (32.83) gives 83.50 instead of 201.73. On early completion,
+    1.5% IVS plus 1.94333% gives 58.16 instead of 83.50. The worker pays 101.45.
     """
-    hire = date(2024, 11, 1)
+    hire = date(2026 - months // 12, 11, 1)
     apprentice = Apprentice(
-        0 if dated else 24,
+        0 if dated else months,
         months_as_of=hire if dated else None,
         training_ends_on=date(2026, 10, 31),
         hired_on_unemployment_benefit=False,
@@ -164,8 +169,19 @@ def test_small_employer_retains_the_second_year_tier(*, dated: bool) -> None:
             employer=EmployerProfile(headcount=Headcount(5), fis_reduction=False),
         )
     )
-    assert result.contribution_breakdown.employer == Decimal("83.50")
+    assert result.contribution_breakdown.employer == Decimal(employer)
     assert result.contribution_breakdown.employee == Decimal("101.45")
+
+
+@pytest.mark.parametrize(("day", "june"), [(1, 12), (16, 11)])
+def test_training_anniversaries_take_effect_at_the_start_of_competence(
+    day: int, june: int
+) -> None:
+    """A 1 June anniversary counts in June; a 16 June anniversary counts in July."""
+    hire = date(2025, 6, day)
+    apprentice = Apprentice(0, months_as_of=hire)
+    assert on_month(apprentice, 2026, 6, hire).months_elapsed == june
+    assert on_month(apprentice, 2026, 7, hire).months_elapsed == june + 1
 
 
 def test_the_hire_is_a_bool() -> None:

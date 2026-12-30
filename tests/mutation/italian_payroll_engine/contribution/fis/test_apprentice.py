@@ -82,7 +82,8 @@ def test_a_cut_does_not_require_apprentice_rates() -> None:
         rules, EmployerProfile(Headcount(5), fis_reduction=True)
     )
     assert found.apprentice is None
-    assert found.inps is not None and rules.inps is not None
+    assert found.inps is not None
+    assert rules.inps is not None
     assert found.inps.employee_rate == rules.inps.employee_rate - _D("0.0006667")
 
 

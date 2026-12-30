@@ -40,6 +40,24 @@ _SUPPLEMENTARY = frozenset({
 })
 
 
+def _paid_supplementary_hours(event: WorkEvent, result: EventEffect) -> Decimal:
+    """Return hours paid by a supplementary work posting, not a bank premium.
+
+    Returns:
+        The event hours when the first item, the work pay rather than any
+        shift premium, pays unbanked supplementary work; zero otherwise.
+    """
+    if (
+        isinstance(event, OvertimeEvent)
+        and event.kind in _SUPPLEMENTARY
+        and not event.banked
+        and result.items
+        and result.items[0].amount > 0
+    ):
+        return event.hours
+    return _ZERO
+
+
 def _has_effect(effect: EventEffect) -> bool:
     """Return whether a handler posted a non-zero amount or took a decision.
 
@@ -156,15 +174,7 @@ class _EventAccumulator:
 
     def add(self, event: WorkEvent, result: EventEffect) -> None:
         """Add the effect of one event handler to the running totals."""
-        # The overtime handler posts pay for the hours before any shift premium.
-        if (
-            isinstance(event, OvertimeEvent)
-            and event.kind in _SUPPLEMENTARY
-            and not event.banked
-            and result.items
-            and result.items[0].amount > 0
-        ):
-            self.paid_supplementary_hours += event.hours
+        self.paid_supplementary_hours += _paid_supplementary_hours(event, result)
         self.items.extend(result.items)
         self.intents.extend(result.intents)
         self.decisions.extend(result.decisions)

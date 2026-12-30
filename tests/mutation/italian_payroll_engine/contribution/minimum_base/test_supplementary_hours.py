@@ -27,7 +27,10 @@ from italian_payroll_engine.contribution.minimum_base.services import _position
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.fact.inputs import WeeklyHours
 from italian_payroll_engine.event.handlers import EventEffect
-from italian_payroll_engine.event.total.handlers import _EventAccumulator
+from italian_payroll_engine.event.total.handlers import (
+    _EventAccumulator,
+    _paid_supplementary_hours,
+)
 from italian_payroll_engine.events import BonusEvent, OvertimeEvent, OvertimeKind
 from italian_payroll_engine.pay_item.rounding.policies import contribution_base
 from italian_payroll_engine.period.context.request.services import build_context
@@ -100,11 +103,13 @@ def test_only_paid_supplementary_events_enter_the_month_position() -> None:
     cap = RegimeCapAccount(_D(0))
     accumulator = _EventAccumulator(_D(0), _D(0), cap, cap)
     event = OvertimeEvent(_DAY, _D(6), kind=OvertimeKind.SUPPLEMENTARY)
+    assert _paid_supplementary_hours(event, EventEffect()) == _D(0)
     accumulator.add(event, EventEffect())
     assert accumulator.totals().paid_supplementary_hours == _D(0)
 
     premium = EventEffect(items=[paid.items[0]])
     assert premium.items[0].amount > 0
+    assert _paid_supplementary_hours(event, premium) == _D(6)
     accumulator.add(
         OvertimeEvent(_DAY, _D(6), kind=OvertimeKind.SUPPLEMENTARY, banked=True),
         premium,

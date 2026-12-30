@@ -272,8 +272,9 @@ def load_contract(
             year_rules.inps.for_public_fund(ccnl.meta.public_pension_fund),
             ccnl.meta.insured_group(level.code),
         )
-        year_rules = year_rules.model_copy(update={"inps": inps})
-    year_rules = with_employer_facts(year_rules, request.employer)
+        year_rules = with_employer_facts(
+            year_rules.model_copy(update={"inps": inps}), request.employer
+        )
     year_rules = with_special_fund(year_rules, ccnl.parameters.special_pension_fund)
     year_rules = with_fpls_discontinuity(
         year_rules,
