@@ -67,7 +67,7 @@ from italian_payroll_engine.fund.solidarity.coverage import solidarity_coverage_
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.pay_item.services import _sum_ledger
 from italian_payroll_engine.pension_fund.decision.services import pension_fund_issue
-from italian_payroll_engine.period.payslip.services import check_net_covered, run_facts
+from italian_payroll_engine.period.payslip.services import run_facts
 from italian_payroll_engine.period.result.rules import employer_cost
 from italian_payroll_engine.period.results import PeriodResult
 from italian_payroll_engine.personal_withholding.foreign.services import (
@@ -138,6 +138,7 @@ def _closing(
             windows=recorded_ratei(ctx, run_windows(ctx), events.totals.insurer_ratei),
             notice_spans=notice_spans(ctx),
             tfr_advances=events.totals.tfr_advances,
+            net_pay_debt=posted.net_pay_debt.carried,
         ),
     )
 
@@ -241,6 +242,7 @@ def _result(
         + posted.deferred.decisions
         + posted.form730.decisions
         + posted.personal.decisions
+        + posted.net_pay_debt.decisions
     )
     executed = events.totals.executed_features
     sources = run_rule_sources(ctx, all_decisions, executed)
@@ -261,6 +263,7 @@ def _result(
         + posted.deferred.issues
         + posted.form730.issues
         + posted.personal.issues
+        + posted.net_pay_debt.issues
         + _input_issues(ctx, events, amounts)
         + missing_source_issues(sources)
     )
@@ -289,6 +292,7 @@ def _result(
         rulesets=run_rulesets(ctx, sources),
         limitations=run_limitations(ctx, report, events.totals),
         extra_months=run_extra_month_progress(ctx),
+        net_pay_debt=posted.net_pay_debt.residual,
     )
 
 
@@ -304,13 +308,11 @@ def assemble_result(
     """Build the period result of the run and check it.
 
     Returns:
-        The result, once its net covers its deductions and every
-        reconciliation invariant holds.
+        The result, once every reconciliation invariant holds.
     """
     result = _result(
         ctx, events, amounts, recoveries, posted, decisions, bundle_version
     )
-    check_net_covered(result)
     facts = run_facts(
         ctx.request,
         ctx.contract.year_rules,

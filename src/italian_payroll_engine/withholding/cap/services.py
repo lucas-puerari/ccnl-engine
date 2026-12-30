@@ -94,6 +94,8 @@ def run_net(entries: tuple[LedgerEntry, ...]) -> Decimal:
         + _sum_ledger(entries, AccountKind.TAX_REFUNDS)
         + _sum_ledger(entries, AccountKind.SURTAX_REFUNDS)
         + _sum_ledger(entries, AccountKind.CREDIT_RECOVERY_SHORTFALL)
+        + _sum_ledger(entries, AccountKind.NET_PAY_SHORTFALL)
+        - _sum_ledger(entries, AccountKind.NET_PAY_DEBT_RECOVERY)
         - _sum_ledger(entries, AccountKind.CREDIT_RECOVERIES)
         - _sum_ledger(entries, AccountKind.EMPLOYEE_CONTRIBUTIONS)
         - _sum_ledger(entries, AccountKind.BILATERAL_FUND_EMPLOYEE)

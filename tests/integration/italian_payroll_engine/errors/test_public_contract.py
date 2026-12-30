@@ -17,13 +17,11 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine import (
-    DataIntegrityError,
     EmployerProfile,
     Employment,
     Headcount,
     InvalidInputError,
     MissingRuleError,
-    OutOfScopeError,
     PayrollEngine,
     PayrollEngineError,
     PayrollRun,
@@ -295,19 +293,8 @@ def test_sickness_for_a_whole_month_is_computed() -> None:
     assert result.paid_gross == result.period_gross - base.amount
 
 
-def test_negative_net_is_out_of_scope_not_a_data_integrity_error() -> None:
-    """Commercio level 7, 20 hours of 40 a week, March 2026, 20,000 EUR fringe.
-
-    The fringe benefit enters the INPS base (art. 51 c. 3 TUIR, art. 12
-    L. 153/1969) and the employee share is withheld "sulla retribuzione
-    corrisposta al lavoratore stesso alla scadenza del periodo di paga cui
-    il contributo si riferisce" (L. 218/1952 art. 19,
-    https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1952-04-04;218~art19).
-    The share on a 20,000 EUR fringe exceeds the part-time monthly pay, so
-    the pay cannot cover it.  IRPEF is capped and carried;
-    the INPS share is not, and carrying it is not modelled: the run is
-    refused as out of scope, never as a corrupt bundle.
-    """
+def test_deductions_above_pay_leave_payroll_debt() -> None:
+    """A part-time month with a large fringe benefit closes at zero net."""
     employment = Employment(
         ccnl_id="commercio-confcommercio",
         level_code="7",
@@ -317,8 +304,7 @@ def test_negative_net_is_out_of_scope_not_a_data_integrity_error() -> None:
         contract_type=Permanent(),
     )
     fringe = FringeEvent(date(2026, 3, 10), Decimal(20_000))
-    with pytest.raises(OutOfScopeError, match=r"net pay of the run is -") as exc:
-        _regular(employment, 3, PeriodFacts(events=(fringe,)))
-    assert not isinstance(exc.value, DataIntegrityError)
-    assert exc.value.code == "out_of_scope"
-    assert exc.value.reason == "negative_net"
+    result = _regular(employment, 3, PeriodFacts(events=(fringe,)))
+    assert result.period_net == 0
+    assert result.net_pay_debt == Decimal("1481.62")
+    assert result.closing_state.cash.obligations.net_pay_debt == result.net_pay_debt
