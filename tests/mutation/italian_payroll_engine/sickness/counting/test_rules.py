@@ -19,7 +19,10 @@ from italian_payroll_engine.period.services import (
     calculate_period,
 )
 from italian_payroll_engine.run.types import PeriodId
-from italian_payroll_engine.sickness.counting.rules import with_window_counting
+from italian_payroll_engine.sickness.counting.rules import (
+    _with_alternative,
+    with_window_counting,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.sickness.integration.models import SicknessRules
@@ -54,6 +57,26 @@ def test_the_48_months_replace_the_bands_of_each_illness() -> None:
     assert [
         (b.seniority_months_from, b.comporto_days) for b in rules.comporto_bands
     ] == [(w.seniority_months_from, w.comporto_days) for w in rules.comporto_windows]
+
+
+def test_apprentice_keeps_their_own_eight_month_alternative() -> None:
+    """The aggregate track covers 240 days; the single spell covers 180."""
+    ordinary = _ABI.work_rules
+    chosen = with_window_counting(_ABI, True).work_rules
+    assert ordinary is not None
+    assert chosen is not None
+    assert ordinary.apprentice_sickness_rules is not None
+    assert chosen.apprentice_sickness_rules is not None
+    assert ordinary.apprentice_sickness_rules.comporto_bands[0].comporto_days == 180
+    assert chosen.apprentice_sickness_rules.comporto_bands[0].comporto_days == 240
+    assert chosen.apprentice_sickness_rules.comporto_windows[0].window_months == 48
+
+
+def test_a_track_without_an_alternative_is_not_rewritten() -> None:
+    """Optional and single-table tracks are unchanged by the general switch."""
+    assert _with_alternative(None) is None
+    rules = _sickness(False).model_copy(update={"window_alternative": ()})
+    assert _with_alternative(rules) is rules
 
 
 def test_a_ccnl_without_the_alternative_rejects_the_choice() -> None:

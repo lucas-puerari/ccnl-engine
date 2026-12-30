@@ -2888,9 +2888,10 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_abi_apprentice_sickness_text.py::test_an_apprentice_keeps_full_pay_for_six_months"
+        "tests/knowledge/italian_payroll_engine/sickness/test_abi_apprentice_sickness_text.py::test_an_apprentice_keeps_full_pay_for_six_months",
+        "tests/mutation/italian_payroll_engine/sickness/counting/test_rules.py::test_apprentice_keeps_their_own_eight_month_alternative"
       ],
-      "remediation": "Art. 36(6), p. 86: eight-month aggregate sickness option and pay on injury remain untested; six-month single illness is paid."
+      "remediation": "Art. 36(6), p. 86: six convention months per illness, or eight by sum under the 48-month election; treatment begins after probation. Injury aggregation is not computed."
     },
     {
       "id": "sickness_dialysis_days_excluded",
@@ -2990,7 +2991,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_abi_comporto_text.py::test_ordinary_six_months_of_full_pay"
       ],
-      "remediation": "Art. 66 c. 1: the first seniority band is tested; the bands above five years have to be read again."
+      "remediation": "Art. 66 c. 1: the first seniority band is tested; the bands above five years have to be read again. The top-up applies only once probation has been passed."
     },
     {
       "id": "sickness_serious_illness_recovery_time",
@@ -4612,7 +4613,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_injury_full_pay_text.py::test_abi"
       ],
-      "remediation": "Recheck art. 62 at the next renewal"
+      "remediation": "Art. 66 cc. 1-2, 4-5 and 10, pp. 172-173: pay net of the INAIL indemnity after probation. The injury path still uses the continuous-absence table without the aggregate election or extensions."
     }
   ]
 }
