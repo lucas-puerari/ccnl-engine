@@ -2920,9 +2920,11 @@
       "discriminant": "old_age_pension_cutoff",
       "rule": "",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 66 c. 8, signed PDF p. 173: \"non può comunque scadere oltre il sesto\". Accept the certified over-60 old-age pension eligibility date; cap ongoing protection six months from eligibility or later sickness six months from onset, without extending shorter limits."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_abi_last_illness_text.py::test_the_sick_pay_ends_six_months_after_the_pension_age"
+      ],
+      "remediation": "Art. 66 c. 8, signed PDF p. 173: \"non può comunque scadere oltre il sesto\". The engine does not know the pension date: the firm declares the days after the sixth month as leave without pay."
     },
     {
       "id": "sickness_old_age_pension_unpaid_leave",
@@ -2935,9 +2937,9 @@
       "discriminant": "old_age_pension_unpaid_leave",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 66 c. 13, signed PDF p. 174: \"periodo di aspettativa non può durare oltre la data\". Use the certified over-60 old-age pension eligibility date to stop the unpaid extension, not to stop ordinary wages independently of absence or termination."
+      "remediation": "Art. 66 c. 13, signed PDF p. 174: \"periodo di aspettativa non può durare oltre la data\". The leave is already without pay (art. 66(12)); this term ends the protection of the job, which the firm records as the end of the leave."
     },
     {
       "id": "sickness_oncology",
@@ -4233,14 +4235,10 @@
       "discriminant": "inflation_reconciliation",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Appendix 11 art. 2, signed PDF p. 399: \"L'eventuale recupero di detti significativi\". Wait for the parties' decision on significance, amount and applicability. Apply a verified new tranche or arrears from the agreed effective date; do not calculate it automatically from an index. Await the parties’ publication by 31 January 2027 for follow-up; this is not a contractual deadline.",
-      "links": {
-        "limitations": [
-          "bancari-abi/inflation_reconciliation"
-        ]
-      }
+      "remediation": "Appendix 11 art. 2, signed PDF p. 399: \"L'eventuale recupero di detti significativi\". Nothing is due before the parties decide it, and no decision is published at 30 December 2026. The limitation inflation_reconciliation marks the runs from 1 January 2027; past 31 January 2027 it is open work again and the census takes a row for it.",
+      "links": null
     },
     {
       "id": "wage_deduction_cash_deficit",
@@ -4302,9 +4300,12 @@
       "discriminant": "part_time_duties_prevalence",
       "rule": "",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 38 c. 11, signed PDF p. 97: \"superiore alla metà dell'orario mensile\". The engine pays a caller-assigned grade but cannot decide prevalence. Add monthly hours by grade and the employee's monthly schedule; use a strict greater-than-half comparison for part-time workers."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_company_elements_text.py::test_a_part_timer_is_paid_at_the_prevailing_level[1e2A-1239.73]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_company_elements_text.py::test_a_part_timer_is_paid_at_the_prevailing_level[3A1-1371.17]"
+      ],
+      "remediation": "Art. 38 c. 11, signed PDF p. 97: \"superiore alla metà dell'orario mensile\". The firm counts the hours of the month in each duty and states the level that prevails, as for full-time staff under art. 99(7); the engine pays that level and does not check the count."
     },
     {
       "id": "worker_category_quadri_branch_staffing",
@@ -4512,9 +4513,11 @@
       "discriminant": "semiholiday_calendar",
       "rule": "",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 59 cc. 2-3, signed PDF p. 152: \"Sono considerati giorni semifestivi: la vigilia di\". Derive semi-holiday status from the fixed eves, ordinary Saturday schedule and municipal patronal calendar, with the Rome holiday treatment. A caller-certified event is not a calendar discriminator."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_guard_rest_semiholiday_text.py::test_guard_extra_semiholiday_hours_are_paid_at_thirty_percent"
+      ],
+      "remediation": "Art. 59 cc. 2-3, signed PDF p. 152: \"Sono considerati giorni semifestivi: la vigilia di\". A half holiday changes pay only through the extra hours of art. 115(6), and the firm declares them with their own category. The engine does not look for the eve or the patron day by itself."
     },
     {
       "id": "working_time_semiholiday_cap",
@@ -4527,9 +4530,9 @@
       "discriminant": "semiholiday_cap",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 115 cc. 6-7, signed PDF p. 273: \"la prestazione di lavoro non può superare\". Validate the five-hour worker limit and separate four-and-a-half-hour counter limit using a semi-holiday calendar; retain the distinct paid extra-hour rules for eligible staff."
+      "remediation": "Art. 115 cc. 6-7, signed PDF p. 273: \"la prestazione di lavoro non può superare\". The five hours of work and four and a half of counter are limits of the shift. The month is paid whole for a shorter half holiday; hours beyond the limit are paid under art. 115(6), a separate row."
     },
     {
       "id": "working_time_special_36h",

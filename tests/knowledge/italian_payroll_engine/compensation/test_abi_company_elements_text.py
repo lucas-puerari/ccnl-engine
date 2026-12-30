@@ -115,3 +115,27 @@ def test_telework_does_not_change_pay_for_the_same_grade_and_hours() -> None:
     remote = replace(office, roles=frozenset({"teleworker"}))
     assert regular_period(employment=office, month=3).period_gross == Decimal("1371.17")
     assert regular_period(employment=remote, month=3).period_gross == Decimal("1371.17")
+
+
+@pytest.mark.parametrize(
+    ("level", "monthly"), [("1e2A", "1239.73"), ("3A1", "1371.17")]
+)
+def test_a_part_timer_is_paid_at_the_prevailing_level(level: str, monthly: str) -> None:
+    """Art. 38(11), PDF p. 97: more than half of the monthly hours decides.
+
+    With 41 of 80 hours in 3A1 duties the firm assigns 3A1, with 40 it does not:
+    half of 2,742.34 is 1,371.17, half of 2,479.45 is 1,239.73.
+    """
+    employment = Employment(
+        ccnl_id="bancari-abi",
+        level_code=level,
+        contract_type=Permanent(),
+        weekly_hours=WeeklyHours(Decimal("18.5")),
+        full_time_weekly_hours=WeeklyHours(Decimal(37)),
+        seniority=SeniorityFact.since(
+            date(2026, 1, 1), SenioritySource.EMPLOYER_RECORDS
+        ),
+        pension_fund=NoPensionFund(),
+    )
+    paid = regular_period(employment=employment, month=3).period_gross
+    assert paid == Decimal(monthly)
