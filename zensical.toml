@@ -83,6 +83,7 @@ nav = [
       { "Addizionali" = "engine/surtax.md" },
       { "Detrazioni e crediti" = "engine/tax-credits.md" },
       { "Regimi sostitutivi" = "engine/substitute-tax-regimes.md" },
+      { "Imposta sugli aumenti da rinnovo" = "engine/substitute-tax-renewal.md" },
     ]},
     { "Da un mese all'altro" = [
       { "Saldi di partenza" = "engine/opening-state.md" },
