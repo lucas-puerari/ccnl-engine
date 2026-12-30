@@ -13,8 +13,10 @@ from decimal import Decimal
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.sickness.cumulation.rules import CumulativeTreatment
-from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
-from italian_payroll_engine.sickness.integration.cumulation import SicknessCumulation
+from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
+from italian_payroll_engine.sickness.integration.cumulation.models import (
+    SicknessCumulation,
+)
 from italian_payroll_engine.sickness.models import SicknessEpisode
 
 _START = date(2026, 1, 1)

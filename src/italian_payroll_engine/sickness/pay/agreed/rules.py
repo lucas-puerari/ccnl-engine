@@ -5,9 +5,9 @@ Commercio, protocollo operatori di vendita art. 12: the treatment is of the
 diaria fissa part of it for the istituti riflessi.  INPS pays nothing for
 that half, so the CCNL rate is applied to the whole pay and INPS is set
 against the result.  An illness INPS does not recognise leaves the employer its
-own part of the other pay (:mod:`italian_payroll_engine.sickness.day.recognition`), but
-the
-whole CCNL rate of that half: INPS never pays any of it.
+own part of the other pay
+(:mod:`italian_payroll_engine.sickness.day.recognition.rules`), but the whole
+CCNL rate of that half: INPS never pays any of it.
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.sickness.day.condition import day_conditions
+from italian_payroll_engine.sickness.day.condition.rules import day_conditions
 from italian_payroll_engine.sickness.day.rules import SickDayKind
 from italian_payroll_engine.sickness.owed.rules import kept_share, owed_treatment
 from italian_payroll_engine.variable_pay.piecework.average.policies import (

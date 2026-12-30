@@ -24,8 +24,8 @@ from italian_payroll_engine.sickness.cumulation.results import (
     CumulationReport,
     cumulation_report,
 )
-from italian_payroll_engine.sickness.day.episode_extension import short_band_gross
-from italian_payroll_engine.sickness.day.recognition import recognised_share
+from italian_payroll_engine.sickness.day.episode_extension.rules import short_band_gross
+from italian_payroll_engine.sickness.day.recognition.rules import recognised_share
 from italian_payroll_engine.sickness.day.rules import (
     SickDayKind,
     SickDaySegment,
@@ -39,8 +39,8 @@ from italian_payroll_engine.sickness.day.unit.rules import (
 from italian_payroll_engine.sickness.hospital.rules import before_reduction
 from italian_payroll_engine.sickness.owed.rules import is_accessory
 from italian_payroll_engine.sickness.pay.agreed.rules import treatment_pay
-from italian_payroll_engine.sickness.pay.daily_share import with_daily_share
-from italian_payroll_engine.sickness.pay.hourly import hourly_segment_pay
+from italian_payroll_engine.sickness.pay.daily_share.rules import with_daily_share
+from italian_payroll_engine.sickness.pay.hourly.rules import hourly_segment_pay
 from italian_payroll_engine.sickness.pay.insurer.rules import (
     inps_share,
     ratei_of,
@@ -51,7 +51,7 @@ from italian_payroll_engine.sickness.pay.month.rules import (
     segment_adjustments,
     within_month,
 )
-from italian_payroll_engine.sickness.pay.reduced import reduced_integration
+from italian_payroll_engine.sickness.pay.reduced.rules import reduced_integration
 from italian_payroll_engine.sickness.pay.share.rules import share_integration
 from italian_payroll_engine.sickness.pay.site_allowance.rules import site_allowance_pay
 

@@ -11,7 +11,7 @@ import pytest
 
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.period.services import bundled_repository
-from italian_payroll_engine.sickness.day.annual import JobState
+from italian_payroll_engine.sickness.day.annual.rules import JobState
 from italian_payroll_engine.sickness.issue.restart.rules import restart_issues
 from italian_payroll_engine.sickness.models import SicknessEpisode
 

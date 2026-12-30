@@ -12,7 +12,7 @@ from datetime import timedelta
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.sickness.cumulation.past.rules import days_past_comporto
-from italian_payroll_engine.sickness.cumulation.worker import worker_of
+from italian_payroll_engine.sickness.cumulation.worker.models import worker_of
 from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:

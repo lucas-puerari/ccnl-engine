@@ -43,8 +43,8 @@ from italian_payroll_engine.pay_item.services import (
     _require_resolution,
     _treatment_from_resolution,
 )
-from italian_payroll_engine.sickness.carenza_adjustment import carenza_adjustment
-from italian_payroll_engine.sickness.day.condition import in_probation
+from italian_payroll_engine.sickness.carenza_adjustment.rules import carenza_adjustment
+from italian_payroll_engine.sickness.day.condition.rules import in_probation
 from italian_payroll_engine.sickness.day.rules import SickDayKind
 from italian_payroll_engine.sickness.holiday.category.rules import (
     holiday_category_issue,

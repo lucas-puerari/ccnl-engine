@@ -11,8 +11,8 @@ from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
     from italian_payroll_engine.sickness.cumulation.vertical.models import VerticalWeek
-    from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
-    from italian_payroll_engine.sickness.integration.cumulation import (
+    from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
+    from italian_payroll_engine.sickness.integration.cumulation.models import (
         SicknessCumulation,
     )
 

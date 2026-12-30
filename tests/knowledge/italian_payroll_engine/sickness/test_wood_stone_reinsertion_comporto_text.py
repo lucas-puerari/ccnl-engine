@@ -18,7 +18,7 @@ from italian_payroll_engine.compensation.entry.term.comporto.rules import (
 )
 from italian_payroll_engine.inputs import Permanent, WorkerCategory
 from italian_payroll_engine.sickness.day.models import SickPayRules
-from italian_payroll_engine.sickness.history import SicknessHistory
+from italian_payroll_engine.sickness.history.models import SicknessHistory
 from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.sickness.variant.rules import with_sickness_variant

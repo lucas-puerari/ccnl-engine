@@ -17,7 +17,7 @@ from italian_payroll_engine.absence.insured.payer.models import InjuryAdvanceSha
 from italian_payroll_engine.absence.insured.term.models import FixedTermInjury
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
-from italian_payroll_engine.sickness.diagnosis import SeriousIllnessKind
+from italian_payroll_engine.sickness.diagnosis.types import SeriousIllnessKind
 from italian_payroll_engine.sickness.holiday.models import SicknessHoliday
 from italian_payroll_engine.sickness.window.rules import day_after_months
 

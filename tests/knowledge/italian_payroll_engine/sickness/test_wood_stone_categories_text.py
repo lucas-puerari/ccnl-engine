@@ -17,7 +17,7 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.inputs import WorkerCategory
 from italian_payroll_engine.sickness.base.normal.types import CountedIndemnity
 from italian_payroll_engine.sickness.day.models import SickPayRules
-from italian_payroll_engine.sickness.history import SicknessHistory
+from italian_payroll_engine.sickness.history.models import SicknessHistory
 from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
 from italian_payroll_engine.sickness.models import SicknessEpisode
 

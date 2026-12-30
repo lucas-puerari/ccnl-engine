@@ -29,26 +29,26 @@ from italian_payroll_engine.sickness.comporto.rules import (
     hospital_days,
 )
 from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
-from italian_payroll_engine.sickness.cumulation.year.cap import year_capped
-from italian_payroll_engine.sickness.cumulation.year.count import count_day
+from italian_payroll_engine.sickness.cumulation.year.cap.rules import year_capped
+from italian_payroll_engine.sickness.cumulation.year.count.rules import count_day
 from italian_payroll_engine.sickness.cumulation.year.history.rules import history_reach
-from italian_payroll_engine.sickness.cumulation.year.minimum import last_period
-from italian_payroll_engine.sickness.cumulation.year.serious import (
+from italian_payroll_engine.sickness.cumulation.year.minimum.rules import last_period
+from italian_payroll_engine.sickness.cumulation.year.serious.rules import (
     certified_limit,
     serious_rate,
 )
 from italian_payroll_engine.sickness.cumulation.year.vertical.rules import (
     vertical_beyond,
 )
-from italian_payroll_engine.sickness.day.episode_extension import (
+from italian_payroll_engine.sickness.day.episode_extension.rules import (
     disability_limit,
     disability_window,
     serious_limit,
     serious_window,
 )
-from italian_payroll_engine.sickness.diagnosis import SeriousIllnessKind
+from italian_payroll_engine.sickness.diagnosis.types import SeriousIllnessKind
 from italian_payroll_engine.sickness.event.rules import event_rate, event_unsure
-from italian_payroll_engine.sickness.history import relapse_chain
+from italian_payroll_engine.sickness.history.models import relapse_chain
 from italian_payroll_engine.sickness.short.rules import doubled_days
 from italian_payroll_engine.sickness.window.rules import day_after_months
 

@@ -6,7 +6,7 @@ index decides, for that day:
 - the *carenza*: the first ``carenza_days``, at the CCNL ``carenza`` rate;
 - the INPS band and rate, while INPS covers the worker and the sick days of
   the calendar year are within its maximum
-  (:mod:`~italian_payroll_engine.sickness.day.annual`);
+  (:mod:`~italian_payroll_engine.sickness.day.annual.rules`);
 - the CCNL treatment: the integration rate of the day and whether it is
   past the comporto, from the index or from the sickness of several
   episodes (:mod:`~italian_payroll_engine.sickness.day.models`);
@@ -31,21 +31,28 @@ from enum import StrEnum
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.sickness.agricultural import rules as agricultural
-from italian_payroll_engine.sickness.day.annual import InpsDays, JobState, daily_share
-from italian_payroll_engine.sickness.day.condition import day_conditions
+from italian_payroll_engine.sickness.day.annual.rules import (
+    InpsDays,
+    JobState,
+    daily_share,
+)
+from italian_payroll_engine.sickness.day.condition.rules import day_conditions
 from italian_payroll_engine.sickness.day.fixed_term.rules import (
     FixedTermLimit,
     fixed_term_limit,
     paid_by_inps,
 )
-from italian_payroll_engine.sickness.day.previous import used_before
-from italian_payroll_engine.sickness.day.recognition import denied_day, recognised_share
-from italian_payroll_engine.sickness.day.worker import (
+from italian_payroll_engine.sickness.day.previous.rules import used_before
+from italian_payroll_engine.sickness.day.recognition.rules import (
+    denied_day,
+    recognised_share,
+)
+from italian_payroll_engine.sickness.day.worker.rules import (
     part_lost,
     rate_below_inps,
     worker_rate,
 )
-from italian_payroll_engine.sickness.history import unbroken_since
+from italian_payroll_engine.sickness.history.models import unbroken_since
 from italian_payroll_engine.sickness.holiday.rules import gross_holiday_boundary
 from italian_payroll_engine.sickness.hospital.rules import paid_share
 from italian_payroll_engine.sickness.owed.rules import owed_treatment

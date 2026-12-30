@@ -1,7 +1,7 @@
 """Whether sick days before the recorded history could change the count.
 
 The days before
-:attr:`~italian_payroll_engine.sickness.cumulation.worker.SicknessWorker.
+:attr:`~italian_payroll_engine.sickness.cumulation.worker.models.SicknessWorker.
 known_from` are asked only when they matter.  Over a window of days counted
 back (Commercio art. 190: 180 days "in un anno solare", 365 days) they matter
 when the days recorded and every unrecorded day of the employment in the window

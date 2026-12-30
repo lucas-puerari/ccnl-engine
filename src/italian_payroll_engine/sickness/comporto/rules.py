@@ -20,7 +20,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
 
     from italian_payroll_engine.sickness.comporto.models import ComportoWindow
-    from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+    from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
     from italian_payroll_engine.sickness.models import SicknessEpisode
 
 __all__ = ["excluded_days", "for_worker", "hospital_days"]

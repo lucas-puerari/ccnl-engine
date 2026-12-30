@@ -10,7 +10,9 @@ from pydantic import BaseModel, ConfigDict, Field
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 if TYPE_CHECKING:
-    from italian_payroll_engine.sickness.comporto.prolonged import ProlongedComporto
+    from italian_payroll_engine.sickness.comporto.prolonged.models import (
+        ProlongedComporto,
+    )
     from italian_payroll_engine.sickness.integration.band.models import (
         SicknessSeniorityBand,
     )

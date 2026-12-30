@@ -24,12 +24,12 @@ from dataclasses import dataclass
 from datetime import date
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.sickness.cumulation import limits as lim
-from italian_payroll_engine.sickness.cumulation import term
-from italian_payroll_engine.sickness.cumulation.extended import (
+from italian_payroll_engine.sickness.cumulation.extended.rules import (
     disability_unknown,
     disability_unpaid,
 )
+from italian_payroll_engine.sickness.cumulation.limits import rules as lim
+from italian_payroll_engine.sickness.cumulation.term import rules as term
 
 if TYPE_CHECKING:
     from italian_payroll_engine.sickness.cumulation.rules import CumulativeTreatment

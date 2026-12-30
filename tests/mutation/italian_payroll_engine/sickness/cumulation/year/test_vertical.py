@@ -21,7 +21,7 @@ import pytest
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.fact.inputs import WorkPattern
 from italian_payroll_engine.period.services import bundled_repository
-from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
 from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
 from italian_payroll_engine.sickness.cumulation.year.vertical.rules import (
     agreed_days,
