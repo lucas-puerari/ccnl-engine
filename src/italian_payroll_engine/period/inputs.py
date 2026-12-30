@@ -178,7 +178,7 @@ class PeriodInput:
             level_code=employment.level_code,
             employer=self.employer,
             opening_state=self.opening_state,
-            contract_type=_on_month(employment.contract_type, self.run),
+            contract_type=_on_month(employment, self.run),
             contribution_history=employment.contribution_history,
             events=facts.events,
             regione=facts.regione,
@@ -271,7 +271,7 @@ class PeriodInput:
 
 
 def _on_month(
-    contract: Permanent | Apprentice | FixedTerm, run: PayrollRun
+    employment: Employment, run: PayrollRun
 ) -> Permanent | Apprentice | FixedTerm:
     """Return the contract with the apprenticeship months of the run month.
 
@@ -279,6 +279,9 @@ def _on_month(
         An apprentice whose ``months_elapsed`` counts the months to the run
         from ``months_as_of``; any other contract unchanged.
     """
+    contract = employment.contract_type
     if isinstance(contract, Apprentice):
-        return on_month(contract, run.year, run.month)
+        period = employment.employment_period
+        hired = None if period is None else period.started_on
+        return on_month(contract, run.year, run.month, hired)
     return contract

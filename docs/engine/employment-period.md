@@ -32,6 +32,12 @@ Malattia, infortunio e permessi sono detratti e pagati alla retribuzione dei ris
 
 Se manca la quota giornaliera del CCNL (`absence_rules` assenti, oppure `by_hourly` senza `daily_hours` o divisore orario vigente), il motore non paga il mese intero. Non registra retribuzione: la decisione `base_salary` è `provisional`, motivo `partial_month_rule_missing`, senza importo. L'anomalia `partial_month_rule_missing` è `incomplete` e impedisce il pagamento.
 
+## Mesi di apprendistato { #apprenticeship-months }
+
+Un cedolino singolo senza `Apprentice.months_as_of` usa `Apprentice.months_elapsed` come dichiarato. Con una data di riferimento, il motore aggiunge i mesi di servizio compiuti al primo giorno del mese di competenza, seguendo il giorno di assunzione o, se non noto, quello della data di riferimento. Se il giorno non esiste nel mese, vale l'ultimo giorno. Se `months_as_of` cade il giorno dell'anniversario mensile o dopo, nello stesso mese di competenza, il motore conserva il conteggio dichiarato. In un piano annuale, se non indichi la data di riferimento, il dato iniziale vale alla data di assunzione se cade nell'anno del piano, al 1° gennaio altrimenti.
+
+Per un'assunzione il 16 aprile 2026 la prima fascia di 12 mesi dura fino al 15 aprile 2027: la nuova fascia mensile si paga da maggio. Per un'assunzione il 1° aprile si paga da aprile. Il conteggio al primo giorno vale anche per le aliquote INPS che variano con l'anno di apprendistato. La fine della formazione resta datata: se cade nel mese e il rapporto prosegue, il motore ripartisce la paga da apprendista e da qualificato quando è disponibile la quota giornaliera del CCNL.
+
 ## Maturazione delle mensilità aggiuntive { #extra-month-accrual }
 
 Conta i mesi utili nella finestra di 12 mesi che termina nel mese del pagamento, dalle date del rapporto e non dai cedolini chiusi. Se l'assunzione cade nella finestra, questa parte dall'assunzione: dal 15 marzo, la quattordicesima di giugno matura da marzo a giugno, 4/12. `parameters.accrual_rule` stabilisce se il mese vale: con `min_days`, `more_than` richiede più giorni della soglia, `at_least` la include. Altri metodi usano giorni, giorni lavorativi o frazioni cumulate.
