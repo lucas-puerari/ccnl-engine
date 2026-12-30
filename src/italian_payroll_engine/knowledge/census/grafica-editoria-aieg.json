@@ -1792,7 +1792,7 @@
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement 2/3-week operai notice, starting first day of next working week; TFR inclusion."
+      "remediation": "Art. 11 (PDF p. 92) needs a start tied to the worker's next working week, not unconditional Monday, and indemnity for the missing working hours within the calendar-week term. The existing first-or-fifteenth start already covers Art. 13's clerical start (p. 104), but the Art. 13 table omits group D after five years and does not name E."
     },
     {
       "id": "termination_notice_operai_cessation",
