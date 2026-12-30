@@ -384,6 +384,17 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     LIMIT: an absence of some hours needs AbsenceEvent.hourly_rate (C2 in March 2026: 1,671.59 / 172 = 9.72): the pay is taken off by 26ths of the month (art. 108), and without the hourly amount the engine asks for whole working days. A part-timer with days of 6 and of 2 hours who misses only a short day keeps that day in the 13th, the 14th and the permits, 1/26 of a rateo each: a day counts the weekly hours over the days of the week.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/industria-turistica-federturismo.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/industria-turistica-federturismo.json): testo esaminato, clausole ed esclusioni.
+
+### Confronti { #confronti }
+
+- Pacchetti (scenari, importi, esiti e limiti): [annual_conguaglio](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/industria-turistica-federturismo_annual_conguaglio.json), [employer_cost](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/industria-turistica-federturismo_employer_cost.json), [extra_month](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/industria-turistica-federturismo_extra_month.json), [ordinary_month](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/industria-turistica-federturismo_ordinary_month.json), [ordinary_month_imprese_viaggi](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/industria-turistica-federturismo_ordinary_month_imprese_viaggi.json), [partial_month](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/industria-turistica-federturismo_partial_month.json), [termination](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/industria-turistica-federturismo_termination.json), [variable](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/industria-turistica-federturismo_variable.json).
+- Casi di riferimento: [b2_2026_observed](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/reference_case/industria-turistica-federturismo_b2_2026_observed.json).
+- Altre prove: [buste paga osservate](https://github.com/lucas-puerari/italian-payroll-engine/tree/main/tests/knowledge/italian_payroll_engine/period/observed_payslip), [calcoli manuali](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/sector/scenarios.json).
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/industria-turistica-federturismo.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/industria-turistica-federturismo.json).

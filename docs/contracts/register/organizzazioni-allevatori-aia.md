@@ -227,6 +227,17 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     INPS CLASSIFICATION: 'Con decreto del Ministero del lavoro 11.2.1952 è stata disposta l’aggregazione dell’Associazione provinciale allevatori al settore Agricoltura [...] L’aggregazione trova applicazione anche per le Associazioni regionali e nazionale. Alle associazioni suddette viene esteso quindi il regime contributivo previsto per le aziende agricole, compresa la CISOA (Messaggio n. 1591 del 11.4.2016)' (INPS Manuale di classificazione dei datori di lavoro, May 2021 (https://www.inps.it/content/dam/inps-site/pdf/allegati/3212KEY-manuale_di_classificazione_dei_datori_di_lavoro_maggio_2021.pdf, sha256 ad8704fbb47ccf22b7f3728a2537351294a12b2aa031a7bb2cce88121d884678), PDF p. 38). tax_sector agricoltura: an operaio a tempo indeterminato costs the employer 25.453% with the CISOA 1.50%, an apprentice 13.11% with it. The manual gives no CSC or CA of its own to A.P.A., A.R.A. and A.I.A., and message 1591/2016 was not read in its own text: the quote is the manual's.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/organizzazioni-allevatori-aia.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/organizzazioni-allevatori-aia.json): testo esaminato, clausole ed esclusioni.
+
+### Confronti { #confronti }
+
+- Pacchetti (scenari, importi, esiti e limiti): nessuno.
+- Casi di riferimento: nessuno.
+- Altre prove: [buste paga osservate](https://github.com/lucas-puerari/italian-payroll-engine/tree/main/tests/knowledge/italian_payroll_engine/period/observed_payslip), [calcoli manuali](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/sector/scenarios.json).
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/organizzazioni-allevatori-aia.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/organizzazioni-allevatori-aia.json).

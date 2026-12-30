@@ -242,6 +242,17 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     Fraction of a month of the extra-month ratei: Art. 76 of the CCNL of 21 May 2025 gives a worker hired or leaving in the year 'tanti dodicesimi [...] quanti sono i mesi di servizio prestati e da prestarsi', without saying when a fraction of a month counts (art. 120, a 15-day rule, concerns the TFR to May 1982 only; the avventizi are paid the months as a percentage, art. 133). The engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable. A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule).
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/consorzi-di-bonifica-snebi.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/consorzi-di-bonifica-snebi.json): testo esaminato, clausole ed esclusioni.
+
+### Confronti { #confronti }
+
+- Pacchetti (scenari, importi, esiti e limiti): nessuno.
+- Casi di riferimento: nessuno.
+- Altre prove: [buste paga osservate](https://github.com/lucas-puerari/italian-payroll-engine/tree/main/tests/knowledge/italian_payroll_engine/period/observed_payslip), [calcoli manuali](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/sector/scenarios.json).
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/consorzi-di-bonifica-snebi.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json).
