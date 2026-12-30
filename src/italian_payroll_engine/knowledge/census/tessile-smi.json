@@ -2278,7 +2278,7 @@
         "tests/knowledge/italian_payroll_engine/leave/test_textile_smi_holiday_in_ferie_text.py::test_august_holiday_in_leave_follows_reduction_hours[abbigliamento-71.28]",
         "tests/knowledge/italian_payroll_engine/leave/test_textile_smi_holiday_in_ferie_text.py::test_august_holiday_in_leave_follows_reduction_hours[retail_distribution-0]"
       ],
-      "remediation": "Art. 33 p. 50 and art. 91 p. 95: the 1/26 of 15 August (on a Saturday, a Sunday or in the leave) is inside the pay of the hours of working-time reduction and is not paid apart; abbigliamento, magliecalze, cappello, berretto, cappello di paglia, copertoni and tende keep it in August: EUR 71.28 at level 3. The same holds for 4 November in every sector. Sub-sector not stated: 15 August is paid. Declared default for an unstated sector: transfer the 15 August quota into reduction hours rather than pay EUR 71.28 separately in August; for the named special sectors the opposite reading pays EUR 71.28 in August. The 4 November quota remains transferred in either case."
+      "remediation": "Art. 33 p. 50 and art. 91 p. 95: the 1/26 of 15 August (on a Saturday, a Sunday or in the leave) is inside the pay of the hours of working-time reduction and is not paid apart; abbigliamento, magliecalze, cappello, berretto, cappello di paglia, copertoni and tende keep it in August: EUR 71.28 at level 3. The same holds for 4 November in every sector. A firm of another sector (cotton, wool, silk, dyeing, photogravure, fishing nets, various) states it and is paid EUR 0 apart. Sub-sector not stated: EUR 71.28 is paid, a declared default in favour of the worker. The 4 November quota remains transferred in either case."
     },
     {
       "id": "sunday_holiday_home_worker",

@@ -56,14 +56,26 @@ def test_holiday_paid_in_leave_without_extending_it(
 
 
 @pytest.mark.parametrize(
-    ("subsector", "quota"), [("abbigliamento", "71.28"), ("retail_distribution", "0")]
+    ("subsector", "quota"),
+    [
+        ("abbigliamento", "71.28"),
+        ("retail_distribution", "0"),
+        ("cotone_e_lino", "0"),
+        ("fotoincisione", "0"),
+        ("lana", "0"),
+        ("reti_da_pesca", "0"),
+        ("seta", "0"),
+        ("tessili_vari", "0"),
+        ("tintoria_e_finitura", "0"),
+    ],
 )
 def test_august_holiday_in_leave_follows_reduction_hours(
     subsector: str, quota: str
 ) -> None:
     """a7 T 50: 14-15 August, 1853.17/26 = 71.28 in abbigliamento.
 
-    For retail_distribution the same 71.28 is paid with reduction hours, not
+    For the sectors art. 33 does not name the same 71.28 is paid with reduction
+    hours, not
     again in August. A Saturday holiday is counted once, not twice in ferie.
     """
     result = run(

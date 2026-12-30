@@ -139,7 +139,7 @@
       },
       {
         "kind": "info",
-        "text": "Art. 33 p. 50: if subsector is unstated, the August 15 quota is retained (EUR 71.28 at level 3 in August 2026); state the employer subsector to suppress it when the paid ROL hours absorb it. A continuous-cycle company arrangement or an employer-chosen substitute holiday requires an employer fact."
+        "text": "Art. 33 p. 50: if subsector is unstated, the August 15 quota is retained (EUR 71.28 at level 3 in August 2026); a firm of another sector of the agreement (cotone_e_lino, fotoincisione, lana, reti_da_pesca, seta, tessili_vari, tintoria_e_finitura) states it in EmployerProfile.subsector, and the quota is then inside the paid ROL hours. A continuous-cycle company arrangement or an employer-chosen substitute holiday requires an employer fact."
       }
     ]
   },
@@ -13904,7 +13904,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "65454b6ee2a73edf6ad1c96e9ab2108bb939e013310c0c92e3b59f17f7745943",
+    "source_hash": "8c37591568aa63ab5805ead166e28c10da61ccf6a9d0eb41ee4dfc18f3ce5690",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17276,7 +17276,7 @@
             "section": "Art. 62 B and D (malattia), intermedi e impiegati",
             "quote": "dal 1° al 3° giorno di malattia: 100% della retribuzione normale per tutti gli eventi di malattia con prognosi superiore a 5 giorni. Per gli eventi con prognosi breve (inferiore o uguale a 5 giorni): - 100% della retribuzione normale per il primo evento nell'anno (1° gennaio - 31 dicembre); - 66% della retribuzione normale per il secondo ed il terzo evento nell'anno; - 50% della retribuzione normale dal quarto evento nell'anno. Non saranno considerate tra gli eventi di malattia breve (e quindi saranno retribuite al 100%) le seguenti patologie: - malattie oncologiche e/o degenerative che richiedono terapie salvavita debitamente certificate; - sindromi invalidanti attinenti al ciclo mestruale [...] Dal 4° giorno di malattia: [...] - Intermedi e impiegati: corresponsione dell'intera retribuzione per i primi 4 mesi di ogni malattia e corresponsione di metà retribuzione per i successivi mesi fino al termine del periodo di conservazione del posto."
           },
-          "transformation": "Impiegati and quadri (the text names 'operaio, intermedio o impiegato'; a quadro takes the impiegati rules, the closest category): the whole pay for 122 days of each illness (four months at 365/12, rounded half up), half from day 123 to the comporto; carenza and comporto as the operai. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level 3, sick 2-6 February 2026, would have 1,851.16 instead of 1,853.41. In a month partly employed the day is one of its working days, as its pay is.",
+          "transformation": "Impiegati and quadri (the text names 'operaio, intermedio o impiegato'; a quadro takes the impiegati rules, as the 2022 text says on PDF p. 115): the whole pay for 122 days of each illness (four months at 365/12, rounded half up), half from day 123 to the comporto; carenza and comporto as the operai. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level 3, sick 2-6 February 2026, would have 1,851.16 instead of 1,853.41. In a month partly employed the day is one of its working days, as its pay is.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -19207,6 +19207,13 @@
       }
     },
     "subsector_rules": {
+      "cotone_e_lino": {},
+      "fotoincisione": {},
+      "lana": {},
+      "reti_da_pesca": {},
+      "seta": {},
+      "tessili_vari": {},
+      "tintoria_e_finitura": {},
       "retail_distribution": {
         "sickness_rules": {
           "carenza_integration_rate": "1",
@@ -25271,6 +25278,34 @@
         ],
         "findings": [
           "The limit of one third of the contract, at least 30 days, was applied to the general rules only. It now applies to retail and to the three cotton roles too."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-30-claude-opus-5-6-textile-other-sectors",
+        "date": "2026-12-30",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.subsector_rules.cotone_e_lino",
+          "work_rules.subsector_rules.fotoincisione",
+          "work_rules.subsector_rules.lana",
+          "work_rules.subsector_rules.reti_da_pesca",
+          "work_rules.subsector_rules.seta",
+          "work_rules.subsector_rules.tessili_vari",
+          "work_rules.subsector_rules.tintoria_e_finitura",
+          "census.sunday_holiday_holiday_transfer_15_aug"
+        ],
+        "scope": "Field of application pp. 3-4 and art. 33 p. 50: the sectors whose 15 August is inside the reduction hours",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Only the sectors that keep the 15 August quota could be stated: a wool or cotton mill was paid EUR 71.28 more at level 3 in August 2026. The other sectors of the agreement can now be stated."
         ],
         "outcome": "corrected"
       }
