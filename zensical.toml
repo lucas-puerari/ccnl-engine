@@ -137,7 +137,11 @@ nav = [
       { "Pacchetto dei dati" = "api/knowledge.md" },
     ]},
     { "Contribuire" = [
-      { "Qualità e revisione" = "contributing/quality-and-review.md" },
+      { "Promuovere la verifica di un CCNL" = "contributing/quality-and-review.md" },
+      { "Registrare la revisione" = "contributing/contract-review-log.md" },
+      { "Prove per i casi di riferimento" = "contributing/reference-case-evidence.md" },
+      { "Test e controlli di qualità" = "contributing/quality-checks.md" },
+      { "Controlli sulla provenienza" = "contributing/provenance-checks.md" },
       { "Regole di architettura" = "engine/architecture.md" },
       { "Contratto di architettura" = "engine/architecture-contract.md" },
       { "Struttura del repository" = "engine/architecture-contract-layout.md" },
