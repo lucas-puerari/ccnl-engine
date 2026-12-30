@@ -266,9 +266,9 @@
       "discriminant": "cel_sequence_2022",
       "rule": "è pari ad euro 17.000,00 annui lordi per dodici mensilità per 500 ore effettive annue, cui si aggiunge la tredicesima mensilità;",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "CEL sequence PDF p. 4: the salary data start in 2024 and do not price the historical 2022 rate or arrears. For a 500-hour contract the sequence adds EUR 87.71 gross per instalment for 13 instalments, EUR 1,140.23 per full year before supplement absorption. Apply only until the rate is superseded; do not add it to current tabellare."
+      "remediation": "CEL sequence PDF p. 4: the 2022 rate and historical arrears precede the first salary table (January 2024) for all levels. The first supported CEL rate already incorporates the sequence and the later increase: December 2025 agreement table B2, p. 54, EUR 18,140.24 annually for twelve instalments plus the thirteenth."
     },
     {
       "id": "base_salary_foreign_iis_withholding",
@@ -491,9 +491,9 @@
       "discriminant": "cel_university_supplement_absorption_by_2022_increase",
       "rule": "L’incremento di cui al comma 1 assorbe, fino a concorrenza del suo intero ammontare, il trattamento integrativo di Ateneo",
       "calculation": "cel_university_supplement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "CEL sequence PDF pp. 4-5: no automatic offset against the old Ateneo supplement and no calculation of its retained balance. For EUR 100 of pre-increase supplement in a comparable full-hours instalment, retain EUR 12.29 after EUR 87.71 absorption; for EUR 60, retain zero. Supply the actual retained supplement, not the pre-absorption amount."
+      "remediation": "CEL sequence PDF pp. 4-5: the one-off absorption effective January 2022 precedes the first salary table (January 2024). The employer supplies only the retained supplement as an individual element. Do not absorb it a second time."
     },
     {
       "id": "cel_work_hours_range",
