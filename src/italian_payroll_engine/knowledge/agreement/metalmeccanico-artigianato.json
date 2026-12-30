@@ -112,7 +112,7 @@
       },
       {
         "kind": "info",
-        "text": "ADDITIONAL MONTHS: 13 (tredicesima). A quattordicesima is not provided for by the CCNL Artigianato Metalmeccanico. Only the office-worker clause requires completed probation; operai and apprentices keep their own entitlement. No thirteenth twelfths on an exit within stated probation; after confirmation they count from hire. If probation is not stated, pay as outside probation."
+        "text": "ADDITIONAL MONTHS: 13 (tredicesima). A quattordicesima is not provided for by the CCNL Artigianato Metalmeccanico. The office-worker clause requires completed probation and also covers quadri: L. 190/1985 art. 2 c. 3 applies the rules for impiegati unless the agreement provides otherwise. Operai and apprentices keep their own entitlement. No thirteenth twelfths on an exit within stated probation; after confirmation they count from hire. If probation is not stated, pay as outside probation."
       },
       {
         "kind": "info",
@@ -1116,10 +1116,11 @@
           "section": "Nuovo articolo Tredicesima mensilità (da inserire nella Parte Generale)",
           "quote": "l'impiegato non in prova ha diritto a tanti dodicesimi dell'ammontare della tredicesima mensilità"
         },
-        "transformation": "Only the office-worker clause requires completed probation; operai and apprentices keep their own entitlement. A stated probation exit pays no thirteenth twelfths. A confirmed probation counts from hire."
+        "transformation": "The office-worker clause requires completed probation and also covers quadri: L. 190/1985 art. 2 c. 3 applies the rules for impiegati unless the agreement provides otherwise. Operai and apprentices keep their own entitlement. A stated probation exit pays no thirteenth twelfths. A confirmed probation counts from hire."
       },
       "categories": [
-        "impiegato"
+        "impiegato",
+        "quadro"
       ],
       "applies_to_apprentices": false
     }
@@ -8500,7 +8501,7 @@
     "effective_from": "2022-01-01",
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
-    "source_hash": "cbde74c6e0356c101facd47ece822d811b353c8cc1f7b85cf17a4612d0e765bb",
+    "source_hash": "cfa9443562dfa4ecca3439d04f7a663f92fcf1400fa3f24fa0141ae63498baa6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

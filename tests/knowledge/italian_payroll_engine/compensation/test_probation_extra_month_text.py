@@ -14,11 +14,14 @@ from italian_payroll_engine import (
     Employment,
     Headcount,
     PayrollEngine,
+    PeriodInput,
 )
 from italian_payroll_engine.inputs import EmploymentPeriod, Permanent, WorkerCategory
+from italian_payroll_engine.run.models import PayrollRun
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
+    from italian_payroll_engine.decision.models import CalculationDecision
     from italian_payroll_engine.period.results import PeriodResult
 
 
@@ -192,3 +195,99 @@ def test_vigilanza_keeps_both_twelfths() -> None:
         employment_period=EmploymentPeriod(date(2026, 3, 1), end, probation_until=end),
     )
     assert _twelfths(result) == [Decimal("118.24"), Decimal("118.24")]
+
+
+@pytest.mark.parametrize(
+    ("agreement", "sector", "level", "category", "full_pay"),
+    [
+        (
+            "legno-lapidei-artigianato-confartigianato",
+            "legno",
+            "D",
+            WorkerCategory.OPERAIO,
+            "1674.71",
+        ),
+        (
+            "legno-lapidei-artigianato-confartigianato",
+            "lapidei",
+            "5",
+            WorkerCategory.OPERAIO,
+            "1762.71",
+        ),
+        ("gomma-plastica-federazione-gomma-plastica", None, "F", None, "2021.12"),
+        ("metalmeccanico-artigianato", None, "4", WorkerCategory.IMPIEGATO, "1677.00"),
+        ("metalmeccanico-artigianato", None, "4", WorkerCategory.QUADRO, "1677.00"),
+    ],
+    ids=["wood", "stone", "rubber", "office", "quadro"],
+)
+@pytest.mark.parametrize("day", [15, 31])
+def test_stated_december_probation_exit(
+    agreement: str,
+    sector: str | None,
+    level: str,
+    category: WorkerCategory | None,
+    full_pay: str,
+    day: int,
+) -> None:
+    """October through December qualify for three twelfths only if confirmed."""
+    end = date(2026, 12, day)
+    employer = EmployerProfile(
+        headcount=Headcount(20),
+        subsector=sector,
+        second_level_premium=True if agreement.startswith("gomma-plastica") else None,
+    )
+    run = PayrollRun.thirteenth(2026, 12)
+    for until in (end.replace(day=30), end) if day == 31 else (end,):
+        period = EmploymentPeriod(date(2026, 10, 1), end, probation_until=until)
+        worker = Employment(
+            ccnl_id=agreement,
+            level_code=level,
+            category=category,
+            contract_type=Permanent(),
+            employment_period=period,
+        )
+        single = PayrollEngine.bundled().calculate_period(
+            PeriodInput(
+                run=run,
+                employer=employer,
+                employment=worker,
+                payment_date=date(2026, 12, 27),
+            )
+        )
+        planned = (
+            PayrollEngine
+            .bundled()
+            .calculate_competence_year(
+                CompetenceYearPlan(year=2026, employment=worker, employer=employer)
+            )
+            .period_results
+        )
+        expected = (
+            (Decimal(full_pay) / 4).quantize(Decimal("0.01")) if until < end else 0
+        )
+        assert single.period_gross == expected
+        extra = [p for p in planned if p.run == run]
+        if day == 15:
+            assert not extra
+            assert not _twelfths(planned[-1])
+            decision = _probation_denial(planned[-1])
+            assert decision.source == _probation_denial(single).source
+            assert decision.amount == 0
+        else:
+            (planned_extra,) = extra
+            assert planned_extra.period_gross == expected
+            if until == end:
+                assert _probation_denial(planned_extra) == _probation_denial(single)
+
+
+def _probation_denial(result: PeriodResult) -> CalculationDecision:
+    """Find the probation decision.
+
+    Returns:
+        The sourced decision excluding the thirteenth.
+    """
+    return next(
+        d
+        for d in result.decisions
+        if d.reason_code == "extra_month_not_owed_on_probation_exit"
+    )

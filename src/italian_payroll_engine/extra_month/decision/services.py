@@ -36,16 +36,16 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
 )
 from italian_payroll_engine.decision.rules import _ccnl_rule
-from italian_payroll_engine.employment.apprentice.inputs import Apprentice
 from italian_payroll_engine.extra_month.liquidation.services import (
     ABSENCES_UNKNOWN,
     _pays_month,
     settlement_issues,
 )
-from italian_payroll_engine.extra_month.probation.rules import probation_exit_exclusion
+from italian_payroll_engine.extra_month.probation.rules import excludes_ordinary
 from italian_payroll_engine.extra_month.qualification.services import (
-    worker_accrual_rule,
+    worker_probation_exit,
 )
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
 from italian_payroll_engine.run.models import (
     PayrollRun,
@@ -158,34 +158,40 @@ def accrual_decisions(ctx: RunContext) -> tuple[CalculationDecision, ...]:
 def probation_exit_decisions(
     request: PeriodCalculationRequest, ccnl: CCNL
 ) -> tuple[CalculationDecision, ...]:
-    """Explain the excluded ratei on the run paying the termination month.
+    """Explain the excluded ordinary installment or final settlement.
 
     Returns:
-        A sourced zero for each excluded settlement, not for an ordinary
-        extra-month run already closed in the exit month.
+        A sourced zero for each excluded installment, without denying the
+        same installment again on the final run if already closed.
     """
     period = request.employment_period
     if period is None or period.ended_on is None:
         return ()
     end = period.ended_on
     month = request.period_id
-    regular = PayrollRun.regular(end.year, end.month).identifier
     run = run_identifier(request.run, month.year, month.month)
-    if (run.year, run.month) != (end.year, end.month) or not _pays_month(
-        request, run, regular
-    ):
-        return ()
-    rule = worker_accrual_rule(
-        ccnl,
-        request.level_code,
-        request.category,
-        apprentice=isinstance(request.contract_type, Apprentice),
-    )
-    clause = probation_exit_exclusion(rule.probation_exit, period)
+    clause = worker_probation_exit(request, ccnl)
     if clause is None:
         return ()
+    kinds: tuple[str, ...]
+    if run.kind in {RunKind.THIRTEENTH, RunKind.FOURTEENTH}:
+        kind = ExtraMonthKind(run.kind.value)
+        kinds = (kind.value,) if excludes_ordinary(clause, kind) else ()
+        scope = "ordinary_run"
+    else:
+        regular = PayrollRun.regular(end.year, end.month).identifier
+        if (run.year, run.month) != (end.year, end.month) or not _pays_month(
+            request, run, regular
+        ):
+            return ()
+        closed = request.opening_state.accrual.competence_runs
+        kinds = tuple(
+            kind
+            for kind in sorted(extra.value for extra in clause.kinds)
+            if PayrollRunId(end.year, end.month, RunKind(kind)) not in closed
+        )
+        scope = "termination_settlement"
     name, version = _ccnl_rule(ccnl, end.year)
-    closed = request.opening_state.accrual.competence_runs
     return tuple(
         CalculationDecision(
             capability="base_salary",
@@ -197,12 +203,11 @@ def probation_exit_decisions(
             inputs={
                 "kind": kind,
                 "ended_on": end.isoformat(),
-                "scope": "termination_settlement",
+                "scope": scope,
             },
             source=clause.provenance.location,
         )
-        for kind in sorted(extra.value for extra in clause.kinds)
-        if PayrollRunId(end.year, end.month, RunKind(kind)) not in closed
+        for kind in kinds
     )
 
 

@@ -20,6 +20,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.insured.accrual.rules import unaccrued_days
 from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.employment.apprentice.inputs import Apprentice
 from italian_payroll_engine.employment.category.models import parse_worker_category
 from italian_payroll_engine.event.facade import AbsenceEvent
 from italian_payroll_engine.extra_month.injury.rules import late_injury_days
@@ -28,6 +29,7 @@ from italian_payroll_engine.extra_month.models import (
     ExtraMonthAccrual,
     MonthAccrualRule,
 )
+from italian_payroll_engine.extra_month.probation.rules import probation_exit_exclusion
 from italian_payroll_engine.extra_month.schedule.rules import due_at_the_end
 from italian_payroll_engine.extra_month.sickness.rules import late_sickness_days
 from italian_payroll_engine.extra_month.unpaid.rules import (
@@ -57,6 +59,9 @@ if TYPE_CHECKING:
     from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
     from italian_payroll_engine.event.facade import WorkEvent
     from italian_payroll_engine.extra_month.parental.services import KindDays
+    from italian_payroll_engine.extra_month.probation.models import (
+        ProbationExitExclusion,
+    )
     from italian_payroll_engine.extra_month.schedule.models import ExtraMonthSchedule
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
     from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
@@ -286,6 +291,23 @@ def worker_accrual_rule(
     if clause is not None and clause.covers(category, apprentice=apprentice):
         return replace(rule, probation_exit=clause)
     return rule
+
+
+def worker_probation_exit(
+    request: PeriodCalculationRequest, ccnl: CCNL
+) -> ProbationExitExclusion | None:
+    """Find the operative exclusion for the worker and stated employment dates.
+
+    Returns:
+        The signed clause, or ``None`` if it does not apply on this exit.
+    """
+    rule = worker_accrual_rule(
+        ccnl,
+        request.level_code,
+        request.category,
+        apprentice=isinstance(request.contract_type, Apprentice),
+    )
+    return probation_exit_exclusion(rule.probation_exit, request.employment_period)
 
 
 def _month_rule(

@@ -45,7 +45,6 @@ from italian_payroll_engine.extra_month.parental.services import (
     kind_non_accruing,
     with_recorded,
 )
-from italian_payroll_engine.extra_month.probation.rules import probation_exit_exclusion
 from italian_payroll_engine.extra_month.qualification.services import (
     run_non_accruing_days,
     termination_settlements,
@@ -94,10 +93,7 @@ def run_settlements(
         of the termination month, or on a termination run of that month
         when its regular run is not closed; those of the month alone on a run
         paid by consent (:func:`run_ratei`); empty on any other run.
-
-    Raises:
-        InvalidInputError: When a standalone extra-month run would pay
-            installments settled on termination or excluded on probation exit.
+    A standalone extra-month run cannot pay installments settled on termination.
     """
     if request.extra_month_settlements is not None:
         return request.extra_month_settlements
@@ -153,17 +149,6 @@ def run_settlements(
             for accrual in accruals
         )
     if run_id.kind in _EXTRA_MONTHS:
-        excluded = probation_exit_exclusion(rule.probation_exit, period)
-        if (
-            excluded is not None
-            and not excluded.settlement_only
-            and ExtraMonthKind(run_id.kind.value) in excluded.kinds
-            and request.payment_date > ended_on
-        ):
-            msg = "the CCNL excludes this extra month on probation exit"
-            raise InvalidInputError(
-                msg, field="PayrollRun.run_kind", feature="extra_month"
-            )
         _check_not_settled(run_id, accruals, ended_on.month)
     if run_id.month != ended_on.month or not _pays_month(request, run_id, regular):
         return monthly

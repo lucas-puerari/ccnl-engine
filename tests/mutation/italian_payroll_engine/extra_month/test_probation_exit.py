@@ -16,12 +16,17 @@ from italian_payroll_engine.extra_month.decision.services import (
     probation_exit_decisions,
 )
 from italian_payroll_engine.extra_month.liquidation.services import run_settlements
-from italian_payroll_engine.extra_month.probation.rules import probation_exit_exclusion
+from italian_payroll_engine.extra_month.probation.rules import (
+    excludes_ordinary,
+    probation_exit_exclusion,
+)
 from italian_payroll_engine.extra_month.qualification.services import (
     worker_accrual_rule,
+    worker_probation_exit,
 )
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 from italian_payroll_engine.extra_month.schedule.rules import due_at_the_end
+from italian_payroll_engine.extra_month.services import _standalone_accrual, run_accrual
 from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import (
@@ -139,7 +144,7 @@ def test_exclusion_decision_only_on_the_final_salary_run() -> None:
         replace(request, employment_period=EmploymentPeriod(_HIRE, _END)),
         replace(request, category=WorkerCategory.OPERAIO),
         replace(request, run=PayrollRun.regular(2026, 2)),
-        replace(request, run=PayrollRun.thirteenth(2026, 3)),
+        replace(request, run=PayrollRun.fourteenth(2026, 3)),
     ):
         assert probation_exit_decisions(other, ccnl) == ()
 
@@ -191,8 +196,10 @@ def test_late_standalone_run_cannot_pay_the_excluded_installment() -> None:
         period_id=PeriodId(year=2026, month=12),
         payment_date=date(2026, 12, 24),
     )
-    with pytest.raises(InvalidInputError, match="excludes this extra month"):
-        run_settlements(request, ccnl)
+    assert run_settlements(request, ccnl) == ()
+    accrual = run_accrual(request, ccnl, date(2026, 12, 1))
+    assert accrual is not None
+    assert accrual.fraction == 0
     unstated = EmploymentPeriod(_HIRE, _END)
     with pytest.raises(InvalidInputError, match="liquidates"):
         run_settlements(replace(request, employment_period=unstated), ccnl)
@@ -204,3 +211,45 @@ def test_late_standalone_run_cannot_pay_the_excluded_installment() -> None:
         run_settlements(replace(_request(), run=PayrollRun.thirteenth(2026, 3)), ccnl)
         == ()
     )
+
+
+def test_ordinary_exclusion_uses_the_workers_operative_clause() -> None:
+    """Only a covered installment of a covered worker is denied."""
+    ccnl = load_ccnl(_ID)
+    request = _request()
+    kind = ExtraMonthKind.THIRTEENTH
+    clause = worker_probation_exit(request, ccnl)
+    assert clause is not None
+    assert (
+        worker_probation_exit(replace(request, category=WorkerCategory.OPERAIO), ccnl)
+        is None
+    )
+    assert excludes_ordinary(clause, kind)
+    assert not excludes_ordinary(clause, ExtraMonthKind.FOURTEENTH)
+    assert not excludes_ordinary(
+        clause.model_copy(update={"settlement_only": True}), kind
+    )
+    assert not excludes_ordinary(None, kind)
+
+
+def test_ordinary_exit_zeroes_standalone_and_planned_accrual() -> None:
+    """Three twelfths become zero with a known exit, regardless of payment day."""
+    end = date(2026, 12, 31)
+    first = end.replace(day=1)
+    run = PayrollRun.thirteenth(2026, 12)
+    ccnl = load_ccnl(_ID)
+    request = replace(
+        _request(),
+        run=run,
+        period_id=PeriodId(2026, 12),
+        payment_date=end.replace(day=24),
+        employment_period=EmploymentPeriod(date(2026, 10, 1), end, probation_until=end),
+    )
+    counted = _standalone_accrual(request, ccnl, first, ExtraMonthKind.THIRTEENTH, run)
+    assert counted.fraction == Decimal("0.25")
+    standalone = run_accrual(request, ccnl, first)
+    planned = run_accrual(replace(request, extra_month_accrual=counted), ccnl, first)
+    assert standalone is not None
+    assert standalone == planned
+    assert standalone.fraction == 0
+    assert probation_exit_decisions(request, ccnl)[0].inputs["scope"] == "ordinary_run"
