@@ -17,11 +17,11 @@ from italian_payroll_engine.compensation.element.indemnity.rules import (
 )
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.models import Allowance
-from italian_payroll_engine.compensation.option_element.issues import (
-    option_element_issues,
-)
 from italian_payroll_engine.compensation.option_element.rules import (
     with_option_elements,
+)
+from italian_payroll_engine.compensation.option_element.validators import (
+    option_element_issues,
 )
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employer.option.models import (

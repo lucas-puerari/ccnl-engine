@@ -19,8 +19,8 @@ from italian_payroll_engine.compensation.proration.month.rules import (
     worker_week,
 )
 from italian_payroll_engine.compensation.proration.results import RunProration
-from italian_payroll_engine.compensation.sunday_holiday.ccnl_days import day_of
-from italian_payroll_engine.compensation.sunday_holiday.coincidence import (
+from italian_payroll_engine.compensation.sunday_holiday.ccnl_days.rules import day_of
+from italian_payroll_engine.compensation.sunday_holiday.coincidence.rules import (
     PATRON,
     patron_holiday,
 )

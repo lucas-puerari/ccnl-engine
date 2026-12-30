@@ -26,7 +26,7 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.compensation.sunday_holiday.banked.rules import (
     banked_day_issue,
 )
-from italian_payroll_engine.compensation.sunday_holiday.coincidence import (
+from italian_payroll_engine.compensation.sunday_holiday.coincidence.rules import (
     PATRON,
     patron_day,
     unworked_weekdays,

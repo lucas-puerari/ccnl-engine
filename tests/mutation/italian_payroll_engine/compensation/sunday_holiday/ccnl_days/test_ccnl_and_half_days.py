@@ -18,7 +18,7 @@ from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.change.rules import MonthSegment
 from italian_payroll_engine.compensation.sunday_holiday import services
-from italian_payroll_engine.compensation.sunday_holiday.ccnl_days import (
+from italian_payroll_engine.compensation.sunday_holiday.ccnl_days.rules import (
     GOOD_FRIDAY,
     clause_days,
 )

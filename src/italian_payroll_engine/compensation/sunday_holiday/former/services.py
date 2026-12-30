@@ -23,7 +23,7 @@ from italian_payroll_engine.compensation.hourly.base.rules import (
     hourly_elements,
     percentage_base,
 )
-from italian_payroll_engine.compensation.sunday_holiday.posting import (
+from italian_payroll_engine.compensation.sunday_holiday.posting.services import (
     SundayHoliday,
     posted,
 )

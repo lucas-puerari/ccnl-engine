@@ -14,7 +14,9 @@ from typing import Any, cast
 
 import pytest
 
-from italian_payroll_engine.compensation.sunday_holiday.ccnl_days import clause_days
+from italian_payroll_engine.compensation.sunday_holiday.ccnl_days.rules import (
+    clause_days,
+)
 from italian_payroll_engine.inputs import Weekday, WorkerCategory
 from tests.knowledge.italian_payroll_engine.multiservizi_cases import ANIP
 from tests.knowledge.italian_payroll_engine.turismo_cases import amount, run

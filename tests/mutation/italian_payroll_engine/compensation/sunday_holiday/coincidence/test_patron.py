@@ -9,7 +9,9 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.compensation.sunday_holiday.coincidence import patron_day
+from italian_payroll_engine.compensation.sunday_holiday.coincidence.rules import (
+    patron_day,
+)
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.rest_day.models import RestDays

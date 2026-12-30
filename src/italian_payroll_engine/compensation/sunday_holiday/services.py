@@ -28,7 +28,9 @@ from italian_payroll_engine.compensation.element.indemnity.rules import (
     outside_tfr,
 )
 from italian_payroll_engine.compensation.hourly.base.rules import holidays_by_the_hour
-from italian_payroll_engine.compensation.sunday_holiday.ccnl_days import clause_days
+from italian_payroll_engine.compensation.sunday_holiday.ccnl_days.rules import (
+    clause_days,
+)
 from italian_payroll_engine.compensation.sunday_holiday.former.services import (
     former_holidays_by_the_hour,
 )
@@ -36,7 +38,7 @@ from italian_payroll_engine.compensation.sunday_holiday.further.rules import (
     further_days,
 )
 from italian_payroll_engine.compensation.sunday_holiday.permit.rules import permit_days
-from italian_payroll_engine.compensation.sunday_holiday.posting import (
+from italian_payroll_engine.compensation.sunday_holiday.posting.services import (
     CAPABILITY,
     SundayHoliday,
     decision,

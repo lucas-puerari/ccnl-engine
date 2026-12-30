@@ -29,7 +29,7 @@ from italian_payroll_engine.compensation.second_level.rules import (
     second_level_decisions,
 )
 from italian_payroll_engine.compensation.sunday_holiday.services import sunday_holiday
-from italian_payroll_engine.compensation.una_tantum.decisions import (
+from italian_payroll_engine.compensation.una_tantum.services import (
     una_tantum_decisions,
 )
 from italian_payroll_engine.contribution.building.services import (
