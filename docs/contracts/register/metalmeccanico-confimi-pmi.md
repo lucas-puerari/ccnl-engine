@@ -214,6 +214,17 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     TERMINATION NOTICE: art. 68 by level group and service, the indemnity in the monthly pays the article states; the days without work suspend the notice: the documented sickness, work injuries, ferie and the unpaid absences of the run (AbsenceEvent; those of earlier runs are not kept), not other leave. Art. 68 also owes the indemnity to a worker dismissed while suspended (CIG), which the engine does not distinguish.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/metalmeccanico-confimi-pmi.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/metalmeccanico-confimi-pmi.json): testo esaminato, clausole ed esclusioni.
+
+### Confronti { #confronti }
+
+- Pacchetti (scenari, importi, esiti e limiti): nessuno.
+- Casi di riferimento: nessuno.
+- Altre prove: [buste paga osservate](https://github.com/lucas-puerari/italian-payroll-engine/tree/main/tests/knowledge/italian_payroll_engine/period/observed_payslip), [calcoli manuali](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/sector/scenarios.json).
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/metalmeccanico-confimi-pmi.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json).

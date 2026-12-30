@@ -16,6 +16,7 @@ from italian_payroll_engine.agreement.facade import CCNL
 from italian_payroll_engine.capability.loaders import (
     load_capability_catalog,
 )
+from scripts.documentation.contract_page.evidence import tail_section
 from scripts.documentation.contract_page.italian import READINESS
 from scripts.documentation.coverage.loaders import (
     IMPLEMENTATION_LEGEND,
@@ -29,11 +30,6 @@ from scripts.documentation.workers.rules import workers_text
 from scripts.provenance.rules import STATUSES, count_by_file, inventory
 
 ROOT = Path(__file__).resolve().parents[3]
-#: Where a page links the contract file it is generated from.
-REPOSITORY_FILE_URL = (
-    "https://github.com/lucas-puerari/italian-payroll-engine/blob/main/"
-    "src/italian_payroll_engine/knowledge/agreement/{ccnl_id}.json"
-)
 
 EXTRACTION_BADGE: dict[str, str] = {
     "manual": "🧑 A mano",
@@ -456,32 +452,6 @@ def _body_sections(data: dict[str, Any], ccnl: CCNL) -> list[str]:
     return lines
 
 
-def _tail_section(ccnl_id: str, root: Path) -> list[str]:
-    """Build the link to the contract file and the optional usage example.
-
-    Returns:
-        List of markdown lines.
-    """
-    url = REPOSITORY_FILE_URL.format(ccnl_id=ccnl_id)
-    lines: list[str] = [
-        "## Dati",
-        "",
-        (f"Il file da cui nasce questa pagina: [`agreement/{ccnl_id}.json`]({url})."),
-        "",
-    ]
-    example_path = f"docs/examples/agreement/{ccnl_id}/example.py"
-    if (root / example_path).exists():
-        lines.extend([
-            "## Esempio in Python",
-            "",
-            "```python",
-            f'--8<-- "{example_path}"',
-            "```",
-            "",
-        ])
-    return lines
-
-
 def register_page(data: dict[str, Any], ccnl_id: str, root: Path = ROOT) -> str:
     """Return the technical register of a contract.
 
@@ -500,6 +470,6 @@ def register_page(data: dict[str, Any], ccnl_id: str, root: Path = ROOT) -> str:
     cells = coverage_cells(catalog, ccnl)
     lines.extend(_coverage_section(cells, data, ccnl_id))
     lines.extend(_body_sections(data, ccnl))
-    lines.extend(_tail_section(ccnl_id, root))
+    lines.extend(tail_section(ccnl_id, root))
 
     return "\n".join(lines)

@@ -125,6 +125,9 @@ def _handle_military_recall(
 ) -> EventEffect:
     """Deduct the recall days of the run and pay back the advanced indemnity.
 
+    The engine pays the Sunday national holiday quota separately even during a
+    full month of compulsory recall (L. 260/1949 art. 5 and L. 90/1954 art. 2(c)).
+
     Returns:
         The items, entries, base deltas, decision and issues of the recall.
     """

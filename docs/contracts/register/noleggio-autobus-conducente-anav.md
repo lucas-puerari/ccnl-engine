@@ -277,6 +277,17 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     HOURLY DIVISOR (art. 46 c. 2, https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf, sha256 d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9, PDF p. 62, read on the page image): 'La retribuzione oraria si ottiene dividendo gli elementi mensili della retribuzione per: 191 per il personale di custodia - guardiani notturni; 182 per il personale conducente di auto; 173 per il personale a 40 ore settimanali.' The divisor follows the full-time week of art. 26 (PDF p. 42: 44 hours for custodians and night guards, 40 with promiscuous duties, 42 for car drivers), read from Employment.full_time_weekly_hours (time_supplements.week_divisors): 191 at 44 hours, 182 at 42, 173 otherwise. Maintainer decision of 2026-12-07 (general criteria: worker-favourable reading, ask the caller the least): a custodian with promiscuous duties works 40 hours and takes 173, and an employment that does not state its week takes 173, the divisor that pays more.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/noleggio-autobus-conducente-anav.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/noleggio-autobus-conducente-anav.json): testo esaminato, clausole ed esclusioni.
+
+### Confronti { #confronti }
+
+- Pacchetti (scenari, importi, esiti e limiti): nessuno.
+- Casi di riferimento: nessuno.
+- Altre prove: [buste paga osservate](https://github.com/lucas-puerari/italian-payroll-engine/tree/main/tests/knowledge/italian_payroll_engine/period/observed_payslip), [calcoli manuali](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/sector/scenarios.json).
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/noleggio-autobus-conducente-anav.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json).

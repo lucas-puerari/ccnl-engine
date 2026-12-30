@@ -728,7 +728,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/dmo-federdistribuzione",
       "ruleset_version": "2026.2",
-      "source_hash": "a3f02bc076e4ebde88a6e60e5a07788829861783ade06a5a6fd14134b8c0c17c",
+      "source_hash": "3094feffd73e9889e4cc9f68ca74deba930895222af0d2aaf56e64ea504da971",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/dmo-federdistribuzione.json.gz"
@@ -1632,7 +1632,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/operai-agricoli-florovivaisti",
       "ruleset_version": "2026.2",
-      "source_hash": "ae233965ae7fc3a6781001cf4a878f6008d328cfd0893d33e954b2fea4cd994a",
+      "source_hash": "dd85eb6f935f66f233ea405ed198217938c45e6aef17bac6e612464fe151d605",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/operai-agricoli-florovivaisti.json.gz"
@@ -6631,7 +6631,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "7f8ca9735bfd30ea75ef77b353ca07cbd0ce6795d3a526d26c874607b3c726b0",
+      "source_hash": "a18ca94f42b36ffc5df639df24997e48408636910734d9a16c0fcf4a9e66c24f",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "territorial/edilizia-industria/alessandria.json.gz",
