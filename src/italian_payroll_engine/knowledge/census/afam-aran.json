@@ -1236,9 +1236,12 @@
       "discriminant": "other_public_employment_or_probation",
       "rule": "per un anno senza assegni, per realizzare, nell’ambito della P.A. l’esperienza di una diversa attività lavorativa o per superare un periodo di prova.",
       "calculation": "unpaid_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "AFAM 2010 PDF p. 5: the specific reason and one-year duration are not verified by a payroll scenario. Use the approved leave dates; no pay is due from this employment during that leave, for example EUR 1,500 ordinary pay becomes EUR 0 for a wholly unpaid month, before other separately due items."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_afam_public_employment_leave_text.py::test_approved_public_employment_leave_stops_ordinary_pay[other_public_employment]",
+        "tests/knowledge/italian_payroll_engine/absence/test_afam_public_employment_leave_text.py::test_approved_public_employment_leave_stops_ordinary_pay[public_probation]"
+      ],
+      "remediation": "AFAM 2010 PDF p. 5: the employer approves the one-year leave and reports the unpaid absence for the originating employment. The payroll engine prices those dates; it does not decide eligibility or pay from the other employment."
     },
     {
       "id": "violence_leave_maternity_equivalent",
