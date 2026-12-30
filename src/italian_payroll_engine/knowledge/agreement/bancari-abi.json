@@ -2388,6 +2388,41 @@
         "late_entry_whole": true,
         "charged_on_thirteenth": true,
         "extra_months": true
+      },
+      {
+        "code": "enbicredito",
+        "description": "Enbicredito contingent employer contribution, Appendix 3",
+        "permanent_only": true,
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1"
+              }
+            ]
+          }
+        },
+        "on_statement": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed coordinated CCNL of 14 July 2025, CNEL 221747",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "pages": [],
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "337",
+            "section": "Appendix 3 cc. 1-2",
+            "quote": "ferma la misura di 1 euro pro-capite"
+          },
+          "transformation": "Post one euro only when the employer names the fund for this eligible head in the due regular run. Naming certifies the representation mandate, exhausted prior funding and an eligible further project not funded or fundable with priority from public resources, plus the operative due date and headcount. Do not retain the code in ordinary months."
+        }
       }
     ]
   },
@@ -17533,7 +17568,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "be1d1f1c8783239499d9807df70dfb07b087efbc7eee6c89374a86be6874e051",
+    "source_hash": "6fe18aa2aa8272ab6d876d03c1cc5034fb78130544df9519fab453b2d1435fd3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

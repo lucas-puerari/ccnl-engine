@@ -526,11 +526,13 @@
         "section": "Appendix 3 cc. 1-2, signed PDF p. 337"
       },
       "discriminant": "enbicredito_funding",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Appendix 3 cc. 1-2, signed PDF p. 337: \"contributo - ferma la misura di 1 euro pro-capite - sarà\". No worker deduction is specified. Employer funding is contingent in later years; require an activated project, representation mandate, due date and eligible headcount before calculating employer cost."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#parameters.health_funds",
+      "calculation": "contractual_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_abi_enbicredito_text.py::test_enbicredito_charges_one_euro_to_the_employer_only_when_named"
+      ],
+      "remediation": "Appendix 3 cc. 1-2, signed PDF p. 337: \"ferma la misura di 1 euro pro-capite\". Name enbicredito in EmployerProfile.contractual_funds only for an eligible head and the due run. Confirm the mandate, exhausted prior funding and an eligible further project not funded or fundable with priority from public resources. Preserve other due fund codes. There is no worker deduction or inferred annual charge."
     },
     {
       "id": "blind_switchboard_five_days",
