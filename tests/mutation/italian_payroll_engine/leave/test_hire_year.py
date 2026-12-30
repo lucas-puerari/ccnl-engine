@@ -56,7 +56,12 @@ def test_hire_year_changes_only_a_qualifying_hire(
         roles=roles if direct else None,
         service=MonthService(served=served, days=31, known=True),
     )
-    assert hire_year_credit(rules, facts, Decimal(26), Decimal(0), False) == expected
+    days, credit, exact = expected
+    assert hire_year_credit(rules, facts, Decimal(26), Decimal(0), False) == (
+        Decimal(days),
+        Decimal(credit),
+        exact,
+    )
 
 
 def test_uncapped_disability_minimum_is_not_a_replacement() -> None:
@@ -74,7 +79,7 @@ def test_uncapped_disability_minimum_is_not_a_replacement() -> None:
         service=MonthService(served=28, days=28, known=True),
     )
     assert hire_year_credit(rules, facts, Decimal(20), Decimal(1), True) == (
-        20,
-        1,
+        Decimal(20),
+        Decimal(1),
         True,
     )

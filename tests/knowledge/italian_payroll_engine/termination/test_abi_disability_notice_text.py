@@ -77,7 +77,8 @@ def test_unified_area_pension_column_uses_45_calendar_days(
 ) -> None:
     """The worked notice is 45 days, while substitution pays 45/30 months."""
     work = load_ccnl("bancari-abi").work_rules
-    assert work is not None and work.notice is not None
+    assert work is not None
+    assert work.notice is not None
     band = work.notice.band(
         "1e2A",
         TerminationCause.DISMISSAL,
