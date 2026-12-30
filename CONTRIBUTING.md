@@ -18,9 +18,12 @@ Open an [issue](https://github.com/lucas-puerari/italian-payroll-engine/issues/n
 
 You need Python 3.12 or later, [uv](https://docs.astral.sh/uv/) and `make`.
 
+[Fork the repository](https://github.com/lucas-puerari/italian-payroll-engine/fork), then clone your fork:
+
 ```bash
-git clone https://github.com/lucas-puerari/italian-payroll-engine.git
+git clone https://github.com/YOUR-USERNAME/italian-payroll-engine.git
 cd italian-payroll-engine
+git remote add upstream https://github.com/lucas-puerari/italian-payroll-engine.git
 make setup
 make help
 ```
@@ -45,12 +48,15 @@ Amounts and rules live in `src/italian_payroll_engine/knowledge/`, not in the co
 
 ## Open a pull request
 
-1. Branch from an updated `main`.
+Work happens on your fork; only the maintainer writes to this repository.
+
+1. Create a branch on your fork from the latest `main` of this repository: `git fetch upstream && git switch -c fix/short-name upstream/main`. The name starts with `feature/`, `fix/`, `docs/`, `test/`, `refactor/` or another commit type.
 2. Run `make check`.
 3. Write commits and the title as `<type>(<scope>): <description>`, for example `fix(textile): start date of the care insurance`.
-4. Fill in the template: what, why, how.
+4. Push the branch to your fork and open a pull request to `main` here.
+5. Fill in the template: what, why, how. Leave "Allow edits by maintainers" on, so that the branch can be kept up to date.
 
-Every check must be green before the merge, and pull requests are squashed. The maintainer decides what is merged.
+Every check must be green before the merge, and pull requests are squashed into one commit. The maintainer reviews and merges.
 
 ## Use of AI
 
