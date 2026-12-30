@@ -58,6 +58,7 @@
     "public_pension_fund": "cpdel"
   },
   "parameters": {
+    "nurse_overtime": "ssn",
     "hourly_divisor": {
       "periods": [
         {
@@ -5085,7 +5086,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "3f3a85545cf545c3e7733d2b82a309b7cd0d2bdaa391cc1c0b255a6b3efa746b",
+    "source_hash": "dea3c1a4d8ad75c0dbdf303f5b7d4d54faff64c4b50adcffff24888280f74b1e",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

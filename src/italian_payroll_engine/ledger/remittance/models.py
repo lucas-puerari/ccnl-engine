@@ -123,6 +123,7 @@ MUNICIPAL_SURTAX_BALANCE = "3848"
 #: and 11 (ris. 2/E/2026).  A regime not listed is left uncoded.
 REGIME_CODES: Mapping[str, str] = MappingProxyType({
     "rinnovo": "1075",
+    "nurse_overtime": "1069",
     "notte_festivi_turni": "1076",
 })
 

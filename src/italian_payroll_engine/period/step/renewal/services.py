@@ -19,6 +19,7 @@ from italian_payroll_engine.period.step.services import (
     run_amounts,
     run_events,
 )
+from italian_payroll_engine.regime.nurse import nurse_contribution_rate
 from italian_payroll_engine.regime.room.rules import SubstituteRoom, shared_room
 
 if TYPE_CHECKING:
@@ -31,18 +32,27 @@ __all__ = ["run_renewal"]
 
 
 def run_renewal(ctx: RunContext, events: RunEvents) -> RunEvents:
-    """Settle the renewal regime on the minimo, within the taxable of the run.
+    """Settle event taxes net of contributions and the renewal on the minimo.
 
-    The pay under the substitute taxes is bounded by the taxable the run has
-    with all of it inside, which only the contributions of the run give: the
-    amounts are computed once for it, and only when some pay is taxed apart.
-    When it does not hold them all the events are posted again on the room
-    each regime keeps (:mod:`~italian_payroll_engine.regime.room.rules`).
+    Eligible nurses' overtime first takes its share of the actual worker
+    contributions. Renewal increments and work-time supplements are then
+    bounded by the remaining taxable of the run. If it cannot hold their
+    gross amounts, post the events again on the room each regime keeps.
 
     Returns:
-        ``events`` with the decision on the minimo and, for an increment
-        taxed, its entry and its IRPEF base.
+        The events with final tax postings and the renewal decision.
     """
+    totals = events.totals
+    if totals.nurse_overtime_gross:
+        run = run_amounts(ctx, totals)
+        rate = nurse_contribution_rate(
+            totals.nurse_overtime_gross,
+            ctx.monthly_gross + totals.inps_base,
+            run.amounts.inps_employee,
+            whole_euro=run.whole_euro,
+        )
+        ctx = replace(ctx, nurse_overtime_rate=rate)
+        events = run_events(ctx)
     assessment = assessed(ctx, events.items)
     increment = Decimal(0)
     if assessment is not None:

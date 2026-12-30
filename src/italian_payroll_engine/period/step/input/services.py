@@ -60,6 +60,7 @@ from italian_payroll_engine.period.step.input.terms import (
     stretch_terms,
     travel_terms,
 )
+from italian_payroll_engine.regime.nurse import nurse_regime
 from italian_payroll_engine.regime.requirement.rules import worker_facts_of
 from italian_payroll_engine.run.models import RunKind
 from italian_payroll_engine.severance.extra.rules import extra_tfr_quota
@@ -98,6 +99,13 @@ def variable_events(
         The event totals, and the items and entries of the events.
     """
     request, opening, var_pay = ctx.request, ctx.opening, ctx.var_pay_rules
+    nurse, facts = nurse_regime(
+        ctx.contract.ccnl.parameters.nurse_overtime,
+        request,
+        worker_facts_of(
+            request, ctx.withholding_agent, ctx.contract.year_rules.irpef_brackets
+        ),
+    )
     return _process_events(
         (*capped_project_events(ctx), *meal_benefit(ctx)),
         ctx.cp,
@@ -118,9 +126,9 @@ def variable_events(
         rinnovo_regime=ctx.var_pay_rules.rinnovo,
         work_time_regime=ctx.var_pay_rules.notte_festivi_turni,
         opening_work_time_cap=opening.cash.work_time_regime,
-        worker_facts=worker_facts_of(
-            request, ctx.withholding_agent, ctx.contract.year_rules.irpef_brackets
-        ),
+        worker_facts=facts,
+        nurse_overtime_regime=nurse,
+        nurse_overtime_rate=ctx.nurse_overtime_rate,
         overtime_bands=CCNLOvertimeBands.of_run(ctx),
         hourly=event_hourly_terms(ctx),
         sickness=sickness_terms(ctx),
@@ -245,7 +253,11 @@ def amounts_input(
         home_pension_tfr_amount=home_tfr,
         upcoming_elements=upcoming_elements,
         upcoming_substitute=upcoming_substitute,
-        substitute_pay=totals.renewal_taxed + totals.work_time_cap_used,
+        substitute_pay=(
+            totals.renewal_taxed
+            + totals.work_time_cap_used
+            + totals.nurse_overtime_taxed
+        ),
         monthly_gross=ctx.monthly_gross,
         in_kind=ctx.chain.in_kind_total,
         tfr_excluded=inclusive_tfr_excluded(

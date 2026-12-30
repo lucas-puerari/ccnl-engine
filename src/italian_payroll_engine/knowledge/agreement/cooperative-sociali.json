@@ -122,6 +122,7 @@
     ]
   },
   "parameters": {
+    "nurse_overtime": "accredited_private",
     "hourly_divisor": {
       "periods": [
         {
@@ -7388,7 +7389,7 @@
     "effective_from": "2024-02-01",
     "effective_until": null,
     "source": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
-    "source_hash": "55dee65e6b9cf0c61db190bcb958002deede9e9e8c42c1b4ff04a45218ad254a",
+    "source_hash": "0bc26fcb646a0e7dc05fc4fc606c379b345834e9b6de428fa1189547d0a5945e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

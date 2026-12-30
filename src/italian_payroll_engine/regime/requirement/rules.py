@@ -37,6 +37,9 @@ __all__ = [
 ]
 
 
+from italian_payroll_engine.regime.nurse import NURSE_OVERTIME
+
+
 @dataclass(frozen=True, slots=True)
 class RegimeFacts:
     """Worker facts the requirements of a regime are checked against.
@@ -69,6 +72,7 @@ class RegimeFacts:
     withholding_agent: bool = True
     arrears_rate: Decimal | None = None
     special_supplement: bool = False
+    nurse_overtime: bool | None = None
 
     def waived(self, regime: PreferentialTaxRegime) -> bool:
         """Return whether the worker renounced ``regime`` in writing.
@@ -100,6 +104,10 @@ def ineligibility(
             "sector_not_eligible",
         ),
         (facts.activity in regime.excluded_activities, "employer_activity_excluded"),
+        (
+            regime.regime_id == NURSE_OVERTIME and facts.nurse_overtime is False,
+            "nurse_overtime_not_eligible",
+        ),
         (
             signed is not None and not regime.signed_within_window(signed),
             "agreement_signed_outside_window",
@@ -148,6 +156,7 @@ def missing_facts(
             "signing",
         ),
         (regime.income_ceiling is not None and facts.prior_income is None, "income"),
+        (regime.regime_id == NURSE_OVERTIME and facts.nurse_overtime is None, "nurse"),
     )
     return tuple(_UNKNOWN_FACTS[name] for absent, name in missing if absent)
 
@@ -158,6 +167,7 @@ _UNKNOWN_FACTS: dict[str, tuple[str, str]] = {
     "activity": ("activity_unknown", "activity"),
     "signing": ("agreement_signing_date_unknown", "agreement_signed_on"),
     "income": ("prior_income_unknown", "employment_income"),
+    "nurse": ("private_nurse_overtime_unknown", "private_nurse_overtime"),
 }
 
 

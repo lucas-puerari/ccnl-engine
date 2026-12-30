@@ -37,6 +37,7 @@ from italian_payroll_engine.events import (
     ExtraordinaryLeaveEvent,
     NightShiftEvent,
     NoticeIndemnityEvent,
+    OvertimeEvent,
     PeriodId,
     SicknessEpisode,
     TerminationTFREvent,
@@ -1080,6 +1081,24 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
                 replace(CONCIA_D2, contribution_history=None), events=(_LARGE_BONUS,)
             ),
             "contribution_history",
+        ),
+    ),
+    "Employment.private_nurse_overtime": (
+        DefaultCase(
+            _january(
+                Employment(
+                    "sanita-privata-aiop-aris",
+                    "D",
+                    Permanent(),
+                    private_nurse_overtime=True,
+                ),
+                events=(OvertimeEvent(date(2026, 1, 15), Decimal(2)),),
+            ),
+            _january(
+                Employment("sanita-privata-aiop-aris", "D", Permanent()),
+                events=(OvertimeEvent(date(2026, 1, 15), Decimal(2)),),
+            ),
+            "private_nurse_overtime",
         ),
     ),
     "Employment.sector": (

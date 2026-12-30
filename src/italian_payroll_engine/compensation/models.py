@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import Self
+from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -182,6 +182,7 @@ class CCNLParameters(BaseModel):
     special_pension_fund: SpecialPensionFund | None = None
     occupational_fund: OccupationalFund | None = None
     renewals: tuple[RenewalAgreement, ...] = ()
+    nurse_overtime: Literal["ssn", "accredited_private"] | None = None
     health_funds: tuple[ContractualFund, ...] = ()
     una_tantum: tuple[UnaTantum, ...] = ()
     task_allowances: TaskAllowances | None = None

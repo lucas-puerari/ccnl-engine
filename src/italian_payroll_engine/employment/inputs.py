@@ -118,6 +118,9 @@ class Employment(EntrustedWork, WithheldSums):
         contribution_history: First enrolment in a mandatory pension scheme and
             contributory option, which decide the IVS massimale.  ``None``, not known: a
             run whose INPS base crosses it has a ``missing_fact`` blocker.
+        private_nurse_overtime: Whether this worker is a nurse employed by an
+            accredited private health or social-health facility. ``None`` leaves
+            overtime ordinarily taxed with a notice when the regime could apply.
         sector: Private or public sector, for the regimes restricted to one.  ``None``,
             not known: those regimes are ``unknown`` and the result provisional; not
             derived from the CCNL (a public employer may apply a private one).
@@ -193,6 +196,7 @@ class Employment(EntrustedWork, WithheldSums):
     roles: frozenset[str] | None = None
     contribution_history: ContributionHistory | None = None
     sector: EmploymentSector | None = None
+    private_nurse_overtime: bool | None = None
     pension_fund: PensionFundEnrolment | NoPensionFund | None = None
     tfr_fund: TfrFundBalance | None = None
     tfr_treasury_fund: bool | None = None

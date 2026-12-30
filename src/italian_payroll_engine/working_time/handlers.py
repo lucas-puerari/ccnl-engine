@@ -196,14 +196,19 @@ def _handle_standard(
     ]
     substitute_delta = _ZERO
 
-    cap_used = renewal_taxed = _ZERO
+    cap_used = renewal_taxed = nurse_gross = nurse_taxed = _ZERO
     regime = apply_preferential_regime(
         event, kind, treatment.substitute, ctx, gross, resolution.policy_id
     )
     if regime is not None:
         intents.extend(regime.intents)
         dirpef = regime.ordinary_amount
-        cap_used, renewal_taxed = regime.cap_used, regime.renewal_taxed
+        cap_used, renewal_taxed, nurse_gross, nurse_taxed = (
+            regime.cap_used,
+            regime.renewal_taxed,
+            regime.nurse_overtime_gross,
+            regime.nurse_overtime_taxed,
+        )
         decisions.append(regime.decision)
         if regime.issue is not None:
             issues.append(regime.issue)
@@ -225,6 +230,8 @@ def _handle_standard(
         substitute_delta=substitute_delta,
         regime_cap_used=cap_used,
         renewal_taxed=renewal_taxed,
+        nurse_overtime_gross=nurse_gross,
+        nurse_overtime_taxed=nurse_taxed,
         decisions=decisions,
         issues=[*issues, *special.issues, *notices],
         limitations=limitations,
