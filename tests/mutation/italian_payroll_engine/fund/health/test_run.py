@@ -64,7 +64,7 @@ def _est(result: PeriodResult) -> dict[str, Decimal]:
 
 
 def test_fondo_est_shares_are_not_repeated_in_an_adjustment() -> None:
-    """Regular: €13 employer, 10% × €13 = €1.30 solidarity, €2 worker.
+    """Regular: €13 employer, 10% x €13 = €1.30 solidarity, €2 worker.
 
     All three fixed amounts used to repeat on the empty adjustment. The next
     regular month still owes them; a thirteenth owes none.

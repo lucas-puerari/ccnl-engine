@@ -188,7 +188,11 @@ def _covers(ctx: RunContext, fund: ContractualFund) -> bool:
 
 
 def _monthly_share_posted(ctx: RunContext) -> bool:
-    """Whether an adjustment follows the closed regular run of its month."""
+    """Check the opening history for the run that posts the fixed share.
+
+    Returns:
+        True only for an adjustment after the regular run of its month.
+    """
     return (
         ctx.run_kind is RunKind.ADJUSTMENT
         and PayrollRunId(year=ctx.cp.year, month=ctx.cp.month, kind=RunKind.REGULAR)
