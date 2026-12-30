@@ -116,12 +116,20 @@ def test_the_sickness_pays_the_full_net_pay_for_180_days(slug: str) -> None:
 
 
 def test_the_gpg_apprenticeship_is_a_declared_residual() -> None:
-    """The HV17 annex of arts. 35-51 was not found: 100%, assumed."""
-    (track,) = load_ccnl(_GPG).apprenticeship
-    assert track.provenance is not None
-
-    assert track.provenance.status.value == "assumed"
-    assert [p.percentage for p in track.periods] == [Decimal("1.00")]
+    """The missing 2013 annex leaves the 2004 ladder an assumed reading."""
+    tracks = load_ccnl(_GPG).apprenticeship
+    assert len(tracks) == 4
+    assert all(
+        t.provenance is not None and t.provenance.status.value == "assumed"
+        for t in tracks
+    )
+    assert {level for t in tracks for level in t.destination_levels} == {
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+    }
 
 
 def _run(events: tuple[object, ...]) -> PeriodResult:

@@ -2329,7 +2329,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vigilanza-privata-assiv",
       "ruleset_version": "2026.2",
-      "source_hash": "10c39c2106f5a78dee19fadc5811485321a045711a7508367a1e1a3244160ca5",
+      "source_hash": "46866b6c7dcdc8327c8253e5bc523d1340ca42b066cc62654cec68e28882026d",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/vigilanza-privata-assiv.json.gz"

@@ -47,10 +47,29 @@ Uno scatto ogni 36 mesi, al massimo 6.
 
 La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-??? note "Per i livelli 6, 5, 4, 3, 2, 1: professionalizzante"
+??? note "Per i livelli 4, 3: professionalizzante 3 4"
     | Dal mese | Al mese | Paga |
     |---:|---:|---|
-    | 0 | fine | 100% del livello finale |
+    | 0 | 12 | 2 livelli sotto |
+    | 12 | 24 | un livello sotto |
+    | 24 | fine | come il livello finale |
+
+??? note "Per il livello 5: professionalizzante 5"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | un livello sotto |
+    | 12 | fine | come il livello finale |
+
+??? note "Per il livello 6: professionalizzante 6"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | come il livello finale |
+
+??? note "Per il livello 2: professionalizzante 2"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 17 | un livello sotto |
+    | 17 | fine | come il livello finale |
 
 ## Cosa prevede il contratto
 

@@ -142,7 +142,16 @@ def transitioned_level(
     if level.transition_by is not None and as_of >= level.transition_by:
         return ccnl.level_by_code(target)
     if isinstance(contract_type, Apprentice):
-        return _apprentice_level(ccnl, level, target, contract_type)
+        # A destination-level apprenticeship track supplies its own pay ladder;
+        # the ordinary entry-level promotion must not override that ladder.
+        return (
+            level
+            if any(
+                track.type == "under_classification"
+                for track in ccnl.apprenticeship_tracks_for(level.code)
+            )
+            else _apprentice_level(ccnl, level, target, contract_type)
+        )
     if (months := level.transition_service_months) is not None:
         return _service_level(ccnl, (level, target, months), as_of, hired_on, absent)
     wait = level.transition_after_months
