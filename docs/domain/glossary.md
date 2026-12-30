@@ -1,230 +1,187 @@
 # Glossario
 
-Qui trovi i termini della busta paga e i concetti usati dal motore. Consultalo quando leggi un input, un risultato o uno stato persistito.
+Cerca un termine della busta paga o dell’API. Per esempio, `PaymentId` distingue il mese lavorato dalla data del pagamento.
+
+```python
+from italian_payroll_engine.inputs import PaymentId
+
+payment = PaymentId.parse("2026-12-regular@2027-01-13")
+print(payment.run_id, payment.payment_date)
+```
+
+Risultato:
+
+```text
+2026-12-regular 2027-01-13
+```
 
 ## Termini della busta paga { #italian-payroll-terms }
 
-| Termine | Cosa indica | Nel motore |
-|---|---|---|
-| Paga base (minimo tabellare) | Minimo mensile del livello CCNL | Voce `base_salary_earning`, totale `base_salary` |
-| Superminimo | Retribuzione pattuita oltre il minimo | `Employment.individual_elements` |
-| Scatti di anzianità | Aumenti CCNL per anzianità di servizio | `Employment.seniority`, voce `seniority_earning` |
-| Quadri, impiegati, operai | Categorie che modificano aliquote INPS e alcune regole CCNL | `Employment.category` (`WorkerCategory`) |
-| Tredicesima, quattordicesima | Mensilità aggiuntive | Esecuzioni `PayrollRun.thirteenth`, `.fourteenth` |
-| Straordinari | Ore oltre l'orario, con maggiorazione CCNL | `OvertimeEvent` |
-| Ferie, permessi, ex festività | Ferie annuali, ore di permesso retribuito e ore per festività soppresse | `LeaveTakenEvent`, saldi nello stato |
-| Malattia | Indennità INPS e integrazione del datore | `SickLeaveEvent`, `SicknessEpisode` |
-| Maternità | Congedo e indennità INPS | `MaternityLeaveEvent` |
-| Infortunio | Indennità INAIL e integrazione CCNL | `WorkInjuryEvent`; per i premi INAIL ordinari serve `EmployerProfile.inail_rate` se il settore non dà l'aliquota |
-| Una tantum | Somma del rinnovo CCNL | `una_tantum` nei dati CCNL come arretrati dei mesi coperti; se manca nei dati, la passa chi chiama come evento |
-| Arretrati | Somme di periodi passati, a tassazione separata se di anni precedenti | `ArrearsEvent` |
-| Premio di risultato | Premio di accordo di secondo livello, con imposta sostitutiva | `BonusEvent` di tipo `productivity_bonus` |
-| TFR | Somma maturata ogni mese e liquidata alla fine del rapporto | Totale `tfr`, `TerminationTFREvent` |
-| Previdenza complementare | Fondo pensione, come Fon.Te. o Cometa | `Employment.pension_fund` (`PensionFundEnrolment`) |
-| Enti bilaterali, fondi sanitari | Fondi previsti dal CCNL; quelli sanitari esterni al CCNL non sono calcolati | `EmployerProfile.contractual_funds` |
-| Conguaglio | Ricalcolo di IRPEF e crediti a fine anno o rapporto | Ultima scadenza delle trattenute dell'anno |
-| Addizionali regionale e comunale | Imposte locali sull'IRPEF | `PeriodFacts.regione`, `comune_belfiore` |
-| Detrazioni (art. 12, 13 TUIR) | Per familiari a carico e lavoro dipendente | `PeriodFacts.family_composition`, regole annuali dell'art. 13 |
-| Trattamento integrativo | Credito fino a 1.200 € annui per redditi bassi | Credito `trattamento_integrativo` |
-| Convivente | Lavoratore domestico che vive presso il datore | CCNL `lavoro-domestico-convivente` |
-| CNEL, ARAN | Archivio nazionale dei CCNL e agenzia che firma quelli pubblici | `ContractSummary.cnel_code` |
-| UniEmens, F24, CU | Denuncia INPS mensile, modello di versamento, certificazione annuale | Non prodotti; `remittance_summary()` dà gli importi F24 per codice tributo |
+- **Paga base (minimo tabellare):** minimo mensile del livello CCNL (Voce `base_salary_earning`, totale `base_salary`).
+- **Superminimo:** retribuzione pattuita oltre il minimo (`Employment.individual_elements`).
+- **Scatti di anzianità:** aumenti CCNL per anzianità di servizio (`Employment.seniority`, voce `seniority_earning`).
+- **Quadri, impiegati, operai:** categorie che modificano contributi e paga (`Employment.category` (`WorkerCategory`)).
+- **Tredicesima, quattordicesima:** mensilità aggiuntive (Esecuzioni `PayrollRun.thirteenth`, `.fourteenth`).
+- **Straordinari:** ore oltre l'orario, con maggiorazione CCNL (`OvertimeEvent`).
+- **Ferie, permessi, ex festività:** ferie annuali, ore di permesso retribuito e ore per festività soppresse (`LeaveTakenEvent`, saldi nello stato).
+- **Malattia:** indennità INPS e integrazione del datore (`SickLeaveEvent`, `SicknessEpisode`).
+- **Maternità:** congedo e indennità INPS (`MaternityLeaveEvent`).
+- **Infortunio:** indennità INAIL e integrazione CCNL (`WorkInjuryEvent`).
+- **Una tantum:** somma del rinnovo CCNL (`una_tantum` nei dati CCNL oppure evento se manca nei dati).
+- **Arretrati:** somme di periodi passati, a tassazione separata se di anni precedenti (`ArrearsEvent`).
+- **Premio di risultato:** premio di accordo di secondo livello, con possibile imposta sostitutiva (`BonusEvent` di tipo `productivity_bonus`).
+- **TFR:** somma maturata ogni mese e liquidata alla fine del rapporto (Totale `tfr`, `TerminationTFREvent`).
+- **Previdenza complementare:** fondo pensione (`Employment.pension_fund` (`PensionFundEnrolment`)).
+- **Enti bilaterali, fondi sanitari:** fondi previsti dal CCNL; quelli sanitari esterni al CCNL non sono calcolati (`EmployerProfile.contractual_funds`).
+- **Conguaglio:** ricalcolo di IRPEF e crediti a fine anno o rapporto (Ultima scadenza delle ritenute).
+- **Addizionali regionale e comunale:** imposte locali sull'IRPEF (`PeriodFacts.regione`, `comune_belfiore`).
+- **Detrazioni (art. 12, 13 TUIR):** per familiari a carico e lavoro dipendente (`PeriodFacts.family_composition`, regole annue).
+- **Trattamento integrativo:** credito fino a 1.200 € annui per redditi bassi (Credito `trattamento_integrativo`).
+- **Convivente:** lavoratore domestico che vive presso il datore (CCNL `lavoro-domestico-convivente`).
+- **CNEL, ARAN:** archivio nazionale dei CCNL e agenzia che firma quelli pubblici (`ContractSummary.cnel_code`).
+- **UniEmens, F24, CU:** denuncia INPS, modello di versamento e certificazione annuale (Non prodotti; `remittance_summary()` dà gli importi F24 per codice tributo).
 
 ## Termini del motore { #engine-terms }
 
 ### Lordo { #gross-lordo }
 
-Somma delle voci monetarie del periodo prima delle trattenute: minimo, scatti, indennità, straordinari, maggiorazioni notturne e festive, premi e arretrati da rinnovo. Esclude benefici non monetari e costi solo del datore. `period_gross = CASH_EARNINGS ledger total`.
+Paga monetaria prima delle trattenute (`period_gross`), uguale al totale `CASH_EARNINGS`. Esclude benefici non monetari e costi a carico del solo datore.
 
 ### Retribuzione monetaria { #cash-netto-monetario-in-entrata }
 
-Per le voci pagate al lavoratore coincide con il lordo. Fringe benefit e welfare non entrano mai nelle voci monetarie, anche se imponibili.
+Somma delle voci in denaro, prima delle trattenute. Fringe benefit e welfare restano fuori anche se imponibili.
 
 ### Imponibile fiscale { #taxable-imponibile-fiscale }
 
-Base di IRPEF e addizionali. La proiezione annua somma imponibile già maturato, esecuzione corrente e lordo ricorrente delle scadenze future, meno i contributi INPS del lavoratore relativi a quelle scadenze. Nell'ultima scadenza usa l'imponibile definitivo. La proiezione misura le detrazioni annue; prima del conguaglio trattieni l'IRPEF sull'imponibile del singolo periodo, secondo il [piano delle ritenute](#withholding-schedule-piano-delle-ritenute). I benefici non monetari possono diventare imponibili oltre la [soglia fringe benefit](#fringe-benefit-decision-decisione-sul-fringe-benefit).
+Base su cui calcoli [IRPEF e addizionali](../engine/fiscal.md). La proiezione annua serve a calcolare le detrazioni; il conguaglio usa il dato definitivo.
 
 ### Trattenuta { #withheld-ritenuta }
 
-IRPEF effettivamente tolta dal netto del periodo, incassata dal datore. Non è il debito annuo. `withheld = ORDINARY_TAX ledger total for the period`.
+Imposta effettivamente tolta dalla paga del periodo. Non coincide con il debito annuo.
 
 ### Debito fiscale annuo stimato { #liability-debito-fiscale-annuo-stimato }
 
-IRPEF stimata: `irpef_gross_annual − work_income_deduction − family_deductions − credits`. Può differire dall'imposta definitiva a fine anno o alla cessazione.
+IRPEF annua stimata al netto di detrazioni e crediti. Può cambiare al conguaglio.
 
 ### Maturazione { #accrual-maturazione-competenza }
 
-Registra un diritto o un debito nel periodo di competenza, anche se pagato dopo. TFR, mensilità aggiuntive e ferie maturano a ogni periodo. Usa `TFR_ACCRUAL ledger account`; `ExtraMonthAccrual` segue i ratei. Leggi [Stato del cedolino](../engine/payroll-state.md) per riporto e pagamento.
+Un diritto o debito nasce nel periodo di competenza, anche se il pagamento arriva dopo. Vedi [Stato del cedolino](../engine/payroll-state.md).
 
 ### Liquidazione { #settlement-liquidazione-pagamento-conguaglio }
 
-Pagamento che estingue un debito maturato: TFR alla cessazione, mensilità aggiuntive nel mese previsto dal CCNL, di solito novembre o dicembre. Il conguaglio IRPEF chiude a fine anno o rapporto la differenza tra debito e trattenuto progressivo. Usa `TFR_SETTLEMENT ledger account`.
+Pagamento di un debito maturato, per esempio TFR alla cessazione (`TFR_SETTLEMENT`). Il conguaglio chiude la differenza tra imposta dovuta e già trattenuta.
 
 ### Mensilità equivalenti { #extra-month-entitlement-mensilità-equivalenti }
 
-Retribuzione annua equivalente a 12 mesi ordinari più mensilità aggiuntive anche frazionarie: 13.5 significa tredicesima intera e metà quattordicesima. Non conta i cedolini. Leggi `parameters.additional_months` nel CCNL: `ExtraMonthEntitlement`, `WorkCalendar.entitlement`.
+Retribuzione annua espressa in mesi interi: `13.5` significa 12 mesi, tredicesima e metà quattordicesima. Non conta i cedolini.
 
 ### Numero di cedolini { #payroll-run-count-numero-di-cedolini }
 
-12 esecuzioni ordinarie più una per ogni mensilità aggiuntiva, anche parziale. Con 13.5 mensilità equivalenti ottieni 14 esecuzioni: `PayrollRunCount`, `PayrollSchedule.run_count`.
+In un anno intero, 12 cedolini ordinari più uno per ciascuna mensilità aggiuntiva, anche parziale (`PayrollRunCount`).
 
 ### Piano delle ritenute { #withholding-schedule-piano-delle-ritenute }
 
-Una scadenza IRPEF per ogni pagamento nell'anno fiscale, indipendentemente dalla competenza (art. 51 c. 1 TUIR). Prima dell'ultima, trattieni sul periodo pagato (art. 23 c. 2 DPR 600/1973) con detrazioni calcolate sulla proiezione annua. Il pagamento che chiude tutte le scadenze, identificato dai pagamenti già chiusi, fa il conguaglio sull'imponibile definitivo (art. 23 c. 3). Addizionali e somma esente si dividono per scadenza; il conguaglio determina la somma esente dovuta e recupera l'eccedenza (L. 207/2024 art. 1 c. 7). Non ricavare le scadenze dalle mensilità equivalenti. `WithholdingSchedule`, `WithholdingSlot`, `WithholdingPosition`, `TaxCashState.conguaglio`.
+`WithholdingSchedule` conta le scadenze dei pagamenti nell’anno fiscale, non le mensilità equivalenti. Prima dell’ultima scadenza, si trattiene sul periodo; l’ultima fa il [conguaglio](../engine/fiscal.md).
 
 ### Anno di competenza e anno fiscale { #competence-year-and-tax-year-anno-di-competenza-e-periodo-dimposta }
 
-Il primo genera esecuzioni ordinarie e aggiuntive; il secondo raccoglie i pagamenti. Dicembre pagato entro il 12 gennaio appartiene all'anno fiscale di competenza (cassa allargata), se pagato dopo appartiene al successivo. I contributi INPS seguono la competenza (INPS circ. 237/2016). `CompetenceYearPlan`, `TaxYearPlan`, `PaymentId`, `InpsBaseYtd`.
+La competenza indica quando il lavoro è svolto; l’anno fiscale indica quando è pagato. Dicembre pagato entro il 12 gennaio conta ancora nell’anno fiscale di competenza; l’INPS segue sempre la competenza.
 
 ### Deroga al calendario { #calendar-override-deroga-al-calendario }
 
-Sostituisce il calendario CCNL con motivo e nota. `PAYMENT_MONTH` sposta il pagamento della mensilità aggiuntiva e la fine della sua finestra di maturazione di 12 mesi, senza cambiare il diritto. `MORE_FAVOURABLE_TREATMENT` registra un accordo migliorativo (art. 2077 c.c.). Nessun motivo permette di sopprimere o ridurre una mensilità prevista. `CalendarOverride`, `CalendarOverrideReason`, `CompetenceYearResult.calendar`.
+`CalendarOverride` sposta il mese di pagamento e la finestra della mensilità aggiuntiva, oppure registra un accordo migliorativo. Non può ridurre o sopprimere una mensilità.
 
 ### Stato del calcolo { #calculation-status-stato-del-calcolo }
 
-Gradi dal meno al più grave: `final`, `provisional`, `incomplete`, `rejected`. Per l'esecuzione vale il peggiore fra anomalie e decisioni, oppure `final` se assenti. Per l'anno vale il peggiore delle esecuzioni. Un dato normativo ignoto impedisce `final`. È l'asse di calcolo dell'affidabilità: `CalculationStatus`, `ResultAssurance.calculation`.
+`CalculationStatus` va da `final` a `provisional`, `incomplete` e `rejected`. Vale il peggiore fra problemi e decisioni, o fra esecuzioni per l’anno.
 
 ### Affidabilità del risultato { #result-assurance-affidabilità-del-risultato }
 
-Dice se puoi pagare gli importi. Combina calcolo, copertura, prove e insiemi di regole letti. Elenca i blocchi: anomalie, decisioni non definitive, dati mancanti, funzioni non calcolate, regole `assumed` o `missing` nel bundle, regole fornite da chi chiama e limiti aperti del modello con impatto monetario. Pagabile solo senza blocchi. `ResultAssurance`, `ResultBlocker`, `BlockerCode`, `PeriodResult.is_payable`, `CompetenceYearResult.is_payable`.
+`ResultAssurance` descrive calcolo, copertura, prove, regole e pagabilità. Controlla [i blocchi del risultato](../trust/reading-a-result.md) prima di pagare.
 
 ### Anomalia di calcolo { #calculation-issue-anomalia-di-calcolo }
 
-Condizione che peggiora lo stato: ha un `code` stabile in minuscolo con trattini bassi, per esempio `regional_surtax_unknown`, un messaggio, lo stato conseguente e, se presente, la fonte normativa. `CalculationIssue`, `PeriodResult.issues`.
+`CalculationIssue` spiega che cosa peggiora lo stato del calcolo. Leggi `code` per riconoscere il problema in un programma.
 
 ### Decisione di calcolo { #calculation-decision-decisione-di-calcolo }
 
-Registra per una funzione stato, `reason_code` stabile, input normalizzati, regola e versione, fonte normativa e importo (`None` se ignoto). Anche se nulla è dovuto prende una decisione, per esempio 0 con `income_above_upper_threshold`. Dalle decisioni nasce la traccia delle funzioni. `CalculationDecision`, `PeriodResult.decisions`, `CompetenceYearResult.decisions`.
+`CalculationDecision` registra motivo, fatti, regola, versione, fonte, stato e importo (`None` se ignoto). Registra anche uno zero se nulla è dovuto.
 
 ### Traccia delle funzioni { #capability-trace-traccia-di-esecuzione }
 
-Descrive cosa ha davvero eseguito ogni funzione del registro, non cosa chiede l'input: calcolata, parziale, irrisolta, saltata o non applicabile. Una decisione `final` la rende calcolata, `provisional` parziale, `incomplete` o `rejected` irrisolta. Una funzione legata a eventi è calcolata solo se il gestore ha registrato un importo non nullo o una decisione. Il rapporto segnala funzioni applicabili con traccia insufficiente: non supportate, irrisolte, con risultato parziale o implementazione parziale eseguita. `DecisionTrace`, `TraceState`, `CapabilityReport`, `CapabilityGapKind`.
+`DecisionTrace` registra che cosa il motore ha eseguito davvero. `CapabilityReport` segnala le funzioni applicabili con risultato mancante o parziale.
 
 ### Decisione sulla categoria { #worker-category-decision-decisione-sulla-categoria }
 
-Registra la categoria usata per paga e contributi: `declared` nel rapporto oppure `fixed_by_level` se il livello ammette una sola categoria. Nessuna decisione se non si applica alcuna categoria. `CalculationDecision`, `WorkerCategory`.
+Indica se il motore usa `Employment.category` (`declared`) o l’unica categoria ammessa dal livello (`fixed_by_level`).
 
 ### Decisione sui crediti fiscali { #tax-credit-decision-decisione-sulle-detrazioni }
 
-Per `ulteriore_detrazione_lavoro` o `trattamento_integrativo` registra diritto annuo e ramo della regola, per esempio `full_amount`, `tapered_amount`, `deductions_not_above_irpef`. Vale per ogni esecuzione in un anno fiscale in cui il credito è previsto. `CalculationDecision`, `CreditOutcome`.
+Indica il diritto annuo e la regola scelta, per esempio per il trattamento integrativo. Vedi [Detrazioni e crediti](../engine/tax-credits.md).
 
 ### Reddito complessivo { #reddito-complessivo-current-year-income }
 
-Per le detrazioni familiari dell'art. 12 TUIR somma reddito di lavoro proiettato e `CurrentYearTaxFacts.external_income`: altri datori e altri redditi, esclusa l'abitazione principale (c. 4-bis). Senza `CurrentYearTaxFacts` dell'anno fiscale è ignoto, non zero; se un familiare dà diritto alla detrazione, `family_deductions` decide `required_fact_missing`. Leggi [Detrazioni familiari](../engine/fiscal-adjustments.md#family-deductions-art-12-tuir).
+Per le detrazioni familiari somma il reddito proiettato e `CurrentYearTaxFacts.external_income`, senza l’abitazione principale. Senza fatti dichiarati il reddito è ignoto, non zero.
 
 ### Decisione sulle addizionali { #surtax-decision-decisione-sulle-addizionali }
 
-La `CalculationDecision` per `addizionale_regionale` o `addizionale_comunale` distingue:
-
-| Esito | Stato e importo |
-|---|---|
-| `determined_at_conguaglio` | Prima del conguaglio, `final`, 0 |
-| `no_irpef_due`, `below_exemption_threshold` | Non dovuta, `final`, 0 |
-| `table_applied`, `prior_year_rates_in_force` | Tabella applicata, `final` |
-| `prior_year_rates_applied`, `dependent_provisions_not_applied`, `specific_exemptions_not_applied` | Tabella applicata, `provisional` |
-| `table_unknown` | Codice valido senza riga, `incomplete`, `None`; anomalia `regional_surtax_unknown` o `municipal_surtax_unknown` |
-| `residence_unknown` | `regione` o `comune_belfiore` non indicato durante una trattenuta: `incomplete`, `None`, `inputs["fact"]` nomina il dato; non è «non applicabile» |
-
-La Regione usa ISO 3166-2:IT (`IT-45`); le province autonome usano `IT-BZ` e `IT-TN`. Un codice malformato è input invalido, non tabella ignota. `CalculationDecision`, `REGION_CODES`, `PeriodFacts.regione`, `PeriodFacts.comune_belfiore`.
+Indica se la tabella locale si applica, se l’importo si decide al conguaglio o se manca un dato. Vedi [Decisioni sulle addizionali](../engine/surtax-decisions.md).
 
 ### Decisione sul fringe benefit { #fringe-benefit-decision-decisione-sul-fringe-benefit }
 
-La `CalculationDecision` (`fringe_benefit`) riguarda un `FringeEvent`. Negli anni fiscali 2025-2027 la soglia annua è 1.000 €, oppure 2.000 € se un figlio in `PeriodFacts.family_composition` rispetta il limite di reddito personale dell'art. 12 c. 2 TUIR (L. 207/2024 art. 1 cc. 390-391, deroga all'art. 51 c. 3 TUIR). Se il totale annuo supera la soglia, tutto l'importo, non solo l'eccedenza, diventa imponibile IRPEF e INPS (AdE circ. 4/E del 16 maggio 2025, par. 2.7).
-
-| Motivo | Effetto |
-|---|---|
-| `within_threshold` | Importo imponibile 0 |
-| `above_threshold` | Beneficio imponibile |
-| `above_threshold_retroactive` | Il superamento rende imponibili anche le somme prima esenti dell'anno |
-
-Gli input sono `threshold_annual`, `dependent_children` (`true`, `false`, `unknown`), `ytd_before`, `ytd_total`, `taxed_before`, `retroactive_amount`. L'importo deciso è l'imponibile del beneficio. `FringeBenefitItem` riporta `threshold_annual`, `ytd_total` e `taxable_amount`. `CalculationDecision`, `FringeEvent`, `FringeBenefitItem`, `FringeYtd`.
+Indica se il beneficio supera la soglia annuale, rendendo imponibile tutto il totale e non solo l’eccedenza. Vedi [Fringe benefit](../engine/work-rules-taxed-events.md#fringe-benefits).
 
 ### Regime di imposta sostitutiva { #preferential-tax-regime-regime-di-imposta-sostitutiva }
 
-Un'aliquota fissa sostituisce IRPEF e addizionali sulle voci ammesse negli anni previsti, entro un eventuale tetto annuo. I requisiti possono riguardare reddito da lavoro dell'anno precedente entro la soglia, settore, attività del datore, data di firma dell'accordo e assenza di rinuncia scritta. Parametri e fonte normativa sono nel bundle fiscale; dichiara i dati del lavoratore nell'input. `PreferentialTaxRegime`, `PriorYearTaxFacts`, `EmploymentSector`, `EmployerActivity`.
+Un’aliquota fissa sostituisce IRPEF e addizionali su alcune voci, per certi anni e a certe condizioni. Vedi [Regimi sostitutivi](../engine/substitute-tax-regimes.md).
 
 ### Plafond annuo del regime agevolato { #regime-cap-account-plafond-annuo-del-regime-agevolato }
 
-Registra quanto del tetto annuo è già stato tassato con aliquota sostitutiva. Per maggiorazioni notturne, festive e per turni (L. 199/2025 art. 1 cc. 10-11, tetto 1.500 €) resta nello stato fiscale fra le esecuzioni dell'anno. Solo la parte residua ha imposta sostitutiva; l'eccedenza è reddito ordinario. Riparte nel nuovo anno fiscale. `RegimeCapAccount`, `PeriodState.cash.work_time_regime`.
+`RegimeCapAccount` registra quanta parte del tetto agevolato hai usato. L’eccedenza segue il regime ordinario e il conto riparte nel nuovo anno fiscale.
 
 ### Progressivi di cassa dell'anno fiscale { #tax-cash-state-progressivi-di-cassa-dellanno-fiscale }
 
-Conservano pagamenti, contatore e scadenze delle trattenute, progressivi di retribuzione, fringe, imposta trattenuta, trattamento integrativo, somma esente e tetto dei regimi, più obblighi riportati. Contano tutti i pagamenti nell'anno, senza massimo e indipendentemente dalla competenza (art. 51 c. 1 TUIR). I totali non sono negativi. Pagamenti e conti ripartono da zero nel nuovo anno. `TaxCashState`, `PeriodState.cash`.
+`PeriodState.cash` conserva pagamenti, scadenze e totali riferiti all’anno fiscale. A inizio anno i progressivi tornano a zero, ma gli obblighi restano.
 
 ### Stato delle competenze { #accrual-state-competenze-maturate-del-rapporto }
 
-Conserva i mesi e le mensilità aggiuntive di competenza già chiusi nel rapporto, anche se pagati in un altro anno fiscale. Ogni esecuzione si chiude una volta: al massimo 12 mesi ordinari per anno di competenza. Lo stato passa invariato al nuovo anno. `EmploymentAccrualState`, `PeriodState.accrual`.
+`PeriodState.accrual` conserva i mesi e le mensilità aggiuntive già chiusi per il rapporto. Passa invariato al nuovo anno.
 
 ### Identificativo del cedolino { #payroll-run-id-identificativo-del-cedolino }
 
-Anno, mese e tipo: `"2026-12-thirteenth"`. Nell'anno di competenza ogni esecuzione chiude una volta, in ordine di pagamento. Le esecuzioni di rettifica e quelle di anni di competenza diversi non seguono tale ordine. `PayrollRunId`, `PayrollRun.identifier`, `EmploymentAccrualState.competence_runs`.
+`PayrollRunId` indica anno, mese e tipo, per esempio `2026-12-thirteenth`. Un’esecuzione di competenza si chiude una volta.
 
 ### Identificativo del pagamento { #payment-id-identificativo-del-pagamento }
 
-Esecuzione e data di pagamento: `"2026-12-regular@2027-01-13"`. La data sceglie l'anno fiscale; ogni pagamento chiude una volta, senza duplicare i tentativi ripetuti. `PaymentId`, `TaxCashState.payments`.
+`PaymentId` associa l’esecuzione alla data di pagamento, che serve a individuare l’anno fiscale. Ogni pagamento si chiude una volta.
 
 ### Conto del credito d'imposta { #credit-account-conto-del-credito-dimposta }
 
-Registra un credito pagato nel cedolino anche in eccesso: riconosciuto, recuperato, diritto aggiornato, motivo dell'ultima decisione e residuo da recuperare. Serve per trattamento integrativo e somma esente; il piano di recupero è negli obblighi del rapporto. Non serve per il tetto di un regime, che limita l'uso e non si recupera. `CreditAccount`, `TrattamentoAccount`, `SommaEsenteAccount`.
+`CreditAccount` conserva credito riconosciuto, recuperato, diritto aggiornato, motivo e residuo. Il piano di recupero è tra gli obblighi, non nel tetto di un regime.
 
 ### Obblighi del rapporto { #employment-obligations-obbligazioni-del-rapporto }
 
-Debiti e crediti che passano da un'esecuzione all'altra oltre l'anno fiscale di origine. Comprendono rate di recupero del trattamento integrativo (D.L. 3/2020 art. 1 c. 3) e della somma esente (L. 207/2024 art. 1 c. 7), legate al credito e all'anno del conguaglio. Comprendono addizionale regionale e saldo comunale dell'anno, più acconto comunale successivo, determinati al conguaglio e trattenuti a rate l'anno dopo (D.Lgs. 446/1997 art. 50 c. 4; D.Lgs. 360/1998 art. 1 c. 5). Le rate pagate dopo non entrano nel conto del credito del nuovo anno. `EmploymentObligations`, `RecoveryObligation`, `SurtaxObligation`, `TaxCashState.obligations`.
+`EmploymentObligations` conserva debiti, come recuperi e rate delle addizionali, anche oltre l’anno di origine. Le rate riportate non cambiano il conto credito del nuovo anno.
 
 ### Chiusura dell'anno fiscale { #year-close-chiusura-dellanno-fiscale }
 
-Dopo l'ultima esecuzione dell'anno N, apre N+1 con progressivi di cassa nuovi e obblighi e competenze riportati. Rifiuta la chiusura se resta aperta una scadenza di trattenuta di N. `close_tax_year`, `PayrollEngine.close_tax_year`.
+`PayrollEngine.close_tax_year` apre l’anno dopo, conservando competenze e obblighi. Rifiuta uno stato senza conguaglio completo.
 
 ### Progressivi di subentro { #opening-balances-progressivi-di-subentro }
 
-Totali dell'anno e recuperi in corso forniti dal precedente gestore paghe; il motore li valida e li trasforma nello stato della prima esecuzione. `OpeningBalances`.
+`OpeningBalances` dichiara totali e recuperi del precedente gestore. Il motore li valida e li trasforma nello stato iniziale.
 
 ### Spettanza del regime agevolato { #regime-eligibility-spettanza-del-regime-agevolato }
 
-Per ogni voce: `eligible` applica l'aliquota sostitutiva fino al tetto e quella ordinaria sull'eccesso; `ineligible` applica quella ordinaria; `unknown` per dato richiesto mancante applica quella ordinaria e segnala un'anomalia provvisoria. Una esclusione certa prevale sul dato mancante. La decisione ha un `reason_code` stabile, come `prior_income_above_ceiling`. `RegimeEligibility`, `assess_regime`.
-
----
+`eligible` applica l’imposta sostitutiva entro il tetto, `ineligible` quella ordinaria. Un dato mancante dà `unknown` e tassazione ordinaria provvisoria, a meno che l’esclusione sia certa.
 
 ## Invarianti di riconciliazione { #reconciliation-invariants }
 
-Dopo ogni periodo `reconcile()` in `src/italian_payroll_engine/reconciliation/validators.py` verifica le condizioni seguenti. Se una fallisce, `calculate_period` solleva `DataIntegrityError` con ogni violazione come `[code] message`; il codice è l'`invariant_id` stabile. Prima del calcolo input che non possono produrre cedolino causano `InvalidInputError` (tipo errato, esecuzione ordinaria fuori rapporto, assenze oltre la paga) o `OutOfScopeError` (assenze che lasciano meno paga delle trattenute dovute).
-
-| Codice | Cosa controlla |
-|---|---|
-| `pay_item_posted` | Ogni voce retributiva ha almeno una registrazione contabile. |
-| `earning_contribution_exclusive` | Nessuna voce registra insieme `CASH_EARNINGS` e `EMPLOYEE_CONTRIBUTIONS`. |
-| `net_identity` | `CASH_EARNINGS + CREDITS + TAX_REFUNDS + SURTAX_REFUNDS + CREDIT_RECOVERY_SHORTFALL + TFR_SETTLEMENT - CREDIT_RECOVERIES - EMPLOYEE_CONTRIBUTIONS - BILATERAL_FUND_EMPLOYEE - PENSION_FUND_EMPLOYEE - EMPLOYEE_DEDUCTIONS - SUBSTITUTE_TAX - ORDINARY_TAX - SURTAX - SEPARATE_TAX - PERSONAL_WITHHOLDINGS = period_net` |
-| `employer_cost_identity` | `CASH_EARNINGS - EMPLOYEE_DEDUCTIONS + NON_CASH_BENEFITS + EMPLOYER_CONTRIBUTIONS + BILATERAL_FUND_EMPLOYER + TFR_ACCRUAL + PENSION_FUND_EMPLOYER + PENSION_FUND_TFR + TFR_TREASURY_FUND = period_employer_cost` |
-| `gross_identity` | `CASH_EARNINGS = period_gross` |
-| `ledger_entry_unique` | Gli identificativi delle registrazioni sono unici nell'esecuzione. |
-| `irpef_withheld_continuity` | IRPEF trattenuta progressiva finale = iniziale + `ORDINARY_TAX` meno `TAX_REFUNDS`. |
-| `gross_non_negative` | `period_gross >= 0` |
-| `employee_deduction_non_negative` | Ogni `EMPLOYEE_DEDUCTIONS` e `PERSONAL_WITHHOLDINGS` è `>= 0`. |
-| `substitute_tax_non_negative`, `ordinary_tax_non_negative` | Ogni `SUBSTITUTE_TAX` e `ORDINARY_TAX` è `>= 0`; rimborsi in `TAX_REFUNDS`. |
-| `employee_contribution_non_negative`, `employer_contribution_non_negative` | Ogni `EMPLOYEE_CONTRIBUTIONS` e `EMPLOYER_CONTRIBUTIONS` è `>= 0`; le rettifiche sono movimenti distinti. |
-| `credit_non_negative` | Ogni `CREDITS`, `CREDIT_RECOVERIES`, `CREDIT_RECOVERY_SHORTFALL`, `TAX_REFUNDS`, `SURTAX_REFUNDS` è `>= 0`; il credito restituito diventa recupero. |
-| `net_pay_non_negative` | `period_net >= 0` |
-| `run_counters_advance` | Esecuzione e pagamento entrano una volta nei rispettivi progressivi; il contatore delle trattenute cresce di uno se si usa una scadenza. |
-| `ytd_continuity` | Saldo finale = iniziale + importo dell'esecuzione per lordo (`CASH_EARNINGS`), INPS del lavoratore (`EMPLOYEE_CONTRIBUTIONS`), addizionali (`SURTAX` meno `SURTAX_REFUNDS`) e crediti netti di trattamento integrativo e somma esente (`CREDITS` meno `CREDIT_RECOVERIES`). |
-| `credit_recovery_bounds` | Ogni conto recupera tra zero e quanto riconosciuto. |
-| `carried_recovery_advance` | Il recupero riportato da un altro anno registra la rata successiva e avanza di un passo, oppure registra tutto il residuo all'ultima esecuzione del rapporto. |
-| `substitute_tax_plafond` | Il tetto per le maggiorazioni avanza con gli importi ammessi, resta entro il massimo annuo e concorda con `cap_available` delle decisioni; il progressivo PdR avanza con `bonus_pdr` e resta entro il limite PdR. |
-| `substitute_tax_eligibility` | `SUBSTITUTE_TAX` registrata coincide con l'imposta delle decisioni su regime e PdR; se la decisione non è `eligible`, nessuna imposta sostitutiva. |
-| `amount_has_decision` | Ogni registrazione non nulla ha una decisione di una funzione abilitata a registrarla. |
-| `decision_provenance` | Ogni decisione definitiva cita regola e versione. |
-| `run_within_employment` | Il mese dell'esecuzione ordinaria comprende almeno un giorno di rapporto. |
-| `extra_month_accrual_limit` | I ratei pagati per mensilità aggiuntiva e finestra non superano 12 mesi. |
-| `contribution_ceiling` | Se vale il massimale IVS, imponibile IVS dell'esecuzione entro `max(0, massimale - opening INPS base YTD)`. |
-| `irpef_annual_reconciliation` | All'ultima scadenza, IRPEF trattenuta progressiva = IRPEF annua lorda meno detrazioni, almeno zero, entro un centesimo; imponibile del calcolo = progressivo finale entro due centesimi di arrotondamento. |
-| `remittance_code_consistent` | Ogni registrazione `ORDINARY_TAX`, `SEPARATE_TAX`, `CREDITS` ha un codice tributo ammesso per il suo conto. |
-
-Non si verificano l'imponibile INPS e l'imponibile fiscale progressivi (richiederebbero di ricalcolare l'esecuzione), il passaggio all'imponibile IRPEF della parte ordinaria di una voce a imposta sostitutiva e i ratei aggiuntivi pagati in esecuzioni precedenti (non sono nello stato; `run_within_employment` intercetta l'esecuzione dopo la cessazione).
-
----
+Sono i controlli contabili di `reconcile()` in `src/italian_payroll_engine/reconciliation/validators.py`: una violazione produce `DataIntegrityError` con un codice stabile. Gli input inadatti producono `InvalidInputError` o `OutOfScopeError`; vedi [Errori](../api/errors.md).
 
 ## Nomi delle directory { #directory-names }
 
-Sotto `src/italian_payroll_engine`, `tests`, `scripts` e `demo` usa per le directory solo i nomi elencati. I file prendono il nome dal ruolo tecnico (`docs/engine/architecture.md`). Aggiungi qui un nome prima di usarlo per una directory.
+Sotto `src/italian_payroll_engine`, `tests`, `scripts` e `demo` usa per le directory solo i nomi elencati. Prima di usare un nome nuovo, aggiungilo qui; per i file usa il ruolo tecnico (vedi [Architettura](../engine/architecture.md)).
 
 **Concetti**, radici di `src/italian_payroll_engine`: `absence`, `agreement`, `amount`, `apprenticeship`, `assurance`, `balance`, `bundle`, `calendar`, `capability`, `catalog`, `codec`, `collection`, `comparison`, `compensation`, `contribution`, `decision`, `default`, `employer`, `employment`, `end_of_service`, `event`, `extra_month`, `family`, `fund`, `interchange`, `irpef`, `knowledge`, `leave`, `ledger`, `limitation`, `pay_item`, `pension_fund`, `period`, `provenance`, `reconciliation`, `regime`, `run`, `sector`, `seniority`, `severance`, `sickness`, `surtax`, `tax_credit`, `termination`, `variable_pay`, `withholding`, `working_time`, `year`.
 
@@ -234,11 +191,6 @@ Sotto `src/italian_payroll_engine`, `tests`, `scripts` e `demo` usa per le direc
 
 **Operazioni** in `scripts`: `architecture`, `baseline`, `capability_matrix`, `contract_example`, `contract_page`, `coverage_matrix`, `distribution`, `documentation`, `dossier`, `evidence`, `fiscal`, `label`, `manifest`, `mutation`, `provenance`, `quality`, `readiness`, `reference_case`, `replay`, `review_plan`, `smoke`, `staleness`, `statutory`, `test_tree`, `trust_count`, `validation_matrix`, `validation_packet`.
 
----
-
 ## Errori da evitare { #anti-patterns }
 
-- Non includere fringe benefit e welfare nel lordo monetario: sono `NON_CASH` o `EXEMPT`, mai `CASH_EARNINGS`.
-- Non confondere trattenuta del periodo e debito annuo: cambiano con i progressivi e il conguaglio.
-- Non dividere il totale annuo per 12: calcola ogni periodo autonomamente.
-- Non usare `max(0, liability − withheld)` per bloccare i rimborsi: il conguaglio può essere negativo e dare un credito al lavoratore.
+Non sommare i benefici in natura al lordo monetario e non calcolare un mese dividendo l’anno per 12. Non confondere trattenute e debito annuo: un conguaglio negativo può dare un rimborso.

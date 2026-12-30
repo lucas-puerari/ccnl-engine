@@ -425,6 +425,17 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     Fraction of a month of the extra-month ratei: Art. 35 of the CCNL of 18 June 2024 makes the 13th and 14th 'frazionabili in dodicesimi' for a year begun or ended in its course, without saying when a fraction of a month counts; so did art. 34 of 2021 and art. 31 of 2017 (footnote 9 concerns resident workers). The recorded reading (more than 15 days, not 15) counts a fraction as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule).
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/impiegati-tecnici-agricoli.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/impiegati-tecnici-agricoli.json): testo esaminato, clausole ed esclusioni.
+
+### Confronti { #confronti }
+
+- Pacchetti (scenari, importi, esiti e limiti): [annual_conguaglio](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/impiegati-tecnici-agricoli_annual_conguaglio.json), [employer_cost](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/impiegati-tecnici-agricoli_employer_cost.json), [extra_month](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/impiegati-tecnici-agricoli_extra_month.json), [ordinary_month](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/impiegati-tecnici-agricoli_ordinary_month.json), [ordinary_month_own_table](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/impiegati-tecnici-agricoli_ordinary_month_own_table.json), [partial_month](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/impiegati-tecnici-agricoli_partial_month.json), [termination](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/impiegati-tecnici-agricoli_termination.json), [variable](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/impiegati-tecnici-agricoli_variable.json).
+- Casi di riferimento: [4_2026_generated](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/reference_case/impiegati-tecnici-agricoli_4_2026_generated.json).
+- Altre prove: [buste paga osservate](https://github.com/lucas-puerari/italian-payroll-engine/tree/main/tests/knowledge/italian_payroll_engine/period/observed_payslip), [calcoli manuali](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/sector/scenarios.json).
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/impiegati-tecnici-agricoli.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/impiegati-tecnici-agricoli.json).

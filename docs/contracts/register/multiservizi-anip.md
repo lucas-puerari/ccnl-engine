@@ -470,6 +470,17 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     OTHER CLAUSES THE CALLER STATES (pages of the text of 2021): higher duties for some days, at the pay of the level (art. 17, p. 41), are the terms of those days, MonthSegment. A leave without pay is an AbsenceEvent: short permits (art. 35, p. 53), the four months after the job is no longer kept (art. 51, p. 64), the licence withdrawn (art. 44, p. 60), the therapy for an addiction (art. 50, p. 63), a public or union office (art. 61, p. 73). The notice is owed as to a dismissed worker on a death (art. 56, p. 68), a closure or a bankruptcy (art. 58, p. 70) and to who resigns for a pay late over fifteen days (art. 18, p. 41), a transfer refused (art. 29, p. 46) or a stop of over eight days (art. 34, p. 53): a resignation with just_cause. Ten days of absence without reason end the employment and the firm keeps the indemnity of a dismissal (art. 48 C, p. 62), fifteen days for an operaio: a PersonalWithholding of that sum, the resignation withholding seven. Refunds of costs (arts. 24, 27, 29 and 30), the interest on a late pay (art. 18) and the price of a uniform not given back (art. 26) pass through no payslip rule. The sums left to a local agreement (own vehicle, high mountains, distance, airports: art. 24, pp. 43-45) are an IndividualElement.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/multiservizi-anip.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/multiservizi-anip.json): testo esaminato, clausole ed esclusioni.
+
+### Confronti { #confronti }
+
+- Pacchetti (scenari, importi, esiti e limiti): nessuno.
+- Casi di riferimento: [2_2026](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/reference_case/multiservizi-anip_2_2026.json).
+- Altre prove: [buste paga osservate](https://github.com/lucas-puerari/italian-payroll-engine/tree/main/tests/knowledge/italian_payroll_engine/period/observed_payslip), [calcoli manuali](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/sector/scenarios.json).
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/multiservizi-anip.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/multiservizi-anip.json).

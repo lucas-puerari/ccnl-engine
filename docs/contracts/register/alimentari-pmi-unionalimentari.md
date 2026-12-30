@@ -247,6 +247,17 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     TERMINATION NOTICE (art. 58 of the CCNL of 18 March 2026): quadri, impiegati and intermedi (role intermedio, levels 3 and 4) in calendar months by level group and service (4 and 10 years), operai 6, 9 or 12 working days of a six-day week (5, 7.5, 10 on five days, the hours unchanged), dismissal and resignation alike, from the day after the act. A fixed-term worker who resigns owes the same notice, never past the term; 15 days at the end of an apprenticeship (p. 62).
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/alimentari-pmi-unionalimentari.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/alimentari-pmi-unionalimentari.json): testo esaminato, clausole ed esclusioni.
+
+### Confronti { #confronti }
+
+- Pacchetti (scenari, importi, esiti e limiti): nessuno.
+- Casi di riferimento: nessuno.
+- Altre prove: [buste paga osservate](https://github.com/lucas-puerari/italian-payroll-engine/tree/main/tests/knowledge/italian_payroll_engine/period/observed_payslip), [calcoli manuali](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/sector/scenarios.json).
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/alimentari-pmi-unionalimentari.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json).

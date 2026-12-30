@@ -472,10 +472,10 @@
     {
       "id": "contract_expiry_allowance",
       "variant": "three_months_inflation",
-      "clause": "PDF page 364",
-      "text": 2,
-      "page": 364,
-      "quote": "apposito elemento della retribuzione pari al 30% del",
+      "clause": "Art. 7 c. 5",
+      "text": 5,
+      "page": 18,
+      "quote": "Al rispetto dei tempi e delle procedure definite",
       "requirement_ids": [
         "contract_expiry_allowance_three_months_inflation"
       ]
@@ -538,10 +538,10 @@
     {
       "id": "equalisation_element",
       "variant": "post_expiry",
-      "clause": "Art. 8",
-      "text": 0,
-      "page": 22,
-      "quote": "rà corrisposto alle lavoratrici/lavoratori un apposito elemento della retribuzione pari al\n              30% del tasso di inflazione previsto applicato alla voce stipendio.",
+      "clause": "Art. 8 cc. 1-2",
+      "text": 5,
+      "page": 20,
+      "quote": "pari al 30% del tasso di inflazione previsto",
       "requirement_ids": [
         "equalisation_element_post_expiry"
       ]
@@ -2397,10 +2397,10 @@
     {
       "id": "wage_bridge",
       "variant": "expired_ccnl",
-      "clause": "Art. 8",
-      "text": 2,
-      "page": 21,
-      "quote": "In caso di mancato accordo, dopo 3 mesi dalla\ndata di scadenza del contratto verrà corrisposto alle\nlavoratrici/lavoratori un apposito elemento della\nretribuzione pari al 30% del tasso di inflazione previsto\napplicato alla voce stipendio.",
+      "clause": "Art. 8 c. 1",
+      "text": 5,
+      "page": 20,
+      "quote": "dopo 3 mesi dalla data di scadenza del contratto",
       "requirement_ids": [
         "wage_bridge_expired_ccnl"
       ]
@@ -2594,9 +2594,9 @@
     },
     {
       "id": "base_salary",
-      "variant": "2023_una_tantum",
+      "variant": "year_2023_una_tantum",
       "clause": "Renewal art. 20, signed PDF p. 41",
-      "text": 1,
+      "text": 7,
       "page": 41,
       "quote": "Gli aumenti mensili per il periodo intercorrente tra il 1° luglio 2023 e il 30 novembre 2023 vengono riconosciuti sotto forma di importo “una tantum”",
       "requirement_ids": [
@@ -2612,6 +2612,424 @@
       "quote": "Le deficienze di cassa devono essere rimborsate\nnel termine stabilito dall'impresa che, ciopo aver sentito\nVinteressato, valuta i singoli casi anche in rapporto\nall'entità di tali deficienze.",
       "requirement_ids": [
         "wage_deduction_cash_deficit"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "employer_selection",
+      "clause": "Art. 1 c. 7",
+      "text": 5,
+      "page": 8,
+      "quote": "continuerà ad applicarsi la disciplina dello",
+      "requirement_ids": [
+        "agreement_scope_employer_selection"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "controlled_entities",
+      "clause": "Art. 5 cc. 1-2",
+      "text": 5,
+      "page": 14,
+      "quote": "È altresi da riconoscere come controllata la",
+      "requirement_ids": [
+        "agreement_scope_controlled_entities"
+      ]
+    },
+    {
+      "id": "transfer",
+      "variant": "restructuring_transfer",
+      "clause": "Art. 20 c. 3",
+      "text": 5,
+      "page": 43,
+      "quote": "procedura di contrattazione prima dell'attuazione",
+      "requirement_ids": [
+        "collective_bargaining_restructuring_transfer"
+      ]
+    },
+    {
+      "id": "guaranteed_employment",
+      "variant": "employment_tensions",
+      "clause": "Art. 23 c. 2",
+      "text": 5,
+      "page": 48,
+      "quote": "il contenimento del lavoro straordinario e delle assunzioni",
+      "requirement_ids": [
+        "collective_bargaining_employment_tensions"
+      ]
+    },
+    {
+      "id": "working_conditions",
+      "variant": "group_restructuring",
+      "clause": "Art. 24 c. 4",
+      "text": 5,
+      "page": 50,
+      "quote": "che non riguarda gli assetti",
+      "requirement_ids": [
+        "collective_bargaining_group_restructuring"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "working_time_consultation",
+      "clause": "Art. 26 cc. 1-2",
+      "text": 5,
+      "page": 53,
+      "quote": "comunica preventivamente agli organismi sindacali",
+      "requirement_ids": [
+        "collective_bargaining_working_time_consultation"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "locally_negotiated_flexibility",
+      "clause": "Art. 28 c. 2",
+      "text": 5,
+      "page": 55,
+      "quote": "con indennità già stabilite a livello",
+      "requirement_ids": [
+        "shift_work_locally_negotiated_flexibility"
+      ]
+    },
+    {
+      "id": "second_level_pay",
+      "variant": "second_level_effectiveness",
+      "clause": "Art. 32 c. 1",
+      "text": 5,
+      "page": 66,
+      "quote": "esplicano efficacia nei confronti di tutto il personale dipendente",
+      "requirement_ids": [
+        "collective_bargaining_second_level_effectiveness"
+      ]
+    },
+    {
+      "id": "protected_pay",
+      "variant": "prior_terms_precedence",
+      "clause": "Art. 33 cc. 1-3",
+      "text": 5,
+      "page": 67,
+      "quote": "condizioni più favorevoli stabilite da contratti individuali",
+      "requirement_ids": [
+        "collective_bargaining_prior_terms_precedence"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "part_time_duties_prevalence",
+      "clause": "Art. 38 c. 11",
+      "text": 5,
+      "page": 97,
+      "quote": "superiore alla metà dell'orario mensile",
+      "requirement_ids": [
+        "worker_category_part_time_duties_prevalence"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "telework_schedule",
+      "clause": "Art. 39 cc. 8-9",
+      "text": 5,
+      "page": 104,
+      "quote": "nelle fasce orarie giornaliere prestabilite",
+      "requirement_ids": [
+        "working_time_telework_schedule"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "telework_parity",
+      "clause": "Art. 39 c. 12",
+      "text": 5,
+      "page": 104,
+      "quote": "con il medesimo inquadramento",
+      "requirement_ids": [
+        "base_salary_telework_parity"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "agile_schedule",
+      "clause": "Art. 40, Modalità di svolgimento",
+      "text": 5,
+      "page": 109,
+      "quote": "proprio orario di lavoro",
+      "requirement_ids": [
+        "working_time_agile_schedule"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "disconnection",
+      "clause": "Art. 45 c. 2",
+      "text": 5,
+      "page": 117,
+      "quote": "fuori dell'orario di lavoro e nei casi di legittimi titoli",
+      "requirement_ids": [
+        "working_time_disconnection"
+      ]
+    },
+    {
+      "id": "insurance",
+      "variant": "third_party_liability",
+      "clause": "Art. 48",
+      "text": 5,
+      "page": 122,
+      "quote": "spese legali - conseguente allo svolgimento delle man-",
+      "requirement_ids": [
+        "insurance_third_party_liability"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "commercial_policy_safeguards",
+      "clause": "Art. 58, point 8",
+      "text": 5,
+      "page": 148,
+      "quote": "devono essere fondati su criteri \"realistici\", equi e",
+      "requirement_ids": [
+        "bonus_pdr_commercial_policy_safeguards"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "semiholiday_calendar",
+      "clause": "Art. 59 cc. 2-3",
+      "text": 5,
+      "page": 152,
+      "quote": "Sono considerati giorni semifestivi: la vigilia di",
+      "requirement_ids": [
+        "working_time_semiholiday_calendar"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "tuberculosis",
+      "clause": "Art. 66 c. 4",
+      "text": 5,
+      "page": 172,
+      "quote": "cura, in ambedue le circostanze per tbc",
+      "requirement_ids": [
+        "sickness_tuberculosis"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "serious_illness_recovery_time",
+      "clause": "Art. 66 c. 7",
+      "text": 5,
+      "page": 173,
+      "quote": "oltre 1 mese dalla fruizione di ciascun permesso",
+      "requirement_ids": [
+        "sickness_serious_illness_recovery_time"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "old_age_pension_cutoff",
+      "clause": "Art. 66 c. 8",
+      "text": 5,
+      "page": 173,
+      "quote": "non può comunque scadere oltre il sesto",
+      "requirement_ids": [
+        "sickness_old_age_pension_cutoff"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "old_age_pension_unpaid_leave",
+      "clause": "Art. 66 c. 13",
+      "text": 5,
+      "page": 174,
+      "quote": "periodo di aspettativa non può durare oltre la data",
+      "requirement_ids": [
+        "sickness_old_age_pension_unpaid_leave"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "hardship_schedule",
+      "clause": "Art. 73",
+      "text": 5,
+      "page": 187,
+      "quote": "non modificare il suo precedente orario di lavoro",
+      "requirement_ids": [
+        "working_time_hardship_schedule"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "screen_operator_breaks",
+      "clause": "Art. 74 cc. 1-2",
+      "text": 5,
+      "page": 188,
+      "quote": "pausa di un quarto d'ora",
+      "requirement_ids": [
+        "working_time_screen_operator_breaks"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "switchboard_operator_breaks",
+      "clause": "Art. 75 cc. 1-3",
+      "text": 5,
+      "page": 189,
+      "quote": "mezz'ora nella giornata, divisibile anche in due periodi",
+      "requirement_ids": [
+        "working_time_switchboard_operator_breaks"
+      ]
+    },
+    {
+      "id": "training",
+      "variant": "initial_induction",
+      "clause": "Art. 79 cc. 1-2",
+      "text": 5,
+      "page": 199,
+      "quote": "si svolge durante il normale orario di lavoro",
+      "requirement_ids": [
+        "training_initial_induction"
+      ]
+    },
+    {
+      "id": "seniority_progression",
+      "variant": "parental_leave_experience_credit",
+      "clause": "Art. 82, declaration",
+      "text": 5,
+      "page": 209,
+      "quote": "sono utili per un massimo di 5 mesi",
+      "requirement_ids": [
+        "career_parental_leave_experience_credit"
+      ]
+    },
+    {
+      "id": "role_allowance",
+      "variant": "discretionary_career_pay",
+      "clause": "Art. 95 c. 2",
+      "text": 5,
+      "page": 229,
+      "quote": "il superamento del trattamento tabellare fissato in",
+      "requirement_ids": [
+        "role_allowance_discretionary_career_pay"
+      ]
+    },
+    {
+      "id": "termination",
+      "variant": "collective_dismissal_scope",
+      "clause": "Art. 98",
+      "text": 5,
+      "page": 239,
+      "quote": "Resta chiarita l'applicabilità della legge n. 223 del",
+      "requirement_ids": [
+        "collective_bargaining_collective_dismissal_scope"
+      ]
+    },
+    {
+      "id": "training",
+      "variant": "professional_development",
+      "clause": "Art. 104 c. 3",
+      "text": 5,
+      "page": 250,
+      "quote": "bilità di accesso a ruoli di maggior rilievo",
+      "requirement_ids": [
+        "career_professional_development"
+      ]
+    },
+    {
+      "id": "working_conditions",
+      "variant": "duty_rotation",
+      "clause": "Art. 105 c. 4",
+      "text": 5,
+      "page": 251,
+      "quote": "dopo 8 anni di adibizione alle medesime",
+      "requirement_ids": [
+        "career_duty_rotation"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "semiholiday_cap",
+      "clause": "Art. 115 cc. 6-7",
+      "text": 5,
+      "page": 273,
+      "quote": "la prestazione di lavoro non può superare",
+      "requirement_ids": [
+        "working_time_semiholiday_cap"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "branch_service_schedule",
+      "clause": "Art. 111 cc. 4-8, 10-13",
+      "text": 5,
+      "page": 263,
+      "quote": "Il lavoro domenicale e l'apertura degli sportelli",
+      "requirement_ids": [
+        "working_time_branch_service_schedule"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "shopping_centre_late_close",
+      "clause": "Art. 111 c. 9",
+      "text": 5,
+      "page": 263,
+      "quote": "termini oltre le ore 18.15, compete l'indennità di cui",
+      "requirement_ids": [
+        "shift_work_shopping_centre_late_close"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "meal_interval",
+      "clause": "Art. 112 cc. 1-3",
+      "text": 5,
+      "page": 266,
+      "quote": "ha diritto ad un intervallo di 1 ora perla colazione",
+      "requirement_ids": [
+        "working_time_meal_interval"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "next_month_payment",
+      "clause": "Art. 114 c. 16",
+      "text": 5,
+      "page": 271,
+      "quote": "nel mese successivo a quello di effettuazione della pre-",
+      "requirement_ids": [
+        "overtime_next_month_payment"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "individual_flexibility_exclusion",
+      "clause": "Art. 116 c. 2",
+      "text": 5,
+      "page": 275,
+      "quote": "le relative indennità",
+      "requirement_ids": [
+        "shift_work_individual_flexibility_exclusion"
+      ]
+    },
+    {
+      "id": "bilateral_fund",
+      "variant": "enbicredito_funding",
+      "clause": "Appendix 3 cc. 1-2",
+      "text": 5,
+      "page": 337,
+      "quote": "contributo - ferma la misura di 1 euro pro-capite - sarà",
+      "requirement_ids": [
+        "bilateral_fund_enbicredito_funding"
+      ]
+    },
+    {
+      "id": "wage_bridge",
+      "variant": "inflation_reconciliation",
+      "clause": "Appendix 11 art. 2",
+      "text": 5,
+      "page": 399,
+      "quote": "L'eventuale recupero di detti significativi",
+      "requirement_ids": [
+        "wage_bridge_inflation_reconciliation"
       ]
     }
   ],

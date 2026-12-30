@@ -1012,6 +1012,17 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     HOURLY DIVISOR: signed base Art. 18, PDF p. 45: 'Per tutti i lavoratori la retribuzione oraria si ottiene dividendo la retribuzione mensile per 173.' The divisor is contractual, not a rounded weekly-hours estimate.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/gomma-plastica-federazione-gomma-plastica.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/gomma-plastica-federazione-gomma-plastica.json): testo esaminato, clausole ed esclusioni.
+
+### Confronti { #confronti }
+
+- Pacchetti (scenari, importi, esiti e limiti): [annual_conguaglio](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/gomma-plastica-federazione-gomma-plastica_annual_conguaglio.json), [employer_cost](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/gomma-plastica-federazione-gomma-plastica_employer_cost.json), [extra_month](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/gomma-plastica-federazione-gomma-plastica_extra_month.json), [ordinary_month](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/gomma-plastica-federazione-gomma-plastica_ordinary_month.json), [ordinary_month_own_table](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/gomma-plastica-federazione-gomma-plastica_ordinary_month_own_table.json), [partial_month](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/gomma-plastica-federazione-gomma-plastica_partial_month.json), [termination](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/gomma-plastica-federazione-gomma-plastica_termination.json), [variable](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/gomma-plastica-federazione-gomma-plastica_variable.json).
+- Casi di riferimento: [F_2026_generated](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/reference_case/gomma-plastica-federazione-gomma-plastica_F_2026_generated.json).
+- Altre prove: [buste paga osservate](https://github.com/lucas-puerari/italian-payroll-engine/tree/main/tests/knowledge/italian_payroll_engine/period/observed_payslip), [calcoli manuali](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/sector/scenarios.json).
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/gomma-plastica-federazione-gomma-plastica.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json).
