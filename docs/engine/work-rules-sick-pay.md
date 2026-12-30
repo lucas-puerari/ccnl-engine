@@ -37,7 +37,9 @@ sickness_item 249.03
 
 ## Malattia { #sickness }
 
-## Episodio certificato { #sicknessepisode }
+La malattia di un lavoratore è un episodio, che può durare più mesi e avere ricadute.
+
+### Episodio certificato { #sicknessepisode }
 
 Invia un `SicknessEpisode` con `episode_id` stabile e date dei certificati. Per una ricaduta usa `relapse_of`. Ripeti identificativo e inizio in ogni elaborazione ordinaria interessata; puoi prolungare `ended_on`. Solo l'elaborazione che registra il mensile, ordinaria o di cessazione senza ordinaria chiusa, accetta l'episodio. I giorni non vengono pagati due volte.
 
@@ -64,7 +66,6 @@ Per stagionali, INPS paga direttamente malattia, maternità, paternità, congedo
 
 Per tempo determinato, INPS copre al massimo i giorni lavorati presso qualsiasi datore nei 12 mesi precedenti (`SicknessEpisode.prior_worked_days`, art. 5 c. 1 D.L. 463/1983). Con 30 giorni o meno, copre al massimo 30 giorni nell'anno solare e paga direttamente (c. 3). Il datore anticipa solo entro i giorni di calendario di impiego nei 12 mesi: i successivi sono pagati direttamente da INPS (c. 5), non nel cedolino. Gli operai agricoli a termine (`inps_regime` `agricoltura`, operai agricoli e florovivaisti) sono pagati direttamente dal primo giorno indennizzato, senza il limite del c. 1. Servono almeno 51 giorni negli elenchi (`SicknessEpisode.agricultural_days`), nell'anno precedente o, se la malattia passa al nuovo anno, nell'anno iniziale (circ. INPS 157/1984 punto 2.4). Contano anche i giorni non pagati. Il cambio d'anno non riavvia i limiti del c. 1 o del c. 3 nello stesso episodio (circ. INPS 160/1983). Oltre il limite, i giorni sono malattia non pagata `fixed_term_limit`, con trattenuta. Senza `prior_worked_days`, il limite non si applica e appare `provisional` `sickness_fixed_term_prior_work_unknown`.
 
-
 INPS indennizza al massimo 180 giorni di malattia per anno solare, inclusi carenza, domeniche e festivi di tutti gli episodi registrati (circ. INPS 120/2004 allegato 2); non vede gli episodi non registrati. L'episodio che attraversa l'anno conserva carenza e fascia, ma può ottenere altri 180 giorni (circ. INPS 9/1983 punto 1 e 145/1993 punto 6):
 
 - Se non aveva esaurito i 180 giorni al 31 dicembre, dal 1 gennaio.
@@ -83,7 +84,9 @@ Lo stato chiuso salva gli episodi fino all'ultimo giorno elaborato in `Employmen
 
 ## Mese con giorni diversi dal divisore { #a-month-whose-days-differ-from-the-divisor }
 
-Nessun testo CCNL nel bundle spiega la trattenuta quando i giorni pagabili del mese differiscono dal divisore. Perciò `provisional` `sickness_month_quota_mismatch` compare se tutti i giorni pagabili di un mese interamente elaborato sono malattia ma resta paga (24/26 in febbraio con divisore 26), o se un giorno è lavorato ma la malattia esaurisce la paga (malato dal 1 al 30 in un mese di 31 giorni con divisore 30). Una sospensione o assenza non pagata alla quota CCNL non è lavoro: [assorbe il residuo](work-rules-unpaid.md#unpaid-absences-and-the-pay-of-the-month).
+Se la malattia copre tutti i giorni pagabili del mese, la trattenuta è la paga intera del mese, anche quando i giorni sono meno del divisore. Per esempio, 24 giorni di febbraio con divisore 26 non lasciano nulla di paga ordinaria.
+
+Se invece un giorno è lavorato ma la malattia esaurisce la paga (malato dal 1 al 30 in un mese di 31 giorni con divisore 30), compare `provisional` `sickness_month_quota_mismatch`: nessun testo CCNL nel bundle spiega questo caso. Una sospensione o assenza non pagata alla quota CCNL non è lavoro: [assorbe il residuo](work-rules-unpaid.md#unpaid-absences-and-the-pay-of-the-month).
 
 ## Importo calcolato fuori dal motore { #sickleaveevent }
 
