@@ -56,7 +56,7 @@ from italian_payroll_engine.employer.option.models import EmployerOption, check_
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.extra_month.offset.models import FourteenthPriorExtraOffset
 from italian_payroll_engine.extra_month.parental.models import ParentalLeaveAccrual
-from italian_payroll_engine.extra_month.probation import ProbationExitExclusion
+from italian_payroll_engine.extra_month.probation.models import ProbationExitExclusion
 from italian_payroll_engine.extra_month.reduced_pay.models import ReducedPayRule
 from italian_payroll_engine.fund.assistance.models import AssistanceContribution
 from italian_payroll_engine.fund.health.models import ContractualFund, check_share

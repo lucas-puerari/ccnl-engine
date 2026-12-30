@@ -18,7 +18,7 @@ from datetime import date
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.extra_month.probation import probation_exit_exclusion
+from italian_payroll_engine.extra_month.probation.rules import probation_exit_exclusion
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 
 if TYPE_CHECKING:

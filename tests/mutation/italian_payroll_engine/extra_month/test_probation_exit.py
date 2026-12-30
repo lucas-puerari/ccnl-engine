@@ -16,7 +16,7 @@ from italian_payroll_engine.extra_month.decision.services import (
     probation_exit_decisions,
 )
 from italian_payroll_engine.extra_month.liquidation.services import run_settlements
-from italian_payroll_engine.extra_month.probation import probation_exit_exclusion
+from italian_payroll_engine.extra_month.probation.rules import probation_exit_exclusion
 from italian_payroll_engine.extra_month.qualification.services import (
     worker_accrual_rule,
 )

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from datetime import date
-from typing import TYPE_CHECKING
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -11,11 +10,7 @@ from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
-if TYPE_CHECKING:
-    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
-
-
-__all__ = ["ProbationExitExclusion", "probation_exit_exclusion"]
+__all__ = ["ProbationExitExclusion"]
 
 
 class ProbationExitExclusion(BaseModel):
@@ -48,19 +43,3 @@ class ProbationExitExclusion(BaseModel):
         if category is None and self.applies_to_unknown_category:
             return True
         return not self.categories or category in self.categories
-
-
-def probation_exit_exclusion(
-    clause: ProbationExitExclusion | None, period: EmploymentPeriod | None
-) -> ProbationExitExclusion | None:
-    """Check whether the signed exclusion is operative on the day of exit.
-
-    Returns:
-        The clause for an exit in probation, including its last day, or None.
-    """
-    if clause is None or period is None:
-        return None
-    end, until = period.ended_on, period.probation_until
-    if end is None or until is None or not clause.valid_from <= end <= until:
-        return None
-    return clause

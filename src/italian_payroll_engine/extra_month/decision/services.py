@@ -42,7 +42,7 @@ from italian_payroll_engine.extra_month.liquidation.services import (
     _pays_month,
     settlement_issues,
 )
-from italian_payroll_engine.extra_month.probation import probation_exit_exclusion
+from italian_payroll_engine.extra_month.probation.rules import probation_exit_exclusion
 from italian_payroll_engine.extra_month.qualification.services import (
     worker_accrual_rule,
 )

@@ -47,7 +47,7 @@ if TYPE_CHECKING:
 
     from italian_payroll_engine.employment.fact.inputs import WorkPattern
     from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
-    from italian_payroll_engine.extra_month.probation import ProbationExitExclusion
+    from italian_payroll_engine.extra_month.probation.models import ProbationExitExclusion
     from italian_payroll_engine.extra_month.schedule.models import (
         AccrualWindow,
         ExtraMonthKind,

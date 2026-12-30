@@ -45,7 +45,7 @@ from italian_payroll_engine.extra_month.parental.services import (
     kind_non_accruing,
     with_recorded,
 )
-from italian_payroll_engine.extra_month.probation import probation_exit_exclusion
+from italian_payroll_engine.extra_month.probation.rules import probation_exit_exclusion
 from italian_payroll_engine.extra_month.qualification.services import (
     run_non_accruing_days,
     termination_settlements,
