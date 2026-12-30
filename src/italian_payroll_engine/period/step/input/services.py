@@ -36,6 +36,7 @@ from italian_payroll_engine.employment.spell.models import (
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.allocation.services import _process_events
 from italian_payroll_engine.event.facade import FringeEvent
+from italian_payroll_engine.event.handlers import _EventHandlerCtx
 from italian_payroll_engine.family.child.rules import children_within_income_limit
 from italian_payroll_engine.family.inputs import DependentRelationship
 from italian_payroll_engine.fund.assistance.policies import assistance_terms
@@ -60,7 +61,7 @@ from italian_payroll_engine.period.step.input.terms import (
     stretch_terms,
     travel_terms,
 )
-from italian_payroll_engine.regime.nurse.rules import nurse_regime
+from italian_payroll_engine.regime.nurse.rules import NurseOvertimeBasis, nurse_regime
 from italian_payroll_engine.regime.requirement.rules import worker_facts_of
 from italian_payroll_engine.run.models import RunKind
 from italian_payroll_engine.severance.extra.rules import extra_tfr_quota
@@ -107,29 +108,28 @@ def variable_events(
             request, ctx.withholding_agent, ctx.contract.year_rules.irpef_brackets
         ),
     )
-    return _process_events(
-        (*capped_project_events(ctx), *meal_benefit(ctx)),
-        ctx.cp,
-        ctx.contract.tctx.payment,
-        ctx.run_id,
-        ctx.contract.date_ctx,
-        ctx.resolver,
-        ctx.policy_context,
-        fringe_threshold_of(
+    events = (*capped_project_events(ctx), *meal_benefit(ctx))
+    base_ctx = _EventHandlerCtx(
+        evt_id="",
+        cp=ctx.cp,
+        payment_date=ctx.contract.tctx.payment,
+        resolver=ctx.resolver,
+        context=ctx.policy_context,
+        fringe_threshold=fringe_threshold_of(
             var_pay.fringe_benefit,
             var_pay.year,
             with_children=_children_within_limit(ctx),
             missing_fact=None if request.family_composition is None else OWN_INCOME,
         ),
-        opening_fringe_ytd=opening.cash.fringe.value,
-        opening_fringe_taxed=opening.cash.fringe.taxed,
+        cumulative_fringe=opening.cash.fringe.value,
+        cumulative_taxed=opening.cash.fringe.taxed,
         pdr_income_ceiling=ctx.var_pay_rules.pdr.income_ceiling,
         rinnovo_regime=ctx.var_pay_rules.rinnovo,
         work_time_regime=ctx.var_pay_rules.notte_festivi_turni,
-        opening_work_time_cap=opening.cash.work_time_regime,
+        work_time_cap=opening.cash.work_time_regime,
         worker_facts=facts,
         nurse_overtime_regime=nurse,
-        nurse_overtime_rate=ctx.nurse_overtime_rate,
+        nurse_overtime_basis=NurseOvertimeBasis(ctx.nurse_overtime_rate),
         overtime_bands=CCNLOvertimeBands.of_run(ctx),
         hourly=event_hourly_terms(ctx),
         sickness=sickness_terms(ctx),
@@ -151,6 +151,7 @@ def variable_events(
             part_time_ratio(ctx.request) or Decimal(1),
         ),
     )
+    return _process_events(events, base_ctx, ctx.run_id, ctx.contract.date_ctx)
 
 
 def _children_within_limit(ctx: RunContext) -> bool | None:

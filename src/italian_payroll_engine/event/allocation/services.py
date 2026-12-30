@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from dataclasses import replace
 from decimal import Decimal
-from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.insured.parental.hourly.cumulation import (
     check_cumulation,
@@ -17,7 +16,6 @@ from italian_payroll_engine.absence.month.room.rules import (
     deduction_order,
 )
 from italian_payroll_engine.absence.month.room.validators import check_days_held_once
-from italian_payroll_engine.balance.cash.account.models import RegimeCapAccount
 from italian_payroll_engine.employment.context.models import EffectiveDateContext
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.allocation.rules import processing_order
@@ -45,10 +43,8 @@ from italian_payroll_engine.event.total.handlers import (
 )
 from italian_payroll_engine.ledger.models import LedgerEntry
 from italian_payroll_engine.ledger.posting.services import post as _post
-from italian_payroll_engine.pay_item.facade import CompetencePeriod, PayItem
+from italian_payroll_engine.pay_item.facade import PayItem
 from italian_payroll_engine.pay_item.services import _ZERO
-from italian_payroll_engine.regime.eligibility.rules import RegimeFacts
-from italian_payroll_engine.regime.nurse.rules import NurseOvertimeBasis
 from italian_payroll_engine.sickness.medical.validators import (
     check_medical_visit_overlap,
 )
@@ -58,35 +54,7 @@ from italian_payroll_engine.sickness.month.validators import (
     month_issues,
 )
 from italian_payroll_engine.sickness.pay.insurer.rules import CalendarAdvance
-from italian_payroll_engine.sickness.term.rules import SicknessTerms
-from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
-from italian_payroll_engine.working_time.overtime.policies import CCNLOvertimeBands
 
-if TYPE_CHECKING:
-    from datetime import date
-
-    from italian_payroll_engine.absence.insured.services import InsuredTerms
-    from italian_payroll_engine.compensation.polling_duty.rules import PollingDutyTerms
-    from italian_payroll_engine.event.allocation.stretch.services import StretchTerms
-    from italian_payroll_engine.event.handlers import FringeThreshold
-    from italian_payroll_engine.leave.handlers import LeaveTerms
-    from italian_payroll_engine.pay_item.policies import PolicyContext, PolicyResolver
-    from italian_payroll_engine.regime.models import PreferentialTaxRegime
-    from italian_payroll_engine.regime.room.rules import SubstituteRoom
-    from italian_payroll_engine.termination.notice.services import NoticeTerms
-    from italian_payroll_engine.variable_pay.models import TravelAllowanceRules
-    from italian_payroll_engine.variable_pay.reinstatement.handlers import (
-        ReinstatementTerms,
-    )
-    from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
-    from italian_payroll_engine.working_time.availability.handlers import (
-        AvailabilityTerms,
-    )
-    from italian_payroll_engine.working_time.presence.handlers import PresenceTerms
-    from italian_payroll_engine.working_time.standby.handlers import StandbyTerms
-
-
-_NO_FACTS = RegimeFacts()
 _MAX_MONTHLY_HOURS = Decimal(240)
 #: What two halves of a month can leave of its pay by rounding alone.
 _CENTS = Decimal(1)
@@ -217,100 +185,32 @@ def _run_handlers(
 
 def _process_events(
     events: tuple[WorkEvent, ...],
-    cp: CompetencePeriod,
-    payment_date: date,
+    base_ctx: _EventHandlerCtx,
     tag: str,
     date_ctx: EffectiveDateContext,
-    resolver: PolicyResolver,
-    context: PolicyContext,
-    fringe_threshold: FringeThreshold,
-    opening_fringe_ytd: Decimal = _ZERO,
-    opening_fringe_taxed: Decimal = _ZERO,
-    pdr_income_ceiling: Decimal | None = None,
-    rinnovo_regime: PreferentialTaxRegime | None = None,
-    work_time_regime: PreferentialTaxRegime | None = None,
-    opening_work_time_cap: RegimeCapAccount | None = None,
-    worker_facts: RegimeFacts = _NO_FACTS,
-    overtime_bands: CCNLOvertimeBands | None = None,
-    hourly: HourlyTerms | None = None,
-    sickness: SicknessTerms | None = None,
-    insured: InsuredTerms | None = None,
-    travel_allowance: TravelAllowanceRules | None = None,
-    standby: StandbyTerms | None = None,
-    availability: AvailabilityTerms | None = None,
-    presence: PresenceTerms | None = None,
-    ccnl_travel: TravelTerms | None = None,
-    leave: LeaveTerms | None = None,
-    notice: NoticeTerms | None = None,
-    polling_duty: PollingDutyTerms | None = None,
-    cassa_edile_share: Decimal = _ZERO,
-    substitute_room: SubstituteRoom | None = None,
-    stretched: StretchTerms | None = None,
-    backpay: ReinstatementTerms | None = None,
-    nurse_overtime_regime: PreferentialTaxRegime | None = None,
-    nurse_overtime_rate: Decimal | None = None,
 ) -> tuple[_EventTotals, tuple[PayItem, ...], tuple[LedgerEntry, ...]]:
-    """Translate variable work events into accounting entries and aggregated totals.
+    """Post variable work events using the opening handler context.
 
-    The work-time regime cap starts from ``opening_work_time_cap`` and grows
-    after each eligible supplement, so later events of the run only get the
-    substitute rate on what is left of the annual cap.  Without
-    ``overtime_bands`` an overtime event without a multiplier is rejected,
-    without ``hourly`` a work-time event without the caller's rate or amount.
-    ``sickness`` holds the rules and recorded episodes a sickness episode is
-    paid with; each episode and its deducted units are recorded before the
-    next event.  ``leave`` and ``polling_duty`` decide a leave and a day of
-    electoral duty.  ``cassa_edile_share`` is the share of a bilateral fund
-    contribution the INPS base takes, ``substitute_room`` the most the events
-    tax apart, ``stretched`` the pay of the days of a month that changes terms.
+    The fringe totals, work-time cap and sickness history in ``base_ctx``
+    are the opening balances; the accumulator updates them for later events.
 
     Returns:
         Tuple of ``(_EventTotals, pay_items, ledger_entries)``.
     """
+    insured = base_ctx.insured
     check_cumulation(events, None if insured is None else insured.hourly_clause)
-    opening_cap = opening_work_time_cap or RegimeCapAccount()
-    terms = sickness or SicknessTerms()
+    opening_cap = base_ctx.work_time_cap
     acc = _EventAccumulator(
-        opening_fringe_ytd, opening_fringe_taxed, opening_cap, opening_cap
+        base_ctx.cumulative_fringe, base_ctx.cumulative_taxed, opening_cap, opening_cap
     )
-    acc.sickness = terms.history
-    base_ctx = _EventHandlerCtx(
-        evt_id="",
-        cp=cp,
-        payment_date=payment_date,
-        resolver=resolver,
-        context=context,
-        fringe_threshold=fringe_threshold,
-        cumulative_fringe=acc.cumulative_fringe,
-        cumulative_taxed=acc.cumulative_taxed,
-        pdr_income_ceiling=pdr_income_ceiling,
-        rinnovo_regime=rinnovo_regime,
-        work_time_regime=work_time_regime,
-        work_time_cap=acc.work_time_cap,
-        worker_facts=worker_facts,
-        overtime_bands=overtime_bands or CCNLOvertimeBands(),
-        hourly=hourly or HourlyTerms(),
-        sickness=terms,
-        insured=insured,
-        travel_allowance=travel_allowance,
-        standby=standby,
-        availability=availability,
-        presence=presence,
-        ccnl_travel=ccnl_travel,
-        leave=leave,
-        notice=notice,
-        polling_duty=polling_duty,
-        cassa_edile_share=cassa_edile_share,
-        substitute_room=substitute_room,
-        stretched=stretched,
-        calendar_advance=None if stretched is None else CalendarAdvance(),
-        backpay=backpay,
-        nurse_overtime_regime=nurse_overtime_regime,
-        nurse_overtime_basis=NurseOvertimeBasis(nurse_overtime_rate),
+    acc.sickness = base_ctx.sickness.history
+    base_ctx = replace(
+        base_ctx,
+        calendar_advance=None if base_ctx.stretched is None else CalendarAdvance(),
     )
     _run_handlers(events, base_ctx, (tag, date_ctx), acc)
     return (
         acc.totals(),
         tuple(acc.items),
-        _post(tuple(acc.intents), cp, payment_date),
+        _post(tuple(acc.intents), base_ctx.cp, base_ctx.payment_date),
     )

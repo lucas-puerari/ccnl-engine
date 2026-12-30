@@ -11,6 +11,7 @@ base follows the same rule (art. 12 c. 2 L. 153/1969).
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -44,6 +45,7 @@ from italian_payroll_engine.variable_pay.travel.rules import discounted_daily
 from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
 from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
 from scripts.provenance.rules import KNOWLEDGE_DIR
+from tests.unit.italian_payroll_engine.event.builders import event_context
 
 if TYPE_CHECKING:
     from italian_payroll_engine.decision.models import CalculationDecision
@@ -219,15 +221,19 @@ def test_events_without_the_rules_of_the_year_fail() -> None:
     ):
         _process_events(
             (_trip(),),
-            CompetencePeriod(year=year, month=3),
-            payment,
+            event_context(
+                CompetencePeriod(year=year, month=3),
+                payment,
+                load_policy_resolver(),
+                PolicyContext(year=year, as_of=date(year, 3, 1)),
+                fringe_threshold_of(
+                    load_variable_pay_rules(year).fringe_benefit,
+                    year,
+                    with_children=False,
+                ),
+            ),
             "t",
             EffectiveDateContext.from_period(year, 3, payment),
-            load_policy_resolver(),
-            PolicyContext(year=year, as_of=date(year, 3, 1)),
-            fringe_threshold_of(
-                load_variable_pay_rules(year).fringe_benefit, year, with_children=False
-            ),
         )
 
 
@@ -428,17 +434,23 @@ def _processed(
     payment = date(2026, 3, 28)
     totals, items, _ = _process_events(
         (event,),
-        CompetencePeriod(year=2026, month=3),
-        payment,
+        replace(
+            event_context(
+                CompetencePeriod(year=2026, month=3),
+                payment,
+                load_policy_resolver(),
+                PolicyContext(year=2026, as_of=date(2026, 3, 1)),
+                fringe_threshold_of(
+                    load_variable_pay_rules(2026).fringe_benefit,
+                    2026,
+                    with_children=False,
+                ),
+            ),
+            travel_allowance=rules,
+            ccnl_travel=terms,
+        ),
         "t",
         EffectiveDateContext.from_period(2026, 3, payment),
-        load_policy_resolver(),
-        PolicyContext(year=2026, as_of=date(2026, 3, 1)),
-        fringe_threshold_of(
-            load_variable_pay_rules(2026).fringe_benefit, 2026, with_children=False
-        ),
-        travel_allowance=rules,
-        ccnl_travel=terms,
     )
     return sum((i.amount for i in items), Decimal(0)), totals.decisions
 

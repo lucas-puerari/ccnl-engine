@@ -25,6 +25,7 @@ from italian_payroll_engine.pay_item.loaders import load_policy_resolver
 from italian_payroll_engine.pay_item.policies import PolicyContext
 from italian_payroll_engine.variable_pay.benefit.handlers import fringe_threshold_of
 from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
+from tests.unit.italian_payroll_engine.event.builders import event_context
 
 _PAYMENT = date(2026, 3, 28)
 _EVENT = BilateralFundEvent(
@@ -48,11 +49,12 @@ def _bases(
     threshold = fringe_threshold_of(
         load_variable_pay_rules(2026).fringe_benefit, 2026, with_children=False
     )
-    args = (period, _PAYMENT, "t", dates, load_policy_resolver(), context, threshold)
-    if share is None:
-        totals, items, _ = _process_events((event,), *args)
-    else:
-        totals, items, _ = _process_events((event,), *args, cassa_edile_share=share)
+    base_ctx = event_context(
+        period, _PAYMENT, load_policy_resolver(), context, threshold
+    )
+    if share is not None:
+        base_ctx = replace(base_ctx, cassa_edile_share=share)
+    totals, items, _ = _process_events((event,), base_ctx, "t", dates)
     assert sorted(i.amount for i in items) == [Decimal("10.00"), Decimal("30.33")]
     return totals.inps_base, totals.irpef_base
 
