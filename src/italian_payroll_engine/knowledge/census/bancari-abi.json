@@ -345,7 +345,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[art. 4 insourced protected pay-insourced_excess-90-False]"
       ],
-      "remediation": "Art. 4(1), p. 13: preserve the employer-stated protected excess as IndividualElement. The insourcing week is 40 hours, then 39.5 from 1 July 2024; state the applicable full-time schedule for hourly pay and time off."
+      "remediation": "Art. 4(1), p. 13: “39 ore e 30 minuti a far tempo dal 1° luglio 2024”. No existing worker fact certifies Appendix 1 insourcing or excludes staff already on this CCNL. Preserve the employer-stated protected excess as IndividualElement and state Employment.full_time_weekly_hours: 40 before 1 July 2024, 39.5 from that date, where the clause applies."
     },
     {
       "id": "base_salary_legacy_2a3",
@@ -1720,10 +1720,10 @@
       },
       "discriminant": "next_month_payment",
       "rule": "",
-      "calculation": "",
+      "calculation": "PayrollRun.adjustment with work-month competence and next-month payment date; no mixed competence in one run",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 114 c. 16, signed PDF p. 271: \"nel mese successivo a quello di effettuazione della pre-\". Price payable overtime against work-month facts and carry only that payable amount to the next payroll. Preserve the earning date for contribution attribution and the actual payment date for withholding; test the year boundary and prevent duplicate accrual or payment."
+      "remediation": "Art. 114 c. 16, signed PDF p. 271: \"nel mese successivo a quello di effettuazione della prestazione\". A separate adjustment run can price payable overtime using the work month's terms and preserve the contribution year and cash tax year. The caller schedules payment, supplies the historical employment facts and submits the event once. Mixed competence in one regular run and UniEmens variable reporting are not implemented. See test_abi_next_month.py for the separate-run calculation and year boundary."
     },
     {
       "id": "overtime_night_55",
@@ -2228,7 +2228,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_risk_stops_when_the_cash_assignment_stops"
       ],
-      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; part-time floor remains open."
+      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; the distinct short-duty role applies the part-time floor."
     },
     {
       "id": "risk_allowance_cash",
@@ -2245,7 +2245,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[3A1-a-busy-126.62]"
       ],
-      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; part-time floor remains open. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties."
+      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; the distinct short-duty role applies the part-time floor. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties."
     },
     {
       "id": "risk_allowance_cash_handling_long_shift",
@@ -2260,9 +2260,10 @@
       "calculation": "risk_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_long_teller_shift_raises_monthly_cash_risk[over5-151.94]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_long_teller_shift_raises_monthly_cash_risk[over5-151.94]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_role_uses_certified_desk_hours[cash_a_busy-139.28]"
       ],
-      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; part-time floor remains open. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties. Annex 5 p. 301 sets a proportional increase capped at 20%; the fixed over5 role is only for a certified ceiling, not an intermediate rate."
+      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; the distinct short-duty role applies the part-time floor. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties. Annex 5 p. 301 sets a proportional increase capped at 20%; certify daily desk hours using cash_duty_days with the standard role to apply (hours above five) / five, capped at 20%; the fixed over5 role still certifies the full ceiling."
     },
     {
       "id": "risk_allowance_cash_profiles",
@@ -2282,7 +2283,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[QD2-g-other-36.38]",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[1e2A-h-other-27.23]"
       ],
-      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; part-time floor remains open. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties."
+      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; the distinct short-duty role applies the part-time floor. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties."
     },
     {
       "id": "risk_allowance_long_teller_shift",
@@ -2299,7 +2300,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_long_teller_shift_raises_monthly_cash_risk[over6-173.22]"
       ],
-      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; part-time floor remains open. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties. Above six hours apply 1.20 x 1.14 under the worker-favourable reading."
+      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; the distinct short-duty role applies the part-time floor. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties. Above six hours apply 1.20 x 1.14 under the worker-favourable reading."
     },
     {
       "id": "risk_allowance_part_time",
@@ -2317,7 +2318,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[1-1.69]",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[3-1.69]",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[4-2.25]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[7.5-4.22]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[7.5-5.77]",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[0-0.00]",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_each_desk_day_has_its_own_floor",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_no_desk_duty_pays_nothing"
@@ -2717,9 +2718,10 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_first_paragraph_keeps_the_number_at_new_rates",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_nearest_total_on_both_sides_of_midpoint[3-1-4714.10-4714.10-207.61]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_nearest_total_on_both_sides_of_midpoint[4-2-4763.64-4763.64-147.54]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_nearest_total_on_both_sides_of_midpoint[4-2-4763.64-4763.64-147.54]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_abi_increments_text.py::test_nomination_restarts_the_first_four_years[QD3-QD2]"
       ],
-      "remediation": "Art. 107 c. 1: employer states the same number of scatti after promotion, priced at the new level. C. 2: employer states the number whose new-level total is nearest the old total, checking both sides and the cap of c. 4. C. 5: employer states any excess previous pay as an absorbable IndividualElement; the engine cannot know old pay. On QD2 to QD3 the ex intesa balance absorbs only the difference between their scatti, EUR 109.61 - EUR 49.54 = EUR 60.07, not the whole QD3 scatto. Art. 94(1), p. 227, gives a new 48-month first interval on passage to QD3 or QD4; the clock is not yet applied."
+      "remediation": "Art. 107 c. 1: employer states the same number of scatti after promotion, priced at the new level. C. 2: employer states the number whose new-level total is nearest the old total, checking both sides and the cap of c. 4. C. 5: employer states any excess previous pay as an absorbable IndividualElement; the engine cannot know old pay. On QD2 to QD3 the ex intesa balance absorbs only the difference between their scatti, EUR 109.61 - EUR 49.54 = EUR 60.07, not the whole QD3 scatto. Art. 94(1), p. 227, gives a new 48-month first interval on passage to QD3 or QD4; SeniorityFact.promotion starts that interval for known hires after 1 July 1995, without changing service for other purposes. For earlier or unknown hires, or a separately preserved amount, the employer must certify the treatment."
     },
     {
       "id": "seniority_increments_quadri",
@@ -2926,7 +2928,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_abi_last_illness_text.py::test_the_sick_pay_ends_six_months_after_the_pension_age"
       ],
-      "remediation": "Art. 66 c. 8, signed PDF p. 173: \"non può comunque scadere oltre il sesto\". The engine does not know the pension date: the firm declares the days after the sixth month as leave without pay."
+      "remediation": "Art. 66(8), p. 173: “non può comunque scadere oltre il sesto”. No existing caller fact certifies the date of entitlement to statutory old-age pension; age or supplementary fund status does not establish it. Employer caps an illness begun before eligibility at six months after the eligibility date; for illness begun after eligibility, use six months from onset. Caller classifies post-cutoff days, including authorised unpaid leave if applicable."
     },
     {
       "id": "sickness_old_age_pension_unpaid_leave",
@@ -2941,7 +2943,7 @@
       "calculation": "",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 66 c. 13, signed PDF p. 174: \"periodo di aspettativa non può durare oltre la data\". The leave is already without pay (art. 66(12)); this term ends the protection of the job, which the firm records as the end of the leave."
+      "remediation": "Art. 66(13), p. 174: “periodo di aspettativa non può durare oltre la data”. The caller records the end of the leave. The engine cannot infer when statutory old-age pension eligibility begins."
     },
     {
       "id": "sickness_oncology",
@@ -3378,7 +3380,7 @@
         "tests/knowledge/italian_payroll_engine/termination/test_abi_justified_resignation_text.py::test_justified_worker_resignation_adds_the_signed_months[up-to-ten-years]",
         "tests/knowledge/italian_payroll_engine/termination/test_abi_justified_resignation_text.py::test_justified_worker_resignation_adds_the_signed_months[over-ten-years]"
       ],
-      "remediation": "Employer states BonusEvent amount; notice indemnity in addition, eligibility and ten-year service boundary are not checked by this test."
+      "remediation": "Art. 88(4-5), p. 217: a notice event on EmploymentPeriod.just_cause resignation requires certification of the pension conditions. Pay four months through ten actual years, six after, plus justified dismissal notice, or retirement notice alone. The extra award is separate-taxed at the TFR rate, out of TFR and INPS."
     },
     {
       "id": "termination_notice_acri_1994_three_months",
@@ -3626,7 +3628,7 @@
         "tests/knowledge/italian_payroll_engine/termination/test_abi_probation_text.py::test_no_notice_on_end_during_probation[dismissal]",
         "tests/knowledge/italian_payroll_engine/termination/test_abi_probation_text.py::test_no_notice_on_end_during_probation[resignation]"
       ],
-      "remediation": "Art. 41 c. 3: the caller states the end of the probation; the pay to the end of the month is an open row."
+      "remediation": "Art. 41 cc. 1, 3-4, p. 112: use a 30-day ordinary maximum for the unified area to bound missing-fact checks. The caller states the actual probation end (including any extension); within it, no notice and an employer exit pays through month end."
     },
     {
       "id": "termination_notice_resignation",
@@ -4612,9 +4614,10 @@
       "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_injury_full_pay_text.py::test_abi"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_full_pay_text.py::test_abi",
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_full_pay_text.py::test_abi_injury_is_available_to_the_next_sickness_run"
       ],
-      "remediation": "Art. 66 cc. 1-2, 4-5 and 10, pp. 172-173: pay net of the INAIL indemnity after probation. The injury path still uses the continuous-absence table without the aggregate election or extensions."
+      "remediation": "Art. 66 cc. 1-2, 4-5 and 10, pp. 172-173: pay net of the INAIL indemnity after probation. The 48-month election shares the sickness table and episode history with injury. State serious_illness_kind for certified TBC care, AIDS, severe disability or oncology and import combined history when opening after earlier absences."
     }
   ]
 }

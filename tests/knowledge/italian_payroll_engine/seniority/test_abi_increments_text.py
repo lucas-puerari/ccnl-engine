@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -9,10 +10,19 @@ import pytest
 
 from italian_payroll_engine import PayrollRun
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.inputs import WeeklyHours
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    SeniorityPromotion,
+    WeeklyHours,
+)
 from tests.knowledge.italian_payroll_engine.compensation.test_abi_tables_and_hours_text import (  # noqa: E501
     _run,
 )
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 pytestmark = pytest.mark.census("bancari-abi")
 
@@ -62,3 +72,23 @@ def test_part_time_service_counts_in_full_but_the_increment_is_prorated() -> Non
         weekly_hours=WeeklyHours(Decimal("18.5")),
     )
     assert result.period_gross == Decimal("1395.94")  # 2742.34/2 + 49.54/2
+
+
+@pytest.mark.parametrize(("level", "prior"), [("QD3", "QD2"), ("QD4", "QD3")])
+def test_nomination_restarts_the_first_four_years(level: str, prior: str) -> None:
+    """Art. 94 p. 227: after 47 months zero; after 48 months EUR 109.61."""
+    fact = replace(
+        new_hire(2000), promotion=SeniorityPromotion(date(2022, 3, 15), prior)
+    )
+    before, after = (
+        commercio_run(
+            ccnl_id="bancari-abi",
+            level_code=level,
+            month=month,
+            employment_period=EmploymentPeriod(date(2000, 1, 1), None),
+            seniority=fact,
+        )
+        for month in (2, 3)
+    )
+    assert amounts(before, "seniority") == []
+    assert amounts(after, "seniority") == [Decimal("109.61")]

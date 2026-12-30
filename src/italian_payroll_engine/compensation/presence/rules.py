@@ -136,9 +136,11 @@ def _duty_share(
     """
     if days is None or rule.duty_floor is None:
         return None
+    increase = rule.duty_increase
     return sum(
         (
             max(hours / duration, rule.duty_floor)
+            * (1 if increase is None else increase.factor(hours))
             for hours, duration in days
             if hours > 0
         ),

@@ -128,6 +128,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "residency_eligibility": "Dependent.residency_eligibility",
     "revaluations": "TfrFundBalance.revaluations",
     "reference_period": "ArrearsEvent.reference_period",
+    "retirement_conditions_met": "NoticeIndemnityEvent.retirement_conditions_met",
     "roles": "Employment.roles",
     "travel_hours": "StandbyEvent.travel_hours",
     "work_pattern": "Employment.work_pattern",

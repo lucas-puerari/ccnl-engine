@@ -14,6 +14,7 @@ import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.period.inputs import DismissalGround
+from italian_payroll_engine.events import SicknessEpisode
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     TerminationCause,
@@ -139,3 +140,29 @@ def test_employer_ending_resignation_notice_pays_the_remainder() -> None:
     assert not [
         item for item in worked.pay_items if item.kind == "notice_indemnity_item"
     ]
+
+
+@pytest.mark.parametrize(
+    ("day", "until", "reason", "pay"),
+    [
+        (2, None, "sickness_probation_unknown", "89.54"),
+        (3, None, "sickness_probation_extension_unknown", "89.54"),
+        (2, date(2026, 3, 2), "sickness_episode_paid", "0.00"),
+        (3, date(2026, 3, 2), "sickness_episode_paid", "89.54"),
+    ],
+)
+def test_unified_area_probation_sickness_boundary(
+    day: int, until: date | None, reason: str, pay: str
+) -> None:
+    """The certified 30th day pays zero; the day after pays 2479.45 / 204.92 x 7.4."""
+    sick = date(2026, 3, day)
+    result = commercio_run(
+        SicknessEpisode("P", sick, sick),
+        ccnl_id="bancari-abi",
+        level_code="1e2A",
+        employment_period=EmploymentPeriod(
+            date(2026, 2, 1), None, probation_until=until
+        ),
+    )
+    (treatment,) = [item for item in result.decisions if item.capability == "sickness"]
+    assert (treatment.reason_code, treatment.amount) == (reason, Decimal(pay))

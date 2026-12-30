@@ -391,7 +391,9 @@ def _daily_basis(
         roles,
     )
     until = paid_until(exit_pay, period, span[1], worker_category, roles)
-    notice = probation_unknown(exit_pay, period, span[1], worker_category, roles)
+    notice = probation_unknown(
+        exit_pay, period, span[1], worker_category, roles, level=request.level_code
+    )
     cited = (absence, *_exit_rule(exit_pay, name, until))
     half_month = worker_category in rules.half_month_categories
     prorated, hourly = _month_quota(

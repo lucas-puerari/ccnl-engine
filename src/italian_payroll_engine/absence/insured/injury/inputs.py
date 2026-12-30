@@ -12,7 +12,13 @@ from decimal import Decimal
 
 from italian_payroll_engine.absence.insured.inputs import clip
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.validators import require_date, require_decimal, require_int
+from italian_payroll_engine.sickness.diagnosis import SeriousIllnessKind
+from italian_payroll_engine.validators import (
+    parse_enum,
+    require_date,
+    require_decimal,
+    require_int,
+)
 
 __all__ = ["WorkInjuryEvent"]
 
@@ -62,6 +68,9 @@ class WorkInjuryEvent:
             topped up for earlier injuries, read for a fixed-term worker it tops
             up for some days a year (art. 62: 45); ``None`` when not stated.
 
+        serious_illness_kind: Certified diagnosis for a contractual comporto
+            extension. This does not change the INAIL indemnity.
+
     Raises:
         InvalidInputError: When a field is not of its type or the inability
             ends before the injury.
@@ -75,6 +84,7 @@ class WorkInjuryEvent:
     disease_days_before: int | None = None
     contractual_wage_by_year: dict[int, Decimal] | None = None
     top_up_days_in_year: int | None = None
+    serious_illness_kind: SeriousIllnessKind | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         for name in (
@@ -88,6 +98,14 @@ class WorkInjuryEvent:
             path, count = f"WorkInjuryEvent.{name}", getattr(self, name)
             require_int(count, path, feature=_INJURY, minimum=0, optional=True)
         _check_wages(self.contractual_wage_by_year)
+        if self.serious_illness_kind is not None:
+            kind = parse_enum(
+                self.serious_illness_kind,
+                SeriousIllnessKind,
+                "WorkInjuryEvent.serious_illness_kind",
+                feature=_INJURY,
+            )
+            object.__setattr__(self, "serious_illness_kind", kind)
         for name in ("injury_on", "ended_on"):
             path = f"WorkInjuryEvent.{name}"
             require_date(getattr(self, name), path, feature=_INJURY)

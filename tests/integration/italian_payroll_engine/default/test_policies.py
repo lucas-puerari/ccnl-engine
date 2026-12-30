@@ -497,6 +497,9 @@ _NOT_EXERCISED: dict[str, str] = {
 #: ``reported`` or ``requirement`` fields whose cases show no blocker naming
 #: the fact, and why.
 _NAMES_NOT_SHOWN: dict[str, str] = {
+    "NoticeIndemnityEvent.retirement_conditions_met": (
+        "read as not met, the ordinary case: a notice names the fact and blocks nothing"
+    ),
     "SeniorityFact.apprenticeship_months": (
         "a notice names it: the increments of the service alone are paid"
     ),

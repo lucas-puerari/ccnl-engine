@@ -17,6 +17,7 @@ from italian_payroll_engine.absence.insured.payer.models import InjuryAdvanceSha
 from italian_payroll_engine.absence.insured.term.models import FixedTermInjury
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.sickness.diagnosis import SeriousIllnessKind
 from italian_payroll_engine.sickness.holiday.models import SicknessHoliday
 from italian_payroll_engine.sickness.window.rules import day_after_months
 
@@ -189,6 +190,8 @@ class InjuryRules(BaseModel):
     insurer_until_months: int | None = Field(default=None, ge=1)
     extra_months_withheld: bool = False
     whole_indemnity_kept: bool = False
+    shared_comporto: bool = False
+    comporto_extensions: frozenset[SeriousIllnessKind] = frozenset()
     carenza_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     waiting_shares: tuple[Decimal, ...] = ()
     normal_pay: bool = False

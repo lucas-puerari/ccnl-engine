@@ -65,14 +65,16 @@ def within_longest(hired: date, day: date) -> bool:
     return day < months_after(hired, _LONGEST_MONTHS)
 
 
-def _last_day(hired: date, day: date, episodes: Iterable[SicknessEpisode]) -> date:
+def _last_day(
+    hired: date, day: date, episodes: Iterable[SicknessEpisode], limit: date | None
+) -> date:
     """Return the last day of the longest probation, as known on ``day``.
 
     Returns:
         The day before the same day six months after the hire, moved on by
         each sick day of ``episodes`` before ``day`` and within it.
     """
-    last = months_after(hired, _LONGEST_MONTHS) - timedelta(days=1)
+    last = (limit or months_after(hired, _LONGEST_MONTHS)) - timedelta(days=1)
     sick = {e.started_on + timedelta(days=n) for e in episodes for n in range(e.days)}
     for absent in sorted(d for d in sick if hired <= d < day):
         if absent > last:
@@ -99,7 +101,7 @@ def probation_at(
     outside = hours is not None and hours <= _EXCLUDED_WEEKLY_HOURS
     if worker.hired_on is None or outside:
         return Probation.POSSIBLE
-    if day <= _last_day(worker.hired_on, day, episodes):
+    if day <= _last_day(worker.hired_on, day, episodes, worker.probation_limit_on):
         return Probation.POSSIBLE
     if day < months_after(worker.hired_on, _REPORTED_MONTHS):
         return Probation.IF_EXTENDED

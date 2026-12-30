@@ -8,6 +8,9 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
+from italian_payroll_engine.compensation.probation_exit.rules import (
+    first_day_after_maximum,
+)
 from italian_payroll_engine.employment.full_time.rules import part_time_ratio
 
 if TYPE_CHECKING:
@@ -55,6 +58,7 @@ class SicknessWorker:
     known_from: date | None = None
     fixed_term: bool = False
     probation_until: date | None = None
+    probation_limit_on: date | None = None
     apprentice: bool = False
     programme_months: int | None = None
     week_days: int | None = None
@@ -145,8 +149,14 @@ def worker_of(ctx: RunContext) -> SicknessWorker:
         ctx.repo.load_national_holidays(),
         ctx.opening.accrual.sickness_known_from,
     )
+    rules = ctx.contract.ccnl.work_rules
+    clause = None if rules is None else rules.probation_exit
+    limit = None
+    if clause is not None and clause.longest_days_by_level and facts.hired_on:
+        limit = first_day_after_maximum(clause, facts.hired_on, ctx.contract.level.code)
     return replace(
         facts,
+        probation_limit_on=limit,
         injury_spans=(
             *ctx.opening.accrual.injury_spans,
             *(

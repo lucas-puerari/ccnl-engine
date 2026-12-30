@@ -38,14 +38,14 @@ def _duty(*days: tuple[str, str] | None, level: str = "3A1") -> Decimal:
 
 @pytest.mark.parametrize(
     ("hours", "expected"),
-    [("1", "1.69"), ("3", "1.69"), ("4", "2.25"), ("7.5", "4.22"), ("0", "0.00")],
+    [("1", "1.69"), ("3", "1.69"), ("4", "2.25"), ("7.5", "5.77"), ("0", "0.00")],
 )
 def test_part_time_cash_duty_day(hours: str, expected: str) -> None:
     """Monthly EUR 126.62 / 30; floor 2/5 = 1.688266... euros.
 
     One hour: max(1/7.5, 2/5) = 2/5, EUR 1.69.
     Three hours: 3/7.5 = 2/5, EUR 1.69 exactly at the boundary.
-    Four hours: 4/7.5, EUR 2.25; 7.5 hours: EUR 4.22.
+    Four hours: 4/7.5, EUR 2.25; 7.5 hours: EUR 126.62 / 30 x 1.368 = EUR 5.77.
     No desk work: EUR 0, not the minimum.
     """
     assert _duty((hours, "7.5")) == Decimal(expected)

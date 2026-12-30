@@ -10,6 +10,7 @@ from typing import Literal, Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.compensation.allowance.duration.rules import DutyIncrease
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 
@@ -52,6 +53,7 @@ class DailyPresenceAllowance(BaseModel):
     tabellare_divisors: Mapping[int, int] = Field(default_factory=dict)
     uncommon_role: bool = False
     hired_after: date | None = None
+    duty_increase: DutyIncrease | None = None
     duty_floor: Decimal | None = None
     daily_divisor: int = 1
     eligible_levels: frozenset[str] | None = None

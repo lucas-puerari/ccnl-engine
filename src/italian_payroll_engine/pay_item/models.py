@@ -11,6 +11,7 @@ from italian_payroll_engine.pay_item.base.models import PayItemBase
 from italian_payroll_engine.pay_item.presence.models import PresenceWorkEarning
 from italian_payroll_engine.pay_item.severance.models import (
     OwnershipChangeItem,
+    ResignationIndemnityItem,
     TfrAccrualItem,
     TfrAdvanceItem,
     TfrSettlementItem,
@@ -307,6 +308,7 @@ PayItem = Annotated[
     | NoticeIndemnityItem
     | FixedTermIndemnityItem
     | OwnershipChangeItem
+    | ResignationIndemnityItem
     | TfrAccrualItem
     | TfrSettlementItem
     | TfrAdvanceItem

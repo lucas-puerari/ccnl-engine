@@ -37,6 +37,14 @@ PERIOD_DEFAULTS: Mapping[str, FieldDefault] = {
         "the indemnity the worker owes has a missing_fact "
         "withheld_from_worker blocker",
     ),
+    "NoticeIndemnityEvent.retirement_conditions_met": requires_fact(
+        "termination_notice",
+        "event.retirement_conditions_met",
+        _REPORTED,
+        "a resignation for just cause under a CCNL that pays months in addition "
+        "to the notice: they are paid as to a worker who does not retire, with a "
+        "provisional notice naming the fact",
+    ),
     "NoticeIndemnityEvent.ownership_changed_on": absence_is_fact(
         "no change of ownership of the firm before the end of the employment"
     ),

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import calendar
+from datetime import timedelta
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
@@ -149,12 +150,30 @@ def clause_pay_end(clause: ProbationExitPay, last: date) -> date:
     return last.replace(day=calendar.monthrange(last.year, last.month)[1])
 
 
+def first_day_after_maximum(clause: ProbationExitPay, hired: date, level: str) -> date:
+    """Return the first day past the ordinary maximum, before extensions.
+
+    On a 1 March hire the 30th day is 30 March; a 31 March dismissal
+    pays only through the actual exit, e.g. no employer month-end top-up.
+    A three-month maximum from that hire ends on 31 May.
+
+    Returns:
+        The hire date advanced by the level days, or the general months.
+    """
+    days = clause.longest_days_by_level.get(level)
+    if days is not None:
+        return hired + timedelta(days=days)
+    return months_after(hired, clause.longest_months)
+
+
 def probation_unknown(
     clause: ProbationExitPay | None,
     period: EmploymentPeriod | None,
     last: date,
     category: WorkerCategory | None = None,
     roles: frozenset[str] | None = None,
+    *,
+    level: str = "",
 ) -> CalculationIssue | None:
     """Return the notice of an early exit with a fact of the clause not stated.
 
@@ -166,7 +185,9 @@ def probation_unknown(
     if clause is None or period is None or period.ended_on != last:
         return None
     until = period.probation_until
-    if until is None and last >= months_after(period.started_on, clause.longest_months):
+    if until is None and last >= first_day_after_maximum(
+        clause, period.started_on, level
+    ):
         return None
     if until is not None and last > until:
         return None

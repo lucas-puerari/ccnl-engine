@@ -12,6 +12,7 @@ import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.probation_exit.rules import (
+    first_day_after_maximum,
     owed_clause,
     paid_until,
     probation_unknown,
@@ -220,3 +221,20 @@ def test_a_role_beside_the_categories(
     assert (None if issue is None else issue.fact) == missing
     paid = paid_until(found, period, ended, category, roles)
     assert paid == (date(2026, 3, 15) if owed and missing is None else None)
+
+
+def test_level_maximum_in_days() -> None:
+    """Use exactly thirty days including hire, not one calendar month."""
+    assert _CLAUSE is not None
+    clause = _CLAUSE.model_copy(
+        update={"longest_months": 3, "longest_days_by_level": {"U": 30}}
+    )
+    hired = date(2026, 2, 1)
+    assert first_day_after_maximum(clause, hired, "U") == date(2026, 3, 3)
+    assert first_day_after_maximum(clause, hired, "V") == date(2026, 5, 1)
+    for day, unknown in ((2, True), (3, False)):
+        ended = date(2026, 3, day)
+        worker = EmploymentPeriod(hired, ended, TerminationCause.DISMISSAL)
+        assert (
+            probation_unknown(clause, worker, ended, level="U") is not None
+        ) == unknown

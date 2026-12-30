@@ -1,0 +1,94 @@
+"""Direct tests of the common injury and sickness comporto."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from datetime import date, timedelta
+from decimal import Decimal
+
+import pytest
+
+from italian_payroll_engine.absence.insured.injury.comporto.rules import injury_comporto
+from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.sickness.counting.rules import with_window_counting
+from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.diagnosis import SeriousIllnessKind
+from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
+from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
+from italian_payroll_engine.sickness.term.rules import SicknessTerms
+
+
+@pytest.mark.parametrize(
+    ("aggregate", "kind", "last_full"),
+    [
+        (True, None, 160),
+        (True, SeriousIllnessKind.TUBERCULOSIS_CARE, 280),
+        (True, SeriousIllnessKind.SEVERE_DISABILITY, 280),
+        (True, SeriousIllnessKind.ONCOLOGICAL, 400),
+        (False, SeriousIllnessKind.ONCOLOGICAL, 360),
+    ],
+)
+def test_common_comporto_band_end(
+    aggregate: bool, kind: SeriousIllnessKind | None, last_full: int
+) -> None:
+    """The 48-month pool deducts 80 earlier days; the continuous pool does not."""
+    ccnl = with_window_counting(load_ccnl("bancari-abi"), aggregate)
+    work = ccnl.work_rules
+    assert work is not None
+    assert work.sickness_rules is not None
+    assert work.insured_absence is not None
+    assert work.insured_absence.injury is not None
+    injury = work.insured_absence.injury.for_worker(
+        apprentice=False, seniority_months=0, category=None
+    )
+    start = date(2026, 1, 1)
+    last = start + timedelta(days=last_full - 2)
+    span = last, last + timedelta(days=2)
+    old = SicknessEpisode(
+        "prior", start - timedelta(days=81), start - timedelta(days=2)
+    )
+    sick = SicknessTerms(
+        rules=SickPayRules(
+            load_sick_pay_rates(),
+            False,
+            work.sickness_rules,
+            worker=SicknessWorker(),
+        ),
+        history=SicknessHistory((old,)),
+    )
+    event = WorkInjuryEvent(start, span[1], serious_illness_kind=kind)
+    rules, recorded, _ = injury_comporto(injury, event, span, sick, 3)
+    assert rules is not None
+    assert [(b.day_from, b.rate) for b in rules.integration_bands] == [
+        (last_full - 2, Decimal(1)),
+        (last_full, Decimal(0)),
+    ]
+    assert (recorded is not None) == aggregate
+    assert injury_comporto(injury, event, span, SicknessTerms(), 3) == (
+        injury,
+        None,
+        (),
+    )
+
+
+def test_no_comporto_table_does_not_replace_injury_pay() -> None:
+    """Without a sickness table the original injury treatment remains."""
+    work = load_ccnl("bancari-abi").work_rules
+    assert work is not None
+    assert work.sickness_rules is not None
+    assert work.insured_absence is not None
+    assert work.insured_absence.injury is not None
+    injury = work.insured_absence.injury.for_worker(
+        apprentice=False, seniority_months=0, category=None
+    )
+    start = date(2026, 3, 10)
+    sickness = SickPayRules(load_sick_pay_rates(), False, work.sickness_rules)
+    no_table = replace(
+        sickness, ccnl=sickness.ccnl.model_copy(update={"comporto_bands": ()})
+    )
+    event = WorkInjuryEvent(start, start, serious_illness_kind=SeriousIllnessKind.AIDS)
+    assert injury_comporto(
+        injury, event, (start, start), SicknessTerms(rules=no_table), 3
+    ) == (injury, None, ())

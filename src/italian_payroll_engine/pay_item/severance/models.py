@@ -8,10 +8,17 @@ from italian_payroll_engine.pay_item.base.models import PayItemBase
 
 __all__ = [
     "OwnershipChangeItem",
+    "ResignationIndemnityItem",
     "TfrAccrualItem",
     "TfrAdvanceItem",
     "TfrSettlementItem",
 ]
+
+
+class ResignationIndemnityItem(PayItemBase):
+    """Additional end-of-employment payment on a resignation for just cause."""
+
+    kind: Literal["resignation_indemnity_item"] = "resignation_indemnity_item"
 
 
 class OwnershipChangeItem(PayItemBase):
