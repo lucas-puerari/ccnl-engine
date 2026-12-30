@@ -79,6 +79,9 @@ def test_fine_and_disciplinary_suspension_are_caller_imposed() -> None:
 def test_full_sick_pay_during_probation_and_reduced_bands() -> None:
     """Art. 20 c. 5 p. 17 and 2024 art. 94 c. 5 p. 110 pay sickness normally.
 
+    The full virtual base gives 2,132.25 x .80 x .025 = 42.65.
+    Paid gross in probation is 2,132.25 - 355.38 + 325.00 - 42.65 = 2,059.22.
+
     For 5 days, 2,132.25 / 30 * 5 = 355.38 is taken away and tabular
     1,949.99 / 30 * 5 = 325.00 is restored; the first ten days lose the
     accessory part under art. 71 of D.L. 112/2008.
@@ -98,7 +101,7 @@ def test_full_sick_pay_during_probation_and_reduced_bands() -> None:
     )
     assert _item(short, "_evt0_crnz") == Decimal(195)
     assert _item(short, "_evt0_intg") == Decimal(130)
-    assert short.period_gross - short.unpaid_absence_deduction == Decimal("2101.87")
+    assert short.period_gross - short.unpaid_absence_deduction == Decimal("2059.22")
 
     boundary = _run(SicknessEpisode("long", date(2025, 6, 5), date(2026, 3, 31)))
     reduced = _run(SicknessEpisode("long", date(2025, 6, 4), date(2026, 3, 31)))
