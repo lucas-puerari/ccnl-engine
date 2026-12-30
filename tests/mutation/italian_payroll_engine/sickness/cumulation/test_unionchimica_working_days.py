@@ -24,10 +24,12 @@ import pytest
 from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
-from italian_payroll_engine.sickness.cumulation import limits as lim
+from italian_payroll_engine.sickness.cumulation.limits import rules as lim
 from italian_payroll_engine.sickness.cumulation.rules import CumulativeTreatment
-from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
-from italian_payroll_engine.sickness.integration.cumulation import SicknessCumulation
+from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
+from italian_payroll_engine.sickness.integration.cumulation.models import (
+    SicknessCumulation,
+)
 from italian_payroll_engine.sickness.integration.models import SicknessRules
 from italian_payroll_engine.sickness.models import SicknessEpisode
 

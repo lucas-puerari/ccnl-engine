@@ -24,11 +24,11 @@ from italian_payroll_engine.calendar.holiday.loaders import load_national_holida
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
-from italian_payroll_engine.sickness.cumulation.extended import disability_unpaid
+from italian_payroll_engine.sickness.cumulation.extended.rules import disability_unpaid
 from italian_payroll_engine.sickness.cumulation.handlers import cumulation_issues
 from italian_payroll_engine.sickness.cumulation.results import cumulation_report
 from italian_payroll_engine.sickness.cumulation.rules import CumulativeTreatment
-from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.sickness.term.rules import SicknessTerms
 

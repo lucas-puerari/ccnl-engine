@@ -38,7 +38,7 @@ from italian_payroll_engine.run.models import RunKind
 from italian_payroll_engine.sickness.cure.rules import cure_terms
 from italian_payroll_engine.sickness.day.rules import SickDayKind
 from italian_payroll_engine.sickness.handlers import _span as episode_span
-from italian_payroll_engine.sickness.history import SicknessHistory
+from italian_payroll_engine.sickness.history.models import SicknessHistory
 from italian_payroll_engine.sickness.pay.handlers import episode_pay
 from italian_payroll_engine.sickness.services import sickness_terms
 from italian_payroll_engine.variable_pay.commission.rules import monthly_commission

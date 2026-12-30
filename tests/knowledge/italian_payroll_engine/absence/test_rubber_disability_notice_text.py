@@ -11,7 +11,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.sickness.cumulation.worker import disabled_of
+from italian_payroll_engine.sickness.cumulation.worker.models import disabled_of
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 

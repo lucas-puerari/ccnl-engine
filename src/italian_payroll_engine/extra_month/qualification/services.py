@@ -42,7 +42,7 @@ from italian_payroll_engine.provenance.source.rule.models import (
     RuleProvenance,
 )
 from italian_payroll_engine.run.models import PayrollRun
-from italian_payroll_engine.sickness.cumulation.worker import worker_facts
+from italian_payroll_engine.sickness.cumulation.worker.models import worker_facts
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -64,7 +64,7 @@ if TYPE_CHECKING:
     )
     from italian_payroll_engine.extra_month.schedule.models import ExtraMonthSchedule
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
-    from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+    from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
     from italian_payroll_engine.sickness.models import SicknessEpisode
 
 

@@ -26,7 +26,9 @@ from italian_payroll_engine.sickness.cumulation.results import CumulationReport
 from italian_payroll_engine.sickness.integration.band.models import (
     SicknessSeniorityBand,
 )
-from italian_payroll_engine.sickness.integration.cumulation import SicknessCumulation
+from italian_payroll_engine.sickness.integration.cumulation.models import (
+    SicknessCumulation,
+)
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.sickness.term.rules import SicknessTerms
 

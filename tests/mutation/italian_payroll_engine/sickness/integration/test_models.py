@@ -20,9 +20,11 @@ from italian_payroll_engine.sickness.integration.band.models import (
 from italian_payroll_engine.sickness.integration.condition.models import (
     ShortAbsenceReduction,
 )
-from italian_payroll_engine.sickness.integration.cumulation import SicknessCumulation
+from italian_payroll_engine.sickness.integration.cumulation.models import (
+    SicknessCumulation,
+)
 from italian_payroll_engine.sickness.integration.models import SicknessRules
-from italian_payroll_engine.sickness.integration.tier import SicknessTier
+from italian_payroll_engine.sickness.integration.tier.models import SicknessTier
 
 _ONE = Decimal(1)
 _BANDS = (

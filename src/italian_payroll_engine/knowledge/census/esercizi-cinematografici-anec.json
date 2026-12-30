@@ -629,7 +629,7 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/sickness/test_anec_half_integration.py::test_half_of_the_gap_to_the_full_pay"
+        "tests/mutation/italian_payroll_engine/sickness/pay/reduced/test_anec_half_integration.py::test_half_of_the_gap_to_the_full_pay"
       ],
       "remediation": "Recheck linked scenario on agreement renewal."
     },

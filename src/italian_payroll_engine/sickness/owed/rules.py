@@ -7,7 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.errors import MissingRuleError
-from italian_payroll_engine.sickness.day.condition import in_probation
+from italian_payroll_engine.sickness.day.condition.rules import in_probation
 
 if TYPE_CHECKING:
     from datetime import date
