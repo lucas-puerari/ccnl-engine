@@ -66,6 +66,13 @@ def render_page(rows: dict[str, Row], packets: Iterable[str]) -> str:
         ),
         "",
         (
+            "I pacchetti usano lavoratori inventati, calcolati con un altro "
+            "programma paghe, PagheOpen: valgono meno di una busta paga reale. "
+            "Se il programma non ha la tabella del contratto, la paga l'abbiamo "
+            "inserita noi e il minimo e il lordo non contano come confrontati."
+        ),
+        "",
+        (
             "Apri il registro per le prove e i limiti dei confronti. "
             "Per i requisiti del modello vedi [Completezza](completeness.md)."
         ),

@@ -4,6 +4,8 @@
 
 Quali totali hanno un confronto esterno? La riga mostra lo stato del CCNL, il numero di pacchetti confrontati con un risultato esterno e quanti totali distinti sono stati confrontati, anche su buste paga reali o esempi ufficiali. Ogni totale conta una sola volta. Le ultime colonne separano le corrispondenze dalle differenze spiegate. Una singola voce, un'aliquota o un calcolo manuale non bastano.
 
+I pacchetti usano lavoratori inventati, calcolati con un altro programma paghe, PagheOpen: valgono meno di una busta paga reale. Se il programma non ha la tabella del contratto, la paga l'abbiamo inserita noi e il minimo e il lordo non contano come confrontati.
+
 Apri il registro per le prove e i limiti dei confronti. Per i requisiti del modello vedi [Completezza](completeness.md).
 
 ## Confronti indipendenti { #independent-comparisons }
