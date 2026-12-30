@@ -4487,6 +4487,7 @@
         "apprentices_permanent": true,
         "excludes_probation": true,
         "on_statement": true,
+        "solidarity_rate": "0.1",
         "provenance": {
           "status": "verified",
           "location": {
@@ -4501,7 +4502,7 @@
             "section": "Titolo IV, paragrafi A e C cc. 1, 6-8; 2023 renewal p. 7 c. 3",
             "quote": "€ 8,00 mensili a carico del lavoratore aderente; € 8,00 mensili a carico dell'azienda; I contributi ... decorreranno dalla data di adesione dei singoli lavoratori al Fondo costituito ed operante."
           },
-          "transformation": "In 2023 only, membership is voluntary: the employer states fasg_p_2023 in contractual_funds for an eligible member and pays EUR 8, with EUR 8 withheld from the worker. From January 2024 the separate compulsory fasg_p entry pays EUR 14 of the employer alone. The employer's EUR 2.50 one-off is due for each employee in force unless already paid, whereas the worker's EUR 2.50 is due on enrolment; neither is represented by this monthly entry.",
+          "transformation": "In 2023 only, membership is voluntary: the employer states fasg_p_2023 in contractual_funds for an eligible member and pays EUR 8, with EUR 8 withheld from the worker. From January 2024 the separate compulsory fasg_p entry pays EUR 14 of the employer alone. The employer's EUR 2.50 one-off is due for each employee in force unless already paid, whereas the worker's EUR 2.50 is due on enrolment; neither is represented by this monthly entry. The employer also owes INPS solidarity at 10% of its share (D.L. 103/1991 art. 9-bis, converted by L. 166/1991). EUR 8.00 gives EUR 0.80; no solidarity on the worker share.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -4532,6 +4533,7 @@
           }
         },
         "default_paid": true,
+        "solidarity_rate": "0.1",
         "provenance": {
           "status": "verified",
           "location": {
@@ -4546,7 +4548,7 @@
             "section": "Title IV, paragraphs A and C cc. 1, 6",
             "quote": "A decorrere dal 1° gennaio 2024 i lavoratori sotto specificati sono iscritti [...] i lavoratori operai, qualifiche speciali, impiegati e quadri, non in prova, con rapporto di lavoro a tempo indeterminato [...] i lavoratori non in prova con contratto di apprendistato e con contratto a tempo determinato di durata non inferiore a 12 mesi [...] A decorrere dal 1° gennaio 2024 + il contributo-di € 14 mensili [...] sarà a carico dell'azienda"
           },
-          "transformation": "Employer owes EUR 14 monthly for every eligible worker, including apprentices and fixed-term contracts of at least 12 months; excludes probation. Deleted old optional enrolment wording is replaced by automatic registration from 1 January 2024. Pay the industry scheme by default if the employer does not state its funds (EUR 14 monthly); an employer with an alternative company scheme names that instead. No extra-month contribution is printed.",
+          "transformation": "Employer owes EUR 14 monthly for every eligible worker, including apprentices and fixed-term contracts of at least 12 months; excludes probation. Deleted old optional enrolment wording is replaced by automatic registration from 1 January 2024. Pay the industry scheme by default if the employer does not state its funds (EUR 14 monthly); an employer with an alternative company scheme names that instead. No extra-month contribution is printed. The employer also owes INPS solidarity at 10% of its share (D.L. 103/1991 art. 9-bis, converted by L. 166/1991). EUR 14.00 gives EUR 1.40 per month.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -4577,6 +4579,7 @@
         "apprentices_permanent": true,
         "excludes_probation": true,
         "on_statement": true,
+        "solidarity_rate": "0.1",
         "provenance": {
           "status": "verified",
           "location": {
@@ -4591,7 +4594,7 @@
             "section": "Title IV, paragraph C c. 8",
             "quote": "Il contributo mensile previsto al precedente comma 6 sarà corrisposto anche ai dipendenti di aziende nelle quali operino, alla data del 1° gennaio 2023, forme di assistenza sanitaria integrativa a livello aziendale. [...] il contributo è da destinarsi esclusivamente a forme di assistenza sanitaria integrativa aziendale."
           },
-          "transformation": "The EUR 14 employer contribution goes to a company health scheme only if it was already operating on 1 January 2023; otherwise it goes to the national scheme, not to the employee in cash. Employer must name fasg_p_company, rather than fasg_p, in contractual_funds if that dated condition applies; when no eligible scheme is stated, pay the national scheme by default. Company scheme allocation follows the company agreement and is not inferred.",
+          "transformation": "The EUR 14 employer contribution goes to a company health scheme only if it was already operating on 1 January 2023; otherwise it goes to the national scheme, not to the employee in cash. Employer must name fasg_p_company, rather than fasg_p, in contractual_funds if that dated condition applies; when no eligible scheme is stated, pay the national scheme by default. Company scheme allocation follows the company agreement and is not inferred. DECLARED READING: the same INPS solidarity applies to the qualifying company scheme as to the industry fund. Article 9-bis covers supplementary assistance funds and schemes set out in collective or company arrangements (D.L. 103/1991 art. 9-bis, converted by L. 166/1991). EUR 14.00 gives EUR 1.40 per month.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -4644,7 +4647,7 @@
             "section": "Title IV, paragraph C c. 7",
             "quote": "i lavoratori iscritti potranno integrare il piano sanitario del FASG&P mediante contribuzione a proprio carico pari a € 7 mensili, con trattenuta mensile sul cedolino"
           },
-          "transformation": "Withhold EUR 7 per regular month only when the worker states the optional upgraded plan in fund_opt_ins; no employer top-up for this option. Without a stated worker option withhold EUR 0. The regular EUR 14 employer contribution is a different fund entry and remains due.",
+          "transformation": "Withhold EUR 7 per regular month only when the worker states the optional upgraded plan in fund_opt_ins; no employer top-up for this option. Without a stated worker option withhold EUR 0. The regular EUR 14 employer contribution is a different fund entry and remains due. The upgrade has no employer share and so bears no separate INPS solidarity; the employer share of the base plan still bears it.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -8482,7 +8485,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "0f6c2d09a7223b3c906d5ef6e3491d4e00867899cbf5cdd85edc69f8f430f8b9",
+    "source_hash": "e0215743e9c897f9bf95e5ccdd36223f433d48ace059198f4b13ef7b032cb5de",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -51,7 +51,7 @@ a ogni livello sono elencati in
 | `edilizia-artigianato-cna` | 4 | ordinary month, 2026-03, dati fittizi | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, employee_contributions, tfr | employer_contributions, tax, net, employer_cost | nessuno |
 | `gomma-plastica-federazione-gomma-plastica` | F | ordinary month, 2026-03, dati fittizi | PagheOpen 02.80.34, tables of 2026-10-15 | employee_contributions, employer_contributions, tfr | tax, net | base_salary, gross, employer_cost |
 | `gomma-plastica-federazione-gomma-plastica` | F | ordinary month, 2026-03, dati fittizi | PagheOpen 02.80.34, tables of 2026-10-15 | nessuno | base_salary, gross, employee_contributions, employer_contributions, tfr, employer_cost | tax, net |
-| `tessile-smi` | 3 | ordinary month, 2026-03, dati fittizi | PagheOpen 02.80.34, tables of 2026-10-15 | employee_contributions, employer_contributions, tax, net, tfr | nessuno | base_salary, gross, employer_cost |
+| `tessile-smi` | 3 | ordinary month, 2026-03, dati fittizi | PagheOpen 02.80.34, tables of 2026-10-15 | employee_contributions, tax, net, tfr | employer_contributions | base_salary, gross, employer_cost |
 | `tessile-smi` | 3 | ordinary month, 2026-03, dati fittizi | PagheOpen 02.80.34, tables of 2026-10-15 | nessuno | base_salary, gross, employee_contributions, employer_contributions, tfr, employer_cost | tax, net |
 | `uneba-uneba` | 4S | ordinary month, 2026-03, dati fittizi | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | nessuno |
 | `acconciatura-estetica-confartigianato` | 3 | ordinary month, 2026-03, dati fittizi | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | nessuno |
@@ -108,7 +108,7 @@ Totali corrispondenti a un risultato indipendente per CCNL (pacchetti di verific
 - `dmo-federdistribuzione`: base_salary, gross, tfr
 - `edilizia-artigianato-cna`: base_salary, gross, employee_contributions, tfr
 - `gomma-plastica-federazione-gomma-plastica`: employee_contributions, employer_contributions, tfr
-- `tessile-smi`: employee_contributions, employer_contributions, tax, net, tfr
+- `tessile-smi`: employee_contributions, tax, net, tfr
 - `uneba-uneba`: base_salary, gross, tfr
 - `acconciatura-estetica-confartigianato`: base_salary, gross, tfr
 - `pulizia-artigianato-confartigianato`: base_salary, gross, tfr
@@ -156,7 +156,7 @@ Prova di ogni totale dei CCNL verificati: `indipendente` indica un risultato est
 | `dmo-federdistribuzione` | indipendente | indipendente | spiegato | spiegato | spiegato | spiegato | indipendente | spiegato |
 | `edilizia-artigianato-cna` | indipendente | indipendente | indipendente | spiegato | spiegato | spiegato | indipendente | spiegato |
 | `gomma-plastica-federazione-gomma-plastica` | spiegato | spiegato | indipendente | indipendente | spiegato | spiegato | indipendente | spiegato |
-| `tessile-smi` | spiegato | spiegato | indipendente | indipendente | indipendente | indipendente | indipendente | spiegato |
+| `tessile-smi` | spiegato | spiegato | indipendente | spiegato | indipendente | indipendente | indipendente | spiegato |
 | `uneba-uneba` | indipendente | indipendente | spiegato | spiegato | spiegato | spiegato | indipendente | spiegato |
 | `acconciatura-estetica-confartigianato` | indipendente | indipendente | spiegato | spiegato | spiegato | spiegato | indipendente | spiegato |
 | `pulizia-artigianato-confartigianato` | indipendente | indipendente | spiegato | spiegato | spiegato | spiegato | indipendente | spiegato |
@@ -176,7 +176,7 @@ Prova di ogni totale dei CCNL verificati: `indipendente` indica un risultato est
 | `autoscuole-unasca` | spiegato | spiegato | spiegato | spiegato | indipendente | spiegato | indipendente | spiegato |
 | `aziende-termali-federterme` | spiegato | spiegato | spiegato | spiegato | spiegato | spiegato | spiegato | spiegato |
 
-Totali con un confronto indipendente: 122 su 336; netto 5 su 42; costo del datore 1 su 42.
+Totali con un confronto indipendente: 121 su 336; netto 5 su 42; costo del datore 1 su 42.
 
 Cosa il risultato esterno non prova e quale testo lo prova:
 

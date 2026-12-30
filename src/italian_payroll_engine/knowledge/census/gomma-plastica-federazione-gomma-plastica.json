@@ -716,7 +716,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_rubber_health_fund_text.py::test_unnamed_industry_fund_and_named_company_scheme_pay_once"
       ],
-      "remediation": "Only a company health scheme operating on 1 January 2023 qualifies for the EUR 14 company route under Title IV C.8; the employer must identify that historical fact, otherwise use the national fund."
+      "remediation": "Only a company health scheme operating on 1 January 2023 qualifies for the EUR 14 company route under Title IV C.8; the employer must identify that historical fact, otherwise use the national fund. The same statutory 10% INPS solidarity applies to the company scheme: EUR 1.40 on EUR 14.00."
     },
     {
       "id": "healthcare_contribution_employer_2024_14",
@@ -732,9 +732,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_rubber_health_fund_text.py::test_unnamed_industry_fund_and_named_company_scheme_pay_once",
-        "tests/knowledge/italian_payroll_engine/pension_fund/test_rubber_no_enrolment_text.py::test_no_pension_enrolment_still_pays_the_employer_health_fund"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_rubber_no_enrolment_text.py::test_no_pension_enrolment_still_pays_the_employer_health_fund",
+        "tests/knowledge/italian_payroll_engine/compensation/test_rubber_health_fund_text.py::test_2023_opted_in_worker_and_employer_each_pay_eight_euro"
       ],
-      "remediation": "Title IV A excludes probation and fixed-term contracts shorter than 12 months do not receive the EUR 14 contribution."
+      "remediation": "Title IV A excludes probation and fixed-term contracts shorter than 12 months do not receive the EUR 14 contribution. The employer also owes INPS solidarity at 10% of its share (D.L. 103/1991 art. 9-bis, converted by L. 166/1991). The 2023 opt-in fund separately bears EUR 0.80 on the EUR 8.00 employer share; neither worker share is a solidarity base."
     },
     {
       "id": "healthcare_contribution_optional_employee_7",
@@ -751,7 +752,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_rubber_health_fund_text.py::test_company_scheme_and_optional_upgraded_plan"
       ],
-      "remediation": "Payroll withholds only after explicit opt-in: Title IV C.7 charges the enrolled worker EUR 7 monthly, not the employer."
+      "remediation": "Payroll withholds only after explicit opt-in: Title IV C.7 charges the enrolled worker EUR 7 monthly, not the employer. No extra employer share or solidarity is due on the upgrade itself."
     },
     {
       "id": "healthcare_contribution_violence_leave",
@@ -768,7 +769,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_rubber_eight_clauses_text.py::test_health_contribution_continues_during_approved_leave"
       ],
-      "remediation": "Renewal Titolo I E p. 10: 'il mantenimento della contribuzione mensile a carico dell’azienda al FasG&P per le lavoratrici iscritte durante il periodo di congedo'. Employer establishes approval, membership and the maximum four quarters after grant; an enrolled F worker with a stated unpaid leave day retains EUR 14 of employer fund contribution rather than EUR 0."
+      "remediation": "Renewal Titolo I E p. 10: 'il mantenimento della contribuzione mensile a carico dell’azienda al FasG&P per le lavoratrici iscritte durante il periodo di congedo'. Employer establishes approval, membership and the maximum four quarters after grant; an enrolled F worker with a stated unpaid leave day retains EUR 14 of employer fund contribution rather than EUR 0. The retained employer share bears EUR 1.40 INPS solidarity."
     },
     {
       "id": "late_pay_interest_employer_delay",

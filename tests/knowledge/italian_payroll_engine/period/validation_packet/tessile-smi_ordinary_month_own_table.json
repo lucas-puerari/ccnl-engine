@@ -76,12 +76,12 @@
     },
     {
       "output": "employer_contributions",
-      "value": "538.48",
+      "value": "540.48",
       "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "Provider 457.70: INPS whole-euro base 1575 x 29.06% = 457.695, rounded to cents. Engine 538.48: 1853 x 29.06% = 538.4818. Difference +80.78 is from pay, not a rate change. Neither INAIL nor contractual fund shares are in this INPS total."
+      "explanation": "Provider 457.70: INPS whole-euro base 1575 x 29.06% = 457.695, rounded to cents. Engine 540.48: 1853 x 29.06% = 538.4818, plus 1.80 + 0.20, the 10% INPS solidarity contribution on the 18.00 Sanimoda and 2.00 LTC employer shares, which the program does not hold. Difference +82.78 = 80.78 from pay, not a rate change, + 2.00. INAIL excluded."
     },
     {
       "output": "tax",
@@ -112,12 +112,12 @@
     },
     {
       "output": "employer_cost",
-      "value": "2539.65",
+      "value": "2541.65",
       "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "Provider components sum to 2141.83 = 1575.31 gross + 457.70 employer INPS + 108.82 TFR. This sum is ours; the program stores no employer-cost total. Engine 2539.65 = 1853.17 + 538.48 + 128.00 + 18.00 Sanimoda + 2.00 Sanimoda LTC. Difference +397.82 = 277.86 gross + 80.78 INPS + 19.18 TFR + 20.00 mandatory employer shares absent from the program's payslip. INAIL excluded on both sides."
+      "explanation": "Provider components sum to 2141.83 = 1575.31 gross + 457.70 employer INPS + 108.82 TFR. This sum is ours; the program stores no employer-cost total. Engine 2541.65 = 1853.17 + 540.48 + 128.00 + 18.00 Sanimoda + 2.00 Sanimoda LTC. Difference +399.82 = 277.86 gross + 82.78 INPS + 19.18 TFR + 20.00 mandatory employer shares absent from the program's payslip. INAIL excluded on both sides."
     }
   ],
   "review": {
@@ -177,7 +177,7 @@
     },
     "date": "2026-12-30",
     "reason": "Same synthetic inputs calculated by independent payroll software on its own obsolete signed-table pay",
-    "closure_evidence": "Provider's own table has 1575.31, the signed level-3 ERN until March 2017. Current 1853.17 is from the signed 2024 renewal; 277.86 is traced step by step through the signed level-3 tables. INPS and TFR differences follow from pay and rounding; employer cost also includes the engine's 20.00 Sanimoda and LTC shares.",
+    "closure_evidence": "Provider's own table has 1575.31, the signed level-3 ERN until March 2017. Current 1853.17 is from the signed 2024 renewal; 277.86 is traced step by step through the signed level-3 tables. INPS and TFR differences follow from pay and rounding; employer cost also includes the engine's 20.00 Sanimoda and LTC shares. The employer INPS of the engine also holds 2.00 of solidarity contribution on the Sanimoda and LTC shares, which the program does not compute.",
     "artifact_sha256": "e957e3ce2b4df29f7e172d1ec8723b1f6e31c6af893f228a5f42b68d833c1b58",
     "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
   }

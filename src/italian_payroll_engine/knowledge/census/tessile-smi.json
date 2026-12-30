@@ -793,7 +793,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_health_funds_text.py::test_ordinary_month_pays_both_employer_shares",
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_health_funds_text.py::test_fund_share_is_not_reduced_for_half_time"
       ],
-      "remediation": "Art. 80 LTC pays EUR 2 per month; fixed-term nine-month boundary and employer alternative coverage are not tested."
+      "remediation": "Art. 80 LTC pays EUR 2 per month; fixed-term nine-month boundary and employer alternative coverage are not tested. The employer also owes INPS solidarity at 10% of its share (D.L. 103/1991 art. 9-bis, converted by L. 166/1991). The collectively agreed LTC insurance is supplementary assistance under paragraph 1; EUR 0.20 is due monthly."
     },
     {
       "id": "health_fund_sanimoda_2026",
@@ -812,7 +812,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_health_funds_text.py::test_health_increase_starts_on_january_first_2026",
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_health_funds_text.py::test_fund_share_is_not_reduced_for_half_time"
       ],
-      "remediation": "Art. 80 pays EUR 18 from January 2026 after EUR 15; probation, fixed terms under nine months and alternate cover are not tested."
+      "remediation": "Art. 80 pays EUR 18 from January 2026 after EUR 15; probation, fixed terms under nine months and alternate cover are not tested. The employer also owes INPS solidarity at 10% of its share (D.L. 103/1991 art. 9-bis, converted by L. 166/1991)."
     },
     {
       "id": "late_payment_interest",
