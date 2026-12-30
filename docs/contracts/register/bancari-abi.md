@@ -10,7 +10,7 @@
 | **Lavoratori** | 291.295 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 253 su 271 |
+| **Clausole con risposta** | 264 su 271 |
 
 [← Scheda del contratto](../bancari-abi.md)
 
@@ -37,7 +37,7 @@ Dal registro delle capacità del motore. Le funzioni che dipendono da un evento 
 | **Calcolo di base** | ⚠️ |
 | **Limiti di questo contratto** | base_salary, sunday_holiday |
 
-Semplificazioni documentate: 1. Funzioni mancanti: 2. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
+Semplificazioni documentate: 2. Funzioni mancanti: 2. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
 
 ## Affidabilità
 
@@ -1394,6 +1394,13 @@ Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli 
     **Quando:** si applica `inps_employer`.
 
     **Come si risolve:** Resolved as a duplicate of bancari-abi/inps_sector_rates_unsourced (review of 2026-10-30), itself closed on 2026-12-06 by maintainer decision: both say the credito employer rate is not confirmed by a 2026 INPS source. contribution/2026/credito.json now takes 26.76 from the INPS 2012 table and keeps the Fondo di solidarietà out of the totals, in parameters.solidarity_fund.
+
+!!! warning "bancari-abi/inflation_reconciliation · base_salary · effetto sugli importi: unknown · awaiting_publication"
+    Signed coordinated CCNL, Appendix 11 art. 2, PDF p. 399: 'L'eventuale recupero di detti significativi' is contingent on the parties assessing the gap. No amount is established by the text and no automatic index uplift is applied.
+
+    **Quando:** si applica `base_salary`; dal 2027-01-01.
+
+    **Come si risolve:** Read the parties’ decision, then model any agreed amounts and the operative date, including arrears if due. Do not infer the decision from an index.
 
 ### Di tutto il motore
 
