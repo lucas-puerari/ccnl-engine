@@ -1953,7 +1953,8 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_textile_smi_six_rows_text.py::test_sickness_fixed_term_comporto"
+        "tests/knowledge/italian_payroll_engine/sickness/test_textile_smi_six_rows_text.py::test_sickness_fixed_term_comporto",
+        "tests/knowledge/italian_payroll_engine/sickness/test_textile_smi_six_rows_text.py::test_the_fixed_term_limit_holds_in_retail_and_for_every_role"
       ],
       "remediation": "Art. 29 p. 43: “un terzo della durata del contratto a termine con un minimo di 30 giorni”; employer sick pay ends at comporto."
     },

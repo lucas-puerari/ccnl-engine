@@ -13904,7 +13904,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "74bf8404131b7de01de6d33268be2cba0d295f98a3f9fc92676af8b37570603b",
+    "source_hash": "65454b6ee2a73edf6ad1c96e9ab2108bb939e013310c0c92e3b59f17f7745943",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -18857,6 +18857,36 @@
             "comporto_days": 394
           }
         ],
+        "fixed_term_comporto_share": {
+          "divisor": 3,
+          "minimum_days": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL SMI signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "43",
+              "section": "Art. 29",
+              "quote": "pari a un terzo della durata del contratto a termine con un minimo di 30 giorni; [...] Il trattamento economico di malattia a carico dell’azienda cessa alla scadenza del periodo di comporto."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-30T01:11:10+01:00",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-30T01:11:10+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-30-claude-opus-5-6-textile-fixed-term-everywhere"
+            },
+            "transformation": "Art. 29 covers every fixed-term contract: the retail protocol derogates only from art. 62 paragraph B and the cotton rules change only the first three days. The lower of this limit and the general one applies."
+          }
+        },
         "net_basis": true,
         "day_bands": [
           {
@@ -18914,6 +18944,36 @@
             "comporto_days": 394
           }
         ],
+        "fixed_term_comporto_share": {
+          "divisor": 3,
+          "minimum_days": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL SMI signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "43",
+              "section": "Art. 29",
+              "quote": "pari a un terzo della durata del contratto a termine con un minimo di 30 giorni; [...] Il trattamento economico di malattia a carico dell’azienda cessa alla scadenza del periodo di comporto."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-30T01:11:10+01:00",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-30T01:11:10+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-30-claude-opus-5-6-textile-fixed-term-everywhere"
+            },
+            "transformation": "Art. 29 covers every fixed-term contract: the retail protocol derogates only from art. 62 paragraph B and the cotton rules change only the first three days. The lower of this limit and the general one applies."
+          }
+        },
         "net_basis": true,
         "day_bands": [
           {
@@ -18971,6 +19031,36 @@
             "comporto_days": 394
           }
         ],
+        "fixed_term_comporto_share": {
+          "divisor": 3,
+          "minimum_days": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL SMI signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "43",
+              "section": "Art. 29",
+              "quote": "pari a un terzo della durata del contratto a termine con un minimo di 30 giorni; [...] Il trattamento economico di malattia a carico dell’azienda cessa alla scadenza del periodo di comporto."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-30T01:11:10+01:00",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-30T01:11:10+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-30-claude-opus-5-6-textile-fixed-term-everywhere"
+            },
+            "transformation": "Art. 29 covers every fixed-term contract: the retail protocol derogates only from art. 62 paragraph B and the cotton rules change only the first three days. The lower of this limit and the general one applies."
+          }
+        },
         "net_basis": true,
         "day_bands": [
           {
@@ -19149,6 +19239,36 @@
               "seniority_after_months": 60
             }
           ],
+          "fixed_term_comporto_share": {
+            "divisor": 3,
+            "minimum_days": 30,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "tessile-smi-testo-coordinato-2022",
+                  "title": "CCNL SMI signed 31 January 2022",
+                  "kind": "associazione",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                  "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                },
+                "page": "43",
+                "section": "Art. 29",
+                "quote": "pari a un terzo della durata del contratto a termine con un minimo di 30 giorni; [...] Il trattamento economico di malattia a carico dell’azienda cessa alla scadenza del periodo di comporto."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-30T01:11:10+01:00",
+                "effective_from": "2025-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-30T01:11:10+01:00",
+                "verification_status": "verified",
+                "review_id": "2026-12-30-claude-opus-5-6-textile-fixed-term-everywhere"
+              },
+              "transformation": "Art. 29 covers every fixed-term contract: the retail protocol derogates only from art. 62 paragraph B and the cotton rules change only the first three days. The lower of this limit and the general one applies."
+            }
+          },
           "net_basis": true,
           "day_bands": [
             {
@@ -19220,6 +19340,36 @@
                 "seniority_after_months": 60
               }
             ],
+            "fixed_term_comporto_share": {
+              "divisor": 3,
+              "minimum_days": 30,
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "tessile-smi-testo-coordinato-2022",
+                    "title": "CCNL SMI signed 31 January 2022",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                    "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                  },
+                  "page": "43",
+                  "section": "Art. 29",
+                  "quote": "pari a un terzo della durata del contratto a termine con un minimo di 30 giorni; [...] Il trattamento economico di malattia a carico dell’azienda cessa alla scadenza del periodo di comporto."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-30T01:11:10+01:00",
+                  "effective_from": "2025-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-30T01:11:10+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-30-claude-opus-5-6-textile-fixed-term-everywhere"
+                },
+                "transformation": "Art. 29 covers every fixed-term contract: the retail protocol derogates only from art. 62 paragraph B and the cotton rules change only the first three days. The lower of this limit and the general one applies."
+              }
+            },
             "day_bands": [
               {
                 "day_from": 123,
@@ -19288,6 +19438,36 @@
                 "seniority_after_months": 60
               }
             ],
+            "fixed_term_comporto_share": {
+              "divisor": 3,
+              "minimum_days": 30,
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "tessile-smi-testo-coordinato-2022",
+                    "title": "CCNL SMI signed 31 January 2022",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                    "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                  },
+                  "page": "43",
+                  "section": "Art. 29",
+                  "quote": "pari a un terzo della durata del contratto a termine con un minimo di 30 giorni; [...] Il trattamento economico di malattia a carico dell’azienda cessa alla scadenza del periodo di comporto."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-30T01:11:10+01:00",
+                  "effective_from": "2025-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-30T01:11:10+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-30-claude-opus-5-6-textile-fixed-term-everywhere"
+                },
+                "transformation": "Art. 29 covers every fixed-term contract: the retail protocol derogates only from art. 62 paragraph B and the cotton rules change only the first three days. The lower of this limit and the general one applies."
+              }
+            },
             "day_bands": [
               {
                 "day_from": 123,
@@ -25067,6 +25247,32 @@
           "The points of the first reading that changed the pay were corrected on the same day by gpt-6-sol: the entries that end in a1 to b10 and the ones on the photogravure award, the higher duties and the interruption name them. The other incomplete statements were not settled one by one.",
           "Still a declared reading: the amount of the photogravure award in months 19 to 24, which the text leaves out."
         ]
+      },
+      {
+        "id": "2026-12-30-claude-opus-5-6-textile-fixed-term-everywhere",
+        "date": "2026-12-30",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.subsector_rules.retail_distribution.sickness_rules.fixed_term_comporto_share",
+          "work_rules.subsector_rules.retail_distribution.sickness_rules_by_category.impiegato.fixed_term_comporto_share",
+          "work_rules.subsector_rules.retail_distribution.sickness_rules_by_category.quadro.fixed_term_comporto_share",
+          "work_rules.sickness_rules_by_role.cotton_machine_printer.fixed_term_comporto_share",
+          "work_rules.sickness_rules_by_role.cotton_spinning_assistant.fixed_term_comporto_share",
+          "work_rules.sickness_rules_by_role.cotton_finishing_printer.fixed_term_comporto_share"
+        ],
+        "scope": "Art. 29 p. 43 with Protocollo 5 pp. 183-184 and the cotton rules p. 171: the sickness limit of fixed-term staff was missing in retail and for three cotton roles",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The limit of one third of the contract, at least 30 days, was applied to the general rules only. It now applies to retail and to the three cotton roles too."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
