@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.home_work.inputs import HomeWorkFacts
@@ -53,9 +54,10 @@ def _request(
         "work_pattern": None,
         "roles": frozenset(),
         "level_code": "4",
-        "employer": SimpleNamespace(subsector=None),
+        "employer": EmployerProfile(headcount=Headcount(50)),
         "contract_type": None,
         "full_time_week_days": None,
+        "rota": None,
         "weekly_hours": None,
         "full_time_weekly_hours": None,
         "paid_holiday_days": None,
@@ -78,7 +80,7 @@ def test_wood_sector_pays_probation_to_the_half_month() -> None:
     request = _request(
         date(2026, 5, 1),
         date(2026, 6, 10),
-        employer=SimpleNamespace(subsector="legno"),
+        employer=EmployerProfile(headcount=Headcount(50), subsector="legno"),
     )
     result = run_proration(request, ccnl, RunKind.REGULAR, WorkerCategory.IMPIEGATO)
 
