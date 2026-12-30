@@ -6310,7 +6310,7 @@
     "effective_from": "2023-06-01",
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
-    "source_hash": "02208d36756afcd77ffc8cece6ea9af87f2cc062b81ceafc6717d440db6f6d72",
+    "source_hash": "d9025afb105c62ea34c9487015fc1189723c01f9129d046a9bdd7146a41460e2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8238,6 +8238,36 @@
         "model": "gpt-6-sol",
         "extraction_timestamp": "2026-12-30T00:48:23+01:00",
         "verification_status": "unverified"
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "excluded",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+            "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
+            "kind": "altro",
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "pages": [],
+            "published_on": "2013-04-08",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          },
+          "page": "74-75, 99 (PDF)",
+          "section": "Art. 141 - Trattamento di fine rapporto; Art. 108",
+          "quote": "Per determinare la base annua utile per il calcolo del TFR si devono computare esclusivamente i seguenti elementi:"
+        },
+        "transformation": "The closed list omits night and shift premiums and expressly excludes overtime. Art. 108 uses the night and risk allowances for the thirteenth salary only.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-30T15:17:06Z",
+          "verified_by": "gpt-6.2-sol",
+          "verified_at": "2026-12-30T15:17:06Z",
+          "verification_status": "verified"
+        }
       }
     }
   }

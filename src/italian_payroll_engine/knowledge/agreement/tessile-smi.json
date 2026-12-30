@@ -13906,7 +13906,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "2e3f75841f6f3d95b8676ecd9710ad2cd3cad28a136311734b177731f403669e",
+    "source_hash": "37031f79272ed5a37fb6a6d651fcbab4862f8fdba638cae31402eb704d5395cc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -19607,6 +19607,34 @@
           "verified_at": "2026-12-29T04:22:15+01:00",
           "verification_status": "verified",
           "review_id": "2026-12-29-gpt-6-sol-replacement-active-duties"
+        }
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "excluded",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "tessile-smi-testo-coordinato-2022",
+            "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          "page": "66, 88",
+          "section": "Art. 13 points 2.1 and 2.2; Art. 78",
+          "quote": "Gli elementi aggiuntivi della retribuzione nazionale non si calcolano su nessun istituto indiretto o differito in quanto tali importi e/o maggiorazioni sono comprensivi di eventuali effetti sulla retribuzione indiretta e differita, incluso il trattamento di fine rapporto."
+        },
+        "transformation": "Art. 78 refers to the law, but Art. 13 explicitly excludes adding national premiums to the TFR base, including squad, night, and staggered shift premiums. Annex D expressly includes deferred incidence in the overtime and supplementary rates.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-30T15:17:06Z",
+          "verified_by": "gpt-6.2-sol",
+          "verified_at": "2026-12-30T15:17:06Z",
+          "verification_status": "verified"
         }
       }
     }

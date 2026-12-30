@@ -5446,7 +5446,7 @@
     "effective_from": "2024-12-01",
     "effective_until": null,
     "source": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
-    "source_hash": "95392540bbe952cb7277cd3714ad7a930c2bc6b136a4742f74c00a6acaa5ddfc",
+    "source_hash": "bbaadefd1259c4285c966494d4826e8486a445608618b68c10e121426de8e8f7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8648,6 +8648,34 @@
         "review_id": "2026-12-25-ai-comunicazione-artigianato-home-work-shifts-violence"
       },
       "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+    },
+    "supplement_tfr": {
+      "overtime": "if_regular",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-area-comunicazione-2018",
+            "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+          },
+          "page": "46",
+          "section": "Art. 50 - Trattamento fine rapporto",
+          "quote": "Dal 1° gennaio 1990, in caso di risoluzione del rapporto di lavoro, è dovuto al lavoratore un trattamento di fine rapporto da calcolarsi ai sensi della L. 29 maggio 1982, n. 297."
+        },
+        "transformation": "The reference to the statute leaves habitual premiums and overtime in the base. Art. 34, PDF p. 31, sets how the shift premium is carried into holidays and the thirteenth salary; it does not derogate from Art. 50.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-30T15:17:06Z",
+          "verified_by": "gpt-6.2-sol",
+          "verified_at": "2026-12-30T15:17:06Z",
+          "verification_status": "verified"
+        }
+      }
     }
   },
   "verification": {
