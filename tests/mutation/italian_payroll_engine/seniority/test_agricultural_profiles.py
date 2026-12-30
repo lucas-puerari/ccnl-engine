@@ -1,5 +1,6 @@
 """Post-2006 provincial professional-profile scatti of Art. 54, PDF pp. 55-56."""
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -15,6 +16,10 @@ from italian_payroll_engine.compensation.element.services import _resolve_chain
 from italian_payroll_engine.employment.fact.roles import roles_issue
 from italian_payroll_engine.employment.inputs import FixedTerm, Permanent
 from italian_payroll_engine.seniority.rules import _resolve_seniority_count
+from tests.unit.italian_payroll_engine.compensation.element.builders import (
+    CHAIN_SENIORITY,
+    CHAIN_WORKER,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
@@ -37,10 +42,13 @@ def test_permanent_only_scatti_at_48_months(
         _CCNL.level_by_code("Area2"),
         contract_type,
         _AS_OF,
-        seniority_months=48,
-        roles=frozenset({"qualified_super"}),
-        worker_category=None,
-        hired_on=date(2022, 6, 1),
+        worker=replace(
+            CHAIN_WORKER,
+            roles=frozenset({"qualified_super"}),
+            category=None,
+            hired_on=date(2022, 6, 1),
+        ),
+        service=replace(CHAIN_SENIORITY, months=48),
     )
     assert chain.seniority == Decimal(expected)
 

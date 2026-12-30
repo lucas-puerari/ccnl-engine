@@ -42,10 +42,13 @@ if TYPE_CHECKING:
     from datetime import date
 
     from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.element.models import (
+        ChainSeniority,
+        ChainWorker,
+    )
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain
     from italian_payroll_engine.compensation.models import Level
     from italian_payroll_engine.employment.category.models import WorkerCategory
-    from italian_payroll_engine.seniority.inputs import SeniorityFact
 
 _DUAL = frozenset({
     ApprenticeshipProgramme.FIRST_LEVEL,
@@ -106,16 +109,8 @@ def _resolve_chain(
     contract_type: Permanent | FixedTerm | Apprentice,
     as_of: date,
     *,
-    seniority_months: int | None = None,
-    increment_months: int | None = None,
-    roles: frozenset[str] = frozenset(),
-    worker_category: WorkerCategory | None = None,
-    weekly_hours: Decimal | None = None,
-    full_time_weekly_hours: Decimal | None = None,
-    hired_on: date | None = None,
-    level_started_on: date | None = None,
-    seniority: SeniorityFact | None = None,
-    career_months: int | None = None,
+    worker: ChainWorker,
+    service: ChainSeniority,
 ) -> tuple[MonthlyPayChain, ApprenticeshipScaling | None]:
     """Resolve the elementary pay chain for the period.
 
@@ -133,26 +128,34 @@ def _resolve_chain(
         component rounded, and optional apprenticeship scaling.
 
     """
+    seniority = service.fact
+    increment_months = service.increment_months
     at_change = months_before_change(
         ccnl.parameters.seniority_increments.cadence_change, seniority
     )
     reset = promotion_months(
-        ccnl.parameters.seniority_increments, level.code, seniority, hired_on, as_of
+        ccnl.parameters.seniority_increments,
+        level.code,
+        seniority,
+        worker.hired_on,
+        as_of,
     )
     if reset is not None:
         increment_months = reset
     if isinstance(contract_type, Apprentice):
-        contract_type = dual_cohort(ccnl, level, contract_type, hired_on)
-        contract_type = completed_contract(ccnl, level, contract_type, as_of, hired_on)
+        contract_type = dual_cohort(ccnl, level, contract_type, worker.hired_on)
+        contract_type = completed_contract(
+            ccnl, level, contract_type, as_of, worker.hired_on
+        )
     with rule_scope(ruleset=ccnl.meta.ccnl_id):
         require_preserved_seniority(
             ccnl,
             level,
             contract_type,
             as_of,
-            level_started_on,
-            hired_on,
-            seniority_months,
+            service.level_started_on,
+            worker.hired_on,
+            service.months,
             earned=seniority.earned if seniority else None,
         )
         chain, scaling = _contract_chain(
@@ -160,19 +163,24 @@ def _resolve_chain(
             level,
             contract_type,
             as_of,
-            seniority_months=seniority_months,
+            seniority_months=service.months,
             increment_months=(
-                seniority_months if increment_months is None else increment_months
+                service.months if increment_months is None else increment_months
             ),
-            roles=roles,
-            worker_category=worker_category,
-            hired_on=hired_on,
-            level_started_on=level_started_on,
-            career_months=career_months,
+            roles=worker.roles,
+            worker_category=worker.category,
+            hired_on=worker.hired_on,
+            level_started_on=service.level_started_on,
+            career_months=service.career_months,
             months_at_change=at_change,
         )
         level = transitioned_level(
-            ccnl, level, contract_type, as_of, level_started_on, hired_on=hired_on
+            ccnl,
+            level,
+            contract_type,
+            as_of,
+            service.level_started_on,
+            hired_on=worker.hired_on,
         )
         eligible_for_seniority = not isinstance(
             contract_type, Apprentice
@@ -180,7 +188,7 @@ def _resolve_chain(
         if (
             seniority is not None
             and seniority.earned is not None
-            and seniority_months is not None
+            and service.months is not None
             and eligible_for_seniority
         ):
             with rule_scope(feature="seniority"):
@@ -189,18 +197,18 @@ def _resolve_chain(
                     level.code,
                     seniority.earned,
                     seniority.months,
-                    seniority_months,
+                    service.months,
                     as_of,
-                    worker_category=worker_category,
-                    roles=roles,
+                    worker_category=worker.category,
+                    roles=worker.roles,
                     months_at_change=at_change,
                 )
             chain = replace(chain, seniority=stated)
         elif (
             seniority is not None
             and seniority.promotion is not None
-            and seniority_months is not None
-            and _reprices_on_promotion(ccnl, worker_category)
+            and service.months is not None
+            and _reprices_on_promotion(ccnl, worker.category)
             and eligible_for_seniority
         ):
             with rule_scope(feature="seniority"):
@@ -209,22 +217,24 @@ def _resolve_chain(
                     level.code,
                     seniority.promotion,
                     seniority,
-                    seniority_months,
+                    service.months,
                     as_of,
-                    worker_category=worker_category,
-                    roles=roles,
+                    worker_category=worker.category,
+                    roles=worker.roles,
                     months_at_change=at_change,
                 )
             chain = replace(chain, seniority=stated)
         if eligible_for_seniority and chain.seniority > 0:
             bonus = maxed_bonus(ccnl.parameters.seniority_increments, seniority, as_of)
             chain = replace(chain, seniority=chain.seniority + bonus)
-    chain = chain.for_hire_date(hired_on).for_weekly_hours(weekly_hours)
+    chain = chain.for_hire_date(worker.hired_on).for_weekly_hours(worker.weekly_hours)
     chain = chain.for_fixed_term(
-        isinstance(contract_type, FixedTerm), roles, hired_on, as_of
+        isinstance(contract_type, FixedTerm), worker.roles, worker.hired_on, as_of
     )
     chain = chain.for_apprentice(isinstance(contract_type, Apprentice))
-    return _part_time(ccnl, chain, weekly_hours, full_time_weekly_hours), scaling
+    return _part_time(
+        ccnl, chain, worker.weekly_hours, worker.full_time_weekly_hours
+    ), scaling
 
 
 def _contract_chain(

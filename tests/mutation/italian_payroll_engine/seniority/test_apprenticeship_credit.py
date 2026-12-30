@@ -7,6 +7,7 @@ EUR 21.59. With no credit the first increment would pay in January 2027.
 The production agreement is left unchanged: the rule is copied in memory.
 """
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -21,6 +22,10 @@ from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.seniority.credit import credited_increment_months
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 from italian_payroll_engine.seniority.services import run_seniority
+from tests.unit.italian_payroll_engine.compensation.element.builders import (
+    CHAIN_SENIORITY,
+    CHAIN_WORKER,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
@@ -67,8 +72,12 @@ def _amount(day: date, duration: int | None) -> Decimal:
         _CCNL.level_by_code("2"),
         Permanent(),
         day,
-        seniority_months=months,
-        increment_months=-1 if credited is None else credited,
+        worker=CHAIN_WORKER,
+        service=replace(
+            CHAIN_SENIORITY,
+            months=months,
+            increment_months=-1 if credited is None else credited,
+        ),
     )
     return chain.seniority
 

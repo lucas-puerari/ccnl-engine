@@ -1,5 +1,6 @@
 """Stated increments and promoted increments use the worker's price table."""
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -15,6 +16,10 @@ from italian_payroll_engine.seniority.inputs import (
     SenioritySource,
 )
 from italian_payroll_engine.working_time.subsector.rules import with_subsector
+from tests.unit.italian_payroll_engine.compensation.element.builders import (
+    CHAIN_SENIORITY,
+    CHAIN_WORKER,
+)
 
 
 def test_earned_increment_uses_employees_category_price() -> None:
@@ -31,10 +36,8 @@ def test_earned_increment_uses_employees_category_price() -> None:
         ccnl.level_by_code("3"),
         Permanent(),
         date(2026, 1, 1),
-        seniority_months=24,
-        increment_months=0,
-        seniority=fact,
-        worker_category=WorkerCategory.IMPIEGATO,
+        worker=replace(CHAIN_WORKER, category=WorkerCategory.IMPIEGATO),
+        service=replace(CHAIN_SENIORITY, months=24, increment_months=0, fact=fact),
     )
     assert scaling is None
     assert (
@@ -59,11 +62,12 @@ def test_earned_increment_uses_qualified_role_price() -> None:
         ccnl.level_by_code("Area2"),
         Permanent(),
         date(2026, 1, 1),
-        seniority_months=24,
-        increment_months=0,
-        seniority=fact,
-        worker_category=WorkerCategory.OPERAIO,
-        roles=frozenset({"qualified_super"}),
+        worker=replace(
+            CHAIN_WORKER,
+            roles=frozenset({"qualified_super"}),
+            category=WorkerCategory.OPERAIO,
+        ),
+        service=replace(CHAIN_SENIORITY, months=24, increment_months=0, fact=fact),
     )
     assert scaling is None
     assert (chain.base, chain.seniority, chain.allowances, chain.limitations) == (
@@ -117,10 +121,8 @@ def test_promotion_reprices_at_role_price() -> None:
         ccnl.level_by_code("4"),
         Permanent(),
         date(2026, 3, 1),
-        seniority_months=168,
-        increment_months=0,
-        seniority=fact,
-        roles=frozenset({"qualified_super"}),
+        worker=replace(CHAIN_WORKER, roles=frozenset({"qualified_super"})),
+        service=replace(CHAIN_SENIORITY, months=168, increment_months=0, fact=fact),
     )
     assert scaling is None
     assert chain.seniority == Decimal("177.76")

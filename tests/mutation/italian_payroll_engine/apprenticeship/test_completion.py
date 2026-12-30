@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -15,6 +16,10 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.services import _resolve_chain
 from italian_payroll_engine.employment.inputs import Apprentice, Permanent
 from italian_payroll_engine.errors import MissingRequiredFactError
+from tests.unit.italian_payroll_engine.compensation.element.builders import (
+    CHAIN_SENIORITY,
+    CHAIN_WORKER,
+)
 
 _CCNL = load_ccnl("farmacie-municipalizzate-assofarm")
 _LEVEL = _CCNL.level_by_code("4")
@@ -23,7 +28,14 @@ _JANUARY = date(2026, 1, 1)
 
 
 def _base(apprentice: Apprentice) -> Decimal:
-    chain, _ = _resolve_chain(_CCNL, _LEVEL, apprentice, _JANUARY, hired_on=_START)
+    chain, _ = _resolve_chain(
+        _CCNL,
+        _LEVEL,
+        apprentice,
+        _JANUARY,
+        worker=replace(CHAIN_WORKER, hired_on=_START),
+        service=CHAIN_SENIORITY,
+    )
     return chain.base
 
 
