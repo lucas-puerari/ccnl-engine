@@ -64,7 +64,8 @@
     },
     "workers_estimate": "1254737",
     "public_pension_fund": "ctps",
-    "public_life_insurance": false
+    "public_life_insurance": false,
+    "public_tfr_administrator_varies": true
   },
   "parameters": {
     "foreign_iis_deduction": {
@@ -4476,7 +4477,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "6d888ec3864e2195105b6a2c15b4eeadd73b3a48efc20630c9a7643f55c4aafb",
+    "source_hash": "0a201053750040207bfa5e06b962dcbf0ac14ae9cb05d4af30d4a1343f77a8ac",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

@@ -51,7 +51,11 @@ from italian_payroll_engine.events import (
     ParentalLeaveTaken,
     PaternityLeaveEvent,
 )
-from italian_payroll_engine.inputs import PublicEndOfService, WorkerCategory
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    PublicEndOfService,
+    WorkerCategory,
+)
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
@@ -81,6 +85,8 @@ def run(
         category=WorkerCategory.IMPIEGATO,
         roles=frozenset({"infermiere"}),
         month=3,
+        # A pre-2001 permanent hire may still be under TFS.
+        employment_period=EmploymentPeriod(date(2000, 1, 1)),
         public_end_of_service=regime,
     )
 

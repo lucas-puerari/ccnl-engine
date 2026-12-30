@@ -6,6 +6,8 @@ not independently legible; the EUR 1,350 and 2,200 figures below are supplied
 in the census and need verification against the printed table.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -16,6 +18,7 @@ from italian_payroll_engine.events import BonusEvent
 from italian_payroll_engine.inputs import IndividualElement, WorkerCategory
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     commercio_run,
+    gross_before_public_tfr,
     march_run,
 )
 
@@ -25,9 +28,14 @@ _CATEGORY = WorkerCategory.IMPIEGATO
 
 
 def _difference(level: str, *awards: IndividualElement) -> Decimal:
+    """Compare a worker with and without the awarded elements.
+
+    Returns:
+        The difference before the statutory gross reduction.
+    """
     plain = march_run(_ID, level, _CATEGORY)
     awarded = march_run(_ID, level, _CATEGORY, elements=awards)
-    return awarded.period_gross - plain.period_gross
+    return gross_before_public_tfr(awarded) - gross_before_public_tfr(plain)
 
 
 def test_local_responsibility_awards() -> None:
@@ -46,7 +54,9 @@ def test_local_responsibility_awards() -> None:
         BonusEvent(date(2026, 3, 10), Decimal(400)),
         elements=(fixed,),
     )
-    assert evaluated.period_gross - plain.period_gross == Decimal("466.67")
+    assert gross_before_public_tfr(evaluated) - gross_before_public_tfr(
+        plain
+    ) == Decimal("466.67")
     assert _difference(
         "COLLABORATORE",
         IndividualElement("responsibility_coll", Decimal(250), extra_months=False),
@@ -81,7 +91,9 @@ def test_selected_differentials_and_thirteen_instalments() -> None:
         category=_CATEGORY,
         individual_elements=(ep_award,),
     )
-    assert with_award.period_gross - without.period_gross == Decimal("169.23")
+    assert gross_before_public_tfr(with_award) - gross_before_public_tfr(
+        without
+    ) == Decimal("169.23")
 
 
 def test_retained_classification_difference_and_promotion_floor() -> None:

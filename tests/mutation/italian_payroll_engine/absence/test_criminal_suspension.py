@@ -8,7 +8,7 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.absence.criminal.rules import _days_share, named, price
+from italian_payroll_engine.absence.criminal.rules import named, price, suspension_share
 from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
@@ -152,11 +152,23 @@ def test_month_bounds_and_optional_seniority_rule() -> None:
         end_date=date(2026, 3, 31),
         reason="criminal_case_suspension",
     )
-    assert _days_share(event, None) == (Decimal(0), 0)
-    assert _days_share(event, (date(2026, 3, 2), date(2026, 3, 31))) == (Decimal(1), 30)
-    assert _days_share(event, (date(2026, 3, 1), date(2026, 3, 10))) == (Decimal(1), 10)
-    assert _days_share(event, (date(2026, 3, 3), date(2026, 3, 12))) == (Decimal(1), 10)
-    assert _days_share(event, (date(2026, 2, 1), date(2026, 2, 28))) == (Decimal(0), 0)
+    assert suspension_share(event, None) == (Decimal(0), 0)
+    assert suspension_share(event, (date(2026, 3, 2), date(2026, 3, 31))) == (
+        Decimal(1),
+        30,
+    )
+    assert suspension_share(event, (date(2026, 3, 1), date(2026, 3, 10))) == (
+        Decimal(1),
+        10,
+    )
+    assert suspension_share(event, (date(2026, 3, 3), date(2026, 3, 12))) == (
+        Decimal(1),
+        10,
+    )
+    assert suspension_share(event, (date(2026, 2, 1), date(2026, 2, 28))) == (
+        Decimal(0),
+        0,
+    )
     contract = load_ccnl("istruzione-ricerca-aran")
     assert contract.work_rules is not None
     rule = contract.work_rules.criminal_suspension

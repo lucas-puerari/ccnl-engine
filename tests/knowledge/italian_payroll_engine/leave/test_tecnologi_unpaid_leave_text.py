@@ -7,6 +7,8 @@ Table B2 PDF p. 22) cost 2 x 2,878.15 / 30 = EUR 191.88.
 No pay item from university-area tables is due to the technologist.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -25,7 +27,10 @@ pytestmark = pytest.mark.census("universita-tecnologi-aran")
 
 @pytest.mark.parametrize("reason", ["other_employment", "spouse_abroad"])
 def test_two_days_of_approved_unpaid_leave(reason: str) -> None:
-    """The caller reports approval, length and daily sequence quota."""
+    """Two days deduct 191.88; (2,878.15 - 191.88) x .80 x .025 is 53.73.
+
+    Period gross before posting the absence deduction is 2,824.42.
+    """
     hired = date(2026, 2, 25)
     result = commercio_run(
         AbsenceEvent(
@@ -42,5 +47,5 @@ def test_two_days_of_approved_unpaid_leave(reason: str) -> None:
         employment_period=EmploymentPeriod(hired),
         seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
     )
-    assert result.period_gross == Decimal("2878.15")
+    assert result.period_gross == Decimal("2824.42")
     assert result.unpaid_absence_deduction == Decimal("191.88")

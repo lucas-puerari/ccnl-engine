@@ -5,6 +5,8 @@ One day costs 2,878.15 / 30 = EUR 95.94, not six hourly-divisor
 quotas. The first 30 parental days retain whole pay.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -15,7 +17,10 @@ from italian_payroll_engine.absence.insured.parental.inputs import ParentalLeave
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.events import HourlyParentalLeaveEvent
 from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
-from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    commercio_run,
+    gross_before_public_tfr,
+)
 
 pytestmark = pytest.mark.census("universita-tecnologi-aran")
 
@@ -48,4 +53,6 @@ def test_six_hours_deduct_one_daily_quota() -> None:
         for item in result.pay_items
         if item.kind == "absence_integration_item"
     ] == [Decimal("95.94")]
-    assert result.period_gross - result.unpaid_absence_deduction == Decimal("2878.15")
+    assert gross_before_public_tfr(result) - result.unpaid_absence_deduction == Decimal(
+        "2878.15"
+    )

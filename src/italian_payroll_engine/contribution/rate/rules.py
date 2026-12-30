@@ -151,14 +151,16 @@ def resolve_rates(
             ),
         )
     surcharge = naspi_surcharge(rules, employment, category)
+    public = rules.inps.public_naspi
+    fixed = isinstance(employment, FixedTerm)
+    ordinary_naspi = public.employer_rate if fixed and public is not None else 0
     return ContributionRates(
         employee_rate=rules.inps.employee_rate,
         employee_ivs_rate=rules.inps.employee_ivs_rate,
         employer_rate=(
-            inps_employer_rate(
-                rules.inps, category, fixed_term=isinstance(employment, FixedTerm)
-            )
+            inps_employer_rate(rules.inps, category, fixed_term=fixed)
             + surcharge.rate
+            + ordinary_naspi
         ),
         employer_ivs_rate=rules.inps.employer_ivs_rate,
     )

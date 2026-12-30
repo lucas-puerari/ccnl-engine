@@ -174,7 +174,7 @@ def _children_within_limit(ctx: RunContext) -> bool | None:
     return children_within_income_limit(children, rules.children, ctx.fiscal_year)
 
 
-def _public_terms(ctx: RunContext) -> PublicTerms:
+def _public_terms(ctx: RunContext, totals: _EventTotals) -> PublicTerms:
     """Return what the contributions of a public employee depend on.
 
     Returns:
@@ -184,6 +184,9 @@ def _public_terms(ctx: RunContext) -> PublicTerms:
     fixed = ctx.contract.ccnl.meta.public_life_insurance
     return PublicTerms(
         end_of_service=ctx.request.public_end_of_service,
+        tfr_only_pay=ctx.tfr_only_pay,
+        tfr_only_lost=totals.tfr_only_lost,
+        regime_notice=ctx.public_regime_notice,
         life_insurance=fixed if stated is None else stated,
         enam_stipendio=enam_stipendio(ctx),
         special_fund=ctx.contract.ccnl.parameters.special_pension_fund,
@@ -313,7 +316,7 @@ def amounts_input(
         prior=intake.prior,
         additional_ivs=additional_ivs_position(ctx),
         tfr_treasury_fund=tfr_treasury_fund(ctx),
-        public=_public_terms(ctx),
+        public=_public_terms(ctx, totals),
         assistance=assistance_terms(contract.ccnl, contract.tctx.competence),
         occupational_fund=contract.ccnl.parameters.occupational_fund,
         occupational_pension_fraction=occupational_terms(ctx),

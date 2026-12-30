@@ -8,6 +8,8 @@ no university-area accessory pay to restore; statutory first-ten-day
 accessory reduction under art. 71 D.L. 112/2008 has a EUR 0 base here.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -34,7 +36,10 @@ pytestmark = pytest.mark.census("universita-tecnologi-aran")
 
 
 def test_recognized_service_illness_retains_sequence_base() -> None:
-    """The caller certifies service cause; no accessory premium is added."""
+    """The caller certifies service cause; no accessory premium is added.
+
+    3,076.87 x .80 x .025 = 61.54, leaving 3,015.33 paid gross.
+    """
     hired = date(2026, 2, 25)
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -61,4 +66,4 @@ def test_recognized_service_illness_retains_sequence_base() -> None:
             ),
         )
     )
-    assert result.paid_gross == Decimal("3076.87")
+    assert result.paid_gross == Decimal("3015.33")

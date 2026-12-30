@@ -202,6 +202,7 @@ def _public(regime: PublicEndOfService | None) -> Employment:
         ccnl_id="funzioni-centrali-aran",
         level_code="FUNZIONARI",
         sector=EmploymentSector.PUBLIC,
+        employment_period=None,
         public_end_of_service=regime,
     )
 
