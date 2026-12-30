@@ -24,6 +24,10 @@ from italian_payroll_engine.extra_month.balance.services import (
     _after_payment,
     _keep_window,
 )
+from italian_payroll_engine.extra_month.liquidation.services import (
+    run_settlements,
+    settlement_issues,
+)
 from italian_payroll_engine.extra_month.qualification.services import settlement_years
 from italian_payroll_engine.extra_month.schedule.models import (
     ExtraMonthKind,
@@ -56,8 +60,10 @@ _PAID = (_D(12), _D("2022.32"), _D("2022.32"))
 _ZERO = (_D(0), _D(0))
 
 
-def _context(run: PayrollRun, *, advances: bool = True) -> RunContext:
-    worker = commercio_l4(EmploymentPeriod(_JAN))
+def _context(
+    run: PayrollRun, *, advances: bool = True, employed: EmploymentPeriod | None = None
+) -> RunContext:
+    worker = commercio_l4(employed or EmploymentPeriod(_JAN))
     if advances:
         worker = replace(worker, ccnl_id=_ID, category=None)
     request = replace(period(worker, run.month), run=run).calculation_request()
@@ -132,8 +138,9 @@ def test_advance_schedule_and_service_date_respect_hire_cutoff() -> None:
 
 def test_advance_cannot_be_requested_at_the_other_pay_month() -> None:
     """An eligible June hire cohort cannot request the late-hire December run."""
-    with pytest.raises(InvalidInputError, match="payable in month 6"):
+    with pytest.raises(InvalidInputError, match="payable in month 6") as refused:
         _context(PayrollRun.fourteenth(2026, 12))
+    assert (refused.value.field, refused.value.feature) == ("run", "extra_month")
 
 
 def test_advance_requires_a_calendar_year_and_a_valid_cutoff() -> None:
@@ -213,3 +220,42 @@ def test_advance_adjustment_posts_once_at_window_close() -> None:
     )
     rolling = _opening(_context(PayrollRun.regular(2026, 12), advances=False), held)
     assert advance_adjustment(rolling) == _ZERO
+
+
+def test_a_late_hire_is_paid_in_december_or_at_the_end() -> None:
+    """Hired on 1 June: seven twelfths in December, four on a September exit."""
+    hired = date(2026, 6, 1)
+    december = _context(
+        PayrollRun.fourteenth(2026, 12), employed=EmploymentPeriod(hired)
+    )
+    assert december.accrual is not None
+    assert december.accrual.accrued == 7
+    leaving = EmploymentPeriod(hired, date(2026, 9, 30))
+    september = _context(PayrollRun.regular(2026, 9), employed=leaving)
+    settled = run_settlements(september.request, september.contract.ccnl)
+    assert {a.kind.value: a.accrued for a in settled} == {
+        "thirteenth": 4,
+        "fourteenth": 4,
+    }
+
+
+def test_an_advance_paid_before_the_exit_is_not_an_open_question() -> None:
+    """Paid on 28 June and leaving on the 29th: the true-up settles it."""
+    leaving = EmploymentPeriod(_JAN, date(2026, 6, 29))
+    june = _context(PayrollRun.regular(2026, 6), employed=leaving)
+    state = PeriodState.zero()
+    paid = PayrollRun.fourteenth(2026, 6).identifier
+
+    def codes(window: ExtraMonthWindow) -> list[str]:
+        accrual = replace(
+            state.accrual, competence_runs=(paid,), extra_month_windows=(window,)
+        )
+        request = replace(june.request, opening_state=replace(state, accrual=accrual))
+        ccnl = june.contract.ccnl
+        settled = run_settlements(request, ccnl)
+        return [i.code for i in settlement_issues(request, ccnl, settled)]
+
+    held = ExtraMonthWindow(_KIND, 2026, date(2026, 5, 31), _D(5), advance=_PAID)
+    assert codes(held) == []
+    assert codes(replace(held, advance=None)) != []
+    assert codes(replace(held, payment_year=2025)) != []
