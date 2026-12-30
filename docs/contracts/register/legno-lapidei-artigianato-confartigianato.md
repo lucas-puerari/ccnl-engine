@@ -189,6 +189,9 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
 | 2026-12-30 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-30 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-30 | deepseek-v4.1-flash (ai) | corrected |
+| 2026-12-30 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-30 | gpt-6-sol (ai) | confirmed |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
@@ -929,6 +932,33 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
     **Ambito:** 2018 renewal art. 56(6)-(8) pp. 5-7: pay while the training is extended
 
     - Manual apprentices whose training was extended by long suspensions moved to 100% although the printed rates stop at 90% or 95%: they now keep the last printed rate, as the office apprentices already did. At wood D the monthly pay is EUR 1557.72 instead of EUR 1590.05.
+
+??? note "Controllo 2026-12-30: deepseek-v4.1-flash"
+    **Ambito:** Values and notes read against the pages of the signed texts, in groups of three
+
+    - The readings of the 2022 one-off payment quoted the 2024 clause: corrected.
+    - Notes 13 and 15 used the stone pay before October 2026 without saying so, note 4 limited the 60-hour week to a guard, and the operai fine cap still described the office rule: corrected.
+    - It read EUR 71.48 for the five steps of an operaio who becomes impiegato: not followed, the amounts of 2025 are only for steps maturing from 1 January 2025.
+    - It asked to remove 4 November from the Sunday holidays: not followed, art. 36 gives that day the Sunday treatment.
+    - It read note 24 against the first paragraph of art. 26: not followed, the note is on temporary duties, which the next paragraph rules.
+    - It gave 22% and 35% for home work at night and on holidays: not followed, 22% replaces leave and holidays, and of 35% and 40% the higher is taken.
+    - Overtime rates dated 2022 are already in the 2014 text with the same values: the start dates were left as they are.
+    - Many examples in euros are not on the pages and were not confirmed by this reading.
+    - It read the one-off payments, notes 4, 13 and 15 and the fine caps before their correction of the same day.
+
+??? note "Controllo 2026-12-30: claude-opus-5-6"
+    **Ambito:** Values written by gpt-6-sol read against the 2014 agreement and the renewals of 2018, 2022 and 2024; the 30 euro of the craft fund on p. 31 of the EBNA text
+
+    - Note 12 says that an extended training keeps the last printed rate, but manual apprentices were paid 100%: corrected.
+    - The euro examples of tables, shares and twelfths were computed again; the sums that come from a whole payroll run rest on the tests.
+
+??? note "Controllo 2026-12-30: gpt-6-sol"
+    **Ambito:** Values written or corrected by claude read against the 2014 agreement and the renewals of 2018, 2022 and 2024
+
+    - The printed apprentice rates are right; keeping the last one while the training is extended is a choice, because no rate is printed for those months.
+    - Full credit of a worked fraction of a month and the early payment on exit in the one-off payments are choices, declared as such.
+    - It did not find the EUR 14.296 step of wood D in the 2014 pages: the amount is on p. 4 of the 2024 renewal, which it was not given.
+    - INPS circulars were not among the pages.
 
 ## Minimi con descrizione
 
