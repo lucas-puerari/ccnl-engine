@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
@@ -11,13 +13,19 @@ from italian_payroll_engine.absence.insured.rules import MonthPay
 from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
-from italian_payroll_engine.sickness.pay.handlers import segment_adjustments
+from italian_payroll_engine.sickness.pay.handlers import (
+    _segment_pay,
+    segment_adjustments,
+)
 from italian_payroll_engine.sickness.pay.insurer.rules import (
     CalendarAdvance,
     _calendar_days,
     rounding_of,
 )
 from italian_payroll_engine.sickness.term.rules import DailyQuota, SicknessTerms
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.sickness.day.models import SickPayRules
 
 _D = Decimal
 
@@ -118,3 +126,31 @@ def test_only_advances_on_a_stated_daily_base_carry_rounding(
         == 0
     )
     assert advance.raw == (_D("106.656") if carries else 0)
+
+
+def test_the_closing_part_tops_up_what_it_deducts() -> None:
+    """EUR 100 less 10 is due; INPS pays 50 and a cent carried: the rest is 39.99."""
+    day = date(2026, 11, 16)
+    segment = SickDaySegment(day, day, 4, SickDayKind.INDEMNIFIED, _D("0.5"), _D(1))
+    rules = cast(
+        "SickPayRules",
+        SimpleNamespace(
+            ccnl=SimpleNamespace(
+                net_basis=False,
+                holiday=None,
+                day_bands=(),
+                employer_share=None,
+                rate_of_integration=False,
+            ),
+            holidays=frozenset(),
+        ),
+    )
+    paid = _segment_pay(
+        segment,
+        _D(100),
+        (rules, SicknessTerms()),
+        excluded=False,
+        adjustment=-_D(10),
+        rounding=_D("0.01"),
+    )
+    assert paid == (_D("50.01"), _D("39.99"), _D(0))
