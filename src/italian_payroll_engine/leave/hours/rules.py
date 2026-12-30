@@ -24,6 +24,8 @@ HoursLots = tuple[tuple[Decimal, Decimal | None], ...]
 __all__ = ["days_gap", "hours_credited", "hours_left"]
 
 _ZERO = Decimal(0)
+_ONE = Decimal(1)
+_TOLERANCE = Decimal("1e-20")
 
 
 def check_hours_lots(balance: LeaveBalance) -> None:
@@ -42,7 +44,7 @@ def check_hours_lots(balance: LeaveBalance) -> None:
             raise InvalidInputError(msg, field=field, feature="leave")
         total += days
     residual = balance.accrued_twelfths - balance.taken_twelfths
-    if total - max(residual, _ZERO) > Decimal("1e-20"):
+    if total - max(residual, _ZERO) > _TOLERANCE:
         msg = "working-time portions exceed the remaining leave"
         raise InvalidInputError(msg, field=field, feature="leave")
 
@@ -59,9 +61,11 @@ def hours_lots(balance: LeaveBalance) -> HoursLots:
         return ()
     if not balance.hours_lots:
         held = balance.hours_twelfths
-        return ((days, None if held is None else held / days),)
+        return ((days, None if held is None else min(held / days, _ONE)),)
     rest = days - sum((size for size, _ in balance.hours_lots), _ZERO)
-    return (*balance.hours_lots, (rest, None)) if rest > 0 else balance.hours_lots
+    if rest > _TOLERANCE:
+        return (*balance.hours_lots, (rest, None))
+    return balance.hours_lots
 
 
 def split_hours(lots: HoursLots, used: Decimal) -> tuple[HoursLots, HoursLots]:
@@ -96,7 +100,11 @@ def credited_hours(
     if credited < 0:
         return split_hours(lots, max(residual + credited, _ZERO))[0]
     left = min(credited, max(residual + credited, _ZERO))
-    return (*lots, (left, ratio)) if left else lots
+    if not left:
+        return lots
+    if lots and lots[-1][1] == ratio:
+        return (*lots[:-1], (lots[-1][0] + left, ratio))
+    return (*lots, (left, ratio))
 
 
 def hours_credited(

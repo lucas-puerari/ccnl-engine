@@ -10,7 +10,7 @@ import pytest
 
 from italian_payroll_engine.balance.migrations import STATE_MIGRATIONS
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.leave.balance.models import LeaveBalance
+from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
 from italian_payroll_engine.leave.hours.rules import (
     HoursLots,
     check_hours_lots,
@@ -58,6 +58,20 @@ def test_credits_only_preserve_the_unspent_days() -> None:
     advance = replace(_BALANCE, taken_twelfths=_D(36))
     assert credited_hours(advance, _D(12), _HALF) == ()
     assert credited_hours(advance, _D(24), _HALF) == ((_D(12), _HALF),)
+
+
+def test_fractional_credits_do_not_create_impossible_ratios_or_unknown_dust() -> None:
+    """A 14.333 credit can pick up dust when added to a legacy weight."""
+    credit = _D("14.333")
+    held = replace(
+        _BALANCE, accrued_twelfths=credit, hours_twelfths=credit + _D("1e-25")
+    )
+    account = LeaveAccount((held,)).credited(
+        held.bucket, held.year, credit, exact=True, ferie_ratio=_FULL
+    )
+    assert account.balance(held.bucket, held.year).hours_lots == ((2 * credit, _FULL),)
+    labelled = replace(held, hours_lots=((credit - _D("1e-25"), _FULL),))
+    assert hours_lots(labelled) == labelled.hours_lots
 
 
 def test_fifo_split_takes_an_old_portion_and_part_of_the_next() -> None:
