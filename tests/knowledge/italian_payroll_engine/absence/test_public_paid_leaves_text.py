@@ -54,7 +54,10 @@ from italian_payroll_engine.events import (
     PaternityLeaveEvent,
 )
 from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
-from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    commercio_run,
+    gross_before_public_tfr,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.events import WorkEvent
@@ -368,7 +371,7 @@ def test_a_leave_paid_whole_leaves_the_month_as_it_was(
     """The administration pays the days: no indemnity, every contribution."""
     worked, result = _run(ccnl), _run(ccnl, event)
 
-    assert worked.period_gross == Decimal(_ALL[ccnl].month)
+    assert gross_before_public_tfr(worked) == Decimal(_ALL[ccnl].month)
     assert _lost(result) == 0
     assert result.period_net == worked.period_net
     assert result.contribution_breakdown == worked.contribution_breakdown
