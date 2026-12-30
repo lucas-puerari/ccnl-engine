@@ -2076,6 +2076,21 @@
       "remediation": "2008 art. 38(3) p. 29: \"senza diritto ad alcuna indennità sostitutiva di preavviso\" on unexcused failure to return. No notice event is passed, so no substitute notice is paid."
     },
     {
+      "id": "work_hours_attendance_controls",
+      "institute": "work_hours",
+      "variant": "attendance_controls",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 3 c. 4"
+      },
+      "discriminant": "attendance_controls",
+      "rule": "L’osservanza dell’orario di lavoro da parte del dipendente è accertata con efficaci controlli di tipo automatico.",
+      "calculation": "work_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Sequence PDF p. 5: payroll does not verify hours against employer attendance records or check employer-defined substitute controls. Supply verified time from the employer. The control itself has EUR 0 in direct pay; any downstream adjustment depends on the hours established and the separately applicable pay rule."
+    },
+    {
       "id": "work_hours_five_or_six_days",
       "institute": "work_hours",
       "variant": "five_or_six_days",

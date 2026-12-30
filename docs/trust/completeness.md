@@ -6,7 +6,7 @@ Quanto del contratto è coperto dal modello? Leggi i requisiti chiusi sul totale
 
 Apri il registro del CCNL per censimento ed esame del testo. Lo [stato della verifica](what-is-verified.md#completeness-and-readiness) non sostituisce i [confronti indipendenti](validation-matrix.md).
 
-**Completi: 41/137 CCNL**; completi salvo residui dichiarati: 2.
+**Completi: 40/137 CCNL**; completi salvo residui dichiarati: 2.
 
 ## Periodo dichiarato { #declared-window }
 
@@ -22,7 +22,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [enti-ricerca-aran](../contracts/register/enti-ricerca-aran.md#prove) | draft | 140/140 | 18 esame | 0 | 3 |
 | [istruzione-ricerca-aran](../contracts/register/istruzione-ricerca-aran.md#prove) | draft | 171/171 | 2 esame | 0 | 3 |
 | [universita-aran](../contracts/register/universita-aran.md#prove) | draft | 140/140 | 1 esame | 0 | 3 |
-| [universita-tecnologi-aran](../contracts/register/universita-tecnologi-aran.md#prove) | draft | 132/132 | 0 | 0 | 3 |
+| [universita-tecnologi-aran](../contracts/register/universita-tecnologi-aran.md#prove) | draft | 132/133 | 1 requisiti, 2 esame | 0 | 3 |
 | [lavoro-domestico-convivente](../contracts/register/lavoro-domestico-convivente.md#prove) | ai_verified | 69/69 | 0 | 0 | 5 |
 | [lavoro-domestico-convivente-orario-ridotto](../contracts/register/lavoro-domestico-convivente-orario-ridotto.md#prove) | ai_verified | 68/68 | 0 | 0 | 4 |
 | [lavoro-domestico-non-convivente](../contracts/register/lavoro-domestico-non-convivente.md#prove) | ai_verified | 69/69 | 0 | 0 | 5 |
