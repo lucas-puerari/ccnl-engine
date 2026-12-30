@@ -75,8 +75,8 @@ def test_august_holiday_in_leave_follows_reduction_hours(
     """a7 T 50: 14-15 August, 1853.17/26 = 71.28 in abbigliamento.
 
     For the sectors art. 33 does not name the same 71.28 is paid with reduction
-    hours, not
-    again in August. A Saturday holiday is counted once, not twice in ferie.
+    hours, not again in August. A Saturday holiday is counted once, not twice
+    in ferie.
     """
     result = run(
         8,
