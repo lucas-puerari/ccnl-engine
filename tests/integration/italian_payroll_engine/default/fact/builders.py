@@ -1670,7 +1670,6 @@ def sickness_cases[C](
             case(
                 _bank_resignation(False),
                 _bank_resignation(None),
-                "retirement_conditions_met",
             ),
         ),
         "StandbyEvent.travel_hours": (
