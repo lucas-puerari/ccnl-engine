@@ -129,7 +129,7 @@
       },
       {
         "kind": "info",
-        "text": "ADDITIONAL MONTHS: thirteen payments, the gratifica natalizia of arts. 47 (wood) and 47 bis (stone), PDF p. 45. No fourteenth in the texts. DECLARED PROGRAM READING for an exit during probation: both arts. 47 and 47 bis say 'il lavoratore non in prova' for a pro-rata thirteenth; art. 47 bis also restricts its Christmas payment to non-probation workers. A strict reading pays zero on probation exit; the program follows its other agreements and keeps accruing and paying the pro-rata amount, favouring the worker. On one fully accrued month at January 2026 minimum: wood D EUR 1,639.71/12 = EUR 136.64 instead of EUR 0; stone 5 EUR 1,718.71/12 = EUR 143.23 instead of EUR 0. Probation followed by confirmation expressly counts towards the twelfths in both sectors."
+        "text": "ADDITIONAL MONTHS: thirteen payments, the gratifica natalizia of arts. 47 (wood) and 47 bis (stone), PDF p. 45. No fourteenth in the texts. Arts. 47 and 47 bis apply to wood and stone alike. The separate apprentice clause still pays the ratei. No thirteenth twelfths on an exit within stated probation; after confirmation they count from hire. If probation is not stated, pay as outside probation."
       },
       {
         "kind": "info",
@@ -6042,7 +6042,31 @@
         "review_id": "2026-12-28-ai-wood-stone-pay-perimeter"
       }
     },
-    "net_cap_after_training": true
+    "net_cap_after_training": true,
+    "probation_exit_exclusion": {
+      "kinds": [
+        "thirteenth"
+      ],
+      "valid_from": "2014-03-25",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "legno-lapidei-artigianato-confartigianato-ccnl-testo",
+            "title": "Contratto Collettivo Nazionale di Lavoro Area Legno-Lapidei per i lavoratori dipendenti delle aziende dei settori Legno, Arredamento, Mobili, Escavazione e Lavorazione di materiali Lapidei, Roma, 25 marzo 2014",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2014/10/CCNL-Legno-Lapidei-Artigiani-25.03.14.pdf",
+            "published_on": "2014-03-25",
+            "sha256": "6e40ca166cb3acb734bc103bf1692e60c4ca97344138d20dba07d66d59b3de30"
+          },
+          "page": "45",
+          "section": "Art. 47 - Gratifica natalizia per il Settore Legno, Arredamento, Mobili; Art. 47 bis - Gratifica natalizia per il Settore Escavazione e Lavorazione di materiali Lapidei",
+          "quote": "il lavoratore non in prova ha diritto a tanti dodicesimi"
+        },
+        "transformation": "Arts. 47 and 47 bis apply to wood and stone alike. The separate apprentice clause still pays the ratei. A stated probation exit pays no thirteenth twelfths. A confirmed probation counts from hire."
+      },
+      "applies_to_apprentices": false
+    }
   },
   "levels": [
     {
@@ -12714,7 +12738,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "0b82a0c42a93989138b2faff093176ba709e4dc6657f2ef5e10b119efa1c719f",
+    "source_hash": "f1596c522ae86bd1b361d76073c448da922dff8039c96be85aaa7396ba97bc1b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

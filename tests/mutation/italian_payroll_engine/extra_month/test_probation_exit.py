@@ -1,0 +1,148 @@
+"""Direct cases for the additional-month probation exit rule."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from datetime import date
+
+import pytest
+
+from italian_payroll_engine.calendar.services import effective_calendar
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.decision.services import (
+    probation_exit_decisions,
+)
+from italian_payroll_engine.extra_month.liquidation.services import run_settlements
+from italian_payroll_engine.extra_month.probation import probation_exit_exclusion
+from italian_payroll_engine.extra_month.qualification.services import (
+    worker_accrual_rule,
+)
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.extra_month.schedule.rules import due_at_the_end
+from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.run.types import PeriodId
+
+_ID = "metalmeccanico-artigianato"
+_HIRE = date(2026, 3, 1)
+_END = date(2026, 3, 31)
+_OFFICE = WorkerCategory.IMPIEGATO
+_INSIDE = EmploymentPeriod(_HIRE, _END, probation_until=_END)
+
+
+@pytest.mark.parametrize(
+    ("period", "excluded"),
+    [
+        (None, False),
+        (EmploymentPeriod(_HIRE, probation_until=_END), False),
+        (EmploymentPeriod(_HIRE, _END), False),
+        (EmploymentPeriod(_HIRE, _END, probation_until=date(2026, 3, 30)), False),
+        (
+            EmploymentPeriod(
+                date(2024, 10, 1), date(2024, 10, 31), probation_until=date(2024, 11, 1)
+            ),
+            False,
+        ),
+        (_INSIDE, True),
+    ],
+)
+def test_operative_clause(period: EmploymentPeriod | None, excluded: bool) -> None:
+    """The signed exclusion needs an exit date and a stated, unpassed trial."""
+    clause = load_ccnl(_ID).parameters.probation_exit_exclusion
+    assert clause is not None
+    assert probation_exit_exclusion(clause, period) is (clause if excluded else None)
+    assert probation_exit_exclusion(None, period) is None
+
+
+def test_scope_of_exclusion() -> None:
+    """Only a covered category and contract use the exclusion."""
+    ccnl = load_ccnl(_ID)
+    clause = ccnl.parameters.probation_exit_exclusion
+    assert clause is not None
+    assert clause.covers(_OFFICE, apprentice=False)
+    assert not clause.covers(_OFFICE, apprentice=True)
+    assert not clause.covers(None, apprentice=False)
+    assert not clause.covers(WorkerCategory.OPERAIO, apprentice=False)
+    assert clause.model_copy(update={"categories": frozenset()}).covers(
+        None, apprentice=False
+    )
+    assert clause.model_copy(update={"applies_to_apprentices": True}).covers(
+        _OFFICE, apprentice=True
+    )
+    assert worker_accrual_rule(ccnl, "4", _OFFICE).probation_exit == clause
+    assert (
+        worker_accrual_rule(ccnl, "4", _OFFICE, apprentice=True).probation_exit is None
+    )
+    assert worker_accrual_rule(ccnl, "4", WorkerCategory.OPERAIO).probation_exit is None
+
+
+def test_only_named_installment_removed() -> None:
+    """The removal of the thirteenth does not remove a fourteenth."""
+    calendar = effective_calendar(load_ccnl("commercio-confcommercio"), 2026, None)
+    rule = worker_accrual_rule(load_ccnl(_ID), "4", _OFFICE)
+    remaining = due_at_the_end(calendar, _INSIDE, _END, rule)
+    assert [extra.kind for extra in remaining] == [ExtraMonthKind.FOURTEENTH]
+
+
+def _request() -> PeriodCalculationRequest:
+    """Build the office worker's final payroll input.
+
+    Returns:
+        The March regular run request.
+    """
+    return PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(10)),
+        period_id=PeriodId(year=2026, month=3),
+        payment_date=_END,
+        ccnl_id=_ID,
+        level_code="4",
+        run=PayrollRun.regular(2026, 3),
+        category=_OFFICE,
+        employment_period=_INSIDE,
+    )
+
+
+def test_exclusion_decision_only_on_the_final_salary_run() -> None:
+    """Only the final salary run records the sourced zero for the thirteenth."""
+    ccnl = load_ccnl(_ID)
+    request = _request()
+    (denial,) = probation_exit_decisions(request, ccnl)
+    assert denial.inputs["kind"] == "thirteenth"
+    assert denial.amount == 0
+    assert denial.source is not None
+    for other in (
+        replace(request, employment_period=None),
+        replace(request, employment_period=EmploymentPeriod(_HIRE)),
+        replace(request, employment_period=EmploymentPeriod(_HIRE, _END)),
+        replace(request, category=WorkerCategory.OPERAIO),
+        replace(request, run=PayrollRun.regular(2026, 2)),
+        replace(request, run=PayrollRun.thirteenth(2026, 3)),
+    ):
+        assert probation_exit_decisions(other, ccnl) == ()
+
+
+def test_late_standalone_run_cannot_pay_the_excluded_installment() -> None:
+    """An extra run after termination cannot bypass the signed exclusion."""
+    ccnl = load_ccnl(_ID)
+    request = replace(
+        _request(),
+        run=PayrollRun.thirteenth(2026, 12),
+        period_id=PeriodId(year=2026, month=12),
+        payment_date=date(2026, 12, 24),
+    )
+    with pytest.raises(InvalidInputError, match="excludes this extra month"):
+        run_settlements(request, ccnl)
+    unstated = EmploymentPeriod(_HIRE, _END)
+    with pytest.raises(InvalidInputError, match="liquidates"):
+        run_settlements(replace(request, employment_period=unstated), ccnl)
+    assert (
+        run_settlements(replace(request, run=PayrollRun.fourteenth(2026, 12)), ccnl)
+        == ()
+    )
+    assert (
+        run_settlements(replace(_request(), run=PayrollRun.thirteenth(2026, 3)), ccnl)
+        == ()
+    )

@@ -2442,13 +2442,14 @@
         "section": "Art. 25 cc. 3-4"
       },
       "discriminant": "hire/termination date and confirmed probation",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.additional_months",
-      "calculation": "thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.probation_exit_exclusion",
+      "calculation": "src/italian_payroll_engine/extra_month/qualification/services.py: termination_settlements",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_rubber_end_cash_text.py::test_thirteenth_after_sixteen_days_not_fifteen"
+        "tests/knowledge/italian_payroll_engine/compensation/test_rubber_end_cash_text.py::test_thirteenth_after_sixteen_days_not_fifteen",
+        "tests/knowledge/italian_payroll_engine/compensation/test_probation_extra_month_text.py::test_rubber_settlement"
       ],
-      "remediation": "Signed base Art. 25 cc. 3-4, PDF p. 58; checked against the clause and test."
+      "remediation": "Signed base Art. 25 cc. 3-4, PDF p. 58; checked against the clause and test. Art. 25 cc. 3-4 specifically require confirmation for the thirteenth; Art. 3 reserves exceptions to the general trial rights. At a stated probation exit pay zero; after probation and with no deadline supplied keep the ordinary twelfths."
     },
     {
       "id": "training_permanent_not_in_probation_12_hours_2026_2028",

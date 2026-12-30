@@ -2835,13 +2835,14 @@
         "section": "Art. 47 bis"
       },
       "discriminant": "stone_partial_year",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.accrual_rule",
-      "calculation": "thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.probation_exit_exclusion",
+      "calculation": "src/italian_payroll_engine/extra_month/qualification/services.py: termination_settlements",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_wood_stone_perimeter_text.py::test_stone_exit_counts_served_months"
+        "tests/knowledge/italian_payroll_engine/compensation/test_wood_stone_perimeter_text.py::test_stone_exit_counts_served_months",
+        "tests/knowledge/italian_payroll_engine/compensation/test_probation_extra_month_text.py::test_wood_and_stone_settlement[stone]"
       ],
-      "remediation": "Art. 47 bis p. 45: \"Nel caso di inizio 0 di cessazione del rapporto di lavoro durante il corso dell'anno, il lavoratore non in prova ha diritto a tanti dodicesimi dell'ammontare della tredicesima mensilità quanti sono i mesi di servizio prestati presso l'azienda.\" The employer supplies hire and end dates; January through June 16 earns six twelfths of EUR 1718.71, or EUR 859.36, rather than a full thirteenth."
+      "remediation": "Art. 47 bis p. 45: \"Nel caso di inizio 0 di cessazione del rapporto di lavoro durante il corso dell'anno, il lavoratore non in prova ha diritto a tanti dodicesimi dell'ammontare della tredicesima mensilità quanti sono i mesi di servizio prestati presso l'azienda.\" The employer supplies hire and end dates; January through June 16 earns six twelfths of EUR 1718.71, or EUR 859.36, rather than a full thirteenth. Arts. 47 and 47 bis apply to wood and stone alike. The separate apprentice clause still pays the ratei. At a stated probation exit pay zero; after probation and with no deadline supplied keep the ordinary twelfths."
     },
     {
       "id": "thirteenth_month_wood_justified_absences",
@@ -2869,15 +2870,16 @@
         "section": "Art. 47"
       },
       "discriminant": "wood_partial_year",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.accrual_rule",
-      "calculation": "thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.probation_exit_exclusion",
+      "calculation": "src/italian_payroll_engine/extra_month/qualification/services.py: termination_settlements",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_wood_stone_articles_45_47_text.py::test_wood_hire_fraction_strictly_more_than_fifteen_days[16-136.64]",
         "tests/knowledge/italian_payroll_engine/compensation/test_wood_stone_articles_45_47_text.py::test_wood_exit_pays_served_twelfths",
-        "tests/knowledge/italian_payroll_engine/compensation/test_wood_stone_articles_45_47_text.py::test_confirmed_probation_counts_in_christmas_twelfths"
+        "tests/knowledge/italian_payroll_engine/compensation/test_wood_stone_articles_45_47_text.py::test_confirmed_probation_counts_in_christmas_twelfths",
+        "tests/knowledge/italian_payroll_engine/compensation/test_probation_extra_month_text.py::test_wood_and_stone_settlement[wood]"
       ],
-      "remediation": "Art. 47 PDF p. 45: \"Nel caso di inizio o di cessazione del rapporto di lavoro durante il corso dell'anno, il lavoratore non in prova ha diritto a tanti dodicesimi dell'ammontare della 13% mensilità quanti sono i mesi di servizio prestati presso l'azienda.\" The employer supplies hire and end dates: a 16-day January fraction pays EUR 136.64, a 15-day fraction EUR 0. June 16 exit receives EUR 819.86 for six twelfths; confirmed probation counts and yields EUR 1674.71 for a full year."
+      "remediation": "Art. 47 PDF p. 45: \"Nel caso di inizio o di cessazione del rapporto di lavoro durante il corso dell'anno, il lavoratore non in prova ha diritto a tanti dodicesimi dell'ammontare della 13% mensilità quanti sono i mesi di servizio prestati presso l'azienda.\" The employer supplies hire and end dates: a 16-day January fraction pays EUR 136.64, a 15-day fraction EUR 0. June 16 exit receives EUR 819.86 for six twelfths; confirmed probation counts and yields EUR 1674.71 for a full year. Arts. 47 and 47 bis apply to wood and stone alike. The separate apprentice clause still pays the ratei. At a stated probation exit pay zero; after probation and with no deadline supplied keep the ordinary twelfths."
     },
     {
       "id": "time_bank_stone_individual",

@@ -105,7 +105,7 @@
       },
       {
         "kind": "info",
-        "text": "ADDITIONAL MONTHS: 13 (tredicesima). A quattordicesima is not provided for by the CCNL Gomma e Plastica Industria."
+        "text": "ADDITIONAL MONTHS: 13 (tredicesima). A quattordicesima is not provided for by the CCNL Gomma e Plastica Industria. Art. 25 cc. 3-4 specifically require confirmation for the thirteenth; Art. 3 reserves exceptions to the general trial rights. No thirteenth twelfths on an exit within stated probation; after confirmation they count from hire. If probation is not stated, pay as outside probation."
       },
       {
         "kind": "info",
@@ -4657,7 +4657,29 @@
           }
         }
       }
-    ]
+    ],
+    "probation_exit_exclusion": {
+      "kinds": [
+        "thirteenth"
+      ],
+      "valid_from": "2020-09-16",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-b371-138012",
+            "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+            "kind": "cnel",
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          "page": "58",
+          "section": "Art. 25 cc. 3-4",
+          "quote": "il lavoratore non in prova, ha diritto a tanti dodicesimi"
+        },
+        "transformation": "Art. 25 cc. 3-4 specifically require confirmation for the thirteenth; Art. 3 reserves exceptions to the general trial rights. A stated probation exit pays no thirteenth twelfths. A confirmed probation counts from hire."
+      }
+    }
   },
   "levels": [
     {
@@ -8460,7 +8482,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "44bdd053d5d877b27ddedc7ffecb7b1616ae10db8eaad15ab1013b726896bc34",
+    "source_hash": "0f6c2d09a7223b3c906d5ef6e3491d4e00867899cbf5cdd85edc69f8f430f8b9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
