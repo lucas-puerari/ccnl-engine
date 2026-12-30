@@ -917,9 +917,9 @@
       "discriminant": "three_months_inflation",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#coverage.notes.22",
       "calculation": "contract_expiry_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 7 c. 5, signed PDF p. 18: \"Al rispetto dei tempi e delle procedure definite\". Confirm compliance with the bargaining procedure and the applicable forecast before applying the three-month rule. No native calculation."
+      "remediation": "Art. 8 c. 1, signed PDF p. 20. ABI notice of 21 December 2026: \"prorogare la sospensione, fino al 31 gennaio 2027 dei termini fissati al 31 marzo 2026 dal CCNL\". No expiry to count from until then; look again when the suspension ends."
     },
     {
       "id": "disability_allowance_dependent_child",
@@ -1034,9 +1034,9 @@
       "discriminant": "post_expiry",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#coverage.notes.22",
       "calculation": "equalisation_element",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 8 cc. 1-2, signed PDF p. 20: \"pari al 30% del tasso di inflazione previsto\". This is the same Art. 8 payment, not a second equalisation element. Confirm its applicability and rate; do not infer zero. No native calculation."
+      "remediation": "Art. 8 cc. 1-2, signed PDF p. 20: the same payment, not a second one. ABI notice of 21 December 2026: \"la piena applicazione dei trattamenti economici e normativi previsti dal contratto vigente\" until 31 January 2027."
     },
     {
       "id": "family_leave_violence_four_months",
@@ -4191,9 +4191,9 @@
       "discriminant": "expired_ccnl",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#coverage.notes.22",
       "calculation": "wage_bridge",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 8 c. 1, signed PDF p. 20: \"dopo 3 mesi dalla data di scadenza del contratto\". Confirm whether the operative expiry is suspended or the allowance is excluded by a signed agreement before assigning the start month. No native calculation."
+      "remediation": "Art. 8 c. 1, signed PDF p. 20: \"dopo 3 mesi dalla data di scadenza del contratto\". The term is suspended until 31 January 2027 (ABI notice of 21 December 2026), so the three months have not started."
     },
     {
       "id": "wage_bridge_generational_25",
