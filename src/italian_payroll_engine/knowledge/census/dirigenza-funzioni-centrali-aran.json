@@ -1624,6 +1624,23 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Legacy service-caused sickness recognised before 2011 has full pay throughout comporto; cohort eligibility test."
+    },
+    {
+      "id": "termination_notice_legacy_areas",
+      "institute": "termination_notice",
+      "variant": "legacy_areas",
+      "source": {
+        "document_id": "ccnl-dirigenza-area-vi-2006",
+        "section": "Art. 37(1)-(4)"
+      },
+      "discriminant": "Permanent managers of a stated former Area I or VI employer",
+      "rule": "Eight calendar months plus 15 calendar days per additional year above two, rounded at the inclusive half year and capped at four additional months. One quarter on ordinary resignation, dropping fractional days. From the first 1st or 16th after receipt; pay only the missing term.",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_central_managers_notice_text.py::test_dismissal_indemnity"
+      ],
+      "remediation": "Former Area I is evidenced by the ARAN collection (PDF p. 62); Area VI by the signed agreement (PDF p. 42). ENAC remains outside this rule; its source was not found."
     }
   ]
 }

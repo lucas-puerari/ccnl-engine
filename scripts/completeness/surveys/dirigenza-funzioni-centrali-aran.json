@@ -18,6 +18,16 @@
       "sha256": "928617eae62d0ee94750de302940a6e7759c34401f5f6989cbe4ed1db52378ef",
       "version": "CCNL 2016-2018",
       "signed_on": "2020-03-09"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/09/Area-I-_Raccolta-sistematica_Gennaio-2017.pdf",
+      "sha256": "fef8a5549daeb9364f52d43d8bf296ce971b687d42a5f4aea9bf925668d67d81",
+      "version": "ARAN Area I systematic collection"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/09/AreaVI_060700_Firma.CCNL-quadriennio_01_08_2006.pdf",
+      "sha256": "95cb68aabf6e7d899dda42a447817fb0bd74281e54f89b3e25f8dd06c69661bc",
+      "version": "Signed Area VI agreement of 1 August 2006"
     }
   ],
   "institutes": [
@@ -1185,6 +1195,26 @@
       "quote": "solo al personale che ha avuto il riconoscimento della causa di servizio prima\ndell’entrata in vigore delle citate disposizioni.",
       "requirement_ids": [
         "workplace_injury_prior_service_cause"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "area_i",
+      "clause": "Art. 37(1)-(4)",
+      "page": 62,
+      "quote": "In caso di dimissioni del dirigente i termini di cui al comma 1 sono ridotti ad un quarto.",
+      "requirement_ids": [
+        "termination_notice_legacy_areas"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "area_vi",
+      "clause": "Art. 37(1)-(4)",
+      "page": 42,
+      "quote": "In caso di dimissioni del dirigente i termini di cui al comma 1 sono ridotti ad un quarto.",
+      "requirement_ids": [
+        "termination_notice_legacy_areas"
       ]
     }
   ],
