@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from calendar import monthrange
 from dataclasses import replace
 from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
@@ -18,7 +19,7 @@ from italian_payroll_engine.absence.month.policies import (
     days_out,
     hours_left,
 )
-from italian_payroll_engine.absence.month.rules import payable
+from italian_payroll_engine.absence.month.rules import payable, span_days
 from italian_payroll_engine.absence.part_time.hours.rules import days_worked, own_week
 from italian_payroll_engine.absence.policies import day_base, pay_divided
 from italian_payroll_engine.types import present
@@ -154,7 +155,15 @@ def month_limit(
         In a month whose hours change the one quota some clauses leave is that
         of the longest day no absence touches.
     """
+    out = 0
     method = rules.daily_divisor_method
+    if terms.schedule_covered:
+        start = month[0].replace(day=1)
+        month = span_days(
+            start, start.replace(day=monthrange(start.year, start.month)[1])
+        )
+    else:
+        out = days_out(terms, method)
     first = next(iter(absences)).event_date
     hours, quota = _day_of(terms, rules, widest, first, rate)
 
@@ -194,5 +203,5 @@ def month_limit(
         per_day=rules.quota_per_absent_day,
         cap=cap,
         one=one,
-        out=days_out(terms, method),
+        out=out,
     )

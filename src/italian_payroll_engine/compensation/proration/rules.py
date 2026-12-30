@@ -1,8 +1,9 @@
 """Share of a monthly pay a partly employed month carries.
 
-A worker hired or terminated during a month is paid the daily quotas of the
-days of that month the employment covers, never the full monthly pay.  The
-daily quota is the one the CCNL sets for its unpaid absences
+When a partly employed month is prorated, the calculation uses the daily
+quotas of the days that the employment covers. The decision to pay a whole
+month when the span covers the worker's schedule is separate. The daily quota
+is the one the CCNL sets for its unpaid absences
 (:class:`~italian_payroll_engine.absence.models.DailyDivisorMethod`), so a
 hire, a termination and an absence count the same payable days:
 
@@ -11,7 +12,8 @@ hire, a termination and an absence count the same payable days:
   not paid days, a public holiday on a weekday is;
 - ``by_30``: one thirtieth per employed day of a 30-day commercial month: a
   span that reaches the last day of the month runs to day 30, and day 31
-  counts as day 30;
+  counts as day 30. Hire and termination always use these calendar quotas,
+  even when employment covers every scheduled working day;
 - ``by_hourly``: ``daily_hours / hourly_divisor`` per employed Monday to
   Friday;
 - ``by_month_hours``: one share per employed Monday to Friday out of the
