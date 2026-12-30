@@ -40,3 +40,9 @@ Quando `UnaTantumInstallment.paid_in` è `None`, passa il ruolo richiesto nell�
 ## Divisore speciale per una multa
 
 La clausola con `FineCap.derived_annual_hours=324` usa un divisore di 27 mensilizzato solo per la multa. Per una retribuzione mensile di 2.845,25 €, il tetto di quattro ore vale 421,52 €. Non cambia il divisore dello straordinario.
+
+## Altre voci legate al contratto
+
+- Servizio estero: `PeriodFacts.foreign_service` attiva la trattenuta dove prevista. `foreign_iis_monthly` è l’importo personale storico non pagato all’estero. Riduce contanti e imponibile IRPEF, non le basi INPS e TFR.
+- Buoni pasto: `meal_voucher_count` è il numero ricevuto nel mese. Con zero o senza il dato, nessuna trattenuta. Indica `meal_voucher_cost` (costo unitario) e `standard_meal_cost` (costo del pasto tipo sopra il quale si calcola il contributo).
+- Compensi di progetto: indica `BonusEvent.project_pay` e `PeriodFacts.project_paid_ytd`, il già pagato nell’anno. Il limite usa dodici mensilità tabellari del livello alla data di competenza, in proporzione all’orario.

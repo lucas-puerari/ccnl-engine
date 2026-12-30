@@ -102,7 +102,9 @@ nav = [
       { "Pagamenti e calendario fiscale" = "engine/payroll-calendar.md" },
       { "Imponibile INPS per competenza" = "engine/contribution-by-competence.md" },
       { "Saldi e recuperi dei crediti fiscali" = "engine/payroll-credit-recovery.md" },
-      { "Anno successivo e registro" = "engine/payroll-state-next-year.md" },
+      { "Aprire l’anno fiscale successivo" = "engine/payroll-state-next-year.md" },
+      { "Pignoramenti e cessioni" = "engine/personal-withholdings.md" },
+      { "Conti e versamenti F24" = "engine/payroll-remittance.md" },
     ]},
     { "Risultati e verifiche" = [
       { "Da dove partire" = "trust/index.md" },
