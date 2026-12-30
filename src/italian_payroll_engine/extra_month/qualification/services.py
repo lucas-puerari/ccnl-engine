@@ -15,6 +15,7 @@ window accrued for part of its days, reports the rule as unsourced.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.insured.accrual.rules import unaccrued_days
@@ -174,8 +175,8 @@ def termination_settlements(
     ``rule``; the days of ``unknown_days`` count as accruing and mark
     an accrual they change as undetermined, the months ``pattern``
     does not work accrue nothing, and the days of ``kind_days`` accrue
-    nothing of their extra month only.  An end in the probation pays no
-    quattordicesima when ``rule`` says so.
+    nothing of their extra month only.  A signed exclusion can take an
+    installment out of the settlement on probation exit.
 
     Returns:
         The accruals keyed by the ``run_id`` of the termination month's
@@ -264,9 +265,13 @@ def month_accrual_rule(
 
 
 def worker_accrual_rule(
-    ccnl: CCNL, level_code: str, declared: WorkerCategory | str | None
+    ccnl: CCNL,
+    level_code: str,
+    declared: WorkerCategory | str | None,
+    *,
+    apprentice: bool = False,
 ) -> MonthAccrualRule:
-    """Return the accrual rule of the worker of ``level_code``.
+    """Return the accrual and settlement rules for the worker of ``level_code``.
 
     Returns:
         :func:`month_accrual_rule` of the declared category, or of the one
@@ -276,7 +281,11 @@ def worker_accrual_rule(
     if category is None:
         level = next((lv for lv in ccnl.levels if lv.code == level_code), None)
         category = None if level is None else level.category
-    return month_accrual_rule(ccnl, category)
+    rule = month_accrual_rule(ccnl, category)
+    clause = ccnl.parameters.probation_exit_exclusion
+    if clause is not None and clause.covers(category, apprentice=apprentice):
+        return replace(rule, probation_exit=clause)
+    return rule
 
 
 def _month_rule(

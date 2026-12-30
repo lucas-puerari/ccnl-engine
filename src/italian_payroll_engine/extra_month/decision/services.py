@@ -23,10 +23,8 @@ the reason of their issue, ``termination_window_absences_unknown``.
 
 from __future__ import annotations
 
+from decimal import Decimal
 from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
-    from decimal import Decimal
 
 from italian_payroll_engine.compensation.raccordo.services import (
     erc_decisions,
@@ -38,19 +36,28 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
 )
 from italian_payroll_engine.decision.rules import _ccnl_rule
+from italian_payroll_engine.employment.apprentice.inputs import Apprentice
 from italian_payroll_engine.extra_month.liquidation.services import (
     ABSENCES_UNKNOWN,
+    _pays_month,
     settlement_issues,
 )
+from italian_payroll_engine.extra_month.probation import probation_exit_exclusion
+from italian_payroll_engine.extra_month.qualification.services import (
+    worker_accrual_rule,
+)
 from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
+from italian_payroll_engine.run.models import PayrollRun, run_identifier
 
 if TYPE_CHECKING:
+    from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.capability.rule.services import Rule
     from italian_payroll_engine.extra_month.models import (
         ExtraMonthAccrual,
         MonthAccrualRule,
     )
     from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["accrual_decisions", "accrual_issue", "accrual_rules", "run_accruals"]
 
@@ -98,45 +105,93 @@ def accrual_decisions(ctx: RunContext) -> tuple[CalculationDecision, ...]:
     issues = settlement_issues(ctx.request, contract.ccnl, ctx.settlements)
     open_window = any(i.code == ABSENCES_UNKNOWN for i in issues)
     unsettled = ctx.settlements if open_window else ()
+    return (
+        tuple(
+            CalculationDecision(
+                capability="base_salary",
+                status=(
+                    CalculationStatus.PROVISIONAL
+                    if accrual.undetermined or accrual in unsettled
+                    else CalculationStatus.FINAL
+                ),
+                reason_code=(
+                    UNDETERMINED_CODE
+                    if accrual.undetermined
+                    else ABSENCES_UNKNOWN
+                    if accrual in unsettled
+                    else REASON_CODE
+                ),
+                rule=accrual.rule.rule,
+                rule_version=version,
+                inputs={
+                    "kind": accrual.kind.value,
+                    "window_start": accrual.window.start.isoformat(),
+                    "window_end": accrual.window.end.isoformat(),
+                    "months": str(accrual.months),
+                    "day_units": accrual.day_units,
+                    "partial_months": str(accrual.partial_months),
+                    "fraction": accrual.fraction,
+                    "min_days": str(accrual.rule.min_days or "none"),
+                    "comparison": accrual.rule.comparison.value,
+                    "working_days": str(accrual.rule.working_days).lower(),
+                    "rule_origin": _origin(accrual.rule),
+                    **_weight_inputs(ctx, accrual),
+                },
+                source=(
+                    None
+                    if accrual.rule.provenance is None
+                    else accrual.rule.provenance.location
+                ),
+            )
+            for accrual in run_accruals(ctx)
+        )
+        + probation_exit_decisions(ctx.request, contract.ccnl)
+        + erc_decisions(ctx)
+    )
+
+
+def probation_exit_decisions(
+    request: PeriodCalculationRequest, ccnl: CCNL
+) -> tuple[CalculationDecision, ...]:
+    """Explain the excluded ratei on the run paying the termination month.
+
+    Returns:
+        A sourced zero for each installment the agreement excludes.
+    """
+    period = request.employment_period
+    if period is None or period.ended_on is None:
+        return ()
+    end = period.ended_on
+    month = request.period_id
+    regular = PayrollRun.regular(end.year, end.month).identifier
+    run = run_identifier(request.run, month.year, month.month)
+    if (run.year, run.month) != (end.year, end.month) or not _pays_month(
+        request, run, regular
+    ):
+        return ()
+    rule = worker_accrual_rule(
+        ccnl,
+        request.level_code,
+        request.category,
+        apprentice=isinstance(request.contract_type, Apprentice),
+    )
+    clause = probation_exit_exclusion(rule.probation_exit, period)
+    if clause is None:
+        return ()
+    name, version = _ccnl_rule(ccnl, end.year)
     return tuple(
         CalculationDecision(
             capability="base_salary",
-            status=(
-                CalculationStatus.PROVISIONAL
-                if accrual.undetermined or accrual in unsettled
-                else CalculationStatus.FINAL
-            ),
-            reason_code=(
-                UNDETERMINED_CODE
-                if accrual.undetermined
-                else ABSENCES_UNKNOWN
-                if accrual in unsettled
-                else REASON_CODE
-            ),
-            rule=accrual.rule.rule,
+            status=CalculationStatus.FINAL,
+            reason_code="extra_month_not_owed_on_probation_exit",
+            rule=f"{name}:parameters.probation_exit_exclusion",
             rule_version=version,
-            inputs={
-                "kind": accrual.kind.value,
-                "window_start": accrual.window.start.isoformat(),
-                "window_end": accrual.window.end.isoformat(),
-                "months": str(accrual.months),
-                "day_units": accrual.day_units,
-                "partial_months": str(accrual.partial_months),
-                "fraction": accrual.fraction,
-                "min_days": str(accrual.rule.min_days or "none"),
-                "comparison": accrual.rule.comparison.value,
-                "working_days": str(accrual.rule.working_days).lower(),
-                "rule_origin": _origin(accrual.rule),
-                **_weight_inputs(ctx, accrual),
-            },
-            source=(
-                None
-                if accrual.rule.provenance is None
-                else accrual.rule.provenance.location
-            ),
+            amount=Decimal(0),
+            inputs={"kind": kind, "ended_on": end.isoformat()},
+            source=clause.provenance.location,
         )
-        for accrual in run_accruals(ctx)
-    ) + erc_decisions(ctx)
+        for kind in sorted(extra.value for extra in clause.kinds)
+    )
 
 
 def _weight_inputs(
