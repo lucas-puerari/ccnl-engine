@@ -350,7 +350,7 @@
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "2025 art. 18, p. 29 was replaced by 2026 table B2, p. 22 effective 1 January 2025; no computed month uses this rate."
+      "remediation": "December 2025 PDF p. 31: the 2022 and 2023 advances precede the first catalogue salary table. The January 2024 rate is retained in the catalogue; July 2026 Table B2, PDF p. 22, sets the next rate from January 2025. Bundled public-sector tax tables do not support full 2024 payroll."
     },
     {
       "id": "base_salary_university_2024_increment",
@@ -365,7 +365,7 @@
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "2025 table B1, p. 51 was replaced by 2026 table B2, p. 22 effective 1 January 2025; no computed month uses this increment."
+      "remediation": "December 2025 Table B1, PDF p. 53, gives the increment already included in the January 2024 Table B2 total. Do not add a separate increment to that rate."
     },
     {
       "id": "base_salary_university_2024_levels",
@@ -380,7 +380,7 @@
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "2025 table B2, p. 52 was replaced by 2026 table B2, p. 22 effective 1 January 2025; no computed month uses this table."
+      "remediation": "December 2025 Table B2, PDF p. 54, supplies the January 2024 catalogue rates, superseded only from January 2025. The bundle does not supply the 2024 public-sector tax tables for a full payroll run."
     },
     {
       "id": "base_salary_university_areas",
@@ -947,6 +947,24 @@
       "remediation": "2019-2021 art. 109(6), p. 131: caller identifies hours beyond the monthly 25% threshold; explicit hourly rate and 1.25 multiplier pay them."
     },
     {
+      "id": "overtime_december_2025_cutover",
+      "institute": "overtime",
+      "variant": "december_2025_cutover",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
+        "section": "Art. 23 cc. 2-3 and Table B4"
+      },
+      "discriminant": "december_2025_cutover",
+      "rule": "ccnl/universita-aran:overtime",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/working_time/test_university_overtime_history.py::test_overtime_cutover[FUNZIONARIO-weekday-17.18-18.25]",
+        "tests/mutation/italian_payroll_engine/working_time/test_university_overtime_history.py::test_december_rates_end_with_the_calendar_year"
+      ],
+      "remediation": "December 2025 Art. 2(2), PDF p. 8, and Art. 23, p. 33: Table B4 p. 55 prices eligible hours from 24 through 31 December 2025. It replaces 2008 Art. 86(2)-(4); July 2026 Art. 11 sets the next rates from January 2026."
+    },
+    {
       "id": "overtime_university_2024",
       "institute": "overtime",
       "variant": "university_2024",
@@ -959,7 +977,7 @@
       "calculation": "overtime",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "2022-2024 art. 22, p. 31, concerns an EP local fund, not overtime; its amount is left to a company agreement. 2025-2027 table B4 p. 21 replaces the earlier hourly table on 1 January 2026."
+      "remediation": "December 2025 Art. 22, PDF p. 33, concerns the EP local fund, not an individual overtime entitlement. The separate overtime_december_2025_cutover row tracks Art. 23 and Table B4."
     },
     {
       "id": "paid_assembly_all",

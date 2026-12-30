@@ -1454,6 +1454,17 @@
     },
     {
       "id": "overtime",
+      "variant": "december_2025_cutover",
+      "clause": "Art. 23 cc. 2-3 and Table B4",
+      "text": 1,
+      "page": 33,
+      "quote": "La misura oraria dei compensi per lavoro straordinario è quella indicata nella\n   Tabella B4.",
+      "requirement_ids": [
+        "overtime_december_2025_cutover"
+      ]
+    },
+    {
+      "id": "overtime",
       "variant": "university_2024",
       "clause": "Art. 22",
       "text": 1,

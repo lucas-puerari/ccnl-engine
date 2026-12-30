@@ -41,6 +41,17 @@ def test_overtime_cutover(level: str, kind: OvertimeKind, old: str, new: str) ->
         assert rate.hourly_amount == Decimal(expected)
 
 
+def test_december_rates_end_with_the_calendar_year() -> None:
+    """December 2025 B4 p. 55 to July 2026 B4 p. 24: EUR 18.25 to EUR 19.04."""
+    for day, expected in (
+        (date(2025, 12, 31), "18.25"),
+        (date(2026, 1, 1), "19.04"),
+    ):
+        bands = CCNLOvertimeBands.of(_AGREEMENT, day.year, "FUNZIONARIO")
+        rate = resolve_overtime_rate(OvertimeEvent(day, Decimal(1)), bands)
+        assert rate.hourly_amount == Decimal(expected)
+
+
 @pytest.mark.parametrize("level", ["CEL", "ELEVATA_PROFESSIONALITA"])
 def test_unpriced_profiles(level: str) -> None:
     """Do not borrow a rate from another classification."""
