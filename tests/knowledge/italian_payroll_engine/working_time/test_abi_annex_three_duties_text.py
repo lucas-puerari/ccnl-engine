@@ -8,7 +8,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.events import NightShiftEvent, ShiftWorkEvent
+from italian_payroll_engine.events import NightShiftEvent, OvertimeEvent, ShiftWorkEvent
 from italian_payroll_engine.working_time.inputs import ShiftKind
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
@@ -88,6 +88,54 @@ def test_the_daytime_duty_allowances(level: str, service: str, amount: str) -> N
     assert [
         item.amount for item in result.pay_items if item.item_id.endswith("_evt0")
     ] == [Decimal(amount)]
+
+
+def test_mall_branch_after_1915_uses_the_late_exit_band() -> None:
+    """Art. 111(9), p. 263: employer certifies Art. 109(3), not a day shift.
+
+    One qualifying mall close at 19:30 earns 1 x EUR 3.68, not EUR 4.30.
+    """
+    result = commercio_run(
+        ShiftWorkEvent(
+            date(2026, 3, 10), shifts=1, kind=ShiftKind.DAY, service="abi_late_exit"
+        ),
+        ccnl_id="bancari-abi",
+        level_code="3A1",
+    )
+    assert [
+        item.amount for item in result.pay_items if item.item_id.endswith("_evt0")
+    ] == [Decimal("3.68")]
+
+
+def test_approved_individual_flexibility_does_not_remove_overtime() -> None:
+    """Art. 116(2), p. 275: declare actual overtime but no late-exit event.
+
+    One separately payable hour at EUR 10 x 1.25 stays EUR 12.50; the
+    scheduling allowance is zero instead of EUR 3.68.
+    """
+    result = commercio_run(
+        OvertimeEvent(date(2026, 3, 10), Decimal(1), Decimal(10), Decimal("1.25")),
+        ccnl_id="bancari-abi",
+        level_code="3A1",
+    )
+    assert [
+        item.amount for item in result.pay_items if item.item_id.endswith("_evt0")
+    ] == [Decimal("12.50")]
+
+
+def test_local_flexibility_adopts_the_certified_national_amount() -> None:
+    """Art. 28(2), p. 55: the local agreement selects the national rate.
+
+    The employer certifies two eligible days at EUR 3.68, or EUR 7.36.
+    """
+    result = commercio_run(
+        ShiftWorkEvent(date(2026, 3, 10), supplement_amount=Decimal("7.36")),
+        ccnl_id="bancari-abi",
+        level_code="3A1",
+    )
+    assert [
+        item.amount for item in result.pay_items if item.item_id.endswith("_evt0")
+    ] == [Decimal("7.36")]
 
 
 def test_a_long_saturday_guard_turn_is_refused() -> None:
