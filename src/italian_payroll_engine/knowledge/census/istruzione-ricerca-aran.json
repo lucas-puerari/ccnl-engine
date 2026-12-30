@@ -2672,6 +2672,21 @@
       "remediation": "Art. 23 p. 33 (2007) pays 2/3/4 months of notice through 5/10/over 10 years of service, including the thirteenth rateo."
     },
     {
+      "id": "termination_retiree_pension_increases",
+      "institute": "termination",
+      "variant": "retiree_pension_increases",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
+        "section": "Art. 5 c. 2, first sentence"
+      },
+      "discriminant": "retiree_pension_increases",
+      "rule": "nei confronti del personale comunque cessato dal servizio, con diritto a pensione, nel periodo di vigenza del presente contratto.",
+      "calculation": "termination",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "July 2026 renewal PDF pp. 7 and 16: the payroll run does not calculate pension revaluation for a qualifying former employee. For an entry-band ATA Collaboratore the A1 increment rises from EUR 59.87 to EUR 85.77 per instalment in 2027, a EUR 25.90 pensionable pay difference, not a pension or cash amount owed by payroll. Determine actual pension effects from the individual's pension record and applicable scheme; do not carry the later increment into TFR or notice."
+    },
+    {
       "id": "termination_tfr_ata_cia",
       "institute": "termination_tfr",
       "variant": "ata_cia",
