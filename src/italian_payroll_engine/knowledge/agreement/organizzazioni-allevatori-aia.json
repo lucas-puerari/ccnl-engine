@@ -2412,7 +2412,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
-    "source_hash": "fce6ec5759886739c9cc5d7fd32b270349b248c830e338671d6a17d377117c6d",
+    "source_hash": "8ccd6b5998b2a645ff567f12454011d9c6d6e11270f6a9ef37f414e1b1bc1169",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3152,6 +3152,7 @@
       },
       "cumulation": {
         "window_years": 1,
+        "share_with_injury": true,
         "reduced_integration_rate": "0",
         "bands": [
           {
@@ -3160,6 +3161,14 @@
             "comporto_days": 365,
             "single_comporto_days": 365,
             "steps": [
+              {
+                "day_from": 184,
+                "day_until": 366,
+                "integration_rate": "0.50"
+              }
+            ],
+            "serious_full_pay_days": 183,
+            "serious_steps": [
               {
                 "day_from": 184,
                 "day_until": 549,
@@ -4143,7 +4152,7 @@
             "section": "Art. 26 - Trattamento economico in caso di malattia e di infortunio",
             "quote": "Nel caso di interruzione di servizio dovuta a malattia o ad infortunio il dipendente avrà diritto al seguente trattamento: sei mesi di retribuzione intera e sei mesi di mezza retribuzione."
           },
-          "transformation": "Six months as 183 days: the employer tops INAIL up to the full pay on days 1-183 and to half of it on days 184-365, and pays the carenza in full. The clause sums sickness and injury within twelve months; the engine counts each injury episode alone, the worker-favourable side.",
+          "transformation": "Six months as 183 days: the employer tops INAIL up to the full pay on days 1-183 and to half of it on days 184-365, and pays the carenza in full. The same twelve-month economic window counts sickness and work injury. The injury date itself remains paid as an ordinary day. Waiting days keep their statutory minimum when the shared band is lower.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",

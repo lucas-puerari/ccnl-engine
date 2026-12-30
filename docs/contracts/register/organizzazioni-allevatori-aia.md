@@ -10,7 +10,7 @@
 | **Lavoratori** | circa 1.822 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 12 su 79 |
+| **Clausole con risposta** | 14 su 79 |
 
 [← Scheda del contratto](../organizzazioni-allevatori-aia.md)
 

@@ -137,7 +137,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Recapito Corrispondenza (FISE-ARE)](recapito-corrispondenza-fise.md) | 3.105 | novembre&nbsp;2023 | da leggere | 📝&nbsp;Bozza |
 | [CCNL Noleggio Autobus con Conducente (ANAV)](noleggio-autobus-conducente-anav.md) | 2.987 | maggio&nbsp;2025 | 7 su 87 | 📝&nbsp;Bozza |
 | [CCNL Consorzi Agrari (ASSOCAP-FLAI-FAI-UILA)](consorzi-agrari-assocap.md) | circa 2.133 | dicembre&nbsp;2023 | 5 su 121 | 📝&nbsp;Bozza |
-| [CCNL Organizzazioni Allevatori, Consorzi ed Enti Zootecnici (AIA-FLAI-FAI-UILA)](organizzazioni-allevatori-aia.md) | circa 1.822 | dicembre&nbsp;2024 | 12 su 79 | 📝&nbsp;Bozza |
+| [CCNL Organizzazioni Allevatori, Consorzi ed Enti Zootecnici (AIA-FLAI-FAI-UILA)](organizzazioni-allevatori-aia.md) | circa 1.822 | dicembre&nbsp;2024 | 14 su 79 | 📝&nbsp;Bozza |
 | [CCNL Attivita Minerarie (ASSORISORSE)](attivita-minerarie-assorisorse.md) | 1.670 | luglio&nbsp;2025 | 10 su 162 | 📝&nbsp;Bozza |
 | [CCNL Fiori Freschi Recisi, Verde e Piante Ornamentali (ANCEF)](fiori-recisi-ancef.md) | 1.341 | marzo&nbsp;2023 | 5 su 76 | 📝&nbsp;Bozza |
 | [CCNL Sistemazioni Idraulico-Forestali e Idraulico-Agraria (Impiegati)](sistemazioni-idraulico-forestali-impiegati.md) | circa 860 | dicembre&nbsp;2025 | da leggere | 📝&nbsp;Bozza |

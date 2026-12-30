@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
 from italian_payroll_engine.employment.full_time.rules import part_time_ratio
 
 if TYPE_CHECKING:
@@ -46,6 +47,7 @@ class SicknessWorker:
         weekly_hours: Contracted weekly hours, ``None`` when not stated.
         hours_share: Weekly hours over those of a full time, one for a full
             time and when either is not stated.
+        injury_spans: Recorded and current work injury spans, including the injury date.
     """
 
     seniority: SeniorityFact | None = None
@@ -62,6 +64,7 @@ class SicknessWorker:
     work_pattern: WorkPattern | None = None
     weekly_hours: Decimal | None = None
     hours_share: Decimal = Decimal(1)
+    injury_spans: tuple[tuple[date, date], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -137,8 +140,19 @@ def worker_of(ctx: RunContext) -> SicknessWorker:
     Returns:
         Those of its request, its holidays and its recorded history.
     """
-    return worker_facts(
+    facts = worker_facts(
         ctx.request,
         ctx.repo.load_national_holidays(),
         ctx.opening.accrual.sickness_known_from,
+    )
+    return replace(
+        facts,
+        injury_spans=(
+            *ctx.opening.accrual.injury_spans,
+            *(
+                (e.injury_on, e.ended_on)
+                for e in ctx.request.events
+                if isinstance(e, WorkInjuryEvent)
+            ),
+        ),
     )

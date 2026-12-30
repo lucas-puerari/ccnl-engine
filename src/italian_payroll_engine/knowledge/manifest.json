@@ -1666,7 +1666,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/organizzazioni-allevatori-aia",
       "ruleset_version": "2026.2",
-      "source_hash": "fce6ec5759886739c9cc5d7fd32b270349b248c830e338671d6a17d377117c6d",
+      "source_hash": "8ccd6b5998b2a645ff567f12454011d9c6d6e11270f6a9ef37f414e1b1bc1169",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/organizzazioni-allevatori-aia.json.gz"
@@ -4358,7 +4358,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "20904a9ddf939671933a665ba092d03fef6cb7c344661fffea978c7ca2515547",
+      "source_hash": "7b4c56fd1613db7ac962a56bed9444660ffd83c118593ea875f7fec107c821bc",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/organizzazioni-allevatori-aia.json.gz",
