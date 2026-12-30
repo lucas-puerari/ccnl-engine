@@ -1,25 +1,23 @@
 # Imposte
 
-L'IRPEF sulla busta paga è l'imposta trattenuta adesso, non necessariamente quella definitiva dell'anno.
+Nel [mese di esempio](index.md), da 1.781,68 euro di lordo (paga prima delle trattenute) si tolgono 173,86 euro di contributi (versamenti per pensione e altre tutele) e 79,97 euro di IRPEF (imposta sul reddito). Restano 1.527,85 euro di netto. L'imposta trattenuta ora non è necessariamente quella definitiva.
 
 ## Da quale importo si parte
 
-Di solito, per trovare il reddito su cui calcolare l'IRPEF si tolgono prima dal lordo i tuoi contributi. Nel [mese di esempio](index.md), il lordo è 1.781,68 euro, i contributi sono 173,86 euro e l'IRPEF trattenuta è 79,97 euro. Il netto è 1.527,85 euro. Non basta applicare una percentuale al lordo: contano anche le detrazioni e la paga prevista nell'anno.
+L'**imponibile** è la cifra su cui si calcola l'imposta. Per l'IRPEF, di solito è il lordo meno i tuoi contributi. Conta anche la paga prevista nell'anno. Nel 2026 l'IRPEF usa queste fasce di reddito, dette **scaglioni**:
 
-Nel 2026 gli scaglioni annui sono:
-
-| Parte di reddito | Aliquota |
+| Parte di reddito annuo | Aliquota (percentuale) |
 | --- | ---: |
 | Fino a 28.000 euro | 23% |
 | Oltre 28.000 e fino a 50.000 euro | 33% |
 | Oltre 50.000 euro | 43% |
 
-La percentuale più alta si applica solo alla parte nello scaglione. Le **detrazioni per lavoro dipendente** riducono l'imposta; quelle familiari dipendono da chi hai a carico. Anche alcuni crediti fiscali possono ridurre l'imposta o aumentare quanto ricevi, ma non sono un aumento della paga contrattuale.
+Ogni percentuale vale solo per la parte nella sua fascia. Le **detrazioni** riducono l'imposta, per esempio per il lavoro dipendente o per i familiari a carico. Alcuni **crediti fiscali** riducono l'imposta o aumentano il netto, non la paga prevista dal contratto.
 
 ## Le trattenute cambiano nel tempo
 
-Le addizionali regionale e comunale dipendono dalla residenza. Di norma si calcolano quando si conosce il reddito annuo e si trattengono a rate l'anno dopo; il comune incide anche su un acconto.
+Le **addizionali** sono imposte della regione e del comune di residenza. Di norma si calcolano sul reddito annuo e si trattengono a rate l'anno dopo. Per il comune conta anche un acconto, cioè un anticipo sull'imposta.
 
-A dicembre il **conguaglio** confronta l'imposta dell'anno con quella già trattenuta. Anche un cambio di datore può incidere: chiedi all'ufficio paghe se ha considerato i redditi precedenti.
+A dicembre il **conguaglio** confronta l'imposta dell'anno con quella già trattenuta. Se hai cambiato lavoro, chiedi se l'ufficio paghe ha incluso i redditi precedenti.
 
-Prosegui con [il TFR](severance.md).
+Prosegui con [la somma che matura a fine rapporto](severance.md).
