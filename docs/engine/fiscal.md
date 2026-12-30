@@ -1,76 +1,75 @@
-# Calcolo fiscale { #fiscal-computation }
+# IRPEF e trattenute { #fiscal-computation }
 
-Usa questa pagina per seguire le trattenute IRPEF di un cedolino, fino al conguaglio e agli importi rinviati. Il motore calcola dal lordo al netto contributi INPS, IRPEF, trattamento integrativo e, se previsti, addizionali regionali e comunali.
+Vuoi sapere quanto il datore trattiene per l’IRPEF? Calcola il cedolino e leggi l’imposta trattenuta. Qui è il primo pagamento dell’anno fiscale e il lavoratore non dichiara altri redditi.
 
-Per le norme di base vedi [IRPEF e addizionali](../domain/components.md#10-irpef-and-surcharges). L'anno fiscale segue la data di pagamento, con l'estensione al 12 gennaio dell'art. 51 c. 1 TUIR: vedi [Anno fiscale e pagamento](index.md#tax-year-and-payment-date). Per le voci ad aliquota sostitutiva vedi [Regimi sostitutivi](substitute-tax-regimes.md); per le addizionali [Addizionali](surtax.md); per ulteriore detrazione e trattamento integrativo [Crediti fiscali](tax-credits.md).
+```python
+from datetime import date
+from decimal import Decimal
 
-## Calcolo IRPEF { #irpef-flow }
+from italian_payroll_engine import (
+    EmployerProfile, Employment, Headcount, PayrollEngine, PayrollRun, PeriodInput,
+)
+from italian_payroll_engine.inputs import Permanent, CurrentYearTaxFacts
 
-| Passo | Regola |
+result = PayrollEngine.bundled().calculate_period(
+    PeriodInput(
+        run=PayrollRun.regular(2026, 1),
+        payment_date=date(2026, 1, 28),
+        employment=Employment(
+            ccnl_id="metalmeccanico-federmeccanica", level_code="C3", contract_type=Permanent(),
+        ),
+        employer=EmployerProfile(headcount=Headcount(50)),
+        current_year=CurrentYearTaxFacts.employment_only(2026, date(2026, 1, 1)),
+    )
+)
+print("IRPEF trattenuta:", result.closing_state.cash.tax.irpef)
+print("Netto:", result.period_net)
+```
+
+Risultato:
+
+```text
+IRPEF trattenuta: 176.38
+Netto: 1777.09
+```
+
+## Dal lordo alla trattenuta { #irpef-flow }
+
+1. Sottrai dal lordo imponibile i contributi INPS del lavoratore: ottieni l’imponibile IRPEF.
+2. Applica le aliquote per scaglioni (art. 11 TUIR): ottieni l’IRPEF lorda.
+3. Sottrai la detrazione da lavoro, le [detrazioni per familiari](fiscal-family.md) e l’ulteriore detrazione. Il motore tiene conto dei recuperi senza scendere sotto zero. Al conguaglio applica anche [spese e crediti dichiarati](fiscal-adjustments.md).
+
+L’IRPEF segue l’[anno fiscale del pagamento](payroll-calendar.md). Per le voci ad aliquota fissa vedi [Regimi sostitutivi](substitute-tax-regimes.md); per le imposte regionali e comunali, [Addizionali](surtax.md).
+
+## Trattenuta a ogni pagamento { #withholding-of-a-run }
+
+Il motore somma imponibile già pagato, quello corrente e la paga ricorrente dei pagamenti futuri. Stima anche i ratei delle mensilità aggiuntive dalle date del rapporto. Usa questa proiezione e gli altri redditi dichiarati (`current_year`) per le detrazioni. Corregge la previsione con i dati effettivi al conguaglio.
+
+| Pagamento | Trattenuta (art. 23 DPR 600/1973) |
 |---|---|
-| Imponibile | Lordo meno contributi INPS del lavoratore. |
-| IRPEF lorda | Applica gli scaglioni progressivi (art. 11 TUIR). |
-| Detrazione da lavoro | Riduce l'imposta lorda (art. 13 TUIR). Tronca a quattro decimali i rapporti di reddito (c. 6). Fino a 15.000 € il minimo è 690 €, oppure 1.380 € per tempo determinato (c. 1 lett. a), proporzionato ai giorni della trattenuta. L'apprendistato è a tempo indeterminato (D.Lgs. 81/2015 art. 41 c. 1). Gli scaglioni usano il reddito complessivo: solo questo rapporto, salvo altro reddito in `current_year` (AdE circ. 15/E/2007 par. 2.1). |
-| Ulteriore detrazione | Art. 1 c. 6 L. 207/2024: fino a 1.000 € annui tra 20.000 € e 40.000 € di imponibile; 1.000 € da 20.001 € a 32.000 €, poi decresce linearmente fino a zero da 32.001 € a 40.000 €. Non troncare il rapporto della riduzione: la regola dei quattro decimali dell'art. 13 c. 6 TUIR non la riguarda. Usa il reddito complessivo, incluso quanto indica `current_year` e la quota esente di impatriati e ricercatori (c. 9). Se spetta ma manca `current_year` dell'anno, segnala `ulteriore_income_unknown` (`fact="current_year"`). |
-| IRPEF netta | IRPEF lorda meno detrazione da lavoro, ulteriore detrazione e detrazioni familiari, più la sterilizzazione dei recuperi; minimo zero. Al conguaglio applica anche le detrazioni dell'art. 15 dichiarate: [Detrazioni art. 15](fiscal-adjustments.md#art-15-deductions-at-the-conguaglio). |
+| Ordinario | Divide gli scaglioni annui per dodici. Ripartisce le detrazioni da lavoro e l’ulteriore detrazione per giorni retribuiti del mese sui giorni retribuiti dell’anno. Per i familiari aventi diritto nel mese usa un dodicesimo. L’eccedenza sul tributo mensile non passa al mese dopo: si regola al conguaglio. |
+| Mensilità aggiuntiva o compenso analogo | Stessi scaglioni mensili, senza detrazioni. Bonus, premi ordinari e quota di premio di risultato oltre il limite si tassano a parte nello stesso cedolino, al netto dell’INPS del lavoratore all’aliquota del periodo (AdE circ. 15/E/2007 par. 2.4). Straordinari, turni, festivi, arretrati dell’anno, aumenti da rinnovo e fringe benefit seguono la paga ordinaria per la parte non esente o non tassata a parte. |
+| Rettifica prima del conguaglio | Trattiene sul proprio imponibile. Non ripete le detrazioni del mese. |
+| Ultimo pagamento dell’anno | Salda l’imposta annua, anche con rimborso. Se arriva un altro pagamento, ricalcola il conguaglio. Vedi [Calendario fiscale](payroll-calendar.md#withholding-schedule-of-the-tax-year). |
 
-Il trattamento integrativo, art. 1 D.L. 3/2020, arriva a 1.200 € annui. Per reddito complessivo fino a 15.000 € (c. 1, primo periodo), spetta se l'IRPEF lorda supera la detrazione dell'art. 13 meno il correttivo di 75 € per i giorni lavorati, introdotto dalla L. 207/2024. Da 15.001 € a 28.000 € (secondo e terzo periodo) spetta solo se le detrazioni degli art. 12 e 13 c. 1 superano l'IRPEF lorda: paga la differenza, massimo 1.200 €. L'ulteriore detrazione non conta. La legge include anche detrazioni dell'art. 15 per mutui contratti entro il 31 dicembre 2021 e rate di spese sostenute entro quella data: il cedolino non le conosce e può concedere meno della dichiarazione. Il motore include nell'art. 13 l'aumento di 65 € dell'art. 13 c. 1.1 tra 25.000 € e 35.000 €. Poiché il decreto cita solo il comma 1 e la lettura resta aperta, se i 65 € cambiano il diritto al credito segnala `trattamento_increment_reading_open`: il calcolo non è liquidabile. Sopra 28.000 € il credito è zero. Anche qui il reddito complessivo è quello del rapporto più `current_year`.
+## Giorni di detrazione e rapporti brevi
 
-Per rapporti inferiori all'anno, detrazione da lavoro, ulteriore detrazione e trattamento integrativo, incluso il correttivo di 75 €, sono proporzionati ai giorni retribuiti: importo annuo in centesimi per `days / 365` (istruzioni 730/2026, quadro C). Un'assenza `AbsenceEvent` con `no_pay_due=True` toglie giorni; uno sciopero con `no_pay_due=False` no. `None` produce `deduction_days_unknown`. `EmploymentSpell.unpaid_days` conserva i giorni non retribuiti. Non troncare il rapporto dei giorni: 200 giorni di detrazione da 1.955 € danno 1.071,23 €, non 1.071,14 € (AdE circ. 15/E/2007 par. 1.5.1; art. 13 c. 6 TUIR).
+Riproporziona detrazione da lavoro, ulteriore detrazione, trattamento integrativo e correttivo di 75 € ai giorni retribuiti dell’anno, al massimo 365. Usa il rapporto `giorni / 365` senza troncarlo. Tronca invece a quattro decimali i rapporti di reddito della detrazione da lavoro (art. 13 c. 6 TUIR).
 
-Anche il minimo dell'art. 13 c. 1 lett. a è proporzionato nei cedolini, secondo le istruzioni CU 2026 aggiornate il 24 febbraio 2026, punto 367, p. 33 ([PDF](https://www.agenziaentrate.gov.it/portale/documents/20143/9602395/CU_istr_2026_agg+24+02.pdf/4184818b-05a3-acce-5956-70811c7d2233), sha256 `a6ccf7cf53edcbd0d084c2266868649f8d17c348644401b540efd5e3fc95e841`). La dichiarazione riconosce invece il minimo intero: codice AN, Tabella F p. 93; Allegato C alle istruzioni 730/2026, par. 19.9.1. La trattenuta usa il maggiore tra detrazione ordinaria e minimo, entrambi per i giorni. Con gli importi 2026 fino a 15.000 € prevale sempre 1.955 € per i giorni: 92 giorni danno 492,77 €, contro 173,92 € (`690 × 92 / 365`) o 347,84 € (`1,380 × 92 / 365`). Vale anche alla cessazione; il test del trattamento integrativo sottrae il correttivo di 75 € per i giorni. Le istruzioni certificano redditi 2025; il motore applica la stessa regola nel 2026.
+In `AbsenceEvent` dichiara `no_pay_due=True` se il giorno non dà diritto a paga. Per uno sciopero usa `False`: non toglie il giorno dalla detrazione. Con `None` il motore segnala `deduction_days_unknown`. `EmploymentSpell.unpaid_days` conserva i giorni non retribuiti.
 
-Se il minimo intero supera la detrazione trattenuta, la decisione `irpef`, motivo `minimum_proportioned_to_days`, non ha importo e indica `minimum` e `tax_return_balance`, saldo spettante in dichiarazione. Un Metalmeccanico C3 dal 10 luglio al 20 settembre 2026, 73 giorni, detrae 391,00 € e lascia 299,00 € (`690 − 391.00`) alla dichiarazione, oppure 989,00 € se a termine. Il minimo è 1.380 € se almeno uno dei rapporti considerati nella trattenuta dell'anno è a termine: codice 2 in almeno un rigo C1 a C3 dell'Allegato C, par. 19.9.1. Il lavoratore può chiedere al sostituto il minimo intero (CU punto 367, punto 473 codice B, p. 40), ma il motore non riceve la richiesta e lo proporziona sempre.
+Fino a 15.000 € il cedolino applica il maggiore tra detrazione ordinaria e minimo, entrambi proporzionati ai giorni (istruzioni CU 2026, punto 367, applicate anche al 2026). Il minimo annuo è 690 €, o 1.380 € se almeno un rapporto considerato è a termine. L’apprendistato è a tempo indeterminato. In dichiarazione spetta il minimo intero. Se supera la detrazione applicata, la decisione `minimum_proportioned_to_days` espone `minimum` e `tax_return_balance`, senza importo. Il motore non accetta la richiesta di applicare il minimo intero in busta.
 
-Conta i giorni di tutti i rapporti il cui reddito è proiettato. Se il datore riassume il lavoratore nello stesso anno e riusa lo stato di chiusura, somma i giorni senza duplicare quelli contemporanei: un'unica CU copre i rapporti interrotti e ripresi (punto 11 codice 1; punto 721, istruzioni CU 2026). `TaxCashState.employment_spells` contiene un `EmploymentSpell` per rapporto, con primo giorno, ultimo giorno (31 dicembre se non dichiarato) e tipo a termine; un nuovo calcolo dello stesso rapporto, identificato dal primo giorno, sostituisce la voce. Metalmeccanico C3 dal 1 gennaio al 31 marzo 2026, riassunto il 1 giugno: da giugno conta 90 + 214 = 304 giorni.
+Per più rapporti contano i giorni sull’unione dei periodi, senza doppioni. `TaxCashState.employment_spells` identifica ciascun rapporto dalla data iniziale e usa il 31 dicembre se manca la fine. Nello stesso anno di competenza, dopo una cessazione sono ammesse solo rettifiche. Apri la riassunzione con uno stato nuovo. Per includere gli altri rapporti nel conguaglio, vedi [CU precedenti](fiscal-adjustments.md#earlier-employments-of-the-year-at-the-conguaglio).
 
-Il calcolo di cessazione chiude il rapporto: nello stesso anno di competenza può seguirlo solo una rettifica. Una riassunzione con quello stato dà `InvalidInputError` che cita il calcolo di cessazione. Aprila con `PeriodState.zero()` per contare solo reddito e giorni del nuovo rapporto. L'art. 23 c. 4 DPR 600/1973 permette di chiedere il conguaglio anche sui rapporti precedenti, ma il motore non riceve tale reddito.
+## Crediti e altre detrazioni
 
-### Trattenute del periodo { #withholding-of-a-run }
+- **Ulteriore detrazione.** Sopra 20.000 € e fino a 32.000 € spetta fino a 1.000 € annui. Poi cala in proporzione fino a zero a 40.000 €, senza troncare il rapporto a quattro decimali. Il reddito complessivo include la quota esente di impatriati e ricercatori, non il reddito dell’abitazione principale. Se spetta ma manca `current_year` dell’anno fiscale, il motore segnala `ulteriore_income_unknown`. Vedi [riconoscimento e recupero](tax-credits.md#ulteriore-detrazione-recognized-and-recovered).
+- **Somma esente.** Spetta fino a 20.000 € di reddito complessivo, con la stessa regola su abitazione e quota esente. La quota esente di impatriati e ricercatori non conta invece per la detrazione per familiari. Il motore applica la percentuale all’imponibile del periodo (`somma_esente_period`), entro il residuo. Vedi [saldo e recupero](payroll-credit-recovery.md#somma-esente).
+- **Trattamento integrativo.** Fino a 15.000 € di reddito complessivo spetta fino a 1.200 € annui se l’IRPEF lorda supera la detrazione da lavoro meno il correttivo di 75 €, rapportato ai giorni. Sopra 15.000 € e fino a 28.000 €, paga l’eventuale differenza tra detrazioni degli artt. 12 e 13 c. 1 e IRPEF lorda, entro 1.200 €. Sopra 28.000 € non spetta. Divide l’importo residuo tra i pagamenti rimasti, tredicesima inclusa.
 
-L'art. 23 c. 2 DPR 600/1973, vigente nel 2026, impone la trattenuta a ogni pagamento. Il motore proietta anche l'imponibile annuo: accumulato, periodo corrente e paga ricorrente dei pagamenti futuri. Su questa proiezione misura il reddito complessivo per le detrazioni (AdE circ. 15/E/2007 par. 2.1).
+Per il trattamento integrativo non conta l’ulteriore detrazione. Il motore non conosce le detrazioni per mutui contratti e spese rateizzate entro il 31 dicembre 2021: il credito in dichiarazione può essere maggiore. Include invece l’aumento di 65 € dell’art. 13 c. 1.1 tra 25.000 e 35.000 €. La legge cita solo il c. 1: se i 65 € cambiano il diritto, segnala `trattamento_increment_reading_open` e blocca il pagamento. Per la paga tassata a parte vedi [Crediti fiscali](tax-credits.md#pay-under-a-substitute-tax).
 
-| Pagamento | Trattenuta |
-|---|---|
-| Mese ordinario, lett. a | Scaglioni annui divisi per dodici; detrazione art. 13 e ulteriore detrazione annue per giorni del mese su giorni lavorati nell'anno (circ. 15/E/2007 par. 1.5.1 e 2.3); un dodicesimo della detrazione art. 12 per ciascun familiare che ne ha diritto nel mese (art. 12 c. 3 TUIR). L'eccedenza di detrazione sul tributo mensile si perde per quel mese; la recupera il conguaglio. |
-| Tredicesima, quattordicesima e compensi analoghi, lett. b | Stessi scaglioni mensili, senza detrazioni. Anche bonus, premi di produttività ordinari e quota PdR oltre il limite sono tassati separatamente dalla paga del mese nello stesso cedolino (circ. 15/E/2007 par. 2.4: premi trimestrali, semestrali, annuali). Imponibile: premio meno INPS del lavoratore all'aliquota del periodo. Straordinario, turni, festivi, arretrati dell'anno, aumenti da rinnovo e fringe benefit seguono invece la lett. a. Un bonus di 20.000 € a novembre per Metalmeccanico C3 trattiene 7.509,01 €: 7.133,86 € sul bonus e 375,15 € sul mese. |
-| Rettifica prima del conguaglio | Trattiene sul proprio imponibile, senza detrazioni già applicate al mese. |
-| Ultimo pagamento ancora dovuto, conguaglio | Salda l'imposta annua sul reddito finale, anche con rimborso (art. 23 c. 3). Conta i pagamenti effettivi dell'anno: dicembre pagato il 13 gennaio sposta il conguaglio dell'anno alla tredicesima; un pagamento dopo il conguaglio salda di nuovo l'anno. Vedi [Stato delle paghe](payroll-state.md#withholding-schedule-of-the-tax-year). |
+## Quando la paga non basta
 
-Esempi: Metalmeccanico C3 a gennaio 2026, imponibile 1.953,45 €, IRPEF al 23% pari a 449,29 €. Proiezione annua 25.394,74 €; art. 13: `2,213.48 x 31/365` = 187,99 €; ulteriore detrazione `1,000 x 31/365` = 84,93 €; trattiene 176,37 €. Commercio livello 4 assunto il 1 gennaio: la quattordicesima di giugno (`6/12`, imponibile 809,92 €) trattiene il 23%, 186,28 €; il mese ordinario trattiene 87,25 €.
-
-Il trattamento integrativo è ripartito fra i pagamenti (D.L. 3/2020 art. 1 c. 3): importo annuo ancora dovuto diviso per pagamenti rimasti, tredicesima inclusa. La somma esente è riconosciuta al pagamento (L. 207/2024 art. 1 c. 7; AdE circ. 4/E/2025 par. 1.2): applica la percentuale del reddito annuo proiettato all'imponibile del periodo, in `somma_esente_period` di `tax_computation.components`, entro il residuo spettante; il conguaglio salda. Commercio livello 4 assunto il 1 luglio 2026: a luglio il 4,8% di 1.619,82 € dà 77,75 €.
-
-La somma esente spetta fino a 20.000 € di reddito complessivo (c. 4). Conta il rapporto, `current_year` al netto dell'abitazione principale e `CurrentYearTaxFacts.exempt_regime_income`, quota esente per ricercatori (art. 44 c. 1 D.L. 78/2010) e impatriati (art. 16 D.Lgs. 147/2015; art. 5 D.Lgs. 209/2023) aggiunta dal c. 9. Questa quota non conta per le detrazioni familiari. Per proiettare tredicesima o quattordicesima usa i ratei del rapporto: un assunto il 1 luglio matura `6/12` di tredicesima. Le assenze future si regolano al conguaglio.
-
-### Retribuzione incapiente { #pay-that-does-not-cover-the-tax }
-
-Se la paga disponibile dopo contributi e altre trattenute non copre IRPEF e addizionali, il motore trattiene prima IRPEF e poi addizionali fino a zero netto. Non limita i rimborsi. Registra il residuo in `state.cash.shortfall` (`irpef`, `surtax`) e lo trattiene interamente al calcolo successivo oltre all'IRPEF del periodo di quel calcolo. La decisione `withholding_shortfall` indica paga disponibile e dovuto: `withholding_capped` quando rinvia, `shortfall_withheld` quando recupera. All'ultimo pagamento il residuo causa il problema provvisorio `withholding_shortfall_unrecovered`.
-
-Il conguaglio cumulativo regola l'intero anno (art. 23 c. 3 DPR 600/1973, vigente nel 2026; art. 33 c. 4 D.Lgs. 33/2025 dal 1 gennaio 2027, art. 243 come modificato da D.L. 200/2025 art. 4). Comunica al lavoratore quanto non trattenuto a fine anno per cessazione o incapienza: deve versarlo entro il 15 gennaio successivo, oppure chiedere il [rinvio scritto](#written-deferral-of-the-year-end-shortfall). La legge non stabilisce come recuperare l'incapienza prima del conguaglio: il recupero al periodo successivo è scelta del motore. L'art. 23 c. 1, seconda frase (art. 33 c. 1 dal 2027), riguarda valori in natura e qui non si applica. Nel testo Normattiva il c. 3 risulta in vigore dal 21-5-2022 al 31-12-2026.
-
-Esempio: Metalmeccanico C3 a gennaio 2026, 100 ore assenti a 12,50 € e fringe benefit in natura di 3.000 € oltre soglia. Restano 537,37 € dopo INPS contro 673,40 € di IRPEF. Gennaio trattiene 537,37 € e paga 0,00 €; febbraio aggiunge 136,03 € di arretrato alla propria IRPEF.
-
-Anche i recuperi dei crediti (trattamento integrativo, somma esente, rate di anni precedenti) sono limitati dalla paga e vengono prima dell'IRPEF. Il residuo torna sulla riga `credit_recovery_shortfall_{run_id}` e in `shortfall.credit_recovery`, distinto dall'IRPEF. All'ultima busta paga produce lo stesso problema provvisorio (AdE circ. 29/E/2020 par. 6; 4/E/2025 par. 1.2, art. 23 c. 3 DPR 600/1973).
-
-### Debito da cedolino incapiente
-
-Se le trattenute già contabilizzate superano la paga disponibile, il cedolino chiude a netto zero: `net_pay_shortfall` registra la differenza anticipata dal datore senza cambiare imponibili, contributi o versamenti. `PeriodResult.net_pay_debt` indica il debito residuo. Se il debito nasce prima dell'ultimo cedolino, l'avviso non bloccante `net_pay_debt_carried` indica l'importo da recuperare e ricorda che i contributi INPS sono versati per intero. Per esempio, con zero paga disponibile e 146,35 € di INPS del lavoratore su un fringe benefit in natura, il debito è di 146,35 €.
-
-Il piano annuale riprende il saldo dallo stato e lo recupera con `net_pay_debt_recovery` fino al netto disponibile dopo le altre trattenute. Per un cedolino o un piano annuale, passa lo stato di chiusura precedente oppure importa il saldo del precedente fornitore con `OpeningBalances.net_pay_debt` e usa lo stato restituito da `PayrollEngine.import_opening_balances()`. Il debito non sostituisce lo storico del rapporto. Alla cessazione e nei cedolini calcolati dopo quello che chiude il rapporto, il residuo resta nel risultato con `net_pay_debt_residual`, da regolare fuori busta, e non passa al prossimo stato. Restano distinti l'IRPEF non trattenuta e i recuperi già disciplinati, come pignoramenti e cessioni: i loro limiti non cambiano.
-
-### Rinvio scritto dell'incapienza di fine anno { #written-deferral-of-the-year-end-shortfall }
-
-Se il lavoratore chiede per iscritto di rinviare la trattenuta IRPEF del conguaglio, passa `PriorYearTaxFacts.shortfall_deferral` come `ShortfallDeferralRequest(signed_on=...)`. La firma deve cadere tra il 1 gennaio dell'anno fiscale e la fine del febbraio seguente, termine del conguaglio; altrimenti `InvalidInputError`. Senza richiesta comunica il residuo al lavoratore con il problema provvisorio. L'art. 23 c. 3 DPR 600/1973, seconda e terza frase, identico all'art. 33 c. 4 D.Lgs. 33/2025 dal 2027, consente il versamento o la trattenuta sui periodi dopo il secondo e applica interessi dello 0,50% mensile agli importi differiti; il termine è il 28 febbraio.
-
-Al conguaglio dell'anno N, la sola IRPEF incapiente diventa `DeferredShortfall` in `state.cash.obligations.deferred_shortfall`, con data della firma e periodo del conguaglio. `state.cash.shortfall.irpef` torna a zero; la decisione `shortfall_deferral` con motivo `shortfall_deferred` registra l'importo. `close_tax_year` lo porta in N+1. Addizionali e recuperi dei crediti restano problemi provvisori. Se il conguaglio è anche l'ultimo pagamento del rapporto, non ci sarà una busta paga successiva: `deferral_not_possible` e il problema rimane.
-
-In N+1 il motore interpreta «dopo il secondo» come da marzo, poiché gennaio e febbraio consentono ancora il conguaglio di N, e «stesso periodo d'imposta» come entro N+1. Non ci sono rate fissate dalla legge: da marzo ogni pagamento, escluse le rettifiche, trattiene dal netto dopo ogni altra voce il massimo capitale che trova copertura insieme agli interessi, fino all'estinzione. Calcola interessi semplici: 0,50% per ogni mese intero dal periodo del conguaglio al periodo della trattenuta, sul capitale trattenuto in quel periodo. La legge non fissa l'inizio del conteggio: è la lettura del motore. `deferred_shortfall_withheld` registra capitale, interessi, mesi e aliquota.
-
-Entrambi gli importi vanno in `ORDINARY_TAX`, nelle righe `deferred_irpef_{N}_{run_id}` e `deferred_irpef_{N}_interest_{run_id}`, codice **1066** «Ritenute [...] operate dopo il relativo conguaglio di fine anno» (risoluzione AdE 6/E/2021), con N come anno di riferimento. Gli interessi usano lo stesso codice dell'IRPEF, perché non ne esiste uno specifico. Nessuno dei due entra nell'IRPEF trattenuta in N+1 (`state.cash.tax.irpef`).
-
-Il residuo al conguaglio di N+1 o all'ultima busta paga del rapporto viene eliminato con decisione e problema provvisorio `deferred_shortfall_unrecovered`, e comunicato al lavoratore. Una rettifica di N successiva al conguaglio conta l'IRPEF rinviata come già trattenuta e trattiene solo l'imposta della propria paga. Non può rimborsare IRPEF mentre il rinvio è aperto: ridurlo del rimborso non è previsto e dà `OutOfScopeError` (`shortfall_deferral_refund`). Una cessazione in N dopo il conguaglio elimina il rinvio con lo stesso problema, perché non seguiranno cedolini di N+1.
-
-Esempio: 300,00 € rinviati dal conguaglio di dicembre 2025 e trattenuti a marzo 2026. Tre mesi di interessi: `300.00 × 0.50% × 3` = 4,50 €. Il netto scende di 304,50 €, F24 codice 1066 per 304,50 €. Se marzo non ha paga disponibile, aprile trattiene dopo quattro mesi, con 6,00 € di interessi.
-
-Per le altre operazioni vedi [Rettifiche fiscali e imponibili contributivi](fiscal-adjustments.md).
+<span id="pay-that-does-not-cover-the-tax"></span>[Retribuzione incapiente](fiscal-shortfall.md#pay-that-does-not-cover-the-tax) · <span id="debito-da-cedolino-incapiente"></span>[Debito da cedolino incapiente](fiscal-shortfall.md#debito-da-cedolino-incapiente) · <span id="written-deferral-of-the-year-end-shortfall"></span>[Rinvio scritto dell'incapienza di fine anno](fiscal-shortfall.md#written-deferral-of-the-year-end-shortfall)
