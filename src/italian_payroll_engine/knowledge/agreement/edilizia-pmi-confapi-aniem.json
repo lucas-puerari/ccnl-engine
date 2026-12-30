@@ -2013,7 +2013,8 @@
           "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-pay"
         },
         "transformation": "Exclude unpaid fourteenth-month installments from settlement on probation exit."
-      }
+      },
+      "settlement_only": true
     }
   },
   "apprenticeship": [
@@ -5971,7 +5972,7 @@
     "effective_from": "2025-04-01",
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
-    "source_hash": "473bb55c4b91f35c298bd8f7d7da9c92b34b48099b074c9ddc64e92efdf27264",
+    "source_hash": "d19c59cd87f6500a71e8b0b637f69ebede9eeac146a1fa5ef080051b4ff1d6de",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },

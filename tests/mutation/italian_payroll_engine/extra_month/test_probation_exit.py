@@ -144,9 +144,10 @@ def test_exclusion_decision_only_on_the_final_salary_run() -> None:
         assert probation_exit_decisions(other, ccnl) == ()
 
 
-def test_ordinary_fourteenth_paid_before_exit_is_not_denied() -> None:
-    """An ordinary payment before exit is neither reversed nor paid twice."""
-    end = date(2026, 6, 30)
+@pytest.mark.parametrize("day", [20, 30], ids=["before-payment", "after-payment"])
+def test_construction_exclusion_only_changes_the_final_settlement(day: int) -> None:
+    """The ordinary run is unchanged and the exit never adds a fourteenth."""
+    end = date(2026, 6, day)
     request = replace(
         _request(),
         ccnl_id="edilizia-artigianato-cna",
@@ -164,11 +165,21 @@ def test_ordinary_fourteenth_paid_before_exit_is_not_denied() -> None:
         request,
         run=PayrollRun.regular(2026, 6),
         payment_date=end,
-        opening_state=paid.closing_state,
+        opening_state=(
+            paid.closing_state if request.payment_date < end else request.opening_state
+        ),
     )
     ccnl = load_ccnl(request.ccnl_id)
     assert [a.kind for a in run_settlements(final, ccnl)] == [ExtraMonthKind.THIRTEENTH]
-    assert probation_exit_decisions(final, ccnl) == ()
+    decisions = probation_exit_decisions(final, ccnl)
+    if request.payment_date < end:
+        assert decisions == ()
+    else:
+        (denial,) = decisions
+        assert denial.inputs["kind"] == "fourteenth"
+        assert denial.inputs["scope"] == "termination_settlement"
+        assert denial.amount == 0
+        assert denial.source is not None
 
 
 def test_late_standalone_run_cannot_pay_the_excluded_installment() -> None:

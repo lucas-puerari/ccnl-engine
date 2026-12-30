@@ -1175,7 +1175,8 @@
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-edilizia-ance-impiegati-fourteenth-accrual"
         }
-      }
+      },
+      "settlement_only": true
     }
   },
   "levels": [
@@ -5685,7 +5686,7 @@
     "effective_from": "2025-02-01",
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
-    "source_hash": "98aca559df8b80aa61ed8fa11a5399d804604788b08cbb38aec70fefd7e8f2c6",
+    "source_hash": "affafefdae94422d6e8537d44db1352c15a39799240d5b47ebf01ebd03cd4d23",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

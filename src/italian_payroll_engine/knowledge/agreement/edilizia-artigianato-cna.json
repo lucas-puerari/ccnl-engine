@@ -2227,7 +2227,8 @@
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-edilizia-artigianato-cna-operai-impiegati"
         }
-      }
+      },
+      "settlement_only": true
     }
   },
   "levels": [
@@ -6666,7 +6667,7 @@
     "effective_from": "2025-05-01",
     "effective_until": "2028-09-30",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
-    "source_hash": "98dcaffc3bccf198dc7cc02c4123bed0db321fc888b14b85fd86770e7f0239b8",
+    "source_hash": "82c9b2ce3cae9d70a7cdfe1f45632c8e6bddf01fe32c1248ff3342e7b5358e2c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

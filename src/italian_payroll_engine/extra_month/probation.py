@@ -23,6 +23,8 @@ class ProbationExitExclusion(BaseModel):
 
     An empty category set covers all categories. A restricted clause covers
     an unstated category only when the agreement defaults to the covered pay.
+    A settlement-only clause removes final ratei, without rejecting an
+    ordinary extra-month run on the basis of its payment date.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -31,6 +33,7 @@ class ProbationExitExclusion(BaseModel):
     categories: frozenset[WorkerCategory] = frozenset()
     applies_to_apprentices: bool = True
     applies_to_unknown_category: bool = False
+    settlement_only: bool = False
     valid_from: date
     provenance: RuleProvenance
 

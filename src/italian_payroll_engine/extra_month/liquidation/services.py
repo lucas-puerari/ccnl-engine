@@ -156,6 +156,7 @@ def run_settlements(
         excluded = probation_exit_exclusion(rule.probation_exit, period)
         if (
             excluded is not None
+            and not excluded.settlement_only
             and ExtraMonthKind(run_id.kind.value) in excluded.kinds
             and request.payment_date > ended_on
         ):

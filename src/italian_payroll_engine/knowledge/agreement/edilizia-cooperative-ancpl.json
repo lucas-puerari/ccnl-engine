@@ -3415,7 +3415,8 @@
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
         }
-      }
+      },
+      "settlement_only": true
     }
   },
   "apprenticeship": [
@@ -6892,7 +6893,7 @@
     "effective_from": "2025-02-01",
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/212523",
-    "source_hash": "4441d0b465df64e2965ee9a023863936caad663368fbc754bb3f8381c150c35a",
+    "source_hash": "3e424361df428150267daa3447b5626276b72c7703f34752efb0c7dba2438057",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
