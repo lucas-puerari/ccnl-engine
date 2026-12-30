@@ -12,13 +12,9 @@ from italian_payroll_engine.absence.insured.parental.hourly.cumulation import (
 from italian_payroll_engine.absence.month.room.rules import (
     HOURLY_SUSPENSIONS,
     PAID_SUSPENSIONS,
-    UNPAID_LEAVES,
     absence_method,
     absent_days,
     deduction_order,
-)
-from italian_payroll_engine.absence.month.room.services import (
-    insured_in_room,
 )
 from italian_payroll_engine.absence.month.room.validators import check_days_held_once
 from italian_payroll_engine.balance.cash.account.models import RegimeCapAccount
@@ -193,9 +189,7 @@ def _run_handlers(
             substitute_room=acc.room_left(base_ctx.substitute_room),
             sickness=replace(terms, history=acc.sickness, counted=acc.counted_units),
         )
-        ctx = on_its_days(ctx, event, part)
-        if isinstance(event, UNPAID_LEAVES):
-            ctx = replace(ctx, insured=insured_in_room(ctx.insured, room, i))
+        ctx = on_its_days(ctx, event, part, room=room, index=i)
         effect = _handler_of(event)(event, ctx)
         if room is not None and not absence and deduction_order(event) is not None:
             hours = isinstance(event, HOURLY_SUSPENSIONS)

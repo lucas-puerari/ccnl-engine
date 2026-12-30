@@ -17,13 +17,13 @@ import pytest
 from italian_payroll_engine.absence.insured.hours.inputs import LeaveHours
 from italian_payroll_engine.absence.insured.parental.inputs import ParentalLeaveTaken
 from italian_payroll_engine.absence.insured.permit.inputs import InsuredPermitKind
+from italian_payroll_engine.absence.month.room.models import MonthRoom
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.compensation.change.rules import MonthSegment
 from italian_payroll_engine.compensation.polling_duty.inputs import PollingDutyEvent
-from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.rest_day.inputs import Weekday
-from italian_payroll_engine.event.allocation.stretch.services import MEAN_PAY
+from italian_payroll_engine.event.allocation.stretch.services import MEAN_PAY, _at_mean
 from italian_payroll_engine.events import (
     AbsenceEvent,
     DisabilityPermitEvent,
@@ -59,7 +59,6 @@ from italian_payroll_engine.working_time.availability.inputs import (
 from italian_payroll_engine.working_time.standby.inputs import StandbyEvent, StandbyKind
 
 if TYPE_CHECKING:
-
     from italian_payroll_engine.event.facade import WorkEvent
 
 _FULL = WeeklyHours(Decimal(40))
@@ -70,6 +69,7 @@ type _Terms = tuple[str, WeeklyHours]
 _REDUCED = (("4", _FULL), ("4", _HALF))
 _RAISED = (("4", _HALF), ("4", _FULL))
 _PROMOTED = (("4", _FULL), ("3", _FULL))
+_PROMOTED_AND_REDUCED = (("4", _FULL), ("3", _HALF))
 _TO_SALES = (("4", _FULL), ("OV1", _FULL))
 _FROM_SALES = (("OV1", _FULL), ("4", _FULL))
 
@@ -168,7 +168,10 @@ def _availability(day: date) -> WorkEvent:
         (23, 27, _REDUCED, ("178.66", "107.19", "35.74", "14.00")),
         (2, 6, _RAISED, ("178.66", "107.19", "35.74", "14.00")),
         (23, 27, _RAISED, ("357.31", "214.39", "71.46", "28.00")),
+        (2, 6, _PROMOTED, ("357.31", "214.39", "71.46", "28.00")),
         (23, 27, _PROMOTED, ("397.35", "238.41", "79.47", "31.15")),
+        (2, 6, _PROMOTED_AND_REDUCED, ("357.31", "214.39", "71.46", "28.00")),
+        (23, 27, _PROMOTED_AND_REDUCED, ("198.67", "119.21", "39.73", "15.57")),
         (2, 6, _TO_SALES, ("357.31", "214.39", "71.46", "28.00")),
         (2, 6, _FROM_SALES, ("342.51", "205.51", "68.50", "68.50")),
     ],
@@ -179,7 +182,8 @@ def test_a_sickness_on_one_side_of_the_change(
     """Five days at the pay of their side: 5 x 71.461538 or 5 x 35.730769.
 
     Three days at 100%, the fourth and fifth at 50% by INPS and to 75% by the
-    employer, on the net pay.  At level 3 the day is 79.470385.  A sales
+    employer, on the net pay. At level 3 the day is 79.470385 or 39.735192
+    at half time. A sales
     operator, 68.502308 a day, has the rules of the protocol: the employer
     adds the half INPS leaves of the fourth and fifth day.
     """
@@ -189,18 +193,28 @@ def test_a_sickness_on_one_side_of_the_change(
     assert MEAN_PAY not in {i.code for i in result.issues}
 
 
-def test_a_sickness_across_the_change() -> None:
-    """9 to 20 November, from 40 to 20 hours: each side at its own pay.
+@pytest.mark.parametrize(
+    ("terms", "expected"),
+    [
+        (_REDUCED, ("178.65", "89.33", "35.00")),
+        (_PROMOTED, ("397.35", "198.68", "77.85")),
+        (_PROMOTED_AND_REDUCED, ("198.68", "99.34", "38.93")),
+    ],
+)
+def test_a_sickness_across_the_change(
+    terms: tuple[_Terms, ...], expected: tuple[str, ...]
+) -> None:
+    """9 to 20 November: six level-4 days at 71.461538, then five dated days.
 
-    To the 14th six payable days at 71.461538, of which the three waiting
-    days whole and three indemnified; from the 16th the units 7 to 11 of a
-    month at 35.730769, 393.04 less 214.38 at a cent of rounding.
+    Before the change the three waiting days are whole and three days are
+    indemnified. After the change the rates are 35.730769, 79.470385 and
+    39.735192 respectively; the deduction uses cumulative component rounding.
     """
-    result = _run(_REDUCED, SicknessEpisode("e", _day(9), _day(20)))
+    result = _run(terms, SicknessEpisode("e", _day(9), _day(20)))
     later = ("0_from_16_abs", "0_from_16_inps", "0_from_16_intg")
 
     assert _of(result, *_SICK) == _amounts("428.77", "214.39", "107.19", "42.01")
-    assert _of(result, *later) == _amounts("178.65", "89.33", "35.00")
+    assert _of(result, *later) == _amounts(*expected)
     assert "0_from_16_crnz" not in _items(result)
     assert MEAN_PAY not in {i.code for i in result.issues}
 
@@ -215,41 +229,55 @@ def test_an_issue_of_the_days_is_said_once(first: int, last: int) -> None:
 
 
 def test_a_month_without_a_day_worked() -> None:
-    """Sick to the 15th, on maternity leave from the 16th: the mean pay.
-
-    Each event is on one side, but only the mean leaves of the month what it
-    left before, a 26th of 1,374.92 for the 25 payable days: 687.47 for the
-    thirteen of the leave.
-    """
+    """Sick to the 15th, maternity from the 16th: 12/26 of 1,858, then 13/26 of 929."""
     result = _run(
         _REDUCED,
         SicknessEpisode("e", _day(1), _day(15)),
         MaternityLeaveEvent(_day(16), _day(30)),
     )
-    noted = [i for i in result.issues if i.code == MEAN_PAY]
+    assert _of(result, "0_abs", "1_abs") == _amounts("857.54", "464.51")
+    assert MEAN_PAY not in {i.code for i in result.issues}
 
-    assert _of(result, "0_abs", "1_abs") == _amounts("634.57", "687.47")
-    assert [i.capability for i in noted] == ["sickness", "maternity_leave"]
-    assert noted[0].message == (
-        "the pay changes inside the month: the days from 2026-11-01 to "
-        "2026-11-15 are deducted and paid at the mean pay of the month, not each "
-        "at its own, because no day is worked"
+
+@pytest.mark.parametrize(
+    ("event", "covered", "expected"),
+    [
+        (MaternityLeaveEvent(_day(1), _day(30)), True, True),
+        (MaternityLeaveEvent(_day(1), _day(30)), None, False),
+        (MaternityLeaveEvent(_day(1), _day(30)), False, False),
+        (MaternityLeaveEvent(_day(1), _day(15)), True, False),
+        (MaternityLeaveEvent(_day(16), _day(30)), True, False),
+        (SicknessEpisode("s", _day(1), _day(30)), True, False),
+        (DisabilityPermitEvent((_day(1), _day(30))), True, False),
+    ],
+)
+def test_only_a_whole_calendar_suspension_keeps_the_mean(
+    event: MaternityLeaveEvent | DisabilityPermitEvent | SicknessEpisode,
+    covered: bool | None,
+    expected: bool,
+) -> None:
+    """The exception is for one continuous non-sickness suspension only."""
+    room = (
+        None if covered is None else MonthRoom(Decimal(100), Decimal(100), 0, covered)
     )
-    assert noted[0].status is CalculationStatus.PROVISIONAL
-    assert noted[0].cause is IssueCause.CONDITION
-    assert noted[0].blocks is False
+    span = event.within(_day(1), _day(30))
+    assert span is not None
+    assert _at_mean(event, span, room) is expected
 
 
 def test_electoral_duty_on_a_sunday_of_a_month_of_sickness() -> None:
-    """The day keeps its own pay, 35.73; only the sickness is at the mean."""
+    """Both events keep dated pay, including the sickness across the change."""
     result = _run(
         _REDUCED,
         SicknessEpisode("e", _day(1), _day(30)),
         PollingDutyEvent((_day(29),), compensatory_rest=False),
     )
 
-    assert _of(result, "1_polling_duty") == _amounts("35.73")
-    assert [i.capability for i in result.issues if i.code == MEAN_PAY] == ["sickness"]
+    assert _of(result, "1_polling_duty", "0_abs", "0_from_16_abs") == _amounts(
+        "35.73", "857.54", "464.51"
+    )
+    assert "0_from_16_crnz" not in _items(result)
+    assert MEAN_PAY not in {i.code for i in result.issues}
 
 
 def test_two_sicknesses_share_the_units_of_the_month() -> None:

@@ -159,9 +159,25 @@ def test_a_month_of_leave_takes_off_all_its_pay() -> None:
     result = _run(_REDUCED, ParentalLeaveEvent(_day(1), _day(30), _BORN, _TAKEN))
 
     assert _of(result, "0_abs") == _amounts("1374.92")
-    assert [i.capability for i in result.issues if i.code == MEAN_PAY] == [
-        "parental_leave"
-    ]
+    (notice,) = [i for i in result.issues if i.code == MEAN_PAY]
+    assert notice.capability == "parental_leave"
+    assert not notice.blocks
+    assert "preserve the whole-month deduction" in notice.message
+
+
+def test_a_split_leave_only_takes_the_remainder_at_the_end() -> None:
+    """After six sick days, six leave days at 71.461538, then the balance."""
+    result = _run(
+        _REDUCED,
+        SicknessEpisode("s", _day(1), _day(8)),
+        ParentalLeaveEvent(_day(9), _day(30), _BORN, _TAKEN),
+    )
+
+    assert _of(result, "0_abs", "1_abs", "1_from_16_abs") == _amounts(
+        "428.77", "428.77", "517.38"
+    )
+    assert _of(result, "1_inps", "1_from_16_inps") == _amounts("404.63", "433.53")
+    assert MEAN_PAY not in {i.code for i in result.issues}
 
 
 def test_a_month_of_one_pay() -> None:
@@ -169,7 +185,9 @@ def test_a_month_of_one_pay() -> None:
     whole = (("4", _HALF), ("4", _HALF))
     result = _run(whole, SicknessEpisode("e", _day(9), _day(20)))
 
-    assert _of(result, "0_abs") == _amounts("393.04")
+    assert _of(result, "0_abs", "0_crnz", "0_inps", "0_intg") == _amounts(
+        "393.04", "107.19", "142.93", "56.01"
+    )
     assert MEAN_PAY not in {i.code for i in result.issues}
 
 
@@ -331,10 +349,10 @@ def test_a_month_without_work_takes_off_all_its_pay(
 @pytest.mark.parametrize(
     ("ccnl_id", "terms", "expected"),
     [
-        (_COMMERCIO, _LEVEL_2, ("970.00", "1131.66")),
-        (_LOGISTICA, _UP, ("984.50", "1181.38")),
-        (_LOGISTICA, _DOWN, ("978.45", "1174.12")),
-        (_COMMERCIO, _RAISED, ("651.74", "760.34")),
+        (_COMMERCIO, _LEVEL_2, ("857.54", "1244.12")),
+        (_LOGISTICA, _UP, ("918.03", "1247.85")),
+        (_LOGISTICA, _DOWN, ("1044.91", "1107.66")),
+        (_COMMERCIO, _RAISED, ("428.77", "983.31")),
     ],
 )
 def test_an_absence_takes_the_rest_beside_a_sickness(
@@ -342,7 +360,9 @@ def test_an_absence_takes_the_rest_beside_a_sickness(
 ) -> None:
     """Sick to the 15th and absent from the 16th: together all the pay.
 
-    2,101.66, 2,165.88, 2,152.57 and 1,412.08, less what the sickness takes.
+    Sickness takes 12/26 of 1,858.00 or 929.00 in Commercio and 10/22 of
+    2,019.65 or 2,298.80 in Logistica, with cents rounded by component. The
+    other absence takes the balance of 2,101.66, 2,165.88, 2,152.57 or 1,412.08.
     """
     sick = SicknessEpisode("s", _day(1), _day(15))
     result = _run(terms, sick, _off(16, 30), ccnl_id=ccnl_id)

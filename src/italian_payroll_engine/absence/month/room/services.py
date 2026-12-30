@@ -146,7 +146,11 @@ def month_room(
 
 
 def insured_in_room(
-    insured: InsuredTerms | None, room: MonthRoom | None, index: int
+    insured: InsuredTerms | None,
+    room: MonthRoom | None,
+    index: int,
+    *,
+    final: bool = True,
 ) -> InsuredTerms | None:
     """Return the terms of a leave with what it may deduct.
 
@@ -154,6 +158,7 @@ def insured_in_room(
         insured: What the suspensions of the run are paid with.
         room: The room of the month, ``None`` without a limit.
         index: Position of the leave in the events of the run.
+        final: Whether this is the last part of the leave.
 
     Returns:
         The terms with the room left in their pay, and whether the leave takes
@@ -161,7 +166,7 @@ def insured_in_room(
     """
     if room is None or insured is None or insured.pay is None:
         return insured
-    rest = room.covered and index == room.last_leave
+    rest = final and room.covered and index == room.last_leave
     pay = replace(insured.pay, room=room.left, takes_rest=rest)
     return replace(insured, pay=pay)
 

@@ -2,10 +2,10 @@
 
 The month pays the mean of its stretches, but a day of sickness or suspension
 takes off and is paid what that day is worth; an hour of overtime, night work
-or absence, a day of electoral duty and a trip take the pay of their day.  A
-month no payable day of which is worked keeps the mean: only that leaves
-nothing of it.  The bound of the month on its absences counts each day at the
-quota of its stretch.
+or absence, a day of electoral duty and a trip take the pay of their day.
+A single non-sickness suspension covering the entire month still uses the
+mean for the whole-month deduction. The bound of the month on its absences
+counts each day at the quota of its stretch.
 """
 
 from __future__ import annotations
@@ -18,8 +18,14 @@ from italian_payroll_engine.absence.hour.rules import share_on
 from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
 from italian_payroll_engine.absence.month.room.models import StretchQuota
 from italian_payroll_engine.absence.month.room.quota.rules import day_quota
-from italian_payroll_engine.absence.month.room.rules import PAID_SUSPENSIONS, quota_days
+from italian_payroll_engine.absence.month.room.rules import (
+    PAID_SUSPENSIONS,
+    UNPAID_LEAVES,
+    quota_days,
+    suspended_days,
+)
 from italian_payroll_engine.absence.month.room.services import (
+    insured_in_room,
     month_room,
     rest_deductions,
 )
@@ -87,11 +93,13 @@ class Part:
         first: The first of them.
         last: The last of them.
         later: Whether another side of the event comes before.
+        final: Whether this is the last side of the event.
     """
 
     first: date
     last: date
     later: bool
+    final: bool
 
 
 @dataclass(frozen=True)
@@ -162,8 +170,21 @@ def changed_room(
     return month_room(events, ctx.hourly, ctx.insured, quotas)
 
 
-def _worked(room: MonthRoom | None) -> bool:
-    return room is None or not room.covered
+def _at_mean(event: WorkEvent, span: tuple[date, date], room: MonthRoom | None) -> bool:
+    """Keep the whole-month deduction rule for a single full-calendar leave.
+
+    Returns:
+        Whether the suspension holds every calendar day of the month.
+    """
+    first, last = span
+    return (
+        room is not None
+        and room.covered
+        and not isinstance(event, SicknessEpisode)
+        and first.day == 1
+        and (last + timedelta(days=1)).day == 1
+        and len(suspended_days(event, span)) == last.day
+    )
 
 
 def by_stretch(
@@ -181,18 +202,48 @@ def by_stretch(
         ``None`` for an event the pay of its day or of the month measures.
     """
     for position, event in order:
-        by_day = ctx.stretched is not None and _worked(room)
-        span = _span(event, ctx.sickness) if by_day else None
-        if span is None:
+        span = _span(event, ctx.sickness) if ctx.stretched is not None else None
+        if span is None or _at_mean(event, span, room):
             yield position, event, None
             continue
         suspension = cast("SicknessEpisode", event)
-        for first, last in present(ctx.stretched).chains.parts(*span):
-            if suspension.within(first, last) is not None:
-                yield position, event, Part(first, last, later=first > span[0])
+        parts = tuple(
+            (first, last)
+            for first, last in present(ctx.stretched).chains.parts(*span)
+            if suspension.within(first, last) is not None
+        )
+        for n, (first, last) in enumerate(parts):
+            yield (
+                position,
+                event,
+                Part(first, last, first > span[0], n == len(parts) - 1),
+            )
 
 
 def on_its_days(
+    ctx: _EventHandlerCtx,
+    event: WorkEvent,
+    part: Part | None,
+    *,
+    room: MonthRoom | None = None,
+    index: int = 0,
+) -> _EventHandlerCtx:
+    """Return the event context at its dated pay, with any leave deduction cap.
+
+    Returns:
+        The dated terms; for an unpaid leave, only its final part may deduct
+        the whole remainder of a covered month.
+    """
+    dated = _dated_context(ctx, event, part)
+    if not isinstance(event, UNPAID_LEAVES):
+        return dated
+    insured = insured_in_room(
+        dated.insured, room, index, final=part is None or part.final
+    )
+    return replace(dated, insured=insured)
+
+
+def _dated_context(
     ctx: _EventHandlerCtx, event: WorkEvent, part: Part | None
 ) -> _EventHandlerCtx:
     """Return ``ctx`` with the pay in force on the days of ``event``.
@@ -282,14 +333,11 @@ def stretch_issues(
 
     Returns:
         ``issues`` in a month whose terms do not change; else each once, and
-        a notice for each sickness or suspension of a month without a day
-        worked, paid at the mean pay.
+        a notice for a full-calendar suspension kept at the mean pay.
     """
     if ctx.stretched is None:
         return issues
     found = [issue for n, issue in enumerate(issues) if issue not in issues[:n]]
-    if _worked(room):
-        return found
     at_mean = ((event, _span(event, ctx.sickness)) for event in events)
     return found + [
         CalculationIssue(
@@ -297,7 +345,7 @@ def stretch_issues(
             message=(
                 f"the pay changes inside the month: the days from {span[0]} to "
                 f"{span[1]} are deducted and paid at the mean pay of the month, "
-                "not each at its own, because no day is worked"
+                "not each at its own, to preserve the whole-month deduction"
             ),
             status=CalculationStatus.PROVISIONAL,
             capability=EVENT_FEATURES[type(event)],
@@ -305,5 +353,5 @@ def stretch_issues(
             blocks=False,
         )
         for event, span in at_mean
-        if span is not None
+        if span is not None and _at_mean(event, span, room)
     ]
