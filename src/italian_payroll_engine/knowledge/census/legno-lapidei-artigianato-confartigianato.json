@@ -189,9 +189,10 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_pmi_apprenticeship_ends_at_36_months_for_both_materials"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_pmi_apprenticeship_ends_at_36_months[D-legno_pmi-gruppo_2_legno_pmi-1650.71-1591.47-1452.62]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_pmi_apprenticeship_ends_at_36_months[5-lapidei_pmi-gruppo_2_lapidei_pmi-1729.71-1667.72-1522.14]"
       ],
-      "remediation": "The employer states PMI subsector and completion at 36 months: Art. 56(6) p. 5: \"Per le piccole e medie imprese la durata massima dell’apprendistato è ridotta a 3 anni a tutti gli effetti contrattuali, ivi compresi quelli retributivi.\"; wood PMI D moves from EUR 1485.64 to EUR 1650.71."
+      "remediation": "The employer states the PMI sub-sector; the training of its tracks ends at 36 months: Art. 56(6) p. 5: \"Per le piccole e medie imprese la durata massima dell’apprendistato è ridotta a 3 anni a tutti gli effetti contrattuali, ivi compresi quelli retributivi.\"; wood PMI D moves from EUR 1452.62 to EUR 1650.71 in the fourth year."
     },
     {
       "id": "apprenticeship_qualification_progression_2018",
@@ -1036,7 +1037,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_wood_stone_hazardous_text.py::test_wood_pays_only_stated_hazardous_hours",
         "tests/knowledge/italian_payroll_engine/compensation/test_wood_stone_hazardous_text.py::test_stone_does_not_inherit_wood_hazardous_pay"
       ],
-      "remediation": "Art. 80 permits offsetting an existing allowance for the same hazard and restricts outdoor height exposure to at least 4.50 metres."
+      "remediation": "Art. 80 permits offsetting an existing allowance for the same hazard and sets the 4.50 metre threshold for fitting window and door frames alone; ladders and mobile bridges have no threshold."
     },
     {
       "id": "health_fund_sanarti_employer",
@@ -2441,7 +2442,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_wood_stone_sunday_holidays_text.py::test_abolished_fourth_november_and_all_saints_sunday_quotas",
         "tests/knowledge/italian_payroll_engine/compensation/test_wood_stone_sunday_holidays_text.py::test_fourth_october_is_not_a_contractual_holiday"
       ],
-      "remediation": "Art. 35 also adds a day's pay when the local patron holiday falls on Sunday, except when it meets a compensatory rest day."
+      "remediation": "Art. 35 also adds a day's pay when the local patron holiday falls on Sunday, except when it meets a compensatory rest day or the parties agree another day in its place; the employer states that day as the patron holiday."
     },
     {
       "id": "sunday_holiday_stone_worked",
@@ -2564,6 +2565,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_wood_stone_exit_clauses_text.py::test_stone_office_notice_has_no_wood_waiver[lapidei-1861.94]",
         "tests/knowledge/italian_payroll_engine/termination/test_wood_stone_notice_text.py::test_stone_seventh_level_notice_is_working_days",
         "tests/knowledge/italian_payroll_engine/termination/test_wood_stone_notice_text.py::test_stone_notice_skips_easter_monday"
       ],
@@ -3064,7 +3066,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_wood_stone_una_tantum_text.py::test_2018_one_off_wood_and_stone",
         "tests/knowledge/italian_payroll_engine/compensation/test_wood_stone_una_tantum_text.py::test_2018_and_2022_one_off_on_exit"
       ],
-      "remediation": "2018 renewal Art. 44 PDF pp. 26-27: \"Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150.00 euro.\" EUR 75 paid twice, with 70% for apprentices; worked fractions counted favourably as full months. The remaining EUR 75 is advanced at resignation or dismissal. 2018 art. 44: \"Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza.\" An advance the firm already paid is for the caller to deduct: up to 150.00 at a full level; no one-off-specific prior-payment input exists."
+      "remediation": "2018 renewal Art. 44 PDF pp. 26-27: \"Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150.00 euro.\" EUR 75 paid twice, with 70% for apprentices; worked fractions counted favourably as full months. The remaining EUR 75 is advanced at resignation or dismissal. 2018 art. 44: \"Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza.\" An advance the firm already paid is deducted when the employer states it in Employment.una_tantum_advance: up to 150.00 at a full level."
     },
     {
       "id": "una_tantum_2022",
