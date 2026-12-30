@@ -48,7 +48,7 @@ from italian_payroll_engine.ledger.posting.services import post as _post
 from italian_payroll_engine.pay_item.facade import CompetencePeriod, PayItem
 from italian_payroll_engine.pay_item.services import _ZERO
 from italian_payroll_engine.regime.eligibility.rules import RegimeFacts
-from italian_payroll_engine.regime.nurse import NurseOvertimeBasis
+from italian_payroll_engine.regime.nurse.rules import NurseOvertimeBasis
 from italian_payroll_engine.sickness.medical.validators import (
     check_medical_visit_overlap,
 )

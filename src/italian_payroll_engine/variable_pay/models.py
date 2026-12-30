@@ -13,7 +13,7 @@ from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.regime.models import (
     PreferentialTaxRegime,
 )
-from italian_payroll_engine.regime.nurse import NurseOvertimeCoverage
+from italian_payroll_engine.regime.nurse.rules import NurseOvertimeCoverage
 
 
 class FringeBenefitRules(BaseModel):

@@ -15,7 +15,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.irpef.separate.rules import separate_rate
-from italian_payroll_engine.regime.nurse import NURSE_OVERTIME
+from italian_payroll_engine.regime.nurse.rules import NURSE_OVERTIME
 from italian_payroll_engine.withholding.agent.rules import NOT_WITHHOLDING_AGENT
 
 if TYPE_CHECKING:

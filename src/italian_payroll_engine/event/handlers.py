@@ -11,7 +11,7 @@ from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
 from italian_payroll_engine.pay_item.facade import CompetencePeriod, PayItem
 from italian_payroll_engine.pay_item.services import _ZERO
 from italian_payroll_engine.regime.eligibility.rules import RegimeFacts
-from italian_payroll_engine.regime.nurse import NurseOvertimeBasis
+from italian_payroll_engine.regime.nurse.rules import NurseOvertimeBasis
 from italian_payroll_engine.sickness.term.rules import SicknessTerms
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from italian_payroll_engine.working_time.overtime.policies import CCNLOvertimeBands

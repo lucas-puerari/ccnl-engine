@@ -60,7 +60,7 @@ from italian_payroll_engine.period.step.input.terms import (
     stretch_terms,
     travel_terms,
 )
-from italian_payroll_engine.regime.nurse import nurse_regime
+from italian_payroll_engine.regime.nurse.rules import nurse_regime
 from italian_payroll_engine.regime.requirement.rules import worker_facts_of
 from italian_payroll_engine.run.models import RunKind
 from italian_payroll_engine.severance.extra.rules import extra_tfr_quota

@@ -42,7 +42,7 @@ from italian_payroll_engine.regime.handlers import (
     _paid_overtime,
     _post_tax,
 )
-from italian_payroll_engine.regime.nurse import (
+from italian_payroll_engine.regime.nurse.rules import (
     NurseOvertimeBasis,
     nurse_contribution_rate,
     nurse_regime,
@@ -56,7 +56,7 @@ from tests.knowledge.italian_payroll_engine.period.builders import CONCIA_D2
 if TYPE_CHECKING:
     from italian_payroll_engine.decision.models import CalculationDecision
     from italian_payroll_engine.period.results import PeriodResult
-    from italian_payroll_engine.regime.nurse import NurseOvertimeCoverage
+    from italian_payroll_engine.regime.nurse.rules import NurseOvertimeCoverage
 
 D = Decimal
 _DAY = date(2026, 3, 10)

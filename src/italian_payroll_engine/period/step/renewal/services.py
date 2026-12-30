@@ -19,7 +19,7 @@ from italian_payroll_engine.period.step.services import (
     run_amounts,
     run_events,
 )
-from italian_payroll_engine.regime.nurse import nurse_contribution_rate
+from italian_payroll_engine.regime.nurse.rules import nurse_contribution_rate
 from italian_payroll_engine.regime.room.rules import SubstituteRoom, shared_room
 
 if TYPE_CHECKING:

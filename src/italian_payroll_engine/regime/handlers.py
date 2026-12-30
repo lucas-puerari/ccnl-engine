@@ -27,7 +27,7 @@ from italian_payroll_engine.regime.eligibility.rules import (
     assess_regime,
 )
 from italian_payroll_engine.regime.models import EmploymentSector
-from italian_payroll_engine.regime.nurse import NURSE_OVERTIME
+from italian_payroll_engine.regime.nurse.rules import NURSE_OVERTIME
 from italian_payroll_engine.regime.requirement.rules import (
     PRIVATE_NURSE_OVERTIME_UNKNOWN,
 )
