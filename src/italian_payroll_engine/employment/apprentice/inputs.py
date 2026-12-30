@@ -151,11 +151,13 @@ class Apprentice:
             higher level, for a CCNL whose first period ends earlier for who
             is (Lavanderie industriali art. 45: 12 months in place of 20);
             ``None`` when not stated: the whole first period, with a notice.
-        months_as_of: Day whose month ``months_elapsed`` is counted at; each
-            later competence month adds one
+        months_as_of: Date anchoring ``months_elapsed``. The pay band uses
+            the hire anniversaries reached by the first of the competence month
             (:func:`~italian_payroll_engine.employment.apprentice.rules.on_month`).
-            ``None``: a single run counts ``months_elapsed`` as stated, a
-            year plan at its first month.
+            ``None`` keeps the stated count in a single run. A year plan dates
+            it at the hire in the plan year or 1 January.
+        month_end_advance: Internal adjustment for detecting training completion
+            inside a month. Set by ``on_month``, not supplied by the caller.
         hired_on_unemployment_benefit: Whether the apprentice was hired
             under D.Lgs. 81/2015 art. 47 c. 4, from mobility or an
             unemployment benefit, which keeps no contribution benefit after
@@ -186,6 +188,7 @@ class Apprentice:
     months_as_of: date | None = None
     hired_on_unemployment_benefit: bool | None = None
     type: Literal["apprentice"] = field(default="apprentice", init=False)
+    month_end_advance: int = field(default=0, init=False, repr=False)
 
     def __post_init__(self) -> None:  # noqa: D105
         require_int(

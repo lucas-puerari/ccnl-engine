@@ -99,7 +99,8 @@ def training_end(
         return apprentice.training_ends_on
     track = tracks[0]
     assert track.training_months is not None
-    if apprentice.months_elapsed < track.training_months:
+    months_by_end = apprentice.months_elapsed + apprentice.month_end_advance
+    if months_by_end < track.training_months:
         return None
     if (
         track.suspension_extension_over_days is not None

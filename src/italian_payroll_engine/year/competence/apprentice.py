@@ -2,8 +2,8 @@
 
 ``Apprentice.months_elapsed`` of a plan counts at ``months_as_of``, or, when
 the caller does not date it, at the first month of the plan: 1 January, or
-the month of the hire within the year.  Each later run adds the months to
-its month, so October pays the band of the months then completed.
+the hire within the year. Each run pays the band of the months completed
+at the start of competence.
 """
 
 from __future__ import annotations
@@ -34,12 +34,14 @@ def plan_apprentice(employment: Employment, year: int, run: PayrollRun) -> Emplo
     contract = employment.contract_type
     if not isinstance(contract, Apprentice):
         return employment
+    period = employment.employment_period
+    hired = None if period is None else period.started_on
     if contract.months_as_of is None:
-        period = employment.employment_period
-        hired = None if period is None else period.started_on
         start = hired if hired is not None and hired.year == year else date(year, 1, 1)
         contract = replace(contract, months_as_of=start)
-    return replace(employment, contract_type=on_month(contract, run.year, run.month))
+    return replace(
+        employment, contract_type=on_month(contract, run.year, run.month, hired)
+    )
 
 
 def employment_on(
