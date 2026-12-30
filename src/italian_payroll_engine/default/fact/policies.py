@@ -249,6 +249,10 @@ FACT_DEFAULTS: Mapping[str, FieldDefault] = {
         "the windows of the previous provider are not known: they are known "
         "from the month after the import, an older one with a notice"
     ),
+    "LeaveBalance.accrual_month": absence_is_fact(
+        "the hours of the bank have no month stated: they keep the December "
+        "deadline of their year",
+    ),
     "LeaveBalance.fraction_days": absence_is_fact(
         "no fraction of month summed: whole months, or a rule that does not "
         "cumulate them"
