@@ -120,6 +120,7 @@ _EXTRA = {
     "impiegati-tecnici-agricoli_ordinary_month_own_table",
     "legno-lapidei-artigianato-confartigianato_ordinary_month_own_table",
     "gomma-plastica-federazione-gomma-plastica_ordinary_month_own_table",
+    "tessile-smi_ordinary_month_own_table",
     f"{_CATERING}_ordinary_month_own_table",
     f"{_CATERING}_ordinary_month_own_table_october",
     "pubblici-esercizi-fipe-angem_ordinary_month_own_table",
@@ -258,6 +259,14 @@ _PROVIDED = {
         "employer_contributions",
         "net",
         "tax",
+        "tfr",
+    ),
+    "tessile-smi_ordinary_month_own_table": (
+        "base_salary",
+        "employee_contributions",
+        "employer_contributions",
+        "employer_cost",
+        "gross",
         "tfr",
     ),
     "gomma-plastica-federazione-gomma-plastica_ordinary_month_own_table": (

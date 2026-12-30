@@ -51,7 +51,8 @@ a ogni livello sono elencati in
 | `edilizia-artigianato-cna` | 4 | ordinary month, 2026-03, dati fittizi | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, employee_contributions, tfr | employer_contributions, tax, net, employer_cost | nessuno |
 | `gomma-plastica-federazione-gomma-plastica` | F | ordinary month, 2026-03, dati fittizi | PagheOpen 02.80.34, tables of 2026-10-15 | employee_contributions, employer_contributions, tfr | tax, net | base_salary, gross, employer_cost |
 | `gomma-plastica-federazione-gomma-plastica` | F | ordinary month, 2026-03, dati fittizi | PagheOpen 02.80.34, tables of 2026-10-15 | nessuno | base_salary, gross, employee_contributions, employer_contributions, tfr, employer_cost | tax, net |
-| `tessile-smi` | 3 | ordinary month, 2026-03, dati fittizi | PagheOpen 02.80.34, tables of 2026-10-15 | employee_contributions, employer_contributions, tax, net | tfr | base_salary, gross, employer_cost |
+| `tessile-smi` | 3 | ordinary month, 2026-03, dati fittizi | PagheOpen 02.80.34, tables of 2026-10-15 | employee_contributions, employer_contributions, tax, net, tfr | nessuno | base_salary, gross, employer_cost |
+| `tessile-smi` | 3 | ordinary month, 2026-03, dati fittizi | PagheOpen 02.80.34, tables of 2026-10-15 | nessuno | base_salary, gross, employee_contributions, employer_contributions, tfr, employer_cost | tax, net |
 | `uneba-uneba` | 4S | ordinary month, 2026-03, dati fittizi | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | nessuno |
 | `acconciatura-estetica-confartigianato` | 3 | ordinary month, 2026-03, dati fittizi | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | nessuno |
 | `pulizia-artigianato-confartigianato` | 5 | ordinary month, 2026-03, dati fittizi | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | nessuno |
@@ -105,7 +106,7 @@ Totali corrispondenti a un risultato indipendente per CCNL (pacchetti di verific
 - `dmo-federdistribuzione`: base_salary, gross, tfr
 - `edilizia-artigianato-cna`: base_salary, gross, employee_contributions, tfr
 - `gomma-plastica-federazione-gomma-plastica`: employee_contributions, employer_contributions, tfr
-- `tessile-smi`: employee_contributions, employer_contributions, tax, net
+- `tessile-smi`: employee_contributions, employer_contributions, tax, net, tfr
 - `uneba-uneba`: base_salary, gross, tfr
 - `acconciatura-estetica-confartigianato`: base_salary, gross, tfr
 - `pulizia-artigianato-confartigianato`: base_salary, gross, tfr
@@ -152,6 +153,7 @@ Prova di ogni totale dei CCNL verificati: `indipendente` indica un risultato est
 | `dmo-federdistribuzione` | indipendente | indipendente | spiegato | spiegato | spiegato | spiegato | indipendente | spiegato |
 | `edilizia-artigianato-cna` | indipendente | indipendente | indipendente | spiegato | spiegato | spiegato | indipendente | spiegato |
 | `gomma-plastica-federazione-gomma-plastica` | spiegato | spiegato | indipendente | indipendente | spiegato | spiegato | indipendente | spiegato |
+| `tessile-smi` | spiegato | spiegato | indipendente | indipendente | indipendente | indipendente | indipendente | spiegato |
 | `uneba-uneba` | indipendente | indipendente | spiegato | spiegato | spiegato | spiegato | indipendente | spiegato |
 | `acconciatura-estetica-confartigianato` | indipendente | indipendente | spiegato | spiegato | spiegato | spiegato | indipendente | spiegato |
 | `pulizia-artigianato-confartigianato` | indipendente | indipendente | spiegato | spiegato | spiegato | spiegato | indipendente | spiegato |
@@ -169,7 +171,7 @@ Prova di ogni totale dei CCNL verificati: `indipendente` indica un risultato est
 | `autoscuole-unasca` | spiegato | spiegato | spiegato | spiegato | indipendente | spiegato | indipendente | spiegato |
 | `aziende-termali-federterme` | spiegato | spiegato | spiegato | spiegato | spiegato | spiegato | spiegato | spiegato |
 
-Totali con un confronto indipendente: 115 su 312; netto 4 su 39; costo del datore 1 su 39.
+Totali con un confronto indipendente: 120 su 320; netto 5 su 40; costo del datore 1 su 40.
 
 Cosa il risultato esterno non prova e quale testo lo prova:
 
@@ -344,7 +346,7 @@ Cosa il risultato esterno non prova e quale testo lo prova:
 | `funzioni-centrali-aran` | draft | fonte primaria | mese ordinario | tempo indeterminato, tempo pieno | nessuno | nessuno | base_salary (legato alla fonte) | nessuno | nessuno | corrispondenza | 2026-12-25 | 2027-12-31 |
 | `edilizia-artigianato-cna` | ai_verified | busta paga generata con dati fittizi, pacchetto di verifica | nessuno | nessuno | nessuno | nessuno | base_salary (risultato esterno), employee_contributions (risultato esterno), employer_contributions (risultato esterno), employer_cost (risultato esterno), gross (risultato esterno), net (risultato esterno), tax (risultato esterno), tfr (risultato esterno) | nessuno | nessuno | corrispondenza, differenza spiegata | 2026-12-27 | 2027-02-28 |
 | `gomma-plastica-federazione-gomma-plastica` | ai_verified | busta paga generata con dati fittizi, pacchetto di verifica | nessuno | nessuno | nessuno | nessuno | base_salary (risultato esterno), employee_contributions (risultato esterno), employer_contributions (risultato esterno), employer_cost (risultato esterno), gross (risultato esterno), net (risultato esterno), tax (risultato esterno), tfr (risultato esterno) | nessuno | nessuno | corrispondenza, differenza spiegata | 2026-12-29 | 2027-02-28 |
-| `tessile-smi` | draft | pacchetto di verifica | nessuno | nessuno | nessuno | nessuno | employee_contributions (risultato esterno), employer_contributions (risultato esterno), net (risultato esterno), tax (risultato esterno), tfr (risultato esterno) | nessuno | nessuno | corrispondenza, differenza spiegata | 2026-12-30 | non indicato |
+| `tessile-smi` | ai_verified | busta paga generata con dati fittizi, pacchetto di verifica | nessuno | nessuno | nessuno | nessuno | base_salary (risultato esterno), employee_contributions (risultato esterno), employer_contributions (risultato esterno), employer_cost (risultato esterno), gross (risultato esterno), net (risultato esterno), tax (risultato esterno), tfr (risultato esterno) | nessuno | nessuno | corrispondenza, differenza spiegata | 2026-12-30 | 2027-02-28 |
 | `uneba-uneba` | ai_verified | busta paga generata con dati fittizi, pacchetto di verifica | nessuno | nessuno | nessuno | nessuno | base_salary (risultato esterno), employee_contributions (risultato esterno), employer_contributions (risultato esterno), employer_cost (risultato esterno), gross (risultato esterno), net (risultato esterno), tax (risultato esterno), tfr (risultato esterno) | nessuno | nessuno | corrispondenza, differenza spiegata | 2026-12-27 | 2027-02-28 |
 | `acconciatura-estetica-confartigianato` | ai_verified | busta paga generata con dati fittizi, pacchetto di verifica | nessuno | nessuno | nessuno | nessuno | base_salary (risultato esterno), employee_contributions (risultato esterno), employer_contributions (risultato esterno), employer_cost (risultato esterno), gross (risultato esterno), net (risultato esterno), tax (risultato esterno), tfr (risultato esterno) | nessuno | nessuno | corrispondenza, differenza spiegata | 2026-12-26 | 2027-01-31 |
 | `pulizia-artigianato-confartigianato` | ai_verified | busta paga generata con dati fittizi, pacchetto di verifica | nessuno | nessuno | nessuno | nessuno | base_salary (risultato esterno), employee_contributions (risultato esterno), employer_contributions (risultato esterno), employer_cost (risultato esterno), gross (risultato esterno), net (risultato esterno), tax (risultato esterno), tfr (risultato esterno) | nessuno | nessuno | corrispondenza, differenza spiegata | 2026-12-26 | 2027-02-01 |

@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 2024-11-11 |
 | **Lavoratori** | 157.917 |
 | **Versione delle regole** | `2026.2` |
-| **Verifica** | 📝 Bozza |
+| **Verifica** | 🤖 AI |
 | **Clausole con risposta** | 232 su 232 |
 
 [← Scheda del contratto](../tessile-smi.md)
@@ -43,7 +43,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
 | **Provenienza delle regole** | 297 verified / 1 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
-| **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
+| **Verifica** | 🤖 AI | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
 
@@ -283,6 +283,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-30 | deepseek-v4.1-flash (ai) | corrected |
 | 2026-12-30 | gpt-6-sol (ai) | flagged |
 | 2026-12-30 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-30 | gpt-6-sol (ai) | flagged |
 
 ??? note "Controllo 2026-11-07: claude-opus-5-5"
     **Ambito:** The monthly values of the levels against the primary tables (text layer).
@@ -1471,6 +1472,13 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
     - The 66 phrases the census rows quote were searched by program in the cited pages: all found.
     - The page image of the renewal, p. 27, shows the 80%, the warning and point 3 of the interruption struck out: 100% on the first day for everyone.
     - Two notes said that the salespeople and two notice cases were not modelled: they are, and the notes now say so.
+
+??? note "Controllo 2026-12-30: gpt-6-sol"
+    **Ambito:** Reading of 2026-12-30T08:36 of the welfare clause (renewal of 2024, PDF p. 38) and of Art. 8 on the term of the agreement: is an amount due for 2027. Only the end of the yearly series was read, not the rest of the rule.
+
+    - The clause states EUR 200 by 31 December 2024, 2025 and 2026 and no amount for 2027 or later.
+    - CHOICE: the text leaves the 2027 amount unstated and does not declare it zero; Art. 8 renews the agreement year by year without notice. The reading of no new amount is ours and is declared.
+    - The 2026 amount can be used within the following 12 months, so also in 2027.
 
 ## Minimi con descrizione
 

@@ -1,13 +1,10 @@
 # CCNL per i lavoratori dell'industria tessile, abbigliamento, moda (SMI)
 
-!!! warning "Bozza"
-    Gli importi non hanno ancora superato un secondo controllo.
-
 | Lavoratori | 157.917 |
 |---|---|
 | **Codice CNEL** | D014 |
 | **Ultimo rinnovo** | 11 novembre 2024 |
-| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 232 su 232 |
 | **Ultimo controllo** | 30 dicembre 2026 |
 
