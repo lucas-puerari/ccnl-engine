@@ -5,11 +5,11 @@ amount of the year before but also "per l'anno solare in corso, i ratei
 mensili" (Igiene ambientale art. 2 lett. C c. 13, the C.R.A.; the ERAP
 accord of 10 February 2023 for the one "il cui rapporto di lavoro cessi nel
 corso dell'anno prima dell'erogazione").  A termination run of such an
-element (:attr:`~italian_payroll_engine.compensation.equalisation.models.EqualisationElement.termination_ratei`) pays the
-months of its own year up to the last day of employment, each with at
-least :attr:`~italian_payroll_engine.compensation.equalisation.models.EqualisationElement.month_min_days` days, over
-twelve; the element must have that year as its competence year (the year
-before its payment year) and the employer no second-level bargaining in it.
+element with ``EqualisationElement.termination_ratei`` pays the months of its
+own year up to the last day of employment, each with at least
+``EqualisationElement.month_min_days`` days, over twelve; the element must have
+that year as its competence year (the year before its payment year) and the
+employer no second-level bargaining in it.
 """
 
 from __future__ import annotations
