@@ -2894,7 +2894,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_wood_stone_bank_text.py::test_stone_individual_bank"
       ],
-      "remediation": "2014 signed CCNL Art. 34 bis PDF p. 35: \"Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore permesso retribuito pari al 4% delle ore accumulate come previsto dal comma precedente.\" The worker opts in by a signed agreement, stated by OvertimeEvent.banked. December settlement is a declared reading, earlier than the 12-month individual deadline; monthly rate depends on the hours actually converted."
+      "remediation": "2014 signed CCNL Art. 34 bis PDF p. 35: \"Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore permesso retribuito pari al 4% delle ore accumulate come previsto dal comma precedente.\" The worker opts in by a signed agreement, stated by OvertimeEvent.banked. The unused balance of each accrual month is paid twelve months later at the hourly rate in force at settlement. Imported hours need their accrual month."
     },
     {
       "id": "time_bank_wood_individual",
@@ -2911,7 +2911,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_wood_stone_bank_text.py::test_wood_individual_bank"
       ],
-      "remediation": "2014 signed CCNL Art. 33 PDF p. 34: \"Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore di permesso retribuite pari al 4% delle ore accumulate come previsto dal comma precedente.\" The worker opts in by a signed agreement, stated by OvertimeEvent.banked. December settlement is a declared reading, earlier than the 12-month individual deadline; monthly rate depends on the hours actually converted."
+      "remediation": "2014 signed CCNL Art. 33 PDF p. 34: \"Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore di permesso retribuite pari al 4% delle ore accumulate come previsto dal comma precedente.\" The worker opts in by a signed agreement, stated by OvertimeEvent.banked. The unused balance of each accrual month is paid twelve months later at the hourly rate in force at settlement. Imported hours need their accrual month."
     },
     {
       "id": "tools_allowance_wood_personal_tools",

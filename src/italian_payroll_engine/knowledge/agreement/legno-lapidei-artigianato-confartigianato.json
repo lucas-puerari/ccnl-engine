@@ -12714,7 +12714,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "0b82a0c42a93989138b2faff093176ba709e4dc6657f2ef5e10b119efa1c719f",
+    "source_hash": "a64838d0ddd015f8b46d54482d5142854a3cc896d39c10919d444acea4959681",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14031,7 +14031,7 @@
           "section": "Art. 33, Flessibilità individuale, Settore Legno",
           "quote": "Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore di permesso retribuite pari al 4% delle ore accumulate come previsto dal comma precedente."
         },
-        "transformation": "Art. 33 banks hours plus premium and adds 4% of converted hours. Art. 29 p. 32 prints 'lavoro straordinario festivo notturno 60%': a banked hour at 60% plus 4% credits 1.664 rather than 1.56 hours (EUR 0.98 per hour at wood D on EUR 1,639.71 / 174 in January 2026). DECLARED READING: settle the annual account in December, within twelve months of accumulation. Weekday hours 41-44 credit 1.30 at 25% and those above 44 credit 1.3312 at 28%, including an event across both bands when weekly_hours_before is stated. Art. 34 is an alternative bank with premium paid at once.",
+        "transformation": "Art. 33 banks hours plus premium and adds 4% of converted hours. Art. 29 p. 32 prints 'lavoro straordinario festivo notturno 60%': a banked hour at 60% plus 4% credits 1.664 rather than 1.56 hours (EUR 0.98 per hour at wood D on EUR 1,639.71 / 174 in January 2026). Pay each accrual month’s residual hours after twelve months at the current hourly rate. Weekday hours 41-44 credit 1.30 at 25% and those above 44 credit 1.3312 at 28%, including an event across both bands when weekly_hours_before is stated. Art. 34 is an alternative bank with premium paid at once.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -14457,9 +14457,9 @@
             },
             "page": "34",
             "section": "Art. 33, Flessibilità individuale, Settore Legno",
-            "quote": "Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore di permesso retribuite pari al 4% delle ore accumulate come previsto dal comma precedente."
+            "quote": "Trascorso il periodo di 12 mesi, al lavoratore verrà liquidato l'importo corrispondente alle ore eventualmente ancora non recuperate, al valore della retribuzione oraria vigente al momento."
           },
-          "transformation": "Art. 33 p. 34: 'maggiorazioni spettanti secondo le modalità di cui al 3° comma dell'art. 27'; art. 27 p. 31 pays 25% for weekly hours 41-44, thus 1.25 x 1.04 = 1.30 bank hours. Credit 1.30 for each hour in the 41-44 weekly band and 1.3312 above 44, using the same weighted weekly tier as paid overtime; caller states weekly_hours_before where the week spans periods. Eight first-tier hours previously credited 0.2496 excess rest hours (EUR 2.35 at wood D, January 2026). December settlement is a separate choice within the twelve-month limit.",
+          "transformation": "Art. 33 p. 34: 'maggiorazioni spettanti secondo le modalità di cui al 3° comma dell'art. 27'; art. 27 p. 31 pays 25% for weekly hours 41-44, thus 1.25 x 1.04 = 1.30 bank hours. Credit 1.30 for each hour in the 41-44 weekly band and 1.3312 above 44, using the same weighted weekly tier as paid overtime; caller states weekly_hours_before where the week spans periods. Eight first-tier hours previously credited 0.2496 excess rest hours (EUR 2.35 at wood D, January 2026). Pay each accrual month’s residual hours after twelve months at the current hourly rate.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -14468,7 +14468,8 @@
             "verified_at": "2026-12-27T17:15:28+01:00",
             "verification_status": "verified"
           }
-        }
+        },
+        "payout_after_months": 12
       },
       "ferie_accrual": {
         "month_credit": "more_than_half",
@@ -15299,9 +15300,9 @@
                 },
                 "page": "35",
                 "section": "Art. 34 bis, Banca delle ore individuale, Lapidei",
-                "quote": "Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore permesso retribuito pari al 4% delle ore accumulate come previsto dal comma precedente."
+                "quote": "Trascorso il periodo dei 12 mesi, al lavoratore verrà liquidato l'importo corrispondente al monte-ore eventualmente non ancora recuperato a quella data: tale importo va calcolato sulla base della paga oraria in atto al momento della liquidazione."
               },
-              "transformation": "Only the stone individual bank: one weekday hour at 28% plus 4% of 1.28 converts into 1.3312 hours of paid rest, with no pay of the premium on that date. DECLARED READING: settle unused annual hours at December pay, within twelve months of accumulation. DECLARED READING: art. 29 bis p. 32 prints 'lavoro straordinario effettuato nel sesto giorno: prime due ore: 28%, ore successive: 50%'. Art. 34 bis p. 35 converts the applicable premium and adds 4%. Use the paid daily tier: first two sixth-day hours credit 1.3312 each, later hours 1.56 each. One former first-tier hour was overcredited 0.2288 hours, EUR 2.26 at stone level 5, January 2026.",
+              "transformation": "Only the stone individual bank: one weekday hour at 28% plus 4% of 1.28 converts into 1.3312 hours of paid rest, with no pay of the premium on that date. Pay each accrual month’s residual hours after twelve months at the current hourly rate. DECLARED READING: art. 29 bis p. 32 prints 'lavoro straordinario effettuato nel sesto giorno: prime due ore: 28%, ore successive: 50%'. Art. 34 bis p. 35 converts the applicable premium and adds 4%. Use the paid daily tier: first two sixth-day hours credit 1.3312 each, later hours 1.56 each. One former first-tier hour was overcredited 0.2288 hours, EUR 2.26 at stone level 5, January 2026.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
@@ -15310,7 +15311,8 @@
                 "verified_at": "2026-12-27T17:15:28+01:00",
                 "verification_status": "verified"
               }
-            }
+            },
+            "payout_after_months": 12
           },
           "ferie_accrual": {
             "month_credit": "more_than_half",
@@ -16638,7 +16640,7 @@
               "section": "Art. 33, Flessibilità individuale, Settore Legno",
               "quote": "Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore di permesso retribuite pari al 4% delle ore accumulate come previsto dal comma precedente."
             },
-            "transformation": "When the signed individual choice banks overtime and its premium, add 4% of the entire converted hours; pay the hours left at the current hourly rate. DECLARED READING: the annual account settles in December, no later than twelve months for hours accrued in the year. A weekday hour at 28% becomes 1.3312 hours; the 41-44 weekly hours credit 1.30 instead; caller states the week's preceding hours so each hour is priced at its tier.",
+            "transformation": "When the signed individual choice banks overtime and its premium, add 4% of the entire converted hours; pay the hours left at the current hourly rate. Pay each accrual month’s residual hours after twelve months at the current hourly rate. A weekday hour at 28% becomes 1.3312 hours; the 41-44 weekly hours credit 1.30 instead; caller states the week's preceding hours so each hour is priced at its tier.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -18199,9 +18201,9 @@
                 },
                 "page": "35",
                 "section": "Art. 34 bis, Banca delle ore individuale, Lapidei",
-                "quote": "Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore permesso retribuito pari al 4% delle ore accumulate come previsto dal comma precedente."
+                "quote": "Trascorso il periodo dei 12 mesi, al lavoratore verrà liquidato l'importo corrispondente al monte-ore eventualmente non ancora recuperato a quella data: tale importo va calcolato sulla base della paga oraria in atto al momento della liquidazione."
               },
-              "transformation": "Only the stone individual bank: one weekday hour at 28% plus 4% of 1.28 converts into 1.3312 hours of paid rest, with no pay of the premium on that date. DECLARED READING: settle unused annual hours at December pay, within twelve months of accumulation. DECLARED READING: art. 29 bis p. 32 prints 'lavoro straordinario effettuato nel sesto giorno: prime due ore: 28%, ore successive: 50%'. Art. 34 bis p. 35 converts the applicable premium and adds 4%. Use the paid daily tier: first two sixth-day hours credit 1.3312 each, later hours 1.56 each. One former first-tier hour was overcredited 0.2288 hours, EUR 2.26 at stone level 5, January 2026.",
+              "transformation": "Only the stone individual bank: one weekday hour at 28% plus 4% of 1.28 converts into 1.3312 hours of paid rest, with no pay of the premium on that date. Pay each accrual month’s residual hours after twelve months at the current hourly rate. DECLARED READING: art. 29 bis p. 32 prints 'lavoro straordinario effettuato nel sesto giorno: prime due ore: 28%, ore successive: 50%'. Art. 34 bis p. 35 converts the applicable premium and adds 4%. Use the paid daily tier: first two sixth-day hours credit 1.3312 each, later hours 1.56 each. One former first-tier hour was overcredited 0.2288 hours, EUR 2.26 at stone level 5, January 2026.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
@@ -18210,7 +18212,8 @@
                 "verified_at": "2026-12-27T17:15:28+01:00",
                 "verification_status": "verified"
               }
-            }
+            },
+            "payout_after_months": 12
           },
           "ferie_accrual": {
             "month_credit": "more_than_half",
@@ -19538,7 +19541,7 @@
               "section": "Art. 33, Flessibilità individuale, Settore Legno",
               "quote": "Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore di permesso retribuite pari al 4% delle ore accumulate come previsto dal comma precedente."
             },
-            "transformation": "When the signed individual choice banks overtime and its premium, add 4% of the entire converted hours; pay the hours left at the current hourly rate. DECLARED READING: the annual account settles in December, no later than twelve months for hours accrued in the year. A weekday hour at 28% becomes 1.3312 hours; the 41-44 weekly hours credit 1.30 instead; caller states the week's preceding hours so each hour is priced at its tier.",
+            "transformation": "When the signed individual choice banks overtime and its premium, add 4% of the entire converted hours; pay the hours left at the current hourly rate. Pay each accrual month’s residual hours after twelve months at the current hourly rate. A weekday hour at 28% becomes 1.3312 hours; the 41-44 weekly hours credit 1.30 instead; caller states the week's preceding hours so each hour is priced at its tier.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
