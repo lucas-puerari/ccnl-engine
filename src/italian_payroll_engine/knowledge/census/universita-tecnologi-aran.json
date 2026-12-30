@@ -1657,21 +1657,6 @@
       "remediation": "2008 Art. 32(8), PDF p. 26: \"permessi straordinari retribuiti\". The engine has no dedicated paid study-hours event; an employee paid by the month loses no salary for approved paid hours. Additional payroll amount EUR 0."
     },
     {
-      "id": "sunday_holiday_statutory_quota",
-      "institute": "sunday_holiday",
-      "variant": "statutory_quota",
-      "source": {
-        "document_id": "l-266-2005-art1-c224",
-        "section": "Art. 1 c. 224"
-      },
-      "discriminant": "statutory_quota",
-      "rule": "ccnl/universita-tecnologi-aran:sunday_holiday",
-      "calculation": "sunday_holiday",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "No extra daily quota under L. 260/1949 art. 5 c. 3. Contractual entitlements for holiday work or compensatory rest are separate."
-    },
-    {
       "id": "suspension_pay_acquittal_settlement",
       "institute": "suspension_pay",
       "variant": "acquittal_settlement",

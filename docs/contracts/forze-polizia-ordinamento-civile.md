@@ -8,7 +8,7 @@
 | **Codice CNEL** | N/A |
 | **Ultimo rinnovo** | 24 marzo 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 17 su 65 |
+| **Clausole con risposta** | 16 su 64 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -82,10 +82,9 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 6(3) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
     | Straordinario | Art. 8 | non cambia la busta paga |
 
-??? note "Domeniche e festività: 3 clausole, 2 calcolate"
+??? note "Domeniche e festività: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Domeniche e festività | Art. 1 c. 224 | non cambia la busta paga |
     | Domeniche e festività | Art. 14 | calcolata, lettura da confermare |
     | Domeniche e festività | Art. 15 | calcolata, lettura da confermare |
 

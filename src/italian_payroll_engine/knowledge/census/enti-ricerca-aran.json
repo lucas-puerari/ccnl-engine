@@ -1521,24 +1521,6 @@
       "remediation": "Art. 17 cc. 1, 9, pp. 66-67: \"diciotto mesi\" in the prior three years, paid 270 days full, 90 at 90%, 180 at 50%."
     },
     {
-      "id": "sickness_first_ten_days_accessory_pay",
-      "institute": "sickness",
-      "variant": "first_ten_days_accessory_pay",
-      "source": {
-        "document_id": "dl-112-2008-art71",
-        "section": "Art. 71(1)"
-      },
-      "discriminant": "first_ten_days_accessory_pay",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.sickness_rules.first_days_without_accessory_pay",
-      "calculation": "sickness",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_accessory_hospital_text.py::test_first_day_loses_only_accessory_and_hospital_keeps_it",
-        "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_accessory_hospital_text.py::test_qualifying_recovery_after_hospital_keeps_accessory"
-      ],
-      "remediation": "The first ten calendar days of each ordinary illness remove only documented accessory pay from the payable units, with the index continued across linked certificates."
-    },
-    {
       "id": "sickness_fixed_term_proportional",
       "institute": "sickness",
       "variant": "fixed_term_proportional",
@@ -1623,21 +1605,6 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_suspension_sickness_text.py::test_eighteen_month_comporto_in_previous_three_years"
       ],
       "remediation": "Art. 17 c. 9, pp. 66-67: \"primi 9 mesi\", then 90% for three and 50% for six; rolling three-year boundaries pay at those rates."
-    },
-    {
-      "id": "sunday_holiday_statutory_quota",
-      "institute": "sunday_holiday",
-      "variant": "statutory_quota",
-      "source": {
-        "document_id": "l-266-2005-art1-c224",
-        "section": "Art. 1 c. 224"
-      },
-      "discriminant": "statutory_quota",
-      "rule": "ccnl/enti-ricerca-aran:sunday_holiday",
-      "calculation": "sunday_holiday",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "No extra daily quota under L. 260/1949 art. 5 c. 3. Contractual entitlements for holiday work or compensatory rest are separate."
     },
     {
       "id": "termination_notice_accrued_increases",

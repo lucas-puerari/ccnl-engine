@@ -10,7 +10,7 @@
 | **Lavoratori** | 8.126 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 8 su 42 |
+| **Clausole con risposta** | 6 su 40 |
 
 [← Scheda del contratto](../dirigenza-istruzione-ricerca-aran.md)
 

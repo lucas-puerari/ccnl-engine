@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 23 febbraio 2026 |
 | **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 11 su 144 |
+| **Clausole con risposta** | 9 su 142 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -81,10 +81,9 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Reperibilità | Art. 29 c. 1 lett. k | non ancora calcolata |
     | Reperibilità (2 clausole) | Art. 92 c. 6 | non ancora calcolata |
 
-??? note "Domeniche e festività: 2 clausole, 0 calcolate"
+??? note "Domeniche e festività: 1 clausola, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Domeniche e festività | Art. 1 c. 224 | non cambia la busta paga |
     | Domeniche e festività | Art. 10 c. 10 | non ancora calcolata |
 
 ??? note "Ferie, permessi e congedi: 21 clausole, 5 calcolate"
@@ -112,7 +111,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Ferie | Art. 10 cc. 5-6 | non ancora calcolata |
     | Ferie | Dichiarazione congiunta n. 2 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 7 clausole, 3 calcolate"
+??? note "Malattia e infortunio: 6 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 22 c. 5 | non ancora calcolata |
@@ -121,7 +120,6 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Malattia | Art. 20 c. 10 | calcolata, lettura da confermare |
     | Malattia | Art. 20 c. 16 | non ancora calcolata |
     | Malattia | Art. 20 cc. 1-2 | calcolata |
-    | Malattia | Art. 71(1) | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |

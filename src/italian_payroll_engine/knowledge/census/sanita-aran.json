@@ -1667,27 +1667,6 @@
       "remediation": "Recheck art. 40 cc. 1-2 (PDF p. 58)."
     },
     {
-      "id": "sickness_first_ten_days_accessory_pay",
-      "institute": "sickness",
-      "variant": "first_ten_days_accessory_pay",
-      "source": {
-        "document_id": "dl-112-2008-art71",
-        "section": "Art. 71(1)"
-      },
-      "discriminant": "first_ten_days_accessory_pay",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.sickness_rules.first_days_without_accessory_pay",
-      "calculation": "sickness",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[sanita-aran-rischio_radiologico]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[sanita-aran-polizia_giudiziaria]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[sanita-aran-infermiere]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_relapse_shares_the_ten_days_but_a_new_illness_restarts_them",
-        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_convalescence_keeps_accessory_but_the_next_ordinary_day_does_not"
-      ],
-      "remediation": "The first ten calendar days of each ordinary illness remove only documented accessory pay from the payable units, with the index continued across linked certificates."
-    },
-    {
       "id": "sickness_fixed_term",
       "institute": "sickness",
       "variant": "fixed_term",
@@ -1864,21 +1843,6 @@
         "tests/mutation/italian_payroll_engine/working_time/test_sanita_time_supplements.py::test_the_indennita_are_fixed_amounts[holiday]"
       ],
       "remediation": "Recheck the collected test against the cited signed clause."
-    },
-    {
-      "id": "sunday_holiday_statutory_quota",
-      "institute": "sunday_holiday",
-      "variant": "statutory_quota",
-      "source": {
-        "document_id": "l-266-2005-art1-c224",
-        "section": "Art. 1 c. 224"
-      },
-      "discriminant": "statutory_quota",
-      "rule": "ccnl/sanita-aran:sunday_holiday",
-      "calculation": "sunday_holiday",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "No extra daily quota under L. 260/1949 art. 5 c. 3. Contractual entitlements for holiday work or compensatory rest are separate."
     },
     {
       "id": "sunday_holiday_weekly_rest",

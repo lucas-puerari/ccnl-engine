@@ -1203,23 +1203,6 @@
       "remediation": "Bundle repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.sickness_rules.comporto_windows[0]; Bundle work_rules.sickness_rules.comporto_windows 36 months/540 days; collect matching test for rolling lookback."
     },
     {
-      "id": "sickness_first_ten_days_accessory_pay",
-      "institute": "sickness",
-      "variant": "first_ten_days_accessory_pay",
-      "source": {
-        "document_id": "dl-112-2008-art71",
-        "section": "Art. 71(1)"
-      },
-      "discriminant": "first_ten_days_accessory_pay",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.sickness_rules.first_days_without_accessory_pay",
-      "calculation": "sickness",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[dirigenza-funzioni-centrali-aran]"
-      ],
-      "remediation": "The first ten calendar days of each ordinary illness remove only documented accessory pay from the payable units, with the index continued across linked certificates."
-    },
-    {
       "id": "sickness_lifesaving",
       "institute": "sickness",
       "variant": "lifesaving",
@@ -1323,21 +1306,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Non-shift weekly rest worked: extra 50% hourly + compensatory rest for non-complex healthcare managers, test."
-    },
-    {
-      "id": "sunday_holiday_statutory_quota",
-      "institute": "sunday_holiday",
-      "variant": "statutory_quota",
-      "source": {
-        "document_id": "l-266-2005-art1-c224",
-        "section": "Art. 1 c. 224"
-      },
-      "discriminant": "statutory_quota",
-      "rule": "ccnl/dirigenza-funzioni-centrali-aran:sunday_holiday",
-      "calculation": "sunday_holiday",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "No extra daily quota under L. 260/1949 art. 5 c. 3. Contractual entitlements for holiday work or compensatory rest are separate."
     },
     {
       "id": "termination_notice_medical_unfitness",

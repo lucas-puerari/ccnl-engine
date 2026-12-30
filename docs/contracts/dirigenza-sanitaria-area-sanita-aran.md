@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 27 febbraio 2026 |
 | **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 15 su 103 |
+| **Clausole con risposta** | 13 su 101 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -62,10 +62,9 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 8(3), PDF p. 13 | calcolata |
     | Straordinario | Art. 95(3) | non ancora calcolata |
 
-??? note "Domeniche e festività: 2 clausole, 1 calcolata"
+??? note "Domeniche e festività: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Domeniche e festività | Art. 1 c. 224 | non cambia la busta paga |
     | Domeniche e festività | Art. 77(2) | calcolata, lettura da confermare |
 
 ??? note "Ferie, permessi e congedi: 14 clausole, 4 calcolate"
@@ -86,7 +85,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 35(1) | calcolata |
     | Riposo biologico | Art. 78(5) | non ancora calcolata |
 
-??? note "Malattia e infortunio: 8 clausole, 5 calcolate"
+??? note "Malattia e infortunio: 7 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 40(1) | non ancora calcolata |
@@ -95,7 +94,6 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Malattia | Art. 38(10)(c) | calcolata, lettura da confermare |
     | Malattia | Art. 38(10)(d) | calcolata, lettura da confermare |
     | Malattia | Art. 39(1) | non ancora calcolata |
-    | Malattia | Art. 71(1) | calcolata |
     | Malattia | Art. 85(1)(b) | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 2 clausole, 2 calcolate"

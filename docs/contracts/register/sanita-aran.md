@@ -10,7 +10,7 @@
 | **Lavoratori** | 537.450 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 118 su 134 |
+| **Clausole con risposta** | 116 su 132 |
 
 [← Scheda del contratto](../sanita-aran.md)
 

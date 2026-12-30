@@ -925,21 +925,6 @@
       "remediation": "Bundle contains a related value; collect a CCNL-specific pytest node for sunday_holiday_recalled_2009 matching Art. 15 and verify all quoted amounts, eligibility, timing and interactions. Check that the bundle’s €12 rest-day amount actually matches the 2009 clause and its current amendments."
     },
     {
-      "id": "sunday_holiday_statutory_quota",
-      "institute": "sunday_holiday",
-      "variant": "statutory_quota",
-      "source": {
-        "document_id": "l-266-2005-art1-c224",
-        "section": "Art. 1 c. 224"
-      },
-      "discriminant": "statutory_quota",
-      "rule": "ccnl/forze-polizia-ordinamento-civile:sunday_holiday",
-      "calculation": "sunday_holiday",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "No extra daily quota under L. 260/1949 art. 5 c. 3. Contractual entitlements for holiday work or compensatory rest are separate."
-    },
-    {
       "id": "territory_allowance_patrol",
       "institute": "territory_allowance",
       "variant": "patrol",

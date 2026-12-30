@@ -1926,23 +1926,6 @@
       "remediation": "270/90/180 days and three-year window are present, but check rolling-window boundaries and accessory exclusions in exact tests."
     },
     {
-      "id": "sickness_first_ten_days_accessory_pay",
-      "institute": "sickness",
-      "variant": "first_ten_days_accessory_pay",
-      "source": {
-        "document_id": "dl-112-2008-art71",
-        "section": "Art. 71(1)"
-      },
-      "discriminant": "first_ten_days_accessory_pay",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#work_rules.sickness_rules.first_days_without_accessory_pay",
-      "calculation": "sickness",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[funzioni-centrali-aran]"
-      ],
-      "remediation": "The first ten calendar days of each ordinary illness remove only documented accessory pay from the payable units, with the index continued across linked certificates. The bundle supplies no separate fixed accessory element."
-    },
-    {
       "id": "sickness_fixed_term",
       "institute": "sickness",
       "variant": "fixed_term",
@@ -2123,21 +2106,6 @@
       "state": "unverified",
       "scenarios": [],
       "remediation": "Patron-saint holiday is in the calendar; test the locally selected patron day for this CCNL."
-    },
-    {
-      "id": "sunday_holiday_statutory_quota",
-      "institute": "sunday_holiday",
-      "variant": "statutory_quota",
-      "source": {
-        "document_id": "l-266-2005-art1-c224",
-        "section": "Art. 1 c. 224"
-      },
-      "discriminant": "statutory_quota",
-      "rule": "ccnl/funzioni-centrali-aran:sunday_holiday",
-      "calculation": "sunday_holiday",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "No extra daily quota under L. 260/1949 art. 5 c. 3. Contractual entitlements for holiday work or compensatory rest are separate."
     },
     {
       "id": "termination_notice_death_or_incapacity",

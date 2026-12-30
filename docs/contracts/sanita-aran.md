@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 27 ottobre 2025 |
 | **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 118 su 134 |
+| **Clausole con risposta** | 116 su 132 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -88,10 +88,9 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 47(8), PDF p. 70; art. 106(4)(5), PDF p. 150 | calcolata |
     | Straordinario | Art. 48 cc. 1-3 | calcolata |
 
-??? note "Domeniche e festività: 3 clausole, 1 calcolata"
+??? note "Domeniche e festività: 2 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Domeniche e festività | Art. 1 c. 224 | non cambia la busta paga |
     | Domeniche e festività | Art. 45 c. 1 | non cambia la busta paga |
     | Domeniche e festività | Art. 67 c. 4 | calcolata |
 
@@ -121,7 +120,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 51 c. 1 lett. e-f | non cambia la busta paga |
     | Riposo biologico | Art. 110 c. 1 | non cambia la busta paga |
 
-??? note "Malattia e infortunio: 10 clausole, 7 calcolate"
+??? note "Malattia e infortunio: 9 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 42 c. 1 | calcolata |
@@ -130,7 +129,6 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Malattia | Art. 40 cc. 1-2 | calcolata |
     | Malattia | Art. 41 c. 1 | calcolata |
     | Malattia | Art. 51 c. 1 lett. b-c | non ancora calcolata |
-    | Malattia | Art. 71(1) | calcolata |
     | Permessi per cure riabilitative | Art. 61 c. 1 lett. a | calcolata |
     | Permessi per cure riabilitative | Art. 61 c. 1 lett. b | non cambia la busta paga |
     | Permessi per visite mediche | Art. 54 c. 1 | non ancora calcolata |

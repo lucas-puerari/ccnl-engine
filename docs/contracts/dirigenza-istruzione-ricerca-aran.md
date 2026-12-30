@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 6 agosto 2026 |
 | **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 8 su 42 |
+| **Clausole con risposta** | 6 su 40 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -51,11 +51,6 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Retribuzione di risultato | Art. 43 c. 1 CCNL 8/7/2019 | non ancora calcolata |
     | Tredicesima | Artt. 7, 11, 15 c. 1 | calcolata, lettura da confermare |
 
-??? note "Domeniche e festività: 1 clausola, 0 calcolate"
-    | Argomento | Articolo | Nel calcolo |
-    |---|---|---|
-    | Domeniche e festività | Art. 1 c. 224 | non cambia la busta paga |
-
 ??? note "Ferie, permessi e congedi: 12 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -72,7 +67,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 4 c. 1 lett. c | non ancora calcolata |
     | Permessi retribuiti | Art. 4 c. 2 | calcolata |
 
-??? note "Malattia e infortunio: 7 clausole, 6 calcolate"
+??? note "Malattia e infortunio: 6 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 23 cc. 1-2 CCNL 8/7/2019 | calcolata, lettura da confermare |
@@ -81,7 +76,6 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Malattia | Art. 21 c. 10 lett. a CCNL 8/7/2019 | calcolata, lettura da confermare |
     | Malattia | Art. 21 c. 10 lett. b CCNL 8/7/2019 | calcolata, lettura da confermare |
     | Malattia | Art. 21 c. 10 lett. c CCNL 8/7/2019 | calcolata, lettura da confermare |
-    | Malattia | Art. 71(1) | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |

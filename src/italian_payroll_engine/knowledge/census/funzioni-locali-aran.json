@@ -1768,23 +1768,6 @@
       "remediation": "The first-ten-day compartment allowance cut has an exact test. Still verify the full 270-day boundary separately."
     },
     {
-      "id": "sickness_first_ten_days_accessory_pay",
-      "institute": "sickness",
-      "variant": "first_ten_days_accessory_pay",
-      "source": {
-        "document_id": "dl-112-2008-art71",
-        "section": "Art. 71(1)"
-      },
-      "discriminant": "first_ten_days_accessory_pay",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#work_rules.sickness_rules.first_days_without_accessory_pay",
-      "calculation": "sickness",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[funzioni-locali-aran]"
-      ],
-      "remediation": "The first ten calendar days of each ordinary illness remove only documented accessory pay from the payable units, with the index continued across linked certificates."
-    },
-    {
       "id": "sickness_fixed_term",
       "institute": "sickness",
       "variant": "fixed_term",
@@ -1998,21 +1981,6 @@
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect an exact rest-day 50% pytest node; check rest eligibility and compensatory rest separately."
-    },
-    {
-      "id": "sunday_holiday_statutory_quota",
-      "institute": "sunday_holiday",
-      "variant": "statutory_quota",
-      "source": {
-        "document_id": "l-266-2005-art1-c224",
-        "section": "Art. 1 c. 224"
-      },
-      "discriminant": "statutory_quota",
-      "rule": "ccnl/funzioni-locali-aran:sunday_holiday",
-      "calculation": "sunday_holiday",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "No extra daily quota under L. 260/1949 art. 5 c. 3. Contractual entitlements for holiday work or compensatory rest are separate."
     },
     {
       "id": "termination_notice_death",

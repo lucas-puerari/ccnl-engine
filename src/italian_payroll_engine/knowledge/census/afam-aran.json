@@ -1010,21 +1010,6 @@
       "remediation": "Art. 11(9), p. 11: \"spetta l'intera retribuzione\"; caller-stated certified therapy days are paid in full outside both counts."
     },
     {
-      "id": "sunday_holiday_statutory_quota",
-      "institute": "sunday_holiday",
-      "variant": "statutory_quota",
-      "source": {
-        "document_id": "l-266-2005-art1-c224",
-        "section": "Art. 1 c. 224"
-      },
-      "discriminant": "statutory_quota",
-      "rule": "ccnl/afam-aran:sunday_holiday",
-      "calculation": "sunday_holiday",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "No extra daily quota under L. 260/1949 art. 5 c. 3. Contractual entitlements for holiday work or compensatory rest are separate."
-    },
-    {
       "id": "suspension_indemnity_criminal_pending",
       "institute": "suspension_indemnity",
       "variant": "criminal_pending",
