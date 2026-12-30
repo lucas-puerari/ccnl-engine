@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -12,12 +11,8 @@ from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.fund.health.event.rules import UNNAMED_FUND
 from italian_payroll_engine.fund.health.models import ContractualFund, FundAmount
-from italian_payroll_engine.fund.health.services import (
-    _monthly,
-    _monthly_share_posted,
-    contractual_funds,
-)
-from italian_payroll_engine.inputs import NoPensionFund, PeriodState
+from italian_payroll_engine.fund.health.services import contractual_funds
+from italian_payroll_engine.inputs import NoPensionFund
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.pay_item.models import (
     EmployeeWithholdingItem,
@@ -156,28 +151,6 @@ def _context(
         else (),
     )
     return build_context(request, repo, bundled_policies())
-
-
-def test_monthly_share_of_a_closed_regular_run() -> None:
-    """The €2 fixed share disappears, not an annual €12 / 12 or the €16 element."""
-    regular = _context()
-    adjustment = _context(run=PayrollRun.adjustment(2026, 6))
-    opening = PeriodState.zero()
-    closed = replace(
-        opening, accrual=opening.accrual.after(PayrollRun.regular(2026, 6).identifier)
-    )
-    later = replace(
-        adjustment, request=replace(adjustment.request, opening_state=closed)
-    )
-    assert not _monthly_share_posted(regular)
-    assert not _monthly_share_posted(adjustment)
-    assert _monthly_share_posted(later)
-    assert _monthly(adjustment, BASE, BASE.employee) == Decimal(2)
-    assert _monthly(later, BASE, BASE.employee) == Decimal(0)
-    assert _monthly(later, BASE, BASE.alternative) == Decimal(16)
-    assert _monthly(later, BASE, None) == Decimal(0)
-    mixed = FundAmount(monthly=_series("2"), annual=_series("12"))
-    assert _monthly(later, BASE, mixed) == Decimal(1)
 
 
 def _check_records(

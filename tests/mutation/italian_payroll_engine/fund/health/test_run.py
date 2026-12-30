@@ -21,6 +21,7 @@ from italian_payroll_engine import (
 )
 from italian_payroll_engine.compensation.renewal_minimum.services import assess_run
 from italian_payroll_engine.fund.health.services import contractual_funds
+from italian_payroll_engine.pay_item.models import FixedAllowanceEarning
 from italian_payroll_engine.period.context.outcome import services as outcome
 from tests.knowledge.italian_payroll_engine.builders_configuration import (
     commercio_l4,
@@ -93,3 +94,37 @@ def test_fondo_est_shares_are_not_repeated_in_an_adjustment() -> None:
         opened, run=PayrollRun.thirteenth(2026, 1), payment_date=date(2026, 1, 29)
     )
     assert _est(engine.calculate_period(extra)) == {}
+
+
+def test_fondo_est_alternative_is_paid_once() -> None:
+    """An employer paying EBT but not Fondo Est owes €16 in the regular run."""
+    engine = PayrollEngine.bundled()
+    january = period(commercio_l4(), 1)
+    january = replace(
+        january,
+        employer=replace(january.employer, contractual_funds=frozenset({"ebt"})),
+    )
+    regular = engine.calculate_period(january)
+    adjusted = engine.calculate_period(
+        replace(
+            january,
+            opening_state=regular.closing_state,
+            run=PayrollRun.adjustment(2026, 1),
+        )
+    )
+
+    def elements(result: PeriodResult) -> list[Decimal]:
+        """Collect the items that replace Fondo Est contributions.
+
+        Returns:
+            The amounts of the alternative element on the payslip.
+        """
+        return [
+            i.amount
+            for i in result.pay_items
+            if isinstance(i, FixedAllowanceEarning)
+            and i.allowance_code == "fondo_est_element"
+        ]
+
+    assert elements(regular) == [Decimal(16)]
+    assert elements(adjusted) == []
