@@ -2565,7 +2565,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/termination/test_wood_stone_exit_clauses_text.py::test_stone_office_notice_has_no_wood_waiver[lapidei]",
+        "tests/knowledge/italian_payroll_engine/termination/test_wood_stone_exit_clauses_text.py::test_stone_office_notice_has_no_wood_waiver[lapidei-1861.94]",
         "tests/knowledge/italian_payroll_engine/termination/test_wood_stone_notice_text.py::test_stone_seventh_level_notice_is_working_days",
         "tests/knowledge/italian_payroll_engine/termination/test_wood_stone_notice_text.py::test_stone_notice_skips_easter_monday"
       ],
