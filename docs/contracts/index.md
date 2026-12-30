@@ -1,5 +1,5 @@
 <!-- auto-generated -- run: uv run python scripts/documentation/coverage_matrix/generate.py -->
-<!-- generated: 2026-12-29 -->
+<!-- generated: 2026-12-30 -->
 
 # Elenco dei contratti
 
