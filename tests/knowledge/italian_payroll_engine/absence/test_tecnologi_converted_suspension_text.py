@@ -5,6 +5,8 @@ The university states the two sanction days in the sanction month. At the
 EUR 2,878.15 - EUR 191.88 = EUR 2,686.27 remains.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -23,7 +25,10 @@ pytestmark = pytest.mark.census("universita-tecnologi-aran")
 
 
 def test_two_converted_days_withheld_in_sanction_month() -> None:
-    """The university reports the sanction as an unpaid absence."""
+    """Two sanction days leave 2,878.15 - 191.88 = 2,686.27 common pay.
+
+    The reduction is 2,686.27 x .80 x .025 = 53.73; paid gross is 2,632.54.
+    """
     result = commercio_run(
         AbsenceEvent(
             date(2026, 3, 2),
@@ -43,4 +48,4 @@ def test_two_converted_days_withheld_in_sanction_month() -> None:
         ),
     )
     assert result.unpaid_absence_deduction == Decimal("191.88")
-    assert result.period_gross - result.unpaid_absence_deduction == Decimal("2686.27")
+    assert result.period_gross - result.unpaid_absence_deduction == Decimal("2632.54")

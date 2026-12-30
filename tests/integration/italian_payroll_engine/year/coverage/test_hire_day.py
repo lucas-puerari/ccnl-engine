@@ -3,10 +3,13 @@
 Università ARAN, Tecnologi: the table starts on 25 February 2026.  A
 Tecnologo hired on 24 February has no table on any day of his February;
 hired on the 25th or later he is paid his days under it, in a single run
-(550.00 for the 25th) and in both year plans alike.
+(550.00 less 550.00 x .80 x .025 = 539.00 for the 25th) and in both plans.
 """
 
+from __future__ import annotations
+
 from datetime import date
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -18,10 +21,12 @@ from italian_payroll_engine import (
     TaxYearPlan,
 )
 from italian_payroll_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
-from italian_payroll_engine.year.results import PaymentsResult
 from tests.knowledge.italian_payroll_engine.period.builders import EMPLOYER
 from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 from tests.knowledge.italian_payroll_engine.support import regular_period
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.year.results import PaymentsResult
 
 _CCNL = "universita-tecnologi-aran"
 _ENGINE = PayrollEngine.bundled()
@@ -62,7 +67,7 @@ def test_a_hire_before_the_table_keeps_february_uncovered() -> None:
         assert _run_id(year.period_results[0]) == "2026-03-regular"
 
 
-@pytest.mark.parametrize(("day", "gross"), [(25, "550.00"), (26, None)])
+@pytest.mark.parametrize(("day", "gross"), [(25, "539.00"), (26, None)])
 def test_a_hire_under_the_table_pays_february_on_every_path(
     day: int, gross: str | None
 ) -> None:

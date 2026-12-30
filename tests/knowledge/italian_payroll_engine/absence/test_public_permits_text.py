@@ -31,7 +31,10 @@ from italian_payroll_engine.events import (
     LeaveHours,
 )
 from italian_payroll_engine.inputs import WorkerCategory
-from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    commercio_run,
+    gross_before_public_tfr,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.results import PeriodResult
@@ -128,7 +131,7 @@ def test_a_marriage_of_fifteen_days_is_paid_whole(ccnl: str) -> None:
     """From 7 to 21 March: the pay and every contribution of a month worked."""
     worked, result = _run(ccnl), _run(ccnl, _marriage(15))
 
-    assert worked.period_gross == Decimal(_POSTS[ccnl][2])
+    assert gross_before_public_tfr(worked) == Decimal(_POSTS[ccnl][2])
     _assert_as_worked(result, worked)
 
 
@@ -167,7 +170,7 @@ def test_a_nurse_keeps_the_twelve_month_allowances() -> None:
     roles = frozenset({"infermiere"})
     worked = _run("sanita-aran", roles=roles)
 
-    assert worked.period_gross == Decimal("2298.21")
+    assert gross_before_public_tfr(worked) == Decimal("2298.21")
     _assert_as_worked(_run("sanita-aran", _marriage(15), roles=roles), worked)
 
 

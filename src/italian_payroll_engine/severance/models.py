@@ -77,6 +77,8 @@ class TfrRules(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     accrual_divisor: Decimal = Field(gt=Decimal(0))
+    public_rate: Decimal | None = Field(default=None, gt=0, le=1)
+    public_rate_provenance: RuleProvenance | None = None
     additional_ivs: TfrIvsDeduction | None = None
     compensation: TfrCompensation | None = None
     provenance: RuleProvenance | None = None

@@ -66,6 +66,13 @@ class EndOfServiceRates(BaseModel):
     provenance: RuleProvenance | None = None
 
 
+class PublicNaspiRate(BaseModel):
+    """Employer-only ordinary NASpI for fixed terms of public administrations."""
+
+    employer_rate: NonNegativeRate
+    provenance: RuleProvenance
+
+
 class PublicCreditRate(BaseModel):
     """Contribution of a public employee to the Gestione unitaria del credito.
 
@@ -199,6 +206,7 @@ class InpsRates(BaseModel):
     public_funds: dict[PublicPensionFund, PublicFundRates] = {}
     end_of_service: EndOfServiceRates | None = None
     public_credit: PublicCreditRate | None = None
+    public_naspi: PublicNaspiRate | None = None
     public_life_insurance: PublicLifeInsuranceRates | None = None
     public_enam: PublicEnamRate | None = None
     ceiling_provenance: RuleProvenance | None = None
@@ -224,17 +232,24 @@ class InpsRates(BaseModel):
         """The record of the massimale: its own, else that of the rates."""
         return self.ceiling_provenance or self.provenance
 
-    def for_public_fund(self, fund: PublicPensionFund | None) -> InpsRates:
+    def for_public_fund(
+        self, fund: PublicPensionFund | None, *, public_law_employment: bool = False
+    ) -> InpsRates:
         """Return the rates of a fund of the Gestione Dipendenti Pubblici.
 
         Returns:
             These rates with the pension rates of ``fund`` when the year
             gives them apart, else these rates (the tiers hold the CTPS).
         """
+        base = (
+            self.model_copy(update={"public_naspi": None})
+            if public_law_employment
+            else self
+        )
         rates = None if fund is None else self.public_funds.get(fund)
         if rates is None:
-            return self
-        return self.model_copy(
+            return base
+        return base.model_copy(
             update={
                 "employee_rate": rates.employee_rate,
                 "employee_ivs_rate": rates.employee_rate,

@@ -175,7 +175,7 @@ def test_the_end_of_service_is_on_the_tabellare_in_force() -> None:
     The worker pays it under the TFS (the premio di servizio); under the TFR the
     gross is cut by the same amount (DPCM 20 December 1999 art. 1 c. 3).
     """
-    hired = date(2015, 1, 1)
+    hired = date(2000, 1, 1)  # A permanent hire eligible for TFS.
     premio, tfr = (
         _nurse(hired, public_end_of_service=regime)
         for regime in (PublicEndOfService.TFS, PublicEndOfService.TFR_INPS)

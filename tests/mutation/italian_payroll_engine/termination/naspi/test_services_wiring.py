@@ -59,6 +59,8 @@ def _run(
     year: int = 2026,
     month: int = 3,
     case: NaspiCase | CollectiveDismissal | None = None,
+    ccnl_id: str = "metalmeccanico-federmeccanica",
+    level: str = "C3",
 ) -> PeriodResult:
     period = EmploymentPeriod(hired, ended, cause, just, case) if ended else None
     return PayrollEngine.bundled().calculate_period(
@@ -66,8 +68,8 @@ def _run(
             run=PayrollRun(run_kind=kind, month=month, year=year),
             payment_date=date(year, month, 27),
             employment=Employment(
-                ccnl_id="metalmeccanico-federmeccanica",
-                level_code="C3",
+                ccnl_id=ccnl_id,
+                level_code=level,
                 category=WorkerCategory.IMPIEGATO,
                 contract_type=FixedTerm() if fixed_term else Permanent(),
                 employment_period=period or EmploymentPeriod(hired),
@@ -308,3 +310,50 @@ def test_a_collective_dismissal(
     assert result.capability_report.rule_sources[_CAPABILITY] == (
         "verified" if agreement and not cigs else "derived"
     )
+
+
+@pytest.mark.parametrize(
+    ("fixed", "ending", "amount"),
+    [(True, False, "27.18"), (True, True, "33.98"), (False, True, "0")],
+)
+def test_school_pays_ordinary_naspi_only_on_fixed_terms(
+    fixed: bool, ending: bool, amount: str
+) -> None:
+    """School expiry and permanent dismissal both owe no ticket."""
+    result = _run(
+        ccnl_id="istruzione-ricerca-aran",
+        level="ASSISTENTE",
+        hired=date(2025, 9, 1),
+        ended=date(2026, 3, 31) if ending else None,
+        cause=None if fixed else _D,
+        just=None,
+        fixed_term=fixed,
+    )
+    assert _contribution(result) == []
+    assert _decision_reasons(result) == (["not_due"] if ending else [])
+    assert not _limited(result)
+    breakdown = result.contribution_breakdown
+    assert breakdown is not None
+    assert sum(
+        c.amount for c in breakdown.components if c.name == "non_ivs_employer"
+    ) == Decimal(amount)
+    assert all(c.name != "non_ivs_employee" for c in breakdown.components)
+
+
+def test_a_public_administration_owes_no_contribution_on_a_dismissal() -> None:
+    """The permanent staff of the administrations has no NASpI: a final nil."""
+    result = _run(ccnl_id="funzioni-locali-aran", level="OPERATORI")
+    (decision,) = (d for d in result.decisions if d.capability == _CAPABILITY)
+    assert (decision.reason_code, decision.amount) == ("not_due", Decimal(0))
+    assert decision.inputs == {"employment": "public_administration"}
+    assert decision.status is CalculationStatus.FINAL
+    assert _contribution(result) == []
+    assert not _limited(result)
+
+
+def test_an_unstated_cause_names_the_fact_to_give() -> None:
+    """Without the cause the run says which input decides the contribution."""
+    result = _run(cause=None, just=None)
+    (issue,) = (i for i in result.issues if i.code == "naspi_dismissal_cause_unknown")
+    assert (issue.capability, issue.fact) == (_CAPABILITY, "ended_by")
+    assert "EmploymentPeriod.ended_by" in issue.message

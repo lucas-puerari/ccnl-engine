@@ -7,8 +7,11 @@ for a school collaborator; DSGA fixed 3031.90 / 12 in 2026;
 Art. 82 c. 3 and Art. 56 c. 2 put them in TFR, not TFS.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -30,12 +33,14 @@ from italian_payroll_engine.inputs import (
     TerminationCause,
     WorkerCategory,
 )
-from italian_payroll_engine.period.results import PeriodResult
 from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     decision,
     terminate,
 )
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("istruzione-ricerca-aran")
 _ID = "istruzione-ricerca-aran"
@@ -79,6 +84,19 @@ def _amount(result: PeriodResult, prefix: str) -> Decimal:
     return item.amount
 
 
+def _assert_inps_quota(result: PeriodResult, expected: str, extra: str) -> None:
+    """Check the notional TFR quota and the separate contribution."""
+    (decision,) = (d for d in result.decisions if d.capability == "tfr")
+    assert decision.inputs["quota"] == Decimal(expected)
+    assert decision.inputs["account"] == "inps_notional"
+    (component,) = (
+        c
+        for c in result.contribution_breakdown.components
+        if c.name == "tfr_only_employer"
+    )
+    assert component.amount == Decimal(extra)
+
+
 @pytest.mark.parametrize(
     ("hire", "expected"),
     [
@@ -116,10 +134,10 @@ def test_2027_salary_changes_notice_base_not_the_term() -> None:
 
 
 def test_ata_cia_is_paid_and_enters_tfr_once() -> None:
-    """Art. 82 c. 3 p. 73: 88.80 on 12 months; 88.80 / 13.5 = 6.58."""
+    """Art. 82 c. 3 p. 73: 88.80 on 12 months; 88.80 x 6.91% = 6.14."""
     result = _period(2026, "COLLABORATORE_SCOLASTICO")
     assert _amount(result, "allowance_CIA_") == Decimal("88.80")
-    assert _amount(result, "tfr_") == Decimal("118.77")  # (1514.59 + 88.80)/13.5
+    _assert_inps_quota(result, "110.79", "6.14")
 
 
 def test_dsga_fixed_replaces_cia() -> None:
@@ -129,7 +147,7 @@ def test_dsga_fixed_replaces_cia() -> None:
         Decimal("0.01")
     ) == Decimal("3031.90")
     assert not [i for i in result.pay_items if i.item_id.startswith("allowance_CIA_")]
-    assert _amount(result, "tfr_") == Decimal("182.53")  # (2211.44 + 3031.90/12)/13.5
+    _assert_inps_quota(result, "170.27", "17.46")
 
 
 def test_2027_increase_is_only_from_its_effective_date() -> None:
@@ -139,7 +157,7 @@ def test_2027_increase_is_only_from_its_effective_date() -> None:
     assert _amount(later, "allowance_CIA_") - _amount(
         earlier, "allowance_CIA_"
     ) == Decimal("5.80")
-    assert _amount(later, "tfr_") == Decimal("121.12")  # (1540.49 + 94.60)/13.5
+    _assert_inps_quota(later, "112.98", "6.54")
     assert _amount(later, "base_salary_") - _amount(earlier, "base_salary_") == Decimal(
         "25.90"
     )
@@ -149,4 +167,4 @@ def test_teacher_rpd_is_in_tfr_once() -> None:
     """Art. 83 c. 2 p. 74: 205.10 on twelve months in 2026."""
     result = _period(2026, "DOCENTE_SECONDARIA")
     assert _amount(result, "allowance_RPD_0_") == Decimal("205.10")
-    assert _amount(result, "tfr_") == Decimal("171.16")  # (25267.04/12 + 205.10)/13.5
+    _assert_inps_quota(result, "159.67", "14.17")

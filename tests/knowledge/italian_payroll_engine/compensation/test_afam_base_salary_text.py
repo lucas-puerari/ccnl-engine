@@ -8,8 +8,11 @@ models to Assistenti and laboratory technicians to Funzionari. Article
 institution; the example EUR 75 is a caller-provided local agreement fact.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -22,9 +25,14 @@ from italian_payroll_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from italian_payroll_engine.period.results import PeriodResult
-from tests.knowledge.italian_payroll_engine.employment.builders import amounts
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    gross_before_public_tfr,
+)
 from tests.knowledge.italian_payroll_engine.support import regular_period
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("afam-aran")
 
@@ -169,4 +177,6 @@ def test_institutional_accessory_compensation_is_a_caller_fact() -> None:
     element = IndividualElement("afam_local_accessory", Decimal(75), extra_months=False)
     ordinary = _pay(2026, "ASSISTENTE")
     local = _pay(2026, "ASSISTENTE", elements=(element,))
-    assert local.period_gross - ordinary.period_gross == Decimal(75)
+    assert gross_before_public_tfr(local) - gross_before_public_tfr(
+        ordinary
+    ) == Decimal(75)

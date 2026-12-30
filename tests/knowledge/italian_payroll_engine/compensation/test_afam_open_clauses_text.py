@@ -6,8 +6,11 @@ Art. 16 2005 p. 16 fixes notice at two, three, four months.
 Art. 37 2005 p. 28 allows pay for authorized excess hours or rest instead.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -20,14 +23,17 @@ from italian_payroll_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from italian_payroll_engine.period.results import PeriodResult
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     amounts,
     commercio_run,
+    gross_before_public_tfr,
 )
 from tests.knowledge.italian_payroll_engine.support import regular_period
 from tests.knowledge.italian_payroll_engine.termination.builders import length
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("afam-aran")
 
@@ -121,5 +127,5 @@ def test_authorized_overtime_or_rest_is_a_caller_fact() -> None:
             ),
         )
     )
-    assert paid.period_gross - rest.period_gross == Decimal(60)
+    assert gross_before_public_tfr(paid) - gross_before_public_tfr(rest) == Decimal(60)
     assert amounts(rest, "authorized_excess_hours") == []

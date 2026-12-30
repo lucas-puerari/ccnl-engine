@@ -8,7 +8,7 @@
     "effective_until": "2026-12-31",
     "published_at": "2026-09-07",
     "source": "D.P.R. 917/1986 (TUIR) artt. 11 and 13; D.L. 3/2020 art. 1; L. 207/2024 art. 1 c. 6; L. 199/2025 art. 1; c.c. art. 2120",
-    "source_hash": "ff5011ebbccc84947d98a4886309bfc5667b7ab48274e00ae3e7885a6ef1e5d1",
+    "source_hash": "dbc72e78a55bc982675889b16ca18edc1bf9f4e268b39d9095008a02e65e2eb4",
     "source_type": "official_primary"
   },
   "irpef_brackets": [
@@ -54,6 +54,22 @@
         "verified_at": "2026-10-12T13:18:42Z",
         "verification_status": "verified"
       }
+    },
+    "public_rate": "0.0691",
+    "public_rate_provenance": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "ccnq-tfr-1999",
+          "title": "CCNQ 29 luglio 1999",
+          "kind": "gazzetta",
+          "url": "https://www.gazzettaufficiale.it/eli/gu/1999/08/27/201/sg/pdf"
+        },
+        "page": "38",
+        "section": "Art. 4(3)",
+        "quote": "pari al 6,91% della retribuzione base di riferimento."
+      },
+      "note": "INPS message 2440 of 1 July 2019 uses the same rate on the full TFR-only base in ImponibileTFRUlterioriElem and ContributoTFRUlterioriElem."
     }
   },
   "trattamento_integrativo": {

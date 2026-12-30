@@ -5,6 +5,8 @@ legible in the supplied extraction. The amounts listed in the census are
 unverified; awards and retained balances are employer-reported facts.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
@@ -15,6 +17,7 @@ from italian_payroll_engine.events import BonusEvent
 from italian_payroll_engine.inputs import IndividualElement, WorkerCategory
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     commercio_run,
+    gross_before_public_tfr,
     march_run,
 )
 
@@ -24,9 +27,14 @@ _CATEGORY = WorkerCategory.IMPIEGATO
 
 
 def _difference(level: str, element: IndividualElement) -> Decimal:
+    """Compare a worker with and without the awarded element.
+
+    Returns:
+        The unreduced amount of the award or retained pay.
+    """
     plain = march_run(_ID, level, _CATEGORY)
     awarded = march_run(_ID, level, _CATEGORY, elements=(element,))
-    return awarded.period_gross - plain.period_gross
+    return gross_before_public_tfr(awarded) - gross_before_public_tfr(plain)
 
 
 def _assert_selected_award(level: str, annual: int, awards: int, monthly: str) -> None:
@@ -45,7 +53,9 @@ def _assert_selected_award(level: str, annual: int, awards: int, monthly: str) -
         category=_CATEGORY,
         individual_elements=(element,),
     )
-    assert paid.period_gross - base.period_gross == Decimal(monthly)
+    assert gross_before_public_tfr(paid) - gross_before_public_tfr(base) == Decimal(
+        monthly
+    )
 
 
 def test_selected_funzionari_awards_are_paid_in_thirteen_instalments() -> None:

@@ -59,7 +59,8 @@
       "inps.public_funds.cps.end_of_service": "assumed",
       "inps.public_funds.cpug": "assumed",
       "inps.public_funds.cpug.end_of_service": "assumed",
-      "inps.public_life_insurance": "assumed"
+      "inps.public_life_insurance": "assumed",
+      "inps.public_naspi": "assumed"
     },
     "contribution/2027/spettacolo.json": {
       "apprentice": "assumed",
