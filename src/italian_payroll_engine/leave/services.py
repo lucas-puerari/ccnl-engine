@@ -183,11 +183,20 @@ def _taken(
     Returns:
         The account after it, and the difference of days matured at other hours.
     """
+    bank = None if terms.rules is None else terms.rules.banked_overtime
+    rolling = None if bank is None or bank.payout_after_months is None else bank.bucket
     after = [(account, Decimal(1))]
     for event in ctx.request.events:
         if isinstance(event, LeaveTakenEvent) and terms.counts(event.bucket):
-            year = leave_year(terms.rules, event.event_date)
-            account = account.taken(event.bucket, year, event.quantity)
+            day = event.event_date
+            if event.bucket is rolling:
+                account = account.taken(
+                    event.bucket, day.year, event.quantity, accrual_month=day.month
+                )
+            else:
+                account = account.taken(
+                    event.bucket, leave_year(terms.rules, day), event.quantity
+                )
             after.append((account, day_ratio(ctx.request, event.event_date)))
     clause = terms.period_hours
     if clause is None:
