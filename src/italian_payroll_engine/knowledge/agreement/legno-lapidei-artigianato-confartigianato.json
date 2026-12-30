@@ -145,7 +145,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP: three groups for each sector, with tracks of their own for operai and impiegati (art. 55 of the signed 2014 CCNL pp. 55–56; art. 56 of the 2018 renewal pp. 4–7, NOT a base 2022 CCNL rule). Both sectors' administrative impiegati have three-year tracks under 2018 art. 56(6); other impiegati cannot be assigned a three-year term solely on their category. Wood F and stone 7 are excluded from apprenticeship under 2018 art. 56(2), so the caller must not assign either level to an apprentice. Under 2018 art. 56(5), document at hiring prior apprenticeship in the same duties with a gap of at most 12 months; caller includes that service in Apprentice.months_elapsed, starting at the interrupted semester. Art. 56(6): a relevant post-compulsory title or vocational certificate cuts six months from the agreed end; in a small/medium industrial firm the maximum is three years including pay. These are end dates, NOT six months of extra credited service: keep actual elapsed months in Apprentice.months_elapsed and switch to Permanent at the earlier agreed completion; do not extend the last percentage beyond completion. Caller selects legno_pmi or lapidei_pmi for the applicable PMI table. At wood E in March 2026, the final group-3 semester pays EUR 1475.18 (95% of EUR 1552.82); after a qualified six-month early completion it pays EUR 1552.82, +EUR 77.64. A PMI group-2 wood D worker completing at 36 rather than 60 months similarly moves from 90% to 100% of the applicable PMI tabellare (EUR 163.97 difference on the artisan D EUR 1639.71 comparison base); use the PMI table for actual pay. The 2018 art. 56(8) net-pay ceiling is applied to contribution-net pay, including after training while reduced apprentice contributions continue; IRPEF is not included in this comparison. With the former apprentice contract still stated, wood D at EUR 1639.71 becomes EUR 1579.87 after the ceiling, EUR 59.84 less."
+        "text": "APPRENTICESHIP: three groups for each sector, with tracks of their own for operai and impiegati (art. 55 of the signed 2014 CCNL pp. 55–56; art. 56 of the 2018 renewal pp. 4–7, NOT a base 2022 CCNL rule). Both sectors' administrative impiegati have three-year tracks under 2018 art. 56(6); other impiegati cannot be assigned a three-year term solely on their category. Wood F and stone 7 are excluded from apprenticeship under 2018 art. 56(2), so the caller must not assign either level to an apprentice. Under 2018 art. 56(5), document at hiring prior apprenticeship in the same duties with a gap of at most 12 months; caller includes that service in Apprentice.months_elapsed, starting at the interrupted semester. Art. 56(6): a relevant post-compulsory title or vocational certificate cuts six months from the agreed end; in a small/medium industrial firm the maximum is three years including pay. These are end dates, NOT six months of extra credited service: keep actual elapsed months in Apprentice.months_elapsed and switch to Permanent at the earlier agreed completion; do not extend the last percentage beyond completion. Caller selects legno_pmi or lapidei_pmi for the applicable PMI table; those sub-sectors have tracks of their own (names ending in _pmi) whose training ends at 36 months. At wood E in March 2026, the final group-3 semester pays EUR 1475.18 (95% of EUR 1552.82); after a qualified six-month early completion it pays EUR 1552.82, +EUR 77.64. A PMI group-2 wood D worker passes from 88% to the whole PMI tabellare at month 36 (EUR 1452.62 to EUR 1650.71 in January 2026, held at EUR 1591.47 gross by the net ceiling during the twelve months of reduced contributions). The 2018 art. 56(8) net-pay ceiling is applied to contribution-net pay, including after training while reduced apprentice contributions continue; IRPEF is not included in this comparison. With the former apprentice contract still stated, wood D at EUR 1639.71 becomes EUR 1579.87 after the ceiling, EUR 59.84 less."
       },
       {
         "kind": "info",
@@ -154,11 +154,11 @@
       },
       {
         "kind": "info",
-        "text": "LAPIDEI APPRENTICES: nuovo art. 56 of the accordo of 13 March 2018 (CNEL, PDF p. 4-7): groups 1st (levels 1-3) and 2nd (4-5) of 5 years, 3rd (level 6) of 2 years 6 months, administrative impiegati 3 years; the semester percentages equal the Legno ones (tracks gruppo_*_lapidei on the lapidei ladder). Apply to contracts signed from 13 March 2018. These are maximum terms: art. 56(6) reduces the term by six months for a relevant post-compulsory title or vocational certificate and caps a PMI term at three years including pay. The caller states actual credited prior training, agreed completion and documented qualifying extensions as in coverage.notes.9; neither 30 nor 60 elapsed months automatically changes an apprentice into a qualified worker."
+        "text": "LAPIDEI APPRENTICES: nuovo art. 56 of the accordo of 13 March 2018 (CNEL, PDF p. 4-7): groups 1st (levels 1-3) and 2nd (4-5) of 5 years, 3rd (level 6) of 2 years 6 months, administrative impiegati 3 years; the semester percentages equal the Legno ones (tracks gruppo_*_lapidei on the lapidei ladder). Apply to contracts signed from 13 March 2018. These are maximum terms: art. 56(6) reduces the term by six months for a relevant post-compulsory title or vocational certificate and caps a PMI term at three years including pay. The caller states actual credited prior training, an agreed earlier completion and the suspensions as in coverage.notes.9; the qualified pay starts at the end of the training months of the track, moved by the qualifying suspensions."
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP: Art. 55 sections 6 and 8 of the signed 2014 CCNL (PDF pp. 55–56) distinguish operai and impiegati in the wood sector. Impiegati use three-year tracks: group 1 pays 70%, 73%, 80% by year; group 2 pays 70%, 75%, 88% by year; group 3 pays 70%, 75%, 80%, 90%, 95%, 95% by semester. For overlapping destination levels set Apprentice.track to gruppo_1_legno_impiegati, gruppo_2_legno_impiegati or gruppo_3_legno_impiegati for clerical apprentices; use the existing gruppo_*_legno tracks for operai. At the agreed end of the apprenticeship, including any documented extension, the caller changes employment to Permanent if neither party withdraws; the 2018 art. 56 continuation rule on p. 9 does not require a separate qualification act, and 30 or 60 elapsed months alone do not prove the agreed end was reached. DECLARED READING for a valid extension: keep the last printed band (wood E at 95% of EUR 1,552.82 = EUR 1,475.18), rather than treating expiry of the printed bands as automatic qualification (EUR 1,552.82; difference EUR 77.64). Document qualifying suspension of at least 60 calendar days (individual cumulative events longer than 15 days), pre-expiry notice and any crisis agreement; suspended time still advances pay progression. The six-month reduction for relevant post-compulsory qualifications and the PMI three-year maximum (including pay) change the caller's completion date, not the elapsed-month input. See coverage.notes.9."
+        "text": "APPRENTICESHIP: Art. 55 sections 6 and 8 of the signed 2014 CCNL (PDF pp. 55–56) distinguish operai and impiegati in the wood sector. Impiegati use three-year tracks: group 1 pays 70%, 73%, 80% by year; group 2 pays 70%, 75%, 88% by year; group 3 pays 70%, 75%, 80%, 90%, 95%, 95% by semester. For overlapping destination levels set Apprentice.track to gruppo_1_legno_impiegati, gruppo_2_legno_impiegati or gruppo_3_legno_impiegati for clerical apprentices; use the existing gruppo_*_legno tracks for operai. At the agreed end of the apprenticeship, including any documented extension, the caller changes employment to Permanent if neither party withdraws; the 2018 art. 56 continuation rule on p. 9 does not require a separate qualification act, and 30 or 60 elapsed months alone do not prove the agreed end was reached. DECLARED READING for a valid extension: keep the last printed band (wood E at 95% of EUR 1,552.82 = EUR 1,475.18), rather than treating expiry of the printed bands as automatic qualification (EUR 1,552.82; difference EUR 77.64). Document qualifying suspension of at least 60 calendar days (individual cumulative events longer than 15 days), pre-expiry notice and any crisis agreement; suspended time still advances pay progression. The six-month reduction for relevant post-compulsory qualifications changes the caller's completion date, not the elapsed-month input; the PMI three-year maximum (including pay) is in the _pmi tracks. See coverage.notes.9."
       },
       {
         "kind": "info",
@@ -269,7 +269,7 @@
             "section": "New reinsertion article, sickness preservation",
             "quote": "E’ previsto per il lavoratore assunto con tale contratto un periodo di conservazione del posto di lavoro pari\na giorni 70, da computarsi per sommatoria nel caso di più periodi di malattia. Nell'ambito di detto periodo\nl'azienda erogherà un trattamento economico eguale a quello spettante per i dipendenti di eguale qualifica\n(operai e impiegati)."
           },
-          "transformation": "DECLARED READING: the 70 calendar-day job guarantee is summed across illnesses without a specified lookback. AbsenceBand cannot distinguish caller-attested reinsertion from regular permanent employment; ordinary wood and stone comporto is 365 days. The caller must enforce 70 days and equal-category sick pay manually. At wood D January 2026 EUR 1,639.71 monthly, paying one full additional month of sick salary in error is EUR 1,639.71 before INPS offsets; no unsupported 2022 wage is inferred.",
+          "transformation": "DECLARED READING: the 70 calendar-day job guarantee is summed across illnesses without a specified lookback. The engine applies the limit when the contract states the reinsertion clause; the ordinary wood and stone comporto is 365 days. At wood D January 2026 EUR 1,639.71 monthly, paying one full additional month of sick salary in error is EUR 1,639.71 before INPS offsets; no unsupported 2022 wage is inferred.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -1793,7 +1793,7 @@
           }
         ],
         "findings": [
-          "Art. 37 PDF p. 36 says unused hours are paid by 31 January or managed under art. 34. Default is payment; caller must move hours for the worker-elected bank. EUR 153.80 is the difference at wood D with three steps.",
+          "Art. 37 PDF p. 36 says unused hours are paid by 31 January or managed under art. 34. Default is payment; caller must move hours for the worker-elected bank. EUR 153.80 is the difference at wood D with three steps, two matured before 2025 (EUR 9.296) and one after (EUR 14.296).",
           "DECLARED READING: the run allows January use of the 16h ROL before settling, whereas the signed clauses only permit use within the accrual year and pay unused by 31 January. Common art. 36 expressly permits January use of the separate 32h abolished-holiday hours. Strict alternative on 16h unused wood D with three steps: pay EUR 153.80 instead of use; January salary for payout rather than salary at accrual is separately unprinted."
         ],
         "outcome": "confirmed"
@@ -2438,24 +2438,6 @@
           "parameters.una_tantum.1.provenance.transformation",
           "work_rules.insured_absence.injury.provenance.transformation"
         ]
-      },
-      {
-        "id": "2026-12-28-gpt-6-sol-wood-stone-final-reading",
-        "date": "2026-12-28",
-        "reviewer": "gpt-6-sol",
-        "reviewer_kind": "ai",
-        "independence": "same_process",
-        "scope": "2026-12-28T19:34:22+01:00: compared the complete changed coverage notes, wood promotion provenance and notice bands and provenance to the supplied signed texts.",
-        "checked": [
-          "coverage.notes",
-          "parameters.seniority_increments.on_promotion",
-          "work_rules.notice"
-        ],
-        "outcome": "corrected",
-        "findings": [
-          "Stone art. 99 in 2024 omits the former receiving-party early release; wood art. 86 retains it. At exactly ten years wood D impiegato has 1.5 months, not two. AS quadro over ten years takes the worker-favourable 2.5 month art. 86 reading; A impiegato with under five years takes the longer two months printed in art. 91. Art. 81 death is wood only; stone death notice is an external-law assumption. Stone bank art. 34 bis references flexibility art. 30 bis but describes overtime: worker-favourable art. 29 bis rates apply. Wood promotion alone preserves step money."
-        ],
-        "sources": []
       },
       {
         "id": "2026-12-28-gpt-6-sol-stone-premium-final",
@@ -3805,6 +3787,48 @@
         ]
       },
       {
+        "id": "2026-12-29-gpt-6-sol-wood-stone-notes-reading",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Reading of 2026-12-29T23:16:00+01:00 to 23:16:52 of the 26 coverage notes of that day, the wood seniority on promotion and the 22 notice bands against the signed texts of 2014, 2018, 2022 and 2024. It takes the place of the entry 2026-12-28-gpt-6-sol-wood-stone-final-reading of 28 December 2026, which named no text read.",
+        "checked": [
+          "coverage.notes",
+          "parameters.seniority_increments.on_promotion",
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+            "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
+            "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+            "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+          },
+          {
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+            "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+          }
+        ],
+        "findings": [
+          "Wood promotion keeps the amount of the steps already accrued (2014 art. 45, p. 43); stone reprices them (art. 45 bis, p. 44), as the data does.",
+          "The durations of the notice bands are those printed in 2014 art. 86 and 2024 arts. 91 and 99, except two that are declared worker-favourable readings of overlapping lists: AS over ten years and A up to five years.",
+          "The texts are silent on: tabellare as the whole base of cash handling, 60 weekly hours of discontinuous work, the daily share of travel pay, the last pay band of an extended apprenticeship, the choice between arts. 29 bis and 30 bis for the stone bank, and death as a cause of stone notice.",
+          "INPS sector and rates are in none of the five signed texts: this reading does not confirm notes on them."
+        ]
+      },
+      {
         "id": "2026-12-30-claude-opus-5-6-wood-stone-texts",
         "date": "2026-12-30",
         "reviewer": "claude-opus-5-6",
@@ -4608,7 +4632,7 @@
                 "section": "Art. 54, comma 21, rinnovo 5 marzo 2024",
                 "quote": "A decorrere dal 1° gennaio 2025 gli apprendisti anche con rapporto in corso, hanno diritto agli scatti di anzianità che vengono maturati ed erogati con le stesse modalità dei lavoratori qualificati. L’importo dello scatto di anzianità maturato durante il periodo di apprendistato è di 8 euro."
               },
-              "transformation": "DECLARED READING: ongoing apprentices retain service before 2025 toward a two-year step; a step maturing after 1 January 2025 pays EUR 8, not any previously excluded step. A 1 January 2024 hire completes the biennium in January 2026 but is first paid February under signed arts. 45/45 bis ('dal primo mese immediatamente successivo'), EUR 8 x eleven months = EUR 88 in 2026; starting the count only in 2025 would defer the first payment to February 2027.",
+              "transformation": "DECLARED READING: ongoing apprentices retain service before 2025 toward a two-year step; a step maturing after 1 January 2025 pays EUR 8, not any previously excluded step. A 1 January 2024 hire completes the biennium on 31 December 2025 and is paid from January 2026 under signed arts. 45/45 bis ('dal primo mese immediatamente successivo'), EUR 8 x twelve months = EUR 96 in 2026; starting the count only in 2025 would defer the first payment to January 2027.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
@@ -5015,7 +5039,7 @@
             "section": "Art. 44, una tantum",
             "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150.00 euro. L'importo di una tantum verrà riconosciuto al lavoratore anche in caso di dimissioni o licenziamento."
           },
-          "transformation": "The EUR 150 full-time payment is split into two EUR 75 installments in 2018 in both sectors. The apprentice receives 70%, EUR 52.50 per installment. The month losses for military service, parental leave (where named), part time and agreed work suspension are supplied by the caller. The amount is not TFR pay. DECLARED READING: the vacancy begins with the effective year of this renewal and ends the month before the first tranche; any worked fraction counts as a month (month_min_days=1), a worker-favourable interpretation worth EUR 2.88 for one credited month of one EUR 75 installment (EUR 75 / 26 months, rounded), NOT half the EUR 75 installment. A strict reading assigning zero to a fraction shorter than 15 days would pay EUR 2.88 less per installment in that month; the text does not specify a threshold. The agreement date 13 March 2018 appears in the signed 2018 clause review in this file. The employer advances the future installment on an exit, including a resignation or dismissal; EUR 75 at a full-time level, paid before its regular installment month. 2018 art. 44: \"Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza.\" An advance the firm already paid is for the caller to deduct: up to 150.00 at a full level; the run has no one-off prior-payment input.",
+          "transformation": "The EUR 150 full-time payment is split into two EUR 75 installments in 2018 in both sectors. The apprentice receives 70%, EUR 52.50 per installment. The month losses for military service, parental leave (where named), part time and agreed work suspension are supplied by the caller. The amount is not TFR pay. DECLARED READING: the vacancy begins with the effective year of this renewal and ends the month before the first tranche; any worked fraction counts as a month (month_min_days=1), a worker-favourable interpretation worth EUR 2.88 for one credited month of one EUR 75 installment (EUR 75 / 26 months, rounded), NOT half the EUR 75 installment. A strict reading assigning zero to a fraction shorter than 15 days would pay EUR 2.88 less per installment in that month; the text does not specify a threshold. The agreement date 13 March 2018 appears in the signed 2018 clause review in this file. The employer advances the future installment on an exit, including a resignation or dismissal; EUR 75 at a full-time level, paid before its regular installment month. 2018 art. 44: \"Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza.\" An advance the firm already paid is deducted when the employer states it in Employment.una_tantum_advance: up to 150.00 at a full level.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -5169,7 +5193,7 @@
             "section": "Art. 44, una tantum",
             "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150 euro. L'importo di una tantum verrà riconosciuto al lavoratore anche in caso di dimissioni o licenziamento."
           },
-          "transformation": "The EUR 150 full-time payment is split into two EUR 75 installments in 2022 in both sectors. The apprentice receives 70%, EUR 52.50 per installment. The month losses for military service, parental leave (where named), part time and agreed work suspension are supplied by the caller. The amount is not TFR pay. DECLARED READING: the vacancy begins with the effective year of this renewal and ends the month before the first tranche; any worked fraction counts as a month (month_min_days=1), a worker-favourable interpretation worth EUR 1.88 for one credited month of ONE EUR 75 installment over 40 months, against EUR 0 if a short fraction earns no credit; half an installment is EUR 37.50. The employer advances the future installment on an exit, including a resignation or dismissal; EUR 75 at a full-time level, paid before its regular installment month. 2022 art. 44: \"Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza.\" An advance the firm already paid is for the caller to deduct: up to 150.00 at a full level; the run has no one-off prior-payment input.",
+          "transformation": "The EUR 150 full-time payment is split into two EUR 75 installments in 2022 in both sectors. The apprentice receives 70%, EUR 52.50 per installment. The month losses for military service, parental leave (where named), part time and agreed work suspension are supplied by the caller. The amount is not TFR pay. DECLARED READING: the vacancy begins with the effective year of this renewal and ends the month before the first tranche; any worked fraction counts as a month (month_min_days=1), a worker-favourable interpretation worth EUR 1.88 for one credited month of ONE EUR 75 installment over 40 months, against EUR 0 if a short fraction earns no credit; half an installment is EUR 37.50. The employer advances the future installment on an exit, including a resignation or dismissal; EUR 75 at a full-time level, paid before its regular installment month. 2022 art. 44: \"Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza.\" An advance the firm already paid is deducted when the employer states it in Employment.una_tantum_advance: up to 150.00 at a full level.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -5657,7 +5681,7 @@
               "section": "Art. 83 Indennità maneggio denaro - Cauzione per gli impiegati",
               "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile del gruppo di appartenenza e della indennità di contingenza."
             },
-            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 83 expressly grants it to impiegati.",
+            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. The role is for a prevalent duty of collections and payments with financial liability for errors (art. 83; art. 101 for stone): occasional cash handling does not earn it. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 83 expressly grants it to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -6004,7 +6028,7 @@
               "section": "Art. 83 Indennità maneggio denaro - Cauzione per gli impiegati",
               "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile del gruppo di appartenenza e della indennità di contingenza."
             },
-            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 83 expressly grants it to impiegati.",
+            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. The role is for a prevalent duty of collections and payments with financial liability for errors (art. 83; art. 101 for stone): occasional cash handling does not earn it. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 83 expressly grants it to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -6351,7 +6375,7 @@
               "section": "Art. 83 Indennità maneggio denaro - Cauzione per gli impiegati",
               "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile del gruppo di appartenenza e della indennità di contingenza."
             },
-            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 83 expressly grants it to impiegati.",
+            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. The role is for a prevalent duty of collections and payments with financial liability for errors (art. 83; art. 101 for stone): occasional cash handling does not earn it. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 83 expressly grants it to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -6698,7 +6722,7 @@
               "section": "Art. 83 Indennità maneggio denaro - Cauzione per gli impiegati",
               "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile del gruppo di appartenenza e della indennità di contingenza."
             },
-            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 83 expressly grants it to impiegati.",
+            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. The role is for a prevalent duty of collections and payments with financial liability for errors (art. 83; art. 101 for stone): occasional cash handling does not earn it. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 83 expressly grants it to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -7045,7 +7069,7 @@
               "section": "Art. 83 Indennità maneggio denaro - Cauzione per gli impiegati",
               "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile del gruppo di appartenenza e della indennità di contingenza."
             },
-            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 83 expressly grants it to impiegati.",
+            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. The role is for a prevalent duty of collections and payments with financial liability for errors (art. 83; art. 101 for stone): occasional cash handling does not earn it. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 83 expressly grants it to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -7392,7 +7416,7 @@
               "section": "Art. 83 Indennità maneggio denaro - Cauzione per gli impiegati",
               "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile del gruppo di appartenenza e della indennità di contingenza."
             },
-            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 83 expressly grants it to impiegati.",
+            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. The role is for a prevalent duty of collections and payments with financial liability for errors (art. 83; art. 101 for stone): occasional cash handling does not earn it. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 83 expressly grants it to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -7739,7 +7763,7 @@
               "section": "Art. 83 Indennità maneggio denaro - Cauzione per gli impiegati",
               "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile del gruppo di appartenenza e della indennità di contingenza."
             },
-            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 83 expressly grants it to impiegati.",
+            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. The role is for a prevalent duty of collections and payments with financial liability for errors (art. 83; art. 101 for stone): occasional cash handling does not earn it. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 83 expressly grants it to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -8086,7 +8110,7 @@
               "section": "Art. 83 Indennità maneggio denaro - Cauzione per gli impiegati",
               "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile del gruppo di appartenenza e della indennità di contingenza."
             },
-            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 83 expressly grants it to impiegati.",
+            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. The role is for a prevalent duty of collections and payments with financial liability for errors (art. 83; art. 101 for stone): occasional cash handling does not earn it. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 83 expressly grants it to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -8433,7 +8457,7 @@
               "section": "Art. 101 Indennità maneggio denaro - Cauzione per gli impiegati",
               "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile del gruppo di appartenenza e della indennità di contingenza."
             },
-            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 101 expressly grants it to impiegati.",
+            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. The role is for a prevalent duty of collections and payments with financial liability for errors (art. 83; art. 101 for stone): occasional cash handling does not earn it. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 101 expressly grants it to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -8781,7 +8805,7 @@
               "section": "Art. 101 Indennità maneggio denaro - Cauzione per gli impiegati",
               "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile del gruppo di appartenenza e della indennità di contingenza."
             },
-            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 101 expressly grants it to impiegati.",
+            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. The role is for a prevalent duty of collections and payments with financial liability for errors (art. 83; art. 101 for stone): occasional cash handling does not earn it. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 101 expressly grants it to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -9129,7 +9153,7 @@
               "section": "Art. 101 Indennità maneggio denaro - Cauzione per gli impiegati",
               "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile del gruppo di appartenenza e della indennità di contingenza."
             },
-            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 101 expressly grants it to impiegati.",
+            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. The role is for a prevalent duty of collections and payments with financial liability for errors (art. 83; art. 101 for stone): occasional cash handling does not earn it. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 101 expressly grants it to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -9477,7 +9501,7 @@
               "section": "Art. 101 Indennità maneggio denaro - Cauzione per gli impiegati",
               "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile del gruppo di appartenenza e della indennità di contingenza."
             },
-            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 101 expressly grants it to impiegati.",
+            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. The role is for a prevalent duty of collections and payments with financial liability for errors (art. 83; art. 101 for stone): occasional cash handling does not earn it. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 101 expressly grants it to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -9825,7 +9849,7 @@
               "section": "Art. 101 Indennità maneggio denaro - Cauzione per gli impiegati",
               "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile del gruppo di appartenenza e della indennità di contingenza."
             },
-            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 101 expressly grants it to impiegati.",
+            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. The role is for a prevalent duty of collections and payments with financial liability for errors (art. 83; art. 101 for stone): occasional cash handling does not earn it. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 101 expressly grants it to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -10173,7 +10197,7 @@
               "section": "Art. 101 Indennità maneggio denaro - Cauzione per gli impiegati",
               "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile del gruppo di appartenenza e della indennità di contingenza."
             },
-            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 101 expressly grants it to impiegati.",
+            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. The role is for a prevalent duty of collections and payments with financial liability for errors (art. 83; art. 101 for stone): occasional cash handling does not earn it. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 101 expressly grants it to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -10521,7 +10545,7 @@
               "section": "Art. 101 Indennità maneggio denaro - Cauzione per gli impiegati",
               "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile del gruppo di appartenenza e della indennità di contingenza."
             },
-            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 101 expressly grants it to impiegati.",
+            "transformation": "Pay 6% of the contractual monthly minimum including the merged cost-of-living allowance for a worker explicitly recorded with the maneggio_denaro role and impiegato category. The role is for a prevalent duty of collections and payments with financial liability for errors (art. 83; art. 101 for stone): occasional cash handling does not earn it. Do not include seniority or individual supplements in the percentage base. Monthly continuing pay enters the thirteenth and the TFR under arts. 47/47 bis and 87/100. The employer must not assign this role to an operaio: art. 101 expressly grants it to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -11429,6 +11453,726 @@
       "training_months": 36,
       "suspension_extension_over_days": 15,
       "suspension_extension_total_days": 60
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_1_legno_pmi",
+      "destination_levels": [
+        "AS",
+        "A",
+        "B"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.70"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.73"
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "percentage": "0.80"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+            "title": "CCNL Area Legno-Lapidei, 25 March 2014",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          "page": "56",
+          "section": "Art. 55(8), Settore Legno - OPERAI, group 1; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 6",
+          "quote": "19 70% | 70% |73% |73% |80% 80% 85% 85% 90% | 90%"
+        },
+        "transformation": "Small and medium firms: the printed percentages of the first three years, then the whole pay. 2018 art. 56(6), PDF p. 5: \"Per le piccole e medie imprese la durata massima dell’apprendistato è ridotta a 3 anni a tutti gli effetti contrattuali, ivi compresi quelli retributivi.\" The bands from month 36 to 60 are those of the craft firms alone; before, a small firm paid 90% in the fourth year unless the caller stated the end. Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The last printed rate holds while the training is extended: art. 56(8) sets the pay of the apprenticeship by these percentages and prints none above it. Qualified pay starts when the training ends. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-30T10:15:00+01:00",
+          "verification_status": "verified",
+          "verified_by": "claude-sonnet-5-6",
+          "verified_at": "2026-12-30T09:50:00+01:00"
+        }
+      },
+      "training_months": 36,
+      "suspension_extension_over_days": 15,
+      "suspension_extension_total_days": 60,
+      "subsectors": [
+        "legno_pmi"
+      ]
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_2_legno_pmi",
+      "destination_levels": [
+        "CS",
+        "C",
+        "D"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.70"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.75"
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "percentage": "0.88"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+            "title": "CCNL Area Legno-Lapidei, 25 March 2014",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          "page": "56",
+          "section": "Art. 55(8), Settore Legno - OPERAI, group 2; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 6",
+          "quote": "2° 70% | 70% |75% |75% |88% 88% 90% 90% 95% | 95%"
+        },
+        "transformation": "Small and medium firms: the printed percentages of the first three years, then the whole pay. 2018 art. 56(6), PDF p. 5: \"Per le piccole e medie imprese la durata massima dell’apprendistato è ridotta a 3 anni a tutti gli effetti contrattuali, ivi compresi quelli retributivi.\" The bands from month 36 to 60 are those of the craft firms alone; before, a small firm paid 90% in the fourth year unless the caller stated the end. Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The last printed rate holds while the training is extended: art. 56(8) sets the pay of the apprenticeship by these percentages and prints none above it. Qualified pay starts when the training ends. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-30T10:15:00+01:00",
+          "verification_status": "verified",
+          "verified_by": "claude-sonnet-5-6",
+          "verified_at": "2026-12-30T09:50:00+01:00"
+        }
+      },
+      "training_months": 36,
+      "suspension_extension_over_days": 15,
+      "suspension_extension_total_days": 60,
+      "subsectors": [
+        "legno_pmi"
+      ]
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_3_legno_pmi",
+      "destination_levels": [
+        "E"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.70"
+        },
+        {
+          "months_from": 6,
+          "months_until": 12,
+          "percentage": "0.75"
+        },
+        {
+          "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 18,
+          "months_until": 24,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "percentage": "0.95"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+            "title": "CCNL Area Legno-Lapidei, 25 March 2014",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          "page": "56",
+          "section": "Art. 55(8), Settore Legno - OPERAI, group 3; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 6",
+          "quote": "3° 70% | 75% |80% |90% |95%"
+        },
+        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The last printed rate holds while the training is extended: art. 56(8) sets the pay of the apprenticeship by these percentages and prints none above it. Qualified pay starts when the training ends. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T11:48:24+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-wood-stone-apprentices"
+        }
+      },
+      "training_months": 30,
+      "suspension_extension_over_days": 15,
+      "suspension_extension_total_days": 60,
+      "subsectors": [
+        "legno_pmi"
+      ]
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_1_legno_impiegati_pmi",
+      "destination_levels": [
+        "AS",
+        "A",
+        "B"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.70"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.73"
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "percentage": "0.80"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-legno-lapidei-artigiani-2014",
+            "title": "CCNL Area Legno-Lapidei, 25 March 2014",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2014/10/CCNL-Legno-Lapidei-Artigiani-25.03.14.pdf",
+            "sha256": "6e40ca166cb3acb734bc103bf1692e60c4ca97344138d20dba07d66d59b3de30"
+          },
+          "page": "55–56",
+          "section": "Art. 55, sections 6 (duration) and 8 (pay), wood sector impiegati, group 1",
+          "quote": "Per gli impiegati la durata del periodo di apprendistato è fissata in 3 anni. Settore Legno, Arredamento, Mobili - IMPIEGATI: 1° 70% 70% 73% 73% 80% 80%"
+        },
+        "transformation": "Six semesters of six months at 70%, 70%, 73%, 73%, 80%, 80% of destination-level table pay. Explicit Apprentice.track distinguishes the impiegati table from operai at the same levels; the last rate holds during qualifying extensions, with contract completion supplied by the caller. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-09T22:48:16Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-09T22:48:16Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-09-ai-legno-impiegati-apprenticeship"
+        }
+      },
+      "training_months": 36,
+      "suspension_extension_over_days": 15,
+      "suspension_extension_total_days": 60,
+      "subsectors": [
+        "legno_pmi"
+      ]
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_2_legno_impiegati_pmi",
+      "destination_levels": [
+        "CS",
+        "C",
+        "D"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.70"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.75"
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "percentage": "0.88"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-legno-lapidei-artigiani-2014",
+            "title": "CCNL Area Legno-Lapidei, 25 March 2014",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2014/10/CCNL-Legno-Lapidei-Artigiani-25.03.14.pdf",
+            "sha256": "6e40ca166cb3acb734bc103bf1692e60c4ca97344138d20dba07d66d59b3de30"
+          },
+          "page": "55–56",
+          "section": "Art. 55, sections 6 (duration) and 8 (pay), wood sector impiegati, group 2",
+          "quote": "Per gli impiegati la durata del periodo di apprendistato è fissata in 3 anni. Settore Legno, Arredamento, Mobili - IMPIEGATI: 2° 70% 70% 75% 75% 88% 88%"
+        },
+        "transformation": "Six semesters of six months at 70%, 70%, 75%, 75%, 88%, 88% of destination-level table pay. Explicit Apprentice.track distinguishes the impiegati table from operai at the same levels; the last rate holds during qualifying extensions, with contract completion supplied by the caller. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-09T22:48:16Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-09T22:48:16Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-09-ai-legno-impiegati-apprenticeship"
+        }
+      },
+      "training_months": 36,
+      "suspension_extension_over_days": 15,
+      "suspension_extension_total_days": 60,
+      "subsectors": [
+        "legno_pmi"
+      ]
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_3_legno_impiegati_pmi",
+      "destination_levels": [
+        "E"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.70"
+        },
+        {
+          "months_from": 6,
+          "months_until": 12,
+          "percentage": "0.75"
+        },
+        {
+          "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 18,
+          "months_until": 24,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 24,
+          "months_until": 30,
+          "percentage": "0.95"
+        },
+        {
+          "months_from": 30,
+          "months_until": null,
+          "percentage": "0.95"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-legno-lapidei-artigiani-2014",
+            "title": "CCNL Area Legno-Lapidei, 25 March 2014",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2014/10/CCNL-Legno-Lapidei-Artigiani-25.03.14.pdf",
+            "sha256": "6e40ca166cb3acb734bc103bf1692e60c4ca97344138d20dba07d66d59b3de30"
+          },
+          "page": "55–56",
+          "section": "Art. 55, sections 6 (duration) and 8 (pay), wood sector impiegati, group 3",
+          "quote": "Per gli impiegati la durata del periodo di apprendistato è fissata in 3 anni. Settore Legno, Arredamento, Mobili - IMPIEGATI: 3° 70% 75% 80% 90% 95% 95%"
+        },
+        "transformation": "Six semesters of six months at 70%, 75%, 80%, 90%, 95%, 95% of destination-level table pay. Explicit Apprentice.track distinguishes the impiegati table from operai at the same levels; the last rate holds during qualifying extensions, with contract completion supplied by the caller. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-09T22:48:16Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-09T22:48:16Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-09-ai-legno-impiegati-apprenticeship"
+        }
+      },
+      "training_months": 36,
+      "suspension_extension_over_days": 15,
+      "suspension_extension_total_days": 60,
+      "subsectors": [
+        "legno_pmi"
+      ]
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_1_lapidei_pmi",
+      "destination_levels": [
+        "1",
+        "2",
+        "3"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.70"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.73"
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "percentage": "0.80"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+            "title": "CCNL Area Legno-Lapidei, 25 March 2014",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          "page": "56",
+          "section": "Art. 55(8), Settore Lapidei - OPERAI, group 1; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 6",
+          "quote": "1° 710% {70% |73% |73% |80% |80% 85% 85% 90% _| 90%"
+        },
+        "transformation": "Small and medium firms: the printed percentages of the first three years, then the whole pay. 2018 art. 56(6), PDF p. 5: \"Per le piccole e medie imprese la durata massima dell’apprendistato è ridotta a 3 anni a tutti gli effetti contrattuali, ivi compresi quelli retributivi.\" The bands from month 36 to 60 are those of the craft firms alone; before, a small firm paid 90% in the fourth year unless the caller stated the end. Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The last printed rate holds while the training is extended: art. 56(8) sets the pay of the apprenticeship by these percentages and prints none above it. Qualified pay starts when the training ends. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-30T10:15:00+01:00",
+          "verification_status": "verified",
+          "verified_by": "claude-sonnet-5-6",
+          "verified_at": "2026-12-30T09:50:00+01:00"
+        }
+      },
+      "training_months": 36,
+      "suspension_extension_over_days": 15,
+      "suspension_extension_total_days": 60,
+      "subsectors": [
+        "lapidei_pmi"
+      ]
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_2_lapidei_pmi",
+      "destination_levels": [
+        "4",
+        "5"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.70"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.75"
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "percentage": "0.88"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+            "title": "CCNL Area Legno-Lapidei, 25 March 2014",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          "page": "56",
+          "section": "Art. 55(8), Settore Lapidei - OPERAI, group 2; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 6",
+          "quote": "2° 70% | 70% 175% |75% |88% |88% 90% 90% 95% | 95%"
+        },
+        "transformation": "Small and medium firms: the printed percentages of the first three years, then the whole pay. 2018 art. 56(6), PDF p. 5: \"Per le piccole e medie imprese la durata massima dell’apprendistato è ridotta a 3 anni a tutti gli effetti contrattuali, ivi compresi quelli retributivi.\" The bands from month 36 to 60 are those of the craft firms alone; before, a small firm paid 90% in the fourth year unless the caller stated the end. Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The last printed rate holds while the training is extended: art. 56(8) sets the pay of the apprenticeship by these percentages and prints none above it. Qualified pay starts when the training ends. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-30T10:15:00+01:00",
+          "verification_status": "verified",
+          "verified_by": "claude-sonnet-5-6",
+          "verified_at": "2026-12-30T09:50:00+01:00"
+        }
+      },
+      "training_months": 36,
+      "suspension_extension_over_days": 15,
+      "suspension_extension_total_days": 60,
+      "subsectors": [
+        "lapidei_pmi"
+      ]
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_3_lapidei_pmi",
+      "destination_levels": [
+        "6"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.70"
+        },
+        {
+          "months_from": 6,
+          "months_until": 12,
+          "percentage": "0.75"
+        },
+        {
+          "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 18,
+          "months_until": 24,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "percentage": "0.95"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+            "title": "CCNL Area Legno-Lapidei, 25 March 2014",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          "page": "56",
+          "section": "Art. 55(8), Settore Lapidei - OPERAI, group 3; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 6",
+          "quote": "3° 70% | 75% |80% 190% |95%"
+        },
+        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The last printed rate holds while the training is extended: art. 56(8) sets the pay of the apprenticeship by these percentages and prints none above it. Qualified pay starts when the training ends. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T11:48:24+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-wood-stone-apprentices"
+        }
+      },
+      "training_months": 30,
+      "suspension_extension_over_days": 15,
+      "suspension_extension_total_days": 60,
+      "subsectors": [
+        "lapidei_pmi"
+      ]
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_1_lapidei_impiegati_pmi",
+      "destination_levels": [
+        "1",
+        "2",
+        "3"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.70"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.73"
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "percentage": "0.80"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+            "title": "CCNL Area Legno-Lapidei, 25 March 2014",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          "page": "56",
+          "section": "Nuovo art. 56 punto 8, Settore Escavazione e Lavorazione dei materiali Lapidei - IMPIEGATI; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 7",
+          "quote": "1° 70% |70% |73% |73% |80% |80%"
+        },
+        "transformation": "Percentages of the retribuzione tabellare of the destination level by semester, the same as the Legno table; lapidei groups: 1st levels 1-3, 2nd levels 4-5 (5 years), 3rd level 6 (2 years 6 months); impiegati 3 years. For contracts signed from 13 March 2018. The signed 2018 renewal keeps these percentages; the source is the corresponding 2014 table. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-15T00:10:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-15T00:10:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-15-ai-lapidei-apprenticeship"
+        }
+      },
+      "training_months": 36,
+      "suspension_extension_over_days": 15,
+      "suspension_extension_total_days": 60,
+      "subsectors": [
+        "lapidei_pmi"
+      ]
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_2_lapidei_impiegati_pmi",
+      "destination_levels": [
+        "4",
+        "5"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.70"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.75"
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "percentage": "0.88"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+            "title": "CCNL Area Legno-Lapidei, 25 March 2014",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          "page": "56",
+          "section": "Nuovo art. 56 punto 8, Settore Escavazione e Lavorazione dei materiali Lapidei - IMPIEGATI; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 7",
+          "quote": "2° 10% | 70% |75% |75% |88% |838%"
+        },
+        "transformation": "Percentages of the retribuzione tabellare of the destination level by semester, the same as the Legno table; lapidei groups: 1st levels 1-3, 2nd levels 4-5 (5 years), 3rd level 6 (2 years 6 months); impiegati 3 years. For contracts signed from 13 March 2018. The signed 2018 renewal keeps these percentages; the source is the corresponding 2014 table. DECLARED READING: the 2014 scan misreads the first and sixth percentages of group 2 as 10% and 838%; the clearly legible signed 2018 Art. 56(8), PDF p. 7, gives 70% and 88%. At stone level 5 in January 2026 the sixth semester at 88% is EUR 1512.46, not the unreadable OCR figure. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-15T00:10:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-15T00:10:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-15-ai-lapidei-apprenticeship"
+        }
+      },
+      "training_months": 36,
+      "suspension_extension_over_days": 15,
+      "suspension_extension_total_days": 60,
+      "subsectors": [
+        "lapidei_pmi"
+      ]
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_3_lapidei_impiegati_pmi",
+      "destination_levels": [
+        "6"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.70"
+        },
+        {
+          "months_from": 6,
+          "months_until": 12,
+          "percentage": "0.75"
+        },
+        {
+          "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 18,
+          "months_until": 24,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 24,
+          "months_until": 30,
+          "percentage": "0.95"
+        },
+        {
+          "months_from": 30,
+          "months_until": null,
+          "percentage": "0.95"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+            "title": "CCNL Area Legno-Lapidei, 25 March 2014",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          "page": "56",
+          "section": "Nuovo art. 56 punto 8, Settore Escavazione e Lavorazione dei materiali Lapidei - IMPIEGATI; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 7",
+          "quote": "3° 70% |75% |80% |90% |95% |95%"
+        },
+        "transformation": "Percentages of the retribuzione tabellare of the destination level by semester, the same as the Legno table; lapidei groups: 1st levels 1-3, 2nd levels 4-5 (5 years), 3rd level 6 (2 years 6 months); impiegati 3 years. For contracts signed from 13 March 2018. The signed 2018 renewal keeps these percentages; the source is the corresponding 2014 table. 2018 Art. 56(7) PDF pp. 5-6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Caller states Apprentice.suspension_days; only episodes longer than 15 calendar days count, if together at least 60 the whole eligible days extend the training end. Suspension months continue to advance the pay percentage. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-15T00:10:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-15T00:10:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-15-ai-lapidei-apprenticeship"
+        }
+      },
+      "training_months": 36,
+      "suspension_extension_over_days": 15,
+      "suspension_extension_total_days": 60,
+      "subsectors": [
+        "lapidei_pmi"
+      ]
     }
   ],
   "ruleset": {
@@ -11437,7 +12181,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "0c96adc0307cae35a50e123d26d534b1d50dd8301687a8cf1936be706d2ea40a",
+    "source_hash": "60bf9842f08fe1cd23e489804adb276bd28f214fe141a9e94591441792841c2b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13144,7 +13888,7 @@
             "section": "Arts. 27 bis, 36 and 37: January settlement",
             "quote": "qualora ciò non avvenga decadranno e saranno pagati con la retribuzione globale di fatto in atto al momento della loro scadenza. [Art. 27 bis] La parte eventualmente non utilizzata sarà direttamente retribuita al lavoratore entro il 31 gennaio dell’anno successivo. [Art. 37] nel caso essi non siano del tutto o in parte utilizzati saranno direttamente retribuiti al lavoratore entro il 31 gennaio dell’anno successivo oppure gestiti secondo quanto previsto dall’art 34"
           },
-          "transformation": "Arts. 27 bis and 37 say use 16 ROL hours in the accrual year and pay those unused by 31 January; wood may instead elect the art. 34 bank. DECLARED READING: the engine also permits January use before payout (the strict reading pays residual only); it prices the payout at January's factual salary, a choice because the clauses specify no pricing date. Withholding rather than paying 16 hours changes January cash by EUR 153.80 at wood D with three steps. Caller must state a wood bank transfer; stone has no wood-bank rule.",
+          "transformation": "Arts. 27 bis and 37 say use 16 ROL hours in the accrual year and pay those unused by 31 January; wood may instead elect the art. 34 bank. DECLARED READING: the engine also permits January use before payout (the strict reading pays residual only); it prices the payout at January's factual salary, as art. 36 says for the abolished holidays ('in atto al momento della loro scadenza'); arts. 27 bis and 37 name no pricing date for the ROL. Withholding rather than paying 16 hours changes January cash by EUR 153.80 at wood D with three steps, two matured before 2025 (EUR 9.296) and one after (EUR 14.296). Caller must state a wood bank transfer; stone has no wood-bank rule.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -14024,7 +14768,7 @@
                 "section": "Art. 34 bis, Banca delle ore individuale, Lapidei",
                 "quote": "Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore permesso retribuito pari al 4% delle ore accumulate come previsto dal comma precedente."
               },
-              "transformation": "Only the stone individual bank: one weekday hour at 28% plus 4% of 1.28 converts into 1.3312 hours of paid rest, with no pay of the premium on that date. DECLARED READING: settle unused annual hours at December pay, within twelve months of accumulation. DECLARED READING: art. 29 bis p. 32 prints 'lavoro straordinario effettuato nel sesto giorno: prime due ore: 28%, ore successive: 50%'. Art. 34 bis p. 35 converts the applicable premium and adds 4%. Use the paid daily tier: first two sixth-day hours credit 1.3312 each, later hours 1.56 each. One former first-tier hour was overcredited 0.2288 hours, EUR 2.14 at stone level 5, January 2026.",
+              "transformation": "Only the stone individual bank: one weekday hour at 28% plus 4% of 1.28 converts into 1.3312 hours of paid rest, with no pay of the premium on that date. DECLARED READING: settle unused annual hours at December pay, within twelve months of accumulation. DECLARED READING: art. 29 bis p. 32 prints 'lavoro straordinario effettuato nel sesto giorno: prime due ore: 28%, ore successive: 50%'. Art. 34 bis p. 35 converts the applicable premium and adds 4%. Use the paid daily tier: first two sixth-day hours credit 1.3312 each, later hours 1.56 each. One former first-tier hour was overcredited 0.2288 hours, EUR 2.26 at stone level 5, January 2026.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
@@ -15740,6 +16484,148 @@
               }
             },
             "comporto": 70
+          }
+        },
+        "notice": {
+          "bands": [
+            {
+              "levels": [
+                "1",
+                "2"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation",
+                "death"
+              ],
+              "months": 2,
+              "starts": "first_or_sixteenth"
+            },
+            {
+              "levels": [
+                "3",
+                "4"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation",
+                "death"
+              ],
+              "months": 2,
+              "starts": "first_or_sixteenth"
+            },
+            {
+              "levels": [
+                "3"
+              ],
+              "categories": [
+                "operaio"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation",
+                "death"
+              ],
+              "months": 2
+            },
+            {
+              "levels": [
+                "4"
+              ],
+              "categories": [
+                "operaio"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation",
+                "death"
+              ],
+              "months": 2
+            },
+            {
+              "levels": [
+                "5",
+                "6"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation",
+                "death"
+              ],
+              "months": 1,
+              "starts": "first_or_sixteenth"
+            },
+            {
+              "levels": [
+                "5"
+              ],
+              "categories": [
+                "operaio"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation",
+                "death"
+              ],
+              "months": 1
+            },
+            {
+              "levels": [
+                "6"
+              ],
+              "categories": [
+                "operaio"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation",
+                "death"
+              ],
+              "months": 1
+            },
+            {
+              "levels": [
+                "7"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation",
+                "death"
+              ],
+              "days": 15,
+              "working_days": true
+            }
+          ],
+          "prior_operaio_share": "0.50",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+                "title": "Rinnovo CCNL Area Legno-Lapidei artigianato, 5 marzo 2024",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+                "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+              },
+              "page": "6",
+              "section": "Art. 99 Preavviso di licenziamento e di dimissioni (lapidei)",
+              "quote": "La parte che risolve il rapporto senza l'osservanza dei termini di preavviso, deve corrispondere all'altra una indennità pari all'importo della retribuzione per il periodo di mancato preavviso."
+            },
+            "transformation": "Renewal of 5 March 2024, art. 99 (p. 6): levels 1 to 4 2 months, 5 and 6 1 month, 7 15 working days, the impiegati from the middle or the end of the month. The sentence of 2014 (art. 99, p. 74) that let the party receiving the notice end it without indemnity is no longer in the article; it stays for the wood impiegati alone (art. 86, 2014 p. 69). The text does not say what an employer owes that ends early the notice of a resignation: nothing is computed and the run says so, instead of EUR 0. For stone 5 in January 2026 up to EUR 1,861.94 is at stake. Previous service as operaio counts for half (art. 76, 2014 p. 66).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-30T10:00:00+01:00",
+              "verification_status": "verified",
+              "verified_by": "claude-sonnet-5-6",
+              "verified_at": "2026-12-30T09:50:00+01:00"
+            }
           }
         }
       },
@@ -16782,7 +17668,7 @@
                 "section": "Art. 34 bis, Banca delle ore individuale, Lapidei",
                 "quote": "Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore permesso retribuito pari al 4% delle ore accumulate come previsto dal comma precedente."
               },
-              "transformation": "Only the stone individual bank: one weekday hour at 28% plus 4% of 1.28 converts into 1.3312 hours of paid rest, with no pay of the premium on that date. DECLARED READING: settle unused annual hours at December pay, within twelve months of accumulation. DECLARED READING: art. 29 bis p. 32 prints 'lavoro straordinario effettuato nel sesto giorno: prime due ore: 28%, ore successive: 50%'. Art. 34 bis p. 35 converts the applicable premium and adds 4%. Use the paid daily tier: first two sixth-day hours credit 1.3312 each, later hours 1.56 each. One former first-tier hour was overcredited 0.2288 hours, EUR 2.14 at stone level 5, January 2026.",
+              "transformation": "Only the stone individual bank: one weekday hour at 28% plus 4% of 1.28 converts into 1.3312 hours of paid rest, with no pay of the premium on that date. DECLARED READING: settle unused annual hours at December pay, within twelve months of accumulation. DECLARED READING: art. 29 bis p. 32 prints 'lavoro straordinario effettuato nel sesto giorno: prime due ore: 28%, ore successive: 50%'. Art. 34 bis p. 35 converts the applicable premium and adds 4%. Use the paid daily tier: first two sixth-day hours credit 1.3312 each, later hours 1.56 each. One former first-tier hour was overcredited 0.2288 hours, EUR 2.26 at stone level 5, January 2026.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
@@ -18499,6 +19385,148 @@
             },
             "comporto": 70
           }
+        },
+        "notice": {
+          "bands": [
+            {
+              "levels": [
+                "1",
+                "2"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation",
+                "death"
+              ],
+              "months": 2,
+              "starts": "first_or_sixteenth"
+            },
+            {
+              "levels": [
+                "3",
+                "4"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation",
+                "death"
+              ],
+              "months": 2,
+              "starts": "first_or_sixteenth"
+            },
+            {
+              "levels": [
+                "3"
+              ],
+              "categories": [
+                "operaio"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation",
+                "death"
+              ],
+              "months": 2
+            },
+            {
+              "levels": [
+                "4"
+              ],
+              "categories": [
+                "operaio"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation",
+                "death"
+              ],
+              "months": 2
+            },
+            {
+              "levels": [
+                "5",
+                "6"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation",
+                "death"
+              ],
+              "months": 1,
+              "starts": "first_or_sixteenth"
+            },
+            {
+              "levels": [
+                "5"
+              ],
+              "categories": [
+                "operaio"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation",
+                "death"
+              ],
+              "months": 1
+            },
+            {
+              "levels": [
+                "6"
+              ],
+              "categories": [
+                "operaio"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation",
+                "death"
+              ],
+              "months": 1
+            },
+            {
+              "levels": [
+                "7"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation",
+                "death"
+              ],
+              "days": 15,
+              "working_days": true
+            }
+          ],
+          "prior_operaio_share": "0.50",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+                "title": "Rinnovo CCNL Area Legno-Lapidei artigianato, 5 marzo 2024",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+                "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+              },
+              "page": "6",
+              "section": "Art. 99 Preavviso di licenziamento e di dimissioni (lapidei)",
+              "quote": "La parte che risolve il rapporto senza l'osservanza dei termini di preavviso, deve corrispondere all'altra una indennità pari all'importo della retribuzione per il periodo di mancato preavviso."
+            },
+            "transformation": "Renewal of 5 March 2024, art. 99 (p. 6): levels 1 to 4 2 months, 5 and 6 1 month, 7 15 working days, the impiegati from the middle or the end of the month. The sentence of 2014 (art. 99, p. 74) that let the party receiving the notice end it without indemnity is no longer in the article; it stays for the wood impiegati alone (art. 86, 2014 p. 69). The text does not say what an employer owes that ends early the notice of a resignation: nothing is computed and the run says so, instead of EUR 0. For stone 5 in January 2026 up to EUR 1,861.94 is at stake. Previous service as operaio counts for half (art. 76, 2014 p. 66).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-30T10:00:00+01:00",
+              "verification_status": "verified",
+              "verified_by": "claude-sonnet-5-6",
+              "verified_at": "2026-12-30T09:50:00+01:00"
+            }
+          }
         }
       }
     },
@@ -18528,7 +19556,7 @@
           "section": "Art. 48 lett. A e B (Settore Legno, Arredamento, Mobili)",
           "quote": "A) Trasferte che si esauriscono nell'arco della giornata [...] 3) una indennità pari al 100% della retribuzione normale (minimo tabellare più contingenza, più eventuale terzo elemento) per le ore di viaggio effettivamente compiute dal lavoratore per recarsi sul luogo del lavoro, detratto il tempo che sarebbe stato necessario per accedere allo stabilimento [...] 4) una indennità del 15% per le ore di lavoro effettivamente prestate. [...] B) Trasferte che non si esauriscono nell'arco della giornata [...] d) una indennità di trasferta pari al 20% della retribuzione giornaliera. Nel caso in cui il lavoratore venga inviato in missione fuori sede, per incarichi che richiedono la sua permanenza con pernottamento fuori della normale residenza per periodi superiori ad un mese, l'indennità verrà ridotta al 15%."
         },
-        "transformation": "A day trip (no overnight stay) pays 15% of the hourly pay (monthly over the 174 hours of the tables, art. 44) for each hour worked; a firm that installs its products outside pays none, stated as worked_hours 0. A trasferta with an overnight stay pays 20% of the daily pay (monthly over 26, the text names no divisor), 15% (a quarter less) past a month away. For day trips art. 48(A)(3) pays actual outbound and return travel time at 100% of retribuzione normale (minimum plus contingenza plus any third element), less the usual commute time for access to the plant; caller supplies net payable travel hours after that deduction, not gross travel hours, and must supply any excluded third element separately. The existing hourly minimum is the amount when no separate third element is documented. For an overnight trip protracted beyond the first day by excessive distance and ending on day two, art. 48(B) gives 15% for work actually performed on the second day (not every second day of any trip); the overnight daily-share calculation does not derive this work premium, so caller must reconcile 15% of eligible second-day worked hours separately; do not relabel an overnight stay as a day trip. Three paid days of leave may be requested after three months away; not automatic travel allowance. The text does not take the allowance out of the pay, so it enters the TFR (art. 2120 c.c.): declared inclusion reading, since no TFR treatment is specified. Meals are refunded or paid by a territorial allowance. When the employer states a two-day overnight mission extended by distance and its second-day worked hours, add 15% of the hourly pay for those hours to the normal daily allowance.",
+        "transformation": "A day trip (no overnight stay) pays 15% of the hourly pay (monthly over the 174 hours of the tables, art. 44) for each hour worked; a firm that installs its products outside pays none, stated as worked_hours 0. A trasferta with an overnight stay pays 20% of the daily pay (monthly over 26, the text names no divisor), 15% (a quarter less) past a month away. For day trips art. 48(A)(3) pays actual outbound and return travel time at 100% of retribuzione normale (minimum plus contingenza plus any third element), less the usual commute time for access to the plant; caller supplies net payable travel hours after that deduction, not gross travel hours, and must supply any excluded third element separately. The existing hourly minimum is the amount when no separate third element is documented. For an overnight trip protracted beyond the first day by excessive distance and ending on day two, art. 48(B) gives 15% for work actually performed on the second day (not every second day of any trip); do not relabel an overnight stay as a day trip. Three paid days of leave may be requested after three months away; not automatic travel allowance. The text does not take the allowance out of the pay, so it enters the TFR (art. 2120 c.c.): declared inclusion reading, since no TFR treatment is specified. Meals are refunded or paid by a territorial allowance. When the employer states a two-day overnight mission extended by distance and its second-day worked hours, add 15% of the hourly pay for those hours to the normal daily allowance.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -18886,7 +19914,7 @@
           "section": "Art. 91 (legno, operai) e art. 99 (lapidei) - Preavviso; Art. 76(2)",
           "quote": "Il licenziamento dell'operaio non in prova e non ai sensi dell'articolo 90 (licenziamento per mancanze) e le dimissioni del lavoratore non in prova potranno aver luogo in qualunque giorno della settimana con un preavviso di: Agli effetti del preavviso l’anzianità di servizio maturata come operaio sarà computata per il 50%."
         },
-        "transformation": "Renewal of 5 March 2024, art. 91 (wood, operai, p. 5): AS, B and CS 2 months, C, D and E 1 month, F 15 days, on any day; art. 99 (stone, p. 6): levels 1 to 4 2 months, 5 and 6 1 month, 7 15 working days, the impiegati from the middle or the end of the month. CCNL of 2014, art. 86 (wood, impiegati, p. 69), unchanged: A and B 1 1/2, 2, 2 1/2 months up to 5 years, up to 10 and beyond; CS, C, D and E 1, 1 1/2, 2; from the middle or the end of the month. The same terms for either cause. DECLARED READING: AS quadro takes the longer of art. 91 ex-operai two months and art. 86 A-B 2.5 months above ten years; always using two months costs EUR 1,208.36 at January 2026 AS pay of EUR 2,230.81 x 13/24. DECLARED READING: A is impiegato under classification, but art. 91 also prints A at two months for ex operai; choose its worker-favourable two months for service up to five years over art. 86's 1.5, EUR 1,039.66 more at January 2026 A base EUR 2,079.31 without extras. Stone 1 is quadro, stone 2 impiegato and stone 7 operaio; the other levels hold both, so their bands name the category. DECLARED READING of art. 81 p. 68 ('in base alle disposizioni dell'art. 2122 del codice civile'): death gives heirs the applicable dismissal-band notice indemnity, not a fixed one-month death benefit; the alternative is to require external statutory adjudication and pay no separately inferred contractual death notice in this run (EUR 0 instead of EUR 1,791.84 wood D or EUR 1,875.75 stone 5). Applying ordinary notice bands to death and including the thirteenth in the indemnity base (13/12 rather than 12/12) are program readings, not an explicit death-specific formula in art. 81; ordinary probation/disciplinary and apprenticeship termination rules cannot be inferred from death. For D and stone 5 the applicable dismissal band is one month of actual pay with the thirteenth: wood D (EUR 1,639.71 + EUR 14.296 step) x 13/12 = EUR 1,791.84 and stone 5 (EUR 1,718.71 + EUR 12.75 step) x 13/12 = EUR 1,875.75 in January 2026 only as an explicit external-law assumption: art. 81 is under wood alone, and stone art. 99 does not grant a death-specific payment. The alternative without that assumption is EUR 0 stone death notice. Stone art. 99 of 2024 omits the former sentence authorizing the notice recipient to end notice early without indemnity; do not apply the wood art. 86 waiver to stone. A worker stating just cause in the termination input receives rather than pays the indemnity on immediate resignation; wood D operaio in January 2026 with one step receives (EUR 1,639.71 + EUR 14.296) x 13/12 = EUR 1,791.84. The agreement does not define grounds for just cause. For a promoted wood office worker count half the employer-attested previous operaio service when selecting the notice band.",
+        "transformation": "Renewal of 5 March 2024, art. 91 (wood, operai, p. 5): AS, B and CS 2 months, C, D and E 1 month, F 15 days, on any day; art. 99 (stone, p. 6): levels 1 to 4 2 months, 5 and 6 1 month, 7 15 working days, the impiegati from the middle or the end of the month. CCNL of 2014, art. 86 (wood, impiegati, p. 69), unchanged: A and B 1 1/2, 2, 2 1/2 months up to 5 years, up to 10 and beyond; CS, C, D and E 1, 1 1/2, 2; from the middle or the end of the month. The same terms for either cause. DECLARED READING: AS quadro takes the longer of art. 91 ex-operai two months and art. 86 A-B 2.5 months above ten years; always using two months costs EUR 1,208.36 at January 2026 AS pay of EUR 2,230.81 x 13/24. DECLARED READING: A is impiegato under classification, but art. 91 also prints A at two months for ex operai; choose its worker-favourable two months for service up to five years over art. 86's 1.5, EUR 1,039.66 more at January 2026 A base EUR 2,079.31 without extras. Stone 1 is quadro, stone 2 impiegato and stone 7 operaio; the other levels hold both, so their bands name the category. DECLARED READING of art. 81 p. 68 ('in base alle disposizioni dell'art. 2122 del codice civile'): death gives heirs the applicable dismissal-band notice indemnity, not a fixed one-month death benefit; the alternative is to require external statutory adjudication and pay no separately inferred contractual death notice in this run (EUR 0 instead of EUR 1,791.84 wood D or EUR 1,875.75 stone 5). Applying ordinary notice bands to death and including the thirteenth in the indemnity base (13/12 rather than 12/12) are program readings, not an explicit death-specific formula in art. 81; ordinary probation/disciplinary and apprenticeship termination rules cannot be inferred from death. For D and stone 5 the applicable dismissal band is one month of actual pay with the thirteenth: wood D (EUR 1,639.71 + EUR 14.296 step) x 13/12 = EUR 1,791.84 and stone 5 (EUR 1,718.71 + EUR 12.75 step) x 13/12 = EUR 1,875.75 in January 2026 only as an explicit external-law assumption: art. 81 is under wood alone, and stone art. 99 does not grant a death-specific payment. The alternative without that assumption is EUR 0 stone death notice. Stone art. 99 of 2024 omits the former sentence authorizing the notice recipient to end notice early without indemnity: the stone sub-sectors carry a notice of their own without that waiver. A worker stating just cause in the termination input receives rather than pays the indemnity on immediate resignation; wood D operaio in January 2026 with one step receives (EUR 1,639.71 + EUR 14.296) x 13/12 = EUR 1,791.84. The agreement does not define grounds for just cause. For a promoted wood office worker count half the employer-attested previous operaio service when selecting the notice band.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",

@@ -35,6 +35,21 @@ def test_wood_office_notice_recipient_can_end_notice_without_indemnity() -> None
     assert decision(normal, "notice_withheld_from_worker").amount == Decimal("1776.35")
 
 
+@pytest.mark.parametrize("subsector", ["lapidei", "lapidei_pmi"])
+def test_stone_office_notice_has_no_wood_waiver(subsector: str) -> None:
+    """Art. 99 of 2024 (p. 6) has no waiver: an issue, not EUR 0; the band stays."""
+    worker = Leaver(
+        _ID, "5", date(2026, 1, 1), WorkerCategory.IMPIEGATO, subsector=subsector
+    )
+    ended = terminate(
+        worker, date(2026, 3, 10), TerminationCause.RESIGNATION, early_end=True
+    )
+    normal = terminate(worker, date(2026, 3, 10), TerminationCause.RESIGNATION)
+    assert "notice_early_end_rule_missing" in {i.code for i in ended.issues}
+    assert not [d for d in ended.decisions if d.reason_code == "notice_not_owed"]
+    assert decision(normal, "notice_withheld_from_worker").amount > 0
+
+
 def test_manual_dismissal_for_just_cause_has_no_notice_indemnity() -> None:
     """The employer attests serious misconduct: zero instead of EUR 1776.35."""
     worker = Leaver(

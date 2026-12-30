@@ -188,6 +188,100 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
     | 24 | 30 | 95% del livello finale |
     | 30 | fine | 95% del livello finale |
 
+??? note "Per i livelli AS, A, B: gruppo 1 legno pmi"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 70% del livello finale |
+    | 12 | 24 | 73% del livello finale |
+    | 24 | fine | 80% del livello finale |
+
+??? note "Per i livelli CS, C, D: gruppo 2 legno pmi"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 70% del livello finale |
+    | 12 | 24 | 75% del livello finale |
+    | 24 | fine | 88% del livello finale |
+
+??? note "Per il livello E: gruppo 3 legno pmi"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 6 | 70% del livello finale |
+    | 6 | 12 | 75% del livello finale |
+    | 12 | 18 | 80% del livello finale |
+    | 18 | 24 | 90% del livello finale |
+    | 24 | fine | 95% del livello finale |
+
+??? note "Per i livelli AS, A, B: gruppo 1 legno impiegati pmi"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 70% del livello finale |
+    | 12 | 24 | 73% del livello finale |
+    | 24 | fine | 80% del livello finale |
+
+??? note "Per i livelli CS, C, D: gruppo 2 legno impiegati pmi"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 70% del livello finale |
+    | 12 | 24 | 75% del livello finale |
+    | 24 | fine | 88% del livello finale |
+
+??? note "Per il livello E: gruppo 3 legno impiegati pmi"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 6 | 70% del livello finale |
+    | 6 | 12 | 75% del livello finale |
+    | 12 | 18 | 80% del livello finale |
+    | 18 | 24 | 90% del livello finale |
+    | 24 | 30 | 95% del livello finale |
+    | 30 | fine | 95% del livello finale |
+
+??? note "Per i livelli 1, 2, 3: gruppo 1 lapidei pmi"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 70% del livello finale |
+    | 12 | 24 | 73% del livello finale |
+    | 24 | fine | 80% del livello finale |
+
+??? note "Per i livelli 4, 5: gruppo 2 lapidei pmi"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 70% del livello finale |
+    | 12 | 24 | 75% del livello finale |
+    | 24 | fine | 88% del livello finale |
+
+??? note "Per il livello 6: gruppo 3 lapidei pmi"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 6 | 70% del livello finale |
+    | 6 | 12 | 75% del livello finale |
+    | 12 | 18 | 80% del livello finale |
+    | 18 | 24 | 90% del livello finale |
+    | 24 | fine | 95% del livello finale |
+
+??? note "Per i livelli 1, 2, 3: gruppo 1 lapidei impiegati pmi"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 70% del livello finale |
+    | 12 | 24 | 73% del livello finale |
+    | 24 | fine | 80% del livello finale |
+
+??? note "Per i livelli 4, 5: gruppo 2 lapidei impiegati pmi"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 70% del livello finale |
+    | 12 | 24 | 75% del livello finale |
+    | 24 | fine | 88% del livello finale |
+
+??? note "Per il livello 6: gruppo 3 lapidei impiegati pmi"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 6 | 70% del livello finale |
+    | 6 | 12 | 75% del livello finale |
+    | 12 | 18 | 80% del livello finale |
+    | 18 | 24 | 90% del livello finale |
+    | 24 | 30 | 95% del livello finale |
+    | 30 | fine | 95% del livello finale |
+
 ## Cosa prevede il contratto
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
