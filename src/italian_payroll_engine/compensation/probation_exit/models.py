@@ -39,6 +39,7 @@ class ProbationExitPay(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     longest_months: int = Field(ge=1)
+    longest_days_by_level: dict[str, int] = Field(default_factory=dict)
     dismissal_only: bool = False
     whole_month: bool = False
     categories: tuple[WorkerCategory, ...] = ()

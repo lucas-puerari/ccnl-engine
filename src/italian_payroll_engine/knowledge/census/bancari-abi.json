@@ -3626,7 +3626,7 @@
         "tests/knowledge/italian_payroll_engine/termination/test_abi_probation_text.py::test_no_notice_on_end_during_probation[dismissal]",
         "tests/knowledge/italian_payroll_engine/termination/test_abi_probation_text.py::test_no_notice_on_end_during_probation[resignation]"
       ],
-      "remediation": "Art. 41 c. 3: the caller states the end of the probation; the pay to the end of the month is an open row."
+      "remediation": "Art. 41 cc. 1, 3-4, p. 112: use a 30-day ordinary maximum for the unified area to bound missing-fact checks. The caller states the actual probation end (including any extension); within it, no notice and an employer exit pays through month end."
     },
     {
       "id": "termination_notice_resignation",

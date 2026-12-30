@@ -150,7 +150,7 @@ def _probation(
             CalculationIssue(
                 PROBATION_EXTENSION,
                 f"{name}: the CCNL pays its treatment after the periodo di prova, "
-                "which ends within six months of the hire unless an absence "
+                "whose ordinary maximum has passed unless an absence "
                 "extends it (D.Lgs. 104/2022 art. 7 c. 3); the treatment is paid; "
                 "state EmploymentPeriod.probation_until if it was extended",
                 CalculationStatus.FINAL,

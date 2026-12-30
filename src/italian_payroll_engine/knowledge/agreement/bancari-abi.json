@@ -19460,7 +19460,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "0c303caa8f4c99991b9af7fa5c353631406c7db832540ed1077f18766e7153ea",
+    "source_hash": "7a8c10010656d2f2c3a72618218ee7ff41a5052a4aa3efb52b6a0e8cd8ccc552",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -24946,7 +24946,7 @@
           "section": "Art. 41 cc. 1, 3-4 - Periodo di prova",
           "quote": "Nell'ipotesi di recesso ad iniziativa dell'impresa dette competenze devono essere corrisposte sino alla fine del mese in corso."
         },
-        "transformation": "A dismissal within probation pays the month to its last day, including the Christmas instalment; resignation pays only through the actual last day. Maximum probation is three months.",
+        "transformation": "A dismissal within probation pays the month to its last day, including the Christmas instalment; resignation pays only through the actual last day. Art. 41(1), p. 112: “30 giorni per il personale” in the eligible unified area and manual duties; use 30 days for 1e2A and three months otherwise. The employer states the actual end, including any extension.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -24956,6 +24956,9 @@
           "verified_by": "gpt-6-sol",
           "verified_at": "2026-12-28T13:53:13.840246+01:00"
         }
+      },
+      "longest_days_by_level": {
+        "1e2A": 30
       }
     },
     "leave_rules_by_level": {
