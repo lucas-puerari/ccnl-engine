@@ -6,7 +6,10 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.compensation.hourly.base import hour_pay, percentage_due
+from italian_payroll_engine.compensation.hourly.base.rules import (
+    hour_pay,
+    percentage_due,
+)
 
 if TYPE_CHECKING:
     from datetime import date

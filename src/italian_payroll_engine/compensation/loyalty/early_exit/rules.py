@@ -16,7 +16,7 @@ from italian_payroll_engine.compensation.loyalty.rules import (
     LoyaltySettlement,
     _award_amount,
 )
-from italian_payroll_engine.compensation.loyalty.termination import (
+from italian_payroll_engine.compensation.loyalty.termination.services import (
     _closes,
     _posted,
     _whole_years,

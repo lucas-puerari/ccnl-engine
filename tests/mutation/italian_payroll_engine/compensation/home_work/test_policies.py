@@ -26,7 +26,7 @@ from italian_payroll_engine.compensation.home_work.policies import (
     home_work_basis,
     home_work_tfr,
 )
-from italian_payroll_engine.compensation.proration.hourly import HourlyBasis
+from italian_payroll_engine.compensation.proration.hourly.models import HourlyBasis
 from italian_payroll_engine.compensation.proration.services import run_proration
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.category.models import WorkerCategory

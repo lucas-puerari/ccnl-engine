@@ -24,7 +24,7 @@ from italian_payroll_engine import (
     PeriodInput,
 )
 from italian_payroll_engine.balance.models import PeriodState
-from italian_payroll_engine.compensation.hourly.base import (
+from italian_payroll_engine.compensation.hourly.base.rules import (
     overtime_worked_hours,
     percentage_due,
 )

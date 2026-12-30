@@ -201,7 +201,7 @@ def closing_award(
     if clause.early_hours:
         return early_award(ctx, clause, period)
     if getattr(clause, "early_exit_months", None):
-        from italian_payroll_engine.compensation.loyalty.early_exit import (  # noqa: PLC0415
+        from italian_payroll_engine.compensation.loyalty.early_exit.rules import (  # noqa: PLC0415
             early_exit_award,
         )
 

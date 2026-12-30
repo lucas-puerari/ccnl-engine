@@ -27,7 +27,7 @@ from italian_payroll_engine.compensation.home_work.rules import (
     home_work_clause,
     reject_home_work,
 )
-from italian_payroll_engine.compensation.proration.hourly import HourlyBasis
+from italian_payroll_engine.compensation.proration.hourly.models import HourlyBasis
 from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
 from italian_payroll_engine.fund.health.alternative.pay.rules import element_code
 from italian_payroll_engine.pay_item.rounding.policies import money

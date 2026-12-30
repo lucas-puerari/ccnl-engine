@@ -10,7 +10,7 @@ from pydantic import ValidationError
 
 from italian_payroll_engine.compensation.hourly.models import HourlyPay
 from italian_payroll_engine.compensation.hourly.rate.models import SubsectorRise
-from italian_payroll_engine.compensation.proration.hourly_rules import paid_hourly_rate
+from italian_payroll_engine.compensation.proration.hourly.rules import paid_hourly_rate
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,

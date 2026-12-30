@@ -13,7 +13,7 @@ import pytest
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.models import Allowance
-from italian_payroll_engine.compensation.proration.hourly import HourlyBasis
+from italian_payroll_engine.compensation.proration.hourly.models import HourlyBasis
 from italian_payroll_engine.compensation.service_percentage.policies import (
     PAID_BY_PERCENTAGE,
     PERCENTAGE_UNKNOWN,

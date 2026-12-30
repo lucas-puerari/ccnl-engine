@@ -53,8 +53,8 @@ from italian_payroll_engine.compensation.probation_exit.rules import (
     paid_until,
     probation_unknown,
 )
-from italian_payroll_engine.compensation.proration.hourly import HourlyBasis
-from italian_payroll_engine.compensation.proration.hourly_rules import (
+from italian_payroll_engine.compensation.proration.hourly.models import HourlyBasis
+from italian_payroll_engine.compensation.proration.hourly.rules import (
     hourly_ratio,
     paid_holiday_hours,
     paid_hourly_rate,
@@ -62,7 +62,7 @@ from italian_payroll_engine.compensation.proration.hourly_rules import (
     selected_hourly_rate,
     service_hours,
 )
-from italian_payroll_engine.compensation.proration.hourly_rules import (
+from italian_payroll_engine.compensation.proration.hourly.rules import (
     hourly_rule as _hourly_rule,
 )
 from italian_payroll_engine.compensation.proration.month.services import (

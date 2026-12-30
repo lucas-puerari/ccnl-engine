@@ -19,12 +19,12 @@ import pytest
 from italian_payroll_engine import Employment
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
-from italian_payroll_engine.compensation.hourly.inclusive import (
+from italian_payroll_engine.compensation.hourly.inclusive.rules import (
     all_inclusive,
     inclusive_tfr_excluded,
     with_all_inclusive_rate,
 )
-from italian_payroll_engine.compensation.proration.hourly import HourlyBasis
+from italian_payroll_engine.compensation.proration.hourly.models import HourlyBasis
 from italian_payroll_engine.compensation.proration.results import RunProration
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod

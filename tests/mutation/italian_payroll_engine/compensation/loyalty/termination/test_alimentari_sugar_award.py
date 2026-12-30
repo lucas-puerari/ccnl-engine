@@ -229,7 +229,7 @@ def test_permanent_incapacity_is_a_bool() -> None:
 def test_no_hourly_pay_settles_nothing(monkeypatch: pytest.MonkeyPatch) -> None:
     """Without a divisor the hours have no value: nothing is posted."""
     monkeypatch.setattr(
-        "italian_payroll_engine.compensation.loyalty.termination._hourly_pay",
+        "italian_payroll_engine.compensation.loyalty.termination.services._hourly_pay",
         lambda *_: None,
     )
     assert _bonus(_end(WorkerCategory.OPERAIO, TerminationCause.DEATH)) == []

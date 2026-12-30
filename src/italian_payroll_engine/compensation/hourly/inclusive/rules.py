@@ -16,7 +16,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries
-from italian_payroll_engine.compensation.proration.hourly_rules import (
+from italian_payroll_engine.compensation.proration.hourly.rules import (
     selected_hourly_rate,
 )
 

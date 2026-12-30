@@ -145,7 +145,7 @@ def test_no_last_day_does_not_invent_a_dismissal_award() -> None:
 def test_unknown_monthly_wage_does_not_invent_twelfths() -> None:
     """An unpriced annual award cannot imply a pro-rated monetary amount."""
     with patch(
-        "italian_payroll_engine.compensation.loyalty.termination._award_amount",
+        "italian_payroll_engine.compensation.loyalty.termination.services._award_amount",
         return_value=None,
     ):
         assert _awards(_run()) == []

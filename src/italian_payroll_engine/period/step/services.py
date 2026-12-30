@@ -20,7 +20,7 @@ from italian_payroll_engine.compensation.individual.rules import (
 from italian_payroll_engine.compensation.legacy_holiday.services import (
     legacy_holiday_payment,
 )
-from italian_payroll_engine.compensation.loyalty.notice import loyalty_award
+from italian_payroll_engine.compensation.loyalty.services import loyalty_award
 from italian_payroll_engine.compensation.meal.services import meal_benefit_decisions
 from italian_payroll_engine.compensation.overrun.services import overrun_surcharge
 from italian_payroll_engine.compensation.raccordo.services import erc_settlement

@@ -23,7 +23,9 @@ from italian_payroll_engine.compensation.meal.contribution.services import (
     contribution_issue,
 )
 from italian_payroll_engine.compensation.meal.services import meal_benefit_issue
-from italian_payroll_engine.compensation.proration.holiday import paid_holiday_issue
+from italian_payroll_engine.compensation.proration.holiday.validators import (
+    paid_holiday_issue,
+)
 from italian_payroll_engine.compensation.renewal_minimum.services import renewal_minimum
 from italian_payroll_engine.compensation.service_percentage.validators import (
     service_percentage_issues,

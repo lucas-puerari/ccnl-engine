@@ -14,7 +14,9 @@ from italian_payroll_engine.balance.obligation.models import (
     TRATTAMENTO_RECOVERY,
     ULTERIORE_RECOVERY,
 )
-from italian_payroll_engine.compensation.hourly.inclusive import inclusive_tfr_excluded
+from italian_payroll_engine.compensation.hourly.inclusive.rules import (
+    inclusive_tfr_excluded,
+)
 from italian_payroll_engine.compensation.meal.services import meal_benefit
 from italian_payroll_engine.compensation.meal.site.rules import site_meal_exempt
 from italian_payroll_engine.compensation.polling_duty.rules import polling_duty_terms

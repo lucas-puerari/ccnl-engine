@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from italian_payroll_engine.compensation.proration.hourly import HourlyBasis
+from italian_payroll_engine.compensation.proration.hourly.models import HourlyBasis
 from italian_payroll_engine.decision.models import CalculationStatus
 
 _DIVISOR = Decimal(173)

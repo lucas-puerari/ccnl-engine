@@ -17,7 +17,10 @@ from typing import TYPE_CHECKING, cast
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
-from italian_payroll_engine.compensation.loyalty.base import award_pay, counted_months
+from italian_payroll_engine.compensation.loyalty.base.rules import (
+    award_pay,
+    counted_months,
+)
 from italian_payroll_engine.compensation.models import Allowance
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 from tests.unit.italian_payroll_engine.builders import _series
