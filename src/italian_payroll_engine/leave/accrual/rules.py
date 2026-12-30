@@ -384,6 +384,9 @@ def accrue_month(
             twelfths,
             exact=exact,
             fraction_days=summed,
-            ratio=facts.hours_ratio if bucket.unit == "days" else None,
+            ratio=facts.hours_ratio
+            if rules.period_hours is not None and bucket.unit == "days"
+            else None,
+            ferie_ratio=facts.hours_ratio if bucket is LeaveBucket.FERIE else None,
         )
     return account

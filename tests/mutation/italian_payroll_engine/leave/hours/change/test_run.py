@@ -140,6 +140,14 @@ def test_the_end_after_a_reduction_of_the_hours() -> None:
     assert items["notice"] == Decimal("1083.83")
 
 
+def test_ten_days_imported_at_full_time_before_a_half_time_exit() -> None:
+    """Ten days at 1,858 / 26, not ten days at the current 929 / 26."""
+    known = replace(_FERIE, hours_lots=((Decimal(120), Decimal(1)),))
+    same_hours = ("4", _HALF)
+    assert _run(same_hours, same_hours, _FERIE)["leave_ferie"] == Decimal("357.31")
+    assert _run(same_hours, same_hours, known)["leave_ferie"] == Decimal("714.62")
+
+
 def test_the_end_after_a_change_of_level() -> None:
     """From level 4 to level 3: 2,066.23 a month, 79.470385 a day of ferie.
 

@@ -65,7 +65,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/agenti-immobiliari-fiaip",
       "ruleset_version": "2026.2",
-      "source_hash": "5f6690a2650b892093ac54a7f3934f4e3b52d64715270b60abd8c9a813431d1b",
+      "source_hash": "25676f23e019cd549502cbec5034f015539f65a1697242c2a5f30dc386622169",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/agenti-immobiliari-fiaip.json.gz"
@@ -371,7 +371,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ced-assoced",
       "ruleset_version": "2026.2",
-      "source_hash": "6c31d1fb8c79f767a64396336e3c78a1cbfc0f6bc341a073adb69ab0885e4ae4",
+      "source_hash": "2aa9cffd8d90e10bde70bd58c2decb44417ef1d63ffca648679864c02e5968f3",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/ced-assoced.json.gz"
@@ -490,7 +490,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/commercio-confcommercio",
       "ruleset_version": "2026.2",
-      "source_hash": "15f6ed1a4b92f38c4eda7dea3c5b0338ac26db390cba37387c0821cc9f889c33",
+      "source_hash": "10af3484e52578e1dcff06de6ba8d6f01cad9e7b65147dd0c382f4535d16a877",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/commercio-confcommercio.json.gz"
@@ -728,7 +728,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/dmo-federdistribuzione",
       "ruleset_version": "2026.2",
-      "source_hash": "64bd269b9723cab8414baaad363b094d82d7b69cf3d90bc82cd7a8fbf2286afa",
+      "source_hash": "a3f02bc076e4ebde88a6e60e5a07788829861783ade06a5a6fd14134b8c0c17c",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/dmo-federdistribuzione.json.gz"
@@ -1394,7 +1394,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra-viaggiante",
       "ruleset_version": "2026.2",
-      "source_hash": "c868844fa1ac236cb65be94357a123523f59f1ded23687e09cd2fa2df88bcf24",
+      "source_hash": "11dda9d2ced64616167b702518d56eff84b78403aac107efa25ebdd9578622c6",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra-viaggiante.json.gz"
@@ -1411,7 +1411,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra",
       "ruleset_version": "2026.2",
-      "source_hash": "e69ba5e9508a8ca304a100abcb94b7ba33fc055c06638ada19c8be805678f278",
+      "source_hash": "be15586ec817e64ff3258addf5bdddc71f65e099e044ae2b44ba146572c0922b",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra.json.gz"
@@ -2040,7 +2040,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/studi-professionali-confprofessioni",
       "ruleset_version": "2026.2",
-      "source_hash": "c8c9260ea3224f5ad61459d796e26870623ee0a9130e71139bcaf2ceabc440a5",
+      "source_hash": "fcd73e9da5053fcf7110df71be22e8af7dbddc77a3f9ddb720419202bb52e559",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/studi-professionali-confprofessioni.json.gz"
@@ -2091,7 +2091,7 @@
       "valid_to": "2027-03-31",
       "ruleset_id": "ccnl/terziario-confesercenti",
       "ruleset_version": "2026.2",
-      "source_hash": "1816ec2d8b695dd7e41173750cea5493e79be5834ccf3103c80e7ed3d29dd081",
+      "source_hash": "e9cc4f47ba67c7ff6bd0d8a52f87c02277a083f4d288cfa1770b70c2b3f91e11",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/terziario-confesercenti.json.gz"

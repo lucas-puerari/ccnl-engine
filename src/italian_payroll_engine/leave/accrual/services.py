@@ -186,7 +186,7 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
         if request.seniority is None
         else request.seniority.operaio_months,
         part_time_ratio=ratio,
-        hours_ratio=None if rules.period_hours is None else ratio,
+        hours_ratio=month_ratio(request),
         vertical_week_ratio=_vertical_ratio(request),
         worked_weeks=worked_weeks(
             month.year, month.month, period, off | cut.permits, _week_hours(request)

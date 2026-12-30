@@ -264,6 +264,13 @@ FACT_DEFAULTS: Mapping[str, FieldDefault] = {
         "the hours the days matured at are not kept: the days left are worth "
         "the pay in force"
     ),
+    "LeaveBalance.hours_lots": absence_is_fact(
+        "the working time of each part of the ferie is not known: the days are "
+        "worth the pay in force"
+    ),
+    "LeaveBalance.hours_changed": absence_is_fact(
+        "no change of working time stated for the days of the balance"
+    ),
     "LeaveBalance.premium_twelfths": absence_is_fact(
         "the hours of the bank carry no premium of their kind; a bank that pays "
         "one (ASSIV art. 82) rejects unspent hours without it"

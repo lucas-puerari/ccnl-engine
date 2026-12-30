@@ -29,7 +29,10 @@ from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
 )
-from italian_payroll_engine.employment.full_time.rules import part_time_ratio
+from italian_payroll_engine.employment.full_time.rules import (
+    hours_changes,
+    part_time_ratio,
+)
 from italian_payroll_engine.leave.accrual.ferie.rules import leave_year
 from italian_payroll_engine.leave.accrual.rules import accrue_month
 from italian_payroll_engine.leave.accrual.services import accrual_facts
@@ -57,6 +60,7 @@ from italian_payroll_engine.leave.hours.services import (
     day_ratio,
     hours_shares,
     taken_difference,
+    taken_parts,
 )
 from italian_payroll_engine.leave.hours.unstated.rules import hours_notice
 from italian_payroll_engine.leave.inputs import LeaveTakenEvent
@@ -127,6 +131,55 @@ def _monthly_pay(ctx: RunContext, chain: MonthlyPayChain) -> Decimal:
     return money(fixed + run_pay_share(ctx))
 
 
+def _exit_hours_shares(
+    ctx: RunContext, terms: LeaveTerms, account: LeaveAccount, monthly: Decimal
+) -> dict[LeaveBucket, Decimal]:
+    """Keep the pay floor separately from the hours valuation of known lots.
+
+    Returns:
+        The non-default pay shares of the leave buckets.
+    """
+    chains = ctx.month_chains
+    ratio = part_time_ratio(ctx.request) or Decimal(1)
+    pays = [_monthly_pay(ctx, chain) for _, chain in chains.stretches]
+    mean = _monthly_pay(ctx, chains.month)
+    fallback = ferie_share(account, monthly, mean, pays)
+    unknown = fallback.get(LeaveBucket.FERIE, Decimal(1))
+    # Known lots already account for the hours change. Compare rates at
+    # closing hours so the pay floor cannot count that change a second time.
+    known = unknown
+    if hours_changes(ctx.request):
+        mean = _monthly_pay(ctx, chains.full_time.scaled_for_part_time(ratio))
+        known = ferie_share(account, monthly, mean, pays).get(
+            LeaveBucket.FERIE, Decimal(1)
+        )
+    return fallback | hours_shares(
+        account,
+        ctx.cp.year,
+        ratio,
+        terms.period_hours,
+        unknown_ferie_share=unknown,
+        known_ferie_share=known,
+        payment_year=ctx.contract.tctx.payment.year,
+    )
+
+
+def _proportional_chain(ctx: RunContext) -> MonthlyPayChain:
+    """Select the pay elements that may be adjusted for accrual hours.
+
+    Returns:
+        The closing full-time chain stripped of non-proportional allowances.
+    """
+    chains = ctx.month_chains
+    full = chains.full_stretches[-1] if chains.full_stretches else chains.full_time
+    return replace(
+        full,
+        allowances=tuple(
+            (a, v) for a, v in full.allowances if a.part_time_proportionable
+        ),
+    )
+
+
 def _settlement_terms(
     ctx: RunContext, terms: LeaveTerms, account: LeaveAccount | None = None
 ) -> SettlementTerms:
@@ -142,18 +195,18 @@ def _settlement_terms(
     period = ctx.request.employment_period
     divisor = ccnl.parameters.hourly_divisor.period_at(competence)
     chains = ctx.month_chains
-    pays = [_monthly_pay(ctx, chain) for _, chain in chains.stretches]
-    monthly, mean = (_monthly_pay(ctx, c) for c in (chains.closing, chains.month))
-    ratio = part_time_ratio(ctx.request)
+    monthly = _monthly_pay(ctx, chains.closing)
     kept = LeaveAccount() if account is None else account
+    proportional = _proportional_chain(ctx)
     return SettlementTerms(
         leave=terms,
         monthly_pay=monthly,
         hourly_divisor=None if divisor is None else divisor.value,
         hourly_pay_elements=ctx.request.hourly_pay_elements,
-        part_time_ratio=ratio,
-        hours_shares=ferie_share(kept, monthly, mean, pays)
-        | hours_shares(kept, competence.year, ratio or Decimal(1), terms.period_hours),
+        part_time_ratio=part_time_ratio(ctx.request),
+        hours_shares={}
+        if account is None
+        else _exit_hours_shares(ctx, terms, kept, monthly),
         competence_period=ctx.cp,
         payment_date=ctx.contract.tctx.payment,
         tag=ctx.run_id,
@@ -172,6 +225,52 @@ def _settlement_terms(
         else period.leave_cashout_eligible,
         outside_tfr=outside_tfr(chains.closing)
         + shift_average_outside_tfr(ccnl, ctx.request),
+        full_time_hours_pay=proportional.base
+        + proportional.seniority
+        + indemnity_allowances(proportional),
+        full_time_hours_outside_tfr=outside_tfr(proportional),
+    )
+
+
+def _leave_period(
+    rules: LeaveRules | None, event: LeaveTakenEvent
+) -> tuple[int, int | None]:
+    """Find the balance an event is taken from.
+
+    Returns:
+        The leave year, and the month of the event for a bank whose hours are
+        paid a number of months after they were worked.
+    """
+    day = event.event_date
+    bank = None if rules is None else rules.banked_overtime
+    if (
+        bank is not None
+        and bank.payout_after_months is not None
+        and event.bucket is bank.bucket
+    ):
+        return day.year, day.month
+    return leave_year(rules, day), None
+
+
+def _event_parts(
+    ctx: RunContext, rules: LeaveRules | None, event: LeaveTakenEvent
+) -> tuple[tuple[Decimal, Decimal], ...]:
+    """Split a leave event at the changes of working time.
+
+    Returns:
+        Its quantities and the part-time ratio of each, in date order.
+    """
+    request = ctx.request
+    if not hours_changes(request):
+        return ((event.quantity, day_ratio(request, event.event_date)),)
+    agreed = None
+    if rules is not None and event.bucket is LeaveBucket.FERIE:
+        agreed = rules.ferie_week_days
+    return taken_parts(
+        request,
+        event,
+        week_days=agreed or request.full_time_week_days or 5,
+        holidays=ctx.repo.load_national_holidays().in_year(ctx.cp.year),
     )
 
 
@@ -183,26 +282,21 @@ def _taken(
     Returns:
         The account after it, and the difference of days matured at other hours.
     """
-    bank = None if terms.rules is None else terms.rules.banked_overtime
-    rolling = None if bank is None or bank.payout_after_months is None else bank.bucket
     after = [(account, Decimal(1))]
+    in_days = False
     for event in ctx.request.events:
         if isinstance(event, LeaveTakenEvent) and terms.counts(event.bucket):
-            day = event.event_date
-            if event.bucket is rolling:
+            in_days = in_days or event.bucket.unit == "days"
+            year, month = _leave_period(terms.rules, event)
+            for quantity, ratio in _event_parts(ctx, terms.rules, event):
                 account = account.taken(
-                    event.bucket, day.year, event.quantity, accrual_month=day.month
+                    event.bucket, year, quantity, accrual_month=month
                 )
-            else:
-                account = account.taken(
-                    event.bucket, leave_year(terms.rules, day), event.quantity
-                )
-            after.append((account, day_ratio(ctx.request, event.event_date)))
-    clause = terms.period_hours
-    if clause is None:
+                after.append((account, ratio))
+    if not in_days:
         return account, None
     now = _settlement_terms(ctx, terms)
-    return account, taken_difference(tuple(after), now, clause)
+    return account, taken_difference(tuple(after), now, terms.period_hours)
 
 
 def run_leave(
@@ -240,8 +334,9 @@ def run_leave(
     if rules is not None and rules.flexibility is not None:
         account = accrue_weeks(account, rules.flexibility, ctx.request.events, month)
     run = _paid(ctx, account, terms, bank_pay_change, year_end_change)
-    if terms.period_hours is not None:
-        notices += hours_notice(ctx.request, account, run.account)
+    notices += hours_notice(
+        ctx.request, account, run.account, period_hours=terms.period_hours is not None
+    )
     return replace(run, issues=notices)
 
 

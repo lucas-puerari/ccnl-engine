@@ -155,6 +155,8 @@ def waiting_pay(
     injury_on: date,
     span: tuple[date, date],
     off: frozenset[date] = frozenset(),
+    *,
+    adjustment: Decimal = _ZERO,
 ) -> Decimal:
     """Return what the employer pays for the waiting days of ``span``.
 
@@ -165,6 +167,7 @@ def waiting_pay(
         injury_on: Day of the injury.
         span: First and last waiting day in the month; empty when reversed.
         off: Days of ``span`` that are not paid.
+        adjustment: Closing deduction difference when only waiting days remain.
 
     Returns:
         The share of each day on its pay, not rounded.
@@ -174,5 +177,6 @@ def waiting_pay(
         _days(span), key=lambda day: _share_on(rules, statutory, injury_on, day)
     ):
         held = list(same)
-        total += share * pay.owed(held[0], held[-1], off.intersection(held))
+        quota = pay.owed(held[0], held[-1], off.intersection(held))
+        total += share * (quota + (adjustment if held[-1] == span[1] else _ZERO))
     return total

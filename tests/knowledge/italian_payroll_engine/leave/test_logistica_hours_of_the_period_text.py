@@ -151,15 +151,13 @@ def _november(
 
 @pytest.mark.census("logistica-trasporto-confetra")
 def test_the_ferie_taken() -> None:
-    """Five days in November, after 11 of six months and 9.1667 of five.
+    """November uses five of the eleven days accrued before July first.
 
-    To half time: (11 + 4.5833) / 20.1667 = 0.772727 of a full day each, five
-    are 3.863636 against the 2.5 the month pays: 1.363636 x 88.492727 = 120.67.
-    To full time: (5.5 + 9.1667) / 20.1667 = 0.727273, 3.636364 against 5: the
-    same 120.67 less.  Nothing on a year at the same hours.
+    At 1,946.84 / 22, the difference is 2.5 full-time days either way.
+    Nothing on a year at the same hours.
     """
-    assert _paid(_november(40, 20), "leave_hours") == [Decimal("120.67")]
-    assert _paid(_november(20, 40), "leave_hours") == [Decimal("-120.67")]
+    assert _paid(_november(40, 20), "leave_hours") == [Decimal("221.23")]
+    assert _paid(_november(20, 40), "leave_hours") == [Decimal("-221.23")]
     assert _paid(_november(20, 20), "leave_hours") == []
 
 
@@ -172,19 +170,19 @@ def test_the_difference_is_pay() -> None:
     )
     more = _november(40, 20)
 
-    assert more.period_gross - plain.period_gross == Decimal("120.67")
+    assert more.period_gross - plain.period_gross == Decimal("221.23")
     (without,) = (d for d in plain.decisions if d.reason_code == "accrued")
     (with_it,) = (d for d in more.decisions if d.reason_code == "accrued")
     assert Decimal(with_it.inputs["base"]) - Decimal(without.inputs["base"]) == Decimal(
-        "120.67"
+        "221.23"
     )
 
 
 def test_the_element_of_an_omitted_fund_stays_out_of_the_tfr() -> None:
     """Artisan firm, 30.00 for the EBNA "escluso il TFR" (art. 1, p. 104).
 
-    At half time 15.00 in the month, 0.68 for 1 November on a Sunday and 1.363636
-    x 30.00 / 22 = 1.86 in the difference of the days taken: 17.54, and none of
+    At half time 15.00 in the month, 0.68 for 1 November on a Sunday and 2.5
+    x 30.00 / 22 = 3.41 in the difference of the days taken: 19.09, and none of
     it in the TFR base.
     """
 
@@ -202,7 +200,7 @@ def test_the_element_of_an_omitted_fund_stays_out_of_the_tfr() -> None:
         if d.reason_code == "accrued"
     }
 
-    assert outside.period_gross - inside.period_gross == Decimal("17.54")
+    assert outside.period_gross - inside.period_gross == Decimal("19.09")
     assert max(bases) - min(bases) <= Decimal("0.01")
 
 
@@ -210,8 +208,8 @@ def test_the_ferie_of_an_earlier_year() -> None:
     """Five days of 2026 taken in January 2027, whose month matures 1.8333.
 
     Matured at full time and taken at half: 2.5 days more on the 1,976.84 of
-    2027, 2.5 x 1,976.84 / 22 = 224.64.  Matured at half time and
-    taken at full: the pay in force, whole.
+    2027, 2.5 x 1,976.84 / 22 = 224.64. Matured at half time and
+    taken at full time: the pay in force, whole.
     """
 
     def january(matured: str, hours: int) -> list[Decimal]:
@@ -250,21 +248,27 @@ def test_a_balance_without_its_hours_takes_the_pay_in_force() -> None:
     assert notice.blocks is False
 
 
-def test_no_notice_for_a_worker_always_at_full_time() -> None:
-    """The same import, five days taken by who never changed hours."""
+def test_the_notice_keeps_the_main_conditions() -> None:
+    """Ten imported days at current hours, no hours supplement."""
     balance = LeaveBalance(_FERIE, 2025, Decimal(264), Decimal(0))
-    taken = LeaveTakenEvent(date(2026, 11, 10), _FERIE, Decimal(5))
+    taken = LeaveTakenEvent(date(2026, 7, 13), _FERIE, Decimal(10))
 
-    def codes(first: int, then: int) -> set[str]:
-        state = _state(_STAFF, 10, first, then)
+    def messages(first: int, then: int) -> list[str]:
+        state = _state(_STAFF, 6, first, then)
         account = state.accrual.leave.with_balances(balance)
         state = replace(state, accrual=replace(state.accrual, leave=account))
-        run = PayrollRun.regular(2026, 11)
-        return {i.code for i in _run(run, _worker(_STAFF, then), state, taken).issues}
+        result = _run(PayrollRun.regular(2026, 7), _worker(_STAFF, then), state, taken)
+        assert _paid(result, "leave_hours") == []
+        return [i.message for i in result.issues if i.code == "leave_hours_unstated"]
 
-    assert "leave_hours_unstated" not in codes(40, 40)
-    assert "leave_hours_unstated" in codes(20, 40)
-    assert "leave_hours_unstated" in codes(20, 20)
+    expected = (
+        "the balance of ferie 2025 does not say at which hours its days matured: "
+        "they are worth the pay in force; state LeaveBalance.hours_twelfths "
+        "if the hours were others"
+    )
+    assert messages(40, 40) == []
+    assert messages(20, 40) == [expected]
+    assert messages(20, 20) == [expected]
 
 
 def test_an_imported_year_beside_one_that_keeps_its_hours() -> None:

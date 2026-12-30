@@ -29,7 +29,7 @@ class StretchQuota:
 
 @dataclass(frozen=True)
 class MonthRoom:
-    """The room the leaves without employer pay share in one month.
+    """The room the suspensions and unpaid absences share in one month.
 
     Attributes:
         pay: Pay of the month the absences reduce.
@@ -57,8 +57,9 @@ class MonthRoom:
     @property
     def left(self) -> Decimal:
         """The most the next absence deducts, never negative."""
+        cash = self.pay - self.taken
         of_days = self.taken - self.by_the_hour
-        return max(min(self.limit - of_days, self.pay - self.taken), _ZERO)
+        return max(cash if self.covered else min(self.limit - of_days, cash), _ZERO)
 
     def after(self, deducted: Decimal, *, hours: bool) -> MonthRoom:
         """Return the room once an event has deducted ``deducted``.
