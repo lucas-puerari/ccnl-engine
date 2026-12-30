@@ -60,6 +60,12 @@ Il motore solleva `InvalidInputError` se:
 - Paghi prima dell’ultimo pagamento chiuso o in un altro anno fiscale (`tax_cash_state` o `tax_year`).
 - Tenti di pagare una mensilità aggiuntiva nel mese della cessazione o dopo, quando il cedolino finale l’ha già liquidata (`payroll_run`).
 
+### Straordinario pagato il mese dopo { #overtime-paid-the-month-after }
+
+Alcuni contratti pagano lo straordinario con la busta del mese dopo: ABI, per esempio. Calcola prima `PayrollRun.adjustment` per il mese in cui le ore sono state lavorate, con la data di pagamento del mese dopo e i dati del rapporto di allora. Poi calcola la busta del mese dopo, partendo dallo stato che la rettifica ha chiuso.
+
+Le ore prendono la paga del mese di lavoro. I contributi restano in quel mese; l'IRPEF segue il pagamento, con la regola del 12 gennaio. Indica le ore una volta sola: sono due calcoli da riportare nello stesso cedolino.
+
 ## Salvare e ricaricare lo stato
 
 Usa `stored_state_to_json()` e `stored_state_from_json()` da `italian_payroll_engine.inputs`. `stored_closing_state(result)` registra il motore e la versione del bundle del risultato, anche se hai fornito un repository diverso. `stored_imported_state(state)` identifica i saldi importati (`StateOrigin.OPENING_BALANCES`, senza versione del bundle). Se ripeti un piano già finito e non ottieni uno stato finale, conserva il `StoredState` iniziale: non puoi salvarlo dal risultato vuoto.
