@@ -2,7 +2,7 @@
 
 160 / 8 = 20 days for a five-day worker. The article does not increase
 this entitlement after five years: at level D, October 2026 base pay of
-1,674.71 / 174 * 16 hours is 153.99 for the two spurious days.
+1,674.71 / 174 * 16 hours is 154.00 for the two spurious days.
 """
 
 from datetime import date

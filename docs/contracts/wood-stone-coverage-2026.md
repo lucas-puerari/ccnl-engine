@@ -1,6 +1,6 @@
 # Legno e lapidei: clausole ricontrollate (29 dicembre 2026) { #wood-and-stone-checked-coverage-readings-29-december-2026 }
 
-Lacuna nella copertura (rinnovo 2018, p. 20): il contratto di reinserimento conserva il posto per 70 giorni complessivi di malattia e paga la malattia solo entro questo limite. Il motore non calcola il limite. Il datore di lavoro deve quindi indicare quando finisce la conservazione del posto.
+Malattia nel contratto di reinserimento (rinnovo 2018, p. 20): il contratto di reinserimento conserva il posto per 70 giorni complessivi di malattia e paga la malattia solo entro questo limite. Il motore applica il limite quando il contratto indica la clausola di reinserimento e la data di assunzione.
 
 Le pagine citate sotto si riferiscono al CCNL firmato nel 2014, ai rinnovi del 2018 e del 2022 e alle tabelle del 2024. Queste note non modificano le regole retributive.
 
@@ -15,8 +15,9 @@ Le pagine citate sotto si riferiscono al CCNL firmato nel 2014, ai rinnovi del 2
 - Fascia dell'80% per il quinto semestre degli impiegati del legno (rinnovo 2018, p. 6): si trova a p. 6, non a p. 7. L'importo di 1.520,52 € resta invariato.
 - Ultima tranche del livello 5 della pietra PMI (tabelle 2024, p. 11): si trova a p. 11, non a p. 12. L'importo di 1.775,71 € resta invariato.
 - Clausola sul decesso (2014, art. 81, pp. 67-68): è una norma del legno. Per la pietra, la disposizione equivalente su preavviso e TFR deriva dall'art. 2122 del Codice civile, non dall'art. 81 del legno. Gli importi illustrati di 42,41 € / 44,40 € non cambiano.
-- Festa del patrono (2014, art. 39, p. 35): se cade di domenica, le parti possono concordare un altro giorno in sostituzione. In quel caso non è dovuta la quota domenicale di 63,07 € per la festa del patrono stessa. Senza questo accordo, l'esempio mantiene la quota originaria.
-- Scatti maturati entro il 1980 (2014, art. 45, pp. 43-44; rinnovo 2024, p. 4): ciascuno vale 2,06 €. Il datore di lavoro indica questo importo **dentro** `SeniorityFact.earned.monthly`, senza aggiungerlo di nuovo. Il lavoratore che ha anche raggiunto il massimo entro il 31 dicembre 2024 riceve i 5 € separati calcolati dalla regola sull'anzianità.
+- Preavviso degli impiegati della pietra (rinnovo 2024, art. 99, p. 6): il testo non dice più che chi riceve la disdetta può chiudere subito senza indennità. Quella facoltà resta solo agli impiegati del legno (2014, art. 86, p. 69). Se l'azienda interrompe il preavviso di chi si è dimesso, il motore lo segnala e non calcola l'importo.
+- Festa del patrono (2014, art. 35, p. 35): se cade di domenica, le parti possono concordare un altro giorno in sostituzione. In quel caso non è dovuta la quota domenicale di 63,07 € per la festa del patrono stessa. Senza questo accordo, l'esempio mantiene la quota originaria.
+- Scatti maturati entro il 1980 (2014, art. 45, pp. 43-44; rinnovo 2024, p. 4): agli impiegati in servizio spettano 2,06 € **in più** per ciascuno scatto già maturato; non è il valore dello scatto. Il datore di lavoro indica questo importo **dentro** `SeniorityFact.earned.monthly`, senza aggiungerlo di nuovo. Il lavoratore che ha anche raggiunto il massimo entro il 31 dicembre 2024 riceve i 5 € separati calcolati dalla regola sull'anzianità.
 - Ore del sesto giorno nella pietra (2014, artt. 27 bis e 29 bis, pp. 31-32): oltre l'orario ordinario settimanale, si applica il 28% alle prime due ore e il 50% alle successive, non l'8% ordinario scelto da chi inserisce i dati. Un esempio con l'8% deve indicare una condizione diversa, senza straordinario. La base resta invariata.
 
 ## Letture dichiarate ancora aperte { #declared-readings-still-open }

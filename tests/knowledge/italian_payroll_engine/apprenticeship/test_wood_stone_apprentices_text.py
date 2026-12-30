@@ -6,12 +6,13 @@ percentage. March 2026 table (2024 signed tables, pp. 4, 6): wood D
 The wood and stone scales are separate despite matching percentages.
 """
 
+from datetime import date
 from decimal import Decimal
 
 import pytest
 
 from italian_payroll_engine import EmployerProfile, Headcount
-from italian_payroll_engine.inputs import Apprentice, WorkerCategory
+from italian_payroll_engine.inputs import Apprentice, EmploymentPeriod, WorkerCategory
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     amounts,
     commercio_run,
@@ -70,7 +71,7 @@ def test_wood_manual_group_three_all_five_bands() -> None:
         )
 
 
-def test_qualified_or_pmi_completion_changes_pay_not_elapsed_semester() -> None:
+def test_qualified_completion_changes_pay_not_elapsed_semester() -> None:
     """2018 art. 56(5)-(8), pp. 5-7: earlier completion ends reduced pay."""
     # Relevant qualification: six months off the group-3 36-month term.
     assert _base(
@@ -81,43 +82,40 @@ def test_qualified_or_pmi_completion_changes_pay_not_elapsed_semester() -> None:
         (i.amount for i in qualified.pay_items if i.item_id.startswith("base_salary")),
         Decimal(0),
     ) == Decimal("1552.82")  # +77.64 when the caller records completion
-    # PMI: the 60-month group-2 term ends no later than month 36, for pay too.
-    assert _base("D", 36, "gruppo_2_legno", WorkerCategory.OPERAIO) == Decimal(
-        "1475.74"
-    )
-    completed = march_run(_ID, "D", WorkerCategory.OPERAIO)
-    assert sum(
-        (i.amount for i in completed.pay_items if i.item_id.startswith("base_salary")),
-        Decimal(0),
-    ) == Decimal("1639.71")  # +163.97 on artisan comparison base; PMI table differs
 
 
-def test_pmi_apprenticeship_ends_at_36_months_for_both_materials() -> None:
-    """Art. 56(6), 2018 p. 5: caller records completion at month 36.
+@pytest.mark.parametrize(
+    ("level", "sector", "track", "whole", "capped", "third_year"),
+    [
+        ("D", "legno_pmi", "gruppo_2_legno_pmi", "1650.71", "1591.47", "1452.62"),
+        ("5", "lapidei_pmi", "gruppo_2_lapidei_pmi", "1729.71", "1667.72", "1522.14"),
+    ],
+)
+def test_pmi_apprenticeship_ends_at_36_months(
+    level: str, sector: str, track: str, whole: str, capped: str, third_year: str
+) -> None:
+    """Art. 56(6), 2018 p. 5: three years at most, pay included.
 
-    At month 36 the craft group-2 track receives 90% of the PMI minimum; after the
-    three-year maximum it receives the whole PMI minimum, not craft pay.
+    The third year pays 88%; from month 36 the whole PMI minimum is due
+    without any statement of the end, not the 90% of the craft firms. In the
+    twelve months of reduced contributions art. 56(8) holds the net at the one
+    of a qualified worker, hence the lower gross.
     """
-    for level, sector, track, minimum, apprentice_pay in (
-        ("D", "legno_pmi", "gruppo_2_legno", "1650.71", "1485.64"),
-        ("5", "lapidei_pmi", "gruppo_2_lapidei", "1729.71", "1556.74"),
-    ):
-        employer = EmployerProfile(headcount=Headcount(20), subsector=sector)
-        before = commercio_run(
-            employer=employer,
+
+    def base(months: int, hired: date) -> list[Decimal]:
+        run = commercio_run(
+            employer=EmployerProfile(headcount=Headcount(20), subsector=sector),
             ccnl_id=_ID,
             level_code=level,
             category=WorkerCategory.OPERAIO,
-            contract_type=Apprentice(36, track=track),
+            contract_type=Apprentice(months, track=track, suspension_days=()),
+            employment_period=EmploymentPeriod(hired),
         )
-        after = commercio_run(
-            employer=employer,
-            ccnl_id=_ID,
-            level_code=level,
-            category=WorkerCategory.OPERAIO,
-        )
-        assert amounts(before, "base_salary") == [Decimal(apprentice_pay)]
-        assert amounts(after, "base_salary") == [Decimal(minimum)]
+        return amounts(run, "base_salary")
+
+    assert base(35, date(2023, 2, 1)) == [Decimal(third_year)]
+    assert base(36, date(2023, 1, 1)) == [Decimal(capped)]
+    assert base(50, date(2021, 11, 1)) == [Decimal(whole)]
 
 
 def test_stone_operai_semesters() -> None:
