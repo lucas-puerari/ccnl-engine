@@ -55,6 +55,7 @@ if TYPE_CHECKING:
 
     from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
     from italian_payroll_engine.sickness.day.models import SickPayRules
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
     from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
 
 __all__ = [
@@ -279,17 +280,21 @@ def _walk(
         yield day, index, denied_day(kind, index, day, rules)
 
 
-def _accessory_exempt(episode: SicknessEpisode, day: date) -> bool:
-    """Whether the caller declares protected service illness or treatment.
+def _accessory_exempt(episode: SicknessEpisode, day: date, ccnl: SicknessRules) -> bool:
+    """Check statutory and contractual protections for a date of illness.
 
     Returns:
-        True for service cause, serious illness, hospital or protected therapy.
+        Whether the day keeps its accessory pay.
     """
     return (
-        episode.service_cause is True
+        (episode.service_cause is True and ccnl.service_cause_full_pay)
         or episode.serious_illness is True
         or day in (episode.excluded_comporto_days or ())
         or any(first <= day <= last for first, last in episode.hospital_stays or ())
+        or (
+            ccnl.hospital_convalescence_preserves_accessory
+            and any(first <= day <= last for first, last in episode.convalescence or ())
+        )
     )
 
 
@@ -298,16 +303,18 @@ def _same_accessory_window(
     previous: SickDaySegment,
     day: date,
     index: int,
-    limit: int | None,
+    ccnl: SicknessRules,
 ) -> bool:
     """Check whether adjacent days share the first-days treatment.
 
     Returns:
         True if the accessory-pay cut does not change between them.
     """
+    limit = ccnl.first_days_without_accessory_pay
     return limit is None or (
         (previous.first_index <= limit) == (index <= limit)
-        and _accessory_exempt(episode, previous.last) == _accessory_exempt(episode, day)
+        and _accessory_exempt(episode, previous.last, ccnl)
+        == _accessory_exempt(episode, day, ccnl)
     )
 
 
@@ -329,9 +336,7 @@ def classify_days(
         last = segments[-1] if segments else None
         if (
             last is not None
-            and _same_accessory_window(
-                episode, last, day, index, rules.ccnl.first_days_without_accessory_pay
-            )
+            and _same_accessory_window(episode, last, day, index, rules.ccnl)
             and all(getattr(last, k) == v for k, v in vars(treatment).items())
             and not gross_holiday_boundary(
                 rules.ccnl.holiday, rules.holidays, day, last.last

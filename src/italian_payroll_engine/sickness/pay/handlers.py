@@ -37,6 +37,7 @@ from italian_payroll_engine.sickness.day.unit.rules import (
     segment_units,
 )
 from italian_payroll_engine.sickness.hospital.rules import before_reduction
+from italian_payroll_engine.sickness.owed.rules import is_accessory
 from italian_payroll_engine.sickness.pay.agreed.rules import treatment_pay
 from italian_payroll_engine.sickness.pay.daily_share import with_daily_share
 from italian_payroll_engine.sickness.pay.hourly import hourly_segment_pay
@@ -320,16 +321,7 @@ def _restored_accessory(
     Returns:
         Restored payment, or ``None`` if no accessory is due.
     """
-    protected = _accessory_exempt(episode, segment.first)
-    if episode.service_cause is True and not rules.ccnl.service_cause_full_pay:
-        protected = (
-            episode.serious_illness is True
-            or segment.first in (episode.excluded_comporto_days or ())
-            or any(
-                first <= segment.first <= last
-                for first, last in episode.hospital_stays or ()
-            )
-        )
+    protected = _accessory_exempt(episode, segment.first, rules.ccnl)
     if protected and segment.kind in _PAID_KINDS:
         excluded = rules.ccnl.owed.excluded if rules.ccnl.owed else ()
         restored = money(
@@ -337,7 +329,8 @@ def _restored_accessory(
                 (
                     value
                     for allowance, value in chain.allowances
-                    if allowance.accessory_pay and allowance.code in excluded
+                    if allowance.code in excluded
+                    and is_accessory(allowance, rules.ccnl)
                 ),
                 _ZERO,
             )
@@ -378,7 +371,8 @@ def _without_accessory(
         (
             value
             for allowance, value in chain.allowances
-            if allowance.accessory_pay and allowance.code not in excluded_codes
+            if allowance.code not in excluded_codes
+            and is_accessory(allowance, rules.ccnl)
         ),
         _ZERO,
     )

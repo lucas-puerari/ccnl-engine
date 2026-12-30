@@ -1498,9 +1498,10 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_accessory_hospital_text.py::test_first_day_loses_only_accessory_and_hospital_keeps_it"
+        "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_accessory_hospital_text.py::test_first_day_loses_only_accessory_and_hospital_keeps_it",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_accessory_hospital_text.py::test_qualifying_recovery_after_hospital_keeps_accessory"
       ],
-      "remediation": "Art. 131 p. 156: certified day hospital and hospital-equivalent dates retain EUR 4.14/day of professional allowance at level III (EUR 124.26/30); ordinary illness loses it for the first ten days. The caller supplies the certified protected dates."
+      "remediation": "Art. 131 p. 156: certified day hospital and hospital-equivalent dates retain EUR 4.14/day of professional allowance at level III (EUR 124.26/30); ordinary illness loses it for the first ten days. The caller supplies the certified protected dates. Certified post-hospital convalescence is also protected under CCNL 21 February 2002 art. 17(9)(a)."
     },
     {
       "id": "sickness_eighteen_month_comporto",

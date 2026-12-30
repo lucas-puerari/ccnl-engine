@@ -77,7 +77,9 @@ class SundayHolidayPay(BaseModel):
         holidays: The day codes of the national holiday calendar (``MM-DD``
             or ``easter_monday``) the CCNL pays on a Sunday; ``11-04`` for
             4 November, celebrated on the first Sunday of November (L.
-            54/1977 art. 1 c. 2), paid with the same quota.
+            54/1977 art. 1 c. 2), paid with the same quota. An empty list
+            explicitly grants no ordinary quota, including where the law's
+            fallback is disapplied (L. 266/2005 art. 1 c. 224).
         divisor: The divisor of the daily pay the clause names (Chimica
             art. 16 point 2: 25); ``None`` for the CCNL absence divisor.
         excluded: The allowance codes the clause leaves out of the monthly
@@ -168,7 +170,7 @@ class SundayHolidayPay(BaseModel):
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    holidays: tuple[str, ...] = Field(min_length=1)
+    holidays: tuple[str, ...]
     added_from: tuple[AddedHolidays, ...] = ()
     divisor: Decimal | None = Field(default=None, gt=0)
     excluded: frozenset[str] = frozenset()

@@ -13,13 +13,16 @@ if TYPE_CHECKING:
     from datetime import date
 
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.models import Allowance
     from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
     from italian_payroll_engine.sickness.day.models import DayTreatment, SickPayRules
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
     from italian_payroll_engine.sickness.models import SicknessEpisode
     from italian_payroll_engine.sickness.owed.models import OwedSickPay
 
 __all__ = [
     "hourly_share",
+    "is_accessory",
     "kept_share",
     "owed_treatment",
     "pay_share",
@@ -28,6 +31,17 @@ __all__ = [
 
 _ONE = Decimal(1)
 _ZERO = Decimal(0)
+
+
+def is_accessory(allowance: Allowance, ccnl: SicknessRules) -> bool:
+    """Read the allowance classification without guessing from its name.
+
+    Returns:
+        Whether the allowance is flagged or its individual code is listed.
+    """
+    return allowance.accessory_pay or (
+        allowance.individual and allowance.code in ccnl.individual_accessory_pay_codes
+    )
 
 
 def pay_share(chain: MonthlyPayChain | None, owed: OwedSickPay | None) -> Decimal:

@@ -42,5 +42,20 @@ def test_first_day_loses_only_accessory_and_hospital_keeps_it() -> None:
     for episode in (
         SicknessEpisode("hospital", _DAY, _DAY, hospital_stays=((_DAY, _DAY),)),
         SicknessEpisode("day_hospital", _DAY, _DAY, excluded_comporto_days=(_DAY,)),
+        SicknessEpisode("service_cause", _DAY, _DAY, service_cause=True),
     ):
         assert _payment(episode) == (Decimal("108.17"), Decimal("108.17"))
+
+
+def test_qualifying_recovery_after_hospital_keeps_accessory() -> None:
+    """Two protected days: (2,892.11 + 229.04 + 124.26) * 2 / 30 = 216.36."""
+    next_day = date(2026, 3, 3)
+    episode = SicknessEpisode(
+        "hospital_and_recovery",
+        _DAY,
+        next_day,
+        hospital_stays=((_DAY, _DAY),),
+        convalescence=((next_day, next_day),),
+    )
+    deducted, sick_pay = _payment(episode)
+    assert deducted == sick_pay == Decimal("216.36")

@@ -467,7 +467,7 @@
               "section": "Art. 16 - Indennità di direzione di struttura complessa",
               "quote": "A decorrere dall’1.1.2024, il valore annuo lordo per tredici mensilità dell’indennità di direzione di struttura complessa di cui all’art. 80 del CCNL 23.1.2024, è rideterminato in € 11.157,00."
             },
-            "transformation": "Paid with the role 'direttore_sc', the dirigente with an incarico di direzione di struttura complessa (art. 22 c. 1 par. I lett. a CCNL 23.1.2024), on 13 payments; in the TFR base and in the end-of-service base: the INPDAP nota operativa n. 32 of 5 November 2008 lists the same indennità (then art. 41 c. 1 CCNL 8.6.2000) among the 'elementi retributivi' 'utili ai fini IPS' and adds 'Ai fini TFR sono utili le stesse voci valutabili ai fini IPS'.",
+            "transformation": "Paid with the role 'direttore_sc', the dirigente with an incarico di direzione di struttura complessa (art. 22 c. 1 par. I lett. a CCNL 23.1.2024), on 13 payments; in the TFR base and in the end-of-service base: the INPDAP nota operativa n. 32 of 5 November 2008 lists the same indennità (then art. 41 c. 1 CCNL 8.6.2000) among the 'elementi retributivi' 'utili ai fini IPS' and adds 'Ai fini TFR sono utili le stesse voci valutabili ai fini IPS'. Accessory for D.L. 112/2008 art. 71(1): CCNL 23 January 2024 art. 60(1)(b), printed p. 94.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -479,7 +479,8 @@
               "review_id": "2026-11-28-ai-dirigenza-sanitaria-area-sanita-aran-position-overtime"
             },
             "note": "TFR relevance read from https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%201281%20del%2029-03-2019_Allegato%20n%203.pdf (sha256 0f11d9163bf57f2f618d4623a5df29ab99c4bb88be103cd15080ebcc7784c172), PDF p. 3: 'indennità di incarico di direzione di struttura complessa nelle misure previste dall’art. 41–comma 1- CCNL 8.06.2000 [...] per 13 mensilità.'"
-          }
+          },
+          "accessory_pay": true
         },
         {
           "code": "ANTICIPAZIONE_2025_2027",
@@ -636,7 +637,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
-    "source_hash": "b857c3a7264b96041c624ab4a884f804cac3e3e4592abceda88985160e1c2fd7",
+    "source_hash": "c2552a5c81247f9b52f7376cdcb8b8646dd4d924dc8b154059f754053b4131cc",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -1184,7 +1185,7 @@
           "verification_status": "unverified",
           "effective_from": "2022-01-01"
         },
-        "transformation": "Comporto of several illnesses (2026-11-01): the comporto sums the sick days of the 36 months before the day, up to 540, on top of the 540 days of one illness. Source: https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf, p. 65 (sha256 de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375): 'Ai fini della maturazione del predetto periodo, si sommano tutte le assenze per malattia intervenute nei tre anni precedenti l’ultimo episodio morboso in corso.'"
+        "transformation": "Comporto of several illnesses (2026-11-01): the comporto sums the sick days of the 36 months before the day, up to 540, on top of the 540 days of one illness. Source: https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf, p. 65 (sha256 de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375): 'Ai fini della maturazione del predetto periodo, si sommano tutte le assenze per malattia intervenute nei tre anni precedenti l’ultimo episodio morboso in corso.' D.L. 112/2008 art. 71(1) removes classified accessory pay on ordinary days 1 to 10 of each illness, including linked certificates. CCNL 23 January 2024 art. 60(1) and art. 66: tabular pay and health specificity are basic; the complex unit direction allowance is accessory. The renewal advance stays paid. CCNL 23 January 2024 art. 38(10)-(11) preserves accessory pay for certified post-hospital convalescence; art. 40(1)-(2) preserves individual pay for a recognised, still eligible service cause."
       },
       "tiers": [
         {
@@ -1209,7 +1210,10 @@
           "window_months": 36,
           "comporto_days": 540
         }
-      ]
+      ],
+      "first_days_without_accessory_pay": 10,
+      "hospital_convalescence_preserves_accessory": true,
+      "service_cause_full_pay": true
     },
     "notice": {
       "bands": [
@@ -1384,25 +1388,21 @@
       }
     },
     "sunday_holidays": {
-      "holidays": [
-        "04-25",
-        "05-01",
-        "06-02"
-      ],
+      "holidays": [],
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "l-260-1949-art5",
-            "title": "L. 27 maggio 1949 n. 260, art. 5 (testo vigente)",
+            "document_id": "l-266-2005-art1-c224",
+            "title": "L. 23 dicembre 2005 n. 266, art. 1 c. 224",
             "kind": "legge",
-            "url": "https://www.normattiva.it/atto/caricaArticolo?art.versione=2&art.idGruppo=0&art.flagTipoArticolo=0&art.codiceRedazionale=049U0260&art.idArticolo=5&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1949-05-31&art.progressivo=0",
-            "sha256": "ed0f71cdb9682a60e84f95ac8229ce1f608faf5a9e2ecd2fb261dc047a457426"
+            "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.versione=1&art.idGruppo=0&art.flagTipoArticolo=0&art.codiceRedazionale=005G0293&art.idArticolo=1&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=2005-12-29&art.progressivo=3",
+            "sha256": "f8dedc9457bb1dd52703044e6be45bd2de332ae0dc56542c95f9837dc1d455ee"
           },
-          "quote": "Qualora la festivita' ricorra nel giorno di domenica, spettera' ai lavoratori stessi, oltre la normale retribuzione globale di fatto giornaliera, compreso ogni elemento accessorio, anche una ulteriore retribuzione corrispondente all'aliquota giornaliera",
-          "section": "Art. 5"
+          "quote": "in materia di retribuzione nelle festivita' civili nazionali ricadenti di domenica.",
+          "section": "Art. 1 c. 224"
         },
-        "transformation": "The CCNL text read is silent on the holidays falling on a Sunday: the law pays the civil holidays only; art. 5 names the 'Stato, enti pubblici e datori privati', and the maintainer decided on 2026-11-15 that it applies to public employment (documents read: https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf, sha256 78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a; https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf, sha256 de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375)"
+        "transformation": "No statutory extra daily quota under L. 260/1949 art. 5 c. 3. This does not change contractual holidays, pay for work performed, or compensatory rest. Final judgments already formed when L. 266/2005 took effect are saved and are outside the bundled calculation."
       }
     },
     "capability_basis": {

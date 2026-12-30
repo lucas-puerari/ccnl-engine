@@ -175,6 +175,11 @@ class SicknessRules(BaseModel):
             absence rules' (lavoro domestico: calendar days, in thirtieths).
         holiday: The target of a national holiday in the sickness.
         owed: Elements out of the treatment, and its loss by a missed check.
+        individual_accessory_pay_codes: Caller-supplied monthly element codes
+            explicitly identified as accessory by this agreement.
+        hospital_convalescence_preserves_accessory: Certified post-hospital
+            convalescence retains accessory pay when the agreement equates
+            it to hospitalisation for pay.
         short_absence_deductions: Deductions and double counting of the
             short events of a year (Igiene ambientale art. 43 G), applied
             when the employer states the option; ``None`` for none.
@@ -195,6 +200,8 @@ class SicknessRules(BaseModel):
     serious_day_bands: tuple[SicknessDayBand, ...] = Field(default=())
     service_cause_full_pay: bool = False
     first_days_without_accessory_pay: int | None = Field(default=None, ge=1)
+    individual_accessory_pay_codes: tuple[str, ...] = ()
+    hospital_convalescence_preserves_accessory: bool = False
     medical_visit_hours_limit: Decimal | None = Field(default=None, gt=0)
     medical_visit_level_codes: tuple[str, ...] = ()
     medical_visit_provenance: RuleProvenance | None = None
