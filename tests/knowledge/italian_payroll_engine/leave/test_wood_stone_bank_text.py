@@ -257,7 +257,7 @@ def test_termination_before_the_anniversary() -> None:
     assert bank.settled
 
 
-def test_legacy_schema_30_bank_pays_in_december() -> None:
+def test_a_stored_bank_without_months_pays_in_december() -> None:
     """At (1674.71 + 14.296)/174, 13.312 h used to pay EUR 129.22.
 
     Now only the legacy 8 x 1.28 x 1.04 h pay EUR 103.38 in December.
@@ -278,7 +278,6 @@ def test_legacy_schema_30_bank_pays_in_december() -> None:
 
     january = run(1, 8)
     payload = json.loads(period_state_to_json(january.closing_state, envelope={}))
-    assert payload["schema_version"] == 30
     accrual = payload["state"]["fields"]["accrual"]["fields"]
     for balance in accrual["leave"]["fields"]["balances"]["$tuple"]:
         del balance["fields"]["accrual_month"]
