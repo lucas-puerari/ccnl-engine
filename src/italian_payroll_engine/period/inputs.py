@@ -34,8 +34,6 @@ from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.validators import reject, require_date, require_instances
 
 if TYPE_CHECKING:
-    from decimal import Decimal
-
     from italian_payroll_engine.compensation.change.rules import MonthSegment
     from italian_payroll_engine.employment.contract.types import Permanent
     from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm

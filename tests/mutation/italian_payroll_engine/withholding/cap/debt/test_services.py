@@ -12,6 +12,7 @@ import pytest
 from italian_payroll_engine.balance.cash.models import TaxCashState
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.balance.obligation.models import EmploymentObligations
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.pay_item.facade import CompetencePeriod
 from italian_payroll_engine.pay_item.services import _make_entry
@@ -25,19 +26,27 @@ _D = Decimal
 
 
 @pytest.mark.parametrize(
-    ("opening", "net", "final", "residual", "adjustment"),
+    ("opening", "net", "final", "end_day", "residual", "adjustment", "code"),
     [
-        ("0", "25", False, "0", "0"),
-        ("10", "0", False, "10", "0"),
-        ("10", "-5", False, "15", "5"),
-        ("10", "5", False, "5", "-5"),
-        ("10", "5.005", False, "4.995", "-5.005"),
-        ("10", "25", True, "0", "-10"),
-        ("10", "5", True, "5", "-5"),
+        ("0", "25", False, None, "0", "0", None),
+        ("10", "0", False, None, "10", "0", None),
+        ("10", "-5", False, None, "15", "5", "net_pay_debt_carried"),
+        ("10", "-5", False, 26, "15", "5", "net_pay_debt_residual"),
+        ("10", "-5", False, 27, "15", "5", "net_pay_debt_carried"),
+        ("10", "5", False, None, "5", "-5", None),
+        ("10", "5.005", False, None, "4.995", "-5.005", None),
+        ("10", "25", True, None, "0", "-10", None),
+        ("10", "5", True, None, "5", "-5", "net_pay_debt_residual"),
     ],
 )
 def test_settle_net_pay_debt(
-    opening: str, net: str, final: bool, residual: str, adjustment: str
+    opening: str,
+    net: str,
+    final: bool,
+    end_day: int | None,
+    residual: str,
+    adjustment: str,
+    code: str | None,
 ) -> None:
     """The signed net movement and the balance account for every amount once."""
     cp = CompetencePeriod(year=2026, month=3)
@@ -53,7 +62,14 @@ def test_settle_net_pay_debt(
             installment_run=SimpleNamespace(final=final),
             cp=cp,
             run_id="2026-03-regular",
-            request=SimpleNamespace(payment_date=paid),
+            request=SimpleNamespace(
+                payment_date=paid,
+                employment_period=(
+                    None
+                    if end_day is None
+                    else EmploymentPeriod(date(2026, 1, 1), paid.replace(day=end_day))
+                ),
+            ),
         ),
     )
     account = (
@@ -64,7 +80,7 @@ def test_settle_net_pay_debt(
     ledger = (_make_entry("base", "base", "base", cp, paid, account, abs(_D(net))),)
     debt = settle_net_pay_debt(ctx, ledger)
     assert debt.residual == _D(residual)
-    assert debt.carried == (_D(0) if final else debt.residual)
+    assert debt.carried == (_D(0) if code == "net_pay_debt_residual" else debt.residual)
     assert run_net(ledger + debt.entries) == _D(net) + _D(adjustment)
     assert debt.residual == _D(opening) + _D(adjustment)
     if _D(adjustment):
@@ -81,6 +97,8 @@ def test_settle_net_pay_debt(
     else:
         assert debt.entries == ()
         assert debt.decisions == ()
-    assert tuple(issue.code for issue in debt.issues) == (
-        ("net_pay_debt_residual",) if final and _D(residual) else ()
-    )
+    assert tuple(issue.code for issue in debt.issues) == ((code,) if code else ())
+    if code == "net_pay_debt_carried":
+        (notice,) = debt.issues
+        assert not notice.blocks
+        assert notice.message.startswith(f"this pay leaves {_D(adjustment)} ")

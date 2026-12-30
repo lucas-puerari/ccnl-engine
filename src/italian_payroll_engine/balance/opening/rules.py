@@ -31,8 +31,7 @@ The history is missing when:
   in it;
 - the employment began before the competence year of the run, or its start
   is not stated, and the state carries nothing of an earlier tax year: no
-  run closed and no cash history. A tax year label and net pay debt do not
-  establish that history.
+  run closed and no tax year bound. An unbound net pay debt is not history.
 """
 
 from __future__ import annotations
@@ -174,9 +173,12 @@ def _order(run_id: PayrollRunId) -> tuple[int, int, int, int]:
 
 
 def _carries_nothing(opening: PeriodState) -> bool:
-    """Check for prior runs or cash history, ignoring a standalone debt."""
+    """Check for prior runs or cash history, ignoring a standalone debt.
+
+    Returns:
+        Whether the state carries no history of earlier payroll.
+    """
     cash = opening.cash
     return not opening.accrual.competence_runs and cash == TaxCashState(
-        tax_year=cash.tax_year,
         obligations=EmploymentObligations(net_pay_debt=cash.obligations.net_pay_debt),
     )

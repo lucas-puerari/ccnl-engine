@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import cast
@@ -49,7 +50,9 @@ def test_debt_survives_tax_year_rollover() -> None:
             net_pay_debt=Decimal("10000.00"),
         )
     )
-    assert _carries_nothing(imported)
+    assert not _carries_nothing(imported)
+    unbound = replace(imported, cash=replace(imported.cash, tax_year=None))
+    assert _carries_nothing(unbound)
     result = engine.calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 12),

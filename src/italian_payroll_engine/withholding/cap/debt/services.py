@@ -44,14 +44,18 @@ def settle_net_pay_debt(
     or remittance. A final residual is reported but is not a payroll carry.
 
     Returns:
-        The net-only posting, debt balance and final residual issue if needed.
+        The net-only posting, debt balance and any shortfall or residual issue.
     """
     opening = ctx.opening.cash.obligations.net_pay_debt
     net = run_net(entries)
     shortfall = max(_ZERO, -net)
     recovered = min(opening, max(_ZERO, net))
     residual = opening + shortfall - recovered
-    final = ctx.installment_run.final
+    period = ctx.request.employment_period
+    ended = None if period is None else period.ended_on
+    final = ctx.installment_run.final or (
+        ended is not None and ended < ctx.request.payment_date
+    )
     posted: tuple[LedgerEntry, ...] = ()
     decisions: tuple[CalculationDecision, ...] = ()
     if shortfall or recovered:
@@ -95,6 +99,20 @@ def settle_net_pay_debt(
                 ),
                 status=CalculationStatus.PROVISIONAL,
                 cause=IssueCause.CONDITION,
+            ),
+        )
+    elif shortfall:
+        issues = (
+            CalculationIssue(
+                code="net_pay_debt_carried",
+                capability=CAPABILITY,
+                message=(
+                    f"this pay leaves {shortfall} of new payroll debt to recover "
+                    "from later payslips; INPS contributions are remitted in full"
+                ),
+                status=CalculationStatus.PROVISIONAL,
+                cause=IssueCause.CONDITION,
+                blocks=False,
             ),
         )
     return NetPayDebt(residual, _ZERO if final else residual, posted, decisions, issues)

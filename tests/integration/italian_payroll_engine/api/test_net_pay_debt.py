@@ -19,6 +19,8 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodInput,
 )
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.obligation.models import EmploymentObligations
 from italian_payroll_engine.balance.serializers import (
     period_state_from_json,
     period_state_to_json,
@@ -27,6 +29,7 @@ from italian_payroll_engine.events import FringeEvent
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     OpeningBalances,
+    PeriodState,
     Permanent,
     SeniorityFact,
     SenioritySource,
@@ -103,6 +106,11 @@ def test_year_recovers_only_the_net_left_after_other_deductions() -> None:
         if line.engine_code == "net_pay_shortfall"
     )
     assert shortfall.earning == _D("838.57")
+    (notice,) = (i for i in march.issues if i.code == "net_pay_debt_carried")
+    assert not notice.blocks
+    assert "838.57" in notice.message
+    assert "recover from later payslips" in notice.message
+    assert "INPS contributions are remitted in full" in notice.message
     assert all(
         r.net_pay_debt == march.net_pay_debt and not _debt_lines(r)
         for r in periods[3:-3]
@@ -116,6 +124,11 @@ def test_year_recovers_only_the_net_left_after_other_deductions() -> None:
     assert december.net_pay_debt == 0
     assert _debt_lines(december) == []
     assert all(r.period_net >= 0 for r in periods)
+    assert not any(
+        i.code.startswith("net_pay_debt_")
+        for r in (november, thirteenth)
+        for i in r.issues
+    )
 
 
 def test_employment_end_reports_debt_for_settlement_outside_payroll() -> None:
@@ -130,6 +143,29 @@ def test_employment_end_reports_debt_for_settlement_outside_payroll() -> None:
     assert april.closing_state.cash.obligations.net_pay_debt == 0
     (issue,) = (i for i in april.issues if i.code == "net_pay_debt_residual")
     assert "1483.97" in issue.message
+
+
+def test_adjustment_paid_after_employment_end_reports_residual_debt() -> None:
+    """An adjustment paid after termination has no later payslip for recovery."""
+    engine = PayrollEngine.bundled()
+    plan = _plan(0, date(2026, 3, 31))
+    final = engine.calculate_competence_year(plan).period_results[-1]
+    result = engine.calculate_period(
+        PeriodInput(
+            run=PayrollRun.adjustment(2026, 3),
+            payment_date=date(2026, 4, 15),
+            employment=plan.employment,
+            employer=_EMPLOYER,
+            facts=replace(_FACTS, events=(FringeEvent(date(2026, 3, 15), _D(20000)),)),
+            opening_state=final.closing_state,
+        )
+    )
+    assert (result.period_net, result.net_pay_debt) == (_D(0), _D("1953.33"))
+    assert _debt_lines(result) == [(AccountKind.NET_PAY_SHORTFALL, _D("1953.33"))]
+    assert result.closing_state.cash.obligations.net_pay_debt == 0
+    (issue,) = (i for i in result.issues if i.code.startswith("net_pay_debt_"))
+    assert issue.code == "net_pay_debt_residual"
+    assert "1953.33" in issue.message
 
 
 def test_opening_amount_and_serialized_state_recover_without_duplication() -> None:
@@ -186,7 +222,7 @@ def test_opening_amount_and_serialized_state_recover_without_duplication() -> No
 
 @pytest.mark.parametrize("debt", [None, _D("100.00")])
 def test_opening_debt_does_not_establish_missing_history(debt: Decimal | None) -> None:
-    """An ongoing employment needs prior history even if debt was imported."""
+    """A debt carried in a zero state cannot establish prior history."""
     engine = PayrollEngine.bundled()
     started = date(2024, 1, 1)
     employment = replace(
@@ -202,14 +238,8 @@ def test_opening_debt_does_not_establish_missing_history(debt: Decimal | None) -
         facts=_FACTS,
     )
     if debt is not None:
-        opening = engine.import_opening_balances(
-            OpeningBalances(
-                tax_year=2026,
-                inps_bases=(),
-                recoveries=(),
-                surtax_obligations=(),
-                net_pay_debt=debt,
-            )
+        opening = PeriodState(
+            cash=TaxCashState(obligations=EmploymentObligations(net_pay_debt=debt))
         )
         january = replace(january, opening_state=opening)
     result = engine.calculate_period(january)
