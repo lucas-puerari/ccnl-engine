@@ -17,14 +17,12 @@ from italian_payroll_engine.events import (
     ParentalLeaveTaken,
     SicknessEpisode,
 )
-from italian_payroll_engine.extra_month.models import (
-    ExtraMonthAccrual,
-    MonthAccrualRule,
-)
+from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.qualification.services import (
     non_accruing_days,
     run_non_accruing_days,
     termination_settlements,
+    worker_accrual_rule,
 )
 from italian_payroll_engine.extra_month.schedule.models import (
     AccrualWindow,
@@ -89,7 +87,7 @@ def test_probation_end_settles_only_the_thirteenth() -> None:
         date(_YEAR, 3, 31),
         probation_until=date(_YEAR, 3, 31),
     )
-    rule = MonthAccrualRule(fourteenth_after_probation=True)
+    rule = worker_accrual_rule(load_ccnl("edilizia-ance-impiegati"), "3", None)
     result = termination_settlements(calendar, period, frozenset(), rule)
     (thirteenth,) = result[PayrollRun.regular(_YEAR, 3).run_id]
     assert thirteenth == ExtraMonthAccrual(

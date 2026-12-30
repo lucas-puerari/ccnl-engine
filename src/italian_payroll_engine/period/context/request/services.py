@@ -98,7 +98,9 @@ def _completed_request(
     hired_on = (
         request.employment_period.started_on if request.employment_period else None
     )
-    end = training_end(contract.ccnl, contract.level, apprentice, hired_on)
+    end = training_end(
+        contract.ccnl, contract.level, apprentice, hired_on, contract.tctx.competence
+    )
     contract = _with_training_frozen(contract, hired_on, end)
     if end is not None and contract.tctx.competence > end:
         return replace(request, contract_type=Permanent()), contract, apprentice

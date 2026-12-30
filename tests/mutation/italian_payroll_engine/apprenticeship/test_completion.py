@@ -1,5 +1,7 @@
 """Assofarm training ends after three years, subject to suspension extensions."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -56,6 +58,29 @@ def test_suspension_threshold_and_extended_date() -> None:
         ),
         Permanent,
     )
+
+
+@pytest.mark.parametrize(
+    ("hire", "competence", "suspensions", "expected"),
+    [
+        (date(2023, 1, 16), _JANUARY, (), date(2026, 1, 15)),
+        (date(2023, 1, 16), None, (), None),
+        (None, _JANUARY, (), None),
+        (date(2023, 1, 16), _JANUARY, None, None),
+        (date(2023, 1, 16), _JANUARY, (31,), None),
+        (date(2023, 1, 16), date(2026, 2, 1), (31,), date(2026, 2, 15)),
+        (date(2023, 1, 16), date(2026, 2, 1), (), None),
+    ],
+)
+def test_completion_dates_the_last_month_below_the_term(
+    hire: date | None,
+    competence: date | None,
+    suspensions: tuple[int, ...] | None,
+    expected: date | None,
+) -> None:
+    """The dated end counts in its month, but missing facts keep the stated count."""
+    contract = Apprentice(35, suspension_days=suspensions)
+    assert training_end(_CCNL, _LEVEL, contract, hire, competence) == expected
 
 
 def test_other_tracks_keep_their_open_ended_progression() -> None:

@@ -47,6 +47,9 @@ if TYPE_CHECKING:
 
     from italian_payroll_engine.employment.fact.inputs import WorkPattern
     from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.extra_month.probation.models import (
+        ProbationExitExclusion,
+    )
     from italian_payroll_engine.extra_month.schedule.models import (
         AccrualWindow,
         ExtraMonthKind,
@@ -104,7 +107,7 @@ class MonthAccrualRule:
             is counted with :attr:`previous`.  ``None`` for every month.
         previous: Rule of the months before :attr:`valid_from`.
         fourteenth: Rule of the 14th, when apart (Recapito FISE artt. 40-41).
-        fourteenth_after_probation: An end in the probation pays none of it.
+        probation_exit: Sourced exclusion that applies to this worker.
 
     Raises:
         ValueError: When a full 28-day month would not count or the
@@ -121,7 +124,7 @@ class MonthAccrualRule:
     valid_from: date | None = None
     previous: MonthAccrualRule | None = None
     fourteenth: MonthAccrualRule | None = None
-    fourteenth_after_probation: bool = False
+    probation_exit: ProbationExitExclusion | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         if self.by_working_days:

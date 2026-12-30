@@ -45,6 +45,8 @@ def test_settled_balance_has_no_residual() -> None:
         ({"year": 1800}, "LeaveBalance.year"),
         ({"accrued_twelfths": Decimal(-1)}, "LeaveBalance.accrued_twelfths"),
         ({"taken_twelfths": 1}, "LeaveBalance.taken_twelfths"),
+        ({"accrual_month": 1}, "LeaveBalance.accrual_month"),
+        ({"bucket": "banca_ore", "accrual_month": 13}, "LeaveBalance.accrual_month"),
         ({"settled": 1}, "LeaveBalance.settled"),
         ({"exact": None}, "LeaveBalance.exact"),
     ],
@@ -81,8 +83,8 @@ def test_bucket_is_parsed_from_its_value() -> None:
 def test_account_rejects_repeated_or_unordered_balances(
     balances: tuple[LeaveBalance, ...],
 ) -> None:
-    """One balance per bucket and year, in bucket then year order."""
-    with pytest.raises(InvalidInputError, match="one per bucket and year"):
+    """One balance per bucket and period, in bucket, year and month order."""
+    with pytest.raises(InvalidInputError, match="one per bucket and accrual period"):
         LeaveAccount(balances)
 
 

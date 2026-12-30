@@ -1,11 +1,14 @@
 """An Assofarm month after the training end pays the qualified worker."""
 
+from __future__ import annotations
+
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine import Employment, PayrollEngine, PayrollRun, PeriodInput
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.inputs import Apprentice, Permanent
@@ -74,3 +77,31 @@ def test_qualified_pay_after_communicated_end() -> None:
             repo=bundled_repository(),
             resolver=bundled_policies(),
         )
+
+
+def test_a_dated_balance_still_splits_the_last_training_month() -> None:
+    """The last 13 payable days of training and 14 qualified days share January."""
+    hired = date(2023, 1, 16)
+    contract = Apprentice(
+        0, months_as_of=hired, suspension_days=(), hired_on_unemployment_benefit=False
+    )
+    employment = Employment(
+        ccnl_id="farmacie-municipalizzate-assofarm",
+        level_code="4",
+        contract_type=contract,
+        employment_period=EmploymentPeriod(hired),
+    )
+    engine = PayrollEngine.bundled()
+    january = PeriodInput(
+        run=PayrollRun.regular(2026, 1),
+        payment_date=date(2026, 1, 28),
+        employment=employment,
+        employer=EmployerProfile(headcount=Headcount(50)),
+    )
+    february = replace(
+        january, run=PayrollRun.regular(2026, 2), payment_date=date(2026, 2, 27)
+    )
+
+    # 1,522.17 x 13/27 = 732.90 and 1,652.61 x 14/27 = 856.91.
+    assert engine.calculate_period(january).period_gross == Decimal("1589.81")
+    assert engine.calculate_period(february).period_gross == Decimal("1652.61")

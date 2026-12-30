@@ -2,7 +2,9 @@
 
 Malattia nel contratto di reinserimento (rinnovo 2018, p. 20): il contratto di reinserimento conserva il posto per 70 giorni complessivi di malattia e paga la malattia solo entro questo limite. Il motore applica il limite quando il contratto indica la clausola di reinserimento e la data di assunzione.
 
-Le pagine citate sotto si riferiscono al CCNL firmato nel 2014, ai rinnovi del 2018 e del 2022 e alle tabelle del 2024. Queste note non modificano le regole retributive.
+Le pagine citate sotto si riferiscono al CCNL firmato nel 2014, ai rinnovi del 2018 e del 2022 e alle tabelle del 2024. Queste note documentano le letture e le eventuali modifiche al calcolo.
+
+- Liquidazione della banca ore (2014, art. 33, p. 34, legno; art. 34 bis, p. 35, lapidei): DECLARED READING: «dall'inizio dell'accumulo» fa partire un termine di 12 mesi per le ore di ciascun mese, non un termine unico per tutte le ore dalla prima maturazione. Si usa la tariffa oraria in vigore alla liquidazione. I saldi senza mese mantengono la scadenza di dicembre dell’anno di maturazione. La liquidazione alla cessazione resta invariata. La banca alternativa dell'art. 34 non cambia.
 
 - Indennità di cassa per gli impiegati (2014, artt. 83/101, pp. 68/74): richiede che la gestione di denaro per incassi e pagamenti sia **prevalente** e comporti **responsabilità per gli errori, anche finanziari**. Non basta gestire denaro occasionalmente. L'aliquota del 6% resta invariata.
 - Anzianità nel legno (2014, art. 45, p. 42): conta il servizio prestato dopo il diciottesimo compleanno del lavoratore. Gli artt. 45/45 bis del rinnovo 2024 (pp. 4-5) aggiungono 5 €, una sola volta, al quinto scatto già maturato entro il 31 dicembre 2024. Per il livello D del legno a gennaio 2026, cinque scatti maturati prima del 2025 valgono in tutto 51,48 € al mese anziché 46,48 €.

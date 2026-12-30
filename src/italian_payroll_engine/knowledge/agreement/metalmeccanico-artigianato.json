@@ -112,7 +112,7 @@
       },
       {
         "kind": "info",
-        "text": "ADDITIONAL MONTHS: 13 (tredicesima). A quattordicesima is not provided for by the CCNL Artigianato Metalmeccanico. The renewal gives the twelfths of who leaves to 'l'impiegato non in prova' (signed scan p. 16). DECLARED CHOICE: the run pays them also to an impiegato who leaves in the probation, whom those words leave out, as in the other agreements with the same clause: 138.08 for each month at level 4 in March 2026. A firm that follows the words takes them off. The gratifica of the operai has no such condition (p. 155)."
+        "text": "ADDITIONAL MONTHS: 13 (tredicesima). A quattordicesima is not provided for by the CCNL Artigianato Metalmeccanico. The office-worker clause requires completed probation and also covers quadri: L. 190/1985 art. 2 c. 3 applies the rules for impiegati unless the agreement provides otherwise. Operai and apprentices keep their own entitlement. No thirteenth twelfths on an exit within stated probation; after confirmation they count from hire. If probation is not stated, pay as outside probation."
       },
       {
         "kind": "info",
@@ -1095,6 +1095,34 @@
           ]
         }
       }
+    },
+    "probation_exit_exclusion": {
+      "kinds": [
+        "thirteenth"
+      ],
+      "valid_from": "2024-11-19",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-area-meccanica-artigianato-2024",
+            "title": "Accordo di rinnovo del CCNL Area Meccanica artigianato 19 novembre 2024 e verbale integrativo 25 novembre 2024 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/11/CCNL-MEC-ART.19.11.2425.11.24-BW.pdf",
+            "published_on": "2024-11-25",
+            "sha256": "6f8424cb05c74d81e1a9e58f2b6c972f6f3d61a9639ded36b4c316e13a4e00e1"
+          },
+          "page": "16",
+          "section": "Nuovo articolo Tredicesima mensilità (da inserire nella Parte Generale)",
+          "quote": "l'impiegato non in prova ha diritto a tanti dodicesimi dell'ammontare della tredicesima mensilità"
+        },
+        "transformation": "The office-worker clause requires completed probation and also covers quadri: L. 190/1985 art. 2 c. 3 applies the rules for impiegati unless the agreement provides otherwise. Operai and apprentices keep their own entitlement. A stated probation exit pays no thirteenth twelfths. A confirmed probation counts from hire."
+      },
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "applies_to_apprentices": false
     }
   },
   "levels": [
@@ -8473,7 +8501,7 @@
     "effective_from": "2022-01-01",
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
-    "source_hash": "62d94a080f70f5de0777c44a820e6978baf5af78185229a3adfab917b0048db7",
+    "source_hash": "cfa9443562dfa4ecca3439d04f7a663f92fcf1400fa3f24fa0141ae63498baa6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

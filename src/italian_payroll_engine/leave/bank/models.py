@@ -26,9 +26,11 @@ class OvertimeBank(BaseModel):
             (Unionmeccanica-Confapi art. 29: "alle condizioni già previste
             per l'utilizzo dei permessi annui retribuiti di cui all'art. 22"),
             or :attr:`LeaveBucket.BANCA_ORE`, their own.
-        year_end: The clause that pays the hours left with the December pay
+        year_end: The automatic payout clause, normally for the December pay
             of their year (Autoscuole art. 16 c. 14: "dovranno essere
-            retribuite alla fine di ogni anno"), required by an own account.
+            retribuite alla fine di ogni anno"). Also the source for rolling payout.
+        payout_after_months: When set, pay each accrual month after this many
+            months, instead of paying on a common calendar deadline.
         individual_deadline: The text gives each lot its own clock instead of
             a common calendar-year deadline. Track the hours, but do not
             invent a fixed yearly payout before that clock is implemented.
@@ -62,6 +64,7 @@ class OvertimeBank(BaseModel):
     individual_deadline_provenance: RuleProvenance | None = None
     pay_month: int = Field(default=_DECEMBER, ge=1, le=_DECEMBER)
     carry_years: int = Field(default=0, ge=0, le=1)
+    payout_after_months: int | None = Field(default=None, gt=0)
     year_end_pay: bool = False
     in_tfr: bool | None = None
     in_tfr_provenance: RuleProvenance | None = None
@@ -91,6 +94,13 @@ class OvertimeBank(BaseModel):
         if self.service_conditional_payout and self.year_end is None:
             msg = "conditional bank payout needs a calendar deadline"
             raise ValueError(msg)
+        if self.payout_after_months is not None and (
+            self.year_end is None
+            or self.service_conditional_payout
+            or self.year_end_pay
+        ):
+            msg = "rolling bank payout needs an unconditional current-pay clause"
+            raise ValueError(msg)
         if self.year_end_pay and not self.carry_years:
             msg = "year_end_pay is of hours carried into the next year"
             raise ValueError(msg)
@@ -98,7 +108,7 @@ class OvertimeBank(BaseModel):
 
     @property
     def deadline(self) -> PermitDeadline | None:
-        """The month that pays the hours; ``None`` without an own account."""
+        """The settlement terms; rolling banks ignore the calendar deadline."""
         if self.year_end is None:
             return None
         return PermitDeadline(

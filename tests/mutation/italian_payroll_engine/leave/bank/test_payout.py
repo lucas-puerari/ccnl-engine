@@ -5,18 +5,35 @@ Hourly quota: 1683.10 / 170 = 9.900588; two hours 19.80, one hour 9.90.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.balance.serializers import (
+    period_state_from_json,
+    period_state_to_json,
+)
 from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import LeaveTakenEvent
 from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
 from italian_payroll_engine.leave.bank.models import OvertimeBank
-from italian_payroll_engine.leave.bank.services import BANKED_OVERTIME_LATE, bank_payout
+from italian_payroll_engine.leave.bank.services import (
+    BANKED_OVERTIME_LATE,
+    _pay_due,
+    _rolling_payout,
+    accrue_banked,
+    bank_payout,
+)
 from italian_payroll_engine.leave.handlers import LeaveTerms
 from italian_payroll_engine.leave.models import LeaveRules
 from italian_payroll_engine.leave.permit.models import PermitHours, PermitRules
+from italian_payroll_engine.leave.services import _taken
 from italian_payroll_engine.leave.settlement.models import SettlementTerms
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.pay_item.facade import CompetencePeriod
@@ -27,6 +44,10 @@ from italian_payroll_engine.provenance.source.rule.models import (
     RuleProvenance,
 )
 from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.working_time.inputs import OvertimeEvent
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.context.services import RunContext
 
 _BANK, _ROL = LeaveBucket.BANCA_ORE, LeaveBucket.ROL
 _OWN = OvertimeBank(
@@ -205,3 +226,136 @@ def test_the_month_that_pays_on_time(month: int, late: bool | None) -> None:
     account = _account(LeaveBalance(_BANK, 2025, _TWO_HOURS, _NONE))
     paid = bank_payout(account, _terms(_rules(_MAY)), PeriodId(2026, month))
     assert (None if paid is None else bool(paid.issues)) is late
+
+
+_ROLLING = OvertimeBank(bucket=_BANK, year_end=_OWN.year_end, payout_after_months=12)
+
+
+@pytest.mark.parametrize(("month", "expected"), [(1, None), (2, False), (3, True)])
+def test_rolling_payout_at_or_after_anniversary(
+    month: int, expected: bool | None
+) -> None:
+    """The two hours pay 19.80 in anniversary month or later, not earlier."""
+    deadline = _ROLLING.deadline
+    assert deadline is not None
+    opening = _account(
+        LeaveBalance(_ROL, 2025, _TWO_HOURS, _NONE),
+        LeaveBalance(_BANK, 2025, _TWO_HOURS, _TWO_HOURS, accrual_month=1),
+        LeaveBalance(_BANK, 2025, _TWO_HOURS, _NONE, accrual_month=2),
+    )
+    result = _rolling_payout(
+        opening, _terms(_rules(_ROLLING)), PeriodId(2026, month), _ROLLING, deadline, 12
+    )
+    if expected is None:
+        assert result is None
+    else:
+        assert result is not None
+        assert [item.amount for item in result.items] == [Decimal("19.80")]
+        assert bool(result.issues) is expected
+        assert [b.settled for b in result.account.balances] == [False, False, True]
+
+
+@pytest.mark.parametrize(
+    ("year", "month", "settled", "late"),
+    [
+        (2025, 11, (False, True), False),
+        (2025, 12, (True, True), True),
+        (2026, 1, (True, True), True),
+    ],
+)
+def test_undated_opening_bank_keeps_its_calendar_deadline(
+    year: int, month: int, settled: tuple[bool, bool], late: bool
+) -> None:
+    """The undated lot never withholds a due dated lot, and pays in December."""
+    opening = _account(
+        LeaveBalance(_BANK, 2024, _TWO_HOURS, _NONE, accrual_month=11),
+        LeaveBalance(_BANK, 2025, _TWO_HOURS, _NONE),
+    )
+    result = bank_payout(opening, _terms(_rules(_ROLLING)), PeriodId(year, month))
+    assert result is not None
+    assert tuple(b.settled for b in reversed(result.account.balances)) == settled
+    assert sum(i.amount for i in result.items) == Decimal("19.80") * sum(settled)
+    assert (BANKED_OVERTIME_LATE in result.issues) is late
+
+
+def test_due_selection_leaves_the_other_month_open() -> None:
+    """Two due hours pay 19.80; another two wait in their original cohort."""
+    january = LeaveBalance(_BANK, 2025, _TWO_HOURS, _NONE, accrual_month=1)
+    february = replace(january, accrual_month=2)
+    deadline = _ROLLING.deadline
+    assert deadline is not None
+    result = _pay_due(
+        _account(january, february),
+        _terms(_rules(_ROLLING)),
+        _ROLLING,
+        deadline,
+        (january,),
+        False,
+    )
+    assert result is not None
+    assert [item.amount for item in result.items] == [Decimal("19.80")]
+    assert result.account.balances == (replace(january, settled=True), february)
+
+
+def test_accrual_months_survive_state_serialization_and_rest_uses_oldest() -> None:
+    """Of two credited hours, rest 1.5: Feb is used up and March has 0.5 left."""
+    rules = _rules(_ROLLING)
+    opening = accrue_banked(
+        LeaveAccount(),
+        rules,
+        (
+            OvertimeEvent(date(2026, 2, 1), Decimal(1), banked=True),
+            OvertimeEvent(date(2026, 3, 1), Decimal(1), banked=True),
+        ),
+    )
+    state = PeriodState.zero()
+    state = replace(state, accrual=replace(state.accrual, leave=opening))
+    carried = period_state_from_json(
+        period_state_to_json(state, envelope={})
+    ).state.accrual.leave
+    assert carried == opening
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            request=SimpleNamespace(
+                events=(LeaveTakenEvent(date(2026, 3, 2), _BANK, Decimal("1.5")),),
+                weekly_hours=None,
+                full_time_weekly_hours=None,
+                month_segments=(),
+            )
+        ),
+    )
+    after, adjustment = _taken(ctx, carried, _terms(rules).leave)
+    assert adjustment is None
+    assert [(b.accrual_month, b.residual) for b in after.balances] == [
+        (2, _NONE),
+        (3, Decimal("0.5")),
+    ]
+    with pytest.raises(InvalidInputError, match="insufficient accrued hours"):
+        after.taken(_BANK, 2026, Decimal(1), accrual_month=3)
+
+
+def test_rolling_bank_checks_annual_limit_across_months() -> None:
+    """A second accrued hour breaches a one-hour annual cap across cohorts."""
+    bank = _ROLLING.model_copy(update={"max_hours_per_year": Decimal(1)})
+    rules = _rules(bank)
+    opening = accrue_banked(
+        LeaveAccount(),
+        rules,
+        (OvertimeEvent(date(2026, 1, 1), Decimal(1), banked=True),),
+    )
+    with pytest.raises(InvalidInputError, match="annual limit"):
+        accrue_banked(
+            opening, rules, (OvertimeEvent(date(2026, 2, 1), Decimal(1), banked=True),)
+        )
+
+
+def test_rolling_bank_needs_an_automatic_current_pay_clause() -> None:
+    """A rest deadline, prior-year valuation or conditional payout cannot roll."""
+    for options in (
+        {"year_end": None, "individual_deadline": True},
+        {"service_conditional_payout": True},
+        {"year_end_pay": True, "carry_years": 1},
+    ):
+        with pytest.raises(ValueError, match="unconditional current-pay clause"):
+            OvertimeBank.model_validate({**_ROLLING.model_dump(), **options})
