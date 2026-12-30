@@ -22,6 +22,7 @@ from italian_payroll_engine.balance.obligation.models import EmploymentObligatio
 from italian_payroll_engine.calendar.payment.models import PaymentId
 from italian_payroll_engine.calendar.services import effective_calendar
 from italian_payroll_engine.catalog.services import resolve_ccnl
+from italian_payroll_engine.employment.apprentice.inputs import Apprentice
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.extra_month.leave_share import maternity_share
 from italian_payroll_engine.extra_month.qualification.services import (
@@ -128,7 +129,12 @@ def prepare_year(plan: CompetenceYearPlan, repo: KnowledgeRepository) -> Prepare
     year_plan = plan_year(
         plan,
         calendar,
-        worker_accrual_rule(ccnl, plan.employment.level_code, plan.employment.category),
+        worker_accrual_rule(
+            ccnl,
+            plan.employment.level_code,
+            plan.employment.category,
+            apprentice=isinstance(plan.employment.contract_type, Apprentice),
+        ),
         maternity_share(ccnl),
         ccnl.parameters.parental_leave_accrual,
         extra_payment_dates={

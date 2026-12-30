@@ -28,8 +28,10 @@ from italian_payroll_engine.extra_month.balance.rules import (
     with_window_balance,
 )
 from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.probation.rules import excludes_ordinary
 from italian_payroll_engine.extra_month.qualification.services import (
     worker_accrual_rule,
+    worker_probation_exit,
 )
 from italian_payroll_engine.extra_month.reduced_pay.rules import with_reduced_pay
 from italian_payroll_engine.extra_month.reduced_pay.services import reduced_shares
@@ -44,6 +46,7 @@ if TYPE_CHECKING:
 
     from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.run.models import PayrollRun
 
 __all__ = ["run_accrual", "run_fraction", "run_schedule"]
 
@@ -65,6 +68,36 @@ def run_accrual(
 
     Returns:
         The accrual of an extra-month run, ``None`` for any other run.
+    """
+    run = request.run
+    if run is None or run.run_kind not in {k.value for k in ExtraMonthKind}:
+        return None
+    kind = ExtraMonthKind(run.run_kind.value)
+    accrual = request.extra_month_accrual
+    if accrual is None:
+        accrual = _standalone_accrual(request, ccnl, competence, kind, run)
+    if excludes_ordinary(worker_probation_exit(request, ccnl), kind):
+        return replace(
+            accrual,
+            months=0,
+            day_units=Decimal(0),
+            partial_months=0,
+            undetermined=False,
+        )
+    return accrual
+
+
+def _standalone_accrual(
+    request: PeriodCalculationRequest,
+    ccnl: CCNL,
+    competence: date,
+    kind: ExtraMonthKind,
+    run: PayrollRun,
+) -> ExtraMonthAccrual:
+    """Validate the calendar and count a standalone extra-month run.
+
+    Returns:
+        The accrual before any probation exit exclusion.
 
     Raises:
         InvalidInputError: For an extra-month run, without its stated
@@ -73,12 +106,6 @@ def run_accrual(
             that does not end the accrual of the clause: nothing is paid or
             recorded.
     """
-    run = request.run
-    if run is None or run.run_kind not in {k.value for k in ExtraMonthKind}:
-        return None
-    if request.extra_month_accrual is not None:
-        return request.extra_month_accrual
-    kind = ExtraMonthKind(run.run_kind.value)
     _reject_folded(request, ccnl, kind)
     standard = standard_calendar(ccnl, run.year, competence)
     max_fraction = next(

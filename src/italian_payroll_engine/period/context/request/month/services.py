@@ -117,11 +117,11 @@ def training_end_in_month(
         return None
     period = request.employment_period
     hired = None if period is None else period.started_on
-    end = training_end(contract.ccnl, contract.level, apprentice, hired)
+    first = contract.tctx.competence
+    end = training_end(contract.ccnl, contract.level, apprentice, hired, first)
     ended = None if period is None else period.ended_on
     if end is None or (ended is not None and ended <= end):
         return None
-    first = contract.tctx.competence
     last = date(first.year, first.month, monthrange(first.year, first.month)[1])
     return end if first <= end < last else None
 

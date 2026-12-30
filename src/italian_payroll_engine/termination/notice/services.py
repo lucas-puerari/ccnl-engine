@@ -231,7 +231,13 @@ def _training_end(ctx: RunContext) -> date | None:
         return apprentice.training_ends_on
     period = request.employment_period
     hired_on = None if period is None else period.started_on
-    return training_end(ctx.contract.ccnl, ctx.contract.level, apprentice, hired_on)
+    return training_end(
+        ctx.contract.ccnl,
+        ctx.contract.level,
+        apprentice,
+        hired_on,
+        ctx.contract.tctx.competence,
+    )
 
 
 def _notice_level(ctx: RunContext, rules: NoticeRules | None) -> str:

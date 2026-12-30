@@ -53,12 +53,12 @@ def test_early_wood_office_probation_pays_only_service() -> None:
             ended_by=TerminationCause.DISMISSAL,
         ),
     )
-    # Eight payable days: 2079.31 / 26 * 8 = 639.79, plus 173.28 accrued thirteenth.
+    # Eight payable days: 2079.31 / 26 * 8 = 639.79. Art. 47 p. 45 gives the
+    # thirteenth to "il lavoratore non in prova": none is due here.
     base = next(
         item.amount for item in result.pay_items if item.kind == "base_salary_earning"
     )
-    assert base == Decimal("639.79")
-    assert result.period_gross == Decimal("813.07")
+    assert base == result.period_gross == Decimal("639.79")
 
 
 def test_stone_weekday_holiday_counts_toward_forty_hours() -> None:

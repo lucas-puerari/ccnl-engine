@@ -2726,16 +2726,17 @@
         "section": "Arts. 29 ter and 65 (EBNA 2026, pp. 155 and 200)"
       },
       "discriminant": "impiegati_prorata",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.accrual_rule",
-      "calculation": "src/italian_payroll_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.probation_exit_exclusion",
+      "calculation": "src/italian_payroll_engine/extra_month/qualification/services.py: termination_settlements",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_metal_crafts_leaves_text.py::test_the_month_of_maternity[impiegato]",
         "tests/knowledge/italian_payroll_engine/absence/test_metal_crafts_sickness_text.py::test_the_thirteenth_goes_on_in_an_illness[impiegato]",
         "tests/knowledge/italian_payroll_engine/compensation/test_metal_crafts_month_text.py::test_the_thirteenth[15-days-of-june-impiegato]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_metal_crafts_month_text.py::test_the_thirteenth[16-days-of-june-impiegato]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_metal_crafts_month_text.py::test_the_thirteenth[16-days-of-june-impiegato]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_probation_extra_month_text.py::test_metal_crafts_settlement"
       ],
-      "remediation": "Recheck Arts. 29 ter and 65 (EBNA 2026, pp. 155 and 200) when the text changes. An illness, an injury and a maternity count in it."
+      "remediation": "Recheck Arts. 29 ter and 65 (EBNA 2026, pp. 155 and 200) when the text changes. An illness, an injury and a maternity count in it. Only the office-worker clause requires completed probation; operai and apprentices keep their own entitlement. At a stated probation exit pay zero; after probation and with no deadline supplied keep the ordinary twelfths."
     },
     {
       "id": "thirteenth_month_operai",
