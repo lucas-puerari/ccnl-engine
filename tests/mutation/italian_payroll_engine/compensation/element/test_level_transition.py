@@ -359,3 +359,19 @@ def test_transition_without_months_and_invalid_targets() -> None:
         invalid = ccnl.model_copy(update={"levels": (invalid_level, *ccnl.levels[1:])})
         with pytest.raises(ValueError, match=message):
             invalid._assert_level_transitions()
+
+
+@pytest.mark.census("vigilanza-privata-assiv")
+@pytest.mark.parametrize("code", ["6", "5"])
+def test_the_track_of_an_apprentice_replaces_the_entry_promotion(code: str) -> None:
+    """The 18 months at 6 and at 5 are of a qualified guard, not of an apprentice."""
+    ccnl = load_ccnl("vigilanza-privata-assiv")
+    level = ccnl.level_by_code(code)
+    hired = date(2024, 1, 1)
+    month = date(2026, 3, 1)
+    apprentice = transitioned_level(
+        ccnl, level, Apprentice(26), month, hired, hired_on=hired
+    )
+    guard = transitioned_level(ccnl, level, Permanent(), month, hired, hired_on=hired)
+    assert apprentice.code == code
+    assert guard.code != code

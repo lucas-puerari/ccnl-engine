@@ -8,8 +8,8 @@
 | **Codice CNEL** | HV17 |
 | **Ultimo rinnovo** | 30 maggio 2023 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 117 su 117 |
-| **Ultimo controllo** | 28 dicembre 2026 |
+| **Clausole con risposta** | 119 su 119 |
+| **Ultimo controllo** | 30 dicembre 2026 |
 
 ## Minimo per livello
 
@@ -95,6 +95,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Scatti di anzianità | Art. 111, PDF p. 77 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Scatti di anzianità | Art. 27 c. 4 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Scatti di anzianità | Art. 68 - Norme e documentazione per l'assunzione, PDF p. 52 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
+
+??? note "Inquadramento e apprendistato: 2 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Retribuzione degli apprendisti | Art. 49 | calcolata |
+    | Retribuzione degli apprendisti | Art. 50 | non cambia la busta paga |
 
 ??? note "Tredicesima, quattordicesima e premi: 4 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |

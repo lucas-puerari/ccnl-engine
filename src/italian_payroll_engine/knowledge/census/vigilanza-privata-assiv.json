@@ -92,6 +92,54 @@
       }
     },
     {
+      "id": "apprentice_pay_level_steps",
+      "institute": "apprentice_pay",
+      "variant": "level_steps",
+      "source": {
+        "document_id": "cnel-hv17-deposito-3642-2004-2008",
+        "section": "Art. 49"
+      },
+      "discriminant": "level_steps",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#apprenticeship",
+      "calculation": "apprentice base salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_assiv_apprentice_pay_text.py::test_monthly_base_at_destination_step[4-1-1350.44]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_assiv_apprentice_pay_text.py::test_monthly_base_at_destination_step[4-13-1450.44]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_assiv_apprentice_pay_text.py::test_monthly_base_at_destination_step[4-25-1528.88]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_assiv_apprentice_pay_text.py::test_monthly_base_at_destination_step[3-1-1450.44]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_assiv_apprentice_pay_text.py::test_monthly_base_at_destination_step[5-13-1450.44]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_assiv_apprentice_pay_text.py::test_monthly_base_at_destination_step[2-18-1946.09]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_assiv_apprentice_pay_text.py::test_level_one_has_no_apprenticeship"
+      ],
+      "remediation": "Replace the declared reading when the signed 2013 apprenticeship annex is found",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "apprentice_pay_old_sickness",
+      "institute": "apprentice_pay",
+      "variant": "old_sickness",
+      "source": {
+        "document_id": "cnel-hv17-deposito-3642-2004-2008",
+        "section": "Art. 50"
+      },
+      "discriminant": "old_sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#apprenticeship",
+      "calculation": "apprentice sickness",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Not applied: art. 124 of the 2013 CCNL pays every worker 100% and the summary of the 2013-2015 contract does not print this clause; read again if the signed annex is found",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
       "id": "base_salary_commission_producers",
       "institute": "base_salary",
       "variant": "commission_producers",

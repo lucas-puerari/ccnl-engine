@@ -1,4 +1,4 @@
-"""Declared reading of 2004-2008 arts. 46/49 (lines 2324-2333, 2379-2415).
+"""Declared reading of 2004-2008 arts. 46/49 (CNEL deposit 3642).
 
 The 2013 annex is missing; the sector body's 2013 summary, PDF p. 2,
 corroborates the guard's steps and durations but is not a signed agreement.
@@ -113,7 +113,8 @@ def test_calendar_month_from_a_first_day_hire() -> None:
     assert on_month(Apprentice(0, months_as_of=hired), 2026, 12).months_elapsed == 12
     # Known limitation: the engine ignores the day of a mid-month hire.
     assert (
-        on_month(Apprentice(0, months_as_of=date(2025, 12, 20)), 2026, 12)
-        .months_elapsed
+        on_month(
+            Apprentice(0, months_as_of=date(2025, 12, 20)), 2026, 12
+        ).months_elapsed
         == 12
     )

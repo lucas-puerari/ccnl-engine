@@ -116,11 +116,11 @@ def test_the_sickness_pays_the_full_net_pay_for_180_days(slug: str) -> None:
 
 
 def test_the_gpg_apprenticeship_is_a_declared_residual() -> None:
-    """The missing 2013 annex leaves the 2004 ladder an assumed reading."""
+    """The missing 2013 annex leaves the 2004 ladder a declared reading."""
     tracks = load_ccnl(_GPG).apprenticeship
     assert len(tracks) == 4
     assert all(
-        t.provenance is not None and t.provenance.status.value == "assumed"
+        t.provenance is not None and t.provenance.status.value == "derived"
         for t in tracks
     )
     assert {level for t in tracks for level in t.destination_levels} == {
