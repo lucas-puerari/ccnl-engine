@@ -21,6 +21,24 @@
     ],
     "sources": [
       {
+        "document_id": "cnel-221747",
+        "title": "Signed coordinated CCNL of 14 July 2025, CNEL 221747",
+        "kind": "cnel",
+        "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+        "pages": [],
+        "published_on": "2025-07-14",
+        "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+      },
+      {
+        "document_id": "cnel-173022",
+        "title": "Signed renewal of 23 November 2023, CNEL 173022",
+        "kind": "cnel",
+        "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/173022",
+        "pages": [],
+        "published_on": "2023-11-23",
+        "sha256": "144b070a9c43abad31923ad7932a6cf39dd5c1cd591138546b15b87059e096d2"
+      },
+      {
         "document_id": "first-cisl-it-rinnovo-ccnl-bancari-2023",
         "title": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
         "kind": "altro",
@@ -17507,7 +17525,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "d7f0fc8aea7ccaee04da8064090b7da0194fd223b14aaca7e97c5f227ff81e76",
+    "source_hash": "0734b26f0c819837ce0f5c38f729824929f82f63b4e4e32a8618236d7a9e4d62",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
