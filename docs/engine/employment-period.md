@@ -6,9 +6,9 @@ Usa le date del rapporto per calcolare solo i cedolini dei mesi in cui il lavora
 
 ## Mese lavorato in parte { #partial-month }
 
-Per chi è pagato a mese, la mensilità è intera se il rapporto copre tutti i giorni di lavoro previsti. Vale sia per l'assunzione sia per la cessazione. Riposi, altri giorni liberi, giorni fuori dall'orario del part time verticale e festività (compreso il patrono, se previsto) non sono giorni di lavoro persi. Se non indichi la settimana, il motore usa cinque giorni.
+Per chi è pagato a mese, la mensilità è intera se il rapporto copre tutti i giorni di lavoro previsti. Vale sia per l'assunzione sia per la cessazione. Riposi, altri giorni liberi, giorni fuori dall'orario del part time verticale e festività (compreso il patrono, se previsto) non sono giorni di lavoro persi. Se non indichi la settimana, il motore usa cinque giorni. Se con sei giorni cambierebbe la paga, emette un avviso non bloccante: indica `Employment.full_time_week_days`.
 
-Se resta fuori anche un solo giorno di lavoro, il motore mantiene il calcolo a quote del CCNL per le assenze non retribuite. Le clausole specifiche del CCNL, compresa la paga fino alla data prevista in caso di recesso in prova, restano valide.
+Se resta fuori anche un solo giorno di lavoro, il motore mantiene il calcolo a quote del CCNL per le assenze non retribuite. Con `Employment.rota` mantiene le quote anche se la settimana ordinaria sembra coperta: usa il calendario settimanale solo se sono indicate le ore per giorno in `WorkPattern.weekday_hours`. Il metodo `by_30` mantiene sempre i trentesimi di calendario sia all'assunzione sia alla cessazione, compresi riposi e festività. Le clausole specifiche del CCNL, compresa la paga fino alla data prevista in caso di recesso in prova, restano valide.
 
 | Metodo | Quota pagata |
 |---|---|
@@ -21,7 +21,7 @@ Se resta fuori anche un solo giorno di lavoro, il motore mantiene il calcolo a q
 
 Di norma la settimana termina con la domenica di riposo. Se `Employment.weekly_rest_day` indica un altro giorno, termina con quel giorno. Se è lunedì, lunedì fino a sabato diventa martedì fino a domenica; lunedì fino a venerdì diventa martedì fino a sabato. Nessun testo CCNL indica il secondo giorno libero: il motore sceglie quello prima del riposo. Gli stessi giorni valgono per assunzione, cessazione, passaggio di livello, malattia, infortunio e permessi pagati da un ente.
 
-Il motore applica prima la quota part time. La paga del mese non supera una mensilità. Per esempio, un'assunzione lunedì 2 febbraio 2026 con riposo domenicale dà diritto a tutta la mensilità. In questo caso `base_salary` usa `pay_chain_applied` e registra `scheduled_working_days_covered`. Quando paga a quote, usa `pay_chain_prorated` e registra il periodo, i giorni e il divisore usato.
+Il motore applica prima la quota part time. La paga del mese non supera una mensilità. Per esempio, con `by_26` e riposo domenicale, un'assunzione lunedì 2 febbraio 2026 dà diritto a tutta la mensilità. In questo caso `base_salary` usa `pay_chain_applied` e registra `scheduled_working_days_covered`. Quando paga a quote, usa `pay_chain_prorated` e registra il periodo, i giorni e il divisore usato.
 
 ## Cedolini e variazioni { #runs-and-changes }
 
