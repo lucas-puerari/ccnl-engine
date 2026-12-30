@@ -71,9 +71,13 @@ def _weekly(request: PeriodCalculationRequest) -> Decimal:
 
 
 def covers_working_days(
-    request: PeriodCalculationRequest, ccnl: CCNL, span: tuple[date, date]
+    request: PeriodCalculationRequest,
+    ccnl: CCNL,
+    span: tuple[date, date],
+    *,
+    week_days: int | None = None,
 ) -> bool:
-    """Check the dates before and after the employed span of the month.
+    """Check dates outside ``span`` using the stated or alternate week length.
 
     Returns:
         Whether all scheduled non-holiday days are in ``span``.
@@ -84,7 +88,7 @@ def covers_working_days(
     week = worker_week(
         request.work_pattern,
         _weekly(request),
-        request.full_time_week_days,
+        week_days or request.full_time_week_days,
         request.weekly_rest_day.number,
     )
     holidays = _holidays(request, ccnl)

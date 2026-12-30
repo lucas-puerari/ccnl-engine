@@ -57,6 +57,7 @@ def _request(
         "employer": EmployerProfile(headcount=Headcount(50)),
         "contract_type": None,
         "full_time_week_days": None,
+        "rota": None,
         "weekly_hours": None,
         "full_time_weekly_hours": None,
         "paid_holiday_days": None,
@@ -79,7 +80,7 @@ def test_wood_sector_pays_probation_to_the_half_month() -> None:
     request = _request(
         date(2026, 5, 1),
         date(2026, 6, 10),
-        employer=SimpleNamespace(subsector="legno"),
+        employer=EmployerProfile(headcount=Headcount(50), subsector="legno"),
     )
     result = run_proration(request, ccnl, RunKind.REGULAR, WorkerCategory.IMPIEGATO)
 

@@ -77,6 +77,7 @@ def _request(
         weekly_hours=None,
         full_time_weekly_hours=None,
         full_time_week_days=None,
+        rota=None,
         roles=None,
         level_code="1",
         service_percentage_pay=None,
@@ -215,7 +216,8 @@ def test_span_worth_a_month_keeps_the_monthly_pay() -> None:
         _request(date(2026, 3, 2)), load_ccnl(_FEDERMECCANICA), RunKind.REGULAR
     )
 
-    assert proration.reason == PRORATED
+    assert proration.reason is None
+    assert proration.schedule_covered
     assert proration.apply(_CHAIN) is _CHAIN
 
 

@@ -18,8 +18,13 @@ from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.probation_exit.rules import clause_pay_end
 from italian_payroll_engine.compensation.proration.results import RULE_MISSING
-from italian_payroll_engine.compensation.proration.services import run_proration
+from italian_payroll_engine.compensation.proration.services import (
+    _daily_basis,
+    _month_quota,
+    run_proration,
+)
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
 from italian_payroll_engine.employment.inputs import Apprentice, Permanent
@@ -36,6 +41,7 @@ from italian_payroll_engine.types import present
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.compensation.proration.results import RunProration
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _AUTOSCUOLE = load_ccnl("autoscuole-unasca")
 _EDILIZIA = load_ccnl("edilizia-ance")
@@ -72,6 +78,7 @@ def _prorate(
         "weekly_hours": None,
         "full_time_weekly_hours": None,
         "full_time_week_days": None,
+        "rota": None,
         "hourly_pay_elements": None,
         "paid_holiday_days": None,
         "events": (),
@@ -110,7 +117,7 @@ def test_first_scheduled_day_after_holiday_pays_the_month(
 
     From May 4, count 20 weekdays, 24 Mon-Sat days and 27 commercial days.
     For six days the factors stay 20/22, 24/25, 24/26, 27/30, 160/173
-    and 20/21 respectively. For five days all methods pay the full 1,509.81.
+    and 20/21 respectively. For five days only 27/30 stays: 1,358.83.
     """
     ccnl = load_ccnl("metalmeccanico-federmeccanica")
     work = present(ccnl.work_rules)
@@ -135,14 +142,15 @@ def test_first_scheduled_day_after_holiday_pays_the_month(
         DailyDivisorMethod.BY_MONTH_HOURS: (20, 21),
     }
     units, divisor = quotas[method]
+    covered = week_days == 5 and method is not DailyDivisorMethod.BY_30
     expected = (
         _CHAIN.base
-        if week_days == 5
+        if covered
         else (_CHAIN.base * units / divisor).quantize(Decimal("0.01"))
     )
     assert run.apply(_CHAIN).base == expected
     assert run.span == (date(2026, 5, 4), date(2026, 5, 31))
-    assert run.schedule_covered is (week_days == 5)
+    assert run.schedule_covered is covered
 
 
 def test_agreement_half_month_clause_takes_precedence() -> None:
@@ -229,6 +237,54 @@ def _hour_divided() -> CCNL:
     clause = _AUTOSCUOLE.work_rules.probation_exit
     rules = _LAPIDEI.work_rules.model_copy(update={"probation_exit": clause})
     return _LAPIDEI.model_copy(update={"work_rules": rules})
+
+
+@pytest.mark.parametrize(
+    ("hire", "end", "pay_end", "amount"),
+    [
+        (date(2026, 5, 5), date(2026, 5, 29), date(2026, 5, 31), "1303.93"),
+        (date(2026, 6, 1), date(2026, 7, 30), date(2026, 7, 31), "1509.81"),
+        (date(2026, 5, 4), date(2026, 6, 10), date(2026, 6, 15), "549.02"),
+    ],
+)
+def test_only_a_different_probation_quota_needs_the_fact(
+    hire: date, end: date, pay_end: date, amount: str
+) -> None:
+    """May: 19/22 either way; July: 22/22 capped; June: 8/22 or 11/22."""
+    request = cast(
+        "PeriodCalculationRequest",
+        SimpleNamespace(
+            employer=EmployerProfile(headcount=Headcount(50)),
+            roles=None,
+            level_code="4",
+            employment_period=EmploymentPeriod(hire, end),
+            weekly_rest_day=Weekday.SUNDAY,
+        ),
+    )
+    clause = present(present(_AUTOSCUOLE.work_rules).probation_exit)
+    assert clause_pay_end(clause, end) == pay_end
+    whole_month = clause.model_copy(update={"whole_month": True})
+    assert clause_pay_end(whole_month, end).day == (30 if end.month == 6 else 31)
+    span = (max(hire, end.replace(day=1)), end)
+    result = _daily_basis(request, _AUTOSCUOLE, span, None)
+    assert result.apply(_CHAIN).base == Decimal(amount)
+    assert (result.notice is not None) is (end.month == 6)
+
+
+def test_a_whole_hourly_probation_month_needs_no_hour_divisor() -> None:
+    """June 1 to 30 is a full 30/30, not 22 weekdays times daily hours."""
+    ccnl = _hour_divided()
+    quota, cited = _month_quota(
+        cast("PeriodCalculationRequest", SimpleNamespace()),
+        ccnl,
+        present(present(ccnl.work_rules).absence_rules),
+        "ccnl/lapidei-industria",
+        (date(2026, 6, 1), date(2026, 6, 30)),
+        half_month=False,
+        probation=True,
+    )
+    assert present(quota).units == present(quota).divisor == Decimal(30)
+    assert not cited
 
 
 def test_the_hour_divisor_keeps_the_source_and_the_exit() -> None:

@@ -39,6 +39,7 @@ def test_chemical_hire_deducts_unworked_hours() -> None:
             weekly_hours=None,
             full_time_weekly_hours=None,
             full_time_week_days=None,
+            rota=None,
             service_percentage_pay=None,
             home_work=None,
         ),

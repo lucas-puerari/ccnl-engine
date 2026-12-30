@@ -18,7 +18,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.employment.category.models import WorkerCategory
     from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 
-__all__ = ["owed_clause", "paid_until", "probation_unknown"]
+__all__ = ["clause_pay_end", "owed_clause", "paid_until", "probation_unknown"]
 
 _HALF = 15
 #: The input that states each fact the clause may miss.
@@ -134,9 +134,17 @@ def paid_until(
         return None
     if _missing(clause, period, category, roles) is not None:
         return None
-    if clause.whole_month:
-        return last.replace(day=calendar.monthrange(last.year, last.month)[1])
-    if last.day <= _HALF:
+    return clause_pay_end(clause, last)
+
+
+def clause_pay_end(clause: ProbationExitPay, last: date) -> date:
+    """Find the pay end date if the probation clause applies.
+
+    Returns:
+        The 15th for a first-half exit, or the end of the month when the
+        exit is later or the clause pays the whole month.
+    """
+    if not clause.whole_month and last.day <= _HALF:
         return last.replace(day=_HALF)
     return last.replace(day=calendar.monthrange(last.year, last.month)[1])
 

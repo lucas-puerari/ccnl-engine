@@ -12,7 +12,8 @@ hire, a termination and an absence count the same payable days:
   not paid days, a public holiday on a weekday is;
 - ``by_30``: one thirtieth per employed day of a 30-day commercial month: a
   span that reaches the last day of the month runs to day 30, and day 31
-  counts as day 30;
+  counts as day 30. Hire and termination always use these calendar quotas,
+  even when employment covers every scheduled working day;
 - ``by_hourly``: ``daily_hours / hourly_divisor`` per employed Monday to
   Friday;
 - ``by_month_hours``: one share per employed Monday to Friday out of the

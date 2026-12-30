@@ -11,9 +11,11 @@ closes the month first:
 - never an adjustment run, which corrects a run already closed.
 
 When a monthly paid worker misses no scheduled working day at either end
-of the month, the run pays the whole month. Otherwise it pays
-the daily quotas of the employed days
-(:mod:`~italian_payroll_engine.compensation.proration.rules`), read from the
+of the month, the run pays the whole month. The ``by_30`` method always uses
+commercial calendar days, including holidays and rest days, at hire and exit.
+Without explicit weekday hours a rota also keeps the daily quotas.
+For a prorated month the daily quotas of the employed days
+(:mod:`~italian_payroll_engine.compensation.proration.rules`) come from the
 unpaid-absence
 rule of the CCNL (``work_rules.absence_rules``) and, for ``by_hourly``, its
 hourly divisor.  Without that rule the month is never paid in full: the pay
@@ -46,6 +48,7 @@ from italian_payroll_engine.agreement.validity.rules import rule_scope
 from italian_payroll_engine.compensation.duties.rules import duties_rules
 from italian_payroll_engine.compensation.home_work.policies import home_work_basis
 from italian_payroll_engine.compensation.probation_exit.rules import (
+    clause_pay_end,
     owed_clause,
     paid_until,
     probation_unknown,
@@ -78,6 +81,11 @@ from italian_payroll_engine.compensation.proration.results import (
 from italian_payroll_engine.compensation.proration.rules import MonthProration
 from italian_payroll_engine.compensation.service_percentage.policies import (
     percentage_basis,
+)
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
 )
 from italian_payroll_engine.employment.inputs import Apprentice
 from italian_payroll_engine.run.models import RunKind
@@ -216,20 +224,38 @@ def _scheduled_month(
         quota, including any specific agreement treatment.
     """
     span, quota = table.span, table.proration
-    if (
-        span is None
-        or quota is None
-        or quota.full
-        or table.paid_until is not None
-        or table.notice is not None
-    ):
+    if span is None or quota is None or quota.method is DailyDivisorMethod.BY_30:
         return table
     rules = present(present(ccnl.work_rules).absence_rules)
     if worker_category in rules.half_month_categories:
         return table
-    if covers_working_days(request, ccnl, span):
-        return replace(table, schedule_covered=True)
-    return table
+    pattern = request.work_pattern
+    explicit = pattern is not None and pattern.weekday_hours is not None
+    if request.rota is not None and not explicit:
+        return table
+    if not covers_working_days(request, ccnl, span):
+        return table
+    notice = None
+    if (
+        not quota.full
+        and not explicit
+        and request.full_time_week_days is None
+        and not covers_working_days(request, ccnl, span, week_days=6)
+    ):
+        notice = CalculationIssue(
+            code="missing_fact",
+            capability="base_salary",
+            message=(
+                "the run pays the whole month on the default five-day week, "
+                "but a six-day week would leave a working day outside employment; "
+                "state Employment.full_time_week_days"
+            ),
+            status=CalculationStatus.PROVISIONAL,
+            cause=IssueCause.FACT,
+            fact="full_time_week_days",
+            blocks=False,
+        )
+    return replace(table, schedule_covered=True, notice=notice)
 
 
 def run_proration(
@@ -266,23 +292,31 @@ def run_proration(
     )
 
 
-def _hourly_proration(
+def _month_quota(
     request: PeriodCalculationRequest,
     ccnl: CCNL,
     rules: AbsenceRules,
     name: str,
     paid: tuple[date, date],
     *,
-    whole: bool,
+    half_month: bool,
+    probation: bool,
 ) -> tuple[MonthProration | None, tuple[Rule, ...]]:
-    """Return the proration of ``paid`` by the hours of its days, with its rule.
+    """Count the paid span, including any extension for a probation exit.
 
     Returns:
-        The whole month without a rule when a probation clause pays it to its
-        end (``whole``): the month is due, not its weekdays over the divisor
-        of an isolated unpaid absence. The hourly proration otherwise.
+        The daily or hourly quotas and any additional divisor rule. A
+        probation clause paying a whole month needs no hourly divisor.
     """
-    if whole:
+    whole = _whole_month(paid)
+    if rules.daily_divisor_method is not DailyDivisorMethod.BY_HOURLY:
+        return MonthProration.of(
+            rules.daily_divisor_method,
+            paid,
+            absent_past_half=half_month or whole,
+            rest_day=request.weekly_rest_day.number,
+        ), ()
+    if probation and whole:
         return MonthProration.of(DailyDivisorMethod.BY_30, paid), ()
     divisor, hourly = _hourly_rule(ccnl, name, paid[0])
     prorated = MonthProration.of(
@@ -324,6 +358,21 @@ def _table_proration(
         return by_hour
     if span is None:
         return FULL_MONTH
+    return _daily_basis(request, ccnl, span, worker_category)
+
+
+def _daily_basis(
+    request: PeriodCalculationRequest,
+    ccnl: CCNL,
+    span: tuple[date, date],
+    worker_category: WorkerCategory | None,
+) -> RunProration:
+    """Price the employed days, including any probation exit clause.
+
+    Returns:
+        The table proration, with a probation notice only if the clause
+        could change the share of the monthly pay.
+    """
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
     work_rules = ccnl.work_rules
     rules = None if work_rules is None else work_rules.absence_rules
@@ -344,25 +393,33 @@ def _table_proration(
     until = paid_until(exit_pay, period, span[1], worker_category, roles)
     notice = probation_unknown(exit_pay, period, span[1], worker_category, roles)
     cited = (absence, *_exit_rule(exit_pay, name, until))
-    paid = (span[0], until or span[1])
-    if rules.daily_divisor_method is not DailyDivisorMethod.BY_HOURLY:
-        return RunProration(
-            span=span,
-            proration=MonthProration.of(
-                rules.daily_divisor_method,
-                paid,
-                absent_past_half=worker_category in rules.half_month_categories
-                or _whole_month(paid),
-                rest_day=request.weekly_rest_day.number,
-            ),
-            rules=cited,
-            source=source,
-            paid_until=until,
-            notice=notice,
-        )
-    prorated, hourly = _hourly_proration(
-        request, ccnl, rules, name, paid, whole=until is not None and _whole_month(paid)
+    half_month = worker_category in rules.half_month_categories
+    prorated, hourly = _month_quota(
+        request,
+        ccnl,
+        rules,
+        name,
+        (span[0], until or span[1]),
+        half_month=half_month,
+        probation=until is not None,
     )
+    if notice is not None and prorated is not None:
+        assumed = clause_pay_end(present(exit_pay), span[1])
+        alternative, _ = _month_quota(
+            request,
+            ccnl,
+            rules,
+            name,
+            (span[0], assumed),
+            half_month=half_month,
+            probation=True,
+        )
+        other = present(alternative)
+        if (
+            prorated.full
+            or other.units * prorated.divisor == prorated.units * other.divisor
+        ):
+            notice = None
     return RunProration(
         span=span,
         proration=prorated,

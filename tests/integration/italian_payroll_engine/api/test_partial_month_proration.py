@@ -1,11 +1,11 @@
-"""A partly employed month pays the CCNL daily quotas of its employed days.
+"""A covered work schedule earns the full monthly pay.
 
 Metalmeccanico Federmeccanica C3 earns 2,158.26 a month until May 2026 and
 2,211.43 from June; its daily quota is one twenty-sixth of the monthly pay
 (``work_rules.absence_rules``: ``by_26``), counted on the Mondays to
-Saturdays the employment covers.  Every expected amount is the monthly pay
-times the payable days counted by hand on the 2026 calendar, divided by
-26 and rounded to the cent: never the engine output.
+Saturdays the employment covers. When proration applies, compute the
+monthly pay times those days, divide by 26 and round to the cent. Otherwise
+use the monthly amount, not the daily quotas.
 
 Calendar: 1 January 2026 is a Thursday, 1 February and 1 March Sundays,
 1 April a Wednesday.
@@ -107,7 +107,8 @@ def _base_salary(result: PeriodResult) -> tuple[str, Decimal | None]:
         d
         for d in result.decisions
         if d.capability == "base_salary"
-        and d.reason_code != "extra_month_ratei_counted"
+        and d.reason_code
+        not in {"extra_month_ratei_counted", "individual_element_paid"}
     ]
     return decision.reason_code, decision.amount
 
