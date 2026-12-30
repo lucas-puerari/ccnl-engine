@@ -109,6 +109,7 @@ nav = [
     { "Risultati e verifiche" = [
       { "Da dove partire" = "trust/index.md" },
       { "Leggere un risultato" = "trust/reading-a-result.md" },
+      { "Codici dei blocchi e stati" = "trust/result-blockers.md" },
       { "Decisioni e versioni" = "trust/decisions.md" },
       { "Provenienza dei dati" = "trust/provenance.md" },
       { "Cosa è verificato" = "trust/what-is-verified.md" },
