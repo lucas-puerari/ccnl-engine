@@ -321,6 +321,18 @@ def _no_ferie_lots(tree: object) -> object:
     return migrated
 
 
+def _no_nurse_overtime(tree: object) -> object:
+    """Introduce the balance for net nurses' overtime taxed separately.
+
+    Returns:
+        A schema 33 copy with the new balance set to zero.
+    """
+    migrated: Any = copy.deepcopy(tree)
+    earnings = migrated["fields"]["cash"]["fields"]["earnings"]
+    earnings["fields"]["nurse_overtime_taxed"] = {"$decimal": "0"}
+    return migrated
+
+
 #: The step from each schema version to the next, keyed by the version it reads.
 #: A bump of :attr:`PeriodState.SCHEMA_VERSION` comes with the step from the previous
 #: one, so a stored state stays readable (a test holds every version from the first).
@@ -343,4 +355,5 @@ STATE_MIGRATIONS: Mapping[int, StateMigration] = MappingProxyType({
     29: _no_bank_premiums,
     30: _no_net_pay_debt,
     31: _no_ferie_lots,
+    32: _no_nurse_overtime,
 })

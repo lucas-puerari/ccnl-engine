@@ -106,6 +106,7 @@ class OpeningBalances:
         pension_deducted: Pension fund contributions already deducted from
             the taxable income (D.Lgs. 252/2005 art. 8 c. 4).
         renewal_taxed: Renewal increments taxed at 5% (L. 199/2025 c. 7).
+        nurse_overtime_taxed: Net nurses' overtime taxed at 5%.
         irpef_withheld: IRPEF withheld.
         surtax_withheld: Regional and municipal surtax withheld.
         municipal_advance_withheld: Part of ``surtax_withheld`` withheld as
@@ -196,6 +197,7 @@ class OpeningBalances:
     inps_employee: Decimal = _ZERO
     pension_deducted: Decimal = _ZERO
     renewal_taxed: Decimal = _ZERO
+    nurse_overtime_taxed: Decimal = _ZERO
     irpef_withheld: Decimal = _ZERO
     surtax_withheld: Decimal = _ZERO
     municipal_advance_withheld: Decimal = _ZERO

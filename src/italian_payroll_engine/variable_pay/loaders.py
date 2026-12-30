@@ -27,8 +27,8 @@ def load_variable_pay_rules(year: int) -> VariablePayRules:
 
     The file ``knowledge/variable_pay/<year>.json`` is not
     sector-specific.  It carries Art. 51 c. 3 TUIR thresholds, PdR flat-tax
-    parameters and the L. 199/2025 substitute-tax regimes, which vary by
-    fiscal year but not by sector or CCNL.
+    parameters and the statutory substitute-tax regimes, including nurses'
+    overtime, which do not depend on the CCNL.
 
     Args:
         year: Fiscal year (e.g. ``2026``); the ``year`` field inside the
@@ -79,6 +79,13 @@ def load_variable_pay_rules(year: int) -> VariablePayRules:
             **{k: v for k, v in work_time_raw.items() if k != "description"},
             "ruleset": _as_ruleset(raw),
         }),
+        nurse_overtime={
+            coverage: PreferentialTaxRegime.model_validate({
+                **rule,
+                "ruleset": _as_ruleset(raw),
+            })
+            for coverage, rule in raw.get("nurse_overtime", {}).items()
+        },
         travel_allowance=TravelAllowanceRules.model_validate({
             **{k: v for k, v in raw["travel_allowance"].items() if k != "description"},
             "ruleset": _as_ruleset(raw),

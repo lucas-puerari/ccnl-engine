@@ -53,6 +53,7 @@ def employment_fields(
         ("legacy_pay_element", e.legacy_pay_element, bool, True),
         ("paid_into_fund_before", e.paid_into_fund_before, bool, True),
         ("weekly_shifts", e.weekly_shifts, int, True),
+        ("private_nurse_overtime", e.private_nurse_overtime, bool, True),
         ("contribution_exemption", e.contribution_exemption, Exemption, True),
         ("mothers_exemption", e.mothers_exemption, MothersExemption, True),
         ("type_b_disadvantaged", e.type_b_disadvantaged, bool, True),

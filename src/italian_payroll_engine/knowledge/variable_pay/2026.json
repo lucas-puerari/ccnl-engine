@@ -115,6 +115,54 @@
     "description": "Maggiorazioni e indennita' 2026 per lavoro notturno, festivo o di riposo settimanale e a turni: imposta sostitutiva 15% entro 1.500 EUR annui, settore privato, reddito di lavoro dipendente 2025 non superiore a 40.000 EUR, salvo rinuncia scritta",
     "source_status": "derived"
   },
+  "nurse_overtime": {
+    "ssn": {
+      "regime_id": "nurse_overtime",
+      "eligible_kinds": [
+        "overtime_earning"
+      ],
+      "valid_from_year": 2025,
+      "valid_until_year": 9999,
+      "required_sector": "public",
+      "flat_tax_rate": "0.05",
+      "waivable": false,
+      "source": {
+        "source_document": {
+          "document_id": "ade-circ-4e-2025",
+          "title": "Agenzia delle Entrate, circolare 4/E del 16 maggio 2025",
+          "kind": "amministrazione",
+          "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/8410823/Circolare+lavoro+dipendente+LB2025+DD+IRPEF+n.+4+del+16+maggio+2025.pdf/36979eaa-9fc5-a4ec-a7aa-136497c53f91"
+        },
+        "page": "35",
+        "section": "art. 1 comma 354",
+        "quote": "erogati agli infermieri dipendenti dalle aziende e dagli enti del Servizio sanitario nazionale"
+      },
+      "source_status": "derived"
+    },
+    "accredited_private": {
+      "regime_id": "nurse_overtime",
+      "eligible_kinds": [
+        "overtime_earning"
+      ],
+      "valid_from_year": 2026,
+      "valid_until_year": 9999,
+      "required_sector": "private",
+      "flat_tax_rate": "0.05",
+      "waivable": false,
+      "source": {
+        "source_document": {
+          "document_id": "l-199-2025",
+          "title": "L. 199/2025, legge di bilancio 2026",
+          "kind": "legge",
+          "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=26A00149&art.dataPubblicazioneGazzetta=2026-01-21&art.flagTipoArticolo=0&art.idArticolo=1&art.idGruppo=1&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=1&art.versione=1"
+        },
+        "page": "163",
+        "section": "art. 1 commi 944-945",
+        "quote": "dipendenti delle strutture sanitarie e socio-sanitarie private accreditate"
+      },
+      "source_status": "derived"
+    }
+  },
   "ruleset": {
     "id": "tax/variable-pay-rules/2026",
     "version": "2026.1",
@@ -122,7 +170,7 @@
     "effective_until": "2026-12-31",
     "published_at": "2026-09-08",
     "source": "TUIR art. 51 c. 3; L. 207/2024 art. 1 c. 390; L. 208/2015 art. 1 cc. 182-190; L. 199/2025 art. 1 cc. 7, 9, 10-11; TUIR art. 51 c. 5",
-    "source_hash": "0b864df9db4ee23424156d64a309ba019d61369e378ddd5c206398843988f2fa",
+    "source_hash": "c1ef7bb3fcf68065f28ab0badfc99d1a81f28ddb849c241503d4bcbd8c891ce2",
     "source_type": "official_primary"
   },
   "travel_allowance": {
