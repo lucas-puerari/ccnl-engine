@@ -84,6 +84,9 @@ from italian_payroll_engine.employment.fact.subsector import (
     sector_issue,
     subsector_issues,
 )
+from italian_payroll_engine.employment.fact.supplementary.rules import (
+    supplementary_average_issue,
+)
 from italian_payroll_engine.employment.fixed_term.probation.rules import (
     probation_length_issue,
 )
@@ -274,6 +277,7 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         *passage_issues(ctx),
         *duties_issues(ctx),
         *piecework_issues(ctx),
+        supplementary_average_issue(ctx),
         *presence_issues(ctx),
         provincial_issue(ctx),
         provincial_wage_issue(ctx),

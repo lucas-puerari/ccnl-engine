@@ -69,15 +69,15 @@ def _stated_average(
         return _ZERO
     rules = ccnl.work_rules
     if rules is None or getattr(rules, clause) is None:
-        message = {
-            "shift_premium_average": (
+        if field == "thirteenth_presence_average":
+            message = "no clause puts daily presence allowances in the thirteenth"
+        elif field == "shift_premium_average":
+            message = (
                 f"{ccnl.meta.ccnl_id} has no clause that puts the average premium of "
                 "the shifts in the tredicesima and the other institutes"
-            ),
-            "thirteenth_presence_average": (
-                "no clause puts daily presence allowances in the thirteenth"
-            ),
-        }.get(field, f"{ccnl.meta.ccnl_id} has no clause for {field}")
+            )
+        else:
+            message = f"{ccnl.meta.ccnl_id} has no clause for {field}"
         raise InvalidInputError(
             message,
             field=f"PeriodFacts.{field}",
