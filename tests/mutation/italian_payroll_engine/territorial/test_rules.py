@@ -9,6 +9,11 @@ from typing import TYPE_CHECKING, Any
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.hourly.base import eligible
+from italian_payroll_engine.compensation.hourly.models import (
+    HourlyPercentage,
+    PercentageSettlement,
+)
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.errors import DataIntegrityError
 from italian_payroll_engine.territorial.rules import (
@@ -127,6 +132,26 @@ def test_an_allowance_in_the_percentage_base_is_counted_as_territorial() -> None
     """The ITS joins the base of the percentages that count territorial elements."""
     added = _apply(its(percentage_base=True)).ccnl.level_by_code("1")
     assert added.fixed_allowances[-1].territorial is True
+
+
+def test_an_allowance_can_join_only_named_hourly_percentages() -> None:
+    """The scoped base joins a matching clause unless that clause excludes it."""
+    level = _apply(its(hourly_percentage_bases=["MATCH"])).ccnl.level_by_code("1")
+    allowance = level.fixed_allowances[-1]
+    assert allowance.provenance is not None
+    local = HourlyPercentage(
+        code="MATCH",
+        description="Local base",
+        rate=allowance.monthly,
+        provenance=allowance.provenance,
+        settlement=PercentageSettlement.CASH,
+    )
+    other = local.model_copy(update={"code": "OTHER", "include_territorial": True})
+
+    assert not allowance.territorial
+    assert eligible(local, allowance)
+    assert not eligible(other, allowance)
+    assert not eligible(local.model_copy(update={"excluded": ("its",)}), allowance)
 
 
 def test_a_monthly_allowance_keeps_its_flags() -> None:

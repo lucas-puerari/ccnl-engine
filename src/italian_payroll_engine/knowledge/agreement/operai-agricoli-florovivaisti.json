@@ -86,7 +86,7 @@
       },
       {
         "kind": "info",
-        "text": "MINIMI: the minimi di area from June 2026 are those of the renewal (Allegato 1, R p. 52), 1,533.00, 1,398.09 and 1,042.43 a month: the table holds both rises (x 1.051), so nothing more is due in January 2027. Before them those of the accord of 2023 from 1 January 2025 (A p. 6, +5%). In a province with a contract made under the CCNL of 2022 the new floor starts on the day the renewal of that contract sets, 'non oltre il 1° gennaio 2029' (R p. 30), and only elsewhere on 1 June 2026. DECLARED CHOICE of the maintainer: it starts everywhere on 1 June 2026, up to 67.84 a month more at Area 2 for a wage between the two floors; a wage above both does not change.",
+        "text": "MINIMI: the minimi di area from June 2026 are those of the renewal (Allegato 1, R p. 52), 1,533.00, 1,398.09 and 1,042.43 a month: the table holds both rises (x 1.051), so nothing more is due in January 2027. Before them those of the accord of 2023 from 1 January 2025 (A p. 6, +5%). DECLARED LIMIT: art. 50 (R p. 30) applies the new floor from the date set by the renewal, no later than 1 January 2029, where a provincial agreement was signed under the CCNL of 23 May 2022, and from 1 June 2026 elsewhere. It also leaves any gradual alignment of lower provincial wages to the applicable provincial agreement. The engine does not model provincial timing and uses 1 June 2026 everywhere. Compared with the previous national floors, this can add up to EUR 74.39, 67.84 and 50.58 a month for agricoli and EUR 76.11, 69.73 and 65.50 a month for permanent florovivaisti in Areas 1, 2 and 3 respectively; a wage already at or above the new floor is unaffected.",
         "capability": "base_salary"
       },
       {
@@ -2017,7 +2017,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://ebta.it/documenti/CCNL_operai_agricoli_e_florovivaisti_2022-2025.pdf",
-    "source_hash": "ae233965ae7fc3a6781001cf4a878f6008d328cfd0893d33e954b2fea4cd994a",
+    "source_hash": "dd85eb6f935f66f233ea405ed198217938c45e6aef17bac6e612464fe151d605",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

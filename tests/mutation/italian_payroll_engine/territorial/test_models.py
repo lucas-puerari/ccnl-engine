@@ -169,17 +169,22 @@ def test_a_daily_allowance_is_not_paid_on_extra_months() -> None:
     assert monthly.extra_months is True
 
 
-def test_only_a_pay_allowance_joins_the_percentage_base() -> None:
+@pytest.mark.parametrize(
+    "settings", [{"percentage_base": True}, {"hourly_percentage_bases": ["MATCH"]}]
+)
+def test_only_a_pay_allowance_joins_the_percentage_base(
+    settings: dict[str, object],
+) -> None:
     """A daily allowance or a fund rate is rejected, an hourly or monthly one taken."""
     for kind, fields in (
         ("daily_allowance", {"value": series("5")}),
         ("fund_rate", {"employer_rate": series("0.01")}),
     ):
         with pytest.raises(ValidationError, match="joins the percentage base"):
-            _element(**element("x", kind, percentage_base=True, **fields))
+            _element(**element("x", kind, **settings, **fields))
     for kind in ("hourly_allowance", "monthly_allowance"):
-        taken = _element(**element("x", kind, value=series("5"), percentage_base=True))
-        assert taken.percentage_base is True
+        taken = _element(**element("x", kind, value=series("5"), **settings))
+        assert taken.percentage_base or taken.hourly_percentage_bases == ("MATCH",)
 
 
 @pytest.mark.parametrize(
