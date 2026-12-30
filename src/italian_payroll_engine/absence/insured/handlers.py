@@ -59,6 +59,7 @@ from italian_payroll_engine.absence.insured.reference.rules import on_february_w
 from italian_payroll_engine.absence.insured.rules import InsuredPay, maternity_pay
 from italian_payroll_engine.absence.insured.term.policies import term_issues
 from italian_payroll_engine.absence.insured.term.rules import with_percentages
+from italian_payroll_engine.absence.part_time.weeks import READING
 from italian_payroll_engine.absence.payer.rules import day_cover
 from italian_payroll_engine.compensation.hourly.absence.handlers import post_absence
 from italian_payroll_engine.compensation.hourly.absence.rules import span_days
@@ -159,6 +160,11 @@ def _decision(
     modelled: bool,
     advanced: bool,
 ) -> CalculationDecision:
+    equivalent = (
+        capability in {MATERNITY, INJURY, "parental_leave", "extraordinary_leave"}
+        and terms.pay is not None
+        and any(span[0] <= day <= span[1] for day in terms.pay.quota.ordinary_days)
+    )
     return CalculationDecision(
         capability=capability,
         status=CalculationStatus.FINAL if modelled else CalculationStatus.PROVISIONAL,
@@ -173,6 +179,7 @@ def _decision(
             **payer_inputs(pay, advanced=advanced),
             "integration": pay.integration,
             "carenza": pay.carenza,
+            **({"ordinary_deduction_reading": READING} if equivalent else {}),
         },
         source=terms.injury_source if capability == INJURY else terms.source,
         amount=advanced_amount(pay, advanced=advanced) + pay.integration + pay.carenza,

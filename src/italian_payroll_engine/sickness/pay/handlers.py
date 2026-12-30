@@ -10,6 +10,7 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.absence.part_time.weeks import limited_top_up
 from italian_payroll_engine.absence.payer.models import DayCover
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.pay_item.services import _ZERO
@@ -30,7 +31,10 @@ from italian_payroll_engine.sickness.day.rules import (
     _accessory_exempt,
     classify_days,
 )
-from italian_payroll_engine.sickness.day.unit.rules import segment_units
+from italian_payroll_engine.sickness.day.unit.rules import (
+    ordinary_segment_pay,
+    segment_units,
+)
 from italian_payroll_engine.sickness.hospital.rules import before_reduction
 from italian_payroll_engine.sickness.pay.agreed.rules import treatment_pay
 from italian_payroll_engine.sickness.pay.daily_share import with_daily_share
@@ -162,6 +166,7 @@ def _segment_pay(
     inps_base: Decimal | None = None,
     treatment: Decimal = _ZERO,
     counted: Decimal = Decimal(1),
+    insurer_pay: tuple[Decimal, Decimal] | None = None,
 ) -> tuple[Decimal, Decimal, Decimal]:
     """Return the INPS advance, integration and carenza pay of one segment.
 
@@ -178,8 +183,13 @@ def _segment_pay(
     """
     if segment.kind is SickDayKind.FIXED_TERM_LIMIT:
         return _ZERO, _ZERO, _ZERO
+    units, insurer_quota = (Decimal(1), base) if insurer_pay is None else insurer_pay
+    if not units:
+        inps_base = None
+        insurer_quota = _ZERO
+    share = inps_share(segment, insurer_quota, inps_base, rules[1])
     advanced = (
-        inps_share(segment, base, inps_base, rules[1])
+        share
         if segment.kind is not SickDayKind.CARENZA and not segment.inps_direct
         else _ZERO
     )
@@ -187,33 +197,57 @@ def _segment_pay(
         return advanced, _ZERO, _ZERO
     # The integration is measured before a reduction it does not make up.
     segment = before_reduction(segment)
-    share = inps_share(segment, base, inps_base, rules[1])
+    share = inps_share(segment, insurer_quota, inps_base, rules[1])
     own = segment.ccnl_rate
     rate = segment.worker_rate if own is None else own
     worker = money(max(base * rate, treatment))
     if segment.kind is SickDayKind.CARENZA:
         return advanced, _ZERO, worker
-    holiday = rules[0].ccnl.holiday
-    gross = (
-        holiday is not None
-        and holiday.gross_basis
-        and segment.first in rules[0].holidays
-    ) or any(
-        short_band_gross(
-            band.gross_basis,
-            band.holds(segment.first_index),
-            rules[0].ccnl.full_from_first_day_over is not None,
-            segment.worker_rate,
-        )
-        for band in rules[0].ccnl.day_bands
-    )
+    gross = _gross_target(segment, rules[0])
     own = share_integration(segment, rules[0], base, share)
     if own is not None:
         return advanced, own, _ZERO
     insurer = share if gross else _grossed(share, *rules, counted)
     reduced = reduced_integration(segment, rules[0].ccnl, base, insurer)
-    integration = max(_ZERO, worker - insurer) if reduced is None else reduced
+    if reduced is not None:
+        return advanced, reduced, _ZERO
+    integration = max(_ZERO, worker - insurer)
+    if base != insurer_quota:
+        factor = _factor(rules, gross=gross)
+        offset = share if gross else share * counted / factor
+        integration = limited_top_up(integration, worker, offset, factor)
     return advanced, integration, _ZERO
+
+
+def _gross_target(segment: SickDaySegment, rules: SickPayRules) -> bool:
+    """Check whether a holiday or short-illness band changes the pay basis.
+
+    Returns:
+        Whether the target uses gross instead of the CCNL's usual basis.
+    """
+    holiday = rules.ccnl.holiday
+    return (
+        holiday is not None and holiday.gross_basis and segment.first in rules.holidays
+    ) or any(
+        short_band_gross(
+            band.gross_basis,
+            band.holds(segment.first_index),
+            rules.ccnl.full_from_first_day_over is not None,
+            segment.worker_rate,
+        )
+        for band in rules.ccnl.day_bands
+    )
+
+
+def _factor(rules: tuple[SickPayRules, SicknessTerms], *, gross: bool) -> Decimal:
+    """Find the contribution factor for the top-up's pay basis.
+
+    Returns:
+        One for a gross target or the share left after employee contributions.
+    """
+    if rules[0].ccnl.net_basis and not gross:
+        return 1 - rules[1].employee_rate
+    return Decimal(1)
 
 
 def _short_accessory(
@@ -381,10 +415,11 @@ def episode_pay(
     )
     for segment, unit in zip(segments, units, strict=True):  # pragma: no mutate
         paid = (_ZERO, _ZERO, _ZERO)
-        if unit != _ZERO:
-            counted += unit
-            reached = month_quota(chain, counted, quota.divisor)
-            base, before = reached - before, reached
+        counted += unit
+        reached = month_quota(chain, counted, quota.divisor)
+        usual, before = reached - before, reached
+        base = ordinary_segment_pay(segment, quota, chain, usual, unpaid=excluded)
+        if unit or base:
             absence += _ZERO if terms.paid_by_the_hour else base
             paid = _segment_pay(
                 segment,
@@ -396,6 +431,7 @@ def episode_pay(
                     segment, episode, rules, terms, base, unit / quota.divisor
                 ),
                 counted=counted_part,
+                insurer_pay=(unit, usual),
             )
         paid = hourly_segment_pay(
             paid,

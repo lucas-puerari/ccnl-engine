@@ -21,6 +21,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.part_time.services import with_equivalent_weeks
 from italian_payroll_engine.compensation.hourly.absence.rules import contract_week
 from italian_payroll_engine.compensation.proration.rules import month_working_days
 from italian_payroll_engine.compensation.sunday_holiday.absence.rules import (
@@ -201,19 +202,21 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
         cover_fact = _CATEGORY if cover is None and category is None else None
     provenance = None if ccnl_rules is None else ccnl_rules.provenance
     regime = None if ccnl_rules is None else ccnl_rules.inps_regime
+    employed = _employed(ctx)
+    quota = with_days_off(
+        _quota(
+            ccnl,
+            competence,
+            ctx.request.weekly_rest_day.number,
+            partial=ctx.proration.partial,
+        ),
+        ctx,
+    )
     return SicknessTerms(
-        employed=_employed(ctx),
+        employed=employed,
         history=SicknessHistory(ctx.opening.accrual.sickness_episodes),
         rules=rules,
-        quota=with_days_off(
-            _quota(
-                ccnl,
-                competence,
-                ctx.request.weekly_rest_day.number,
-                partial=ctx.proration.partial,
-            ),
-            ctx,
-        ),
+        quota=with_equivalent_weeks(quota, ctx, employed),
         chain=ctx.regular_chain,
         rule=f"{_name(ccnl)}:work_rules.sickness_rules",
         rule_version=(

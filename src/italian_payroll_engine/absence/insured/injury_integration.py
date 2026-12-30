@@ -89,7 +89,7 @@ def integration_target(
             if after is None
             else min(last, after.starts_on(injury_on) - timedelta(days=1))
         )
-        target += band.rate * pay.owed(start, end)
+        target += band.rate * pay.owed(start, end, equivalent=True)
     return target
 
 
@@ -132,14 +132,21 @@ def part_integration(
     for day in holidays if rules.holiday is not None else ():
         if not span[0] <= day <= span[1]:
             continue
-        quota = pay.owed(day, day)
+        quota = pay.owed(day, day, equivalent=True)
         reached = integration_target(rules, pay, injury_on, day, day, quota) or _ZERO
         share = pay.grossed(covered.pop(day, _ZERO), net_basis=rules.net_basis)
         target -= reached
         if reached > share:
             alone[day] = reached - share
     insurer = money(sum(covered.values(), _ZERO))
-    rest = money(max(target - pay.grossed(insurer, net_basis=rules.net_basis), _ZERO))
+    offset = pay.grossed(insurer, net_basis=rules.net_basis)
+    rest = pay.limit_ordinary_top_up(
+        span[0],
+        money(max(target - offset, _ZERO)),
+        target,
+        offset,
+        net_basis=rules.net_basis,
+    )
     days = frozenset(covered) if rest else frozenset[date]()
     return money(rest + sum(alone.values(), _ZERO)), days | alone.keys()
 

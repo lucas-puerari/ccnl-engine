@@ -101,6 +101,7 @@ def month_room(
     quota, week = insured.pay.quota, terms.full_time_week_days
     month: set[date] = set(span_days(*terms.employed))
     held = {day for e in events for day in suspended_days(e, terms.employed)}
+    held.update(day for days in quota.ordinary_days.values() for day in days)
     derived = _derived(events)
     unpaid = {
         day
@@ -126,6 +127,8 @@ def month_room(
     by_hours = quota.method is DailyDivisorMethod.BY_HOURLY and terms.hours_changes
     a_day = stretches[-1].quota if stretches else day_quota(insured.pay)
     limit = deduction_limit(pay, a_day, paid, of_month, out)
+    if sum(map(len, quota.ordinary_days.values())) == quota.divisor:
+        limit = pay
     if stretches and not by_hours:
         days = [day for day in month if payable((day,), quota.method, week)]
         gone = tuple(day for day in days if day in held | absent | taken)

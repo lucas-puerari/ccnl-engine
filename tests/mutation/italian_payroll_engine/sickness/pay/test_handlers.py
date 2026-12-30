@@ -81,7 +81,7 @@ def test_units_past_the_month_are_dropped(
     ) == tuple(map(Decimal, kept))
 
 
-def _rules(*, net_basis: bool) -> SickPayRules:
+def _rules(*, net_basis: bool, rate_of_integration: bool = False) -> SickPayRules:
     return cast(
         "SickPayRules",
         SimpleNamespace(
@@ -90,7 +90,8 @@ def _rules(*, net_basis: bool) -> SickPayRules:
                 holiday=None,
                 day_bands=(),
                 employer_share=None,
-                rate_of_integration=False,
+                rate_of_integration=rate_of_integration,
+                full_pay_integration_rate=Decimal(1),
             ),
             holidays=frozenset(),
         ),
@@ -200,6 +201,39 @@ def test_a_half_pay_is_set_against_the_indemnity(
     )
 
     assert integration == Decimal(top_up)
+
+
+def test_equivalent_pay_without_insurer_units() -> None:
+    """Ordinary pay can have a deduction without another insurer-paid unit."""
+    segment = replace(_segment(4, 4, SickDayKind.INDEMNIFIED), inps_rate=Decimal("0.5"))
+    rules = (_rules(net_basis=False), SicknessTerms())
+    paid = _segment_pay(
+        segment,
+        Decimal(100),
+        rules,
+        excluded=False,
+        inps_base=Decimal(20),
+        insurer_pay=(Decimal(0), Decimal(0)),
+    )
+    assert paid == (Decimal(0), Decimal(100), Decimal(0))
+
+
+def test_equivalent_pay_preserves_a_reduced_integration_rate() -> None:
+    """Half of a EUR 150 shortfall is EUR 75; INPS still pays EUR 50."""
+    segment = replace(
+        _segment(4, 4, SickDayKind.INDEMNIFIED),
+        inps_rate=Decimal("0.5"),
+        worker_rate=Decimal("0.75"),
+    )
+    rules = (_rules(net_basis=False, rate_of_integration=True), SicknessTerms())
+    paid = _segment_pay(
+        segment,
+        Decimal(200),
+        rules,
+        excluded=False,
+        insurer_pay=(Decimal(1), Decimal(100)),
+    )
+    assert paid == (Decimal(50), Decimal(75), Decimal(0))
 
 
 def test_the_carenza_is_paid_by_the_employer_alone() -> None:
