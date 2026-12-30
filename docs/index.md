@@ -1,24 +1,16 @@
 # Capire la tua busta paga
 
-Qui puoi confrontare la tua busta paga con una stima, oppure vedere come potrebbe cambiare lo stipendio durante l'anno.
+Hai ricevuto una busta paga? Confrontala con una stima dello stesso mese. Se invece vuoi sapere come può cambiare la paga durante l'anno, prova la simulazione.
 
-## Scegli da dove iniziare
-
-| Vuoi... | Parti da qui |
+| Vuoi | Parti da qui |
 | --- | --- |
-| Controllare una busta paga | [Come confrontare un mese](start/check-a-payslip.md) e poi [apri il confronto](../demo/payslip.html). |
-| Simulare un anno | [Come simulare un anno](start/simulate-a-year.md) e poi [apri la simulazione](../demo/simulator.html). |
+| Controllare un mese | [Come confrontare un PDF con testo](start/check-a-payslip.md) · [Apri il confronto](../demo/payslip.html) |
+| Simulare un anno | [Come leggere la stima mese per mese](start/simulate-a-year.md) · [Apri la simulazione](../demo/simulator.html) |
 
-Nel confronto scegli un PDF di testo. Controlli i dati letti e vedi, voce per voce, quanto risulta nella busta paga e quanto nella stima.
+Per entrambe le operazioni, cerca il CCNL (contratto collettivo nazionale di lavoro) sulla busta paga. Trovalo nell'[elenco dei contratti](contracts/index.md). Controlla il livello: indica la riga della paga minima. La stima non conosce le ore extra e le assenze che non inserisci.
 
-Nella simulazione scegli anno, contratto e livello. Vedi lordo, netto e costo per il datore di lavoro mese per mese. Le ore e le assenze che non inserisci non compaiono nel risultato.
+Anche se gli importi coincidono, non hai una verifica completa. Leggi [quanto fidarti del risultato](start/how-far-to-trust-it.md) e chiedi a un consulente di controllare gli importi prima di decidere sulla paga.
 
-## Trova il tuo contratto
+Un importo del contratto ti sembra sbagliato? [Segnalalo](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml), senza dati personali.
 
-Cerca il nome del CCNL nella tua busta paga. Poi cercalo nell'[elenco dei contratti](contracts/index.md). Controlla anche il livello: due livelli dello stesso contratto possono avere minimi diversi.
-
-Una coincidenza tra importi non dimostra che tutte le voci siano giuste. Leggi [quanto fidarti del risultato](start/how-far-to-trust-it.md). Prima di prendere decisioni sul tuo stipendio, chiedi a un consulente di controllare gli importi.
-
-Un importo del contratto ti sembra sbagliato? [Segnalalo](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml): bastano pochi campi, senza dati personali.
-
-Se vuoi capire le voci, segui [il percorso dal lordo al netto](payslip/index.md). Se sviluppi software, vai alla [guida per sviluppatori](getting-started/index.md).
+Per capire le voci, parti dal [lordo, la paga prima delle trattenute](payslip/index.md). Se scrivi software, [prova il pacchetto Python](getting-started/index.md).

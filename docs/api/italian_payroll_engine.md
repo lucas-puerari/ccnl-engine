@@ -14,7 +14,7 @@ Passa `mode=...` a `PayrollEngine.bundled(mode=...)` per scegliere `simulation` 
 
 ## Richieste e piani { #requests-and-plans }
 
-Per un cedolino chiama `calculate_period(PeriodInput(...))`. Per l'anno di competenza usa `calculate_competence_year(CompetenceYearPlan(...))`; per i pagamenti di un anno fiscale `calculate_tax_year(TaxYearPlan(...))`. Importa i saldi di un precedente fornitore con `import_opening_balances(OpeningBalances(...))`. La [guida iniziale](../getting-started/index.md) mostra un periodo e un anno completi.
+Per un cedolino chiama `calculate_period(PeriodInput(...))`. Per l'anno di competenza usa `calculate_competence_year(CompetenceYearPlan(...))`; per i pagamenti di un anno fiscale `calculate_tax_year(TaxYearPlan(...))`. Importa i saldi di un precedente fornitore con `import_opening_balances(OpeningBalances(...))`. La [guida iniziale](../getting-started/index.md) mostra un calcolo mensile. Vedi anche l'[esempio di simulazione annuale](../examples.md#simulate-a-year-of-pay).
 
 | Modello | Cosa indica e quando serve |
 |---|---|
