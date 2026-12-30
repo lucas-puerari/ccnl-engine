@@ -791,7 +791,7 @@
       "calculation": "hour_bank",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay overtime premiums next month regardless of bank redemption. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Art. 27 c. 3 (PDF p. 33, printed p. 31) pays overtime and supplementary premiums on banked hours the month after work, independently of redemption. No dedicated scheduling or variant-specific test exists; the general prior-competence adjustment does not establish support for this bank rule."
     },
     {
       "id": "hourly_divisor_reduced_151",

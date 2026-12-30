@@ -707,7 +707,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_overtime_hour[holiday]",
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_overtime_hour[night]"
       ],
-      "remediation": "Recheck art. 47 c. 8 (PDF p. 70)."
+      "remediation": "Recheck art. 47 c. 8 (PDF p. 70). Art. 48 c. 3 (PDF p. 71, printed p. 70) dates premiums on banked hours to the month after work. These rate scenarios do not verify that schedule."
     },
     {
       "id": "overtime_night_holiday_50",
