@@ -67,8 +67,8 @@ incluse: calcola con le formule del motore o gli importi dichiarati.
 | `base_salary` | Paga base contrattuale | core | gross | native | always | pipeline | nessuno | nessuna | attuato | 7729 / 2185 / 0 / 0 |
 | `seniority` | Scatti di anzianità | core | gross | native | decided | decision | `employment.seniority` | nessuna | attuato | 64 / 73 / 0 / 0 |
 | `worker_category` | Categoria lavoratore (dichiarata o fissata dal livello) | core | gross | native | decided | decision | `employment.category` | nessuna | attuato | nessuna regola inclusa |
-| `inps_employee` | Contributi INPS a carico dipendente | core | net | native | always | pipeline | nessuno | nessuna | semplificato | 57 / 29 / 61 / 0 |
-| `inps_employer` | Contributi INPS a carico azienda | core | net | native | always | pipeline | nessuno | nessuna | semplificato | 67 / 29 / 71 / 0 |
+| `inps_employee` | Contributi INPS a carico dipendente | core | net | native | always | pipeline | nessuno | nessuna | semplificato | 57 / 30 / 62 / 0 |
+| `inps_employer` | Contributi INPS a carico azienda | core | net | native | always | pipeline | nessuno | nessuna | semplificato | 67 / 30 / 72 / 0 |
 | `inail` | Premio INAIL a carico azienda (imponibile del mese per il tasso applicato alla posizione, per mille) | core | net | native | decided | decision | `employer.inail_rate` | nessuna | attuato | nessuna regola inclusa |
 | `contribution_exemption` | Esonero contributivo del datore (DL 60/2024 artt. 22-24, L. 199/2025 cc. 210-213; L. 381/1991 art. 4 c. 3) | core | net | native | decided | decision | `employment.contribution_exemption`, `employment.mothers_exemption`, `employment.type_b_disadvantaged`, `employment.type_b_detainee` | young, women, zes, mothers, worker_mothers | attuato | nessuna regola inclusa |
 | `fiscal_adjustment` | Conguaglio da assistenza fiscale (730-4): rimborsi, saldi e acconti in busta con rate, interessi e incapienza (DM 164/1999 art. 19) | core | net | native | decided | decision | `employment.tax_returns` | nessuna | attuato | nessuna regola inclusa |

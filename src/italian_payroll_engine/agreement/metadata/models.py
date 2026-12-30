@@ -214,6 +214,7 @@ class CCNLMeta(BaseModel):
     workers_estimate: str = ""
     public_pension_fund: PublicPensionFund | None = None
     public_life_insurance: bool | None = None
+    public_law_employment: bool = False
     inps_sectors: frozenset[TaxSector] | None = Field(None, min_length=2)
     inps_sector_default: bool = False
     insured_groups: InsuredGroupLevels | None = None
