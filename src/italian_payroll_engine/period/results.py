@@ -103,6 +103,8 @@ class PeriodResult:
         extra_months: Ratei maturati of each extra month by the end of the
             month of a regular or termination run
             (:class:`~italian_payroll_engine.extra_month.progress.models.ExtraMonthProgress`).
+        net_pay_debt: Payroll debt remaining after the run. On the final run
+            this is the amount to settle outside payroll, not a carry.
 
     Whether the amounts can be paid is :attr:`is_payable`: the net pay
     (:attr:`is_net_pay_payable`) and the employer cost
@@ -131,6 +133,7 @@ class PeriodResult:
     mode: EngineMode = EngineMode.SIMULATION
     limitations: tuple[ModelLimitation, ...] = ()
     extra_months: tuple[ExtraMonthProgress, ...] = ()
+    net_pay_debt: Decimal = Decimal(0)
 
     @property
     def assurance(self) -> ResultAssurance:

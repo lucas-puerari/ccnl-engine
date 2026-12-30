@@ -102,6 +102,7 @@ class RunOutcome:
         notice_spans: Ferie and work injury spans after the run, ``None`` to
             keep the state's.
         tfr_advances: Advances on the TFR the run paid.
+        net_pay_debt: Payroll debt to carry to the next run.
     """
 
     tax_year: int
@@ -128,6 +129,7 @@ class RunOutcome:
     windows: tuple[ExtraMonthWindow, ...] | None = None
     notice_spans: tuple[tuple[Span, ...], tuple[Span, ...]] | None = None
     tfr_advances: tuple[TfrAdvancePaid, ...] = ()
+    net_pay_debt: Decimal = _ZERO
 
 
 def closing_state(opening: PeriodState, outcome: RunOutcome) -> PeriodState:
@@ -185,6 +187,7 @@ def _advance(opening: PeriodState, outcome: RunOutcome) -> PeriodState:
         deferred_shortfall=outcome.deferred,
         personal_withholdings=outcome.personal_withholdings,
         form730=outcome.form730,
+        net_pay_debt=outcome.net_pay_debt,
     )
     accrual = opening.accrual.after(
         outcome.payment.run_id,
