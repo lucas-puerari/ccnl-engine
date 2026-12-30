@@ -48,6 +48,7 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
@@ -89,7 +90,7 @@ def _handle_hourly_parental(
     days, unknown = allocate_hours(
         event,
         rates,
-        _day_hours(event, terms),
+        _day_hours(event, terms, None if ctx.hourly is None else ctx.hourly.roles),
         whole=clause is None or clause.month_hours is None,
     )
     base = leave_base(
@@ -168,7 +169,14 @@ def _handle_hourly_parental(
     issue, unpublished = income_check(
         days.rates(), in_span, event.individual_income, PARENTAL
     )
-    local = agreement_issue(event.local_hourly_agreement, PARENTAL)
+    local = (
+        None
+        if event.local_hourly_agreement is None
+        and clause is not None
+        and clause.local_agreement_optional
+        and not clause.criterion_on(event.hours[0].day)
+        else agreement_issue(event.local_hourly_agreement, PARENTAL)
+    )
     effect.issues = [*issues, *(i for i in (issue, local) if i is not None)]
     effect.limitations = _limitations(
         base.limitations,
@@ -199,7 +207,11 @@ def _limitations(
     return tuple(limitations)
 
 
-def _day_hours(event: HourlyParentalLeaveEvent, terms: InsuredTerms) -> Decimal | None:
+def _day_hours(
+    event: HourlyParentalLeaveEvent,
+    terms: InsuredTerms,
+    roles: frozenset[str] | None = None,
+) -> Decimal | None:
     """Return the hours of a day of leave the CCNL sets for ``event``.
 
     Returns:
@@ -207,11 +219,20 @@ def _day_hours(event: HourlyParentalLeaveEvent, terms: InsuredTerms) -> Decimal 
         part-time ratio when the CCNL scales them; the average daily hours
         of a CCNL that regulates the leave without them; ``None`` for the
         general criterion.
+
+    Raises:
+        InvalidInputError: A daily period is shorter than the national minimum.
     """
     clause = terms.hourly_clause
     if clause is None or clause.criterion_on(event.hours[0].day):
         return None
-    day_hours = clause.day_hours
+    minimum = clause.minimum_daily_hours
+    if minimum is not None and any(piece.hours < minimum for piece in event.hours):
+        msg = f"the CCNL requires at least {minimum} hour(s) of leave per day"
+        raise InvalidInputError(
+            msg, field="HourlyParentalLeaveEvent.hours", feature=PARENTAL
+        )
+    day_hours = clause.equivalent_day(roles or frozenset())
     if clause.month_hours is not None:
         day_hours = clause.month_hours / terms.rates.parental.month_days
     if day_hours is None:

@@ -59,6 +59,7 @@ def test_the_48_months_replace_the_bands_of_each_illness() -> None:
     ] == [(w.seniority_months_from, w.comporto_days) for w in rules.comporto_windows]
 
 
+@pytest.mark.census("bancari-abi")
 def test_apprentice_keeps_their_own_eight_month_alternative() -> None:
     """The aggregate track covers 240 days; the single spell covers 180."""
     ordinary = _ABI.work_rules

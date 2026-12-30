@@ -198,7 +198,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_2023_arrears_text.py::test_2023_full_service_arrears_on_the_employers_settlement_date"
       ],
-      "remediation": "Employer supplies settlement date and paid-service share via ArrearsEvent; art. 20 p. 41 gives EUR 966.60 for full-service 3A1, no payment month."
+      "remediation": "Employer supplies settlement date and paid-service share via ArrearsEvent; art. 20 p. 41 gives EUR 966.60 for full-service 3A1, no payment month. The ordinary salary uses the December 2022 table for July through November 2023; do not add the rise to the monthly pay of those months."
     },
     {
       "id": "base_salary_all_levels",
@@ -345,7 +345,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[art. 4 insourced protected pay-insourced_excess-90-False]"
       ],
-      "remediation": "Art. 4 c. 1: IndividualElement monthly=90 preserves the employer-stated protected excess above the national table."
+      "remediation": "Art. 4(1), p. 13: preserve the employer-stated protected excess as IndividualElement. The insourcing week is 40 hours, then 39.5 from 1 July 2024; state the applicable full-time schedule for hourly pay and time off."
     },
     {
       "id": "base_salary_legacy_2a3",
@@ -569,9 +569,10 @@
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplies_the_award_after_absence_proration[five paid months: first three protected-1000]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplies_the_award_after_absence_proration[five months maternity: entirely protected-1200]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplies_the_award_after_absence_proration[five months of ferie: entirely protected-1200]",
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplies_the_award_after_absence_proration[entire year absent-0]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplies_the_award_after_absence_proration[entire year absent-0]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplies_the_award_after_absence_proration[two whole paid months-1200]"
       ],
-      "remediation": "Art. 52(9), p. 132: EUR 1,200 award loses EUR 200 for 2 absent months; employer determines payable award; 12-month rolling validation is not automated."
+      "remediation": "Art. 52(9-10), p. 132: two paid absent months keep EUR 1,200; two full unpaid months reduce it to EUR 1,000. Protect the first three paid months except in a full-year absence; protect holiday and maternity; negative professional rating excludes the award. Employer supplies the payable BonusEvent."
     },
     {
       "id": "bonus_pdr_absence_last_rating",
@@ -1269,7 +1270,7 @@
       "calculation": "leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 35(5), p. 70: “fino al 31 marzo 2026, salvo proroga concordata dalle Parti”; last contribution 31 March 2026; no signed extension."
+      "remediation": "Art. 35(5-6), p. 70: through 31 March 2026 waive 7 hours 30 minutes from area annual time reduction or one ex-festivity day for quadri. No signed extension located."
     },
     {
       "id": "leave_gender_violence_four_months",
@@ -1866,7 +1867,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_abi_parental_hour_text.py::test_five_parental_afternoons_make_one_whole_day"
       ],
-      "remediation": "Ordinary 7.5h/day: five 1.5h afternoons withhold EUR 100.37 at 3A1. Complementary 8h/day is not encoded; caller must state the local agreement."
+      "remediation": "National day equivalent: 7.5 hours ordinarily or 8 with complementary_activity; one hour minimum a day, accumulated to whole days each month. No local agreement is needed."
     },
     {
       "id": "parental_leave_hourly_equivalence",
@@ -1883,7 +1884,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_abi_parental_hour_text.py::test_five_parental_afternoons_make_one_whole_day"
       ],
-      "remediation": "Ordinary 7.5h/day: five 1.5h afternoons withhold EUR 100.37 at 3A1. Complementary 8h/day is not encoded; caller must state the local agreement."
+      "remediation": "National day equivalent: 7.5 hours ordinarily or 8 with complementary_activity; one hour minimum a day, accumulated to whole days each month. No local agreement is needed."
     },
     {
       "id": "part_time_apprentice_min_25h",
@@ -2321,7 +2322,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_each_desk_day_has_its_own_floor",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_no_desk_duty_pays_nothing"
       ],
-      "remediation": "Signed Art. 38 c. 13, p. 97: daily floor 2/5; Art. 60 c. 12, p. 155: 1/360 annual gives 1/30 monthly. Employer supplies daily desk hours and scheduled hours; a separate duty role prevents monthly double pay."
+      "remediation": "Signed Art. 38 c. 13, p. 97: daily floor 2/5; Art. 60 c. 12, p. 155: 1/360 annual gives 1/30 monthly. Employer supplies daily desk hours and scheduled hours; a separate duty role prevents monthly double pay. A unified-area cash duty role must certify qualifying non-manual duties under annex 5."
     },
     {
       "id": "role_allowance_company_key_role",
@@ -2718,7 +2719,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_nearest_total_on_both_sides_of_midpoint[3-1-4714.10-4714.10-207.61]",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_nearest_total_on_both_sides_of_midpoint[4-2-4763.64-4763.64-147.54]"
       ],
-      "remediation": "Art. 107 c. 1: employer states the same number of scatti after promotion, priced at the new level. C. 2: employer states the number whose new-level total is nearest the old total, checking both sides and the cap of c. 4. C. 5: employer states any excess previous pay as an absorbable IndividualElement; the engine cannot know old pay. On QD2 to QD3 the ex intesa balance absorbs only the difference between their scatti, EUR 109.61 - EUR 49.54 = EUR 60.07, not the whole QD3 scatto."
+      "remediation": "Art. 107 c. 1: employer states the same number of scatti after promotion, priced at the new level. C. 2: employer states the number whose new-level total is nearest the old total, checking both sides and the cap of c. 4. C. 5: employer states any excess previous pay as an absorbable IndividualElement; the engine cannot know old pay. On QD2 to QD3 the ex intesa balance absorbs only the difference between their scatti, EUR 109.61 - EUR 49.54 = EUR 60.07, not the whole QD3 scatto. Art. 94(1), p. 227, gives a new 48-month first interval on passage to QD3 or QD4; the clock is not yet applied."
     },
     {
       "id": "seniority_increments_quadri",
@@ -2735,7 +2736,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/seniority/test_abi_increments_text.py::test_the_third_quadro_has_seven_increments_at_most"
       ],
-      "remediation": "Art. 94 p. 227: QD3 ceiling 7 x EUR 109.61, tested at 26 years; QD1/2 and promotions not tested."
+      "remediation": "Art. 94 p. 227: QD3 ceiling 7 x EUR 109.61, tested at 26 years; QD1/2 and promotions not tested. The 8/7 maxima are stated for later hires. The 1994/1995 cohort keeps the cap from its own prior agreement; the current text does not quantify that cap."
     },
     {
       "id": "seniority_part_time_full_service",

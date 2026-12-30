@@ -62,7 +62,11 @@ def with_window_counting(ccnl: CCNL, chosen: bool) -> CCNL:
 
 
 def _with_alternative(rules: SicknessRules | None) -> SicknessRules | None:
-    """Use a track's own alternative; retain tracks that do not provide one."""
+    """Use a track's own aggregate counting rules.
+
+    Returns:
+        The track with its alternative activated, or the unchanged input.
+    """
     if rules is None or not rules.window_alternative:
         return rules
     windows = rules.window_alternative

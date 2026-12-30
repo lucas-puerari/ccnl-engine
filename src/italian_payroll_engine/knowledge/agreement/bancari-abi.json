@@ -89,11 +89,11 @@
       },
       {
         "kind": "info",
-        "text": "Seniority: first scatto after 48 months, then every 36 months; maximum 8 scatti for the Aree Professionali and 7 for QD3/QD4 (maximum_count_by_level)."
+        "text": "Arts. 94 and 103, signed pp. 227 and 249: 48 months for the first increment, then every 36 months. Areas have at most 8, or 12 for those in service on 19 December 1994. For post-cohort quadri the maximum is 8 at QD1/QD2 or 7 at QD3/QD4. Passage to QD3 or QD4 restarts the 48-month first interval; that clock is not yet applied. The historic quadro cap is preserved from the applicable older agreement and is not specified numerically in art. 94(2)."
       },
       {
         "kind": "simplification",
-        "text": "INPS employer_rate 26.76% flat from kitech.it (Credito e Assicurazioni 2026); the Fondo di solidarietà del credito (bilateral) is presumed included in the aggregate rate. Verify against the annual INPS circular.",
+        "text": "Do not use the former flat 26.76% estimate. See the separate contribution components and solidarity fund in the derived rates note.",
         "capability": "inps_employer",
         "monetary_impact": "unknown",
         "limitation": {
@@ -136,21 +136,21 @@
       },
       {
         "kind": "missing",
-        "text": "Art. 41 c. 4, signed coordinated PDF p. 112: 'Nell'ipotesi di recesso ad iniziativa dell'impresa dette competenze devono essere corrisposte sino alla fine del mese in corso.' A trial of work_rules.probation_exit.whole_month with the ABI by_hourly absence divisor paid EUR 2,178.67 instead of EUR 2,742.34 on a 3A1 dismissal on 10 March 2026. A full month must pay the monthly table rather than only 22 weekday daily rates; no probation_exit rule is installed until that is fixed. The signed source is https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76).",
+        "text": "Art. 41(1,4), signed PDF p. 112: \"30 giorni\" for unified staff performing the art. 91 duties or manual staff. The existing probation_exit rule pays the full monthly stipendio for employer withdrawal during probation (3A1: EUR 2742.34 in March 2026). It does not yet infer the special maximum.",
         "capability": "base_salary"
       },
       {
         "kind": "missing",
         "capability": "sunday_holiday",
-        "text": "Signed art. 59 c. 4, PDF p. 152: \"l'impresa ha facoltà di riconoscere, d'intesa con la lavo-\nratrice/lavoratore, in alternativa al compenso aggiun-\ntivo, altrettante giornate di permesso, da fruire compa-\ntibilmente con le esigenze di servizio.\" The three holidays are 25 April, 1 May and 2 June when coincident with Sunday. The existing sunday_holidays on_rest_day=false does not compute the additional daily wage where banking is not agreed. DECLARED READING: absent worker consent, pay the additional day; at 3A1 the common 1/360 annual day is EUR 99.03, rather than zero. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
+        "text": "Signed art. 59 c. 4, PDF p. 152: \"l'impresa ha facoltà di riconoscere, d'intesa con la lavo-\nratrice/lavoratore, in alternativa al compenso aggiun-\ntivo, altrettante giornate di permesso, da fruire compa-\ntibilmente con le esigenze di servizio.\" The three holidays are 25 April, 1 May and 2 June when coincident with Sunday. The installed Sunday-holiday rule computes the additional daily wage when banking is not agreed. DECLARED READING: absent worker consent, pay the additional day; at 3A1 the common 1/360 annual day is EUR 99.03, rather than zero. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
       },
       {
         "kind": "source",
-        "text": "Art. 69(7-8), signed PDF p. 182: \"un premio di € 133,51\" \"€ 136,35 al conseguimento della laurea;\" \"€ 85,22 al conseguimento della laurea magistrale.\" Transformation: the employer checks the documented entitlement and submits the contract amount as BonusEvent; the first-year advance is deducted from the later award. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
+        "text": "Art. 69(7-8), signed PDF p. 182: \"un premio di € 133,51\" \"€ 136,35 al conseguimento della laurea;\" \"€ 85,22 al conseguimento della laurea magistrale.\" Transformation: the employer checks the documented entitlement and submits the contract amount as BonusEvent. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76). The degree award applies only to employees not already holding a degree; no first-year advance applies."
       },
       {
         "kind": "source",
-        "text": "Art. 70(1-2), signed PDF p. 183: \"€ 74,89 agli studenti\" \"€ 105,87 agli studenti\" \"€ 216,91 agli studenti universitari.\" Transformation: the employer checks the documented entitlement and submits the contract amount as BonusEvent; the first-year advance is deducted from the later award. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
+        "text": "Art. 70(1-2), signed PDF p. 183: \"€ 74,89 agli studenti\" \"€ 105,87 agli studenti\" \"€ 216,91 agli studenti universitari.\" Transformation: the employer checks the documented entitlement and submits the contract amount as BonusEvent. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76). Where the chosen school or university is unavailable in the family town, add EUR 51.65 to upper secondary (EUR 157.52) or EUR 77.47 to university (EUR 294.38). Only first-year university students receive the EUR 116.20 advance under art. 70(6-7), p. 184, to deduct from the ensuing award."
       },
       {
         "kind": "source",
@@ -158,11 +158,11 @@
       },
       {
         "kind": "source",
-        "text": "Art. 77(9-10), signed PDF p. 193: \"corrisposta una provvidenza annuale di € 103,29.\" \"non oltre il compimento del ventiseiesimo anno\" Transformation: the employer checks the documented entitlement and submits the contract amount as BonusEvent; the first-year advance is deducted from the later award. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
+        "text": "Art. 77(9-10), signed PDF p. 193: \"corrisposta una provvidenza annuale di € 103,29.\" \"non oltre il compimento del ventiseiesimo anno\" Transformation: the employer checks the documented entitlement and submits the contract amount as BonusEvent. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
       },
       {
         "kind": "source",
-        "text": "Art. 52 c. 9, signed PDF p. 132: \"il premio aziendale viene ridotto di tanti dodicesimi quanti sono i mesi interi di assenza\"; \"la riduzione non si applica per i primi tre mesi\"; \"non si applica peri periodi di assenza per ferie e per congedo di maternità\". Transformation: the employer reports the prorated company-agreed award through BonusEvent; EUR 1,200 minus two monthly twelfths is EUR 1,000. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
+        "text": "Art. 52 c. 9, signed PDF p. 132: \"il premio aziendale viene ridotto di tanti dodicesimi quanti sono i mesi interi di assenza\"; \"la riduzione non si applica per i primi tre mesi\"; \"non si applica peri periodi di assenza per ferie e per congedo di maternità\". Transformation: the employer reports the prorated company-agreed award through BonusEvent; Two paid absent months keep EUR 1,200; two whole unpaid months reduce it to EUR 1,000. For longer paid absences the first three months are protected unless the absence lasts the entire year; a negative professional rating excludes the award. Feria and maternity do not reduce it. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
       },
       {
         "kind": "source",
@@ -230,6 +230,10 @@
             "expected_by": "2027-01-31"
           }
         }
+      },
+      {
+        "kind": "info",
+        "text": "Art. 100 transition clause c. 5, signed p. 244: for staff already in the third level of the second professional area on 31 December 2019, apply the 2015 annexes 6 and 7 for notice and travel. Their preserved amounts are not selected automatically."
       }
     ]
   },
@@ -706,7 +710,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -723,7 +728,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -759,7 +764,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -776,7 +782,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -795,7 +801,7 @@
             {
               "valid_from": "2023-07-01",
               "valid_until": null,
-              "value": "169.67"
+              "value": "173.22"
             }
           ]
         },
@@ -812,7 +818,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -829,7 +836,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -865,7 +872,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -882,7 +890,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -918,7 +926,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -935,7 +944,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -954,7 +963,7 @@
             {
               "valid_from": "2023-07-01",
               "valid_until": null,
-              "value": "127.23"
+              "value": "129.89"
             }
           ]
         },
@@ -971,7 +980,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -988,7 +998,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -1024,7 +1034,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -1041,7 +1052,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -1077,7 +1088,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -1094,7 +1106,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -1113,7 +1125,7 @@
             {
               "valid_from": "2023-07-01",
               "valid_until": null,
-              "value": "120.92"
+              "value": "123.45"
             }
           ]
         },
@@ -1130,7 +1142,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -1147,7 +1160,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -1183,7 +1196,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -1200,7 +1214,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -1236,7 +1250,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -1253,7 +1268,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -1272,7 +1287,7 @@
             {
               "valid_from": "2023-07-01",
               "valid_until": null,
-              "value": "90.68"
+              "value": "92.57"
             }
           ]
         },
@@ -1289,7 +1304,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -1306,7 +1322,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -1342,7 +1358,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -1359,7 +1376,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -1395,7 +1412,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -1412,7 +1430,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -1448,7 +1466,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -1465,7 +1484,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -1501,7 +1520,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -1518,7 +1538,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -1554,7 +1574,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -1571,7 +1592,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -1607,7 +1628,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -1624,7 +1646,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -1658,7 +1680,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -1675,7 +1698,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -1709,7 +1732,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -1726,7 +1750,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -1745,7 +1769,7 @@
             {
               "valid_from": "2023-07-01",
               "valid_until": null,
-              "value": "169.67"
+              "value": "173.22"
             }
           ]
         },
@@ -1760,7 +1784,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -1777,7 +1802,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -1811,7 +1836,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -1828,7 +1854,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -1862,7 +1888,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -1879,7 +1906,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -1898,7 +1925,7 @@
             {
               "valid_from": "2023-07-01",
               "valid_until": null,
-              "value": "127.23"
+              "value": "129.89"
             }
           ]
         },
@@ -1913,7 +1940,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -1930,7 +1958,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -1964,7 +1992,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -1981,7 +2010,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -2015,7 +2044,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -2032,7 +2062,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -2051,7 +2081,7 @@
             {
               "valid_from": "2023-07-01",
               "valid_until": null,
-              "value": "83.78"
+              "value": "85.53"
             }
           ]
         },
@@ -2066,7 +2096,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -2083,7 +2114,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -2117,7 +2148,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -2134,7 +2166,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -2168,7 +2200,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -2185,7 +2218,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -2204,7 +2237,7 @@
             {
               "valid_from": "2023-07-01",
               "valid_until": null,
-              "value": "62.78"
+              "value": "64.09"
             }
           ]
         },
@@ -2219,7 +2252,8 @@
           "3A4",
           "3A3",
           "3A2",
-          "3A1"
+          "3A1",
+          "1e2A"
         ],
         "provenance": {
           "status": "verified",
@@ -2236,7 +2270,7 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. For the unified area the duty role certifies eligible non-manual duties under art. 92(7) of the 2015 agreement, as required by annex 5.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
@@ -2454,6 +2488,27 @@
         "periods": [
           {
             "valid_from": "2023-07-01",
+            "valid_until": "2023-12-01",
+            "value": "4575.56",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "https-www-ccnlbancari-it-wp-content-uploads-2024-12-ccnl-bancari-2019-pdf",
+                  "title": "ABI CCNL 19 December 2019",
+                  "kind": "associazione",
+                  "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+                  "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
+                },
+                "page": "256",
+                "section": "Annex 2, December 2022 monthly table",
+                "quote": "4.575,56"
+              },
+              "transformation": "Keep the prior monthly cash rate through November 2023. The 2025 signed coordinated text, p. 294, settles the July to November increase as a separate one-off payment. The employer states that payment with ArrearsEvent."
+            }
+          },
+          {
+            "valid_from": "2023-12-01",
             "valid_until": "2024-09-01",
             "value": "4911.48",
             "provenance": {
@@ -2476,13 +2531,13 @@
                 "model": "claude-opus-5-5",
                 "extraction_timestamp": "2026-10-14T13:49:12Z",
                 "verification_status": "verified",
-                "effective_from": "2023-07-01",
+                "effective_from": "2023-12-01",
                 "verified_by": "claude-opus-5-5",
                 "verified_at": "2026-10-14T13:49:12Z",
                 "review_id": "2026-10-14-ai-p1"
               },
               "note": "The increase runs from 1 July 2023; the employers paid it from December 2023 with an una tantum for July to November (FISAC table 'Aumenti stipendio e importo una tantum').",
-              "transformation": "Transcribe this level and effective-date stipendio as the monthly minimum; do not add the separately listed increment amounts to a new hire."
+              "transformation": "Use the July 2023 table for regular cash pay beginning in December; p. 294 of the signed coordinated text settles the increase for July to November separately."
             }
           },
           {
@@ -3413,6 +3468,27 @@
         "periods": [
           {
             "valid_from": "2023-07-01",
+            "valid_until": "2023-12-01",
+            "value": "3889.01",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "https-www-ccnlbancari-it-wp-content-uploads-2024-12-ccnl-bancari-2019-pdf",
+                  "title": "ABI CCNL 19 December 2019",
+                  "kind": "associazione",
+                  "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+                  "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
+                },
+                "page": "256",
+                "section": "Annex 2, December 2022 monthly table",
+                "quote": "3.889,01"
+              },
+              "transformation": "Keep the prior monthly cash rate through November 2023. The 2025 signed coordinated text, p. 294, settles the July to November increase as a separate one-off payment. The employer states that payment with ArrearsEvent."
+            }
+          },
+          {
+            "valid_from": "2023-12-01",
             "valid_until": "2024-09-01",
             "value": "4180.89",
             "provenance": {
@@ -3435,13 +3511,13 @@
                 "model": "claude-opus-5-5",
                 "extraction_timestamp": "2026-10-14T13:49:12Z",
                 "verification_status": "verified",
-                "effective_from": "2023-07-01",
+                "effective_from": "2023-12-01",
                 "verified_by": "claude-opus-5-5",
                 "verified_at": "2026-10-14T13:49:12Z",
                 "review_id": "2026-10-14-ai-p1"
               },
               "note": "The increase runs from 1 July 2023; the employers paid it from December 2023 with an una tantum for July to November (FISAC table 'Aumenti stipendio e importo una tantum').",
-              "transformation": "Transcribe this level and effective-date stipendio as the monthly minimum; do not add the separately listed increment amounts to a new hire."
+              "transformation": "Use the July 2023 table for regular cash pay beginning in December; p. 294 of the signed coordinated text settles the increase for July to November separately."
             }
           },
           {
@@ -4372,6 +4448,27 @@
         "periods": [
           {
             "valid_from": "2023-07-01",
+            "valid_until": "2023-12-01",
+            "value": "3483.38",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "https-www-ccnlbancari-it-wp-content-uploads-2024-12-ccnl-bancari-2019-pdf",
+                  "title": "ABI CCNL 19 December 2019",
+                  "kind": "associazione",
+                  "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+                  "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
+                },
+                "page": "256",
+                "section": "Annex 2, December 2022 monthly table",
+                "quote": "3.483,38"
+              },
+              "transformation": "Keep the prior monthly cash rate through November 2023. The 2025 signed coordinated text, p. 294, settles the July to November increase as a separate one-off payment. The employer states that payment with ArrearsEvent."
+            }
+          },
+          {
+            "valid_from": "2023-12-01",
             "valid_until": "2024-09-01",
             "value": "3760.45",
             "provenance": {
@@ -4394,13 +4491,13 @@
                 "model": "claude-opus-5-5",
                 "extraction_timestamp": "2026-10-14T13:49:12Z",
                 "verification_status": "verified",
-                "effective_from": "2023-07-01",
+                "effective_from": "2023-12-01",
                 "verified_by": "claude-opus-5-5",
                 "verified_at": "2026-10-14T13:49:12Z",
                 "review_id": "2026-10-14-ai-p1"
               },
               "note": "The increase runs from 1 July 2023; the employers paid it from December 2023 with an una tantum for July to November (FISAC table 'Aumenti stipendio e importo una tantum').",
-              "transformation": "Transcribe this level and effective-date stipendio as the monthly minimum; do not add the separately listed increment amounts to a new hire."
+              "transformation": "Use the July 2023 table for regular cash pay beginning in December; p. 294 of the signed coordinated text settles the increase for July to November separately."
             }
           },
           {
@@ -6411,6 +6508,27 @@
         "periods": [
           {
             "valid_from": "2023-07-01",
+            "valid_until": "2023-12-01",
+            "value": "3283.73",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "https-www-ccnlbancari-it-wp-content-uploads-2024-12-ccnl-bancari-2019-pdf",
+                  "title": "ABI CCNL 19 December 2019",
+                  "kind": "associazione",
+                  "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+                  "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
+                },
+                "page": "256",
+                "section": "Annex 2, December 2022 monthly table",
+                "quote": "3.283,73"
+              },
+              "transformation": "Keep the prior monthly cash rate through November 2023. The 2025 signed coordinated text, p. 294, settles the July to November increase as a separate one-off payment. The employer states that payment with ArrearsEvent."
+            }
+          },
+          {
+            "valid_from": "2023-12-01",
             "valid_until": "2024-09-01",
             "value": "3547.80",
             "provenance": {
@@ -6433,13 +6551,13 @@
                 "model": "claude-opus-5-5",
                 "extraction_timestamp": "2026-10-14T13:49:12Z",
                 "verification_status": "verified",
-                "effective_from": "2023-07-01",
+                "effective_from": "2023-12-01",
                 "verified_by": "claude-opus-5-5",
                 "verified_at": "2026-10-14T13:49:12Z",
                 "review_id": "2026-10-14-ai-p1"
               },
               "note": "The increase runs from 1 July 2023; the employers paid it from December 2023 with an una tantum for July to November (FISAC table 'Aumenti stipendio e importo una tantum').",
-              "transformation": "Transcribe this level and effective-date stipendio as the monthly minimum; do not add the separately listed increment amounts to a new hire."
+              "transformation": "Use the July 2023 table for regular cash pay beginning in December; p. 294 of the signed coordinated text settles the increase for July to November separately."
             }
           },
           {
@@ -8450,6 +8568,27 @@
         "periods": [
           {
             "valid_from": "2023-07-01",
+            "valid_until": "2023-12-01",
+            "value": "2906.90",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "https-www-ccnlbancari-it-wp-content-uploads-2024-12-ccnl-bancari-2019-pdf",
+                  "title": "ABI CCNL 19 December 2019",
+                  "kind": "associazione",
+                  "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+                  "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
+                },
+                "page": "256",
+                "section": "Annex 2, December 2022 monthly table",
+                "quote": "2.906,90"
+              },
+              "transformation": "Keep the prior monthly cash rate through November 2023. The 2025 signed coordinated text, p. 294, settles the July to November increase as a separate one-off payment. The employer states that payment with ArrearsEvent."
+            }
+          },
+          {
+            "valid_from": "2023-12-01",
             "valid_until": "2024-09-01",
             "value": "3156.90",
             "provenance": {
@@ -8472,13 +8611,13 @@
                 "model": "claude-opus-5-5",
                 "extraction_timestamp": "2026-10-14T13:49:12Z",
                 "verification_status": "verified",
-                "effective_from": "2023-07-01",
+                "effective_from": "2023-12-01",
                 "verified_by": "claude-opus-5-5",
                 "verified_at": "2026-10-14T13:49:12Z",
                 "review_id": "2026-10-14-ai-p1"
               },
               "note": "The increase runs from 1 July 2023; the employers paid it from December 2023 with an una tantum for July to November (FISAC table 'Aumenti stipendio e importo una tantum').",
-              "transformation": "Transcribe this level and effective-date stipendio as the monthly minimum; do not add the separately listed increment amounts to a new hire."
+              "transformation": "Use the July 2023 table for regular cash pay beginning in December; p. 294 of the signed coordinated text settles the increase for July to November separately."
             }
           },
           {
@@ -10489,6 +10628,27 @@
         "periods": [
           {
             "valid_from": "2023-07-01",
+            "valid_until": "2023-12-01",
+            "value": "2684.20",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "https-www-ccnlbancari-it-wp-content-uploads-2024-12-ccnl-bancari-2019-pdf",
+                  "title": "ABI CCNL 19 December 2019",
+                  "kind": "associazione",
+                  "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+                  "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
+                },
+                "page": "256",
+                "section": "Annex 2, December 2022 monthly table",
+                "quote": "2.684,20"
+              },
+              "transformation": "Keep the prior monthly cash rate through November 2023. The 2025 signed coordinated text, p. 294, settles the July to November increase as a separate one-off payment. The employer states that payment with ArrearsEvent."
+            }
+          },
+          {
+            "valid_from": "2023-12-01",
             "valid_until": "2024-09-01",
             "value": "2899.88",
             "provenance": {
@@ -10511,13 +10671,13 @@
                 "model": "claude-opus-5-5",
                 "extraction_timestamp": "2026-10-14T13:49:12Z",
                 "verification_status": "verified",
-                "effective_from": "2023-07-01",
+                "effective_from": "2023-12-01",
                 "verified_by": "claude-opus-5-5",
                 "verified_at": "2026-10-14T13:49:12Z",
                 "review_id": "2026-10-14-ai-p1"
               },
               "note": "The increase runs from 1 July 2023; the employers paid it from December 2023 with an una tantum for July to November (FISAC table 'Aumenti stipendio e importo una tantum').",
-              "transformation": "Transcribe this level and effective-date stipendio as the monthly minimum; do not add the separately listed increment amounts to a new hire."
+              "transformation": "Use the July 2023 table for regular cash pay beginning in December; p. 294 of the signed coordinated text settles the increase for July to November separately."
             }
           },
           {
@@ -12528,6 +12688,27 @@
         "periods": [
           {
             "valid_from": "2023-07-01",
+            "valid_until": "2023-12-01",
+            "value": "2535.88",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "https-www-ccnlbancari-it-wp-content-uploads-2024-12-ccnl-bancari-2019-pdf",
+                  "title": "ABI CCNL 19 December 2019",
+                  "kind": "associazione",
+                  "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+                  "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
+                },
+                "page": "256",
+                "section": "Annex 2, December 2022 monthly table",
+                "quote": "2.535,88"
+              },
+              "transformation": "Keep the prior monthly cash rate through November 2023. The 2025 signed coordinated text, p. 294, settles the July to November increase as a separate one-off payment. The employer states that payment with ArrearsEvent."
+            }
+          },
+          {
+            "valid_from": "2023-12-01",
             "valid_until": "2024-09-01",
             "value": "2739.63",
             "provenance": {
@@ -12550,13 +12731,13 @@
                 "model": "claude-opus-5-5",
                 "extraction_timestamp": "2026-10-14T13:49:12Z",
                 "verification_status": "verified",
-                "effective_from": "2023-07-01",
+                "effective_from": "2023-12-01",
                 "verified_by": "claude-opus-5-5",
                 "verified_at": "2026-10-14T13:49:12Z",
                 "review_id": "2026-10-14-ai-p1"
               },
               "note": "The increase runs from 1 July 2023; the employers paid it from December 2023 with an una tantum for July to November (FISAC table 'Aumenti stipendio e importo una tantum').",
-              "transformation": "Transcribe this level and effective-date stipendio as the monthly minimum; do not add the separately listed increment amounts to a new hire."
+              "transformation": "Use the July 2023 table for regular cash pay beginning in December; p. 294 of the signed coordinated text settles the increase for July to November separately."
             }
           },
           {
@@ -14567,6 +14748,27 @@
         "periods": [
           {
             "valid_from": "2023-07-01",
+            "valid_until": "2023-12-01",
+            "value": "2405.97",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "https-www-ccnlbancari-it-wp-content-uploads-2024-12-ccnl-bancari-2019-pdf",
+                  "title": "ABI CCNL 19 December 2019",
+                  "kind": "associazione",
+                  "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+                  "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
+                },
+                "page": "256",
+                "section": "Annex 2, December 2022 monthly table",
+                "quote": "2.405,97"
+              },
+              "transformation": "Keep the prior monthly cash rate through November 2023. The 2025 signed coordinated text, p. 294, settles the July to November increase as a separate one-off payment. The employer states that payment with ArrearsEvent."
+            }
+          },
+          {
+            "valid_from": "2023-12-01",
             "valid_until": "2024-09-01",
             "value": "2599.29",
             "provenance": {
@@ -14589,13 +14791,13 @@
                 "model": "claude-opus-5-5",
                 "extraction_timestamp": "2026-10-14T13:49:12Z",
                 "verification_status": "verified",
-                "effective_from": "2023-07-01",
+                "effective_from": "2023-12-01",
                 "verified_by": "claude-opus-5-5",
                 "verified_at": "2026-10-14T13:49:12Z",
                 "review_id": "2026-10-14-ai-p1"
               },
               "note": "The increase runs from 1 July 2023; the employers paid it from December 2023 with an una tantum for July to November (FISAC table 'Aumenti stipendio e importo una tantum').",
-              "transformation": "Transcribe this level and effective-date stipendio as the monthly minimum; do not add the separately listed increment amounts to a new hire."
+              "transformation": "Use the July 2023 table for regular cash pay beginning in December; p. 294 of the signed coordinated text settles the increase for July to November separately."
             }
           },
           {
@@ -16606,6 +16808,27 @@
         "periods": [
           {
             "valid_from": "2023-07-01",
+            "valid_until": "2023-12-01",
+            "value": "2175.31",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "https-www-ccnlbancari-it-wp-content-uploads-2024-12-ccnl-bancari-2019-pdf",
+                  "title": "ABI CCNL 19 December 2019",
+                  "kind": "associazione",
+                  "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+                  "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
+                },
+                "page": "256",
+                "section": "Annex 2, December 2022 monthly table",
+                "quote": "2.175,31"
+              },
+              "transformation": "Keep the prior monthly cash rate through November 2023. The 2025 signed coordinated text, p. 294, settles the July to November increase as a separate one-off payment. The employer states that payment with ArrearsEvent."
+            }
+          },
+          {
+            "valid_from": "2023-12-01",
             "valid_until": "2024-09-01",
             "value": "2350.10",
             "provenance": {
@@ -16628,13 +16851,13 @@
                 "model": "claude-opus-5-5",
                 "extraction_timestamp": "2026-10-14T13:49:12Z",
                 "verification_status": "verified",
-                "effective_from": "2023-07-01",
+                "effective_from": "2023-12-01",
                 "verified_by": "claude-opus-5-5",
                 "verified_at": "2026-10-14T13:49:12Z",
                 "review_id": "2026-10-14-ai-p1"
               },
               "note": "The increase runs from 1 July 2023; the employers paid it from December 2023 with an una tantum for July to November (FISAC table 'Aumenti stipendio e importo una tantum').",
-              "transformation": "Transcribe this level and effective-date stipendio as the monthly minimum; do not add the separately listed increment amounts to a new hire."
+              "transformation": "Use the July 2023 table for regular cash pay beginning in December; p. 294 of the signed coordinated text settles the increase for July to November separately."
             }
           },
           {
@@ -18877,7 +19100,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "bf5e42c92bde0ba63a455b29db0dc464a8c1ecd315be480b9d4ab4af493f0dc0",
+    "source_hash": "d9a35b3974859a359d890ed52d317b348d1af24577e67c2908b10eace3957620",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -21223,7 +21446,7 @@
           "section": "Appendice 4, fruizione oraria dei congedi parentali",
           "quote": "Il monte ore corrispondente alla giornata lavorativa intera è confermato in 7 ore e 30 minuti (8 ore nel caso di contratti complementari)."
         },
-        "transformation": "Five 1.5-hour periods make a whole 7.5-hour day for the ordinary schedule; 8-hour complementary contracts require an employer-stated local agreement and are not encoded in this field.",
+        "transformation": "At least one hour per day, with whole equivalent days in each month. The national rule sets 7.5 hours per day ordinarily and 8 for complementary contracts, identified by the complementary_activity role; no local agreement is needed.",
         "extraction": {
           "method": "manual",
           "extraction_timestamp": "2026-12-28T14:40:41+01:00",
@@ -21232,7 +21455,12 @@
           "verified_at": "2026-12-28T14:40:41+01:00",
           "review_id": "2026-12-28-gpt-6-sol-parental-hours"
         }
-      }
+      },
+      "day_hours_by_role": {
+        "complementary_activity": "8"
+      },
+      "minimum_daily_hours": "1",
+      "local_agreement_optional": true
     },
     "travel_allowance": {
       "bands": [
