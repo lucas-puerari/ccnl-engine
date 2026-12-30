@@ -233,6 +233,17 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     TERMINATION NOTICE, special cases not read: the 15 days of a dismissal and the 3 days of a resignation on a change of the CRM/BPO contractor (Parte speciale CRM/BPO, p. 136) and the absence of notice of the worker recalled to arms who ends the employment (art. 35 c. 3, p. 94). The run takes the table of art. 50 in those cases.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/telecomunicazioni-asstel.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/telecomunicazioni-asstel.json): testo esaminato, clausole ed esclusioni.
+
+### Confronti { #confronti }
+
+- Pacchetti (scenari, importi, esiti e limiti): nessuno.
+- Casi di riferimento: nessuno.
+- Altre prove: [buste paga osservate](https://github.com/lucas-puerari/italian-payroll-engine/tree/main/tests/knowledge/italian_payroll_engine/period/observed_payslip), [calcoli manuali](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/sector/scenarios.json).
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/telecomunicazioni-asstel.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json).

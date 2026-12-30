@@ -218,6 +218,17 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     Sickness (aspettativa per infermità, D.P.R. 395/1995 art. 16 and D.P.R. 3/1957 artt. 68 and 70): the 30 months of aspettativa for health and family reasons in a quinquennio (art. 70 c. 3) and the service-related wounds left out of the maximum (art. 16 cc. 2-3) are not applied by the engine: it does not stop at the 30 months, and it counts the service-wound days in the 18 months unless the caller leaves them out of the episodes. Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the cap binds only after two separate 18-month chains or with family aspettativa, which the administration records by provvedimento; the caller states the episodes the administration counts.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/forze-polizia-ordinamento-civile.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/forze-polizia-ordinamento-civile.json): testo esaminato, clausole ed esclusioni.
+
+### Confronti { #confronti }
+
+- Pacchetti (scenari, importi, esiti e limiti): nessuno.
+- Casi di riferimento: nessuno.
+- Altre prove: [buste paga osservate](https://github.com/lucas-puerari/italian-payroll-engine/tree/main/tests/knowledge/italian_payroll_engine/period/observed_payslip), [calcoli manuali](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/sector/scenarios.json).
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/forze-polizia-ordinamento-civile.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json).

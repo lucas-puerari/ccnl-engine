@@ -1462,6 +1462,17 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     Art. 90, signed coordinated PDF pp. 219-220, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'Per i quadri direttivi: - stipendio; - tutti gli emolumenti costitutivi del trattamento economico aventi carattere continuativo'; 'La base di calcolo di cui all'art. 86, comma 6, del ccnl 19 dicembre 2019 trova applicazione sino al 30 giugno 2023.' Annex 2 p. 296: 'QD 3° Livello 4.396,88'; '3a Area 1° Livello 2.742,34'. Transformation: use full March 2026 monthly stipendio for ordinary TFR, 1/13.5 less 0.5 percent statutory contribution; QD3 accrues EUR 303.70, 3A1 EUR 189.43. Employer-stated continuous pay is additionally TFR-relevant. An excluded EUR 60 individual element does not enter the TFR quota, but raises the separate statutory 0.50% IVS deduction by EUR 0.30; this is not an art. 90 base error. Employer pension contributions remain to be tested.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/bancari-abi.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/bancari-abi.json): testo esaminato, clausole ed esclusioni.
+
+### Confronti { #confronti }
+
+- Pacchetti (scenari, importi, esiti e limiti): nessuno.
+- Casi di riferimento: nessuno.
+- Altre prove: [buste paga osservate](https://github.com/lucas-puerari/italian-payroll-engine/tree/main/tests/knowledge/italian_payroll_engine/period/observed_payslip), [calcoli manuali](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/sector/scenarios.json).
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/bancari-abi.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/bancari-abi.json).

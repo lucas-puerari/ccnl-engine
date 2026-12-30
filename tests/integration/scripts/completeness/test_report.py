@@ -19,6 +19,7 @@ from italian_payroll_engine.limitation.models import (
 )
 from italian_payroll_engine.limitation.search.models import SearchedDocument
 from scripts.completeness import report
+from scripts.completeness.page import render
 from scripts.provenance.evidence.check import snapshot
 from scripts.provenance.rules import PayableRule
 
@@ -531,15 +532,20 @@ def _check_ccnls(built: report.Report) -> None:
 
 
 def _check_page(built: report.Report) -> None:
-    """One table row per CCNL, the totals above it, and what is due by when."""
-    page = report.render(built)
+    """One short row per CCNL in report order, with stable anchors."""
+    page = render(built)
+    rows = [line for line in page.splitlines() if line.startswith("| [")]
 
     assert f"**Completi: 41/{len(built.rows)} CCNL**" in page
     assert "completi salvo residui dichiarati: 2." in page
-    assert "| [anas](../contracts/anas.md) | `trasporti-logistica` |" in page
-    assert "in attesa di pubblicazione" in page
-    assert "`provisional_inps_ruleset`:" in page
-    assert "entro il 2027-02-28" in page
+    assert [line.split("]", 1)[0][3:] for line in rows] == [
+        row.ccnl_id for row in built.rows
+    ]
+    assert "[anas](../contracts/register/anas.md#prove) | draft | 4/108 |" in page
+    assert "{ #declared-window }" in page
+    assert "{ #contracts }" in page
+    assert len(page.split()) <= 2800
+    assert len(page.split("## Contratti", 1)[0].split()) <= 150
 
 
 def test_the_report_of_the_bundle() -> None:
@@ -556,6 +562,17 @@ _WINDOW = report.Window.of((2027, 2026))
 
 def _small(*rows: report.CcnlCompleteness) -> report.Report:
     return report.Report(rows, 0, 0, 0, _WINDOW)
+
+
+def test_the_page_distinguishes_a_missing_and_empty_census() -> None:
+    """An absent census does not mean that no requirements apply."""
+    missing = replace(_COMPLETE, ccnl_id="missing", census_rows=None)
+    empty = replace(_COMPLETE, ccnl_id="empty", census_rows=0)
+
+    page = render(_small(missing, empty))
+
+    assert "register/missing.md#prove) | draft | manca | 0 | 0 | 0 |" in page
+    assert "register/empty.md#prove) | draft | 0/0 | 0 | 0 | 0 |" in page
 
 
 def test_strict_fails_on_open_work(
