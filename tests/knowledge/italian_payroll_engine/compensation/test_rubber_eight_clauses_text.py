@@ -41,6 +41,7 @@ def test_health_contribution_continues_during_approved_leave() -> None:
     """Title I E: an enrolled worker retains EUR 14 despite an unpaid day.
 
     The employer establishes enrolment, approval and the first four quarters.
+    The retained share costs 14.00 + 14.00 x 10% = 15.40.
     """
     result = regular_period(
         ccnl_id=_ID,
@@ -51,7 +52,10 @@ def test_health_contribution_continues_during_approved_leave() -> None:
         (item.item_id, item.amount)
         for item in result.pay_items
         if "fasg_p" in item.item_id
-    ] == [("fasg_p_2026-01-regular_er", Decimal(14))]
+    ] == [
+        ("fasg_p_2026-01-regular_er", Decimal("14.00")),
+        ("fasg_p_2026-01-regular_solidarity", Decimal("1.40")),
+    ]
 
 
 def test_new_pension_employer_rates() -> None:
