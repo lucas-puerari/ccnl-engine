@@ -2877,40 +2877,6 @@
       "remediation": "Art. 111 c. 9, signed PDF p. 263: \"termini oltre le ore 18.15, compete l'indennità di cui\". Certify an eligible shopping-centre branch finish after 18:15 with ShiftWorkEvent.service=abi_late_exit, even after 19:15. Do not select abi_day_shift merely because of the finish time. Annex 3 p. 298 restricts this allowance to the professional areas."
     },
     {
-      "id": "shift_work_locally_negotiated_flexibility",
-      "institute": "shift_work",
-      "variant": "locally_negotiated_flexibility",
-      "source": {
-        "document_id": "cnel-221747",
-        "section": "Art. 28 c. 2, signed PDF p. 55"
-      },
-      "discriminant": "locally_negotiated_flexibility",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "shift_work",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_abi_annex_three_duties_text.py::test_local_flexibility_adopts_the_certified_national_amount"
-      ],
-      "remediation": "Art. 28 c. 2, signed PDF p. 55: \"con indennità già stabilite a livello\". The employer selects the national rate incorporated in the operative local agreement and certifies the eligible quantity and resulting ShiftWorkEvent.supplement_amount. No local entitlement or amount is inferred."
-    },
-    {
-      "id": "shift_work_shopping_centre_late_close",
-      "institute": "shift_work",
-      "variant": "shopping_centre_late_close",
-      "source": {
-        "document_id": "cnel-221747",
-        "section": "Art. 111 c. 9, signed PDF p. 263"
-      },
-      "discriminant": "shopping_centre_late_close",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "shift_work",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_abi_annex_three_duties_text.py::test_mall_branch_after_1915_uses_the_late_exit_band"
-      ],
-      "remediation": "Art. 111 c. 9, signed PDF p. 263: \"termini oltre le ore 18.15, compete l'indennità di cui\". Certify an eligible shopping-centre branch finish after 18:15 with ShiftWorkEvent.service=abi_late_exit, even after 19:15. Do not select abi_day_shift merely because of the finish time."
-    },
-    {
       "id": "sickness_apprentice",
       "institute": "sickness",
       "variant": "apprentice",
@@ -3027,21 +2993,6 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_abi_comporto_text.py::test_ordinary_six_months_of_full_pay"
       ],
       "remediation": "Art. 66 c. 1: the first seniority band is tested; the bands above five years have to be read again. The top-up applies only once probation has been passed."
-    },
-    {
-      "id": "sickness_serious_illness_recovery_time",
-      "institute": "sickness",
-      "variant": "serious_illness_recovery_time",
-      "source": {
-        "document_id": "cnel-221747",
-        "section": "Art. 66 c. 7, signed PDF p. 173"
-      },
-      "discriminant": "serious_illness_recovery_time",
-      "rule": "",
-      "calculation": "",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 66 c. 7, signed PDF p. 173: \"oltre 1 mese dalla fruizione di ciascun permesso\". Pair authorised reductions and make-up hours within one month in attendance. Do not send an unpaid AbsenceEvent for the authorised reduction or an OvertimeEvent for ordinary hours recovered. OvertimeEvent.hours is already classified overtime, not clocked time."
     },
     {
       "id": "sickness_serious_illness_recovery_time",

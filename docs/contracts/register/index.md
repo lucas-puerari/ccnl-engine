@@ -175,7 +175,7 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 
 ## Funzioni uguali per tutti i contratti
 
-**Calcolo di base: a ogni calcolo, per ogni contratto** (33):
+**Calcolo di base: a ogni calcolo, per ogni contratto** (34):
 
 - ✅ `base_salary` (native)
 - ✅ `seniority` (native)
@@ -207,6 +207,7 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 - ✅ `bonus_pdr` (native)
 - ✅ `rinnovo_substitute_tax` (native)
 - ✅ `notte_festivi_turni_substitute_tax` (native)
+- ✅ `nurse_overtime_substitute_tax` (native)
 - ✅ `contractual_funds` (native)
 - ✅ `pension_fund_contribution` (native)
 - ✅ `assistance_contribution` (native)
