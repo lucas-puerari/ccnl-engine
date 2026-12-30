@@ -14,7 +14,7 @@ holds in one run.  Every input is validated on construction.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from datetime import date
 from typing import TYPE_CHECKING
 
@@ -84,9 +84,6 @@ class PeriodInput:
             pass it on the last payment of a tax year whose December is
             paid after 12 January.  ``None`` (the default) projects the
             standard runs that follow this run and are not yet paid.
-        opening_net_pay_debt: Optional non-negative payroll debt to
-            import. ``None`` adds no amount. Do not supply it alongside an
-            opening state already carrying payroll debt.
 
     Raises:
         InvalidInputError: When a field is not of its type, a regular run
@@ -103,7 +100,6 @@ class PeriodInput:
     current_year: CurrentYearTaxFacts | None = None
     opening_state: PeriodState = field(default_factory=PeriodState.zero)
     planned_payments: tuple[PaymentId, ...] | None = None
-    opening_net_pay_debt: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         require_instances(
@@ -183,7 +179,7 @@ class PeriodInput:
             ccnl_id=employment.ccnl_id,
             level_code=employment.level_code,
             employer=self.employer,
-            opening_state=self._opening_with_debt(),
+            opening_state=self.opening_state,
             contract_type=_on_month(employment.contract_type, self.run),
             contribution_history=employment.contribution_history,
             events=facts.events,
@@ -274,26 +270,6 @@ class PeriodInput:
             uncovered_runs=uncovered_runs,
             planned_payments=self.planned_payments,
         )
-
-    def _opening_with_debt(self) -> PeriodState:
-        """Import the caller's debt into the opening state once.
-
-        Returns:
-            The existing state or a copy carrying the caller's opening debt.
-        """
-        state = self.opening_state
-        if self.opening_net_pay_debt is None:
-            return state
-        obligations = state.cash.obligations
-        if obligations.net_pay_debt:
-            reject(
-                "PeriodInput.opening_net_pay_debt",
-                "None when the opening state already carries payroll debt",
-                self.opening_net_pay_debt,
-                feature="net_pay_debt",
-            )
-        obligations = replace(obligations, net_pay_debt=self.opening_net_pay_debt)
-        return replace(state, cash=replace(state.cash, obligations=obligations))
 
 
 def _on_month(

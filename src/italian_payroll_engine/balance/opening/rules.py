@@ -31,7 +31,8 @@ The history is missing when:
   in it;
 - the employment began before the competence year of the run, or its start
   is not stated, and the state carries nothing of an earlier tax year: no
-  run closed and no tax year bound.
+  run closed and no cash history. A tax year label and net pay debt do not
+  establish that history.
 """
 
 from __future__ import annotations
@@ -40,6 +41,7 @@ from datetime import date
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.obligation.models import EmploymentObligations
 from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
@@ -172,4 +174,9 @@ def _order(run_id: PayrollRunId) -> tuple[int, int, int, int]:
 
 
 def _carries_nothing(opening: PeriodState) -> bool:
-    return not opening.accrual.competence_runs and opening.cash == TaxCashState()
+    """Check for prior runs or cash history, ignoring a standalone debt."""
+    cash = opening.cash
+    return not opening.accrual.competence_runs and cash == TaxCashState(
+        tax_year=cash.tax_year,
+        obligations=EmploymentObligations(net_pay_debt=cash.obligations.net_pay_debt),
+    )

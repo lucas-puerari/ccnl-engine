@@ -7,6 +7,8 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+import pytest
+
 from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
@@ -24,6 +26,7 @@ from italian_payroll_engine.balance.serializers import (
 from italian_payroll_engine.events import FringeEvent
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
+    OpeningBalances,
     Permanent,
     SeniorityFact,
     SenioritySource,
@@ -91,7 +94,7 @@ def test_year_recovers_only_the_net_left_after_other_deductions() -> None:
     periods = (
         PayrollEngine.bundled().calculate_competence_year(_plan(14000)).period_results
     )
-    march, november, december, thirteenth = periods[2], *periods[-3:]
+    march, november, thirteenth, december = periods[2], *periods[-3:]
     assert (march.period_net, march.net_pay_debt) == (_D(0), _D("838.57"))
     assert _debt_lines(march) == [(AccountKind.NET_PAY_SHORTFALL, _D("838.57"))]
     (shortfall,) = (
@@ -106,10 +109,12 @@ def test_year_recovers_only_the_net_left_after_other_deductions() -> None:
     )
     assert (november.period_net, november.net_pay_debt) == (_D(0), _D("408.36"))
     assert _debt_lines(november) == [(AccountKind.NET_PAY_DEBT_RECOVERY, _D("430.21"))]
-    assert (december.period_net, december.net_pay_debt) == (_D("161.84"), _D(0))
-    assert _debt_lines(december) == [(AccountKind.NET_PAY_DEBT_RECOVERY, _D("408.36"))]
-    assert thirteenth.net_pay_debt == 0
-    assert _debt_lines(thirteenth) == []
+    assert (thirteenth.period_net, thirteenth.net_pay_debt) == (_D("161.84"), _D(0))
+    assert _debt_lines(thirteenth) == [
+        (AccountKind.NET_PAY_DEBT_RECOVERY, _D("408.36"))
+    ]
+    assert december.net_pay_debt == 0
+    assert _debt_lines(december) == []
     assert all(r.period_net >= 0 for r in periods)
 
 
@@ -141,7 +146,16 @@ def test_opening_amount_and_serialized_state_recover_without_duplication() -> No
     assert control.period_net == _D("751.73")
     assert control.net_pay_debt == 0
     assert _debt_lines(control) == []
-    request = replace(january, opening_net_pay_debt=_D("800.00"))
+    imported = engine.import_opening_balances(
+        OpeningBalances(
+            tax_year=2026,
+            inps_bases=(),
+            recoveries=(),
+            surtax_obligations=(),
+            net_pay_debt=_D("800.00"),
+        )
+    )
+    request = replace(january, opening_state=imported)
     replayed = request_from_json(request_to_json(request), PeriodInput)
     assert replayed == request
     result = engine.calculate_period(replayed)
@@ -165,3 +179,40 @@ def test_opening_amount_and_serialized_state_recover_without_duplication() -> No
     assert following.period_net == _D("703.46")
     assert following.net_pay_debt == 0
     assert _debt_lines(following) == [(AccountKind.NET_PAY_DEBT_RECOVERY, _D("48.27"))]
+    year = engine.calculate_competence_year(replace(_plan(0), opening_state=imported))
+    assert _debt_lines(year.period_results[0]) == _debt_lines(result)
+    assert _debt_lines(year.period_results[1]) == _debt_lines(following)
+
+
+@pytest.mark.parametrize("debt", [None, _D("100.00")])
+def test_opening_debt_does_not_establish_missing_history(debt: Decimal | None) -> None:
+    """An ongoing employment needs prior history even if debt was imported."""
+    engine = PayrollEngine.bundled()
+    started = date(2024, 1, 1)
+    employment = replace(
+        _EMPLOYMENT,
+        employment_period=EmploymentPeriod(started, None),
+        seniority=SeniorityFact.since(started, SenioritySource.EMPLOYER_RECORDS),
+    )
+    january = PeriodInput(
+        run=PayrollRun.regular(2026, 1),
+        payment_date=date(2026, 1, 27),
+        employment=employment,
+        employer=_EMPLOYER,
+        facts=_FACTS,
+    )
+    if debt is not None:
+        opening = engine.import_opening_balances(
+            OpeningBalances(
+                tax_year=2026,
+                inps_bases=(),
+                recoveries=(),
+                surtax_obligations=(),
+                net_pay_debt=debt,
+            )
+        )
+        january = replace(january, opening_state=opening)
+    result = engine.calculate_period(january)
+    assert any(issue.code == "opening_state_unknown" for issue in result.issues)
+    assert not result.closing_state.history_known
+    assert result.period_net == _D("740.53") - (debt or _D(0))
