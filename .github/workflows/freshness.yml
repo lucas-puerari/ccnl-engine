@@ -60,22 +60,26 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
 
-      - name: Statutory data of the payroll years in sight
-        id: statutory
+      # The marker is printed only after main returns, never after a crash.
+      - name: List statutory gaps
         run: |
-          set -o pipefail
-          python scripts/provenance/statutory/check.py | tee statutory.txt
+          status=0
+          python -c 'import sys; from scripts.provenance.statutory.check import main; result = main(); print("Statutory check complete"); sys.exit(result)' > statutory.txt 2>&1 || status=$?
+          cat statutory.txt
+          [ "$status" -eq 0 ] || [ "$status" -eq 1 ]
+          [ "$(tail -n 1 statutory.txt)" = 'Statutory check complete' ]
+          sed -nE '/: (no file for [0-9]+|[0-9]+ assumed or missing rules)$/s/^/- /p' statutory.txt > statutory.md
+          if [ "$status" -eq 1 ]; then test -s statutory.md; else test ! -s statutory.md; fi
 
-      - name: Open an issue on failure
-        if: failure() && steps.statutory.outcome == 'failure'
+      - name: Keep the statutory issue in step
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          title="Statutory data still assumed"
-          found=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number')
-          if [ -z "$found" ]; then
-            gh issue create --title "$title" --body-file statutory.txt
-          fi
+        run: >-
+          python scripts/tracking/issue/sync.py
+          --title "Statutory data still assumed" --body-file statutory.md
+
+      - name: Statutory data still assumed
+        run: test ! -s statutory.md
 
   staleness:
     name: Staleness report
