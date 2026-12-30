@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -239,3 +240,20 @@ def test_the_issue_of_a_month_without_a_rule() -> None:
         status=CalculationStatus.INCOMPLETE,
         cause=IssueCause.RULE,
     )
+
+
+def test_a_covered_span_pays_the_month_and_says_why() -> None:
+    """No scheduled day is missed: the whole chain, with the span stated."""
+    run = RunProration(span=_SPAN, schedule_covered=True)
+    covered = {
+        "employed_from": "2026-03-09",
+        "employed_until": "2026-03-31",
+        "scheduled_working_days_covered": "true",
+    }
+
+    assert run.reason is None
+    assert run.apply(_CHAIN) is _CHAIN
+    assert run.inputs() == covered
+
+    probation = replace(run, paid_until=date(2026, 4, 15))
+    assert probation.inputs() == {"paid_until": "2026-04-15", **covered}

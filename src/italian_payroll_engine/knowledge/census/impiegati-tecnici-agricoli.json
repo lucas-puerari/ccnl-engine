@@ -421,7 +421,7 @@
       "scenarios": [
         "tests/mutation/italian_payroll_engine/pension_fund/services/test_agrifondo_impiegati_agricoli.py::test_the_fia_is_charged_in_january_and_june[6-260.86-50.86]"
       ],
-      "remediation": "Recheck exact values against the signed text and linked test."
+      "remediation": "The employer also owes INPS solidarity at 10% of its share (D.L. 103/1991 art. 9-bis, converted by L. 166/1991). The EUR 260.00 employer instalment bears EUR 26.00 solidarity; the EUR 50.00 worker instalment and the CAC are outside that base."
     },
     {
       "id": "maternity_employer_topup",

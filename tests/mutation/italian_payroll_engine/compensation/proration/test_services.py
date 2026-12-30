@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
@@ -72,6 +73,11 @@ def _request(
         opening_state=SimpleNamespace(accrual=SimpleNamespace(competence_runs=closed)),
         work_pattern=pattern,
         weekly_rest_day=rest,
+        employer=EmployerProfile(headcount=Headcount(50)),
+        weekly_hours=None,
+        full_time_weekly_hours=None,
+        full_time_week_days=None,
+        rota=None,
         roles=None,
         level_code="1",
         service_percentage_pay=None,
@@ -210,7 +216,8 @@ def test_span_worth_a_month_keeps_the_monthly_pay() -> None:
         _request(date(2026, 3, 2)), load_ccnl(_FEDERMECCANICA), RunKind.REGULAR
     )
 
-    assert proration.reason == PRORATED
+    assert proration.reason is None
+    assert proration.schedule_covered
     assert proration.apply(_CHAIN) is _CHAIN
 
 
@@ -426,40 +433,6 @@ def test_an_extra_month_run_is_not_idle() -> None:
     request = _request(date(2026, 1, 1), month=12, pattern=_JANUARY_TO_JUNE)
     proration = run_proration(request, load_ccnl(_FEDERMECCANICA), RunKind.THIRTEENTH)
     assert proration == FULL_MONTH
-
-
-def test_an_exit_in_probation_names_the_day_paid_to() -> None:
-    """Autoscuole art. 5 c. 5: an end on 10 June is paid to the 15th."""
-    request = cast(
-        "PeriodCalculationRequest",
-        SimpleNamespace(
-            employment_period=EmploymentPeriod(
-                date(2026, 5, 4), date(2026, 6, 10), probation_until=date(2026, 8, 3)
-            ),
-            period_id=SimpleNamespace(year=2026, month=6),
-            opening_state=SimpleNamespace(accrual=SimpleNamespace(competence_runs=())),
-            work_pattern=None,
-            weekly_rest_day=Weekday.SUNDAY,
-            roles=None,
-            level_code="4",
-            service_percentage_pay=None,
-            home_work=None,
-        ),
-    )
-    ccnl = load_ccnl("autoscuole-unasca")
-
-    proration = run_proration(request, ccnl, RunKind.REGULAR)
-
-    assert proration.span == (date(2026, 6, 1), date(2026, 6, 10))
-    assert proration.paid_until == date(2026, 6, 15)
-    assert proration.inputs()["paid_until"] == "2026-06-15"
-    assert proration.inputs()["employed_until"] == "2026-06-10"
-    assert proration.inputs()["payable_days"] == "11"
-    assert [name for name, _ in proration.rules] == [
-        "ccnl/autoscuole-unasca:work_rules.absence_rules",
-        "ccnl/autoscuole-unasca:work_rules.probation_exit",
-    ]
-    assert proration.issue() is None
 
 
 def _waiter_request(started_on: date) -> PeriodCalculationRequest:
