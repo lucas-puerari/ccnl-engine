@@ -30,7 +30,6 @@ from italian_payroll_engine.employment.period.inputs import (
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.pay_item.models import EmployerContributionItem
 from italian_payroll_engine.pay_item.services import _make_entry, _require_resolution
-from italian_payroll_engine.run.models import RunKind
 from italian_payroll_engine.termination.naspi.loaders import load_naspi_dismissal_rules
 from italian_payroll_engine.termination.naspi.rules import (
     case_inputs,
@@ -47,7 +46,6 @@ if TYPE_CHECKING:
     from italian_payroll_engine.ledger.models import LedgerEntry
     from italian_payroll_engine.pay_item.facade import PayItem
     from italian_payroll_engine.period.context.services import RunContext
-    from italian_payroll_engine.run.models import PayrollRunId
 
 __all__ = [
     "CASE_UNKNOWN",
@@ -74,13 +72,6 @@ class NaspiDismissal:
     entries: tuple[LedgerEntry, ...] = ()
     decisions: tuple[CalculationDecision, ...] = ()
     issues: tuple[CalculationIssue, ...] = ()
-
-
-def _closed(run: PayrollRunId, ended: date) -> bool:
-    month = (ended.year, ended.month)
-    return run.kind is RunKind.TERMINATION or (
-        run.kind is RunKind.REGULAR and (run.year, run.month) == month
-    )
 
 
 def _issue(
@@ -132,7 +123,7 @@ def _ending(
             cause=IssueCause.CONDITION,
         )
     ended = period.ended_on
-    if any(_closed(run, ended) for run in ctx.opening.accrual.competence_runs):
+    if ctx.opening.accrual.employment_closed(ended):
         return NaspiDismissal()
     cause = period.ended_by
     if cause is None:

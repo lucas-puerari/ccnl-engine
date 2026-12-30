@@ -28,9 +28,8 @@ Implemented invariants:
         the contributions of the run, so an EMPLOYEE_CONTRIBUTIONS entry
         may go down to the credit of the settlement component and no lower.
     net_pay_non_negative: ``period_net >= 0``.  A run whose pay does not
-        cover its deductions is refused as out of scope before
-        reconciliation, so a negative net reaching this check is an engine
-        error.
+        cover its deductions records the difference as payroll debt before
+        reconciliation. A negative net reaching this check is an engine error.
 """
 
 from __future__ import annotations
@@ -84,6 +83,8 @@ _NON_NEGATIVE_ACCOUNTS: tuple[tuple[AccountKind, InvariantCode], ...] = (
     (AccountKind.CREDITS, InvariantCode.CREDIT_NON_NEGATIVE),
     (AccountKind.CREDIT_RECOVERIES, InvariantCode.CREDIT_NON_NEGATIVE),
     (AccountKind.CREDIT_RECOVERY_SHORTFALL, InvariantCode.CREDIT_NON_NEGATIVE),
+    (AccountKind.NET_PAY_SHORTFALL, InvariantCode.CREDIT_NON_NEGATIVE),
+    (AccountKind.NET_PAY_DEBT_RECOVERY, InvariantCode.EMPLOYEE_DEDUCTION_NON_NEGATIVE),
     (AccountKind.TAX_REFUNDS, InvariantCode.CREDIT_NON_NEGATIVE),
     (AccountKind.SURTAX_REFUNDS, InvariantCode.CREDIT_NON_NEGATIVE),
 )

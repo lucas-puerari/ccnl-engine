@@ -169,6 +169,8 @@ ACCOUNT_CAPABILITIES: dict[AccountKind, frozenset[str]] = {
     AccountKind.CREDIT_RECOVERIES: _CREDITS | {"ulteriore_detrazione_lavoro"},
     AccountKind.CREDIT_RECOVERY_SHORTFALL: _CREDITS
     | {"ulteriore_detrazione_lavoro", "withholding_shortfall"},
+    AccountKind.NET_PAY_SHORTFALL: frozenset({"net_pay_debt"}),
+    AccountKind.NET_PAY_DEBT_RECOVERY: frozenset({"net_pay_debt"}),
     AccountKind.TFR_ACCRUAL: frozenset({"tfr"}),
     AccountKind.PENSION_FUND_TFR: frozenset({"tfr"}),
     AccountKind.TFR_TREASURY_FUND: frozenset({"tfr"}),
