@@ -12,7 +12,7 @@ from italian_payroll_engine.absence.insured.extraordinary.inputs import (
 from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
 from italian_payroll_engine.absence.insured.inputs import MaternityLeaveEvent
 from italian_payroll_engine.absence.insured.parental.inputs import ParentalLeaveEvent
-from italian_payroll_engine.absence.part_time.weeks import dates, equivalent_days
+from italian_payroll_engine.absence.part_time.week.rules import dates, equivalent_days
 from italian_payroll_engine.employment.full_time.rules import part_time_ratio
 from italian_payroll_engine.sickness.models import SicknessEpisode
 
@@ -64,7 +64,7 @@ def with_equivalent_weeks(
     end = last + timedelta(days=6 - last.weekday())
     absent, protected = _spans(ctx.request.events, start, end)
     holidays = ctx.repo.load_national_holidays().between(start, end)
-    allocation, equivalent = equivalent_days(
+    allocation = equivalent_days(
         quota,
         employed,
         roster,
@@ -73,7 +73,7 @@ def with_equivalent_weeks(
         protected,
         whole_month=not ctx.proration.partial,
     )
-    return replace(quota, ordinary_days=allocation, equivalent_dates=equivalent)
+    return replace(quota, ordinary_days=allocation)
 
 
 def _spans(

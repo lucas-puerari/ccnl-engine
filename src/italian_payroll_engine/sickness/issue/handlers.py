@@ -5,7 +5,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.absence.part_time.weeks import READING
+from italian_payroll_engine.absence.part_time.week.rules import READING
 from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,

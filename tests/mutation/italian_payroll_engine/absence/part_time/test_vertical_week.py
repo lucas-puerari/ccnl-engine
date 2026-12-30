@@ -198,11 +198,11 @@ def test_maternity_net_top_up_reaches_lost_pay(end: int, inps: str) -> None:
     ).quantize(Decimal("0.01"))
 
 
-@pytest.mark.parametrize("end", [3, 7])
-def test_injury_keeps_accident_day_and_waiting_pay(end: int) -> None:
-    """Monday remains paid; Thursday's off-roster waiting day is not deducted."""
+@pytest.mark.parametrize(("end", "deduction"), [(3, "84.14"), (7, "168.27")])
+def test_injury_keeps_accident_day_and_waiting_pay(end: int, deduction: str) -> None:
+    """Monday stays paid; two waiting days cost two quotas and give 60% back."""
     result = _pay(WorkInjuryEvent(_JUNE, _JUNE.replace(day=end)))
-    assert result.unpaid_absence_deduction == Decimal("168.27")
+    assert result.unpaid_absence_deduction == Decimal(deduction)
     assert amount(result, "_evt0_crnz") == Decimal("50.48")
     decision = next(d for d in result.decisions if d.capability == "workplace_injury")
     assert decision.inputs["indemnity"] == Decimal("0.00" if end == 3 else "91.15")

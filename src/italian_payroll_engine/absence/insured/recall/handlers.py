@@ -157,7 +157,7 @@ def _handle_military_recall(
             )
         )
     direct = category is not None and paid_directly(category, rules.inps_pays_directly)
-    units, deduction = terms.pay.deducted(*span)
+    units, deduction = terms.pay.taken(*span)
     indemnity = _ZERO
     if not direct:
         indemnity, more = _indemnity(

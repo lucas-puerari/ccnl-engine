@@ -219,9 +219,9 @@ def test_the_days_keep_the_hours_of_the_month_the_hours_do_not(
 
     ferie = account.balance(LeaveBucket.FERIE, 2026)
     rol = account.balance(LeaveBucket.ROL, 2026)
-    held = None if ratio is None else _D(11)
-    assert (ferie.accrued_twelfths, ferie.hours_twelfths) == (_D(22), held)
-    assert (rol.accrued_twelfths, rol.hours_twelfths) == (_D(20), None)
+    lots = None if ratio is None else ((_D(22), ratio),)
+    assert (ferie.accrued_twelfths, ferie.hours_lots) == (_D(22), lots)
+    assert (rol.accrued_twelfths, rol.hours_lots) == (_D(20), None)
 
 
 @pytest.mark.parametrize(

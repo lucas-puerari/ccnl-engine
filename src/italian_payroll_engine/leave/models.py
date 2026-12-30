@@ -143,6 +143,8 @@ class LeaveRules(BaseModel):
     ``OvertimeEvent.banked``.  ``period_hours`` pays the days at the hours of
     the months they matured in. ``vertical_week_prorated`` scales ferie days
     by worked weekdays of a stated pattern, never by horizontal hours.
+    ``ferie_week_days`` is the contractual week used to place the stated
+    days of a leave event on either side of an hours change.
     ``first_year_disabled_minimum`` holds the first- and second-semester
     minimum for a worker with the ``disabled_law_68`` role.
     """
@@ -162,6 +164,7 @@ class LeaveRules(BaseModel):
     banked_overtime: OvertimeBank | None = None
     period_hours: PeriodHours | None = None
     vertical_week_prorated: bool = False
+    ferie_week_days: int | None = Field(default=None, ge=5, le=6)
     first_year_disabled_minimum: tuple[Decimal, Decimal] | None = None
 
     @model_validator(mode="after")

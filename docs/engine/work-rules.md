@@ -342,6 +342,8 @@ Alla cessazione, paga i residui in `leave_settlement_item`, soggetti a IRPEF ord
 
 `OvertimeEvent.banked` accredita il saldo in `leave_rules.banked_overtime`: `rol` come altri permessi (Confapi) oppure `banca_ore`, pagata con dicembre del suo anno (`year_end`, Autoscuole art. 16 c. 14). Ogni elaborazione prende solo eventi del proprio mese: se lo straordinario arriva dopo il cedolino di dicembre, ricalcola dicembre dallo stesso stato iniziale. Le ore di un anno precedente ancora aperte in `OpeningBalances` sono pagate alla prima elaborazione, con `banked_overtime_paid_late`.
 
+Con `payout_after_months`, ogni saldo con `LeaveBalance.accrual_month` scade a distanza dalla maturazione (12 mesi per legno e lapidei artigiani). Un saldo senza mese scade a dicembre dell’anno di maturazione; se già scaduto, viene pagato alla prima elaborazione con l’avviso di ritardo.
+
 `EmployerProfile.bank_service_lapsed_hours` indica le ore non riposate entro la scadenza per esigenze di servizio (zero se nessuna).
 `EmployerProfile.bank_overtime_hourly_amount` indica l'importo straordinario complessivo per ora dovuto sulle ore non riposate.
 

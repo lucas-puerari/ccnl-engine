@@ -130,6 +130,7 @@ def handle_public_span(
         taken = employer_split(event, None, span)[0]
         units, deduction = deducted_days(terms.pay, taken)
         days = len(taken)
+    deduction = terms.pay.bounded(deduction)
     pay = PublicPay(units, deduction, money(deduction * clause.share), Decimal(days))
     return post_public_leave(
         capability, pay, span, clause.provenance.location, terms, ctx
@@ -189,7 +190,8 @@ def handle_public_permit(
     if terms.pay is None:
         return no_quota(PERMITS)
     days = event.days_within(*span)
-    units, whole = deducted_days(terms.pay, days)
+    units, quota = deducted_days(terms.pay, days)
+    whole = terms.pay.bounded(quota)
     return _days_and_hours(
         (units, whole, money(whole * clause.share), Decimal(len(days))),
         _hours(event.hours, span, clause.share, ctx, (PERMITS, HOURS_UNDERIVED)),
@@ -266,7 +268,8 @@ def handle_public_violence(
             msg, field="GenderViolenceLeaveEvent.days", feature=VIOLENCE
         )
     days = tuple(day for day in event.days if span[0] <= day <= span[1])
-    units, whole = deducted_days(terms.pay, days)
+    units, quota = deducted_days(terms.pay, days)
+    whole = terms.pay.bounded(quota)
     where = (VIOLENCE, VIOLENCE_HOURS_UNDERIVED)
     return _days_and_hours(
         (units, whole, money(whole * clause.share), Decimal(len(days))),

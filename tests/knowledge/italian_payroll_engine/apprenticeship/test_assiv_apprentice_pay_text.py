@@ -20,7 +20,6 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from italian_payroll_engine.employment.apprentice.rules import on_month
 from italian_payroll_engine.errors import OutOfScopeError
 from italian_payroll_engine.inputs import (
     Apprentice,
@@ -34,17 +33,16 @@ from italian_payroll_engine.inputs import (
 pytestmark = pytest.mark.census("vigilanza-privata-assiv")
 
 
-def _base(level: str, month: int) -> Decimal:
-    hired = date(2026, 12, 1)
+def _base(level: str, contract: Apprentice, hired: date, competence: date) -> Decimal:
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
-            run=PayrollRun.regular(2026, 12),
-            payment_date=date(2026, 12, 31),
+            run=PayrollRun.regular(competence.year, competence.month),
+            payment_date=competence.replace(day=27),
             employment=Employment(
                 ccnl_id="vigilanza-privata-assiv",
                 level_code=level,
                 category=WorkerCategory.OPERAIO,
-                contract_type=Apprentice(month - 1, months_as_of=hired),
+                contract_type=contract,
                 employment_period=EmploymentPeriod(hired),
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
@@ -95,26 +93,35 @@ def test_monthly_base_at_destination_step(
     destination: str, month: int, expected: str
 ) -> None:
     """The December 2026 base follows the level of the relevant completed month."""
-    assert _base(destination, month) == Decimal(expected)
+    december = date(2026, 12, 1)
+    assert _base(destination, Apprentice(month - 1), december, december) == Decimal(
+        expected
+    )
 
 
 def test_level_one_has_no_apprenticeship() -> None:
     """Refuse the unsupported destination with its eligible levels in the message."""
+    december = date(2026, 12, 1)
     with pytest.raises(
         OutOfScopeError, match="no apprenticeship track for destination level '1'"
     ):
-        _base("1", 1)
+        _base("1", Apprentice(0), december, december)
 
 
-def test_calendar_month_from_a_first_day_hire() -> None:
-    """The period engine advances from months_as_of to the competence month."""
-    hired = date(2025, 12, 1)
-    assert on_month(Apprentice(0, months_as_of=hired), 2026, 11).months_elapsed == 11
-    assert on_month(Apprentice(0, months_as_of=hired), 2026, 12).months_elapsed == 12
-    # Known limitation: the engine ignores the day of a mid-month hire.
-    assert (
-        on_month(
-            Apprentice(0, months_as_of=date(2025, 12, 20)), 2026, 12
-        ).months_elapsed
-        == 12
-    )
+@pytest.mark.parametrize(
+    ("hire_day", "december_base"), [(1, "1450.44"), (16, "1350.44"), (31, "1350.44")]
+)
+def test_guard_steps_after_twelve_months_of_service(
+    hire_day: int, december_base: str
+) -> None:
+    """November pays the full level VI minimum: EUR 1,393.87 - 100 = 1,293.87.
+
+    In December the level VI minimum is EUR 1,450.44 - 100 = 1,350.44.
+    """
+    hired = date(2025, 12, hire_day)
+    dated = Apprentice(0, months_as_of=hired)
+    november, december, january = date(2026, 11, 1), date(2026, 12, 1), date(2027, 1, 1)
+
+    assert _base("4", dated, hired, november) == Decimal("1293.87")
+    assert _base("4", dated, hired, december) == Decimal(december_base)
+    assert _base("4", dated, hired, january) == Decimal("1450.44")

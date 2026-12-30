@@ -18,6 +18,7 @@ from datetime import date
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.probation.rules import probation_exit_exclusion
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 
 if TYPE_CHECKING:
@@ -97,20 +98,13 @@ def check_accrual_month(
 def due_at_the_end(
     calendar: WorkCalendar,
     period: EmploymentPeriod,
-    ended_on: date,
     rule: MonthAccrualRule,
 ) -> tuple[ExtraMonthSchedule, ...]:
-    """Return the extra months an end on ``ended_on`` pays the ratei of.
+    """Return the extra months eligible for settlement at the end.
 
     Returns:
-        Those of the calendar, without the quattordicesima for an end in the
-        probation when ``rule`` gives it only after.
+        Those of the calendar, less any installments excluded on probation exit.
     """
-    until = period.probation_until
-    if not rule.fourteenth_after_probation or until is None or ended_on > until:
-        return calendar.extra_months
-    return tuple(
-        extra
-        for extra in calendar.extra_months
-        if extra.kind is not ExtraMonthKind.FOURTEENTH
-    )
+    clause = probation_exit_exclusion(rule.probation_exit, period)
+    excluded = frozenset() if clause is None else clause.kinds
+    return tuple(extra for extra in calendar.extra_months if extra.kind not in excluded)

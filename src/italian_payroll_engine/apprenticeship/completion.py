@@ -64,9 +64,16 @@ def _add_months(start: date, months: int) -> date:
 
 
 def training_end(
-    ccnl: CCNL, level: Level, apprentice: Apprentice, hired_on: date | None
+    ccnl: CCNL,
+    level: Level,
+    apprentice: Apprentice,
+    hired_on: date | None,
+    competence: date | None = None,
 ) -> date | None:
-    """Return the last day of the training, once the months reach its length.
+    """Return the last day of training when the count or dates establish it.
+
+    With the first day of competence and enough facts to date the end,
+    recognize completion in that month even before the count reaches the term.
 
     Returns:
         The stated end, also on a track of no set length (Commercio art. 53:
@@ -99,12 +106,14 @@ def training_end(
         return apprentice.training_ends_on
     track = tracks[0]
     assert track.training_months is not None
-    if apprentice.months_elapsed < track.training_months:
-        return None
-    if (
+    below_term = apprentice.months_elapsed < track.training_months
+    missing_suspensions = (
         track.suspension_extension_over_days is not None
         and apprentice.suspension_days is None
-    ):
+    )
+    if below_term and (competence is None or hired_on is None or missing_suspensions):
+        return None
+    if missing_suspensions:
         msg = "The extended apprenticeship training end is unknown"
         raise MissingRequiredFactError(
             msg,
@@ -125,7 +134,8 @@ def training_end(
             ),
         )
     end = _add_months(hired_on, track.training_months) - timedelta(days=1)
-    return end + timedelta(days=_extension(track, apprentice.suspension_days or ()))
+    end += timedelta(days=_extension(track, apprentice.suspension_days or ()))
+    return None if below_term and end.replace(day=1) != competence else end
 
 
 def _extension(

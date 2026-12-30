@@ -1,9 +1,10 @@
 """Balances of paid leave carried across runs and years.
 
 Each bucket of leave (:class:`~italian_payroll_engine.leave.types.LeaveBucket`) has one
-:class:`LeaveBalance` per year of accrual: the days or hours accrued, taken
-and paid.  Both are kept in twelfths (the accrual is the yearly entitlement
-of each month credited, summed) so that ten months of 26 days are exactly
+:class:`LeaveBalance` per year of accrual (or per month for a rolling overtime
+bank): the days or hours accrued, taken and paid. Both are kept in twelfths
+(the accrual is the yearly entitlement of each month credited, summed) so
+that ten months of 26 days are exactly
 260 twelfths: the residual is divided by twelve and rounded only when it is
 paid.  The :class:`LeaveAccount` of the employment
 lives in the competence state
@@ -20,7 +21,15 @@ from typing import final
 from italian_payroll_engine.amount.policies import in_engine_context
 from italian_payroll_engine.collection.validators import items_of_type, tuple_of
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.leave.hours.rules import hours_credited, hours_left
+from italian_payroll_engine.leave.hours.rules import (
+    HoursLots,
+    check_hours_lots,
+    credited_hours,
+    hours_credited,
+    hours_left,
+    hours_lots,
+    split_hours,
+)
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.validators import (
     parse_enum,
@@ -66,6 +75,14 @@ class LeaveBalance:
             ``None`` when the bank does not price its hours by kind.
         premium_lots: Twelve times the hours banked and their premium, in the
             order they were banked; the hours taken leave from the first.
+        hours_lots: Ferie remaining at each working time, oldest first as
+            (twelfths of days, weekly hours / full-time weekly hours). A ratio
+            of ``None`` or an unlabelled remainder uses current pay. With
+            ``None`` the legacy ``hours_twelfths`` is used when present.
+        hours_changed: An imported balance may flag a change of hours when
+            some of its accrual ratios are not known.
+        accrual_month: Calendar month the rolling bank hours were worked;
+            ``None`` for annual balances or unknown opening bank vintage.
 
     Raises:
         InvalidInputError: When a field is not of its type, the year is not
@@ -82,6 +99,9 @@ class LeaveBalance:
     hours_twelfths: Decimal | None = None
     premium_twelfths: Decimal | None = None
     premium_lots: tuple[tuple[Decimal, Decimal], ...] = ()
+    hours_lots: HoursLots | None = None
+    hours_changed: bool = False
+    accrual_month: int | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         bucket = parse_enum(
@@ -114,6 +134,21 @@ class LeaveBalance:
             require_decimal(
                 rate, "LeaveBalance.premium_lots.rate", feature=_FEATURE, minimum=_ZERO
             )
+        check_hours_lots(self)
+        require_bool(self.hours_changed, "LeaveBalance.hours_changed", feature=_FEATURE)
+        if self.accrual_month is not None:
+            require_int(
+                self.accrual_month,
+                "LeaveBalance.accrual_month",
+                feature=_FEATURE,
+                minimum=1,
+                maximum=12,
+            )
+            if self.bucket is not LeaveBucket.BANCA_ORE:
+                msg = "only overtime bank balances can have an accrual month"
+                raise InvalidInputError(
+                    msg, field="LeaveBalance.accrual_month", feature=_FEATURE
+                )
         require_bool(self.settled, "LeaveBalance.settled", feature=_FEATURE)
         require_bool(self.exact, "LeaveBalance.exact", feature=_FEATURE)
         require_int(
@@ -162,11 +197,11 @@ class LeaveBalance:
 @final
 @dataclass(frozen=True)
 class LeaveAccount:
-    """Leave balances of an employment, one per bucket and year of accrual.
+    """Leave balances of an employment, keyed by bucket and accrual period.
 
     Attributes:
-        balances: The balances, in bucket order then year order, at most
-            one per bucket and year.
+        balances: The balances, ordered by bucket, year and accrual month
+            (annual balances first within their year).
         known: Whether the balances hold every day and hour of leave of the
             employment: ``False`` for balances imported without the leave
             of the previous provider, which leaves the residual paid at the
@@ -178,7 +213,7 @@ class LeaveAccount:
 
     Raises:
         InvalidInputError: When a balance is not a :class:`LeaveBalance`,
-            two share a bucket and a year, or they are out of order.
+            two share a bucket and accrual period, or they are out of order.
     """
 
     balances: tuple[LeaveBalance, ...] = ()
@@ -196,8 +231,8 @@ class LeaveAccount:
         keys = [_key(b) for b in balances]
         if keys != sorted(set(keys)):
             msg = (
-                "leave balances must be one per bucket and year, in bucket then "
-                "year order"
+                "leave balances must be one per bucket and accrual period, in "
+                "bucket, year and month order"
             )
             raise InvalidInputError(msg, field=path, feature=_FEATURE)
         object.__setattr__(self, "balances", balances)
@@ -210,19 +245,22 @@ class LeaveAccount:
             optional=True,
         )
 
-    def balance(self, bucket: LeaveBucket, year: int) -> LeaveBalance:
-        """Return the balance of ``bucket`` accrued in ``year``.
+    def balance(
+        self, bucket: LeaveBucket, year: int, accrual_month: int | None = None
+    ) -> LeaveBalance:
+        """Return the balance for the given bucket and accrual period.
 
         Returns:
             The balance, empty when none is recorded.
         """
+        key = (_ORDER[bucket], year, accrual_month or 0)
         return next(
-            (b for b in self.balances if b.bucket is bucket and b.year == year),
-            LeaveBalance(bucket, year, _ZERO, _ZERO),
+            (b for b in self.balances if _key(b) == key),
+            LeaveBalance(bucket, year, _ZERO, _ZERO, accrual_month=accrual_month),
         )
 
     def with_balances(self, *changed: LeaveBalance) -> LeaveAccount:
-        """Return the account with ``changed`` in place of their bucket and year.
+        """Return the account with ``changed`` in place of their accrual periods.
 
         Returns:
             A new account, its balances in order.
@@ -240,6 +278,8 @@ class LeaveAccount:
         fraction_days: int | None = None,
         ratio: Decimal | None = None,
         premium: Decimal | None = None,
+        ferie_ratio: Decimal | None = None,
+        accrual_month: int | None = None,
     ) -> LeaveAccount:
         """Return the account with ``twelfths`` accrued on ``bucket`` in ``year``.
 
@@ -248,7 +288,7 @@ class LeaveAccount:
             and keeps ``fraction_days`` when given and the hours of the month
             when its part-time ``ratio`` is.
         """
-        current = self.balance(bucket, year)
+        current = self.balance(bucket, year, accrual_month)
         held = current.hours_twelfths if current in self.balances else _ZERO
         return self.with_balances(
             replace(
@@ -258,6 +298,7 @@ class LeaveAccount:
                 fraction_days=(
                     current.fraction_days if fraction_days is None else fraction_days
                 ),
+                hours_lots=credited_hours(current, twelfths, ferie_ratio),
                 hours_twelfths=hours_credited(
                     current.residual_twelfths, held, twelfths, ratio
                 ),
@@ -274,18 +315,26 @@ class LeaveAccount:
             )
         )
 
-    def taken(self, bucket: LeaveBucket, year: int, quantity: Decimal) -> LeaveAccount:
+    def taken(
+        self,
+        bucket: LeaveBucket,
+        year: int,
+        quantity: Decimal,
+        *,
+        accrual_month: int | None = None,
+    ) -> LeaveAccount:
         """Return the account with ``quantity`` of ``bucket`` taken in ``year``.
 
         The oldest balance with a residual is taken first, up to it; the rest
         from the balance of ``year``, overdrawn by leave granted in advance.
+        A rolling bank can only use hours already credited.
 
         Returns:
             A new account.
 
         Raises:
             InvalidInputError: When every balance of ``bucket`` was already
-                paid: no leave is taken after it.
+                paid, or the rolling bank has insufficient credited hours.
         """
         own = [b for b in self.balances if b.bucket is bucket]
         if own and all(b.settled for b in own):
@@ -293,16 +342,22 @@ class LeaveAccount:
             raise InvalidInputError(msg, field="LeaveTakenEvent", feature=_FEATURE)
         left = quantity * _TWELVE
         changed: list[LeaveBalance] = []
+        through = (year, accrual_month or 0)
         for item in own:
             room = item.residual_twelfths
-            if item.year >= year or left <= _ZERO or room <= _ZERO:
+            if _key(item)[1:] >= through or left <= _ZERO or room <= _ZERO:
                 continue
             used = min(room, left)
             changed.append(_less(item, used))
             left -= used
         account = self.with_balances(*changed)
         if left > _ZERO:
-            current = account.balance(bucket, year)
+            current = account.balance(bucket, year, accrual_month)
+            if accrual_month is not None and left > current.residual_twelfths:
+                msg = "rolling overtime bank has insufficient accrued hours"
+                raise InvalidInputError(
+                    msg, field="LeaveTakenEvent.quantity", feature=_FEATURE
+                )
             account = account.with_balances(_less(current, left))
         return account
 
@@ -325,6 +380,13 @@ class LeaveAccount:
 
 def _less(balance: LeaveBalance, used: Decimal) -> LeaveBalance:
     held = hours_left(balance.residual_twelfths, balance.hours_twelfths, used)
+    kept_hours = (
+        split_hours(hours_lots(balance), used)[1] if balance.hours_lots else None
+    )
+    if kept_hours is not None and held is not None:
+        held = sum(
+            (days * ratio for days, ratio in kept_hours if ratio is not None), _ZERO
+        )
     bonus = hours_left(balance.residual_twelfths, balance.premium_twelfths, used)
     lots = balance.premium_lots
     if lots:
@@ -342,10 +404,16 @@ def _less(balance: LeaveBalance, used: Decimal) -> LeaveBalance:
         balance,
         taken_twelfths=taken,
         hours_twelfths=held,
+        hours_lots=kept_hours,
         premium_twelfths=bonus,
         premium_lots=lots,
     )
 
 
-def _key(balance: LeaveBalance) -> tuple[int, int]:
-    return (_ORDER[balance.bucket], balance.year)
+def _key(balance: LeaveBalance) -> tuple[int, int, int]:
+    """Order annual balances before monthly balances within a year.
+
+    Returns:
+        The bucket order, year and month (zero for annual balances).
+    """
+    return (_ORDER[balance.bucket], balance.year, balance.accrual_month or 0)

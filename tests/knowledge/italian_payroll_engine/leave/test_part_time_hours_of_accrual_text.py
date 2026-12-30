@@ -100,7 +100,7 @@ def _november(ccnl_id: str, level: str, held: int, hours: int, year: int) -> Dec
         pytest.param(20, 30, 2025, "-174.88", id="half-time-days-at-30-hours"),
         pytest.param(20, 40, 2025, "0", id="half-time-days-at-full-time"),
         pytest.param(20, 20, 2025, "0", id="the-same-hours"),
-        pytest.param(40, 20, 2026, "315.57", id="full-time-days-of-the-year"),
+        pytest.param(40, 20, 2026, "349.76", id="full-time-days-of-the-year"),
         pytest.param(20, 40, 2026, "0", id="half-time-days-of-the-year"),
     ],
 )
@@ -108,8 +108,8 @@ def test_ten_days_of_commercio(held: int, hours: int, year: int, paid: str) -> N
     """On top of the pay in force: 1,292.46 + 524.22 + 2.07 = 1,818.75, / 26.
 
     From full to half time 10 x 69.95 x 0.5 = 349.76; from 20 to 30 hours
-    10 x 69.95 x (0.5 - 0.75).  Of the year itself, November adds 26 / 12 days
-    at 20 hours to the 20 matured at 40: 349.76 x 20 / 22.1667 = 315.57.
+    10 x 69.95 x (0.5 - 0.75). November credits 26 / 12 days at 20 hours,
+    but this does not dilute the value of the older days of the same year.
     """
     added = _november("commercio-confcommercio", "4", held, hours, year)
 

@@ -8,9 +8,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import timedelta
 from decimal import Decimal
+from itertools import accumulate, pairwise
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.absence.part_time.weeks import limited_top_up
+from italian_payroll_engine.absence.part_time.week.rules import limited_top_up
 from italian_payroll_engine.absence.payer.models import DayCover
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.pay_item.services import _ZERO
@@ -39,8 +40,16 @@ from italian_payroll_engine.sickness.hospital.rules import before_reduction
 from italian_payroll_engine.sickness.pay.agreed.rules import treatment_pay
 from italian_payroll_engine.sickness.pay.daily_share import with_daily_share
 from italian_payroll_engine.sickness.pay.hourly import hourly_segment_pay
-from italian_payroll_engine.sickness.pay.insurer.rules import inps_share, ratei_of
-from italian_payroll_engine.sickness.pay.month.rules import month_quota, within_month
+from italian_payroll_engine.sickness.pay.insurer.rules import (
+    inps_share,
+    ratei_of,
+    rounding_of,
+)
+from italian_payroll_engine.sickness.pay.month.rules import (
+    month_quota,
+    segment_adjustments,
+    within_month,
+)
 from italian_payroll_engine.sickness.pay.reduced import reduced_integration
 from italian_payroll_engine.sickness.pay.share.rules import share_integration
 from italian_payroll_engine.sickness.pay.site_allowance.rules import site_allowance_pay
@@ -48,9 +57,11 @@ from italian_payroll_engine.sickness.pay.site_allowance.rules import site_allowa
 if TYPE_CHECKING:
     from datetime import date
 
+    from italian_payroll_engine.absence.insured.rules import MonthPay
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain
     from italian_payroll_engine.sickness.day.models import SickPayRules
     from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.pay.insurer.rules import CalendarAdvance
     from italian_payroll_engine.sickness.term.rules import DailyQuota, SicknessTerms
 
 __all__ = ["EpisodePay", "episode_pay"]
@@ -166,7 +177,9 @@ def _segment_pay(
     inps_base: Decimal | None = None,
     treatment: Decimal = _ZERO,
     counted: Decimal = Decimal(1),
-    insurer_pay: tuple[Decimal, Decimal] | None = None,
+    insurer_quota: Decimal | None = None,
+    adjustment: Decimal = _ZERO,
+    rounding: Decimal = _ZERO,
 ) -> tuple[Decimal, Decimal, Decimal]:
     """Return the INPS advance, integration and carenza pay of one segment.
 
@@ -183,23 +196,23 @@ def _segment_pay(
     """
     if segment.kind is SickDayKind.FIXED_TERM_LIMIT:
         return _ZERO, _ZERO, _ZERO
-    units, insurer_quota = (Decimal(1), base) if insurer_pay is None else insurer_pay
-    if not units:
-        inps_base = None
-        insurer_quota = _ZERO
+    insurer_quota = base if insurer_quota is None else insurer_quota
     share = inps_share(segment, insurer_quota, inps_base, rules[1])
     advanced = (
-        share
+        share + rounding
         if segment.kind is not SickDayKind.CARENZA and not segment.inps_direct
         else _ZERO
     )
     if excluded or segment.kind is SickDayKind.BEYOND_COMPORTO:
         return advanced, _ZERO, _ZERO
     # The integration is measured before a reduction it does not make up.
+    offset = _ZERO if segment.lost else rounding
     segment = before_reduction(segment)
-    share = inps_share(segment, insurer_quota, inps_base, rules[1])
+    share = inps_share(segment, insurer_quota, inps_base, rules[1]) + offset
     own = segment.ccnl_rate
     rate = segment.worker_rate if own is None else own
+    equivalent = base != insurer_quota
+    base = max(_ZERO, base + adjustment)
     worker = money(max(base * rate, treatment))
     if segment.kind is SickDayKind.CARENZA:
         return advanced, _ZERO, worker
@@ -212,7 +225,7 @@ def _segment_pay(
     if reduced is not None:
         return advanced, reduced, _ZERO
     integration = max(_ZERO, worker - insurer)
-    if base != insurer_quota:
+    if equivalent:
         factor = _factor(rules, gross=gross)
         offset = share if gross else share * counted / factor
         integration = limited_top_up(integration, worker, offset, factor)
@@ -377,7 +390,12 @@ def _without_accessory(
 
 
 def episode_pay(
-    episode: SicknessEpisode, span: tuple[date, date], terms: SicknessTerms
+    episode: SicknessEpisode,
+    span: tuple[date, date],
+    terms: SicknessTerms,
+    *,
+    room_pay: MonthPay | None = None,
+    advance: CalendarAdvance | None = None,
 ) -> EpisodePay | None:
     """Return the amounts of ``episode`` over ``span``.
 
@@ -402,37 +420,50 @@ def episode_pay(
         terms.counted,
         quota.divisor,
     )
-    absence = inps = integration = carenza = ratei = unpaid = _ZERO
+    inps = integration = carenza = ratei = unpaid = _ZERO
     inps_base = episode_daily_base(episode, terms)
     counted_part = episode_share(
         episode, terms, chain, inps_base, rules.ccnl.counted_indemnity
     )
     ratei_part = insurer_ratei(episode, terms, chain, inps_base)
-    counted = terms.counted
-    before = month_quota(chain, counted, quota.divisor)
+    reached = (
+        month_quota(chain, counted, quota.divisor)
+        for counted in accumulate(units, initial=terms.counted)
+    )
+    bases = tuple(after - before for before, after in pairwise(reached))
     hourly_spec = (
         rules.ccnl.hourly_employer_integration if terms.paid_by_the_hour else None
     )
-    for segment, unit in zip(segments, units, strict=True):  # pragma: no mutate
-        paid = (_ZERO, _ZERO, _ZERO)
-        counted += unit
-        reached = month_quota(chain, counted, quota.divisor)
-        usual, before = reached - before, reached
-        base = ordinary_segment_pay(segment, quota, chain, usual, unpaid=excluded)
-        if unit or base:
-            absence += _ZERO if terms.paid_by_the_hour else base
-            paid = _segment_pay(
-                segment,
-                base,
-                (recognised, terms),
-                excluded=excluded,
-                inps_base=inps_base,
-                treatment=treatment_pay(
-                    segment, episode, rules, terms, base, unit / quota.divisor
-                ),
-                counted=counted_part,
-                insurer_pay=(unit, usual),
+    ordinary = tuple(
+        ordinary_segment_pay(segment, quota, chain, usual, unpaid=excluded)
+        for segment, usual in zip(segments, bases, strict=True)
+    )
+    adjustments = segment_adjustments(ordinary, room_pay)
+    absence = (
+        _ZERO
+        if terms.paid_by_the_hour
+        else sum(ordinary, _ZERO) + sum(adjustments, _ZERO)
+    )
+    parts = zip(segments, units, bases, ordinary, adjustments, strict=True)
+    for segment, unit, usual, base, adjustment in parts:
+        paid = _segment_pay(
+            segment,
+            base,
+            (recognised, terms),
+            excluded=excluded or not (unit or base or adjustment),
+            inps_base=inps_base,
+            treatment=treatment_pay(
+                segment, episode, rules, terms, base, unit / quota.divisor
             )
+            if unit
+            else _ZERO,
+            counted=counted_part,
+            insurer_quota=usual,
+            adjustment=adjustment,
+            rounding=rounding_of(
+                advance, episode.episode_id, segment, inps_base, terms, unit
+            ),
+        )
         paid = hourly_segment_pay(
             paid,
             hourly_spec,

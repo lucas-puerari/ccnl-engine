@@ -157,6 +157,8 @@ def _clause_pay(
     rules: GenderViolenceRules | None,
     hourly: HourlyTerms,
     monthly_hours: Decimal,
+    *,
+    adjustment: Decimal = _ZERO,
 ) -> Decimal:
     """Return what the employer pays of its days, at its rate of the pay.
 
@@ -168,7 +170,12 @@ def _clause_pay(
     base = clause_pay(pay, rules)
     hour = base.chain.base / monthly_hours if rules.of_minimum else hourly
     total = _employer_pay(shares, event, base, _measure(shares, rules), hour)
-    return money(total * rules.employer_rate)
+    if adjustment and not rules.of_minimum:
+        closing_share = next(
+            (s.employer for s in reversed(shares) if not s.hourly), _ZERO
+        )
+        total += adjustment * closing_share
+    return money(max(_ZERO, total) * rules.employer_rate)
 
 
 def _handle_gender_violence_leave(
@@ -214,11 +221,19 @@ def _handle_gender_violence_leave(
     indemnity = money(rates.indemnity_rate * daily * inps_days)
     rate = _ZERO if rules is None or rules.of_minimum else rules.employer_rate
     monthly_hours = terms.hourly_divisor * (terms.part_time or Decimal(1))
-    own = _clause_pay(shares, event, terms.pay, rules, ctx.hourly, monthly_hours)
+    own = _clause_pay(
+        shares,
+        event,
+        terms.pay,
+        rules,
+        ctx.hourly,
+        monthly_hours,
+        adjustment=terms.pay.bounded(deduction) - deduction,
+    )
     diaria = money(agreed_pay(shares, hours, terms.pay, monthly_hours, rate))
     effect = post_lines(
         (
-            ("abs", -deduction, _INTEGRATION, units),
+            ("abs", -terms.pay.bounded(deduction), _INTEGRATION, units),
             ("habs", -hourly, _INTEGRATION, hour_units),
             ("inps", terms.advance(indemnity), "maternity_item", inps_days),
             ("own", own, _INTEGRATION, sum((s.employer for s in shares), _ZERO)),
@@ -238,7 +253,11 @@ def _handle_gender_violence_leave(
         lost = _employer_pay(shares, event, fixed, _measure(shares, rules), ctx.hourly)
         effect.tfr_delta -= money(money(lost) * (1 - terms.pay.outside_tfr))
     pay = InsuredPay(
-        units + hour_units, deduction + hourly, indemnity, len(shares), own + diaria
+        units + hour_units,
+        terms.pay.bounded(deduction) + hourly,
+        indemnity,
+        len(shares),
+        own + diaria,
     )
     effect.decisions = [
         _decision(

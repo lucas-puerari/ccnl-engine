@@ -114,9 +114,10 @@ def _handle_disability_permit(
     if terms.week is not None:
         event = _in_hours(event, terms.week)
     days = event.days_within(*span)
-    units, deduction = deducted_days(terms.pay, days)
+    units, quota = deducted_days(terms.pay, days)
+    deduction = terms.pay.bounded(quota)
     rate = terms.rates.disability_permit.indemnity_rate
-    indemnity = money(rate * deduction)
+    indemnity = money(rate * quota)
     hours = event.hours_within(*span)
     hour_pay = hours_pay(event.hours, span, ctx.hourly, PERMITS, HOURS_UNDERIVED)
     issues = []

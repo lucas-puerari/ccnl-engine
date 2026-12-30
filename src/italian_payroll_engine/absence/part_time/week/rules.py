@@ -38,7 +38,7 @@ def equivalent_days(
     protected: set[date],
     *,
     whole_month: bool,
-) -> tuple[dict[date, tuple[date, ...]], frozenset[date]]:
+) -> dict[date, tuple[date, ...]]:
     """Return the divisor dates assigned to each absence date of the pay period.
 
     A complete roster week is evaluated across month boundaries, but its units
@@ -47,8 +47,8 @@ def equivalent_days(
     the earlier days of its week cannot be inferred as unpaid.
 
     Returns:
-        Divisor dates by reported date, and dates subject to expansion.
-        Both are empty when the convention does not apply.
+        Divisor dates by reported date, empty when the convention does not
+        apply.
     """
     first, last = employed
     month = set(dates(first, last))
@@ -60,10 +60,10 @@ def equivalent_days(
         DailyDivisorMethod.BY_25,
         DailyDivisorMethod.BY_26,
     }:
-        return {}, frozenset()
+        return {}
     expanded = _week_dates(period, absent, roster, holidays, protected) & month
     if not expanded and not full:
-        return {}, frozenset()
+        return {}
     owners: dict[date, list[date]] = {d: [] for d in sorted(period)}
     debit = [
         d
@@ -79,10 +79,7 @@ def equivalent_days(
     if full:
         anchor = max(period)
         owners[anchor].extend([anchor] * (int(quota.divisor) - limit))
-    return (
-        {day: tuple(assigned) for day, assigned in owners.items()},
-        frozenset(month if full else expanded),
-    )
+    return {day: tuple(assigned) for day, assigned in owners.items()}
 
 
 def _week_dates(
@@ -127,6 +124,26 @@ def deduction_bounds(
         if day < first:
             before = through
     return Decimal(before), Decimal(through)
+
+
+def inferred_days(
+    allocation: Mapping[date, tuple[date, ...]], first: date, last: date
+) -> frozenset[date]:
+    """List the days a slice deducts only to complete its week.
+
+    A waiting day that is not paid whole costs the worker its own quota: the
+    rest of the week is not lost with it (art. 7 c. 1, D.Lgs. 81/2015).
+
+    Returns:
+        The divisor dates assigned to the slice that nobody reported.
+    """
+    return frozenset(
+        assigned
+        for day, dates_of_day in allocation.items()
+        if first <= day <= last
+        for assigned in dates_of_day
+        if assigned != day
+    )
 
 
 def limited_top_up(

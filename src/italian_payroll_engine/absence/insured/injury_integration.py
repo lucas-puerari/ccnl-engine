@@ -69,6 +69,8 @@ def integration_target(
     first: date,
     last: date,
     indemnified_pay: Decimal,
+    *,
+    adjustment: Decimal = _ZERO,
 ) -> Decimal | None:
     """Return the pay the top-up reaches on the indemnified days.
 
@@ -77,7 +79,7 @@ def integration_target(
         the pay of its days; ``None`` without a top-up.
     """
     if rules.integration_rate is not None:
-        return rules.integration_rate * indemnified_pay
+        return rules.integration_rate * (indemnified_pay + adjustment)
     if not rules.integration_bands:
         return None
     target = _ZERO
@@ -89,7 +91,10 @@ def integration_target(
             if after is None
             else min(last, after.starts_on(injury_on) - timedelta(days=1))
         )
-        target += band.rate * pay.owed(start, end, equivalent=True)
+        target += band.rate * (
+            pay.owed(start, end, equivalent=True)
+            + (adjustment if start <= last == end else _ZERO)
+        )
     return target
 
 
@@ -114,6 +119,8 @@ def part_integration(
     indemnified_pay: Decimal,
     shares: dict[date, Decimal],
     holidays: frozenset[date],
+    *,
+    adjustment: Decimal = _ZERO,
 ) -> tuple[Decimal, frozenset[date]]:
     """Return the top-up of the indemnified days, each holiday by itself.
 
@@ -124,7 +131,9 @@ def part_integration(
     Returns:
         The employer's top-up, rounded to cents, and the days it tops up.
     """
-    target = integration_target(rules, pay, injury_on, *span, indemnified_pay)
+    target = integration_target(
+        rules, pay, injury_on, *span, indemnified_pay, adjustment=adjustment
+    )
     if target is None:
         return _ZERO, frozenset()
     covered = {d: s for d, s in shares.items() if tops_up(rules, injury_on, d)}

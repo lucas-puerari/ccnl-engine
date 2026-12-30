@@ -39,7 +39,7 @@ from italian_payroll_engine.absence.insured.maternity_variable import (
     top_up,
     variable_target,
 )
-from italian_payroll_engine.absence.part_time.weeks import (
+from italian_payroll_engine.absence.part_time.week.rules import (
     deduction_bounds,
     limited_top_up,
 )
@@ -180,9 +180,17 @@ class MonthPay:
         """
         count = self.ordinary if equivalent else self.deducted
         units, pay = count(first, last)
+        return units, self.bounded(pay)
+
+    def bounded(self, quota: Decimal) -> Decimal:
+        """Return the dated deduction within the room, or take it all on closing.
+
+        Returns:
+            The deduction, not the basis for the insurer allowance.
+        """
         if self.room is None:
-            return units, pay
-        return units, self.room if self.takes_rest else min(pay, self.room)
+            return quota
+        return self.room if self.takes_rest else min(quota, self.room)
 
     def owed(
         self,
@@ -302,11 +310,12 @@ def maternity_pay(
     Returns:
         The amounts, each rounded to the cent.
     """
-    units, deduction = pay.ordinary(first, last)
+    units, quota = pay.ordinary(first, last)
+    deduction = pay.bounded(quota)
     days = _days(first, last)
     monthly = pay.monthly
-    usual_units, usual_deduction = pay.deducted(first, last)
-    owed = pay.owed(first, last) + deduction - usual_deduction
+    usual_units, usual = pay.deducted(first, last)
+    owed = pay.owed(first, last) + deduction - usual
     owed += variable_target(variable_pay, rules, usual_units, pay.quota.divisor)
     divisor = Decimal(rates.daily_divisor)
     if rmgg is None:

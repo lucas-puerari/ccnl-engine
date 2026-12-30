@@ -25,6 +25,7 @@ from italian_payroll_engine.absence.insured.insurer.services import insured_last
 from italian_payroll_engine.absence.insured.payer.rules import advanced_part
 from italian_payroll_engine.absence.insured.rules import InsuredPay, MonthPay
 from italian_payroll_engine.absence.insured.waiting.rules import (
+    unpaid_week_days,
     waiting_days_off,
     waiting_pay,
 )
@@ -81,16 +82,24 @@ def injury_pay(
     waiting = after, min(last, waiting_end)
     law = rates.carenza_rate
     off = waiting_days_off(rules, law, pay, injury_on, waiting, holidays)
-    deduction_off = off
-    if after in pay.quota.ordinary_days:
-        deduction_off = waiting_days_off(
-            rules, law, pay, injury_on, (after, waiting_end), holidays
-        )
-    units, deduction = pay.ordinary(after, last, deduction_off)
+    deduction_off = off | unpaid_week_days(rules, law, pay, injury_on, waiting)
+    units, quota = pay.ordinary(after, last, deduction_off)
+    deduction = pay.bounded(quota)
+    adjustment = deduction - quota
     carenza_units, _ = pay.deducted(*waiting, off)
     owed_waiting = pay.owed(*waiting, equivalent=True)
-    carenza = money(waiting_pay(rules, law, pay, injury_on, waiting, deduction_off))
     indemnified_from = max(after, waiting_end + timedelta(days=1))
+    carenza = money(
+        waiting_pay(
+            rules,
+            law,
+            pay,
+            injury_on,
+            waiting,
+            deduction_off,
+            adjustment=adjustment if last < indemnified_from else _ZERO,
+        )
+    )
     basis = (
         pay.monthly / Decimal(rules.insurer_daily_divisor)
         if rules is not None and rules.insurer_daily_divisor is not None
@@ -129,6 +138,7 @@ def injury_pay(
             pay.owed(after, last, equivalent=True) - owed_waiting,
             shares,
             holidays,
+            adjustment=adjustment,
         )
         integration += amount
         topped_up |= reached

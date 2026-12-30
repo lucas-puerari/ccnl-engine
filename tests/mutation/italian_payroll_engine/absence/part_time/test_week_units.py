@@ -16,7 +16,7 @@ from italian_payroll_engine.absence.part_time.services import (
     _spans,
     with_equivalent_weeks,
 )
-from italian_payroll_engine.absence.part_time.weeks import (
+from italian_payroll_engine.absence.part_time.week.rules import (
     dates,
     deduction_bounds,
     equivalent_days,
@@ -48,11 +48,10 @@ _ROSTER = frozenset({0, 1, 2})
 
 def test_occupational_accident_and_exclusions() -> None:
     """The accident day stays paid; an excluded waiting day is not debited."""
-    found, expanded = equivalent_days(
+    found = equivalent_days(
         _QUOTA, _MONTH, _ROSTER, {_TUE, _WED}, frozenset(), {_MON}, whole_month=True
     )
     assert found == {_TUE: (_TUE,), _WED: (_WED, _THU, _FRI, _SAT)}
-    assert expanded == frozenset(dates(_TUE, _SUN))
     assert deduction_bounds(found, _WED, _WED, frozenset({_THU})) == (
         Decimal(1),
         Decimal(4),
@@ -71,20 +70,35 @@ def test_occupational_accident_and_exclusions() -> None:
 def test_non_applicable_quota(method: DailyDivisorMethod) -> None:
     """The same complete roster week is not allocated for these quotas."""
     quota = DailyQuota(method, Decimal(30))
-    assert equivalent_days(
-        quota, _MONTH, _ROSTER, {_MON, _TUE, _WED}, frozenset(), set(), whole_month=True
-    ) == ({}, frozenset())
+    assert (
+        equivalent_days(
+            quota,
+            _MONTH,
+            _ROSTER,
+            {_MON, _TUE, _WED},
+            frozenset(),
+            set(),
+            whole_month=True,
+        )
+        == {}
+    )
 
 
 def test_no_roster_days_held_or_no_report_in_period() -> None:
     """An off-roster span or a span in another month cannot complete a week."""
     for reported in ({_THU, _FRI}, {date(2026, 5, 27)}):
-        assert equivalent_days(
-            _QUOTA, _MONTH, _ROSTER, reported, frozenset(), set(), whole_month=True
-        ) == ({}, frozenset())
-    assert equivalent_days(
-        _QUOTA, _MONTH, frozenset(), {_MON}, frozenset(), set(), whole_month=True
-    ) == ({}, frozenset())
+        assert (
+            equivalent_days(
+                _QUOTA, _MONTH, _ROSTER, reported, frozenset(), set(), whole_month=True
+            )
+            == {}
+        )
+    assert (
+        equivalent_days(
+            _QUOTA, _MONTH, frozenset(), {_MON}, frozenset(), set(), whole_month=True
+        )
+        == {}
+    )
 
 
 @pytest.mark.parametrize("keep_day", [False, True])
@@ -95,14 +109,13 @@ def test_july_reaches_the_divisor_only_without_work(*, keep_day: bool) -> None:
     monday = date(2026, 7, 6)
     if keep_day:
         reported.remove(monday)
-    found, expanded = equivalent_days(
+    found = equivalent_days(
         _QUOTA, july, _ROSTER, reported, frozenset(), set(), whole_month=True
     )
     assert deduction_bounds(found, *july) == (
         Decimal(0),
         Decimal(25 if keep_day else 26),
     )
-    assert (monday in expanded) is not keep_day
 
 
 def test_protected_and_overlapping_spans() -> None:
@@ -163,7 +176,7 @@ def test_hundred_percent_sickness_target_keeps_insurer_units(
     insurer: int,
 ) -> None:
     """EUR 600 lost, no excess pay, and the insurer uses only reported units."""
-    allocation, expanded = equivalent_days(
+    allocation = equivalent_days(
         _QUOTA,
         _MONTH,
         _ROSTER,
@@ -177,7 +190,6 @@ def test_hundred_percent_sickness_target_keeps_insurer_units(
             _QUOTA.method,
             _QUOTA.divisor,
             ordinary_days=allocation,
-            equivalent_dates=expanded,
         ),
         chain=_CHAIN,
         rules=SickPayRules(
@@ -209,27 +221,39 @@ def test_hundred_percent_sickness_target_keeps_insurer_units(
     assert restored == pay.absence * factor
 
 
-@pytest.mark.parametrize("expanded", [False, True])
 @pytest.mark.parametrize(
-    ("rate", "unpaid"), [(Decimal("0.6"), False), (Decimal(1), True)]
+    ("rate", "unpaid", "expected"),
+    [("0.6", False, 100), ("1", True, 100), ("1", False, 400)],
 )
-def test_partial_week_keeps_existing_waiting_day_exclusions(
-    *,
-    expanded: bool,
-    rate: Decimal,
-    unpaid: bool,
+def test_a_part_paid_waiting_day_costs_its_own_quota(
+    rate: str, expected: int, *, unpaid: bool
 ) -> None:
-    """An off-roster waiting day keeps its old count in an incomplete week."""
+    """Wednesday alone, or with the rest of its week when it is paid whole."""
+    quota = DailyQuota(
+        _QUOTA.method,
+        _QUOTA.divisor,
+        days_off=frozenset({3}),
+        ordinary_days={_WED: (_WED, _THU, _FRI, _SAT)},
+    )
+    segment = SickDaySegment(
+        _WED, _WED, 1, SickDayKind.CARENZA, Decimal(0), Decimal(rate)
+    )
+    actual = ordinary_segment_pay(segment, quota, _CHAIN, Decimal(100), unpaid=unpaid)
+    assert actual == Decimal(expected)
+
+
+def test_a_part_paid_waiting_day_off_is_not_deducted() -> None:
+    """Thursday without work is left out, Friday costs one quota."""
     quota = DailyQuota(
         _QUOTA.method,
         _QUOTA.divisor,
         days_off=frozenset({3}),
         ordinary_days={_THU: (_THU,), _FRI: (_FRI,)},
-        equivalent_dates=frozenset({_THU, _FRI}) if expanded else frozenset(),
     )
-    segment = SickDaySegment(_THU, _FRI, 1, SickDayKind.CARENZA, Decimal(0), rate)
-    actual = ordinary_segment_pay(segment, quota, _CHAIN, Decimal(100), unpaid=unpaid)
-    assert actual == Decimal(200 if expanded else 100)
+    segment = SickDaySegment(
+        _THU, _FRI, 1, SickDayKind.CARENZA, Decimal(0), Decimal("0.6")
+    )
+    assert ordinary_segment_pay(segment, quota, _CHAIN, Decimal(100)) == Decimal(100)
 
 
 def test_certified_sunday_without_a_payable_unit() -> None:

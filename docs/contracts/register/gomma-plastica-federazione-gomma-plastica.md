@@ -987,7 +987,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     INPS: reuses 2026-industria.json (Confindustria/CIGO). Federazione Gomma Plastica is a member of Confindustria; CIGO applicable pursuant to D.Lgs. 148/2015.
     
-    ADDITIONAL MONTHS: 13 (tredicesima). A quattordicesima is not provided for by the CCNL Gomma e Plastica Industria.
+    ADDITIONAL MONTHS: 13 (tredicesima). A quattordicesima is not provided for by the CCNL Gomma e Plastica Industria. Art. 25 cc. 3-4 specifically require confirmation for the thirteenth; Art. 3 reserves exceptions to the general trial rights. No thirteenth twelfths on an exit within stated probation; after confirmation they count from hire. If probation is not stated, pay as outside probation.
     
     COMPORTO OF SEVERAL ILLNESSES (Art. 39, chiarimento a verbale 2° (testo definitivo 2021, scanned), PDF p. 67, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012, sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4): 'I periodi di conservazione del posto di cui al 8° comma, nel caso di più assenze, si intendono riferiti ad un arco temporale di 36 mesi' Modelled as sickness_rules.comporto_windows (6, 9 and 12 months as 183, 274 and 365 days; the 'arco temporale' read as the 36 months before the day).
     

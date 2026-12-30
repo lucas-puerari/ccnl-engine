@@ -5338,7 +5338,7 @@
     "effective_from": "2023-04-01",
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
-    "source_hash": "64bd269b9723cab8414baaad363b094d82d7b69cf3d90bc82cd7a8fbf2286afa",
+    "source_hash": "a3f02bc076e4ebde88a6e60e5a07788829861783ade06a5a6fd14134b8c0c17c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6965,7 +6965,7 @@
             "section": "Art. 83 c. 1, Ferie (tempo parziale)",
             "quote": "La retribuzione relativa va commisurata alla prestazione di lavoro ordinario riferita al periodo di maturazione delle ferie."
           },
-          "transformation": "A day of ferie of a part-time worker is paid at the hours of the months it matured in, taken or left at the end, in any year: days matured at full time and taken at half time are paid at full time, and days matured at fewer hours less. DECLARED READING: the clause speaks of 'i lavoratori a tempo parziale', so a worker now at full time is paid the days matured at part time at the pay in force; the other reading pays them less. The number of days does not change.",
+          "transformation": "A day of ferie of a part-time worker is paid at the hours of the months it matured in, taken or left at the end, in any year: days matured at full time and taken at half time are paid at full time, and days matured at fewer hours less. DECLARED READING: the clause speaks of 'i lavoratori a tempo parziale', so a worker now at full time is paid the days matured at part time at the pay in force; the other reading pays them less. The number of days does not change. Ferie uses the oldest accrued days first, without blending accrual ratios.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -7032,7 +7032,8 @@
             "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
           }
         }
-      }
+      },
+      "ferie_week_days": 6
     },
     "sickness_rules": {
       "provenance": {
@@ -8812,7 +8813,7 @@
               "section": "Art. 83 c. 1, Ferie (tempo parziale)",
               "quote": "La retribuzione relativa va commisurata alla prestazione di lavoro ordinario riferita al periodo di maturazione delle ferie."
             },
-            "transformation": "A day of ferie of a part-time worker is paid at the hours of the months it matured in, taken or left at the end, in any year: days matured at full time and taken at half time are paid at full time, and days matured at fewer hours less. DECLARED READING: the clause speaks of 'i lavoratori a tempo parziale', so a worker now at full time is paid the days matured at part time at the pay in force; the other reading pays them less. The number of days does not change. Operatori di vendita: art. 8 of their protocol (Allegato 3, PDF p. 73), 'La disciplina sul part-time si applica agli Operatori di Vendita in quanto compatibile con la disciplina della loro prestazione lavorativa settimanale'; the pay of the ferie does not touch the working week.",
+            "transformation": "A day of ferie of a part-time worker is paid at the hours of the months it matured in, taken or left at the end, in any year: days matured at full time and taken at half time are paid at full time, and days matured at fewer hours less. DECLARED READING: the clause speaks of 'i lavoratori a tempo parziale', so a worker now at full time is paid the days matured at part time at the pay in force; the other reading pays them less. The number of days does not change. Operatori di vendita: art. 8 of their protocol (Allegato 3, PDF p. 73), 'La disciplina sul part-time si applica agli Operatori di Vendita in quanto compatibile con la disciplina della loro prestazione lavorativa settimanale'; the pay of the ferie does not touch the working week. Ferie uses the oldest accrued days first, without blending accrual ratios.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -8851,7 +8852,8 @@
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
           }
-        }
+        },
+        "ferie_week_days": 6
       },
       "OV2": {
         "default_annual_days": "26",
@@ -9050,7 +9052,7 @@
               "section": "Art. 83 c. 1, Ferie (tempo parziale)",
               "quote": "La retribuzione relativa va commisurata alla prestazione di lavoro ordinario riferita al periodo di maturazione delle ferie."
             },
-            "transformation": "A day of ferie of a part-time worker is paid at the hours of the months it matured in, taken or left at the end, in any year: days matured at full time and taken at half time are paid at full time, and days matured at fewer hours less. DECLARED READING: the clause speaks of 'i lavoratori a tempo parziale', so a worker now at full time is paid the days matured at part time at the pay in force; the other reading pays them less. The number of days does not change. Operatori di vendita: art. 8 of their protocol (Allegato 3, PDF p. 73), 'La disciplina sul part-time si applica agli Operatori di Vendita in quanto compatibile con la disciplina della loro prestazione lavorativa settimanale'; the pay of the ferie does not touch the working week.",
+            "transformation": "A day of ferie of a part-time worker is paid at the hours of the months it matured in, taken or left at the end, in any year: days matured at full time and taken at half time are paid at full time, and days matured at fewer hours less. DECLARED READING: the clause speaks of 'i lavoratori a tempo parziale', so a worker now at full time is paid the days matured at part time at the pay in force; the other reading pays them less. The number of days does not change. Operatori di vendita: art. 8 of their protocol (Allegato 3, PDF p. 73), 'La disciplina sul part-time si applica agli Operatori di Vendita in quanto compatibile con la disciplina della loro prestazione lavorativa settimanale'; the pay of the ferie does not touch the working week. Ferie uses the oldest accrued days first, without blending accrual ratios.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -9089,7 +9091,8 @@
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
           }
-        }
+        },
+        "ferie_week_days": 6
       }
     },
     "fine_caps": [

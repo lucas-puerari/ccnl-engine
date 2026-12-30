@@ -6,7 +6,11 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.absence.part_time.weeks import dates, deduction_bounds
+from italian_payroll_engine.absence.part_time.week.rules import (
+    dates,
+    deduction_bounds,
+    inferred_days,
+)
 from italian_payroll_engine.compensation.proration.rules import payable_days
 from italian_payroll_engine.sickness.day.rules import SickDayKind
 from italian_payroll_engine.sickness.pay.month.rules import month_quota
@@ -81,11 +85,12 @@ def ordinary_segment_pay(
         return usual
     off: frozenset[date] = frozenset()
     if segment.kind is SickDayKind.CARENZA and (segment.worker_rate < 1 or unpaid):
-        off = frozenset(
+        off = inferred_days(quota.ordinary_days, segment.first, segment.last)
+        off |= {
             day
             for day in dates(segment.first, segment.last)
-            if day.weekday() in quota.days_off and day not in quota.equivalent_dates
-        )
+            if day.weekday() in quota.days_off
+        }
     before, through = deduction_bounds(
         quota.ordinary_days, segment.first, segment.last, off
     )

@@ -13,11 +13,19 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.absence.insured.rules import MonthPay
 from italian_payroll_engine.absence.insured.violence.handlers import (
     VIOLENCE_BASE_LIMITATION,
+    _clause_pay,
 )
+from italian_payroll_engine.absence.insured.violence.rules import DayShare
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.events import GenderViolenceLeaveEvent, LeaveHours
 from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.sickness.term.rules import DailyQuota
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
@@ -79,6 +87,37 @@ def test_a_month_inps_pays_is_its_days() -> None:
 
     assert posted["abs"] == Decimal("1452.04")
     assert "own" not in posted
+
+
+@pytest.mark.parametrize(("minimum", "expected"), [(False, "90"), (True, "100")])
+def test_a_closing_deduction_only_adjusts_the_ordinary_employer_target(
+    minimum: bool, expected: str
+) -> None:
+    """One quota is 100; only the full-wage target follows a deduction of 90."""
+    work = load_ccnl("commercio-confcommercio").work_rules
+    assert work is not None
+    assert work.insured_absence is not None
+    rules = work.insured_absence.gender_violence
+    assert rules is not None
+    day, next_day = date(2026, 8, 3), date(2026, 8, 4)
+    pay = MonthPay(
+        MonthlyPayChain(Decimal(2600), Decimal(0), ()),
+        DailyQuota(DailyDivisorMethod.BY_26, Decimal(26)),
+        0,
+        Decimal(0),
+    )
+    assert _clause_pay(
+        (
+            DayShare(day, False, Decimal(0), Decimal(1)),
+            DayShare(next_day, True, Decimal("0.5"), Decimal(0)),
+        ),
+        GenderViolenceLeaveEvent((day,)),
+        pay,
+        rules.model_copy(update={"of_minimum": minimum}),
+        HourlyTerms(),
+        Decimal(173),
+        adjustment=Decimal(-10),
+    ) == Decimal(expected)
 
 
 @pytest.mark.parametrize("ccnl_id", [_ID, "commercio-confcommercio"])

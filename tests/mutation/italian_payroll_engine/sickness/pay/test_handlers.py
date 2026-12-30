@@ -203,8 +203,14 @@ def test_a_half_pay_is_set_against_the_indemnity(
     assert integration == Decimal(top_up)
 
 
-def test_equivalent_pay_without_insurer_units() -> None:
-    """Ordinary pay can have a deduction without another insurer-paid unit."""
+@pytest.mark.parametrize(
+    ("inps_base", "expected"),
+    [(None, ("0", "100")), ("20", ("10.00", "90.00"))],
+)
+def test_equivalent_pay_nets_only_what_the_insurer_pays(
+    inps_base: str | None, expected: tuple[str, str]
+) -> None:
+    """EUR 100 of equivalent pay less INPS: nothing, or half of EUR 20 a day."""
     segment = replace(_segment(4, 4, SickDayKind.INDEMNIFIED), inps_rate=Decimal("0.5"))
     rules = (_rules(net_basis=False), SicknessTerms())
     paid = _segment_pay(
@@ -212,10 +218,10 @@ def test_equivalent_pay_without_insurer_units() -> None:
         Decimal(100),
         rules,
         excluded=False,
-        inps_base=Decimal(20),
-        insurer_pay=(Decimal(0), Decimal(0)),
+        inps_base=None if inps_base is None else Decimal(inps_base),
+        insurer_quota=Decimal(0),
     )
-    assert paid == (Decimal(0), Decimal(100), Decimal(0))
+    assert paid == (*map(Decimal, expected), Decimal(0))
 
 
 def test_equivalent_pay_preserves_a_reduced_integration_rate() -> None:
@@ -231,7 +237,7 @@ def test_equivalent_pay_preserves_a_reduced_integration_rate() -> None:
         Decimal(200),
         rules,
         excluded=False,
-        insurer_pay=(Decimal(1), Decimal(100)),
+        insurer_quota=Decimal(100),
     )
     assert paid == (Decimal(50), Decimal(75), Decimal(0))
 

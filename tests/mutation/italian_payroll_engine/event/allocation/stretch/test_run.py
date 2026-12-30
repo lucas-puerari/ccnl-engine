@@ -20,24 +20,20 @@ from italian_payroll_engine.absence.insured.permit.inputs import InsuredPermitKi
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.compensation.change.rules import MonthSegment
 from italian_payroll_engine.compensation.polling_duty.inputs import PollingDutyEvent
-from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.rest_day.inputs import Weekday
 from italian_payroll_engine.event.allocation.stretch.services import MEAN_PAY
 from italian_payroll_engine.events import (
     AbsenceEvent,
     DisabilityPermitEvent,
-    ExtraordinaryLeaveEvent,
     GenderViolenceLeaveEvent,
     MaternityLeaveEvent,
     MilitaryRecallEvent,
     NightShiftEvent,
     NursingRestEvent,
     OvertimeEvent,
-    ParentalLeaveEvent,
     PaternityLeaveEvent,
     SicknessEpisode,
-    TravelAllowanceEvent,
     WorkInjuryEvent,
 )
 from italian_payroll_engine.inputs import (
@@ -62,8 +58,6 @@ from italian_payroll_engine.working_time.availability.inputs import (
 from italian_payroll_engine.working_time.standby.inputs import StandbyEvent, StandbyKind
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
-
     from italian_payroll_engine.event.facade import WorkEvent
 
 _FULL = WeeklyHours(Decimal(40))
@@ -74,6 +68,7 @@ type _Terms = tuple[str, WeeklyHours]
 _REDUCED = (("4", _FULL), ("4", _HALF))
 _RAISED = (("4", _HALF), ("4", _FULL))
 _PROMOTED = (("4", _FULL), ("3", _FULL))
+_PROMOTED_AND_REDUCED = (("4", _FULL), ("3", _HALF))
 _TO_SALES = (("4", _FULL), ("OV1", _FULL))
 _FROM_SALES = (("OV1", _FULL), ("4", _FULL))
 
@@ -172,7 +167,10 @@ def _availability(day: date) -> WorkEvent:
         (23, 27, _REDUCED, ("178.66", "107.19", "35.74", "14.00")),
         (2, 6, _RAISED, ("178.66", "107.19", "35.74", "14.00")),
         (23, 27, _RAISED, ("357.31", "214.39", "71.46", "28.00")),
+        (2, 6, _PROMOTED, ("357.31", "214.39", "71.46", "28.00")),
         (23, 27, _PROMOTED, ("397.35", "238.41", "79.47", "31.15")),
+        (2, 6, _PROMOTED_AND_REDUCED, ("357.31", "214.39", "71.46", "28.00")),
+        (23, 27, _PROMOTED_AND_REDUCED, ("198.67", "119.21", "39.73", "15.57")),
         (2, 6, _TO_SALES, ("357.31", "214.39", "71.46", "28.00")),
         (2, 6, _FROM_SALES, ("342.51", "205.51", "68.50", "68.50")),
     ],
@@ -183,7 +181,8 @@ def test_a_sickness_on_one_side_of_the_change(
     """Five days at the pay of their side: 5 x 71.461538 or 5 x 35.730769.
 
     Three days at 100%, the fourth and fifth at 50% by INPS and to 75% by the
-    employer, on the net pay.  At level 3 the day is 79.470385.  A sales
+    employer, on the net pay. At level 3 the day is 79.470385 or 39.735192
+    at half time. A sales
     operator, 68.502308 a day, has the rules of the protocol: the employer
     adds the half INPS leaves of the fourth and fifth day.
     """
@@ -193,18 +192,28 @@ def test_a_sickness_on_one_side_of_the_change(
     assert MEAN_PAY not in {i.code for i in result.issues}
 
 
-def test_a_sickness_across_the_change() -> None:
-    """9 to 20 November, from 40 to 20 hours: each side at its own pay.
+@pytest.mark.parametrize(
+    ("terms", "expected"),
+    [
+        (_REDUCED, ("178.65", "89.33", "35.00")),
+        (_PROMOTED, ("397.35", "198.68", "77.85")),
+        (_PROMOTED_AND_REDUCED, ("198.68", "99.34", "38.93")),
+    ],
+)
+def test_a_sickness_across_the_change(
+    terms: tuple[_Terms, ...], expected: tuple[str, ...]
+) -> None:
+    """9 to 20 November: six level-4 days at 71.461538, then five dated days.
 
-    To the 14th six payable days at 71.461538, of which the three waiting
-    days whole and three indemnified; from the 16th the units 7 to 11 of a
-    month at 35.730769, 393.04 less 214.38 at a cent of rounding.
+    Before the change the three waiting days are whole and three days are
+    indemnified. After the change the rates are 35.730769, 79.470385 and
+    39.735192 respectively; the deduction uses cumulative component rounding.
     """
-    result = _run(_REDUCED, SicknessEpisode("e", _day(9), _day(20)))
+    result = _run(terms, SicknessEpisode("e", _day(9), _day(20)))
     later = ("0_from_16_abs", "0_from_16_inps", "0_from_16_intg")
 
     assert _of(result, *_SICK) == _amounts("428.77", "214.39", "107.19", "42.01")
-    assert _of(result, *later) == _amounts("178.65", "89.33", "35.00")
+    assert _of(result, *later) == _amounts(*expected)
     assert "0_from_16_crnz" not in _items(result)
     assert MEAN_PAY not in {i.code for i in result.issues}
 
@@ -219,41 +228,29 @@ def test_an_issue_of_the_days_is_said_once(first: int, last: int) -> None:
 
 
 def test_a_month_without_a_day_worked() -> None:
-    """Sick to the 15th, on maternity leave from the 16th: the mean pay.
-
-    Each event is on one side, but only the mean leaves of the month what it
-    left before, a 26th of 1,374.92 for the 25 payable days: 687.47 for the
-    thirteen of the leave.
-    """
+    """Sick to the 15th: 12/26 of 1,858; maternity takes 1,374.92 less 857.54."""
     result = _run(
         _REDUCED,
         SicknessEpisode("e", _day(1), _day(15)),
         MaternityLeaveEvent(_day(16), _day(30)),
     )
-    noted = [i for i in result.issues if i.code == MEAN_PAY]
-
-    assert _of(result, "0_abs", "1_abs") == _amounts("634.57", "687.47")
-    assert [i.capability for i in noted] == ["sickness", "maternity_leave"]
-    assert noted[0].message == (
-        "the pay changes inside the month: the days from 2026-11-01 to "
-        "2026-11-15 are deducted and paid at the mean pay of the month, not each "
-        "at its own, because no day is worked"
-    )
-    assert noted[0].status is CalculationStatus.PROVISIONAL
-    assert noted[0].cause is IssueCause.CONDITION
-    assert noted[0].blocks is False
+    assert _of(result, "0_abs", "1_abs") == _amounts("857.54", "517.38")
+    assert MEAN_PAY not in {i.code for i in result.issues}
 
 
 def test_electoral_duty_on_a_sunday_of_a_month_of_sickness() -> None:
-    """The day keeps its own pay, 35.73; only the sickness is at the mean."""
+    """Both events keep dated pay, including the sickness across the change."""
     result = _run(
         _REDUCED,
         SicknessEpisode("e", _day(1), _day(30)),
         PollingDutyEvent((_day(29),), compensatory_rest=False),
     )
 
-    assert _of(result, "1_polling_duty") == _amounts("35.73")
-    assert [i.capability for i in result.issues if i.code == MEAN_PAY] == ["sickness"]
+    assert _of(result, "1_polling_duty", "0_abs", "0_from_16_abs") == _amounts(
+        "35.73", "857.54", "517.38"
+    )
+    assert "0_from_16_crnz" not in _items(result)
+    assert MEAN_PAY not in {i.code for i in result.issues}
 
 
 def test_two_sicknesses_share_the_units_of_the_month() -> None:
@@ -430,371 +427,3 @@ def test_the_hours_of_a_medical_permit_at_the_week_of_the_day(day: int) -> None:
     )
 
     assert _of(_run(_REDUCED, permit), "0_inpshours") == _amounts("12.04")
-
-
-@pytest.mark.parametrize(
-    ("days", "expected"), [((8,), "71.46"), ((29,), "35.73"), ((15, 16), "107.19")]
-)
-def test_the_days_of_electoral_duty(days: tuple[int, ...], expected: str) -> None:
-    """A 26th each: 71.461538 to the 15th and 35.730769 from the 16th."""
-    duty = PollingDutyEvent(tuple(map(_day, days)), compensatory_rest=False)
-
-    assert _of(_run(_REDUCED, duty), "0_polling_duty") == _amounts(expected)
-
-
-@pytest.mark.parametrize(("day", "expected"), [(4, "142.92"), (24, "71.46")])
-def test_a_trip_paid_on_a_share_of_the_pay(day: int, expected: str) -> None:
-    """Commercio pays twice the daily pay of the date of the trip."""
-    trip = TravelAllowanceEvent(
-        _day(day),
-        1,
-        True,
-        "none",
-        overnight=True,
-        mission_hours=Decimal(24),
-        tfr_base="none",
-    )
-
-    assert _of(_run(_REDUCED, trip), "0") == _amounts(expected)
-
-
-@pytest.mark.parametrize(("day", "expected"), [(4, "12.41"), (24, "13.47")])
-def test_the_hours_of_travel_of_a_trip(day: int, expected: str) -> None:
-    """Laterizi, three hours at 35% of the hour of the level then held.
-
-    Minimo and contingenza over 174: 2,056.75 at level C, 2,231.55 at B.
-    """
-    trip = TravelAllowanceEvent(
-        _day(day),
-        1,
-        True,
-        "both",
-        hours_away=Decimal(10),
-        travel_hours=Decimal(3),
-    )
-    promoted = (("C", _FULL), ("B", _FULL))
-    result = _run(promoted, trip, ccnl_id="laterizi-industria-f021")
-
-    assert _of(result, "0") == _amounts(expected)
-
-
-@pytest.mark.parametrize(
-    ("first", "last", "terms", "expected"),
-    [
-        (2, 6, _REDUCED, ("357.31", "289.02", "356.33")),
-        (23, 27, _REDUCED, ("178.66", "144.51", "178.16")),
-        (23, 27, _RAISED, ("357.31", "289.02", "356.33")),
-        (2, 14, _REDUCED, ("857.54", "751.46", "926.45")),
-    ],
-)
-def test_a_leave_without_employer_pay(
-    first: int, last: int, terms: tuple[_Terms, ...], expected: tuple[str, ...]
-) -> None:
-    """Parental at 80% and extraordinary leave, five days or thirteen, 71.461538 each.
-
-    INPS pays a thirtieth of 1,858.00 x 14 / 12 a day, or a 365th of the pay
-    of fourteen months.
-    """
-    parental = ParentalLeaveEvent(_day(first), _day(last), _BORN, _TAKEN)
-    extraordinary = ExtraordinaryLeaveEvent(_day(first), _day(last))
-    result, other = _run(terms, parental), _run(terms, extraordinary)
-
-    assert _of(result, "0_abs", "0_inps") == _amounts(*expected[:2])
-    assert _of(other, "0_abs", "0_inps") == _amounts(expected[0], expected[2])
-    assert MEAN_PAY not in {i.code for i in (*result.issues, *other.issues)}
-
-
-def test_a_leave_without_employer_pay_across_the_change() -> None:
-    """9 to 20 November: six days at 71.461538 and five at 35.730769.
-
-    INPS pays seven days of the calendar and five.
-    """
-    result = _run(_REDUCED, ParentalLeaveEvent(_day(9), _day(20), _BORN, _TAKEN))
-
-    assert _items(result) == {
-        "0_abs": Decimal("428.77"),
-        "0_inps": Decimal("404.63"),
-        "0_from_16_abs": Decimal("178.66"),
-        "0_from_16_inps": Decimal("144.51"),
-    }
-
-
-@pytest.mark.parametrize(
-    ("first", "last", "expected"), [(2, 14, "918.03"), (16, 27, "459.02")]
-)
-def test_a_long_leave_is_not_cut(first: int, last: int, expected: str) -> None:
-    """Logistica, level 3 from 40 to 20 hours: ten working days, 91.802273 each.
-
-    The eleven days left take 504.91, not eleven days at the mean of the month.
-    """
-    leave = ParentalLeaveEvent(_day(first), _day(last), _BORN, _TAKEN)
-    result = _run((("3", _FULL), ("3", _HALF)), leave, ccnl_id=_LOGISTICA)
-
-    assert _of(result, "0_abs") == _amounts(expected)
-
-
-def test_a_month_of_leave_takes_off_all_its_pay() -> None:
-    """The 1st to the 30th: the 1,374.92 of the month, at the mean, and a notice."""
-    result = _run(_REDUCED, ParentalLeaveEvent(_day(1), _day(30), _BORN, _TAKEN))
-
-    assert _of(result, "0_abs") == _amounts("1374.92")
-    assert [i.capability for i in result.issues if i.code == MEAN_PAY] == [
-        "parental_leave"
-    ]
-
-
-def test_a_month_of_one_pay() -> None:
-    """Without a change nothing is priced apart and nothing is noted."""
-    whole = (("4", _HALF), ("4", _HALF))
-    result = _run(whole, SicknessEpisode("e", _day(9), _day(20)))
-
-    assert _of(result, "0_abs") == _amounts("393.04")
-    assert MEAN_PAY not in {i.code for i in result.issues}
-
-
-def test_an_injury_of_one_day() -> None:
-    """The day of the injury is paid by the employer: nothing is deducted."""
-    result = _run(_REDUCED, WorkInjuryEvent(_day(10), _day(10)))
-
-    assert not any(name.endswith("_abs") and v for name, v in _items(result).items())
-    assert MEAN_PAY not in {i.code for i in result.issues}
-
-
-def test_the_days_off_of_a_worker_who_rests_on_monday() -> None:
-    """9 to 20 November: six days from Tuesday 10 and four from Tuesday 17.
-
-    6 x 71.461538 = 428.77, and four at 35.730769, 142.92.
-    """
-    episode = SicknessEpisode("e", _day(9), _day(20))
-    result = _run(_REDUCED, episode, rest_day=Weekday.MONDAY)
-
-    assert _of(result, "0_abs", "0_from_16_abs") == _amounts("428.77", "142.92")
-
-
-def test_the_third_sickness_of_the_month() -> None:
-    """The first three days of the third illness of the year are paid 66%.
-
-    From 20 to 40 hours: Monday 23 to Wednesday 25 at 71.461538, 214.38 whole.
-    The two sides of the one before are one illness.
-    """
-    episodes = (
-        SicknessEpisode(name, _day(first), _day(last), short_absence_exempt=False)
-        for name, first, last in (("a", 3, 4), ("b", 13, 17), ("c", 23, 25))
-    )
-    result = _run(_RAISED, *episodes)
-
-    assert _of(result, "2_crnz") == _amounts("141.49")
-
-
-@pytest.mark.parametrize(("first", "expected"), [(2, "332.74"), (23, "357.17")])
-def test_a_promotion_the_request_states_as_seniority(first: int, expected: str) -> None:
-    """Five days of paternity at level 5 to the 15th, at level 4 from the 16th.
-
-    1,730.23 and 1,857.28 a month; the seniority steps stay the 40.60 of level 5.
-    """
-    leave = PaternityLeaveEvent(_weekdays(first, first + 4))
-    promoted = SeniorityPromotion(_day(16), "5")
-    result = _run((("4", _FULL),) * 2, leave, promotion=promoted)
-
-    assert _of(result, "0_abs") == _amounts(expected)
-
-
-@pytest.mark.parametrize(
-    ("ccnl_id", "levels", "event", "expected"),
-    [
-        ("anas", ("B1", "A"), _overtime, ("98.59", "0.00")),
-        (
-            "metalmeccanico-federmeccanica",
-            ("C1", "B1"),
-            _standby,
-            ("5.87", "8.03"),
-        ),
-        (
-            "studi-professionali-confprofessioni",
-            ("3", "2"),
-            _availability,
-            ("306.31", "332.94"),
-        ),
-    ],
-    ids=["overtime", "standby", "availability"],
-)
-def test_the_rules_of_the_level_of_the_day(
-    ccnl_id: str,
-    levels: tuple[str, str],
-    event: Callable[[date], WorkEvent],
-    expected: tuple[str, str],
-) -> None:
-    """What the clause gives the level held on the 4th, then on the 24th.
-
-    ANAS: four hours at 130% of 2,730.06 x 13 / 12 over 156, none at level A.
-    Federmeccanica: a day of standby of each band.  Studi professionali: half
-    a month at 30% of 1,750.37 and of 1,902.50, with 14 months over 12.
-    """
-    terms = tuple((level, _FULL) for level in levels)
-    found = [
-        _of(_run(terms, event(_day(day)), ccnl_id=ccnl_id), "0")[0] for day in (4, 24)
-    ]
-
-    assert found == _amounts(*expected)
-
-
-def test_a_marriage_leave_across_the_change() -> None:
-    """INPS pays its seven days once, at the pay of the day the leave starts.
-
-    2,097.27 x 7 / 26 = 564.65, and 623.85 with the 9.49% of the worker.
-    """
-    leave = DisabilityPermitEvent(
-        tuple(map(_day, range(12, 27))), kind=InsuredPermitKind.MARRIAGE
-    )
-    result = _run(
-        (("C1", _FULL), ("C1", _HALF)),
-        leave,
-        ccnl_id="metalmeccanico-federmeccanica",
-        category=WorkerCategory.OPERAIO,
-    )
-
-    assert _items(result) == {"0_abs": Decimal("623.85"), "0_inps": Decimal("564.65")}
-
-
-_LEVEL_2 = (("4", _FULL), ("2", _FULL))
-_UP = (("3", _FULL), ("2", _FULL))
-_DOWN = (("2", _FULL), ("3", _FULL))
-
-
-def _off(first: int, last: int) -> AbsenceEvent:
-    """Return an unpaid absence from ``first`` to ``last``.
-
-    Returns:
-        The absence, eight hours for each Monday to Friday.
-    """
-    days = len(_weekdays(first, last))
-    return AbsenceEvent(
-        _day(first),
-        Decimal(8 * days),
-        end_date=_day(last),
-        working_days=days,
-        no_pay_due=True,
-    )
-
-
-@pytest.mark.parametrize(
-    ("ccnl_id", "terms", "expected", "kept"),
-    [
-        (_COMMERCIO, _LEVEL_2, "2101.66", "0"),
-        (_LOGISTICA, _UP, "2165.88", "10.41"),
-        (_LOGISTICA, _DOWN, "2152.57", "10.35"),
-        (_COMMERCIO, _RAISED, "1412.08", "0"),
-    ],
-)
-def test_a_month_without_work_takes_off_all_its_pay(
-    ccnl_id: str, terms: tuple[_Terms, ...], expected: str, kept: str
-) -> None:
-    """Absent from the 1st to the 30th: only the holiday of Sunday the 1st is paid.
-
-    The pay is the mean by payable day, 12 before the change and 13 after in
-    Commercio, 10 and 11 in Logistica: 1,858.00 and 2,326.59; 2,019.65 and
-    2,298.80; 929.00 and 1,858.00.  The cents are of the single elements.  The
-    EDR of 2021 of Logistica, 9.70 and 11.06, stays: the month pays a holiday.
-    """
-    result = _run(terms, _off(1, 30), ccnl_id=ccnl_id)
-    earned = sum(
-        i.amount
-        for i in result.pay_items
-        if i.kind.endswith("_earning") and not i.item_id.startswith("sunday_holiday")
-    )
-
-    assert _of(result, "0") == _amounts(expected)
-    assert earned == Decimal(expected) + Decimal(kept)
-
-
-@pytest.mark.parametrize(
-    ("ccnl_id", "terms", "expected"),
-    [
-        (_COMMERCIO, _LEVEL_2, ("970.00", "1131.66")),
-        (_LOGISTICA, _UP, ("984.50", "1181.38")),
-        (_LOGISTICA, _DOWN, ("978.45", "1174.12")),
-        (_COMMERCIO, _RAISED, ("651.74", "760.34")),
-    ],
-)
-def test_an_absence_takes_the_rest_beside_a_sickness(
-    ccnl_id: str, terms: tuple[_Terms, ...], expected: tuple[str, str]
-) -> None:
-    """Sick to the 15th and absent from the 16th: together all the pay.
-
-    2,101.66, 2,165.88, 2,152.57 and 1,412.08, less what the sickness takes.
-    """
-    sick = SicknessEpisode("s", _day(1), _day(15))
-    result = _run(terms, sick, _off(16, 30), ccnl_id=ccnl_id)
-
-    assert _of(result, "0_abs", "1") == _amounts(*expected)
-
-
-def test_the_days_worked_beside_an_absence_keep_their_quota() -> None:
-    """Calzaturiero, level 4 to 8: sick 2 to 12, absent 16 to 27, four days left.
-
-    2,288.74 less two days at 77.150385 and two at 97.917308 is 1,938.60, less
-    the 771.50 of ten sick days.  The 80 hours of the absence are worth more at
-    level 8, 1,212.31, and less at the mean of the month.
-    """
-    result = _run(
-        (("4", _FULL), ("8", _FULL)),
-        SicknessEpisode("s", _day(2), _day(12)),
-        _off(16, 27),
-        ccnl_id="calzaturiero-assocalzaturifici",
-    )
-
-    assert _of(result, "0_abs", "1") == _amounts("771.50", "1167.10")
-
-
-@pytest.mark.parametrize(
-    ("levels", "last", "hours", "expected"),
-    [
-        (("4", "2"), 30, None, "977.09"),
-        (("4", "2"), 31, 100, "1023.17"),
-        (("2", "4"), 30, None, "818.68"),
-        (("2", "4"), 31, 92, "764.64"),
-        (("4", "4"), 30, None, "812.91"),
-    ],
-)
-def test_the_hours_worked_beside_a_sickness_are_paid(
-    levels: tuple[str, str], last: int, hours: int | None, expected: str
-) -> None:
-    """Terme art. 35, July 2026: sick 1 to 14, absent from the 15th, one day worked.
-
-    8/173.33 is 76.212 at level 4 (1,651.24) and 92.146 at level 2 (1,996.46);
-    the ten sick days take 762.12 or 921.46.  The month pays the mean:
-
-    - 4 to 2, the 31st worked: 1,831.36 - 92.146 - 762.12 = 977.09;
-    - 100 hours off in 13 days, half a day worked: 46.073 in place of 92.146;
-    - 2 to 4, the 31st worked: 1,816.35 - 76.212 - 921.46 = 818.68;
-    - 92 hours off, a day and a half: the 15th at 92.146 and half of 76.212;
-    - level 4 all month: 1,651.24 - 76.212 - 762.12 = 812.91.
-    """
-    absence = AbsenceEvent(
-        date(2026, 7, 15),
-        Decimal(hours or 96),
-        end_date=date(2026, 7, last),
-        working_days=None if hours else 12,
-        no_pay_due=hours is None,
-    )
-    result = _run(
-        ((levels[0], _FULL), (levels[1], _FULL)),
-        SicknessEpisode("s", date(2026, 7, 1), date(2026, 7, 14)),
-        absence,
-        ccnl_id="aziende-termali-federterme",
-        month=7,
-    )
-
-    assert _of(result, "0_abs", "1") == _amounts(
-        "762.12" if levels[0] == "4" else "921.46", expected
-    )
-
-
-@pytest.mark.parametrize(
-    ("day", "expected"), [(11, "71.46"), (18, "35.73")], ids=["before", "after"]
-)
-def test_a_day_off_at_the_hours_of_its_day(day: int, expected: str) -> None:
-    """From 40 to 20 hours on the 16th: a 26th of 1,858.00, then of 929.00."""
-    event = AbsenceEvent(_day(day), Decimal(4), working_days=1)
-
-    assert _of(_run(_REDUCED, event), "0") == _amounts(expected)

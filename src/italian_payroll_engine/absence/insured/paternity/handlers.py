@@ -9,6 +9,7 @@ A CCNL holiday target can still exceed the INPS daily base.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -89,6 +90,10 @@ def _handle_paternity_leave(
         ),
     )
     own_units, own = deducted_days(terms.pay, employer_days)
+    deduction = terms.pay.bounded(pay.deduction + own)
+    if employer_days:
+        own = max(Decimal(0), deduction - pay.deduction)
+    pay = replace(pay, deduction=deduction - own)
     effect = post_lines(
         (
             ("abs", -pay.deduction, _INTEGRATION, pay.units),

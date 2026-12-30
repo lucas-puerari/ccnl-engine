@@ -59,7 +59,7 @@ from italian_payroll_engine.absence.insured.reference.rules import on_february_w
 from italian_payroll_engine.absence.insured.rules import InsuredPay, maternity_pay
 from italian_payroll_engine.absence.insured.term.policies import term_issues
 from italian_payroll_engine.absence.insured.term.rules import with_percentages
-from italian_payroll_engine.absence.part_time.weeks import READING
+from italian_payroll_engine.absence.part_time.week.rules import READING
 from italian_payroll_engine.absence.payer.rules import day_cover
 from italian_payroll_engine.compensation.hourly.absence.handlers import post_absence
 from italian_payroll_engine.compensation.hourly.absence.rules import span_days

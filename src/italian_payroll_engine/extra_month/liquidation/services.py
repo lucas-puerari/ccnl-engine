@@ -28,6 +28,7 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from italian_payroll_engine.employment.apprentice.inputs import Apprentice
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.extra_month.balance.models import (
     absences_unknown,
@@ -91,11 +92,8 @@ def run_settlements(
         The ratei of the extra months the run liquidates: on the regular run
         of the termination month, or on a termination run of that month
         when its regular run is not closed; those of the month alone on a run
-        paid by consent (:func:`run_ratei`); empty on any other run.  When
-        ``extra_month_settlements`` is ``None``, an extra-month run at or
-        after the termination month of an extra month the run of that month
-        liquidates raises
-        :class:`~italian_payroll_engine.errors.InvalidInputError`.
+        paid by consent (:func:`run_ratei`); empty on any other run.
+    A standalone extra-month run cannot pay installments settled on termination.
     """
     if request.extra_month_settlements is not None:
         return request.extra_month_settlements
@@ -113,11 +111,17 @@ def run_settlements(
     non_accruing = run_non_accruing_days(request, ccnl) | stated
     clause = ccnl.parameters.parental_leave_accrual
     own = with_recorded(kind_non_accruing(clause, request.events), windows)
+    rule = worker_accrual_rule(
+        ccnl,
+        request.level_code,
+        request.category,
+        apprentice=isinstance(request.contract_type, Apprentice),
+    )
     settled = termination_settlements(
         calendar,
         period,
         non_accruing,
-        worker_accrual_rule(ccnl, request.level_code, request.category),
+        rule,
         unknown_days=unknown_accrual_days(request.events, ccnl, request) | unstated,
         pattern=request.work_pattern,
         kind_days=own,
@@ -189,7 +193,12 @@ def settlement_issues(
         calendar,
         period,
         run_non_accruing_days(request, ccnl),
-        worker_accrual_rule(ccnl, request.level_code, request.category),
+        worker_accrual_rule(
+            ccnl,
+            request.level_code,
+            request.category,
+            apprentice=isinstance(request.contract_type, Apprentice),
+        ),
         pattern=request.work_pattern,
         payment_dates=_extra_payment_dates(ccnl, calendar, request.payment_date.day),
     ).get(str(regular), ())

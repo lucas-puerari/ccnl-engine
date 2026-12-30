@@ -7,8 +7,8 @@ exceptions for the ferie, the leave counted in days:
   pay of the month.  Leave matured at full time that the worker could not take
   then is not paid less after a move to part time (Court of Justice, C-486/08
   and C-415/12); neither ruling decides the indemnity at the end.  Days whose
-  hours are known are valued at them
-  (:mod:`~italian_payroll_engine.leave.hours.services`);
+  hours are known apply their hours factor to the pay floor measured at
+  closing hours (:mod:`~italian_payroll_engine.leave.hours.services`);
 * days taken beyond the accrual are withheld at the lowest pay of the month:
   the employer recovers no more than it paid.
 """
