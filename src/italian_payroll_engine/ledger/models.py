@@ -56,6 +56,10 @@ class AccountKind(StrEnum):
       an earlier year, taken back from the worker;
     - ``CREDIT_RECOVERY_SHORTFALL``: a recovery of the run the pay could
       not cover, given back on the payslip and carried to the next runs.
+
+    ``NET_PAY_SHORTFALL`` adds the employer-funded difference to net pay;
+    ``NET_PAY_DEBT_RECOVERY`` deducts what the run collects of that debt.
+    Both are non-negative, net-only movements with no remittance code.
     """
 
     CASH_EARNINGS = "cash_earnings"
@@ -81,6 +85,8 @@ class AccountKind(StrEnum):
     PENSION_FUND_TFR = "pension_fund_tfr"
     TFR_TREASURY_FUND = "tfr_treasury_fund"
     PERSONAL_WITHHOLDINGS = "personal_withholdings"
+    NET_PAY_SHORTFALL = "net_pay_shortfall"
+    NET_PAY_DEBT_RECOVERY = "net_pay_debt_recovery"
 
 
 class LedgerEntry(BaseModel):

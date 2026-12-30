@@ -50,6 +50,10 @@ from italian_payroll_engine.withholding.assistance.services import (
     Form730Postings,
     settle_form730,
 )
+from italian_payroll_engine.withholding.cap.debt.services import (
+    NetPayDebt,
+    settle_net_pay_debt,
+)
 from italian_payroll_engine.withholding.cap.services import cap_withholding, run_net
 from italian_payroll_engine.withholding.deferral.services import (
     DeferredPostings,
@@ -95,6 +99,7 @@ class RunPostings:
         default_factory=PersonalWithholdingPostings
     )
     form730: Form730Postings = field(default_factory=Form730Postings)
+    net_pay_debt: NetPayDebt = field(default_factory=NetPayDebt)
 
 
 def _no_credits(ctx: RunContext) -> RunCredits:
@@ -255,7 +260,8 @@ def post_run(
     on the net pay of the run, and after them the notice indemnity a
     resigning worker owes (``worker_debt``), the price of the board the
     worker took (``board``), the disciplinary fines (``fine``) and the
-    union dues of a signed delegation.
+    union dues of a signed delegation. The payroll debt adjustment follows
+    them, so it only uses the net that these withholdings leave.
 
     Returns:
         The capped amounts, the base pay items and every ledger entry.
@@ -306,12 +312,15 @@ def post_run(
         + foreign_salary_decision(ctx)
         + contribution_decision(ctx, taken_entries),
     )
+    all_entries += personal.entries
+    net_pay_debt = settle_net_pay_debt(ctx, all_entries)
     return RunPostings(
         amounts,
         pay_items + items + deferred.items + form730.items + personal.items,
-        all_entries + personal.entries,
+        all_entries + net_pay_debt.entries,
         capped,
         deferred,
         personal,
         form730,
+        net_pay_debt,
     )

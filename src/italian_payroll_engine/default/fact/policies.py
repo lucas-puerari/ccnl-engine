@@ -245,6 +245,9 @@ FACT_DEFAULTS: Mapping[str, FieldDefault] = {
         "the employment pays no residual leave and has a missing_fact "
         "leave_balances blocker",
     ),
+    "OpeningBalances.net_pay_debt": absence_is_fact(
+        "the previous provider left no debt of the worker to recover"
+    ),
     "OpeningBalances.extra_month_windows": absence_is_fact(
         "the windows of the previous provider are not known: they are known "
         "from the month after the import, an older one with a notice"
@@ -256,6 +259,13 @@ FACT_DEFAULTS: Mapping[str, FieldDefault] = {
     "LeaveBalance.hours_twelfths": absence_is_fact(
         "the hours the days matured at are not kept: the days left are worth "
         "the pay in force"
+    ),
+    "LeaveBalance.hours_lots": absence_is_fact(
+        "the working time of each part of the ferie is not known: the days are "
+        "worth the pay in force"
+    ),
+    "LeaveBalance.hours_changed": absence_is_fact(
+        "no change of working time stated for the days of the balance"
     ),
     "LeaveBalance.premium_twelfths": absence_is_fact(
         "the hours of the bank carry no premium of their kind; a bank that pays "

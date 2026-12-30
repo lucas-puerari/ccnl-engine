@@ -139,4 +139,5 @@ def _obligations(balances: OpeningBalances) -> EmploymentObligations:
         recoveries=balances.recoveries,
         surtax=balances.surtax_obligations,
         deferred_shortfall=() if deferred is None else (deferred,),
+        net_pay_debt=balances.net_pay_debt,
     )

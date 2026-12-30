@@ -179,6 +179,8 @@ class OpeningBalances:
             the last run imported.
         insurer_ferie: Part of the INAIL indemnities paid for ferie still to
             take, for a CCNL that withholds it; ``None`` not known.
+        net_pay_debt: Unrecovered payroll debt from the previous provider.
+            This amount alone does not establish employment history.
     """
 
     tax_year: int
@@ -226,6 +228,7 @@ class OpeningBalances:
     leave_balances: tuple[LeaveBalance, ...] | None = None
     extra_month_windows: tuple[ImportedRatei, ...] | None = None
     insurer_ferie: Decimal | None = None
+    net_pay_debt: Decimal = _ZERO
 
     def __post_init__(self) -> None:
         """Validate every amount and the consistency of the totals.

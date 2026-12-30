@@ -26,6 +26,7 @@ from typing import TYPE_CHECKING, final
 from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
 from italian_payroll_engine.validators import (
     reject,
+    require_decimal,
     require_instance,
     require_int,
 )
@@ -52,6 +53,8 @@ __all__ = [
     "RecoveryRule",
     "carried_item_id",
 ]
+
+_ZERO = Decimal(0)
 
 #: ``RecoveryPlan.kind`` of the trattamento integrativo recovery.
 TRATTAMENTO_RECOVERY = "trattamento_integrativo"
@@ -164,6 +167,8 @@ class EmploymentObligations:
             (:mod:`~italian_payroll_engine.personal_withholding.services`).
         form730: Installments of a 730-4 statement still to settle on the
             payslips (:mod:`~italian_payroll_engine.withholding.assistance`).
+        net_pay_debt: Deductions funded by the employer and still to recover
+            from later net pay, separate from tax not yet withheld.
     """
 
     recoveries: tuple[RecoveryObligation, ...] = ()
@@ -171,6 +176,7 @@ class EmploymentObligations:
     deferred_shortfall: tuple[DeferredShortfall, ...] = ()
     personal_withholdings: tuple[WithheldToDate, ...] = ()
     form730: tuple[Form730Installment, ...] = ()
+    net_pay_debt: Decimal = _ZERO
 
     def __post_init__(self) -> None:
         """Reject two recoveries of the same credit opened in the same year.
@@ -181,6 +187,12 @@ class EmploymentObligations:
                 deferred shortfalls share ``tax_year``, or two personal
                 withholdings share an id.
         """
+        require_decimal(
+            self.net_pay_debt,
+            "EmploymentObligations.net_pay_debt",
+            feature="net_pay_debt",
+            minimum=_ZERO,
+        )
         ids = [w.withholding_id for w in self.personal_withholdings]
         if len(set(ids)) != len(ids):
             msg = (

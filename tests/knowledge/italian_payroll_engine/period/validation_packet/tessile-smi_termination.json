@@ -77,12 +77,12 @@
     },
     {
       "output": "employer_contributions",
-      "value": "807.87",
+      "value": "809.87",
       "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "pending",
-      "explanation": "2780 x 29.06% = 807.8680, rounded 807.87."
+      "explanation": "2780 x 29.06% = 807.8680, rounded 807.87. Add 1.80 Sanimoda and 0.20 LTC INPS solidarity: 807.87 + 2.00 = 809.87."
     },
     {
       "output": "tax",
@@ -113,12 +113,12 @@
     },
     {
       "output": "employer_cost",
-      "value": "3799.64",
+      "value": "3801.64",
       "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "pending",
-      "explanation": "2779.76 + 807.87 + 192.01 + 18.00 + 2.00 = 3799.64."
+      "explanation": "2779.76 + 807.87 + 192.01 + 18.00 + 2.00 + 1.80 Sanimoda solidarity + 0.20 LTC solidarity = 3801.64."
     }
   ],
   "review": {

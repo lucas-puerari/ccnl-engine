@@ -84,12 +84,12 @@ def test_fifo_split_takes_an_old_portion_and_part_of_the_next() -> None:
     assert split_hours(lots, _D(36)) == (lots, ())
 
 
-def test_a_schema_30_balance_retains_its_legacy_weight() -> None:
+def test_a_schema_31_balance_retains_its_legacy_weight() -> None:
     """The migration preserves its only known working-time information."""
     fields: dict[str, Any] = {"hours_twelfths": {"$decimal": "12"}}
     leave = {"fields": {"balances": {"$tuple": [{"fields": fields}]}}}
     tree = {"fields": {"accrual": {"fields": {"leave": leave}}}}
-    migrated: Any = STATE_MIGRATIONS[30](tree)
+    migrated: Any = STATE_MIGRATIONS[31](tree)
     balances = migrated["fields"]["accrual"]["fields"]["leave"]["fields"]["balances"]
     assert balances["$tuple"][0]["fields"] == {
         "hours_twelfths": {"$decimal": "12"},

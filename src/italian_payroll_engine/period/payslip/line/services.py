@@ -36,6 +36,7 @@ EARNING_ACCOUNTS = frozenset({
     AccountKind.TAX_REFUNDS,
     AccountKind.SURTAX_REFUNDS,
     AccountKind.CREDIT_RECOVERY_SHORTFALL,
+    AccountKind.NET_PAY_SHORTFALL,
 })
 #: Accounts the net subtracts: the trattenute column.
 DEDUCTION_ACCOUNTS = frozenset({
@@ -49,6 +50,7 @@ DEDUCTION_ACCOUNTS = frozenset({
     AccountKind.SURTAX,
     AccountKind.SEPARATE_TAX,
     AccountKind.PERSONAL_WITHHOLDINGS,
+    AccountKind.NET_PAY_DEBT_RECOVERY,
 })
 _ZERO = Decimal(0)
 #: Kind of the statutory withholdings (INPS, IRPEF, surtax): their voce is

@@ -17,7 +17,7 @@ pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 
 
 def test_no_pension_enrolment_still_pays_the_employer_health_fund() -> None:
-    """The default pension is NoPensionFund, but health is compulsory."""
+    """No pension enrolment; health still costs 14.00 + 14.00 x 10% = 15.40."""
     result = regular_period(
         ccnl_id="gomma-plastica-federazione-gomma-plastica",
         level_code="I",
@@ -29,4 +29,7 @@ def test_no_pension_enrolment_still_pays_the_employer_health_fund() -> None:
         for item in result.pay_items
         if "fasg_p" in item.item_id or "FONDOGOMMAPLASTICA" in item.item_id
     }
-    assert fund_items == {"fasg_p_2026-01-regular_er": Decimal(14)}
+    assert fund_items == {
+        "fasg_p_2026-01-regular_er": Decimal("14.00"),
+        "fasg_p_2026-01-regular_solidarity": Decimal("1.40"),
+    }

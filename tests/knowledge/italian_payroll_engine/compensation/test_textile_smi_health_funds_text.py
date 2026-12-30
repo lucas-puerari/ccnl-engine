@@ -23,16 +23,24 @@ pytestmark = pytest.mark.census("tessile-smi")
 
 
 def test_ordinary_month_pays_both_employer_shares() -> None:
-    """The January 2026 health share is EUR 18; LTC stays EUR 2."""
+    """18.00 x 10% = 1.80 and 2.00 x 10% = 0.20 for LTC.
+
+    Employer cost is 2580.79 + 1.80 + 0.20 = 2582.79. Net stays 1586.85.
+    """
     result = regular_period(ccnl_id="tessile-smi", level_code="3", year=2026, month=3)
-    assert [
-        i.amount for i in result.pay_items if i.item_id == "sanimoda_2026-03-regular_er"
-    ] == [Decimal("18.00")]
-    assert [
-        i.amount
+    items = {
+        i.item_id: i.amount
         for i in result.pay_items
-        if i.item_id == "sanimoda_ltc_2026-03-regular_er"
-    ] == [Decimal("2.00")]
+        if i.item_id.startswith("sanimoda")
+    }
+    assert items == {
+        "sanimoda_2026-03-regular_er": Decimal("18.00"),
+        "sanimoda_2026-03-regular_solidarity": Decimal("1.80"),
+        "sanimoda_ltc_2026-03-regular_er": Decimal("2.00"),
+        "sanimoda_ltc_2026-03-regular_solidarity": Decimal("0.20"),
+    }
+    assert result.period_employer_cost == Decimal("2582.79")
+    assert result.period_net == Decimal("1586.85")
 
 
 def test_health_increase_starts_on_january_first_2026() -> None:

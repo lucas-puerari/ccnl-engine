@@ -81,22 +81,39 @@
               {
                 "$type": "SicknessEpisode",
                 "fields": {
+                  "agricultural_days": null,
                   "certified_until": null,
+                  "checked_until": null,
+                  "contractual_daily_wage_by_year": null,
+                  "convalescence": null,
                   "daily_contributions": null,
+                  "during_notice": null,
                   "ended_on": {
                     "$date": "2026-01-09"
                   },
                   "episode_id": "A",
+                  "excluded_comporto_days": null,
+                  "has_dependants": null,
                   "hospital_stays": null,
+                  "in_wage_guarantee": null,
+                  "inps_base": null,
+                  "inps_recognized": null,
+                  "intensive_support_disability_illness": null,
+                  "missed_check_on": null,
                   "periodic_check": null,
                   "prior_worked_days": null,
                   "relapse_of": null,
                   "same_episode_certified_on": null,
                   "serious_illness": null,
+                  "serious_illness_kind": null,
+                  "service_cause": null,
                   "short_absence_exempt": null,
                   "started_on": {
                     "$date": "2026-01-05"
-                  }
+                  },
+                  "thermal_cure": false,
+                  "unjustified_absence_hours_before": null,
+                  "wage_guarantee_net": null
                 }
               }
             ]
@@ -159,6 +176,9 @@
               },
               "form730": {
                 "$tuple": []
+              },
+              "net_pay_debt": {
+                "$decimal": "0"
               },
               "personal_withholdings": {
                 "$tuple": []

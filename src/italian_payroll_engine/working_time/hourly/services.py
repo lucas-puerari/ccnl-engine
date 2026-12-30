@@ -91,6 +91,7 @@ def hourly_terms(ctx: RunContext) -> HourlyTerms:
         / (part_time_ratio(request) or 1),
         full_time_week_days=request.full_time_week_days,
         employed=_employed(ctx),
+        schedule_covered=ctx.proration.schedule_covered,
         absences=tuple(
             e
             for e in request.events

@@ -295,11 +295,23 @@ def _no_bank_premiums(tree: object) -> object:
     return migrated
 
 
+def _no_net_pay_debt(tree: object) -> object:
+    """Add payroll debt to a schema 30 state.
+
+    Returns:
+        A copy of the state with a zero payroll debt balance.
+    """
+    migrated: Any = copy.deepcopy(tree)
+    obligations = migrated["fields"]["cash"]["fields"]["obligations"]
+    obligations["fields"]["net_pay_debt"] = {"$decimal": "0"}
+    return migrated
+
+
 def _no_ferie_lots(tree: object) -> object:
     """Introduce ferie portions without changing an existing weighted balance.
 
     Returns:
-        A schema 31 copy with no ordered portions or declared hours change.
+        A schema 32 copy with no ordered portions or declared hours change.
     """
     migrated: Any = copy.deepcopy(tree)
     leave = migrated["fields"]["accrual"]["fields"]["leave"]["fields"]
@@ -329,5 +341,6 @@ STATE_MIGRATIONS: Mapping[int, StateMigration] = MappingProxyType({
     27: _no_renewal_taxed,
     28: _leave_hours_unknown,
     29: _no_bank_premiums,
-    30: _no_ferie_lots,
+    30: _no_net_pay_debt,
+    31: _no_ferie_lots,
 })

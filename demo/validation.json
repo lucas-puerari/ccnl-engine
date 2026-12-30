@@ -1015,12 +1015,13 @@
           "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
           "matched": [
             "employee_contributions",
-            "employer_contributions",
             "tax",
             "net",
             "tfr"
           ],
-          "explained": [],
+          "explained": [
+            "employer_contributions"
+          ],
           "not_compared": [
             "base_salary",
             "gross",
