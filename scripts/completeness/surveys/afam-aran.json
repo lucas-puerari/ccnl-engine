@@ -524,6 +524,39 @@
       ]
     },
     {
+      "id": "paid_special_leave",
+      "variant": "competition_or_exam",
+      "clause": "Art. 4 c. 1 replacing Art. 10 c. 1 of the 2005 CCNL",
+      "text": 5,
+      "page": 4,
+      "quote": "partecipazione a concorsi od esami: otto giorni complessivi per anno accademico",
+      "requirement_ids": [
+        "paid_special_leave_competition_or_exam"
+      ]
+    },
+    {
+      "id": "termination",
+      "variant": "teacher_probation_exit",
+      "clause": "Art. 10 cc. 4, 6",
+      "text": 5,
+      "page": 7,
+      "quote": "senza obbligo di preavviso né di indennità sostitutiva del preavviso",
+      "requirement_ids": [
+        "termination_teacher_probation_exit"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "technical_staff_new_probation",
+      "clause": "Art. 167 c. 9",
+      "text": 2,
+      "page": 198,
+      "quote": "durante il nuovo periodo di prova ha diritto alla conservazione del\n   posto, senza retribuzione",
+      "requirement_ids": [
+        "unpaid_leave_technical_staff_new_probation"
+      ]
+    },
+    {
       "id": "unpaid_leave",
       "variant": "other_public_employment_or_probation",
       "clause": "Art. 5 c. 1",

@@ -38,7 +38,11 @@ def _pay(
     *,
     role: str = "academic_year_or_didactic_appointment",
 ) -> Decimal:
-    """Return the contractual pay on one EUR 100 sick day."""
+    """Price one sick day.
+
+    Returns:
+        The contractual pay on a EUR 100 daily base.
+    """
     ccnl = with_sickness_variant(
         load_ccnl("afam-aran"),
         None,

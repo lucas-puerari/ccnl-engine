@@ -14,12 +14,17 @@ from tests.knowledge.italian_payroll_engine.employment.builders import commercio
 pytestmark = pytest.mark.census("afam-aran")
 
 
-@pytest.mark.parametrize("reason", ["other_public_employment", "public_probation"])
+@pytest.mark.parametrize(
+    "reason",
+    ["other_public_employment", "public_probation", "technical_staff_new_probation"],
+)
 def test_approved_public_employment_leave_stops_ordinary_pay(reason: str) -> None:
     """One whole month of the approved leave pays neither base salary nor CIA.
 
     EUR 1,698.52 tabellare + EUR 126.98 CIA = EUR 1,825.50. Withhold
-    that amount for March; the originating employment pays EUR 0.
+    that amount for March; the originating employment pays EUR 0. This
+    also applies during a new formal probation after winning a competition
+    under January 2024 Art. 167(9), pp. 198-199.
     """
     leave = AbsenceEvent(
         date(2026, 3, 1),
