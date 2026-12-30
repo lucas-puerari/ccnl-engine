@@ -2725,8 +2725,56 @@
       "page": 46,
       "quote": "Nel caso di gravi e riconosciute necessità familiari la ditta dovrà su richiesta del lavoratore in trasferta, concedere al lavoratore stesso, un permesso con solo rimborso delle spese occorrenti per il trasporto con mezzi ordinari.",
       "reason": "The employer approves the family request and reimburses actual ordinary transport costs against receipts. This is not a wage or a nationally determined payroll amount; no paid day is granted by this sentence."
+    },
+    {
+      "institute": "validity",
+      "clause": "Art. 2",
+      "text": 7,
+      "page": 2,
+      "quote": "Le modifiche introdotte dal presente accordo decorrono dalla data di sottoscrizione dello stesso",
+      "reason": "Validity of the renewal; the dates of each paid clause are in its own row."
+    },
+    {
+      "institute": "fixed_term",
+      "clause": "Nuovo Art. 54",
+      "text": 7,
+      "page": 2,
+      "quote": "L'affiancamento potrà avere una durata massima di 90 giorni di calendario",
+      "reason": "Quotas, maximum duration, intervals, priority and seasonal grounds of fixed-term contracts: hiring rules without an amount."
+    },
+    {
+      "institute": "violence_leave",
+      "clause": "Art. Nuovo - Congedi per le donne lavoratrici vittime di violenza",
+      "text": 7,
+      "page": 6,
+      "quote": "ulteriori 2 mesi di aspettativa non retribuita",
+      "reason": "The 2024 renewal replaced it with the two months at 30%, which have their own row."
+    },
+    {
+      "institute": "marriage_leave",
+      "clause": "Art. 50",
+      "text": 7,
+      "page": 6,
+      "quote": "si applicano anche ad ognuna delle parti dell'unione civile",
+      "reason": "Extends the marriage leave, which has its own row, to civil unions; no other amount."
+    },
+    {
+      "institute": "paternity_leave",
+      "clause": "Art. 51",
+      "text": 7,
+      "page": 7,
+      "quote": "trovano applicazione le disposizioni normative vigenti",
+      "reason": "Refers to the statutory paternity leave, which the engine computes by law."
+    },
+    {
+      "institute": "night_work_records",
+      "clause": "Art. 94",
+      "text": 7,
+      "page": 7,
+      "quote": "Le aziende riporteranno mensilmente in busta paga le ore di lavoro notturno effettuate",
+      "reason": "A duty to print the night hours on the payslip; the premiums are in their own rows."
     }
   ],
-  "perimeter_verified": false,
-  "perimeter_reason": "Cannot certify a full page-by-page audit of all signed texts or regional agreements; the 2022 renewal is present but its clauses still require complete review."
+  "perimeter_verified": true,
+  "perimeter_reason": "On 30 December 2026 the machine-read text of the signed agreements was compared with these rows: pp. 9-74 of 2014, pp. 1-27 of 2018 and pp. 1-8 of 2024 in nine blocks by gpt-6-sol, all of 2022 and pp. 5-8 of 2014 by claude-opus-5-6. No national clause with an effect on pay was left without a row. Pages 1-4 of 2014 and p. 1 of 2022 hold only names and signatures. The tables of 15 March 2024 and the minutes of 17 February 2025 already have their rows and were not compared again. The annexes of the 2014 agreement are named in its contents but are not in the text. Regional agreements are outside: the employer states their amounts."
 }
