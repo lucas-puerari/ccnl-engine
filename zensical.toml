@@ -89,6 +89,7 @@ nav = [
       { "Massimale e addizionale IVS" = "engine/contribution-ivs.md" },
       { "Imponibile minimo INPS" = "engine/contribution-minimum.md" },
       { "Addizionali" = "engine/surtax.md" },
+      { "Decisioni e tabelle delle addizionali" = "engine/surtax-decisions.md" },
       { "Detrazioni e crediti" = "engine/tax-credits.md" },
       { "Fringe benefit" = "engine/work-rules-taxed-events.md" },
       { "Arretrati da rinnovo" = "engine/work-rules-arrears.md" },
