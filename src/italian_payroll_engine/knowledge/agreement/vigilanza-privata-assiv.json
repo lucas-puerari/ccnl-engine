@@ -191,7 +191,7 @@
       },
       {
         "kind": "source",
-        "text": "APPRENTICESHIP professionalizzante, 100% of the destination level for the whole period, GPG levels 6 to 1 (Quadri are not a destination). Texts not found: the CCNL of 8 April 2013 (PDF p. 46, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf, sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79) leaves arts. 35-51 to an annex 'Riordino della disciplina del rapporto di apprendistato' that no copy read holds (CNEL HV17 archive, ASSIV, ANIVP, UNIV, UILTUCS, the agreements of 2023 and 2024). The 'CCNL 21/11/2024 Art. 86' quoted before is another CCNL. Without a signed clause that under-grades the apprentice or pays a percentage, the apprentice is paid the level of the job: 100% is also the ceiling D.Lgs. 81/2015 art. 42 c. 5 b allows. The track length is not modelled; the law caps it at three years (art. 44 c. 2, https://www.gazzettaufficiale.it/eli/gu/2015/06/24/144/so/34/sg/pdf, sha256 3a019a68a39ea23241f145e96ea144fecd2d1dd4aae290921c3d62100c8901db, PDF p. 30)."
+        "text": "APPRENTICESHIP professionalizzante, DECLARED READING (not verified): 2004-2008 art. 49, lines 2379-2415, places destinations 4 and 3 two levels below for 12 months, one below for 12, then at destination; 5 one below for 12 then at destination; 6 at destination immediately; 2 at 3 for 17 months, then at 2. The old second 17-month stage was 'III super', abolished in the 2013 level table: paying level 2 thereafter is the worker-favourable reading. Art. 46, lines 2324-2333, gives durations 40 months (2), 30 (3/4), 24 (5/6). Art. 35 confines entry to II-IV; art. 46 adds V/VI: level 1 is not an apprenticeship destination. Art. 49, lines 2384-2391: 'a decorrere dal primo giorno del mese successivo a quello in cui si compie il periodo'; the engine counts competence months from Apprentice.months_as_of, not exact anniversaries for mid-month hires. The 2013 CCNL p. 46 sends arts. 35-51 to a missing annex; the sector body's 2013 summary (PDF p. 2, secondary source, NOT signed) repeats the guard's 6/5/4 steps and the durations. Sickness of apprentices remains the 100% of 2013 art. 124: the older art. 50 (75% for three days, 60% in hospital) is absent from the 2013 summary and worse for the worker. The 'CCNL 21/11/2024 Art. 86' is another contract. The training of level 2 is cut to 36 months by D.Lgs. 81/2015 art. 44 c. 2. If the signed annex is found, it replaces this reading."
       },
       {
         "kind": "simplification",
@@ -2783,6 +2783,38 @@
         ],
         "findings": [
           "A GPG already in service on the 8 April 2013 signing date must not automatically transition at 18 months. Prior terms are unavailable; reject junior levels until the caller verifies the actual grade. A pre-2013 worker stated at level 4 receives EUR 1,468.88 in April 2026."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-30-assiv-apprentice-levels",
+        "date": "2026-12-30",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Apprentice pay and training: 2004-2008 arts. 46-51 (CNEL deposit 3642), 2013 p. 46, sector summary of the 2013-2015 contract p. 2",
+        "checked": [
+          "apprenticeship",
+          "coverage.notes.8"
+        ],
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/3642",
+            "sha256": "405a20c57c4b8554aed7602e9cf2eb1a1239c3180faff0c20d004c6c492168fb"
+          },
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          },
+          {
+            "url": "https://www.bilateralitaterziario.it/site/wp-content/uploads/2020/05/CCNL-Utilia2020-Vigilanza-Privata-Servizi-Fiduciari.pdf",
+            "sha256": "38f6c4d49873763b337602ca7c1fe3db56c194e32d8f68b0a65a3f796262e53c"
+          }
+        ],
+        "findings": [
+          "The apprentices were paid 100% of the final level because the 2013 annex was not found. The 2004-2008 text sets steps by level, and a sector body's summary of the 2013-2015 contract, not signed, prints the same guard steps 6, 5, 4 and the same durations: a level 4 guard hired as an apprentice is paid 1,350.44 instead of 1,528.88 in the first year (December 2026 table).",
+          "Level 3 is not named among the steps of art. 49 and 'III super' no longer exists: both are declared readings. Level 1 has no apprenticeship and is refused.",
+          "The sickness of art. 50, 75% of three days and 60% in hospital, is not applied: the summary does not print it and art. 124 of 2013 is better for the worker."
         ],
         "outcome": "corrected"
       }
@@ -5560,48 +5592,188 @@
   ],
   "apprenticeship": [
     {
-      "type": "percentage",
-      "name": "professionalizzante",
+      "type": "under_classification",
+      "name": "professionalizzante_3_4",
       "destination_levels": [
-        "6",
-        "5",
         "4",
-        "3",
-        "2",
-        "1"
+        "3"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 2
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "levels_below": 1
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "training_months": 30,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-hv17-deposito-3642-2004-2008",
+            "title": "CCNL Vigilanza privata 2004-2008, testo definitivo, verbale del 6 dicembre 2006, deposito CNEL 3642",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/3642",
+            "sha256": "405a20c57c4b8554aed7602e9cf2eb1a1239c3180faff0c20d004c6c492168fb",
+            "published_on": "2006-12-06"
+          },
+          "page": "lines 2404-2407",
+          "section": "Art. 49 - Trattamento economico",
+          "quote": "-Dopo 12 mesi passaggio al livello superiore; -Dopo ulteriori 12 mesi passaggio al livello finale."
+        },
+        "transformation": "Declared reading: arts. 35-51 of the 2004-2008 text, which the 2013 CCNL (PDF p. 46) keeps and sends to an annex never found. Destinations 4 and 3: two levels below for 12 months, one below for 12, then the final level. Training of 30 months (art. 46). A step starts on the first day of the month after the months are completed (art. 49).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-30T12:10:08+01:00",
+          "effective_from": "2023-06-01",
+          "verification_status": "unverified",
+          "review_id": "2026-12-30-assiv-apprentice-levels"
+        },
+        "note": "Secondary summary (NOT signed): https://www.bilateralitaterziario.it/site/wp-content/uploads/2020/05/CCNL-Utilia2020-Vigilanza-Privata-Servizi-Fiduciari.pdf, sha256 38f6c4d49873763b337602ca7c1fe3db56c194e32d8f68b0a65a3f796262e53c, PDF p. 2: \"Durata 40 mesi 2° livello, 30 mesi 3° e 4° livello, 24 mesi 5° e 6° livello\"; \"guardia particolare giurata 6° livello per i primi 12 mesi, livello 5° per i successivi 12 mesi, livello 4° per i mesi successivi\". 2013 CCNL p. 46 refers arts. 35-51 to a missing annex. Level 1 not eligible."
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professionalizzante_5",
+      "destination_levels": [
+        "5"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 1
+        },
+        {
+          "months_from": 12,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "training_months": 24,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-hv17-deposito-3642-2004-2008",
+            "title": "CCNL Vigilanza privata 2004-2008, testo definitivo, verbale del 6 dicembre 2006, deposito CNEL 3642",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/3642",
+            "sha256": "405a20c57c4b8554aed7602e9cf2eb1a1239c3180faff0c20d004c6c492168fb",
+            "published_on": "2006-12-06"
+          },
+          "page": "lines 2409-2411",
+          "section": "Art. 49 - Trattamento economico",
+          "quote": "-Passaggio dopo 12 mesi al livello finale."
+        },
+        "transformation": "Declared reading: arts. 35-51 of the 2004-2008 text, which the 2013 CCNL (PDF p. 46) keeps and sends to an annex never found. Destination 5: level 6 for 12 months, then 5. Training of 24 months (art. 46). A step starts on the first day of the month after the months are completed (art. 49).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-30T12:10:08+01:00",
+          "effective_from": "2023-06-01",
+          "verification_status": "unverified",
+          "review_id": "2026-12-30-assiv-apprentice-levels"
+        },
+        "note": "Secondary summary (NOT signed): https://www.bilateralitaterziario.it/site/wp-content/uploads/2020/05/CCNL-Utilia2020-Vigilanza-Privata-Servizi-Fiduciari.pdf, sha256 38f6c4d49873763b337602ca7c1fe3db56c194e32d8f68b0a65a3f796262e53c, PDF p. 2: \"Durata 40 mesi 2° livello, 30 mesi 3° e 4° livello, 24 mesi 5° e 6° livello\"; \"guardia particolare giurata 6° livello per i primi 12 mesi, livello 5° per i successivi 12 mesi, livello 4° per i mesi successivi\". 2013 CCNL p. 46 refers arts. 35-51 to a missing annex. Level 1 not eligible."
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professionalizzante_6",
+      "destination_levels": [
+        "6"
       ],
       "periods": [
         {
           "months_from": 0,
           "months_until": null,
-          "percentage": "1.00"
+          "levels_below": 0
         }
       ],
+      "training_months": 24,
       "provenance": {
-        "status": "assumed",
+        "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-            "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
-            "kind": "altro",
-            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
-            "published_on": "2013-04-08",
-            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+            "document_id": "cnel-hv17-deposito-3642-2004-2008",
+            "title": "CCNL Vigilanza privata 2004-2008, testo definitivo, verbale del 6 dicembre 2006, deposito CNEL 3642",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/3642",
+            "sha256": "405a20c57c4b8554aed7602e9cf2eb1a1239c3180faff0c20d004c6c492168fb",
+            "published_on": "2006-12-06"
           },
-          "page": "46",
-          "section": "Capo 1 - Apprendistato",
-          "quote": "La specifica disciplina relativa al rapporto di apprendistato, ricompresa negli articoli da 35 a 51, e relativo riordino, costituisce oggetto di specifica articolazione nell’allegato titolato “Riordino della disciplina del rapporto di apprendistato” ai sensi del Testo Unico 167/2011."
+          "page": "lines 2413-2415",
+          "section": "Art. 49 - Trattamento economico",
+          "quote": "-Assunzione direttamente al VI livello"
         },
-        "transformation": "100% of the destination level for the whole track: the CCNL leaves arts. 35-51 to an annex no text read holds, so no clause under-grades the apprentice or pays a percentage. 100% is the ceiling D.Lgs. 81/2015 art. 42 c. 5 b allows; the residual is declared: texts not found.",
+        "transformation": "Declared reading: arts. 35-51 of the 2004-2008 text, which the 2013 CCNL (PDF p. 46) keeps and sends to an annex never found. Destination 6: hired at 6. Training of 24 months (art. 46). A step starts on the first day of the month after the months are completed (art. 49).",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-10T18:18:34Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-30T12:10:08+01:00",
           "effective_from": "2023-06-01",
           "verification_status": "unverified",
-          "review_id": "2026-12-10-ai-vigilanza-privata-assiv-hv17-texts"
+          "review_id": "2026-12-30-assiv-apprentice-levels"
         },
-        "note": "Searched: CNEL archive HV17 (four deposits, none the annex), the ASSIV, ANIVP, UNIV and UILTUCS copies of the 2013 text, the renewal of 30 May 2023 and the agreement of 16 February 2024. The transmittal letter of 22 April 2013 promised the annex by 30 June 2013."
+        "note": "Secondary summary (NOT signed): https://www.bilateralitaterziario.it/site/wp-content/uploads/2020/05/CCNL-Utilia2020-Vigilanza-Privata-Servizi-Fiduciari.pdf, sha256 38f6c4d49873763b337602ca7c1fe3db56c194e32d8f68b0a65a3f796262e53c, PDF p. 2: \"Durata 40 mesi 2° livello, 30 mesi 3° e 4° livello, 24 mesi 5° e 6° livello\"; \"guardia particolare giurata 6° livello per i primi 12 mesi, livello 5° per i successivi 12 mesi, livello 4° per i mesi successivi\". 2013 CCNL p. 46 refers arts. 35-51 to a missing annex. Level 1 not eligible."
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professionalizzante_2",
+      "destination_levels": [
+        "2"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 17,
+          "levels_below": 1
+        },
+        {
+          "months_from": 17,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "training_months": 36,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-hv17-deposito-3642-2004-2008",
+            "title": "CCNL Vigilanza privata 2004-2008, testo definitivo, verbale del 6 dicembre 2006, deposito CNEL 3642",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/3642",
+            "sha256": "405a20c57c4b8554aed7602e9cf2eb1a1239c3180faff0c20d004c6c492168fb",
+            "published_on": "2006-12-06"
+          },
+          "page": "lines 2399-2402",
+          "section": "Art. 49 - Trattamento economico",
+          "quote": "-Dopo 17 mesi passaggio dal III al III super; -Dopo ulteriori 17 mesi passaggio al II livello."
+        },
+        "transformation": "Declared reading: arts. 35-51 of the 2004-2008 text, which the 2013 CCNL (PDF p. 46) keeps and sends to an annex never found. Destination 2: level 3 for 17 months, then 2. The text had 17 more months at 'III super', a level the 2013 classification no longer has: with no such pay, the reading favourable to the worker is level 2. Art. 46 prints 40 months of training; the law caps it at three years (D.Lgs. 81/2015 art. 44 c. 2): 36. A step starts on the first day of the month after the months are completed (art. 49).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-30T12:10:08+01:00",
+          "effective_from": "2023-06-01",
+          "verification_status": "unverified",
+          "review_id": "2026-12-30-assiv-apprentice-levels"
+        },
+        "note": "Secondary summary (NOT signed): https://www.bilateralitaterziario.it/site/wp-content/uploads/2020/05/CCNL-Utilia2020-Vigilanza-Privata-Servizi-Fiduciari.pdf, sha256 38f6c4d49873763b337602ca7c1fe3db56c194e32d8f68b0a65a3f796262e53c, PDF p. 2: \"Durata 40 mesi 2° livello, 30 mesi 3° e 4° livello, 24 mesi 5° e 6° livello\"; \"guardia particolare giurata 6° livello per i primi 12 mesi, livello 5° per i successivi 12 mesi, livello 4° per i mesi successivi\". 2013 CCNL p. 46 refers arts. 35-51 to a missing annex. Level 1 not eligible."
       }
     }
   ],
@@ -5611,7 +5783,7 @@
     "effective_from": "2023-06-01",
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
-    "source_hash": "10c39c2106f5a78dee19fadc5811485321a045711a7508367a1e1a3244160ca5",
+    "source_hash": "626b524ab67d222baef08f1649eee1c1e7a48c7ab126152bbfa9abca21068319",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

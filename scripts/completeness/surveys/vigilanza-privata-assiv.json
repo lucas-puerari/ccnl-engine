@@ -48,6 +48,12 @@
       "sha256": "07e58eb1af9394264d6736ee1da2e2e50f8ce7425743a77eec6bb8b6e57f6c83",
       "version": "Signed one-off, 2 December 2024, CNEL deposit 219336, GPG section",
       "signed_on": "2024-12-02"
+    },
+    {
+      "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/3642",
+      "sha256": "405a20c57c4b8554aed7602e9cf2eb1a1239c3180faff0c20d004c6c492168fb",
+      "version": "CCNL 2004-2008, definitive text, verbale of 6 December 2006, CNEL deposit 3642, text without pages: arts. 35-54 only",
+      "signed_on": "2006-12-06"
     }
   ],
   "institutes": [
@@ -1337,6 +1343,26 @@
       "requirement_ids": [
         "post_comporto_six_months_unpaid"
       ]
+    },
+    {
+      "id": "apprentice_pay",
+      "variant": "level_steps",
+      "clause": "2004-2008 Arts. 46, 49",
+      "text": 8,
+      "quote": "Il passaggio della G.P.G. dal VI° al V° livello avverrà a decorrere dal primo giorno del mese successivo a quello in cui si compie il periodo di permanenza nel VI° livello.",
+      "requirement_ids": [
+        "apprentice_pay_level_steps"
+      ]
+    },
+    {
+      "id": "apprentice_pay",
+      "variant": "old_sickness",
+      "clause": "2004-2008 Art. 50",
+      "text": 8,
+      "quote": "per i primi tre giorni di malattia e/o infortunio, limitatamente a cinque eventi morbosi in ragione d'anno, ad un'indennità pari al 75% della retribuzione lorda",
+      "requirement_ids": [
+        "apprentice_pay_old_sickness"
+      ]
     }
   ],
   "exclusions": [
@@ -1413,6 +1439,6 @@
       "quote": "qui indicato ai soli fini di gestione della presente procedura"
     }
   ],
-  "perimeter_verified": false,
-  "perimeter_reason": "All 289 pages of the six texts the bundle cites read and decided by hand. Not certified: the 2013 text refers to apprenticeship and fixed-term annexes that are not in the texts read, so their economic perimeter is not checked; the fiduciary section is a separate bundle."
+  "perimeter_verified": true,
+  "perimeter_reason": "All 289 pages of the texts the bundle cites, read and decided by hand, plus arts. 35-54 of the 2004-2008 text, which the 2013 CCNL (PDF p. 46) keeps for apprenticeship and fixed-term work and sends to two annexes. The annexes were promised by 30 June 2013 and never found (CNEL archive, employers' and unions' copies, three published editions). Arts. 52-54 set only quotas and priorities, no pay. The apprentice steps are a declared reading. The fiduciary section is a separate bundle."
 }

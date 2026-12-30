@@ -10,7 +10,7 @@
 | **Lavoratori** | 55.327 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 117 su 117 |
+| **Clausole con risposta** | 119 su 119 |
 
 [← Scheda del contratto](../vigilanza-privata-assiv.md)
 
@@ -55,7 +55,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2023-05-30 |
-| **Ultimo controllo** | 2026-12-28 |
+| **Ultimo controllo** | 2026-12-30 |
 | **Ultimo aumento noto** | 2026-12-01 |
 
 ## Storia dei controlli
@@ -164,6 +164,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-28 | gpt-6-sol (ai) | confirmed |
 | 2026-12-28 | gpt-6-sol (ai) | confirmed |
 | 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-30 | claude-opus-5-6 (ai) | corrected |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The paga base tabellare conglobata of the GPG section (levels Q and 1-6), six tranches from 1/6/2023 to 1/12/2026, against the ipotesi di accordo of 16 February 2024 and the cost-of-labour tables of Ministry of Labour D.D. n. 50 of 8 August 2024.
@@ -707,6 +708,13 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 
     - A GPG already in service on the 8 April 2013 signing date must not automatically transition at 18 months. Prior terms are unavailable; reject junior levels until the caller verifies the actual grade. A pre-2013 worker stated at level 4 receives EUR 1,468.88 in April 2026.
 
+??? note "Controllo 2026-12-30: claude-opus-5-6"
+    **Ambito:** Apprentice pay and training: 2004-2008 arts. 46-51 (CNEL deposit 3642), 2013 p. 46, sector summary of the 2013-2015 contract p. 2
+
+    - The apprentices were paid 100% of the final level because the 2013 annex was not found. The 2004-2008 text sets steps by level, and a sector body's summary of the 2013-2015 contract, not signed, prints the same guard steps 6, 5, 4 and the same durations: a level 4 guard hired as an apprentice is paid 1,350.44 instead of 1,528.88 in the first year (December 2026 table).
+    - Level 3 is not named among the steps of art. 49 and 'III super' no longer exists: both are declared readings. Level 1 has no apprenticeship and is refused.
+    - The sickness of art. 50, 75% of three days and 60% in hospital, is not applied: the summary does not print it and art. 124 of 2013 is better for the worker.
+
 ## Minimi con descrizione
 
 Ultimo minimo noto di ogni livello, lordo e mensile.
@@ -845,7 +853,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     SENIORITY triennale (36 months), max 6 scatti; per-level amounts from Art. 111 base CCNL 2013 (Q=31.30, 1°=26.12, 2°=23.83, 3°=22.46, 4°=21.13, 5°=20.52, 6°=19.66), effective 01/02/2013 and assumed current: the 2023 accord (30/05/2023) covers salary tranches and una tantum only, the 2024 integrative accord salary tables only. The 2023 clause on 'permanenza nei Livelli VI e V ... da 24 a 18 mesi' concerns classificatory progression, not seniority.
     
-    APPRENTICESHIP professionalizzante, 100% of the destination level for the whole period, GPG levels 6 to 1 (Quadri are not a destination). Texts not found: the CCNL of 8 April 2013 (PDF p. 46, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf, sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79) leaves arts. 35-51 to an annex 'Riordino della disciplina del rapporto di apprendistato' that no copy read holds (CNEL HV17 archive, ASSIV, ANIVP, UNIV, UILTUCS, the agreements of 2023 and 2024). The 'CCNL 21/11/2024 Art. 86' quoted before is another CCNL. Without a signed clause that under-grades the apprentice or pays a percentage, the apprentice is paid the level of the job: 100% is also the ceiling D.Lgs. 81/2015 art. 42 c. 5 b allows. The track length is not modelled; the law caps it at three years (art. 44 c. 2, https://www.gazzettaufficiale.it/eli/gu/2015/06/24/144/so/34/sg/pdf, sha256 3a019a68a39ea23241f145e96ea144fecd2d1dd4aae290921c3d62100c8901db, PDF p. 30).
+    APPRENTICESHIP professionalizzante, DECLARED READING (not verified): 2004-2008 art. 49, lines 2379-2415, places destinations 4 and 3 two levels below for 12 months, one below for 12, then at destination; 5 one below for 12 then at destination; 6 at destination immediately; 2 at 3 for 17 months, then at 2. The old second 17-month stage was 'III super', abolished in the 2013 level table: paying level 2 thereafter is the worker-favourable reading. Art. 46, lines 2324-2333, gives durations 40 months (2), 30 (3/4), 24 (5/6). Art. 35 confines entry to II-IV; art. 46 adds V/VI: level 1 is not an apprenticeship destination. Art. 49, lines 2384-2391: 'a decorrere dal primo giorno del mese successivo a quello in cui si compie il periodo'; the engine counts competence months from Apprentice.months_as_of, not exact anniversaries for mid-month hires. The 2013 CCNL p. 46 sends arts. 35-51 to a missing annex; the sector body's 2013 summary (PDF p. 2, secondary source, NOT signed) repeats the guard's 6/5/4 steps and the durations. Sickness of apprentices remains the 100% of 2013 art. 124: the older art. 50 (75% for three days, 60% in hospital) is absent from the 2013 summary and worse for the worker. The 'CCNL 21/11/2024 Art. 86' is another contract. The training of level 2 is cut to 36 months by D.Lgs. 81/2015 art. 44 c. 2. If the signed annex is found, it replaces this reading.
     
     APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
     
