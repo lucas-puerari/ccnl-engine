@@ -49,12 +49,12 @@
   "outputs": [
     {
       "output": "employer_contributions",
-      "value": "535.14",
+      "value": "537.14",
       "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "pending",
-      "explanation": "At 60 workers, the engine uses 535.14 employer INPS, 3.34 less than the 20-worker ordinary scenario (538.48); this is an engine-only headcount case, not a comparison with row 1007."
+      "explanation": "At 60 workers, the engine uses 535.14 employer INPS before solidarity, 3.34 less than the 20-worker ordinary scenario (538.48); this is an engine-only headcount case, not a comparison with row 1007. Add 1.80 Sanimoda and 0.20 LTC INPS solidarity: 535.14 + 2.00 = 537.14."
     },
     {
       "output": "tfr",
@@ -67,12 +67,12 @@
     },
     {
       "output": "employer_cost",
-      "value": "2536.31",
+      "value": "2538.31",
       "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "pending",
-      "explanation": "1853.17 gross + 535.14 employer INPS + 128.00 TFR + 18.00 Sanimoda + 2.00 LTC = 2536.31."
+      "explanation": "1853.17 gross + 535.14 employer INPS + 128.00 TFR + 18.00 Sanimoda + 2.00 LTC + 1.80 Sanimoda solidarity + 0.20 LTC solidarity = 2538.31."
     }
   ],
   "review": {

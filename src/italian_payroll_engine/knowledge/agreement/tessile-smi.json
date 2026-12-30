@@ -565,6 +565,7 @@
             ]
           }
         },
+        "solidarity_rate": "0.1",
         "provenance": {
           "status": "verified",
           "location": {
@@ -579,7 +580,7 @@
             "section": "Art. 80 - Sanimoda, assistenza sanitaria e LTC",
             "quote": "Con decorrenza 1° gennaio 2026 il suddetto contributo è elevato a 18,00 euro mensili per\n\naddetto per 12 mensilità. Tale aumento dovrà servire per il miglioramento delle prestazioni a\nbeneficio dei lavoratori secondo intese tra le parti istitutive e il CAA del Fondo.\n\nSaranno iscritti al Fondo tutti i lavoratori in forza non in prova, con contratto di lavoro a tempo\ni indeterminato (apprendisti compresi) e a tempo determinato di durata non inferiore a 9 mesi."
           },
-          "transformation": "Employer pays EUR 12 from January 2018, EUR 15 from January 2020, and EUR 18 from January 2026, twelve months yearly. Mandatory for permanent workers including apprentices and fixed-term contracts of at least nine months, excluding probation. An employer that already provides qualifying equivalent cover must supply its arrangement; no worker share is stated.",
+          "transformation": "Employer pays EUR 12 from January 2018, EUR 15 from January 2020, and EUR 18 from January 2026, twelve months yearly. Mandatory for permanent workers including apprentices and fixed-term contracts of at least nine months, excluding probation. An employer that already provides qualifying equivalent cover must supply its arrangement; no worker share is stated. The employer also owes INPS solidarity at 10% of its share (D.L. 103/1991 art. 9-bis, converted by L. 166/1991). EUR 18.00 gives EUR 1.80 per month from January 2026.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -610,6 +611,7 @@
             ]
           }
         },
+        "solidarity_rate": "0.1",
         "provenance": {
           "status": "verified",
           "location": {
@@ -624,7 +626,7 @@
             "section": "Art. 80 - Sanimoda, assistenza sanitaria e LTC",
             "quote": "Tale assicurazione sarà è finanziata con un contributo a carico delle aziende pari a 2,00 euro mensili\nper addetto, per 12 mensilità, che sarà è corrisposto a Sanimoda unitamente e nei medesimi tempi e\nmodalità del contributo sanitario di cui all’art.80."
           },
-          "transformation": "2022 Protocol 12 p. 197 starts EUR 2 monthly for twelve months from 1 January 2023 for workers eligible under art. 80; renewal p. 25 confirms the existing cover. Employer pays it alongside the Sanimoda contribution, without a separate opt-in or worker contribution.",
+          "transformation": "2022 Protocol 12 p. 197 starts EUR 2 monthly for twelve months from 1 January 2023 for workers eligible under art. 80; renewal p. 25 confirms the existing cover. Employer pays it alongside the Sanimoda contribution, without a separate opt-in or worker contribution. DECLARED READING: this collectively agreed supplementary assistance insurance is paid by the employer through Sanimoda. Article 9-bis(1) includes insurance arrangements, so the employer owes 10% INPS solidarity under paragraph 2 (D.L. 103/1991 art. 9-bis, converted by L. 166/1991): EUR 2.00 gives EUR 0.20 per month. The pelli-cuoio-industria-assopellettieri agreement likewise groups its LTC premium with Sanimoda under art. 106.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -13904,7 +13906,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "c49ae3768ed82d8078f29a64138500d9720a172a9681b46a645031e1f43f8b83",
+    "source_hash": "2e3f75841f6f3d95b8676ecd9710ad2cd3cad28a136311734b177731f403669e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
