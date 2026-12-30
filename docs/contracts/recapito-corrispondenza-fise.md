@@ -8,7 +8,7 @@
 | **Codice CNEL** | K711 |
 | **Ultimo rinnovo** | 14 novembre 2023 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | da leggere |
+| **Clausole con risposta** | 0 su 1 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -49,7 +49,12 @@ Uno scatto ogni 24 mesi, al massimo 8.
 
 ## Cosa prevede il contratto
 
-Il testo non è ancora stato letto clausola per clausola.
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Fine del rapporto e TFR: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Art. 58 | non ancora calcolata |
 
 ## Per saperne di più
 

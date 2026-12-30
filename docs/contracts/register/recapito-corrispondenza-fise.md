@@ -10,7 +10,7 @@
 | **Lavoratori** | 3.105 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | da leggere |
+| **Clausole con risposta** | 0 su 1 |
 
 [← Scheda del contratto](../recapito-corrispondenza-fise.md)
 
@@ -186,7 +186,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 ## Prove { #prove }
 
 - [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/recapito-corrispondenza-fise.json): requisiti, regole, limiti e casi di prova.
-- Esame del testo: assente: testo esaminato, clausole ed esclusioni.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/recapito-corrispondenza-fise.json): testo esaminato, clausole ed esclusioni.
 
 ### Confronti { #confronti }
 

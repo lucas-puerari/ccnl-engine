@@ -141,13 +141,13 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [aziende-termali-federterme](../contracts/register/aziende-termali-federterme.md#prove) | ai_verified | 85/85 | 0 | 0 | 3 |
 | [agenti-immobiliari-fiaip](../contracts/register/agenti-immobiliari-fiaip.md#prove) | draft | 23/102 | 79 requisiti, 78 esame | 0 | 3 |
 | [servizi-postali-appalto-fise](../contracts/register/servizi-postali-appalto-fise.md#prove) | draft | 0/0 | 1 esame | 0 | 3 |
-| [recapito-corrispondenza-fise](../contracts/register/recapito-corrispondenza-fise.md#prove) | draft | 0/0 | 1 esame, 1 funzioni | 0 | 3 |
+| [recapito-corrispondenza-fise](../contracts/register/recapito-corrispondenza-fise.md#prove) | draft | 0/1 | 1 requisiti, 2 esame, 1 funzioni | 0 | 3 |
 | [noleggio-autobus-conducente-anav](../contracts/register/noleggio-autobus-conducente-anav.md#prove) | draft | 7/87 | 80 requisiti, 80 esame | 0 | 3 |
 | [consorzi-agrari-assocap](../contracts/register/consorzi-agrari-assocap.md#prove) | draft | 5/121 | 116 requisiti, 116 esame | 0 | 3 |
 | [organizzazioni-allevatori-aia](../contracts/register/organizzazioni-allevatori-aia.md#prove) | draft | 14/79 | 65 requisiti, 66 esame | 0 | 3 |
 | [attivita-minerarie-assorisorse](../contracts/register/attivita-minerarie-assorisorse.md#prove) | draft | 10/162 | 152 requisiti, 153 esame | 0 | 3 |
 | [fiori-recisi-ancef](../contracts/register/fiori-recisi-ancef.md#prove) | draft | 5/76 | 71 requisiti, 72 esame | 0 | 3 |
-| [sistemazioni-idraulico-forestali-impiegati](../contracts/register/sistemazioni-idraulico-forestali-impiegati.md#prove) | draft | 0/0 | 1 esame, 1 funzioni | 0 | 3 |
+| [sistemazioni-idraulico-forestali-impiegati](../contracts/register/sistemazioni-idraulico-forestali-impiegati.md#prove) | draft | 1/1 | 1 esame, 1 funzioni | 0 | 3 |
 | [sistemazioni-idraulico-forestali-operai](../contracts/register/sistemazioni-idraulico-forestali-operai.md#prove) | draft | 0/0 | 1 esame | 0 | 3 |
 | [federcasa](../contracts/register/federcasa.md#prove) | draft | 3/63 | 60 requisiti, 61 esame | 0 | 3 |
 | [vigilanza-privata-federdat-gpg](../contracts/register/vigilanza-privata-federdat-gpg.md#prove) | draft | 15/120 | 105 requisiti, 103 esame | 0 | 3 |
