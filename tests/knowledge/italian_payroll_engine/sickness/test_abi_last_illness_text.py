@@ -12,7 +12,7 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.events import AbsenceEvent
 from italian_payroll_engine.sickness.counting.rules import with_window_counting
 from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
-from italian_payroll_engine.sickness.cumulation.year.minimum import last_period
+from italian_payroll_engine.sickness.cumulation.year.minimum.rules import last_period
 from tests.knowledge.italian_payroll_engine.compensation.test_abi_tables_and_hours_text import (  # noqa: E501
     _run,
 )

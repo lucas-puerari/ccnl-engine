@@ -21,8 +21,8 @@ from italian_payroll_engine.inputs import WorkPattern
 from italian_payroll_engine.sickness.cumulation.doubling.rules import (
     doubled_window_days,
 )
-from italian_payroll_engine.sickness.cumulation.exclusions import excluded_days
-from italian_payroll_engine.sickness.cumulation.limits import counter
+from italian_payroll_engine.sickness.cumulation.exclusions.rules import excluded_days
+from italian_payroll_engine.sickness.cumulation.limits.rules import counter
 from italian_payroll_engine.sickness.cumulation.vertical.models import (
     VerticalLimits,
     VerticalWeek,
@@ -31,11 +31,11 @@ from italian_payroll_engine.sickness.cumulation.vertical.rules import (
     counts_agreed_days,
     with_vertical_limits,
 )
-from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
 from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
-    from italian_payroll_engine.sickness.integration.cumulation import (
+    from italian_payroll_engine.sickness.integration.cumulation.models import (
         SicknessCumulation,
     )
 

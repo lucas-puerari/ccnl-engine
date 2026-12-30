@@ -120,7 +120,7 @@ from italian_payroll_engine.seniority.inputs import (
     SenioritySource,
 )
 from italian_payroll_engine.severance.provision.models import TfrFundBalance
-from italian_payroll_engine.sickness.diagnosis import SeriousIllnessKind
+from italian_payroll_engine.sickness.diagnosis.types import SeriousIllnessKind
 from italian_payroll_engine.tax_credit.art15.inputs import Art15Expense, Art15Kind
 from italian_payroll_engine.tax_credit.foreign.inputs import (
     EarlierYearTax,

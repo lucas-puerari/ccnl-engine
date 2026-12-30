@@ -14,7 +14,7 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
-from italian_payroll_engine.sickness.history import unbroken_since
+from italian_payroll_engine.sickness.history.models import unbroken_since
 
 if TYPE_CHECKING:
     from italian_payroll_engine.sickness.models import SicknessEpisode

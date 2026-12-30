@@ -17,12 +17,14 @@ from italian_payroll_engine.sickness.cumulation.rules import (
     CumulativeTreatment,
     SicknessWorker,
 )
-from italian_payroll_engine.sickness.diagnosis import SeriousIllnessKind
+from italian_payroll_engine.sickness.diagnosis.types import SeriousIllnessKind
 from italian_payroll_engine.sickness.integration.band.models import (
     SicknessDayBand,
     SicknessSeniorityBand,
 )
-from italian_payroll_engine.sickness.integration.cumulation import SicknessCumulation
+from italian_payroll_engine.sickness.integration.cumulation.models import (
+    SicknessCumulation,
+)
 from italian_payroll_engine.sickness.integration.models import SicknessRules
 from italian_payroll_engine.sickness.models import SicknessEpisode
 

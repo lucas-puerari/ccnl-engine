@@ -16,7 +16,7 @@ from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.sickness.cumulation.extended import disability_unpaid
+from italian_payroll_engine.sickness.cumulation.extended.rules import disability_unpaid
 from italian_payroll_engine.sickness.cumulation.rules import (
     CumulativeTreatment,
     SicknessWorker,
@@ -30,7 +30,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
 
     from italian_payroll_engine.event.facade import WorkEvent
-    from italian_payroll_engine.sickness.integration.cumulation import (
+    from italian_payroll_engine.sickness.integration.cumulation.models import (
         SicknessCumulation,
     )
     from italian_payroll_engine.sickness.integration.models import SicknessRules

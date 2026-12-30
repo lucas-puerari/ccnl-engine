@@ -13,7 +13,7 @@ from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.leave.accrual.sickness import services
 from italian_payroll_engine.leave.accrual.sickness.services import LeaveCut, leave_cut
 from italian_payroll_engine.run.types import PeriodId
-from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.types import present
 

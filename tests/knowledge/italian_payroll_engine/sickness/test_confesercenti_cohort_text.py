@@ -37,7 +37,7 @@ from italian_payroll_engine.inputs import (
 )
 from italian_payroll_engine.period.input.services import period_request
 from italian_payroll_engine.sickness.day.models import SickPayRules
-from italian_payroll_engine.sickness.history import SicknessHistory
+from italian_payroll_engine.sickness.history.models import SicknessHistory
 from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 from tests.knowledge.italian_payroll_engine.support import EMPLOYER

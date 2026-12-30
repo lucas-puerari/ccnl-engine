@@ -21,8 +21,10 @@ import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
-from italian_payroll_engine.sickness.comporto.disability import DisabilityExtension
-from italian_payroll_engine.sickness.cumulation.pay_count import (
+from italian_payroll_engine.sickness.comporto.disability.models import (
+    DisabilityExtension,
+)
+from italian_payroll_engine.sickness.cumulation.pay_count.rules import (
     PayCountRules,
     doubled_short_days,
     excluded_pay_days,
@@ -35,7 +37,7 @@ from italian_payroll_engine.sickness.cumulation.rules import (
 from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
-    from italian_payroll_engine.sickness.integration.cumulation import (
+    from italian_payroll_engine.sickness.integration.cumulation.models import (
         SicknessCumulation,
     )
     from italian_payroll_engine.sickness.integration.models import SicknessRules

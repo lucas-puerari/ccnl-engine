@@ -31,7 +31,9 @@ from italian_payroll_engine.sickness.cumulation.year.contract_length.rules impor
     for_contract,
 )
 from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
-from italian_payroll_engine.sickness.day.episode_extension import full_from_first_day
+from italian_payroll_engine.sickness.day.episode_extension.rules import (
+    full_from_first_day,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Callable

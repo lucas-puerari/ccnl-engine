@@ -1,7 +1,7 @@
 """CCNL sick pay counted over the sickness of several episodes.
 
 A CCNL with a
-:class:`~italian_payroll_engine.sickness.integration.cumulation.SicknessCumulation`
+:class:`~italian_payroll_engine.sickness.integration.cumulation.models.SicknessCumulation`
 (Federmeccanica, Sez. IV Tit. VI Art. 2) counts, for each sick day:
 
 - the treatment chain: the sick days of the episode and of the earlier
@@ -29,16 +29,17 @@ from decimal import Decimal
 from functools import cached_property
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.sickness.cumulation import events, term
-from italian_payroll_engine.sickness.cumulation import extended as ext
-from italian_payroll_engine.sickness.cumulation import limits as lim
-from italian_payroll_engine.sickness.cumulation.exclusions import excluded_days
-from italian_payroll_engine.sickness.cumulation.restart import (
+from italian_payroll_engine.sickness.cumulation.events import rules as events
+from italian_payroll_engine.sickness.cumulation.exclusions.rules import excluded_days
+from italian_payroll_engine.sickness.cumulation.extended import rules as ext
+from italian_payroll_engine.sickness.cumulation.limits import rules as lim
+from italian_payroll_engine.sickness.cumulation.restart.rules import (
     chain_after_restart,
     restart_day,
 )
 from italian_payroll_engine.sickness.cumulation.shared.rules import absence_days
-from italian_payroll_engine.sickness.cumulation.worker import (
+from italian_payroll_engine.sickness.cumulation.term import rules as term
+from italian_payroll_engine.sickness.cumulation.worker.models import (
     ShortAbsence,
     SicknessWorker,
 )
@@ -48,7 +49,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.sickness.integration.band.models import (
         SicknessSeniorityBand,
     )
-    from italian_payroll_engine.sickness.integration.cumulation import (
+    from italian_payroll_engine.sickness.integration.cumulation.models import (
         SicknessCumulation,
     )
     from italian_payroll_engine.sickness.integration.models import SicknessRules

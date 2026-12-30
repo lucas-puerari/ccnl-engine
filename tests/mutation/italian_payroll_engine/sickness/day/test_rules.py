@@ -14,7 +14,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.absence.models import DailyDivisorMethod
-from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
 from italian_payroll_engine.sickness.day.models import SickPayRules
 from italian_payroll_engine.sickness.day.rules import (
     SickDayKind,
@@ -28,7 +28,7 @@ from italian_payroll_engine.sickness.indemnity.models import (
     SickPayCoverage,
 )
 from italian_payroll_engine.sickness.integration.models import SicknessRules
-from italian_payroll_engine.sickness.integration.tier import SicknessTier
+from italian_payroll_engine.sickness.integration.tier.models import SicknessTier
 from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
 from italian_payroll_engine.sickness.term.rules import DailyQuota
 

@@ -9,8 +9,10 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.sickness.base.normal.types import CountedIndemnity
-from italian_payroll_engine.sickness.comporto.disability import DisabilityExtension
-from italian_payroll_engine.sickness.comporto.minimum import LastPeriodMinimum
+from italian_payroll_engine.sickness.comporto.disability.models import (
+    DisabilityExtension,
+)
+from italian_payroll_engine.sickness.comporto.minimum.models import LastPeriodMinimum
 from italian_payroll_engine.sickness.comporto.models import (
     ComportoBand,
     ComportoWindow,
@@ -23,13 +25,17 @@ from italian_payroll_engine.sickness.integration.condition.models import Carenza
 from italian_payroll_engine.sickness.integration.contract.models import (
     ContractShareComporto,
 )
-from italian_payroll_engine.sickness.integration.cumulation import SicknessCumulation
+from italian_payroll_engine.sickness.integration.cumulation.models import (
+    SicknessCumulation,
+)
 from italian_payroll_engine.sickness.integration.entitlement.models import (
     SicknessEntitlement,
 )
-from italian_payroll_engine.sickness.integration.hourly import HourlyEmployerIntegration
-from italian_payroll_engine.sickness.integration.share import FixedTermDailyShare
-from italian_payroll_engine.sickness.integration.tier import SicknessTier
+from italian_payroll_engine.sickness.integration.hourly.rules import (
+    HourlyEmployerIntegration,
+)
+from italian_payroll_engine.sickness.integration.share.models import FixedTermDailyShare
+from italian_payroll_engine.sickness.integration.tier.models import SicknessTier
 from italian_payroll_engine.sickness.owed.models import OwedSickPay
 from italian_payroll_engine.sickness.short.models import ShortSicknessDeductions
 

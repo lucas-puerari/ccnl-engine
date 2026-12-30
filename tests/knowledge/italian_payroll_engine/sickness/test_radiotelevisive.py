@@ -24,7 +24,7 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.sickness.cumulation.rules import SicknessWorker
 from italian_payroll_engine.sickness.day.models import SickPayRules
 from italian_payroll_engine.sickness.day.rules import classify_days
-from italian_payroll_engine.sickness.history import SicknessHistory
+from italian_payroll_engine.sickness.history.models import SicknessHistory
 from italian_payroll_engine.sickness.indemnity.models import (
     InpsSickPayRates,
     SickPayBand,
