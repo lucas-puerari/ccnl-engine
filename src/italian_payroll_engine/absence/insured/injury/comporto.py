@@ -27,7 +27,7 @@ def _rates(
     start = year.episode.started_on
     first = max(1, (span[0] - start).days)
     last = max(first, (span[1] - start).days)
-    bands = []
+    bands: list[InjuryIntegrationBand] = []
     for index in range(first, last + 1):
         day = start + timedelta(days=index)
         treated = year.day(index + 1, day)

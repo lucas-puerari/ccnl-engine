@@ -43,7 +43,7 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from italian_payroll_engine.events import WorkInjuryEvent
+from italian_payroll_engine.events import SicknessEpisode, WorkInjuryEvent
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
@@ -53,6 +53,7 @@ from italian_payroll_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 _METAL = "metalmeccanico-artigianato"
 _TESSILE = "tessile-moda-artigianato-confartigianato"
@@ -329,3 +330,28 @@ def test_legno_and_lapidei() -> None:
     assert _injury(_LEGNO, "D", _IMPIEGATO) == operaio
     lapidei = _injury(_LEGNO, "5", _OPERAIO, subsector="lapidei")
     assert lapidei == ("198.31", "256.82", "46.93", "no", ())
+
+
+@pytest.mark.census("bancari-abi")
+def test_abi_injury_is_available_to_the_next_sickness_run() -> None:
+    """Art. 66(2): ten injury days and five sickness days share the history."""
+    employer = EmployerProfile(headcount=Headcount(20), sickness_window_counting=True)
+    january = commercio_run(
+        WorkInjuryEvent(date(2026, 1, 7), date(2026, 1, 16)),
+        month=1,
+        ccnl_id=_ABI,
+        level_code="3A1",
+        employer=employer,
+    )
+    february = commercio_run(
+        SicknessEpisode("feb", date(2026, 2, 9), date(2026, 2, 13)),
+        month=2,
+        ccnl_id=_ABI,
+        level_code="3A1",
+        employer=employer,
+        opening=january.closing_state,
+    )
+    history = february.closing_state.accrual.sickness_episodes
+    assert [episode.days for episode in history] == [10, 5]
+    (sick,) = [item for item in february.decisions if item.capability == "sickness"]
+    assert sick.amount == Decimal("499.21")

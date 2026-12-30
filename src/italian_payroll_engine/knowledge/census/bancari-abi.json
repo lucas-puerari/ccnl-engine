@@ -2260,7 +2260,8 @@
       "calculation": "risk_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_long_teller_shift_raises_monthly_cash_risk[over5-151.94]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_long_teller_shift_raises_monthly_cash_risk[over5-151.94]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_role_uses_certified_desk_hours[cash_a_busy-139.28]"
       ],
       "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; the distinct short-duty role applies the part-time floor. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties. Annex 5 p. 301 sets a proportional increase capped at 20%; certify daily desk hours using cash_duty_days with the standard role to apply (hours above five) / five, capped at 20%; the fixed over5 role still certifies the full ceiling."
     },
@@ -2317,7 +2318,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[1-1.69]",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[3-1.69]",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[4-2.25]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[7.5-4.22]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[7.5-5.77]",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[0-0.00]",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_each_desk_day_has_its_own_floor",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_no_desk_duty_pays_nothing"
@@ -2717,7 +2718,8 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_first_paragraph_keeps_the_number_at_new_rates",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_nearest_total_on_both_sides_of_midpoint[3-1-4714.10-4714.10-207.61]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_nearest_total_on_both_sides_of_midpoint[4-2-4763.64-4763.64-147.54]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_nearest_total_on_both_sides_of_midpoint[4-2-4763.64-4763.64-147.54]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_abi_increments_text.py::test_nomination_restarts_the_first_four_years[QD3-QD2]"
       ],
       "remediation": "Art. 107 c. 1: employer states the same number of scatti after promotion, priced at the new level. C. 2: employer states the number whose new-level total is nearest the old total, checking both sides and the cap of c. 4. C. 5: employer states any excess previous pay as an absorbable IndividualElement; the engine cannot know old pay. On QD2 to QD3 the ex intesa balance absorbs only the difference between their scatti, EUR 109.61 - EUR 49.54 = EUR 60.07, not the whole QD3 scatto. Art. 94(1), p. 227, gives a new 48-month first interval on passage to QD3 or QD4; SeniorityFact.promotion starts that interval for known hires after 1 July 1995, without changing service for other purposes. For earlier or unknown hires, or a separately preserved amount, the employer must certify the treatment."
     },
@@ -4612,7 +4614,8 @@
       "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_injury_full_pay_text.py::test_abi"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_full_pay_text.py::test_abi",
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_full_pay_text.py::test_abi_injury_is_available_to_the_next_sickness_run"
       ],
       "remediation": "Art. 66 cc. 1-2, 4-5 and 10, pp. 172-173: pay net of the INAIL indemnity after probation. The 48-month election shares the sickness table and episode history with injury. State serious_illness_kind for certified TBC care, AIDS, severe disability or oncology and import combined history when opening after earlier absences."
     }

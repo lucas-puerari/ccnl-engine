@@ -1324,6 +1324,25 @@ def _bank_dismissal(ground: DismissalGround | None) -> PeriodInput:
     return replace(run, employment=employment, facts=PeriodFacts(events=events))
 
 
+def _bank_resignation(retirement: bool | None) -> PeriodInput:
+    """Use a certified just-cause resignation to exercise art. 88(4-5).
+
+    Returns:
+        The ABI notice run with the given certification, or without it.
+    """
+    run = _bank_dismissal(None)
+    ended = date(2026, 3, 31)
+    period = EmploymentPeriod(
+        date(2025, 1, 1), ended, TerminationCause.RESIGNATION, True
+    )
+    event = NoticeIndemnityEvent(ended, retirement_conditions_met=retirement)
+    return replace(
+        run,
+        employment=replace(run.employment, employment_period=period),
+        facts=PeriodFacts(events=(event,)),
+    )
+
+
 def _ced_resignation(hours: Decimal | None) -> PeriodInput:
     """Return the March run of a CED level 3 resigning on 31 March.
 
@@ -1645,6 +1664,13 @@ def sickness_cases[C](
                 _notice(TerminationCause.RESIGNATION, False, True),
                 _notice(TerminationCause.RESIGNATION, False, None),
                 "withheld_from_worker",
+            ),
+        ),
+        "NoticeIndemnityEvent.retirement_conditions_met": (
+            case(
+                _bank_resignation(False),
+                _bank_resignation(None),
+                "retirement_conditions_met",
             ),
         ),
         "StandbyEvent.travel_hours": (

@@ -225,6 +225,7 @@ def test_a_role_beside_the_categories(
 
 def test_level_maximum_in_days() -> None:
     """Use exactly thirty days including hire, not one calendar month."""
+    assert _CLAUSE is not None
     clause = _CLAUSE.model_copy(
         update={"longest_months": 3, "longest_days_by_level": {"U": 30}}
     )
