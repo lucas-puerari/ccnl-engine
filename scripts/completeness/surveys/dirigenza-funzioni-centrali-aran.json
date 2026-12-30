@@ -962,7 +962,7 @@
       "clause": "Assenze per malattia c. 5",
       "text": 1,
       "page": 21,
-      "quote": "risolve il rapporto di lavoro, previa comunicazione\n   all’interessato, entro trenta giorni dal ricevimento del verbale di accertamento\n   medico, corrispondendo l’indennità di preavviso.",
+      "quote": "Nel caso di inidoneità permanente assoluta, l’amministrazione, con le procedure di cui al D.P.R. n. 171/2011, risolve il rapporto di lavoro, previa comunicazione all’interessato, entro trenta giorni dal ricevimento del verbale di accertamento medico, corrispondendo l’indennità di preavviso.",
       "requirement_ids": [
         "termination_notice_medical_unfitness"
       ]
