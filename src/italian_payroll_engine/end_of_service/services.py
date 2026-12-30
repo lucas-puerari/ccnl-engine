@@ -102,21 +102,36 @@ def _components(
     """Return the employee and employer components of the run.
 
     Returns:
-        Nothing without rates or a regime with contributions to the
-        Gestione, or on a tredicesima the fund leaves out of the base.
+        Common contributions where the fund includes the pay, plus the
+        employer-only contribution on additional useful pay under TFR at INPS.
     """
     rates = None if inp.rules.inps is None else inp.rules.inps.end_of_service
     regime = inp.public.end_of_service
-    pay = inp.tfr_pay
-    base = end_of_service_base(rates, regime, pay, extra=inp.additional_month)
-    if rates is None or base is None:
+    only = inp.public.tfr_only_pay
+    base = end_of_service_base(
+        rates, regime, inp.tfr_pay - only, extra=inp.additional_month
+    )
+    if rates is None:
         return (), ()
-    if regime is PublicEndOfService.TFS:
+    if regime is PublicEndOfService.TFS and base is not None:
         return (
             (_component("tfs_employee", base, rates.tfs_employee_rate),),
             (_component("tfs_employer", base, rates.tfs_employer_rate),),
         )
-    return (), (_component("tfr_employer", base, rates.tfr_employer_rate),)
+    if regime is not PublicEndOfService.TFR_INPS:
+        return (), ()
+    common = (
+        ()
+        if base is None
+        else (_component("tfr_employer", base, rates.tfr_employer_rate),)
+    )
+    rate = inp.rules.tfr.public_rate
+    extra = (
+        ()
+        if not only or rate is None
+        else (_component("tfr_only_employer", only, rate),)
+    )
+    return (), common + extra
 
 
 def end_of_service_base(
@@ -132,7 +147,7 @@ def end_of_service_base(
         rates: End-of-service rates of the CCNL's fund, ``None`` outside the
             public administrations.
         regime: End-of-service regime of the worker.
-        pay: TFR base of the run, the unreduced pay (DPCM art. 1 c. 3).
+        pay: Common base of the run, before the reduction (DPCM art. 1 c. 3).
         extra: Whether the run pays a tredicesima or a quattordicesima.
 
     Returns:
@@ -189,14 +204,18 @@ def end_of_service_employee_rate(inp: _AmountsInput) -> Decimal:
     Returns:
         The 2.50% of the worker times the share of the base, under the TFS
         (a contribution) or the TFR at INPS (a reduction of the gross); zero
-        otherwise.  It projects the taxable of the slots still to come.
+        otherwise. The share is weighted for TFR-only cash pay when
+        projecting the taxable of the slots still to come.
     """
     rates = None if inp.rules.inps is None else inp.rules.inps.end_of_service
     pay = inp.tfr_pay
     base = end_of_service_base(rates, inp.public.end_of_service, pay, extra=False)
     if rates is None or base is None:
         return _ZERO
-    return rates.tfs_employee_rate * rates.base_share
+    rate = rates.tfs_employee_rate * rates.base_share
+    only = inp.public.tfr_only_pay
+    gross = inp.monthly_gross
+    return rate * (gross - only) / gross if gross > 0 and only else rate
 
 
 def with_public_credit(

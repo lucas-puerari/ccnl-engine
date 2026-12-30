@@ -175,6 +175,8 @@ def _public_terms(ctx: RunContext) -> PublicTerms:
     fixed = ctx.contract.ccnl.meta.public_life_insurance
     return PublicTerms(
         end_of_service=ctx.request.public_end_of_service,
+        tfr_only_pay=ctx.tfr_only_pay,
+        regime_notice=ctx.public_regime_notice,
         life_insurance=fixed if stated is None else stated,
         enam_stipendio=enam_stipendio(ctx),
         special_fund=ctx.contract.ccnl.parameters.special_pension_fund,

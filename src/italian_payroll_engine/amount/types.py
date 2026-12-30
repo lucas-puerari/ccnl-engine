@@ -67,7 +67,10 @@ class PublicTerms:
 
     Attributes:
         end_of_service: End-of-service regime (TFS, TFR at INPS or at the
-            employer), ``None`` when not stated.
+            employer), ``None`` when not resolved.
+        tfr_only_pay: Pay counted for TFR but not for common contributions
+            or the former TFS gross reduction.
+        regime_notice: The assumption or administrator notice, if any.
         life_insurance: Whether the Assicurazione Sociale Vita is owed,
             ``None`` when neither the employer nor the CCNL states it.
         enam_stipendio: Stipendio of a teacher who owes the ENAM, ``None``
@@ -79,6 +82,8 @@ class PublicTerms:
     """
 
     end_of_service: PublicEndOfService | None = None
+    tfr_only_pay: Decimal = Decimal(0)
+    regime_notice: CalculationIssue | None = None
     life_insurance: bool | None = None
     enam_stipendio: Decimal | None = None
     special_fund: SpecialPensionFund | None = None

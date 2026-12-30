@@ -221,8 +221,10 @@ def tfr_accrual(inp: _AmountsInput, breakdown: ContributionBreakdown) -> TfrAccr
         raise InvalidInputError(msg, feature="pension_fund")
     tfr = inp.rules.tfr
     base = inp.tfr_pay
-    quota = money(base / tfr.accrual_divisor) + inp.extra_tfr_quota
     public = inp.public.end_of_service
+    rate = tfr.public_rate if public is PublicEndOfService.TFR_INPS else None
+    quota = money(base / tfr.accrual_divisor if rate is None else base * rate)
+    quota += inp.extra_tfr_quota
     accrual = TfrAccrual(
         quota=_ZERO if public is PublicEndOfService.TFS else quota,
         to_pension_fund=_tfr_paid_to_fund(inp),

@@ -252,10 +252,9 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         "inps_employee",
         "employment.public_end_of_service",
         _REPORTED,
-        "unknown end-of-service regime: a run on a CCNL of the public "
-        "administrations leaves out the contributions to INPS Gestione "
-        "Dipendenti Pubblici and has a missing_fact public_end_of_service "
-        "blocker",
+        "a covered public employment uses the contract type and hire date "
+        "with a notice when no regime was stated; a missing_fact blocker "
+        "remains when those facts or the TFR administrator are not known",
     ),
     "Employment.prior_extra_month_amount": requires_fact(
         "base_salary",
