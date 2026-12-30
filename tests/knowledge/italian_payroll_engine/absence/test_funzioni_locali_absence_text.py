@@ -22,7 +22,10 @@ import pytest
 
 from italian_payroll_engine.events import AbsenceEvent
 from italian_payroll_engine.inputs import WorkerCategory
-from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    commercio_run,
+    gross_before_public_tfr,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.results import PeriodResult
@@ -75,7 +78,7 @@ def test_an_unpaid_absence_takes_off_the_whole_pay(
     hours: str, days: int | None, off: str
 ) -> None:
     """2,051.69 / 26 is 78.91 a day, / 156 is 13.1519 an hour, up to the day."""
-    assert _run().period_gross == Decimal("2051.69")
+    assert gross_before_public_tfr(_run()) == Decimal("2051.69")
     assert _off(hours, days, None) == Decimal(off)
 
 

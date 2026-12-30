@@ -1,5 +1,7 @@
 """Sequence table A salary in university TFR and TFS at exit."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -37,6 +39,7 @@ def test_only_one_end_of_service_accrual(
     the distinct TFS regime no additional employer TFR payment is due.
     No Ateneo allowance or second termination cash accrual enters.
     """
+    hired = date(2000, 1, 1) if regime is PublicEndOfService.TFS else date(2026, 3, 1)
     result = regular_period(
         year=2026,
         month=3,
@@ -45,7 +48,7 @@ def test_only_one_end_of_service_accrual(
             level_code="TECNOLOGO",
             contract_type=Permanent(),
             employment_period=EmploymentPeriod(
-                date(2026, 3, 1), date(2026, 3, 31), TerminationCause.RESIGNATION
+                hired, date(2026, 3, 31), TerminationCause.RESIGNATION
             ),
             pension_fund=NoPensionFund(),
             public_end_of_service=regime,

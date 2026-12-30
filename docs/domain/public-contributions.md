@@ -27,6 +27,8 @@ La contribuzione di fine servizio usa l'80% della retribuzione: ENPAS per lo Sta
 | `tfr_inps` | L'amministrazione versa 9.60% o 6.10%. Il lordo diminuisce del 2.50% non più versato dal lavoratore: `public_tfr_reduction` è una voce negativa fuori dagli imponibili INPS e TFR (DPCM 20 dicembre 1999 art. 1 c. 3). Netto, imponibile e costo restano pari al TFS. L'INPS matura il TFR figurativamente, l'esecuzione non lo registra. |
 | `tfr_employer` | Enti pubblici non economici ed enti di ricerca maturano il TFR direttamente e non versano nulla alla Gestione. |
 
+Per un’assenza tutelata a retribuzione ridotta si conserva la retribuzione virtuale intera nella base comune, nel contributo dell’amministrazione e nella riduzione del lordo, che non può superare la paga disponibile. Il messaggio INPS 2968 del 27 luglio 2020, sul congedo parentale a retribuzione ridotta, specifica «l’imponibile determinato dalla retribuzione “virtuale” intera e il relativo contributo». Un’assenza non utile al TFR toglie invece la propria retribuzione dalla base. Gli elementi utili solo al TFR si escludono dalla base comune per la sola parte rimasta.
+
 Con tempo determinato o iscrizione a Perseo Sirio o Espero si applica il TFR: `tfs` produce `InvalidInputError`. Se lasci `None`, i contributi di fine servizio restano fuori e compare `public_end_of_service_unknown`.
 
 ## Altri contributi

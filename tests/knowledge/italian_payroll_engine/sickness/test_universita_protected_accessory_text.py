@@ -8,6 +8,8 @@ certified therapy retains full pay. Art. 39(2) limits recognized service
 cause to the fundamental pay of Art. 35(8)(a), not the Ateneo allowance.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -60,6 +62,8 @@ def test_assigned_ep_ordinary_illness_excludes_both_accessory_items() -> None:
     Assigned EP tabellare 2026 B2 PDF p. 22: EUR 30,030.69 / 12
     = EUR 2,502.56. A full month of ordinary illness does not retain
     Ateneo or the EUR 3,099 / 13 = EUR 238.38 position allowance.
+    The common pay stays virtual: 3,039.04 x .80 x .025 = 60.78.
+    2,502.56 - 60.78 gives 2,441.78 paid gross.
     """
     result = commercio_run(
         SicknessEpisode("ordinary", date(2026, 3, 1), date(2026, 3, 30)),
@@ -76,7 +80,7 @@ def test_assigned_ep_ordinary_illness_excludes_both_accessory_items() -> None:
         (i.amount for i in result.pay_items if i.kind == "absence_deduction"),
         Decimal(0),
     )
-    assert result.period_gross - deducted == Decimal("2502.56")
+    assert result.period_gross - deducted == Decimal("2441.78")
     assert sick == Decimal("2502.56")
 
 

@@ -119,6 +119,7 @@ def _resolve_inps(
         public_funds=raw.public_funds,
         end_of_service=raw.end_of_service,
         public_credit=raw.public_credit,
+        public_naspi=raw.public_naspi,
         public_life_insurance=raw.public_life_insurance,
         public_enam=raw.public_enam,
         ceiling_provenance=raw.ceiling_provenance,

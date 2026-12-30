@@ -1,5 +1,7 @@
 """Operative university salary and caller-stated awards from the signed texts."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -9,6 +11,7 @@ from italian_payroll_engine.events import BonusEvent
 from italian_payroll_engine.inputs import IndividualElement, WeeklyHours, WorkerCategory
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     commercio_run,
+    gross_before_public_tfr,
     march_run,
 )
 
@@ -91,4 +94,6 @@ def test_formally_quantified_higher_duties_difference() -> None:
         _CATEGORY,
         elements=(IndividualElement("formal_higher_duties", Decimal("91.68")),),
     )
-    assert assigned.period_gross - plain.period_gross == Decimal("91.68")
+    assert gross_before_public_tfr(assigned) - gross_before_public_tfr(
+        plain
+    ) == Decimal("91.68")

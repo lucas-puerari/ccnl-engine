@@ -22,6 +22,7 @@ from italian_payroll_engine.compensation.hourly.services import percentage_rules
 from italian_payroll_engine.contribution.additional_ivs.services import (
     additional_ivs_rules,
 )
+from italian_payroll_engine.employment.fact.inputs import PublicEndOfService
 from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm
 from italian_payroll_engine.event.facade import (
     HolidayWorkEvent,
@@ -182,7 +183,12 @@ def tax_rules(ctx: RunContext) -> dict[str, tuple[Rule, ...]]:
                 rules.work_deduction.minimum.provenance,
             ),
         ),
-        "tfr": tfr_rules(name, rules.tfr),
+        "tfr": (
+            ((f"{name}:tfr.public_rate", rules.tfr.public_rate_provenance),)
+            if ctx.request.public_end_of_service is PublicEndOfService.TFR_INPS
+            and rules.tfr.public_rate is not None
+            else tfr_rules(name, rules.tfr)
+        ),
         "tfr_revaluation": revaluation_rules(
             rules.tfr_revaluation, ctx.contract.tctx.competence.year
         ),

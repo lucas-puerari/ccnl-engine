@@ -8,7 +8,10 @@ from decimal import Decimal
 from italian_payroll_engine.absence.decision.rules import left_out_decision
 from italian_payroll_engine.absence.month.services import nothing_left
 from italian_payroll_engine.absence.named.rules import tfr_goes_on
-from italian_payroll_engine.absence.tfr.rules import tfr_beside_deduction
+from italian_payroll_engine.absence.tfr.rules import (
+    tfr_beside_deduction,
+    tfr_only_deducted,
+)
 from italian_payroll_engine.decision.models import CalculationDecision, CalculationIssue
 from italian_payroll_engine.event.facade import (
     AbsenceEvent,
@@ -166,7 +169,7 @@ def _handle_standard(
     decisions: list[CalculationDecision] = []
     issues: list[CalculationIssue] = []
     limitations: tuple[str, ...] = ()
-    apart = beside = _ZERO
+    apart = beside = only_lost = _ZERO
     share = TfrShare()
     if not isinstance(event, (SickLeaveEvent, BonusEvent)):
         resolved = resolve_worked_event(event, ctx.overtime_bands, ctx.hourly)
@@ -176,7 +179,10 @@ def _handle_standard(
         ctx = replace(ctx, work_time_regime=None) if resolved.ordinary_tax else ctx
         share = TfrShare() if ctx.hourly.tfs else resolved.tfr
         if isinstance(event, AbsenceEvent) and isinstance(resolved.event, AbsenceEvent):
-            beside = tfr_beside_deduction(event, resolved.event, ctx.hourly)
+            beside, only_lost = (
+                tfr_beside_deduction(event, resolved.event, ctx.hourly),
+                tfr_only_deducted(event, resolved.event, ctx.hourly),
+            )
         event = resolved.event
     gross = _standard_event_gross(event)
     item, kind = _standard_event_item(
@@ -224,6 +230,7 @@ def _handle_standard(
         intents=[*intents, *special.intents, *hours.intents],
         inps_delta=di + hours.inps_delta,
         tfr_delta=share.included + tfr,
+        tfr_only_lost=only_lost,
         work_tfr=share,
         irpef_delta=dirpef + hours.irpef_delta,
         separate_irpef_delta=dirpef if _premium(event) else _ZERO,

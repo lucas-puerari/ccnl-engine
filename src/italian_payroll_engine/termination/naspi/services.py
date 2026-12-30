@@ -210,12 +210,17 @@ def naspi_dismissal(ctx: RunContext) -> NaspiDismissal:
     """
     if not ctx.closes_employment:
         return NaspiDismissal()
-    if ctx.contract.year_rules.domestic_contributions is not None:
-        # INPS circ. 25/2013 p. 3: the contribution "non sia applicabile al
-        # rapporto di lavoro domestico, attese le peculiarità di quest'ultimo".
-        domestic: _Inputs = {"employment": "domestic"}
+    ruleset = ctx.contract.year_rules
+    inps = ruleset.inps
+    domestic = ruleset.domestic_contributions is not None
+    if domestic or (inps is not None and inps.public_naspi is not None):
+        # INPS circ. 25/2013 p. 3 excludes domestic work. Art. 2(31) L. 92/2012
+        # limits the ticket to permanent employment that qualifies for NASpI.
+        excluded: _Inputs = {
+            "employment": "domestic" if domestic else "public_administration"
+        }
         return NaspiDismissal(
-            decisions=(_decision(ctx, "not_due", _ZERO, domestic, open_case=False),)
+            decisions=(_decision(ctx, "not_due", _ZERO, excluded, open_case=False),)
         )
     found = _ending(ctx)
     if isinstance(found, NaspiDismissal):

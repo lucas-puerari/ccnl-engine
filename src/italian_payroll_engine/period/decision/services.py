@@ -23,6 +23,7 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
 )
 from italian_payroll_engine.decision.rules import _ccnl_rule
+from italian_payroll_engine.employment.fact.inputs import PublicEndOfService
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 if TYPE_CHECKING:
@@ -144,7 +145,12 @@ def _tfr(
         {
             "base": ctx.tfr_pay + totals.tfr_base,
             "in_kind": ctx.chain.in_kind_total,
-            "accrual_divisor": year_rules.tfr.accrual_divisor,
+            **(
+                {"accrual_rate": year_rules.tfr.public_rate}
+                if tfr.public is PublicEndOfService.TFR_INPS
+                and year_rules.tfr.public_rate is not None
+                else {"accrual_divisor": year_rules.tfr.accrual_divisor}
+            ),
             "quota": tfr.quota,
             "additional_ivs_base": tfr.ivs_base,
             "additional_ivs_rate": tfr.ivs_rate,

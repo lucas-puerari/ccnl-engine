@@ -1,5 +1,7 @@
 """Part-time technologist fixed pay and independently stated performance."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 from typing import NotRequired, TypedDict
@@ -13,7 +15,10 @@ from italian_payroll_engine.inputs import (
     WorkerCategory,
     WorkPattern,
 )
-from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    commercio_run,
+    gross_before_public_tfr,
+)
 
 pytestmark = pytest.mark.census("universita-tecnologi-aran")
 _ID = "universita-tecnologi-aran"
@@ -97,7 +102,9 @@ def test_vertical_maternity_keeps_monthly_part_time_base() -> None:
     maternity = commercio_run(
         MaternityLeaveEvent(date(2026, 3, 1), date(2026, 3, 31)), **opts
     )
-    assert regular.period_gross - regular.unpaid_absence_deduction == Decimal("1918.77")
-    assert maternity.period_gross - maternity.unpaid_absence_deduction == Decimal(
-        "1918.77"
-    )
+    assert gross_before_public_tfr(
+        regular
+    ) - regular.unpaid_absence_deduction == Decimal("1918.77")
+    assert gross_before_public_tfr(
+        maternity
+    ) - maternity.unpaid_absence_deduction == Decimal("1918.77")

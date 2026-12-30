@@ -1,5 +1,7 @@
 """University position pay and locally quantified awards in signed agreements."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -7,7 +9,10 @@ import pytest
 
 from italian_payroll_engine.events import BonusEvent
 from italian_payroll_engine.inputs import IndividualElement, WorkerCategory
-from tests.knowledge.italian_payroll_engine.employment.builders import march_run
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    gross_before_public_tfr,
+    march_run,
+)
 
 pytestmark = pytest.mark.census("universita-aran")
 _ID = "universita-aran"
@@ -45,7 +50,9 @@ def test_ep_minimum_requires_declared_assignment() -> None:
         for item in assigned.pay_items
         if item.kind == "fixed_allowance_earning" and "POSIZIONE_EP" in item.item_id
     ] == [Decimal("238.38")]
-    assert assigned.period_gross - plain.period_gross == Decimal("413.38")
+    assert gross_before_public_tfr(assigned) - gross_before_public_tfr(
+        plain
+    ) == Decimal("413.38")
 
 
 def test_local_awards_and_retained_hospital_differentials() -> None:
@@ -78,8 +85,12 @@ def test_local_awards_and_retained_hospital_differentials() -> None:
             IndividualElement("hospital_retained_ep_position", Decimal("80.00")),
         ),
     )
-    assert awarded.period_gross - plain.period_gross == Decimal("175.00")
-    assert transferred.period_gross - ep.period_gross == Decimal("80.00")
+    assert gross_before_public_tfr(awarded) - gross_before_public_tfr(plain) == Decimal(
+        "175.00"
+    )
+    assert gross_before_public_tfr(transferred) - gross_before_public_tfr(
+        ep
+    ) == Decimal("80.00")
 
 
 def test_interim_results_and_professional_fees() -> None:

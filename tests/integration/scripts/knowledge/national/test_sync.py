@@ -38,8 +38,8 @@ def test_a_change_to_the_source_reaches_every_sector(tmp_path: Path) -> None:
     assert main(["--check", "--year", "2027"], root=tmp_path) == 0
 
 
-def test_the_tfr_stays_per_sector_in_five_variants() -> None:
-    """Not a national block: five variants of the TFR, by sector."""
+def test_the_tfr_stays_per_sector_in_six_variants() -> None:
+    """Not a national block: the public sector now has its own TFR-only rate."""
     for year in ("2026", "2027"):
         groups: dict[str, list[str]] = {}
         for path in sorted((SECTOR_DIR / year).glob("*.json")):
@@ -59,5 +59,6 @@ def test_the_tfr_stays_per_sector_in_five_variants() -> None:
             ],
             ["edilizia"],
             ["industria"],
-            ["lavoro-domestico", "pubblica-amministrazione"],
+            ["lavoro-domestico"],
+            ["pubblica-amministrazione"],
         ]

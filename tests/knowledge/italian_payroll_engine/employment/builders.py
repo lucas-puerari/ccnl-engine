@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 from datetime import date
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine import (
@@ -30,12 +31,17 @@ from italian_payroll_engine.inputs import (
 )
 
 if TYPE_CHECKING:
-    from decimal import Decimal
-
     from italian_payroll_engine.event.types import WorkEvent
     from italian_payroll_engine.period.results import PeriodResult
 
-__all__ = ["amounts", "commercio_run", "dismissed", "march_run", "notice_paid"]
+__all__ = [
+    "amounts",
+    "commercio_run",
+    "dismissed",
+    "gross_before_public_tfr",
+    "march_run",
+    "notice_paid",
+]
 
 _HIRED = date(2018, 1, 1)
 _END = date(2026, 3, 31)
@@ -154,6 +160,23 @@ def commercio_run(
             if isinstance(opening, PeriodState)
             else PeriodState.zero(),
         )
+    )
+
+
+def gross_before_public_tfr(result: PeriodResult, *, paid: bool = False) -> Decimal:
+    """Compare a run with the agreement's unreduced pay figures.
+
+    Returns:
+        The period gross, or the paid gross if requested, before the reduction.
+    """
+    gross = result.paid_gross if paid else result.period_gross
+    return gross - sum(
+        (
+            item.amount
+            for item in result.pay_items
+            if item.kind == "public_tfr_reduction"
+        ),
+        Decimal(0),
     )
 
 

@@ -66,7 +66,8 @@
     },
     "workers_estimate": "133775",
     "public_pension_fund": "ctps",
-    "public_life_insurance": false
+    "public_life_insurance": false,
+    "public_law_employment": true
   },
   "parameters": {
     "hourly_divisor": {
@@ -7034,7 +7035,7 @@
     "effective_from": "2022-01-01",
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
-    "source_hash": "17a01933e207e3bbb4aeaf67b9bd21ee0341998e6bac8176ab818bdcabf1fb74",
+    "source_hash": "a73ec60393cc9be1b5ecd59b886a1e007d6a50a4bf2ef4f07a0513a7eae3667b",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

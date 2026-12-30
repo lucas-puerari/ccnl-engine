@@ -87,7 +87,14 @@ def _side(base: Decimal, rate: Decimal, ivs: Decimal) -> Decimal:
 
 def _base(result: PeriodResult, sector: str) -> Decimal:
     whole = _inps(sector)["inps"].get("base_whole_euro", True)
-    gross = result.period_gross
+    gross = result.period_gross - sum(
+        (
+            item.amount
+            for item in result.pay_items
+            if item.kind == "public_tfr_reduction"
+        ),
+        Decimal(0),
+    )
     return gross.quantize(Decimal(1), rounding=ROUND_HALF_UP) if whole else gross
 
 
@@ -131,7 +138,11 @@ def _expected(
         employee_side = employee_core + _cents(base * credit)
         whole = _cents(base * (Decimal(employee["rate"]) + rate))
         return employee_side, whole - employee_core
-    return employee_side, _side(base, rate, Decimal(employer["ivs_rate"]))
+    employer_side = _side(base, rate, Decimal(employer["ivs_rate"]))
+    if fixed_term and sector == "pubblica-amministrazione":
+        employer_side += _cents(base * Decimal("0.0161"))
+        employer_side += _cents(base * Decimal("0.80") * Decimal("0.096"))
+    return employee_side, employer_side
 
 
 def _solidarity(
@@ -219,7 +230,12 @@ _SAMPLES = (
 def test_permanent_and_fixed_term_contributions(
     sector: str, slug: str, level: str, category: str, fixed_term: bool
 ) -> None:
-    """The sector rates, plus the surcharge where the statute charges it."""
+    """The sector rates, plus the surcharge where the statute charges it.
+
+    Fixed-term public pay is 2,227.99. Employee: 196.06 IVS + 7.80 credit
+    = 203.86. Employer: 539.17 IVS + 35.87 ordinary NASpI (1.61%, no
+    surcharge) + 171.11 TFR (80% x 9.60%) = 746.15.
+    """
     contract = FixedTerm() if fixed_term else Permanent()
     result = _run(slug, level, WorkerCategory(category), contract)
     base = _base(result, sector)

@@ -129,6 +129,14 @@ class CCNLValidity(BaseModel):
     valid_until: dt.date | None = None
 
 
+class PublicEndOfServiceItems(BaseModel):
+    """Sourced classification of paid allowances for public end of service."""
+
+    codes: tuple[str, ...]
+    tfr_only: bool
+    provenance: RuleProvenance
+
+
 class CCNLMeta(BaseModel):
     """Identifying metadata for a CCNL.
 
@@ -214,6 +222,9 @@ class CCNLMeta(BaseModel):
     workers_estimate: str = ""
     public_pension_fund: PublicPensionFund | None = None
     public_life_insurance: bool | None = None
+    public_law_employment: bool = False
+    public_tfr_administrator_varies: bool = False
+    public_end_of_service_items: tuple[PublicEndOfServiceItems, ...] = ()
     inps_sectors: frozenset[TaxSector] | None = Field(None, min_length=2)
     inps_sector_default: bool = False
     insured_groups: InsuredGroupLevels | None = None

@@ -59,7 +59,7 @@ def _notice(code: str, message: str, work: CCNLWorkRules) -> CalculationIssue:
     )
 
 
-def _days_share(
+def suspension_share(
     event: AbsenceEvent, employed: tuple[date, date] | None
 ) -> tuple[Decimal, int]:
     """Use a whole quota for a whole employed month, otherwise the day quota.
@@ -141,7 +141,7 @@ def price(
     ria = event.ria_monthly or Decimal(0)
     due = money(chain.base * rule.table_share) + seniority + ria
     difference = max(Decimal(0), monthly - due)
-    portion, count = _days_share(event, terms.employed)
+    portion, count = suspension_share(event, terms.employed)
     amount = min(normal, money(difference * portion))
     settled = replace(event, hourly_rate=amount / event.hours, no_pay_due=False)
     decision = CalculationDecision(

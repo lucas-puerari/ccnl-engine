@@ -4,20 +4,28 @@ Art. 2 of the 2026 sequence (PDF p. 4) gives university legal treatment,
 not university accessory pay. Its March 2026 band 0-5 salary is EUR 2,878.15.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
-from italian_payroll_engine.event.types import WorkEvent
 from italian_payroll_engine.events import WorkInjuryEvent
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     IndividualElement,
     WorkerCategory,
 )
-from italian_payroll_engine.period.results import PeriodResult
-from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    commercio_run,
+    gross_before_public_tfr,
+)
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("universita-tecnologi-aran")
 
@@ -44,8 +52,8 @@ def test_individual_protection() -> None:
     amount paid is EUR 2,878.15 + EUR 100 = EUR 2,978.15; the source
     gives no lower-duty salary of a technologist to calculate that 100.
     """
-    assert _run().period_gross == Decimal("2878.15")
-    assert _run(element=Decimal(100)).period_gross == Decimal("2978.15")
+    assert gross_before_public_tfr(_run()) == Decimal("2878.15")
+    assert gross_before_public_tfr(_run(element=Decimal(100))) == Decimal("2978.15")
 
 
 def test_workplace_injury() -> None:
@@ -56,7 +64,7 @@ def test_workplace_injury() -> None:
     """
     ordinary = _run()
     injured = _run(WorkInjuryEvent(date(2026, 3, 2), date(2026, 3, 20)))
-    assert ordinary.period_gross == Decimal("2878.15")
-    assert (
-        injured.period_gross - injured.unpaid_absence_deduction == ordinary.period_gross
-    )
+    assert gross_before_public_tfr(ordinary) == Decimal("2878.15")
+    assert gross_before_public_tfr(
+        injured
+    ) - injured.unpaid_absence_deduction == gross_before_public_tfr(ordinary)

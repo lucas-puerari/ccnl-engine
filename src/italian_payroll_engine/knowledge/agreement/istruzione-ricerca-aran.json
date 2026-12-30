@@ -70,7 +70,77 @@
     },
     "workers_estimate": "1254737",
     "public_pension_fund": "ctps",
-    "public_life_insurance": false
+    "public_life_insurance": false,
+    "public_end_of_service_items": [
+      {
+        "codes": [
+          "CIA"
+        ],
+        "tfr_only": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-scuola-2006-2009",
+              "title": "CCNL Scuola 2006-2009",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
+              "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
+            },
+            "section": "Art. 82(3)",
+            "page": "73",
+            "quote": "è incluso nella base di calcolo utile ai fini del trattamento di fine rapporto (TFR), in aggiunta alle voci retributive già previste dal comma 1 dell’art. 4 del CCNQ del 29 luglio 1999."
+          },
+          "transformation": "Additional TFR pay under CCNQ art. 4(2), not former TFS pay."
+        }
+      },
+      {
+        "codes": [
+          "RPD_0",
+          "RPD_15",
+          "RPD_28"
+        ],
+        "tfr_only": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-scuola-2006-2009",
+              "title": "CCNL Scuola 2006-2009",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
+              "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
+            },
+            "section": "Art. 83(2)",
+            "page": "75",
+            "quote": "è inclusa nella base di calcolo utile ai fini del trattamento di fine rapporto (TFR), in aggiunta alle voci retributive già previste dal comma 1 dell’art. 4 del CCNQ del 29 luglio 1999."
+          },
+          "transformation": "Additional TFR pay under CCNQ art. 4(2), not former TFS pay."
+        }
+      },
+      {
+        "codes": [
+          "DSGA_FIXED"
+        ],
+        "tfr_only": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-istruzione-ricerca-2019-2021",
+              "title": "CCNL Istruzione e Ricerca 2019-2021",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            },
+            "section": "Art. 56(2)",
+            "page": "75",
+            "quote": "continua ad essere inclusa nel calcolo della quota utile ai fini del trattamento di fine rapporto (TFR), in aggiunta alle voci retributive già previste dal comma 1 dell’art. 4 del CCNQ del 29 luglio 1999."
+          },
+          "transformation": "Additional TFR pay under CCNQ art. 4(2), not former TFS pay."
+        }
+      }
+    ]
   },
   "parameters": {
     "hourly_divisor": {
@@ -13604,7 +13674,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "2cab329b8df8b20ac741fe3ebb3984022cc29641403947c473301563227ceb48",
+    "source_hash": "0e190ab5021d589d53b9250abc68567a6bd7cf1a7e0acafdbba19bbd6b99e99d",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
