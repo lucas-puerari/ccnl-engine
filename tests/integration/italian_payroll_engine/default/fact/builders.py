@@ -66,6 +66,7 @@ from italian_payroll_engine.inputs import (
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.period.facts.holiday import PaidHolidayDays
 from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.working_time.event_kinds import OvertimeKind
 from tests.integration.italian_payroll_engine.withholding.builders import paid_before
 from tests.knowledge.italian_payroll_engine.period.builders import CONCIA_D2
 from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
@@ -1265,6 +1266,25 @@ def _presence_average(average: Decimal | None) -> PeriodInput:
     return replace(run, employment=guard, facts=facts)
 
 
+def _supplementary_average(average: Decimal | None) -> PeriodInput:
+    """Return an ASSIV run with elected plain supplementary hours.
+
+    Returns:
+        The run with a stated deferred average, or without it.
+    """
+    run = _presence_average(None)
+    hour = OvertimeEvent(
+        date(2026, 12, 8),
+        Decimal(1),
+        kind=OvertimeKind.SUPPLEMENTARY,
+        multiplier=Decimal("1.00"),
+    )
+    return replace(
+        run,
+        facts=PeriodFacts(events=(hour,), supplementary_average=average),
+    )
+
+
 def _polling_duty(rest: bool | None) -> PeriodInput:
     """Return the March run of a Commercio level 4 at a polling station.
 
@@ -1686,6 +1706,9 @@ def sickness_cases[C](
                 _shift_average(None),
                 "shift_premium_average",
             ),
+        ),
+        "PeriodFacts.supplementary_average": (
+            case(_supplementary_average(Decimal("8.49")), _supplementary_average(None)),
         ),
         "PeriodFacts.thirteenth_presence_average": (
             case(

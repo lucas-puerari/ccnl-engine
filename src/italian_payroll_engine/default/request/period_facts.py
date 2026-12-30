@@ -172,6 +172,15 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "shift_premium_average blocker for a worker whose shifts are known not to "
         "be occasional; zero is none; a CCNL without the clause rejects an average",
     ),
+    "PeriodFacts.supplementary_average": requires_fact(
+        "base_salary",
+        "facts.supplementary_average",
+        _PERIOD_REPORTED,
+        "unknown monthly plain pay of supplementary hours settled later under "
+        "ASSIV art. 61: None adds nothing; zero states none; with the clause "
+        "the stated average enters both extra months and paid or residual ferie; "
+        "without the clause a stated average is rejected",
+    ),
     "PeriodFacts.thirteenth_presence_average": requires_fact(
         "base_salary",
         "facts.thirteenth_presence_average",

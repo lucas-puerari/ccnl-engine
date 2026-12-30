@@ -41,7 +41,9 @@ from italian_payroll_engine.variable_pay.shift_average.rules import (
     with_days_off,
 )
 from italian_payroll_engine.variable_pay.shift_premium.rules import (
+    extra_month_supplementary_average,
     monthly_shift_average,
+    monthly_supplementary_average,
     shift_average_outside_tfr,
     thirteenth_presence_average,
     thirteenth_shift_average,
@@ -95,6 +97,12 @@ def run_month_pay(
     paid = with_shift_average(paid, average, ccnl)
     paid = with_commission(
         paid,
+        extra_month_supplementary_average(ccnl, request, kind.value),
+        code="supplementary_average",
+        description="deferred supplementary work in extra months",
+    )
+    paid = with_commission(
+        paid,
         thirteenth_presence_average(ccnl, request, kind.value),
         code="thirteenth_presence_average",
         description="annual average of GPG night and risk allowances",
@@ -136,13 +144,28 @@ def absence_pay(
         if isinstance(event, LeaveTakenEvent)
         and event.bucket in {LeaveBucket.FERIE, LeaveBucket.ROL}
     )
+    rest_events = tuple(rest)
     rules = ccnl.work_rules
     if rules is not None and rules.shift_premiums_on_leave is not None:
         average = monthly_shift_average(ccnl, request)
         if average:
             paid = with_shift_average(
-                paid, day_off_pay(ccnl, request, competence, average, rest), ccnl
+                paid, day_off_pay(ccnl, request, competence, average, rest_events), ccnl
             )
+    average = monthly_supplementary_average(ccnl, request)
+    if average:
+        paid = with_commission(
+            paid,
+            day_off_pay(
+                ccnl,
+                request,
+                competence,
+                average,
+                (event for event in rest_events if event.bucket is LeaveBucket.FERIE),
+            ),
+            code="supplementary_average",
+            description="deferred supplementary work on ferie",
+        )
     return with_commission(paid, leave_commission(ccnl, request, competence))
 
 
@@ -185,7 +208,14 @@ def ferie_day_extra(ctx: RunContext) -> Decimal:
         ccnl.parameters.daily_presence_allowances, competence, request.held_roles
     )
     average = run_shift_average(ctx) + role_leave_average(ccnl, request)
-    return daily + day_off_pay(ccnl, request, competence, average, (), Decimal(1))
+    return daily + day_off_pay(
+        ccnl,
+        request,
+        competence,
+        average + monthly_supplementary_average(ccnl, request),
+        (),
+        Decimal(1),
+    )
 
 
 def notice_shift_pay(

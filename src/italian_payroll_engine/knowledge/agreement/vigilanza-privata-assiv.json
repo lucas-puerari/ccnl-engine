@@ -355,6 +355,10 @@
       {
         "kind": "info",
         "text": "UNPAID EXTENSIONS: 2023 renewal PDF p. 23, Art. ... - Norma generale, https://www.cnel.it/Archivio-Contratti sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e: \"In casi speciali e giustificati il datore di lavoro potrà concedere, in qualunque epoca dell’anno, congedi non retribuiti.\" DECLARED READING: absence loses cash but, in the absence of an exclusion of seniority or accrual, retains two additional-month twelfths of EUR 244.81 for level 4 April 2026. 2023 renewal PDF p. 24, Art. ... - Congedi per formazione: \"Tale periodo non è computabile nell’anzianità di servizio e non è cumulabile con le ferie, con la malattia e con altri congedi.\" 2013 art. 125 PDF p. 84, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"e comunque di durata non superiore a complessivi sei mesi continuativi, durante il quale non decorrerà retribuzione, né si avrà decorrenza di anzianità per nessuno istituto.\" Transformation: training and post-comporto leave lose cash and all accrual. The caller verifies five years service and eleven-month training cap or clinical documents and six-month extension; an entire April 2026 month loses EUR 1,468.88 wage and EUR 244.81 of two additional-month twelfths. Employment event no_pay_due and suspends_accrual encode both exclusions; a special leave sets no_pay_due only."
+      },
+      {
+        "kind": "info",
+        "text": "ASSIV art. 61 PDF p. 50: the employer may choose deferred settlement of supplementary work instead of the immediate 38%. Caller supplies PeriodFacts.supplementary_average from payslips for each institute window; None adds nothing. Plain hours with multiplier 1.00 and the paid extra-month and ferie supplements enter TFR when paid. DECLARED READING: the article speaks of \"ratei\", what accrues month by month, so other contractual institutes, including sickness, injury, maternity, notice and Sunday holidays, are not included by this path; at level 4 with ten supplementary hours/month, a whole month of sickness or maternity could be EUR 84.91 more and a 15-day notice EUR 42.45 more if the broader reading is chosen."
       }
     ]
   },
@@ -5607,7 +5611,7 @@
     "effective_from": "2023-06-01",
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
-    "source_hash": "86c95ca10af1066b59ae26835d672cbbebc0289948af8fbefa8e3de835b7400b",
+    "source_hash": "10c39c2106f5a78dee19fadc5811485321a045711a7508367a1e1a3244160ca5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7447,6 +7451,28 @@
         }
       },
       "annual_floor_role": "produttore_esattore"
+    },
+    "deferred_supplementary_work": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+          "title": "CCNL Vigilanza privata 8 aprile 2013",
+          "kind": "altro",
+          "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+          "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+        },
+        "page": "50",
+        "section": "Art. 61 - Lavoro supplementare",
+        "quote": "Le prestazioni di lavoro supplementare dovranno essere considerate ai fini del computo dei ratei dei vari istituti normativi contrattuali. Il relativo conguaglio potrà avvenire, tenuto conto delle esigenze aziendali o sotto forma di integrazione diretta a percentuale (38%) della retribuzione del lavoro supplementare oppure, in occasione della liquidazione dei suddetti istituti contrattuali, secondo quanto previsto dal CCNL."
+      },
+      "transformation": "Employer elects deferred settlement instead of immediate 38%. PeriodFacts.supplementary_average states the monthly average plain supplementary pay over the twelve months of each institute: whole in thirteenth and fourteenth, each twelfth at termination, and 1/26 per paid or residual ferie day. Plain hours elected with multiplier 1.00 enter the TFR base in the work month; the extra-month and ferie pay enters when paid. DECLARED READING: ten hours a month at level 4 (EUR 1468.88 / 173) give EUR 84.91 monthly average, EUR 84.91 each full extra month and EUR 3.27 per ferie day. Alternative part-time double proration at half time gives EUR 42.45 per extra month and EUR 1.63 per day, EUR 42.46 and EUR 1.64 less respectively.",
+      "extraction": {
+        "method": "ai",
+        "model": "gpt-6-sol",
+        "extraction_timestamp": "2026-12-30T00:48:23+01:00",
+        "verification_status": "unverified"
+      }
     }
   }
 }

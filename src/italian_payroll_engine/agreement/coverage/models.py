@@ -292,6 +292,7 @@ class CCNLWorkRules(BaseModel):
     crew_cover: CrewCover | None = None
     regular_shift_premiums: RuleProvenance | None = None
     thirteenth_presence_allowances: RuleProvenance | None = None
+    deferred_supplementary_work: RuleProvenance | None = None
     shift_premiums_on_leave: RuleProvenance | None = None
     higher_duties: HigherDutiesPay | None = None
     replacement_retention: ReplacementRetention | None = None

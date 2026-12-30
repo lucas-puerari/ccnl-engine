@@ -53,6 +53,7 @@ def _ctx(
         level_code="9",
         agreed_diaria_average=None,
         shift_premium_average=None,
+        supplementary_average=None,
         employment_period=period,
         employer=SimpleNamespace(subsector=None),
     )
