@@ -115,8 +115,16 @@ def with_individual_elements(
         and not any(a.absorbed_by_individual_excess for a in worker.fixed_allowances)
     ):
         return ccnl
-    if _outside_tfr(ccnl):
-        elements = tuple(replace(e, tfr_relevant=False) for e in elements)
+    classified = {
+        code for group in ccnl.meta.public_end_of_service_items for code in group.codes
+    }
+    outside = _outside_tfr(ccnl)
+    elements = tuple(
+        replace(
+            e, tfr_relevant=e.code in classified or (e.tfr_relevant and not outside)
+        )
+        for e in elements
+    )
     kept = ccnl.parameters.minimum_not_absorbed_from
     amounts = {
         e.code: monthly_on(

@@ -864,7 +864,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/enti-ricerca-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "e5a530327c870d4fbde61fd47acc0acdb55b8cefe6e85e81c0a56b953ae0ec61",
+      "source_hash": "ed2c5fbe4749f91afd56438d676a1ef2bc21a6d49d520a161a88bdcd3e94e37b",
       "source_type": "official_primary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/enti-ricerca-aran.json.gz"

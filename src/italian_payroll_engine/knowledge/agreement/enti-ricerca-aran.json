@@ -65,7 +65,31 @@
     "workers_estimate": "1254737",
     "public_pension_fund": "ctps",
     "public_life_insurance": false,
-    "public_tfr_administrator_varies": true
+    "public_tfr_administrator_varies": true,
+    "public_end_of_service_items": [
+      {
+        "codes": [
+          "ind_ente"
+        ],
+        "tfr_only": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aran-ricerca-raccolta-2017",
+              "title": "Raccolta sistematica delle disposizioni contrattuali delle Istituzioni di ricerca e sperimentazione, gennaio 2017",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/09/Ricerca_Raccolta-sistematica_Gennaio-2017_s1.pdf",
+              "sha256": "371e335f0501d71fa7854ff3f404cc375ecf4e44ca322f8c004be68217d6a60a"
+            },
+            "section": "CCNL 21/02/2002 art. 71(3)",
+            "page": "101",
+            "quote": "L’indennità di Ente, atteso il suo carattere di stabilità, è considerata utile ai fini dell’indennità premio di fine servizio e del trattamento di fine rapporto."
+          },
+          "transformation": "Common end-of-service pay, not TFR-only. The original signed agreement gives the same wording at p. 63. The employer supplies the local amount as IndividualElement with code ind_ente."
+        }
+      }
+    ]
   },
   "parameters": {
     "foreign_iis_deduction": {
@@ -4434,7 +4458,7 @@
       },
       {
         "kind": "info",
-        "text": "ALLOWANCES: the indennità di valorizzazione professionale of levels I-III is a fixed allowance for 13 mensilità (IND_VALORIZZAZIONE). The monthly quota of the indennità di Ente of levels IV-VIII is set by the integrative bargaining of each body (CCNL 7/4/2006 art. 14 c. 2: 'La quota mensile dell'indennità di ente, stabilita in sede di contrattazione integrativa [...] è definita in ciascun Ente'; sha256 86188afeb4c34f78a88cc719a7ef23d89e4f8b421e4ff92c33e92e5ac15b2023, p. 15): a fact of the employer, which the caller states; the national tables only raise its annual amount."
+        "text": "ALLOWANCES: the indennità di valorizzazione professionale of levels I-III is a fixed allowance for 13 mensilità (IND_VALORIZZAZIONE). The monthly quota of the indennità di Ente of levels IV-VIII is set by the integrative bargaining of each body (CCNL 7/4/2006 art. 14 c. 2: 'La quota mensile dell'indennità di ente, stabilita in sede di contrattazione integrativa [...] è definita in ciascun Ente'; sha256 86188afeb4c34f78a88cc719a7ef23d89e4f8b421e4ff92c33e92e5ac15b2023, p. 15): a fact of the employer, which the caller states as IndividualElement with code ind_ente; the national tables only raise its annual amount."
       },
       {
         "kind": "info",
@@ -4477,7 +4501,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "e5a530327c870d4fbde61fd47acc0acdb55b8cefe6e85e81c0a56b953ae0ec61",
+    "source_hash": "ed2c5fbe4749f91afd56438d676a1ef2bc21a6d49d520a161a88bdcd3e94e37b",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
