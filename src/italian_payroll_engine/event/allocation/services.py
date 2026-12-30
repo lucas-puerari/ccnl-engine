@@ -56,6 +56,7 @@ from italian_payroll_engine.sickness.month.validators import (
     check_absences_off_sick_days,
     month_issues,
 )
+from italian_payroll_engine.sickness.pay.insurer.rules import CalendarAdvance
 from italian_payroll_engine.sickness.term.rules import SicknessTerms
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from italian_payroll_engine.working_time.overtime.policies import CCNLOvertimeBands
@@ -175,7 +176,7 @@ def _run_handlers(
     mixed = any(isinstance(e, (*PAID_SUSPENSIONS, SicknessEpisode)) for e in events)
     room = changed_room(events, base_ctx) if mixed else None
     deductions = {} if mixed else changed_absences(events, base_ctx, None)
-    for i, event, part in by_stretch(order, base_ctx, room):
+    for i, event, part in by_stretch(order, base_ctx):
         absence = isinstance(event, AbsenceEvent)
         if absence and room is not None:
             deductions = changed_absences(events, base_ctx, room)
@@ -195,7 +196,7 @@ def _run_handlers(
             hours = isinstance(event, HOURLY_SUSPENSIONS)
             room = room.after(effect.deducted, hours=hours)
         acc.add(event, effect)
-    acc.issues = stretch_issues(base_ctx, events, room, acc.issues)
+    acc.issues = stretch_issues(base_ctx, acc.issues)
     quota = None if terms.quota is None else terms.quota.method
     acc.issues.extend(
         month_issues(
@@ -296,6 +297,7 @@ def _process_events(
         cassa_edile_share=cassa_edile_share,
         substitute_room=substitute_room,
         stretched=stretched,
+        calendar_advance=None if stretched is None else CalendarAdvance(),
         backpay=backpay,
     )
     _run_handlers(events, base_ctx, (tag, date_ctx), acc)

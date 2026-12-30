@@ -156,9 +156,17 @@ class MonthPay:
             The units and pay :meth:`deducted`, the pay within :attr:`room`.
         """
         units, pay = self.deducted(first, last)
+        return units, self.bounded(pay)
+
+    def bounded(self, quota: Decimal) -> Decimal:
+        """Return the dated deduction within the room, or take it all on closing.
+
+        Returns:
+            The deduction, not the basis for the insurer allowance.
+        """
         if self.room is None:
-            return units, pay
-        return units, self.room if self.takes_rest else min(pay, self.room)
+            return quota
+        return self.room if self.takes_rest else min(quota, self.room)
 
     def owed(
         self, first: date, last: date, off: frozenset[date] = frozenset()
@@ -251,10 +259,11 @@ def maternity_pay(
     Returns:
         The amounts, each rounded to the cent.
     """
-    units, deduction = pay.deducted(first, last)
+    units, quota = pay.deducted(first, last)
+    deduction = pay.bounded(quota)
     days = _days(first, last)
     monthly = pay.monthly
-    owed = pay.owed(first, last)
+    owed = pay.owed(first, last) + deduction - quota
     owed += variable_target(variable_pay, rules, units, pay.quota.divisor)
     divisor = Decimal(rates.daily_divisor)
     if rmgg is None:

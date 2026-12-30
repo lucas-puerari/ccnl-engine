@@ -3,9 +3,8 @@
 The month pays the mean of its stretches, but a day of sickness or suspension
 takes off and is paid what that day is worth; an hour of overtime, night work
 or absence, a day of electoral duty and a trip take the pay of their day.
-A single non-sickness suspension covering the entire month still uses the
-mean for the whole-month deduction. The bound of the month on its absences
-counts each day at the quota of its stretch.
+Only the final part of the closing suspension reconciles the deduction to
+monthly pay when no payable day was worked.
 """
 
 from __future__ import annotations
@@ -19,10 +18,10 @@ from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
 from italian_payroll_engine.absence.month.room.models import StretchQuota
 from italian_payroll_engine.absence.month.room.quota.rules import day_quota
 from italian_payroll_engine.absence.month.room.rules import (
+    HOURLY_SUSPENSIONS,
     PAID_SUSPENSIONS,
     UNPAID_LEAVES,
     quota_days,
-    suspended_days,
 )
 from italian_payroll_engine.absence.month.room.services import (
     insured_in_room,
@@ -31,17 +30,11 @@ from italian_payroll_engine.absence.month.room.services import (
 )
 from italian_payroll_engine.absence.month.services import month_deductions
 from italian_payroll_engine.compensation.polling_duty.inputs import PollingDutyEvent
-from italian_payroll_engine.decision.models import (
-    CalculationIssue,
-    CalculationStatus,
-    IssueCause,
-)
 from italian_payroll_engine.event.facade import (
     AbsenceEvent,
     ArrearsEvent,
     NoticeIndemnityEvent,
 )
-from italian_payroll_engine.event.total.policies import EVENT_FEATURES
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.types import present
 
@@ -56,6 +49,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.compensation.change.stretch.models import MonthChains
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain
     from italian_payroll_engine.compensation.polling_duty.rules import PollingDutyTerms
+    from italian_payroll_engine.decision.models import CalculationIssue
     from italian_payroll_engine.event.facade import WorkEvent
     from italian_payroll_engine.event.handlers import _EventHandlerCtx
     from italian_payroll_engine.sickness.term.rules import SicknessTerms
@@ -78,6 +72,7 @@ __all__ = [
     "stretch_issues",
 ]
 
+#: Legacy notice code, no longer emitted for a covered month.
 MEAN_PAY = "month_of_a_change_at_mean_pay"
 
 #: The events paid at the pay of their days, a side of a change at a time.
@@ -170,27 +165,9 @@ def changed_room(
     return month_room(events, ctx.hourly, ctx.insured, quotas)
 
 
-def _at_mean(event: WorkEvent, span: tuple[date, date], room: MonthRoom | None) -> bool:
-    """Keep the whole-month deduction rule for a single full-calendar leave.
-
-    Returns:
-        Whether the suspension holds every calendar day of the month.
-    """
-    first, last = span
-    return (
-        room is not None
-        and room.covered
-        and not isinstance(event, SicknessEpisode)
-        and first.day == 1
-        and (last + timedelta(days=1)).day == 1
-        and len(suspended_days(event, span)) == last.day
-    )
-
-
 def by_stretch(
     order: Iterable[tuple[int, WorkEvent]],
     ctx: _EventHandlerCtx,
-    room: MonthRoom | None,
 ) -> Iterator[tuple[int, WorkEvent, Part | None]]:
     """Yield the events of the run, one side of a change at a time.
 
@@ -203,7 +180,7 @@ def by_stretch(
     """
     for position, event in order:
         span = _span(event, ctx.sickness) if ctx.stretched is not None else None
-        if span is None or _at_mean(event, span, room):
+        if span is None:
             yield position, event, None
             continue
         suspension = cast("SicknessEpisode", event)
@@ -231,14 +208,18 @@ def on_its_days(
     """Return the event context at its dated pay, with any leave deduction cap.
 
     Returns:
-        The dated terms; for an unpaid leave, only its final part may deduct
-        the whole remainder of a covered month.
+        The dated terms; only the final part of the closing suspension may
+        deduct the whole remainder of a covered month.
     """
     dated = _dated_context(ctx, event, part)
-    if not isinstance(event, UNPAID_LEAVES):
+    if isinstance(event, HOURLY_SUSPENSIONS) or not isinstance(event, _BY_DAY):
         return dated
     insured = insured_in_room(
-        dated.insured, room, index, final=part is None or part.final
+        dated.insured,
+        room,
+        index,
+        final=part is None or part.final,
+        cash_only=not isinstance(event, UNPAID_LEAVES),
     )
     return replace(dated, insured=insured)
 
@@ -324,34 +305,13 @@ def changed_absences(
 
 
 def stretch_issues(
-    ctx: _EventHandlerCtx,
-    events: tuple[WorkEvent, ...],
-    room: MonthRoom | None,
-    issues: list[CalculationIssue],
+    ctx: _EventHandlerCtx, issues: list[CalculationIssue]
 ) -> list[CalculationIssue]:
     """Return the issues of the events, those of two sides of a change once.
 
     Returns:
-        ``issues`` in a month whose terms do not change; else each once, and
-        a notice for a full-calendar suspension kept at the mean pay.
+        ``issues`` in a month whose terms do not change; else each once.
     """
     if ctx.stretched is None:
         return issues
-    found = [issue for n, issue in enumerate(issues) if issue not in issues[:n]]
-    at_mean = ((event, _span(event, ctx.sickness)) for event in events)
-    return found + [
-        CalculationIssue(
-            code=MEAN_PAY,
-            message=(
-                f"the pay changes inside the month: the days from {span[0]} to "
-                f"{span[1]} are deducted and paid at the mean pay of the month, "
-                "not each at its own, to preserve the whole-month deduction"
-            ),
-            status=CalculationStatus.PROVISIONAL,
-            capability=EVENT_FEATURES[type(event)],
-            cause=IssueCause.CONDITION,
-            blocks=False,
-        )
-        for event, span in at_mean
-        if span is not None and _at_mean(event, span, room)
-    ]
+    return [issue for n, issue in enumerate(issues) if issue not in issues[:n]]

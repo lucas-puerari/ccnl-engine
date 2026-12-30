@@ -155,14 +155,11 @@ def test_a_long_leave_is_not_cut(first: int, last: int, expected: str) -> None:
 
 
 def test_a_month_of_leave_takes_off_all_its_pay() -> None:
-    """The 1st to the 30th: the 1,374.92 of the month, at the mean, and a notice."""
+    """The first 12 quotas at 1,858/26; the rest of the 1,374.92 at closing."""
     result = _run(_REDUCED, ParentalLeaveEvent(_day(1), _day(30), _BORN, _TAKEN))
 
-    assert _of(result, "0_abs") == _amounts("1374.92")
-    (notice,) = [i for i in result.issues if i.code == MEAN_PAY]
-    assert notice.capability == "parental_leave"
-    assert not notice.blocks
-    assert "preserve the whole-month deduction" in notice.message
+    assert _of(result, "0_abs", "0_from_16_abs") == _amounts("857.54", "517.38")
+    assert MEAN_PAY not in {i.code for i in result.issues}
 
 
 def test_a_split_leave_only_takes_the_remainder_at_the_end() -> None:

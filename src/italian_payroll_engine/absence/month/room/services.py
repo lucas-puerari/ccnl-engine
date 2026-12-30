@@ -23,6 +23,7 @@ from italian_payroll_engine.absence.month.room.quota.rules import (
 from italian_payroll_engine.absence.month.room.rules import (
     UNPAID_LEAVES,
     absence_method,
+    deduction_order,
     held_days,
     quota_per_absent_day,
     suspended_days,
@@ -79,7 +80,7 @@ def month_room(
     insured: InsuredTerms | None,
     stretches: tuple[StretchQuota, ...] = (),
 ) -> MonthRoom | None:
-    """Return what the leaves without employer pay may deduct in the month.
+    """Return the monthly deduction room for suspensions and unpaid absences.
 
     Args:
         events: The events of the run.
@@ -100,7 +101,8 @@ def month_room(
         return None
     quota, week = insured.pay.quota, terms.full_time_week_days
     month: set[date] = set(span_days(*terms.employed))
-    held = {day for e in events for day in suspended_days(e, terms.employed)}
+    suspensions = tuple(suspended_days(e, terms.employed) for e in events)
+    held = set().union(*suspensions)
     derived = _derived(events)
     unpaid = {
         day
@@ -131,7 +133,6 @@ def month_room(
         gone = tuple(day for day in days if day in held | absent | taken)
         there = tuple(day for day in days if day not in held | absent)
         limit = changed_limit(pay, stretches, gone, there, paid, out)
-    leaves = {i: e for i, e in enumerate(events) if isinstance(e, UNPAID_LEAVES)}
     of_absence = absence_method(terms) if derived else None
     whole = month_method(of_absence or quota.method, week)
     return MonthRoom(
@@ -139,10 +140,36 @@ def month_room(
         limit=money(limit),
         days_left=left,
         covered=not payable(month - held - unpaid, whole, None),
-        last_leave=max(leaves, key=lambda i: (leaves[i].started_on, i))
-        if leaves and not derived
-        else None,
+        last_leave=None if derived else last_suspension(events, suspensions, stretches),
     )
+
+
+def last_suspension(
+    events: tuple[object, ...],
+    days: tuple[frozenset[date], ...],
+    stretches: tuple[StretchQuota, ...],
+) -> int | None:
+    """Return the last daily suspension in deduction order.
+
+    Returns:
+        The event index, or ``None`` for no suspension or an unchanged month
+        with one suspension that was not already a closing unpaid leave.
+    """
+    leaves = [
+        (deduction_order(e) or 0, min(held), i)
+        for i, (e, held) in enumerate(zip(events, days, strict=True))
+        if held
+    ]
+    if not leaves:
+        return None
+    last = max(leaves)[2]
+    if (
+        not stretches
+        and len(leaves) == 1
+        and not isinstance(events[last], UNPAID_LEAVES)
+    ):
+        return None
+    return last
 
 
 def insured_in_room(
@@ -151,6 +178,7 @@ def insured_in_room(
     index: int,
     *,
     final: bool = True,
+    cash_only: bool = False,
 ) -> InsuredTerms | None:
     """Return the terms of a leave with what it may deduct.
 
@@ -159,6 +187,8 @@ def insured_in_room(
         room: The room of the month, ``None`` without a limit.
         index: Position of the leave in the events of the run.
         final: Whether this is the last part of the leave.
+        cash_only: In a partly paid month, cap at cash left rather than reserving
+            quotas for the days paid (the historical limit for paid suspensions).
 
     Returns:
         The terms with the room left in their pay, and whether the leave takes
@@ -167,7 +197,8 @@ def insured_in_room(
     if room is None or insured is None or insured.pay is None:
         return insured
     rest = final and room.covered and index == room.last_leave
-    pay = replace(insured.pay, room=room.left, takes_rest=rest)
+    left = max(room.pay - room.taken, _ZERO) if cash_only else room.left
+    pay = replace(insured.pay, room=left, takes_rest=rest)
     return replace(insured, pay=pay)
 
 

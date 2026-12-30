@@ -36,6 +36,7 @@ if TYPE_CHECKING:
     )
     from italian_payroll_engine.regime.room.rules import SubstituteRoom
     from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.pay.insurer.rules import CalendarAdvance
     from italian_payroll_engine.termination.notice.services import NoticeTerms
     from italian_payroll_engine.variable_pay.arrears.models import ApartArrears
     from italian_payroll_engine.variable_pay.models import TravelAllowanceRules
@@ -106,7 +107,8 @@ class _EventHandlerCtx:
     INPS base takes (``CCNLParameters.cassa_edile_inps_base_share``);
     ``substitute_room`` what the taxable of the run still lets each substitute
     tax take, ``None`` for no bound;
-    ``stretched`` the pay of each day of a month whose terms change.
+    ``stretched`` the pay of each day of a month whose terms change;
+    ``calendar_advance`` the INPS rounding carried between those dated parts.
     """
 
     evt_id: str
@@ -137,6 +139,7 @@ class _EventHandlerCtx:
     cassa_edile_share: Decimal = _ZERO
     substitute_room: SubstituteRoom | None = None
     stretched: StretchTerms | None = None
+    calendar_advance: CalendarAdvance | None = None
     backpay: ReinstatementTerms | None = None
 
     @property

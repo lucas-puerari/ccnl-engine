@@ -15,7 +15,6 @@ from italian_payroll_engine import (
     PayrollEngine,
     PeriodFacts,
 )
-from italian_payroll_engine.event.allocation.stretch.services import MEAN_PAY
 from italian_payroll_engine.events import MaternityLeaveEvent, SicknessEpisode
 from italian_payroll_engine.inputs import (
     EmploymentChange,
@@ -36,21 +35,21 @@ from tests.integration.italian_payroll_engine.year.change.test_services import (
             ("4", "3"),
             40,
             {"abs": "838.47", "inps": "349.37", "intg": "136.91", "crnz": "139.74"},
-            {"abs": "1011.16", "inps": "943.74"},
+            {"abs": "1085.14", "inps": "943.74", "intg": "39.37"},
         ),
         (
             "edilizia-ance-impiegati",
             ("3", "4"),
             35,
             {"abs": "916.55", "intg": "733.24", "crnz": "183.31"},
-            {"abs": "932.85", "inps": "855.82", "intg": "77.03"},
+            {"abs": "987.90", "inps": "855.82", "intg": "132.08"},
         ),
         (
             "aziende-termali-federterme",
             ("4", "3"),
             35,
             {"abs": "746.03", "inps": "298.41", "intg": "266.15", "crnz": "149.21"},
-            {"abs": "764.19", "inps": "702.43"},
+            {"abs": "812.10", "inps": "702.43"},
         ),
     ],
 )
@@ -63,10 +62,9 @@ def test_a_month_of_sickness_and_maternity_beside_a_promotion(
 ) -> None:
     """Use each stretch's own chain, even though neither has days worked.
 
-    Commercio: 12/26 of 1,816.68 and 13/26 of 2,022.31. ANCE: 80/173
-    of 1,982.05 and 88/173 of 1,833.90. Termali: 80/173.33 of 1,616.38
-    and 88/173.33 of 1,505.20. The closing part-time chains already include
-    35/40. The deductions round on each component, not on the total.
+    Sickness takes 12/26 of 1,816.68, 80/173 of 1,982.05 and 80/173.33
+    of 1,616.38. Maternity closes the month at 1,923.61, 1,904.45 and
+    1,558.13. Its INPS is unchanged; ANCE tops 855.82 up to 987.90.
     """
     first, middle, change, last = (date(2026, 11, d) for d in (1, 15, 16, 30))
     plan = CompetenceYearPlan(
@@ -108,4 +106,3 @@ def test_a_month_of_sickness_and_maternity_beside_a_promotion(
         for item in november.pay_items
         if "_evt" in item.item_id
     } == expected
-    assert MEAN_PAY not in {issue.code for issue in november.issues}

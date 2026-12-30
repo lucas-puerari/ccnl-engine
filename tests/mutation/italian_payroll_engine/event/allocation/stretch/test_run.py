@@ -17,13 +17,12 @@ import pytest
 from italian_payroll_engine.absence.insured.hours.inputs import LeaveHours
 from italian_payroll_engine.absence.insured.parental.inputs import ParentalLeaveTaken
 from italian_payroll_engine.absence.insured.permit.inputs import InsuredPermitKind
-from italian_payroll_engine.absence.month.room.models import MonthRoom
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.compensation.change.rules import MonthSegment
 from italian_payroll_engine.compensation.polling_duty.inputs import PollingDutyEvent
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.rest_day.inputs import Weekday
-from italian_payroll_engine.event.allocation.stretch.services import MEAN_PAY, _at_mean
+from italian_payroll_engine.event.allocation.stretch.services import MEAN_PAY
 from italian_payroll_engine.events import (
     AbsenceEvent,
     DisabilityPermitEvent,
@@ -229,40 +228,14 @@ def test_an_issue_of_the_days_is_said_once(first: int, last: int) -> None:
 
 
 def test_a_month_without_a_day_worked() -> None:
-    """Sick to the 15th, maternity from the 16th: 12/26 of 1,858, then 13/26 of 929."""
+    """Sick to the 15th: 12/26 of 1,858; maternity takes 1,374.92 less 857.54."""
     result = _run(
         _REDUCED,
         SicknessEpisode("e", _day(1), _day(15)),
         MaternityLeaveEvent(_day(16), _day(30)),
     )
-    assert _of(result, "0_abs", "1_abs") == _amounts("857.54", "464.51")
+    assert _of(result, "0_abs", "1_abs") == _amounts("857.54", "517.38")
     assert MEAN_PAY not in {i.code for i in result.issues}
-
-
-@pytest.mark.parametrize(
-    ("event", "covered", "expected"),
-    [
-        (MaternityLeaveEvent(_day(1), _day(30)), True, True),
-        (MaternityLeaveEvent(_day(1), _day(30)), None, False),
-        (MaternityLeaveEvent(_day(1), _day(30)), False, False),
-        (MaternityLeaveEvent(_day(1), _day(15)), True, False),
-        (MaternityLeaveEvent(_day(16), _day(30)), True, False),
-        (SicknessEpisode("s", _day(1), _day(30)), True, False),
-        (DisabilityPermitEvent((_day(1), _day(30))), True, False),
-    ],
-)
-def test_only_a_whole_calendar_suspension_keeps_the_mean(
-    event: MaternityLeaveEvent | DisabilityPermitEvent | SicknessEpisode,
-    covered: bool | None,
-    expected: bool,
-) -> None:
-    """The exception is for one continuous non-sickness suspension only."""
-    room = (
-        None if covered is None else MonthRoom(Decimal(100), Decimal(100), 0, covered)
-    )
-    span = event.within(_day(1), _day(30))
-    assert span is not None
-    assert _at_mean(event, span, room) is expected
 
 
 def test_electoral_duty_on_a_sunday_of_a_month_of_sickness() -> None:
@@ -274,7 +247,7 @@ def test_electoral_duty_on_a_sunday_of_a_month_of_sickness() -> None:
     )
 
     assert _of(result, "1_polling_duty", "0_abs", "0_from_16_abs") == _amounts(
-        "35.73", "857.54", "464.51"
+        "35.73", "857.54", "517.38"
     )
     assert "0_from_16_crnz" not in _items(result)
     assert MEAN_PAY not in {i.code for i in result.issues}
