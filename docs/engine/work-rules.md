@@ -1,4 +1,4 @@
-# Regole del lavoro (L3)
+# Straordinari, assenze e ferie
 
 Passa gli eventi in `PeriodFacts.events` per valorizzare il lavoro oltre la paga mensile di base. Qui trovi gli input e il trattamento di straordinari, assenze, malattia, permessi e altre voci.
 
