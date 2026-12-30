@@ -4235,7 +4235,12 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Appendix 11 art. 2, signed PDF p. 399: \"L'eventuale recupero di detti significativi\". Wait for the parties' decision on significance, amount and applicability. Apply a verified new tranche or arrears from the agreed effective date; do not calculate it automatically from an index."
+      "remediation": "Appendix 11 art. 2, signed PDF p. 399: \"L'eventuale recupero di detti significativi\". Wait for the parties' decision on significance, amount and applicability. Apply a verified new tranche or arrears from the agreed effective date; do not calculate it automatically from an index. Await the parties’ publication by 31 January 2027 for follow-up; this is not a contractual deadline.",
+      "links": {
+        "limitations": [
+          "bancari-abi/inflation_reconciliation"
+        ]
+      }
     },
     {
       "id": "wage_deduction_cash_deficit",
