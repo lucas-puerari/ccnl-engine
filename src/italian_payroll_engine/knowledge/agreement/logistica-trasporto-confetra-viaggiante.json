@@ -10881,7 +10881,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
-    "source_hash": "c868844fa1ac236cb65be94357a123523f59f1ded23687e09cd2fa2df88bcf24",
+    "source_hash": "ffa3d6fbf06bb7a39ab535184cf7f21c76cfb6dec0991afe4f57e477ed9a9237",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12769,7 +12769,7 @@
             "section": "Art. 56 c. 22",
             "quote": "In caso di passaggio dal rapporto a tempo parziale al rapporto a tempo pieno e viceversa, nel relativo anno solare i ratei di retribuzione globale mensili relativi a tutti gli istituti contrattuali e legali sono calcolati in misura proporzionale all’effettiva durata della prestazione lavorativa nei due distinti periodi."
           },
-          "transformation": "Each day matured keeps the hours of its month, taken or paid later, in both directions: also a day matured at half time and taken at full time, which is worth half. Our reading of \"nel relativo anno solare\": a day left from an earlier year is never worth less than the pay in force. The days of permit of art. 11 c. 11 follow the ferie.",
+          "transformation": "Each day matured keeps the hours of its month, taken or paid later, in both directions: also a day matured at half time and taken at full time, which is worth half. The clause addresses the conversion year. Earlier ferie still retains its accrual ratio under the default rule. For the days of permit of art. 11 c. 11, earlier years retain the existing current-rate floor.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",

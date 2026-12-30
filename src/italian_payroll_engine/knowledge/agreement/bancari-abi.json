@@ -17507,7 +17507,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "d7f0fc8aea7ccaee04da8064090b7da0194fd223b14aaca7e97c5f227ff81e76",
+    "source_hash": "17bf8c793f2df233e514314d8f7e82d36b88ae5d95d9a25ff77c93531c7a576f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -19466,6 +19466,23 @@
         },
         "cashout_overtime": true,
         "cashout_role": "bank_cashout_long_absence"
+      },
+      "ferie_current_rate_taken": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
+            "title": "CCNL ABI 23 novembre 2023, testo coordinato (FABI, 2025)",
+            "kind": "associazione",
+            "url": "https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf",
+            "published_on": "2025-07-01",
+            "sha256": "4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933"
+          },
+          "page": "57",
+          "section": "Art. 38 c. 2(a), printed p. 55",
+          "quote": "al momento in cui fruisce delle ferie."
+        },
+        "transformation": "For ferie taken during part time, apply the current rate only where it is at least the accrual rate. Report any conflict. The clause does not cover settlement at exit."
       }
     },
     "leave_rules_by_category": {
@@ -23185,7 +23202,24 @@
         "first_year_disabled_minimum": [
           "12",
           "6"
-        ]
+        ],
+        "ferie_current_rate_taken": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
+              "title": "CCNL ABI 23 novembre 2023, testo coordinato (FABI, 2025)",
+              "kind": "associazione",
+              "url": "https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf",
+              "published_on": "2025-07-01",
+              "sha256": "4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933"
+            },
+            "page": "57",
+            "section": "Art. 38 c. 2(a), printed p. 55",
+            "quote": "al momento in cui fruisce delle ferie."
+          },
+          "transformation": "For ferie taken during part time, apply the current rate only where it is at least the accrual rate. Report any conflict. The clause does not cover settlement at exit."
+        }
       }
     },
     "standby_rules": {

@@ -4214,7 +4214,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "c8c9260ea3224f5ad61459d796e26870623ee0a9130e71139bcaf2ceabc440a5",
+    "source_hash": "039f23e36ab3f9c7a60961d8e851cc40e899e78b784dc5e8c9bb0b286b6a0165",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5456,7 +5456,7 @@
             "section": "Articolo 49, Ferie (tempo parziale)",
             "quote": "La retribuzione va commisurata alla prestazione di lavoro ordinario riferita al periodo di maturazione delle ferie."
           },
-          "transformation": "A day of ferie of a part-time worker is paid at the hours of the months it matured in, taken or left at the end, in any year: days matured at full time and taken at half time are paid at full time, and days matured at fewer hours less. DECLARED READING: the clause speaks of 'i lavoratori a tempo parziale', so a worker now at full time is paid the days matured at part time at the pay in force; the other reading pays them less. The number of days does not change.",
+          "transformation": "A day of ferie of a part-time worker is paid at the hours of the months it matured in, taken or left at the end, in any year: days matured at full time and taken at half time are paid at full time, and days matured at fewer hours less. The clause applies while part time. Outside its scope, ferie still retains the working time at accrual; the clause grants no increase on return to full time. The number of days does not change.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
