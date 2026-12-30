@@ -83,7 +83,7 @@ Lo stato chiuso salva gli episodi fino all'ultimo giorno elaborato in `Employmen
 
 ## Mese con giorni diversi dal divisore { #a-month-whose-days-differ-from-the-divisor }
 
-Nessun testo CCNL nel bundle spiega la trattenuta quando i giorni pagabili del mese differiscono dal divisore. Perciò `provisional` `sickness_month_quota_mismatch` compare se tutti i giorni pagabili di un mese interamente elaborato sono malattia ma resta paga (24/26 in febbraio con divisore 26), o se un giorno è lavorato ma la malattia esaurisce la paga (malato dal 1 al 30 in un mese di 31 giorni con divisore 30). Una sospensione o assenza non pagata alla quota CCNL non è lavoro: [assorbe il residuo](work-rules-events.md#unpaid-absences-and-the-pay-of-the-month).
+Nessun testo CCNL nel bundle spiega la trattenuta quando i giorni pagabili del mese differiscono dal divisore. Perciò `provisional` `sickness_month_quota_mismatch` compare se tutti i giorni pagabili di un mese interamente elaborato sono malattia ma resta paga (24/26 in febbraio con divisore 26), o se un giorno è lavorato ma la malattia esaurisce la paga (malato dal 1 al 30 in un mese di 31 giorni con divisore 30). Una sospensione o assenza non pagata alla quota CCNL non è lavoro: [assorbe il residuo](work-rules-unpaid.md#unpaid-absences-and-the-pay-of-the-month).
 
 ## Importo calcolato fuori dal motore { #sickleaveevent }
 

@@ -220,7 +220,7 @@ result.progressives         # progressivi: tax year, INPS base, TFR, ratei
 | Pagina | Contenuto |
 |---|---|
 | [Durata del rapporto](employment-period.md) | Cedolini dell'anno e mesi lavorati in parte |
-| [Componenti della paga](pay-components.md) | Part time, scatti e TFR |
+| [Voci fisse della paga](pay-components.md) | Elementi individuali e indennità di ruolo |
 | [Fondi del datore](pay-components-funds.md) | Esoneri contributivi e fondi contrattuali |
 | [Secondo livello](second-level.md) | Elementi degli accordi dichiarati da chi chiama |
 | [Lavoro a domicilio](home-work.md) | Retribuzione a cottimo e percentuali CCNL |

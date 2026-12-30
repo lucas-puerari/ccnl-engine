@@ -35,7 +35,12 @@ nav = [
       { "Usarlo in un programma" = "engine/integration.md" },
     ]},
     { "Voci della paga" = [
-      { "Voci e scatti" = "engine/pay-components.md" },
+      { "Voci fisse della paga" = "engine/pay-components.md" },
+      { "Retribuzione a tempo parziale" = "engine/pay-components-part-time.md" },
+      { "Scatti di anzianità" = "engine/pay-components-seniority.md" },
+      { "Quota TFR del cedolino" = "engine/pay-components-tfr.md" },
+      { "Rivalutazione del TFR" = "engine/pay-components-tfr-revaluation.md" },
+      { "Liquidare il TFR" = "engine/pay-components-tfr-settlement.md" },
       { "Fondi del datore" = "engine/pay-components-funds.md" },
       { "Elenco dei fondi bilaterali" = "engine/pay-components-fund-reference.md" },
       { "Secondo livello" = "engine/second-level.md" },
