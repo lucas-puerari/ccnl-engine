@@ -40,7 +40,6 @@ def _funds(funds: frozenset[str], *, part_time: bool = False) -> dict[str, Decim
         entry.entry_id.replace("_2026-04-regular", ""): entry.amount
         for entry in result.ledger_entries
         if any(f"{code}_" in entry.entry_id for code in ("ebn", "coasco", "fasiv"))
-        and "solidarity" not in entry.entry_id
     }
 
 
@@ -68,6 +67,8 @@ def test_fasiv_full_and_part_time(part_time: bool, due: str) -> None:
     """2023 health art. p. 29: EUR 10 full time, EUR 7 part time."""
     entries = _funds(frozenset({"ebn", "coasco", "fasiv"}), part_time=part_time)
     assert entries["fasiv_er"] == Decimal(due)
+    # D.L. 103/1991 art. 9-bis: 10% of the employer share to INPS.
+    assert entries["fasiv_solidarity"] == Decimal(due) / 10
 
 
 def test_fasiv_default_pays_thirty_even_to_part_timer() -> None:

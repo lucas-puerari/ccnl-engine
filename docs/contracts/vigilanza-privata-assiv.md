@@ -1,13 +1,10 @@
 # CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari — ASSIV/ANIVP/UNIV (GPG)
 
-!!! warning "Bozza"
-    Gli importi non hanno ancora superato un secondo controllo.
-
 | Lavoratori | 55.327 |
 |---|---|
 | **Codice CNEL** | HV17 |
 | **Ultimo rinnovo** | 30 maggio 2023 |
-| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 119 su 119 |
 | **Ultimo controllo** | 30 dicembre 2026 |
 
@@ -99,8 +96,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Inquadramento e apprendistato: 2 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Retribuzione degli apprendisti | Art. 49 | calcolata |
-    | Retribuzione degli apprendisti | Art. 50 | non cambia la busta paga |
+    | Retribuzione degli apprendisti | Art. 49 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/3642) | calcolata |
+    | Retribuzione degli apprendisti | Art. 50 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/3642) | non cambia la busta paga |
 
 ??? note "Tredicesima, quattordicesima e premi: 4 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -132,7 +129,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Domeniche e festività | Art. 89 c. 2 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Domeniche e festività | Art. 89; art. 116 a [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
 
-??? note "Ferie, permessi e congedi: 28 clausole, 27 calcolate"
+??? note "Ferie, permessi e congedi: 28 clausole, 28 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | 2023 Art. ... - Congedi per formazione [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
@@ -158,7 +155,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi sindacali retribuiti | 2023 testi condivisi, Art. Rappresentanti lavoratori sicurezza [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
     | Permessi sindacali retribuiti | Art. 20 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Permesso per donazione sangue | 2023 Permessi sangue [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
-    | Richiamo alle armi | Art. 137 - Richiamo alle armi - Servizio civile, PDF p. 96 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | non cambia la busta paga |
+    | Richiamo alle armi | Art. 137 - Richiamo alle armi - Servizio civile, PDF p. 96 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
 
 ??? note "Malattia e infortunio: 6 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -221,7 +218,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Fine del rapporto e TFR: 12 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Cambio di appalto | 2 dicembre 2024 una tantum, (5), PDF p. 1 | non cambia la busta paga |
+    | Cambio di appalto | 2 dicembre 2024 una tantum, (5), PDF p. 1 [↗](https://www.cnel.it/Archivio-Contratti) | non cambia la busta paga |
     | Cambio di appalto | 2023 Assunzione del personale (1)-(3), PDF p. 19 [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
     | Cessazione del rapporto | Periodo di prova, p. 22 [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
     | Preavviso | Art. 129 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |

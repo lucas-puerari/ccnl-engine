@@ -18,6 +18,7 @@ from italian_payroll_engine.employment.apprentice.inputs import (
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.full_time.rules import part_time_ratio
 from italian_payroll_engine.employment.inputs import FixedTerm, Permanent
+from italian_payroll_engine.employment.rota.inputs import roles_with_rota
 from italian_payroll_engine.extra_month.injury.rules import late_injury_days
 from italian_payroll_engine.leave.accrual.abolished.rules import festivities_served
 from italian_payroll_engine.leave.accrual.absence.services import month_absences
@@ -194,7 +195,7 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
         subsector=request.employer.subsector,
         qualifying_shifts=request.qualifying_shifts,
         weekly_shifts=request.weekly_shifts,
-        roles=request.roles,
+        roles=roles_with_rota(request.roles, request.rota),
         entry_pay=isinstance(request.contract_type, Permanent)
         and request.contract_type.entry_pay,
         seasonal_term=request.contract_type.seasonal_or_peak

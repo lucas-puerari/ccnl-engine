@@ -1,8 +1,8 @@
 """2023 replacement union-rights article, PDF p. 5: unpaid elected office.
 
 At level 4 in April 2026 a whole month out loses EUR 1,468.88.
-DECLARED READING: the text does not suspend accrual, so the two
-additional-month twelfths of EUR 1,468.88 / 12 each remain earned.
+Art. 117 of 2013 takes the unpaid periods off the 13th and the 14th: two
+twelfths of EUR 1,468.88 are lost too.
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ from tests.knowledge.italian_payroll_engine.employment.builders import commercio
 pytestmark = pytest.mark.census("vigilanza-privata-assiv")
 
 
-def test_elected_office_leave_deducts_pay_but_preserves_extra_months() -> None:
+def test_elected_office_leave_deducts_pay_and_the_extra_months() -> None:
     """The caller verifies the elected office; wages are not payable."""
     fields: dict[str, object] = {
         "ccnl_id": "vigilanza-privata-assiv",
@@ -42,5 +42,5 @@ def test_elected_office_leave_deducts_pay_but_preserves_extra_months() -> None:
     present = commercio_run(**fields)  # type: ignore[arg-type]
     assert absent.unpaid_absence_deduction == Decimal("1468.88")
     assert [month.months for month in absent.extra_months] == [
-        month.months for month in present.extra_months
+        month.months - 1 for month in present.extra_months
     ]

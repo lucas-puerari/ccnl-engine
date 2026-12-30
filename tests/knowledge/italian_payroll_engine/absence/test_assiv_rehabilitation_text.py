@@ -14,12 +14,11 @@ from tests.knowledge.italian_payroll_engine.employment.builders import commercio
 pytestmark = pytest.mark.census("vigilanza-privata-assiv")
 
 
-def test_family_rehabilitation_month_is_unpaid_but_keeps_deferred_accrual() -> None:
-    """2023 p. 26: unpaid, up to three months, silent on deferred accrual.
+def test_family_rehabilitation_month_loses_the_pay_and_the_twelfths() -> None:
+    """2023 p. 26: unpaid; 2013 art. 117: no 13th and 14th for unpaid periods.
 
-    DECLARED READING: credit deferred months in the worker's favour.
-    Level 4 April 2026: EUR 1,468.88 salary lost, two deferred
-    twelfths retained: 2 * 1,468.88 / 12 = EUR 244.81 in total.
+    Level 4 April 2026: EUR 1,468.88 of pay and 2 x 1,468.88 / 12 = EUR 244.81
+    of twelfths, even when the caller says that the accrual goes on.
     """
     fields: dict[str, object] = {
         "ccnl_id": "vigilanza-privata-assiv",
@@ -43,5 +42,5 @@ def test_family_rehabilitation_month_is_unpaid_but_keeps_deferred_accrual() -> N
     regular = commercio_run(**fields)  # type: ignore[arg-type]
     assert absent.unpaid_absence_deduction == Decimal("1468.88")
     assert [x.months for x in absent.extra_months] == [
-        x.months for x in regular.extra_months
+        x.months - 1 for x in regular.extra_months
     ]

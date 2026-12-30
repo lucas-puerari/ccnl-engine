@@ -68,7 +68,7 @@
       },
       {
         "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-        "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+        "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
         "kind": "altro",
         "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
         "pages": [],
@@ -144,6 +144,33 @@
         ],
         "published_on": "2023-05-30",
         "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+      },
+      {
+        "document_id": "c-ccnl-ccnl-vigilanza-privata-e-servizi-fiduciari-filcams-fisascat-2013-2015-pdf",
+        "title": "CCNL Vigilanza Privata e Servizi Fiduciari Filcams Fisascat 2013 2015",
+        "kind": "associazione",
+        "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/CCNL_Vigilanza_Privata_e_Servizi_Fiduciari_Filcams_Fisascat_2013-2015.pdf",
+        "pages": [],
+        "published_on": "2013-04-08",
+        "sha256": "dfdf700d1b2f68b4babcd77b82fa93959302dd4dba67b8cdcf5ec860621ea5e6"
+      },
+      {
+        "document_id": "cnel-219336-one-off-assiv-2024",
+        "title": "Agreement 2 December 2024, CNEL deposit 219336",
+        "kind": "altro",
+        "url": "https://www.cnel.it/Archivio-Contratti",
+        "pages": [],
+        "published_on": "2024-12-02",
+        "sha256": "07e58eb1af9394264d6736ee1da2e2e50f8ce7425743a77eec6bb8b6e57f6c83"
+      },
+      {
+        "document_id": "cnel-hv17-deposito-3642-2004-2008",
+        "title": "CCNL Vigilanza privata 2004-2008, testo definitivo, verbale del 6 dicembre 2006, deposito CNEL 3642",
+        "kind": "cnel",
+        "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/3642",
+        "pages": [],
+        "published_on": "2006-12-06",
+        "sha256": "405a20c57c4b8554aed7602e9cf2eb1a1239c3180faff0c20d004c6c492168fb"
       }
     ],
     "extraction": {
@@ -159,7 +186,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "SCOPE: GPG section only (Guardie Particolari Giurate, livelli Q e 1-6). The Servizi Fiduciari/Sicurezza section (livelli A-E, 9 tranches from 01/08/2022) is a distinct salary table and would be a separate data file."
+        "text": "SCOPE: GPG section only (Guardie Particolari Giurate, livelli Q e 1-6). The Servizi Fiduciari/Sicurezza section has its own tables, from 1 June 2023, in vigilanza-privata-assiv-sf; the administrative staff share the tables of this file."
       },
       {
         "kind": "info",
@@ -187,7 +214,7 @@
       },
       {
         "kind": "source",
-        "text": "SENIORITY triennale (36 months), max 6 scatti; per-level amounts from Art. 111 base CCNL 2013 (Q=31.30, 1°=26.12, 2°=23.83, 3°=22.46, 4°=21.13, 5°=20.52, 6°=19.66), effective 01/02/2013 and assumed current: the 2023 accord (30/05/2023) covers salary tranches and una tantum only, the 2024 integrative accord salary tables only. The 2023 clause on 'permanenza nei Livelli VI e V ... da 24 a 18 mesi' concerns classificatory progression, not seniority."
+        "text": "SENIORITY triennale (36 months), max 6 scatti; per-level amounts from Art. 111 base CCNL 2013 (Q=31.30, 1°=26.12, 2°=23.83, 3°=22.46, 4°=21.13, 5°=20.52, 6°=19.66), effective 01/02/2013 and assumed current: the 2023 accord (30/05/2023) replaces many articles but not this one, the 2024 integrative accord salary tables only. The 2023 clause on 'permanenza nei Livelli VI e V ... da 24 a 18 mesi' concerns classificatory progression, not seniority."
       },
       {
         "kind": "source",
@@ -214,7 +241,7 @@
       },
       {
         "kind": "simplification",
-        "text": "COMPORTO OF ONE ILLNESS: up to 300 days of the same illness in the calendar year when certified as such before the 240 days; the engine ends the comporto at 240 days. The days past 180 are unpaid either way.",
+        "text": "COMPORTO OF ONE ILLNESS: up to 300 days of the same illness in the calendar year when certified as such before the 240 days; the caller states the certificate (SicknessEpisode.same_episode_certified_on), without it the comporto ends at 240 days. The days past 180 are unpaid either way.",
         "capability": "sickness",
         "monetary_impact": "no"
       },
@@ -286,7 +313,7 @@
       },
       {
         "kind": "info",
-        "text": "2013 art. 137, PDF p. 96, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"In caso di richiamo alle armi o di istituzione di un servizio civile obbligatorio tornano in essere le normative già previste nei precedenti CCNL per il servizio militare obbligatorio.\" Transformation: the agreement refers the amount and accrual rules to earlier agreements not among the supplied signed texts; no safe payroll amount can be computed without those texts. Do not treat recall as ordinary paid leave or as unpaid leave by inference."
+        "text": "2013 art. 137, PDF p. 96, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"In caso di richiamo alle armi o di istituzione di un servizio civile obbligatorio tornano in essere le normative già previste nei precedenti CCNL per il servizio militare obbligatorio.\" DECLARED READING: the agreement of 2004-2008 (art. 137) dropped its chapter too and refers a recall to the rules before it, which were not found: a recall takes the indemnity of L. 653/1940, due whatever the agreement says. A contractual pay above it, if those rules gave one, is not computed."
       },
       {
         "kind": "info",
@@ -298,11 +325,11 @@
       },
       {
         "kind": "info",
-        "text": "Page-by-page audit of the signed 2023 renewal, PDF p. 26, https://www.cnel.it/Archivio-Contratti, sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e: \"aspettativa non retribuita per concorrere al programma terapeutico e socio-riabilitativo del tossicodipendente\" and \"per un periodo massimo di tre mesi non frazionabile e non ripetibile.\" Transformation: model the unpaid month separately from paid marrow donor leave. DECLARED READING: accrue deferred months because this article does not exclude them (EUR 244.81 per month at level 4); the caller verifies the three-month limit and certification. Payroll method: AbsenceEvent(no_pay_due=True, suspends_accrual=False), using the verified daily divisor under work_rules.absence_rules."
+        "text": "Page-by-page audit of the signed 2023 renewal, PDF p. 26, https://www.cnel.it/Archivio-Contratti, sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e: \"aspettativa non retribuita per concorrere al programma terapeutico e socio-riabilitativo del tossicodipendente\" and \"per un periodo massimo di tre mesi non frazionabile e non ripetibile.\" Transformation: model the unpaid month separately from paid marrow donor leave. No 13th and 14th accrue in the months without pay (art. 117 of 2013; EUR 244.81 per month at level 4); the caller verifies the three-month limit and certification. Payroll method: AbsenceEvent(no_pay_due=True, suspends_accrual=False), using the verified daily divisor under work_rules.absence_rules."
       },
       {
         "kind": "info",
-        "text": "Supplementary pension, signed 2023 renewal PDF p. 29, https://www.cnel.it/Archivio-Contratti, sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e: \"L’associazione ai predetti Fondi pensioni avviene mediante adesione volontaria\"; \"0,50% della retribuzione utile per il computo del TFR a carico del lavoratore\"; \"0,50% della retribuzione utile per il computo del TFR a carico del datore di lavoro\"; \"una quota una tantum, non utile ai fini pensionistici, da versarsi all’atto dell’iscrizione, pari a euro 15,50 di cui euro 11,88 a carico dell’azienda e euro 3,62 a carico del lavoratore.\" Transformation: no voluntary wage deductions or employer contributions absent affirmative enrolment; if enrolled, 0.5% each side of the TFR base and the stated initial fees. At level 4, EUR 1,468.88 x 0.5% = EUR 7.34 each if the TFR base equals the monthly minimum. Silent worker election after six months is distinct from voluntary contributions: the clause redirects TFR only. TFR diversion options are 3.45% or 6.91% of the TFR base, but no election or base can be inferred. No pension contribution mechanism is wired in this agreement; the census row remains open."
+        "text": "Supplementary pension, signed 2023 renewal PDF p. 29, https://www.cnel.it/Archivio-Contratti, sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e: \"L’associazione ai predetti Fondi pensioni avviene mediante adesione volontaria\"; \"0,50% della retribuzione utile per il computo del TFR a carico del lavoratore\"; \"0,50% della retribuzione utile per il computo del TFR a carico del datore di lavoro\"; \"una quota una tantum, non utile ai fini pensionistici, da versarsi all’atto dell’iscrizione, pari a euro 15,50 di cui euro 11,88 a carico dell’azienda e euro 3,62 a carico del lavoratore.\" Transformation: no voluntary wage deductions or employer contributions absent affirmative enrolment; if enrolled, 0.5% each side of the TFR base and the stated initial fees. At level 4, EUR 1,468.88 x 0.5% = EUR 7.34 each if the TFR base equals the monthly minimum. Silent worker election after six months is distinct from voluntary contributions: the clause redirects TFR only. TFR diversion options are 3.45% or 6.91% of the TFR base, but no election or base can be inferred. The two funds are in parameters.employer_funds, paid only for a worker who joined."
       },
       {
         "kind": "info",
@@ -314,7 +341,7 @@
       },
       {
         "kind": "info",
-        "text": "2023 unpaid elected public/union office leave, PDF p. 5, https://www.cnel.it/Archivio-Contratti, sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e: \"I lavoratori che siano eletti membri del Parlamento nazionale o di assemblee regionali ovvero siano chiamati ad altre funzioni pubbliche elettive possono, a richiesta, essere collocati in aspettativa non retribuita per tutta la durata del loro mandato; la medesima disposizione si applica ai lavoratori chiamati a ricoprire cariche sindacali, provinciali e nazionali.\" Transformation: Unpaid elected public or provincial/national union office leave deducts the unworked days at the normal daily wage over 26. DECLARED READING: the text does not exclude accrual; preserve deferred months and ferie rather than suspending them. At level 4 in April 2026 a whole month deducts EUR 1,468.88; the two extra-month twelfths of EUR 244.81 remain versus EUR 0 under non-accrual. Caller certifies elected office and duration."
+        "text": "2023 unpaid elected public/union office leave, PDF p. 5, https://www.cnel.it/Archivio-Contratti, sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e: \"I lavoratori che siano eletti membri del Parlamento nazionale o di assemblee regionali ovvero siano chiamati ad altre funzioni pubbliche elettive possono, a richiesta, essere collocati in aspettativa non retribuita per tutta la durata del loro mandato; la medesima disposizione si applica ai lavoratori chiamati a ricoprire cariche sindacali, provinciali e nazionali.\" Transformation: Unpaid elected public or provincial/national union office leave deducts the unworked days at the normal daily wage over 26. No 13th and 14th accrue in the months without pay (art. 117 of 2013). DECLARED READING: the ferie accrue, since the text does not exclude them. At level 4 in April 2026 a whole month deducts EUR 1,468.88; and the two twelfths of EUR 244.81. Caller certifies elected office and duration."
       },
       {
         "kind": "info",
@@ -326,7 +353,7 @@
       },
       {
         "kind": "info",
-        "text": "2013 Art. 120 - Rinnovi, PDF p. 82, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf, sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"Nel caso di sospensione o di mancato rinnovo del decreto di nomina a guardia particolare giurata e/o della licenza di porto d’ armi, il datore di lavoro potrà sospendere dal servizio e dalla retribuzione il lavoratore.\" \"Trascorso un periodo di 180 giorni di calendario senza che il lavoratore sia ritornato in possesso dei documenti di cui sopra, il datore di lavoro potrà risolvere il rapporto di lavoro per tale motivo senza preavviso o indennità sostitutiva.\" Transformation: only when the employer elects suspension on the GPG licence loss, an unpaid absence removes the monthly wage (EUR 1,468.88 for April 2026 level 4); after 180 calendar days the employer may end without notice, subject to different local terms. The present rule has no 180-day validation or special end cause, so the census row remains open. The text does not state whether deferred wages accrue during suspension: no unverified deduction is inferred."
+        "text": "2013 Art. 120 - Rinnovi, PDF p. 82, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf, sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"Nel caso di sospensione o di mancato rinnovo del decreto di nomina a guardia particolare giurata e/o della licenza di porto d’ armi, il datore di lavoro potrà sospendere dal servizio e dalla retribuzione il lavoratore.\" \"Trascorso un periodo di 180 giorni di calendario senza che il lavoratore sia ritornato in possesso dei documenti di cui sopra, il datore di lavoro potrà risolvere il rapporto di lavoro per tale motivo senza preavviso o indennità sostitutiva.\" Transformation: only when the employer elects suspension on the GPG licence loss, an unpaid absence removes the monthly wage (EUR 1,468.88 for April 2026 level 4); after 180 calendar days the employer may end without notice, subject to different local terms. The caller states the end of the 180 days: the engine does not check it. No 13th and 14th accrue in the months without pay (art. 117)."
       },
       {
         "kind": "info",
@@ -338,7 +365,7 @@
       },
       {
         "kind": "info",
-        "text": "2013 art. 141, signed PDF p. 97, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"In ogni caso di cessazione del rapporto di lavoro subordinato, il prestatore di lavoro ha diritto al trattamento di fine rapporto.\" Transformation: death is a cessation too; do not suppress accrued TFR merely because the worker died. The signed clause does not state a recipient or a separate death indemnity; do not invent one. Post-1990 TFR remains absent until its entire wage base and the EUR 0.21 discrepancy are resolved. 2013 art. 137, PDF p. 96: \"In caso di richiamo alle armi o di istituzione di un servizio civile obbligatorio tornano in essere le normative già previste nei precedenti CCNL per il servizio militare obbligatorio.\" Transformation: no amount or accrual can be verified without the earlier signed CCNL; military recall remains unverified, not incorrectly treated as paid or unpaid absence."
+        "text": "2013 art. 141, signed PDF p. 97, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"In ogni caso di cessazione del rapporto di lavoro subordinato, il prestatore di lavoro ha diritto al trattamento di fine rapporto.\" Transformation: death is a cessation too; do not suppress accrued TFR merely because the worker died. The signed clause does not state a recipient or a separate death indemnity; do not invent one. The TFR of the months from 2026 is computed on the elements art. 141 lists."
       },
       {
         "kind": "info",
@@ -354,17 +381,34 @@
       },
       {
         "kind": "info",
-        "text": "UNPAID EXTENSIONS: 2023 renewal PDF p. 23, Art. ... - Norma generale, https://www.cnel.it/Archivio-Contratti sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e: \"In casi speciali e giustificati il datore di lavoro potrà concedere, in qualunque epoca dell’anno, congedi non retribuiti.\" DECLARED READING: absence loses cash but, in the absence of an exclusion of seniority or accrual, retains two additional-month twelfths of EUR 244.81 for level 4 April 2026. 2023 renewal PDF p. 24, Art. ... - Congedi per formazione: \"Tale periodo non è computabile nell’anzianità di servizio e non è cumulabile con le ferie, con la malattia e con altri congedi.\" 2013 art. 125 PDF p. 84, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"e comunque di durata non superiore a complessivi sei mesi continuativi, durante il quale non decorrerà retribuzione, né si avrà decorrenza di anzianità per nessuno istituto.\" Transformation: training and post-comporto leave lose cash and all accrual. The caller verifies five years service and eleven-month training cap or clinical documents and six-month extension; an entire April 2026 month loses EUR 1,468.88 wage and EUR 244.81 of two additional-month twelfths. Employment event no_pay_due and suspends_accrual encode both exclusions; a special leave sets no_pay_due only."
+        "text": "UNPAID EXTENSIONS: 2023 renewal PDF p. 23, Art. ... - Norma generale, https://www.cnel.it/Archivio-Contratti sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e: \"In casi speciali e giustificati il datore di lavoro potrà concedere, in qualunque epoca dell’anno, congedi non retribuiti.\" The months lose the pay and the twelfths of the 13th and 14th (art. 117 of 2013; EUR 244.81 at level 4 in April 2026). DECLARED READING: the ferie accrue, since the text does not exclude them. 2023 renewal PDF p. 24, Art. ... - Congedi per formazione: \"Tale periodo non è computabile nell’anzianità di servizio e non è cumulabile con le ferie, con la malattia e con altri congedi.\" 2013 art. 125 PDF p. 84, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"e comunque di durata non superiore a complessivi sei mesi continuativi, durante il quale non decorrerà retribuzione, né si avrà decorrenza di anzianità per nessuno istituto.\" Transformation: training and post-comporto leave lose cash and all accrual. The caller verifies five years service and eleven-month training cap or clinical documents and six-month extension; an entire April 2026 month loses EUR 1,468.88 wage and EUR 244.81 of two additional-month twelfths. Employment event no_pay_due and suspends_accrual encode both exclusions; a special leave sets no_pay_due only."
       },
       {
         "kind": "info",
         "text": "ASSIV art. 61 PDF p. 50: the employer may choose deferred settlement of supplementary work instead of the immediate 38%. Caller supplies PeriodFacts.supplementary_average from payslips for each institute window; None adds nothing. Plain hours with multiplier 1.00 and the paid extra-month and ferie supplements enter TFR when paid. DECLARED READING: the article speaks of \"ratei\", what accrues month by month, so other contractual institutes, including sickness, injury, maternity, notice and Sunday holidays, are not included by this path; at level 4 with ten supplementary hours/month, a whole month of sickness or maternity could be EUR 84.91 more and a 15-day notice EUR 42.45 more if the broader reading is chosen."
+      },
+      {
+        "kind": "info",
+        "text": "RENEWAL FOR THE 5% TAX: the agreement of 16 February 2024 completes that of 30 May 2023 and raises its tables. DECLARED READING: it is a 'rinnovo' for the substitute tax of 5% on the increases (L. 199/2025 art. 1 c. 7), so EUR 90.00 a month at level 4 in March 2026 is taxed at 5%: EUR 26.00 less of tax than at the ordinary rate."
+      },
+      {
+        "kind": "info",
+        "text": "ANNO SOLARE OF THE COMPORTO: art. 125 counts 240 or 300 days 'nell'arco di un anno solare', which it does not define. The engine counts the calendar year, not the 365 days before (Cass. 5288/2023 on another CCNL): it keeps the job longer over a change of year, and the days past 180 of an illness are unpaid either way."
+      },
+      {
+        "kind": "info",
+        "text": "SENIORITY OF WHO WAS IN FORCE ON 8 APRIL 2013: the norma transitoria of art. 111 keeps for them the amounts and the rules before the CCNL of 2013, which the file does not hold; the article also adjusts who had completed the six increments. The engine uses the amounts of 2013: an employer with other amounts states the difference as an individual element."
+      },
+      {
+        "kind": "info",
+        "text": "NIGHT AND RISK ON THE SAME DAY: art. 108 says that the allowances of points 1 (night) and 2 (risk) 'non sono tra loro cumulabili': a night pays its allowance (EUR 5.61 or 4.18), higher than that of the risk, and not the other. The engine has the number of the risk days, not their dates: the caller counts as risk days only those without a night allowance."
       }
     ]
   },
   "verification": {
-    "readiness": "draft",
+    "readiness": "ai_verified",
     "verified_cases": 0,
+    "generated_cases": 1,
     "reviews": [
       {
         "id": "2026-10-18-ai-tables",
@@ -836,9 +880,6 @@
         "independence": "separate_model",
         "checked": [
           "parameters.fourteenth_accrual"
-        ],
-        "rechecks": [
-          "2026-12-24-ai-vigilanza-privata-assiv-fourteenth-accrual"
         ],
         "outcome": "confirmed",
         "sources": [
@@ -2817,8 +2858,491 @@
           "The sickness of art. 50, 75% of three days and 60% in hospital, is not applied: the summary does not print it and art. 124 of 2013 is better for the worker."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-30-assiv-fund-solidarity",
+        "date": "2026-12-30",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "INPS solidarity contribution on the employer share of the two health funds: 2023 health article p. 29, 2013 art. 33 p. 43, and the same rule in the other agreements of the bundle",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          },
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "The 10% due to INPS on the employer share of FASIV and QuAS was missing: employer contributions and cost were EUR 1.00 a month too low for a full-time worker, EUR 2.92 for a Quadro. The pay of the worker does not change. The article of law was not read again here: the bundle already cites it for the health funds of other agreements."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-30-assiv-second-reading-fixes",
+        "date": "2026-12-30",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "The points the second model contradicted, read again on the signed text of 2013 (arts. 76, 77, 84, 88, 89, 105, 112, 113, 116, 117, 141) and on the renewal of 2023",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.time_supplements.individual_elements",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.absence_rules",
+          "work_rules.leave_rules",
+          "work_rules.sunday_holidays",
+          "work_rules.insured_absence.maternity",
+          "parameters.accrual_rule",
+          "parameters.health_funds"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          },
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "Hours worked on a holiday paid the 35% alone: art. 89 pays the hours too (EUR 67.92 more for eight hours at level 4 in April 2026).",
+          "The seven days of art. 76 were missing on the 5+1 rota, and the 6+1+1 rota had twelve days that art. 77 absorbs.",
+          "The unpaid leaves kept the 13th and 14th that art. 117 takes off (EUR 244.81 a month at level 4).",
+          "The month worked in part paid the days covered; art. 113 deducts the days not worked.",
+          "4 October was left out, though art. 88 follows L. 260/1949 as amended.",
+          "The element paid in place of the EBN share was in the TFR, against the closed list of art. 141."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-30-assiv-recall-travel-sources",
+        "date": "2026-12-30",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "The points the second model contradicted in its reading of the corrected statements: signed text of 2013 (arts. 59, 61, 100, 108, 112, 137, 141), agreement of 2004-2008 (art. 137), one-off of 2 December 2024",
+        "checked": [
+          "work_rules.insured_absence.military_recall",
+          "work_rules.travel_allowance",
+          "work_rules.time_supplements.overtime_bands",
+          "parameters.una_tantum",
+          "meta.sources",
+          "census.military_recall_previous_agreement",
+          "census.risk_allowance_fixed_watch_count_room",
+          "census.risk_allowance_road_zone_escort"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/3642",
+            "sha256": "405a20c57c4b8554aed7602e9cf2eb1a1239c3180faff0c20d004c6c492168fb"
+          },
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "07e58eb1af9394264d6736ee1da2e2e50f8ce7425743a77eec6bb8b6e57f6c83"
+          }
+        ],
+        "findings": [
+          "The recall to arms had no rule: it takes the indemnity of L. 653/1940. The earlier rules art. 137 refers to were not found, and the reading is declared.",
+          "The travel allowance left the TFR to the caller: art. 141 lists other elements 'esclusivamente', so it is out.",
+          "The premiums of the supplementary hours left out the superminimo, which art. 61 counts (EUR 0.44 for two hours with EUR 100 of superminimo).",
+          "The allowances of night and risk do not cumulate (art. 108): the caller counts as risk days only those without a night allowance.",
+          "Three texts the rules cite were missing from the sources, and the title of the text of 2013 named a union that did not sign it."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-30-claude-sonnet-5-6-assiv-second-reading",
+        "date": "2026-12-30",
+        "reviewer": "claude-sonnet-5-6",
+        "reviewer_kind": "ai",
+        "independence": "separate_model",
+        "scope": "Rules, coverage notes and census rows compared with the texts, from statements whose names were fixed before the reading; those corrected afterwards were read again, up to the last correction. The verdict counted is the last one of each name. The names with a part of a rule (a level, a band, one field) were read inside the statement of the whole rule. The texts were OCR and text layers, the pay tables also as images. In the last check a script of the reader printed the addresses and hashes of the earlier reviews, not their verdicts.",
+        "checked": [
+          "apprenticeship",
+          "census.annual_leave_five_plus_one",
+          "census.annual_leave_five_plus_two_administrative",
+          "census.annual_leave_six_plus_one_plus_one",
+          "census.annual_leave_termination_accrual",
+          "census.apprentice_pay_level_steps",
+          "census.apprentice_pay_old_sickness",
+          "census.base_salary_commission_producers",
+          "census.base_salary_gpg_levels_2026_2027",
+          "census.base_salary_legacy_ad_personam",
+          "census.base_salary_part_time",
+          "census.base_salary_renewal_minimum_before_all_levels",
+          "census.base_salary_third_element_pre_1996",
+          "census.bereavement_leave_three_days",
+          "census.bilateral_contribution_employer_default",
+          "census.bilateral_contribution_employer_employee",
+          "census.blood_donation_leave_day",
+          "census.break_paid_ten_minutes",
+          "census.cash_handling_local_agreement",
+          "census.child_hospital_ferie_pause",
+          "census.child_sickness_leave_unpaid",
+          "census.contractor_transfer_exit",
+          "census.contractor_transfer_one_off",
+          "census.contractual_assistance_contribution_employer_employee",
+          "census.daily_rest_late_recovery",
+          "census.disability_leave_hourly_daily",
+          "census.disability_leave_three_days_monthly",
+          "census.disciplinary_fine_four_hours",
+          "census.disciplinary_suspension_six_days",
+          "census.drug_rehabilitation_family_unpaid_leave",
+          "census.elected_office_leave_unpaid",
+          "census.election_leave_days_worked",
+          "census.fourteenth_month_gpg_normal_pay",
+          "census.function_allowance_airport_xray",
+          "census.function_allowance_control_room",
+          "census.function_allowance_coordinator",
+          "census.function_allowance_escort_lead",
+          "census.gender_violence_leave_extension_ninety_days",
+          "census.gender_violence_leave_first_ninety_days",
+          "census.gpg_level_progression_18_months",
+          "census.injury_insurance_gpg_death",
+          "census.injury_insurance_gpg_disability_over_50",
+          "census.licence_loss_unpaid_suspension",
+          "census.marriage_leave_fifteen_days",
+          "census.marrow_donation_leave_recovery",
+          "census.maternity_leave_holiday_integration",
+          "census.maternity_leave_net_full_pay",
+          "census.military_recall_previous_agreement",
+          "census.night_work_fixed_watch_count_room",
+          "census.night_work_road_zone_escort",
+          "census.nursing_leave_first_year",
+          "census.one_off_2013_historical",
+          "census.one_off_gpg_2023_2025",
+          "census.overtime_holiday",
+          "census.overtime_rest_day",
+          "census.overtime_union_data_noncompliance",
+          "census.overtime_weekday",
+          "census.paid_time_off_administrative",
+          "census.paid_time_off_court_witness",
+          "census.paid_time_off_gpg_five_plus_one",
+          "census.parental_adoption_fostering",
+          "census.parental_leave_hourly",
+          "census.part_time_elasticity_changed_schedule",
+          "census.paternity_leave_ten_days",
+          "census.post_comporto_six_months_unpaid",
+          "census.precautionary_suspension_paid",
+          "census.prenatal_leave_paid_visits",
+          "census.presence_allowance_administrative",
+          "census.promotion_frozen_steps",
+          "census.promotion_higher_duties",
+          "census.relocation_protected_transfer_no_lump_sum",
+          "census.risk_allowance_fixed_watch_count_room",
+          "census.risk_allowance_road_zone_escort",
+          "census.seniority_actual_first_service",
+          "census.seniority_change_of_contract",
+          "census.seniority_legacy_2013_cohort",
+          "census.seniority_six_steps_by_level",
+          "census.sickness_net_180_days",
+          "census.sickness_ordinary_comporto_240_days",
+          "census.sickness_same_episode_300_day_comporto",
+          "census.study_leave_exam_six_days",
+          "census.study_leave_triennial_150_hours",
+          "census.sunday_holiday_holiday_during_vacation",
+          "census.sunday_holiday_holiday_ordinary_work",
+          "census.sunday_holiday_holiday_rest_overlap",
+          "census.sunday_holiday_rest_day_recovered",
+          "census.sunday_holiday_rest_day_recovered_late",
+          "census.sunday_holiday_sunday_hourly",
+          "census.supplemental_work_beyond_120_hours",
+          "census.supplemental_work_deferred_accruals",
+          "census.supplemental_work_up_to_120_hours",
+          "census.supplementary_health_employer_default",
+          "census.supplementary_health_full_time",
+          "census.supplementary_health_part_time",
+          "census.supplementary_health_quadri_quas",
+          "census.supplementary_pension_voluntary",
+          "census.termination_just_cause_dismissal_no_notice",
+          "census.termination_just_cause_resignation_notice",
+          "census.termination_notice_mother_resignation",
+          "census.termination_notice_other_levels",
+          "census.termination_notice_quadri_first_level",
+          "census.termination_notice_second_level",
+          "census.termination_probation_no_notice_and_accrual",
+          "census.termination_tfr_post_1990",
+          "census.termination_tfr_pre_1990_legacy",
+          "census.thirteenth_month_gpg_with_night_risk_presence",
+          "census.time_bank_five_percent_recovery",
+          "census.travel_allowance_beyond_jurisdiction",
+          "census.travel_allowance_documented_costs",
+          "census.union_dues_delegated_employee",
+          "census.union_leave_assembly_thirteen_hours",
+          "census.union_leave_committee_seventy_hours",
+          "census.union_leave_safety_representative",
+          "census.union_rsa_rsu_permits",
+          "census.unpaid_absence_day",
+          "census.unpaid_absence_hour",
+          "census.unpaid_family_leave_serious_reasons",
+          "census.unpaid_special_leave",
+          "census.unpaid_training_eleven_months",
+          "census.workplace_injury_full_net_advance",
+          "coverage",
+          "coverage.notes",
+          "coverage.notes.0",
+          "coverage.notes.1",
+          "coverage.notes.10",
+          "coverage.notes.11",
+          "coverage.notes.12",
+          "coverage.notes.13",
+          "coverage.notes.14",
+          "coverage.notes.15",
+          "coverage.notes.16",
+          "coverage.notes.17",
+          "coverage.notes.18",
+          "coverage.notes.19",
+          "coverage.notes.2",
+          "coverage.notes.20",
+          "coverage.notes.21",
+          "coverage.notes.22",
+          "coverage.notes.23",
+          "coverage.notes.24",
+          "coverage.notes.25",
+          "coverage.notes.26",
+          "coverage.notes.27",
+          "coverage.notes.28",
+          "coverage.notes.29",
+          "coverage.notes.3",
+          "coverage.notes.30",
+          "coverage.notes.31",
+          "coverage.notes.32",
+          "coverage.notes.33",
+          "coverage.notes.34",
+          "coverage.notes.35",
+          "coverage.notes.36",
+          "coverage.notes.37",
+          "coverage.notes.38",
+          "coverage.notes.39",
+          "coverage.notes.4",
+          "coverage.notes.40",
+          "coverage.notes.41",
+          "coverage.notes.42",
+          "coverage.notes.43",
+          "coverage.notes.44",
+          "coverage.notes.45",
+          "coverage.notes.46",
+          "coverage.notes.47",
+          "coverage.notes.48",
+          "coverage.notes.49",
+          "coverage.notes.5",
+          "coverage.notes.50",
+          "coverage.notes.51",
+          "coverage.notes.6",
+          "coverage.notes.7",
+          "coverage.notes.8",
+          "coverage.notes.9",
+          "levels.base_salary",
+          "levels.provenance",
+          "levels[4].base_salary",
+          "levels[6].base_salary",
+          "meta",
+          "meta.signatories",
+          "meta.sources",
+          "meta.tax_sector",
+          "parameters.accrual_rule",
+          "parameters.additional_months",
+          "parameters.daily_presence_allowances",
+          "parameters.employer_funds",
+          "parameters.fourteenth_accrual",
+          "parameters.fourteenth_payment_day",
+          "parameters.health_funds",
+          "parameters.hourly_divisor",
+          "parameters.parental_leave_accrual",
+          "parameters.renewals",
+          "parameters.seniority_increments",
+          "parameters.seniority_increments.amount_by_level[4]",
+          "parameters.task_allowances",
+          "parameters.una_tantum",
+          "ruleset",
+          "work_rules.absence_rules",
+          "work_rules.absence_rules.daily_divisor_method",
+          "work_rules.absence_rules.provenance",
+          "work_rules.absence_rules.reasons",
+          "work_rules.capability_basis",
+          "work_rules.commission_guarantee",
+          "work_rules.commission_levels",
+          "work_rules.commission_pay",
+          "work_rules.deferred_supplementary_work",
+          "work_rules.fine_caps",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.military_recall",
+          "work_rules.leave_rules",
+          "work_rules.leave_rules.ferie_accrual",
+          "work_rules.notice",
+          "work_rules.parental_hourly",
+          "work_rules.sickness_rules",
+          "work_rules.study_permits",
+          "work_rules.sunday_holidays",
+          "work_rules.thirteenth_presence_allowances",
+          "work_rules.time_supplements.hourly_base_method",
+          "work_rules.time_supplements.individual_elements",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.overtime_bank_fixed_premium",
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.time_supplements.supplement_bands[U_HOLIDAY_2]",
+          "work_rules.time_supplements.supplement_bands[U_SUNDAY_3]",
+          "work_rules.travel_allowance",
+          "work_rules.union_dues"
+        ],
+        "rechecks": [
+          "2026-11-14-ai-vigilanza-privata-assiv-comporto-year",
+          "2026-11-14-ai-vigilanza-privata-assiv-inps-sector",
+          "2026-12-10-ai-vigilanza-privata-assiv-hv17-texts",
+          "2026-12-10-ai-vigilanza-privata-assiv-followups",
+          "2026-12-10-ai-vigilanza-privata-assiv-gpg-rest",
+          "2026-12-22-ai-assiv-notice-note",
+          "2026-12-22-ai-vigilanza-privata-assiv-notice-special-cases",
+          "2026-12-27-gpt-assiv-five-pay-rows",
+          "2026-12-27-160121-gpt-assiv-unpaid-time",
+          "2026-12-27-160336-gpt-assiv-renewal-probation",
+          "2026-12-27-160920-gpt-assiv-funds",
+          "2026-12-27-161150-gpt-assiv-discipline",
+          "2026-12-27-161859-gpt-assiv-holiday",
+          "2026-12-27-162020-gpt-assiv-parental",
+          "2026-12-27-162129-gpt-assiv-tranches",
+          "2026-12-27-162624-gpt-assiv-study",
+          "2026-12-27-162845-gpt-assiv-unpaid-family",
+          "2026-12-27-163605-gpt-assiv-paid-civic",
+          "2026-12-27-163722-gpt-assiv-just-cause",
+          "2026-12-27-164241-gpt-assiv-court-witness",
+          "2026-12-27-164241-gpt-assiv-union-assembly",
+          "2026-12-27-164241-gpt-assiv-prenatal-visit",
+          "2026-12-27-164241-gpt-assiv-disabled-relative",
+          "2026-12-27-164241-gpt-assiv-disabled-worker-hourly",
+          "2026-12-27-164534-gpt-assiv-nursing",
+          "2026-12-27-165124-gpt-assiv-union-dues",
+          "2026-12-27-165356-gpt-assiv-paternity",
+          "2026-12-27-165536-gpt-assiv-union-renewal",
+          "2026-12-27-170023-gpt-assiv-maternity",
+          "2026-12-27-170303-gpt-assiv-injury",
+          "2026-12-27-170329-gpt-assiv-supplementary",
+          "2026-12-27-170740-gpt-assiv-function",
+          "2026-12-27-171019-gpt-assiv-recall",
+          "2026-12-27-assiv-administrative-presence",
+          "2026-12-27-assiv-protected-transfer",
+          "2026-12-27-173011-gpt-assiv-2024-renewal-minimum",
+          "2026-12-27-173658-gpt-assiv-violence",
+          "2026-12-27-174042-gpt-assiv-minima",
+          "2026-12-27-assiv-child-sickness",
+          "2026-12-27-assiv-military-cross-reference",
+          "2026-12-27-assiv-family-rehabilitation-audit",
+          "2026-12-27-assiv-family-rehabilitation-pay",
+          "2026-12-27-assiv-pension-scope",
+          "2026-12-27-assiv-parental-conflict",
+          "2026-12-27-assiv-escort-hours",
+          "2026-12-27-assiv-resignation-cause",
+          "2026-12-27-assiv-quas",
+          "2026-12-27-assiv-elected-leave",
+          "2026-12-27-assiv-precautionary",
+          "2026-12-27-assiv-paid-break",
+          "2026-12-27-assiv-licence-suspension",
+          "2026-12-27-assiv-section-boundary",
+          "2026-12-27-assiv-union-committee",
+          "2026-12-27-assiv-termination-ferie",
+          "2026-12-27-assiv-insured-capital",
+          "2026-12-27-assiv-local-cash-allowance",
+          "2026-12-27-assiv-contractor-steps",
+          "2026-12-27-assiv-elastic-placement",
+          "2026-12-27-assiv-death-recall",
+          "2026-12-27-assiv-vacation-holiday-audit",
+          "2026-12-27-185302-assiv-legacy-elements",
+          "2026-12-27-185536-assiv-paid-safety-time",
+          "2026-12-27-185536-assiv-licence-suspension",
+          "2026-12-27-190106-assiv-pre2013-seniority",
+          "2026-12-27-190107-assiv-holiday-in-maternity",
+          "2026-12-27-190108-assiv-union-overtime",
+          "2026-12-27-190451-assiv-risk",
+          "2026-12-27-190701-assiv-supplementary",
+          "2026-12-27-190824-assiv-parental-legacy",
+          "2026-12-27-190824-assiv-parental-legacy-tfr",
+          "2026-12-28-130547-assiv-pension",
+          "2026-12-28-130821-assiv-permits",
+          "2026-12-28-131156-assiv-oneoff",
+          "2026-12-28-132133-assiv-tfr",
+          "2026-12-28-assiv-commission",
+          "2026-12-28-assiv-commission-correction",
+          "2026-12-28-assiv-holiday-in-ferie",
+          "2026-12-28-141444-assiv-thirteenth-presence",
+          "2026-12-28-assiv-commission-annual",
+          "2026-12-28-assiv-certified-episode",
+          "2026-12-28-assiv-late-daily-rest",
+          "2026-12-28-assiv-time-bank",
+          "2026-12-28-assiv-gpg-progression",
+          "2026-12-28-assiv-promotion",
+          "2026-12-28-assiv-unpaid-extensions",
+          "2026-12-28-assiv-protected-cohort-limit",
+          "2026-12-28-assiv-adoption-parental-accrual",
+          "2026-12-28-assiv-first-service",
+          "2026-12-28-assiv-contractor-exit",
+          "2026-12-28-assiv-child-hospital",
+          "2026-12-28-assiv-rsa-rsu-permits",
+          "2026-12-28-160302-assiv-protected-hire-cohort",
+          "2026-12-30-assiv-apprentice-levels",
+          "2026-12-30-assiv-fund-solidarity",
+          "2026-12-30-assiv-second-reading-fixes",
+          "2026-12-30-assiv-recall-travel-sources",
+          "2026-12-24-ai-vigilanza-privata-assiv-fourteenth-accrual"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          },
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          },
+          {
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Accordo_Integrativo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+            "sha256": "fd68b1595ce13a6013a9d37035311d2466d681eab93c85659ff3e9e0061ab14c"
+          },
+          {
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+            "sha256": "d98f968443033cd953e1a50f6019004eb576292532aea6a89d1c8b105e454d5b"
+          },
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "07e58eb1af9394264d6736ee1da2e2e50f8ce7425743a77eec6bb8b6e57f6c83"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/3642",
+            "sha256": "405a20c57c4b8554aed7602e9cf2eb1a1239c3180faff0c20d004c6c492168fb"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/pdf/allegati/3212KEY-manuale_di_classificazione_dei_datori_di_lavoro_maggio_2021.pdf",
+            "sha256": "ad8704fbb47ccf22b7f3728a2537351294a12b2aa031a7bb2cce88121d884678"
+          }
+        ],
+        "findings": [
+          "Last verdict of 219 statements: 148 confirmed, 44 readings of a silent or unclear text, 3 contradicted, 24 not checkable on these texts (they rest on laws or codes).",
+          "Contradicted and corrected, then read again: hours worked on a holiday, permits of the 5+1 and 6+1+1 rotas, 13th and 14th in unpaid months, month worked in part, travel allowance in the TFR, night and risk on the same day, recall to arms.",
+          "CONTRADICTED and kept, declared: art. 105 counts in the normal pay the third elements of art. 110 (at most EUR 20.66 a month, staff in force on 31 December 1995); the employer states them and they enter the hour, not its premiums nor the travel share.",
+          "CONTRADICTED and kept, declared: a second level apprentice reaches level II after 17 months; the old text puts first a level III super, which has no pay in the tables in force.",
+          "CHOICE: the anno solare of the comporto counted as the calendar year; the accrual of the ferie in the special and elected office leaves; the eight-hour day of the permits.",
+          "NOT_CHECKABLE: the 10% INPS contribution on the health funds, the 5% tax on the increases, the indemnity of L. 653/1940, 4 October.",
+          "The reading of 24 December of the quattordicesima listed the recheck of two rules and had read one: its link is gone, and both were read here."
+        ],
+        "outcome": "flagged"
       }
-    ]
+    ],
+    "owner": "maintainer",
+    "review_due": "2027-02-28"
   },
   "parameters": {
     "parental_leave_accrual": {
@@ -2961,7 +3485,7 @@
         "location": {
           "source_document": {
             "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-            "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+            "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
             "kind": "altro",
             "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
             "published_on": "2013-04-08",
@@ -2992,7 +3516,7 @@
           "location": {
             "source_document": {
               "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
               "kind": "altro",
               "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
               "published_on": "2013-04-08",
@@ -3018,6 +3542,7 @@
     "accrual_rule": {
       "min_days": 15,
       "comparison": "more_than",
+      "unpaid_periods_deducted": true,
       "provenance": {
         "status": "derived",
         "location": {
@@ -3031,9 +3556,9 @@
           },
           "page": "81",
           "section": "Art. 117 - Mensilità supplementari (13ma e 14ma)",
-          "quote": "Nel caso di inizio o cessazione del rapporto di lavoro nel corso dell’anno, il lavoratore avrà diritto, per i mesi di servizio prestato, a tanti dodicesimi della mensilità di cui al presente articolo per quanti sono i mesi rispettivamente maturati nel corso dei periodi sopracitati. A tal fine le frazioni di mese che superino i 15 giorni saranno considerate mese intero."
+          "quote": "Nel caso di inizio o cessazione del rapporto di lavoro nel corso dell’anno, il lavoratore avrà diritto, per i mesi di servizio prestato, a tanti dodicesimi della mensilità di cui al presente articolo per quanti sono i mesi rispettivamente maturati nel corso dei periodi sopracitati. A tal fine le frazioni di mese che superino i 15 giorni saranno considerate mese intero. [...] Dall’ammontare della 13ma e 14ma mensilità saranno detratti i ratei relativi ai periodi in cui non\nsia stata eventualmente corrisposta dal datore di lavoro la retribuzione per una delle cause\npreviste dal presente Contratto."
         },
-        "transformation": "Fractions of a month of more than 15 days count as a whole month.",
+        "transformation": "Fractions of a month of more than 15 days count as a whole month. The periods without pay accrue neither the 13th nor the 14th, whatever the article of the leave says or leaves out.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3143,7 +3668,7 @@
         },
         "alternative_extra_months": true,
         "alternative_in_pay": true,
-        "alternative_tfr": true,
+        "alternative_tfr": false,
         "provenance": {
           "status": "verified",
           "location": {
@@ -3158,7 +3683,7 @@
             "section": "Articolo 3 - Finanziamento",
             "quote": "la quota contrattuale di servizio\nper il relativo finanziamento è fissata nella misura globale del 0,20 per cento di paga base e\ncontingenza, per ogni mensilità (comprese le mensilità supplementari), di cui 0,10 per cento a carico\ndel datore di lavoro e 0,10 per cento a carico del lavoratore.\n\n(2) Le Parti si danno atto che nel computo degli aumenti del CCNL si è tenuto conto dell'obbligatorietà\ndel contributo alla bilateralità nazionale dello 0,20 per cento su paga base e contingenza per\ndipendente. Conseguentemente, con la medesima decorrenza, l'azienda che ometta il versamento\ndelle suddette quote, è tenuta a corrispondere al lavoratore un elemento distinto della retribuzione\nnon assorbibile di importo pari allo 0,30 per cento di paga base e contingenza, per ogni mensilità\n(comprese le mensilità supplementari), e che rientra nella retribuzione di fatto, di cui all'alt. 112\nCCNL e la stessa rimane comunque obbligata, verso i lavoratori aventi diritto, all'erogazione delie\nprestazioni assicurate dall'Ente bilaterale. [...] (2) Le Parti si danno atto che nel computo degli aumenti del CCNL si è tenuto conto dell'obbligatorietà\ndel contributo alla bilateralità nazionale dello 0,20 per cento su paga base e contingenza per\ndipendente. Conseguentemente, con la medesima decorrenza, l'azienda che ometta il versamento\ndelle suddette quote, è tenuta a corrispondere al lavoratore un elemento distinto della retribuzione\nnon assorbibile di importo pari allo 0,30 per cento di paga base e contingenza, per ogni mensilità\n(comprese le mensilità supplementari), e che rientra nella retribuzione di fatto, di cui all'alt. 112\nCCNL e la stessa rimane comunque obbligata, verso i lavoratori aventi diritto, all'erogazione delie\nprestazioni assicurate dall'Ente bilaterale."
           },
-          "transformation": "The employer and worker each pay 0.1% of the consolidated minimum on fourteen pays; if omitted the worker receives 0.3% on fourteen pays, included in actual pay and TFR.",
+          "transformation": "The employer and the worker each pay 0.1% of the consolidated minimum on fourteen pays; if omitted the worker receives 0.3% on fourteen pays, in the retribuzione di fatto. It is out of the TFR: art. 141 (PDF p. 99) computes 'esclusivamente' the elements it lists, and this one is not there.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -3270,6 +3795,7 @@
         },
         "alternative_extra_months": true,
         "alternative_in_pay": true,
+        "solidarity_rate": "0.1",
         "provenance": {
           "status": "verified",
           "location": {
@@ -3284,7 +3810,7 @@
             "section": "Art. Assistenza sanitaria integrativa (2)-(3), (7)",
             "quote": "Sono iscritti a Fondo Fasiv i lavoratori dipendenti da aziende assunti a tempo indeterminato con contratto\na tempo pieno o parziale e gli apprendisti, con esclusione dei Quadri per i quali continuerà a trovare\napplicazione la specifica normativa di cui all'articolo ... del presente contratto. Sono altresì iscritti a Fondo\nFasiv i lavoratori dipendenti assunti con contratto a tempo determinato di durata pari o superiore a 6 mesi.\n(3) Per il finanziamento del Fondo Fasiv è dovuto un contributo a carico dell'azienda, pari a:\n\n-  peril personale assunto a tempo pieno: 10 euro mensili per ciascun iscritto;\n\n-  peril personale assunto a tempo parziale: 7 euro mensili per ciascun iscritto. [...] (7) L'azienda che ometta il versamento delle suddette quote è tenuta ad erogare al lavoratore un elemento\ndistinto della retribuzione non assorbibile di importo pari ad euro 30,00 lordi, da corrispondere per ciascuna\nmensilità ivi incluse quelle aggiuntive e che rientra nella retribuzione, di cui all’articolo ... , fermo restando il\ndiritto del lavoratore al risarcimento del maggior danno subito."
           },
-          "transformation": "Full-time permanent and apprentices EUR 10 monthly, part time EUR 7; fixed-term six months or longer included. Not quadri. When omitted, EUR 30 each month and extra pay, in actual pay. The contribution itself is monthly, not on extra pays. DECLARED READING: the full EUR 30 is due even for part time, EUR 15 more than pro-rata at 20/40 hours.",
+          "transformation": "Full-time permanent and apprentices EUR 10 monthly, part time EUR 7; fixed-term six months or longer included. Not quadri. When omitted, EUR 30 each month and extra pay, in actual pay. The contribution itself is monthly, not on extra pays. DECLARED READING: the full EUR 30 is due even for part time, EUR 15 more than pro-rata at 20/40 hours. The employer also owes INPS 10% of its share as solidarity contribution (D.L. 103/1991 art. 9-bis, converted by L. 166/1991): EUR 1.00 a month full time, 0.70 part time.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -3325,12 +3851,13 @@
             ]
           }
         },
+        "solidarity_rate": "0.1",
         "provenance": {
           "status": "verified",
           "location": {
             "source_document": {
               "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
               "kind": "altro",
               "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
               "published_on": "2013-04-08",
@@ -3340,7 +3867,7 @@
             "section": "Art. 33 - Norme speciali per i Quadri",
             "quote": "Il contributo obbligatorio a favore del QUAS è fissato nella misura di 406,00 euro annue ( il contributo ripartito è ripartito nella seguente modalità: 350 euro a carico del datore di lavoro e 56 euro a carico del lavoratore) I versamenti delle relative quote sia per le aziende che per i Quadri decorreranno dal 1° febbraio 2013."
           },
-          "transformation": "For level Q only, charge the employer EUR 350 and withhold EUR 56 annually, in twelve monthly instalments (EUR 29.17 and EUR 4.67 per month, rounding per instalment). No first-enrolment fee is stated. The 2023 renewal excludes Quadri from FASIV and retains this article.",
+          "transformation": "For level Q only, charge the employer EUR 350 and withhold EUR 56 annually, in twelve monthly instalments (EUR 29.17 and EUR 4.67 per month, rounding per instalment). No first-enrolment fee is stated. The 2023 renewal excludes Quadri from FASIV and retains this article. The employer also owes INPS 10% of its share as solidarity contribution (D.L. 103/1991 art. 9-bis, converted by L. 166/1991): EUR 2.92 a month.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -3374,7 +3901,7 @@
           "location": {
             "source_document": {
               "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
               "kind": "altro",
               "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
               "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
@@ -3415,7 +3942,7 @@
           "location": {
             "source_document": {
               "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
               "kind": "altro",
               "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
               "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
@@ -3456,7 +3983,7 @@
           "location": {
             "source_document": {
               "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
               "kind": "altro",
               "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
               "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
@@ -3497,7 +4024,7 @@
           "location": {
             "source_document": {
               "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
               "kind": "altro",
               "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
               "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
@@ -3539,7 +4066,7 @@
           "location": {
             "source_document": {
               "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
               "kind": "altro",
               "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
               "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
@@ -3582,7 +4109,7 @@
           "location": {
             "source_document": {
               "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
               "kind": "altro",
               "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
               "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
@@ -3673,7 +4200,7 @@
         "location": {
           "source_document": {
             "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-            "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+            "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
             "kind": "altro",
             "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
             "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
@@ -3921,7 +4448,7 @@
             "section": "UNA TANTUM GPG",
             "quote": "Livello Parametri set-23 set-24 set-25 TOT.\nQ 270 260,36 260,36 250,71 771,43\n1 220 212,14 212,14 204,29 628,57\n2 200 192,86 192,86 185,71 571,43\n3 168 162,00 162,00 156,00 480,00\n4 140 135,00 135,00 130,00 400,00\n5 132 127,29 127,29 122,57 377,14\n6 100 96,43 96,43 92,86 285,71"
           },
-          "transformation": "Only in service on 30 May 2023 and September 2025; one full tranche per printed level, part-time prorated, outside TFR. Level table from signed renewal 2023 p.43: Q 270 260,36 260,36 250,71 771,43; 1 220 212,14 212,14 204,29 628,57; 2 200 192,86 192,86 185,71 571,43; 3 168 162,00 162,00 156,00 480,00; 4 140 135,00 135,00 130,00 400,00; 5 132 127,29 127,29 122,57 377,14; 6 100 96,43 96,43 92,86 285,71. Contractor-transfer pro-rata settlement not modelled.",
+          "transformation": "Only in service on 30 May 2023 and September 2025; one full tranche per printed level, part-time prorated, outside TFR. Level table from signed renewal 2023 p.43: Q 270 260,36 260,36 250,71 771,43; 1 220 212,14 212,14 204,29 628,57; 2 200 192,86 192,86 185,71 571,43; 3 168 162,00 162,00 156,00 480,00; 4 140 135,00 135,00 130,00 400,00; 5 132 127,29 127,29 122,57 377,14; 6 100 96,43 96,43 92,86 285,71. Contractor-transfer pro-rata settlement not modelled. The tranches of September 2023 and September 2024 fell before the first year the engine computes. Point 2 asks to be in the sector on 30 May 2023, not with the same employer, and the rule reads the hire of this employer: who came from another firm of the sector is due the whole tranche too, stated by the caller. Point 5 splits it between the firms in the changes of contractor from 1 October 2024 to 30 September 2025. Nothing of it falls in the years a run computes.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -5783,7 +6310,7 @@
     "effective_from": "2023-06-01",
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
-    "source_hash": "626b524ab67d222baef08f1649eee1c1e7a48c7ab126152bbfa9abca21068319",
+    "source_hash": "02208d36756afcd77ffc8cece6ea9af87f2cc062b81ceafc6717d440db6f6d72",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5822,7 +6349,7 @@
               "section": "Art. 116 lett. c",
               "quote": "Le maggiorazioni per lavoro festivo e lavoro straordinario si calcolano sulla quota giornaliera od oraria della normale retribuzione di cui all'art. 105, con le seguenti percentuali: c) 30% dal primo aprile 2006 per le ore prestate in giorni feriali, secondo quanto previsto dall'art. 79, dal personale del ruolo tecnico-operativo e oltre la 40ma ora settimanale, dal personale del ruolo amministrativo;"
             },
-            "transformation": "30% of the hourly normale retribuzione for overtime on a weekday, at night too: art. 75 c. 1 (p. 55) grants no maggiorazione for night work but the daily allowance of art. 108. The renewal of 30 May 2023 (sha256 44f75506...) and the agreement of 16 February 2024 (sha256 fd68b159...) amend the minima, the una tantum and the servizi fiduciari section, not this article.",
+            "transformation": "30% of the hourly normale retribuzione for overtime on a weekday, at night too: art. 75 c. 1 (p. 55) grants no maggiorazione for night work but the daily allowance of art. 108. The renewal of 30 May 2023 (sha256 44f75506...) and the agreement of 16 February 2024 (sha256 fd68b159...) do not amend this article.",
             "note": "Scanned PDF: the quote is read from the OCR of the page.",
             "extraction": {
               "method": "ai",
@@ -5866,7 +6393,7 @@
               "section": "Art. 116 lett. d",
               "quote": "Le maggiorazioni per lavoro festivo e lavoro straordinario si calcolano sulla quota giornaliera od oraria della normale retribuzione di cui all'art. 105, con le seguenti percentuali: d) 35% per tutte le ore prestate, oltre i limiti dell'orario giornaliero contrattuale, nel giorno di riposo settimanale con diritto al recupero;"
             },
-            "transformation": "35% for the hours beyond the daily schedule on the weekly rest day, with the right to the compensatory rest. The renewal of 30 May 2023 (sha256 44f75506...) and the agreement of 16 February 2024 (sha256 fd68b159...) amend the minima, the una tantum and the servizi fiduciari section, not this article.",
+            "transformation": "35% for the hours beyond the daily schedule on the weekly rest day, with the right to the compensatory rest. The renewal of 30 May 2023 (sha256 44f75506...) and the agreement of 16 February 2024 (sha256 fd68b159...) do not amend this article.",
             "note": "Scanned PDF: the quote is read from the OCR of the page.",
             "extraction": {
               "method": "ai",
@@ -5911,7 +6438,7 @@
               "section": "Art. 116 lett. e",
               "quote": "Le maggiorazioni per lavoro festivo e lavoro straordinario si calcolano sulla quota giornaliera od oraria della normale retribuzione di cui all'art. 105, con le seguenti percentuali: e) 40% per tutte le ore prestate, oltre i limiti dell'orario giornaliero contrattuale, nei giorni di festività nazionali ed infrasettimanali di cui al precedente art. 88. Tutte le maggiorazioni previste dal presente Contratto non sono cumulabili tra loro, nel senso che la percentuale maggiore assorbe la minore."
             },
-            "transformation": "40% for all the hours beyond the daily schedule on a national or weekday holiday, at night too; the higher maggiorazione absorbs the lower. The renewal of 30 May 2023 (sha256 44f75506...) and the agreement of 16 February 2024 (sha256 fd68b159...) amend the minima, the una tantum and the servizi fiduciari section, not this article.",
+            "transformation": "40% for all the hours beyond the daily schedule on a national or weekday holiday, at night too; the higher maggiorazione absorbs the lower. The renewal of 30 May 2023 (sha256 44f75506...) and the agreement of 16 February 2024 (sha256 fd68b159...) do not amend this article.",
             "note": "Scanned PDF: the quote is read from the OCR of the page.",
             "extraction": {
               "method": "ai",
@@ -5955,7 +6482,7 @@
               "section": "Art. 61 - Lavoro supplementare, comma 2",
               "quote": "Il relativo conguaglio potrà avvenire, tenuto conto delle esigenze aziendali o sotto forma di integrazione diretta a percentuale (38%) della retribuzione del lavoro supplementare oppure, in occasione della liquidazione dei suddetti istituti contrattuali, secondo quanto previsto dal CCNL."
             },
-            "transformation": "For a worker whose employer uses the immediate settlement option, each supplementary hour pays normal hourly pay plus 38% settling accrual of contractual institutes; hours above 120 annually require an additional 50% and are not represented by this band.",
+            "transformation": "For a worker whose employer uses the immediate settlement option, each supplementary hour pays normal hourly pay plus 38% settling accrual of contractual institutes; hours above 120 annually require an additional 50% and are not represented by this band. The 38% is on the 'retribuzione del lavoro supplementare', the hour with its superminimo.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -5966,11 +6493,12 @@
               "verification_status": "verified",
               "review_id": "2026-11-08-gpt-vigilanza-privata-assiv-injury-top-up"
             }
-          }
+          },
+          "premium_on_actual_pay": true
         },
         {
           "code": "OT_ELASTIC_PLACEMENT",
-          "description": "20% on all hours moved under agreed part-time elasticity",
+          "description": "20% on the whole of the work done under a changed placement",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -5989,7 +6517,7 @@
             "location": {
               "source_document": {
                 "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
                 "kind": "altro",
                 "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
                 "published_on": "2013-04-08",
@@ -5999,7 +6527,7 @@
               "section": "Art. 59 - Clausole elastiche del rapporto di lavoro a tempo parziale",
               "quote": "Lo svolgimento di detta prestazione lavorativa comporta altresì a favore del lavoratore il diritto ad una maggiorazione della normale retribuzione di cui al successivo art. 105 dell’intera prestazione, nella misura del 20%."
             },
-            "transformation": "An agreed change of time placement pays 20% of the normal hourly wage for every shifted hour, even where only part of the schedule moves. The ordinary hours remain in the monthly wage; this event pays the premium alone. The worker must have consented in writing and received ten days notice before the employer states shifted hours. Four shifted level-4 hours in April 2026 pay EUR 6.79.",
+            "transformation": "An agreed change of time placement pays 20% of the normal hourly wage for every hour of the shift. The ordinary hours remain in the monthly wage; this event pays the premium alone. The worker must have consented in writing and received ten days notice before the employer states the hours. Four level-4 hours in April 2026 pay EUR 6.79. The article pays it on 'l'intera prestazione': the caller states every hour of the shift whose placement changed, not only those that moved.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -6042,7 +6570,7 @@
               "section": "Art. 61 - Lavoro supplementare, comma 3",
               "quote": "Le ore di lavoro supplementari, di fatto svolte in misura eccedente quella consentita ai sensi del 1° comma del presente articolo, comportano, in aggiunta alla maggiorazione di cui al precedente comma, l’applicazione di una ulteriore maggiorazione del 50% sull’importo della retribuzione oraria di fatto per esse dovuta."
             },
-            "transformation": "When the stated yearly hours before the event exceed 120, add 50 percentage points to the optional 38% immediate settlement band, for 88% overall. The caller states yearly_overtime_hours_before; the 120-hour limit is a secondary constraint, not a reason to omit pay.",
+            "transformation": "When the stated yearly hours before the event exceed 120, add 50 percentage points to the optional 38% immediate settlement band, for 88% overall. The caller states yearly_overtime_hours_before; the 120-hour limit is a secondary constraint, not a reason to omit pay. The 50% is on the 'retribuzione oraria di fatto' and the 38% on the 'retribuzione del lavoro supplementare', so a superminimo counts in both.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -6054,7 +6582,8 @@
               "review_id": "2026-12-27-190701-assiv-supplementary"
             }
           },
-          "hour_threshold_per_year": "120"
+          "hour_threshold_per_year": "120",
+          "premium_on_actual_pay": true
         },
         {
           "code": "OT_RIPOSO_GIORNALIERO_TARDIVO",
@@ -6077,7 +6606,7 @@
             "location": {
               "source_document": {
                 "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
                 "kind": "altro",
                 "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
                 "published_on": "2013-04-08",
@@ -6115,32 +6644,32 @@
               }
             ]
           },
-          "hours_paid_apart": false,
+          "hours_paid_apart": true,
           "provenance": {
             "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
                 "kind": "altro",
                 "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
                 "published_on": "2013-04-08",
                 "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
               },
-              "page": "79",
-              "section": "Art. 116(a)",
-              "quote": "a) 35% per le ore di lavoro normale - nei limiti dell’orario giornaliero contrattuale - prestate nei giorni di festività nazionali ed infrasettimanali di cui al precedente art. 88;"
+              "page": "62-63, 79",
+              "section": "Art. 89 c. 3; Art. 116(a)",
+              "quote": "Trattandosi di attività a ciclo continuo, al personale di turno che presti la propria opera nelle\nfestività nazionali e infrasettimanali elencate nel precedente articolo, è dovuta, oltre alla\n[...]\nretribuzione mensile di fatto di cui all’art. 112, la quota giornaliera od oraria di tale retribuzione\nper le ore di lavoro effettivamente prestate con la maggiorazione prevista al successivo art. 116."
             },
-            "transformation": "For eight ordinary holiday hours add only 35% of the monthly base divided by 173 for each hour; base hours are already paid in the month.",
+            "transformation": "The hours worked on a holiday are paid on top of the monthly pay, at the monthly retribuzione di fatto over 173, with the 35% of art. 116(a) on the normale retribuzione: 135% in all for who has no individual element. Before 30 December 2026 the file added the 35% alone.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2013-02-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-30T14:00:00+01:00",
+              "effective_from": "2023-06-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-30T14:00:00+01:00",
               "verification_status": "verified",
-              "review_id": "2026-11-15-ai-vigilanza-privata-assiv-time-supplements"
+              "review_id": "2026-12-30-assiv-second-reading-fixes"
             }
           }
         },
@@ -6216,7 +6745,7 @@
               "section": "Art. 108 Indennità relative ai servizi prestati, tabella punto 1",
               "quote": "Pertanto le indennità giornaliere a valere su tutto il territorio nazionale saranno le seguenti: Tabella RUOLO TECNICO OPERATIVO Importo al 1 febbraio 2013 INDENNITA' PER LAVORO NOTTRURNO (giornaliera) Indennità per lavoro notturno (giornaliera) Zona stradale e trasporto-scorta valori Euro 5,61 Piantonamento fisso, sala conta e centrale operativa Euro 4,18"
             },
-            "transformation": "EUR 5.61 for each night of the zona stradale e trasporto-scorta valori service. The allowances 'sono corrisposte per ogni giornata di effettiva presenza, non sono tra loro cumulabili e sono utili ai soli fini del computo della 13.ma mensilità' (same page); art. 75 c. 1 (p. 55) grants no other maggiorazione for night work. The renewal of 30 May 2023 (sha256 44f75506...) and the agreement of 16 February 2024 (sha256 fd68b159...) amend the minima, the una tantum and the servizi fiduciari section, not this article.",
+            "transformation": "EUR 5.61 for each night of the zona stradale e trasporto-scorta valori service. The allowances 'sono corrisposte per ogni giornata di effettiva presenza, non sono tra loro cumulabili e sono utili ai soli fini del computo della 13.ma mensilità' (same page); art. 75 c. 1 (p. 55) grants no other maggiorazione for night work. The renewal of 30 May 2023 (sha256 44f75506...) and the agreement of 16 February 2024 (sha256 fd68b159...) do not amend this article.",
             "note": "Scanned PDF: the quote is read from the OCR of the page.",
             "extraction": {
               "method": "ai",
@@ -6260,7 +6789,7 @@
               "section": "Art. 108 Indennità relative ai servizi prestati, tabella punto 1",
               "quote": "Pertanto le indennità giornaliere a valere su tutto il territorio nazionale saranno le seguenti: Tabella RUOLO TECNICO OPERATIVO Importo al 1 febbraio 2013 INDENNITA' PER LAVORO NOTTRURNO (giornaliera) Indennità per lavoro notturno (giornaliera) Zona stradale e trasporto-scorta valori Euro 5,61 Piantonamento fisso, sala conta e centrale operativa Euro 4,18"
             },
-            "transformation": "EUR 4.18 for each night of the piantonamento fisso, sala conta e centrale operativa service. The allowances 'sono corrisposte per ogni giornata di effettiva presenza, non sono tra loro cumulabili e sono utili ai soli fini del computo della 13.ma mensilità' (same page); art. 75 c. 1 (p. 55) grants no other maggiorazione for night work. The renewal of 30 May 2023 (sha256 44f75506...) and the agreement of 16 February 2024 (sha256 fd68b159...) amend the minima, the una tantum and the servizi fiduciari section, not this article.",
+            "transformation": "EUR 4.18 for each night of the piantonamento fisso, sala conta e centrale operativa service. The allowances 'sono corrisposte per ogni giornata di effettiva presenza, non sono tra loro cumulabili e sono utili ai soli fini del computo della 13.ma mensilità' (same page); art. 75 c. 1 (p. 55) grants no other maggiorazione for night work. The renewal of 30 May 2023 (sha256 44f75506...) and the agreement of 16 February 2024 (sha256 fd68b159...) do not amend this article.",
             "note": "Scanned PDF: the quote is read from the OCR of the page.",
             "extraction": {
               "method": "ai",
@@ -6296,7 +6825,7 @@
             "location": {
               "source_document": {
                 "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
                 "kind": "altro",
                 "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
                 "pages": [],
@@ -6343,7 +6872,7 @@
             "location": {
               "source_document": {
                 "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
                 "kind": "altro",
                 "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
                 "pages": [],
@@ -6383,7 +6912,7 @@
           "section": "Art. 105 Retribuzione normale; art. 115 divisore; art. 116 base",
           "quote": "Per normale retribuzione si intende a tutti gli effetti previsti dal presente Contratto quella costituita dai seguenti elementi: 1. salario unico nazionale (paga base tabellare conglobata) di cui al successivo art. 106; 2. eventuali terzi elementi di cui al successivo art. 110; 3. eventuali scatti di anzianità di cui al successivo art. 111."
         },
-        "transformation": "The supplements are measured on the normale retribuzione (paga conglobata and scatti, minimo_e_anzianita) over 173: art. 115 (p. 77) 'si ottiene dividendo convenzionalmente la retribuzione stessa per 173'; art. 116 (p. 77) computes the holiday and overtime maggiorazioni 'sulla quota giornaliera od oraria della normale retribuzione di cui all'art. 105'. The renewal of 30 May 2023 (sha256 44f75506...) and the agreement of 16 February 2024 (sha256 fd68b159...) amend the minima, the una tantum and the servizi fiduciari section, not this article.",
+        "transformation": "The supplements are measured on the normale retribuzione (paga conglobata and scatti, minimo_e_anzianita) over 173: art. 115 (p. 77) 'si ottiene dividendo convenzionalmente la retribuzione stessa per 173'; art. 116 (p. 77) computes the holiday and overtime maggiorazioni 'sulla quota giornaliera od oraria della normale retribuzione di cui all'art. 105'. The renewal of 30 May 2023 (sha256 44f75506...) and the agreement of 16 February 2024 (sha256 fd68b159...) do not amend this article.",
         "note": "Scanned PDF: the quote is read from the OCR of the page.",
         "extraction": {
           "method": "ai",
@@ -6403,7 +6932,7 @@
         "location": {
           "source_document": {
             "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-            "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+            "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
             "kind": "altro",
             "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
             "published_on": "2013-04-08",
@@ -6425,6 +6954,36 @@
           "review_id": "2026-12-28-assiv-time-bank"
         },
         "note": "Same text on the page image of the ASSIV copy (https://www.assiv.it/wp-content/uploads/2018/11/CCNL_Filcams_Fisascat_.pdf, sha256 49a3b6b6076d2c01285bc8eda68db41ac9f1c02f0cbc56dc36eb42d42b086cab, PDF p. 79), read by OCR."
+      },
+      "individual_elements": {
+        "in_hourly_base": "hour_only",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
+              "kind": "altro",
+              "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+              "published_on": "2013-04-08",
+              "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+            },
+            "page": "62-63, 77, 79",
+            "section": "Arts. 89, 112, 116",
+            "quote": "Le maggiorazioni per lavoro festivo e lavoro straordinario si calcolano sulla quota giornaliera od\noraria della normale retribuzione di cui all’art. 105"
+          },
+          "transformation": "The superminimi are of the retribuzione di fatto (art. 112), which pays the hour (art. 89 for the holiday), not of the normale retribuzione (art. 105), the base of the maggiorazioni. DECLARED READING for the overtime hour: art. 116 names the base of the premium alone, and the hour follows art. 89. The third elements of art. 110, closed to who was in force on 31 December 1995, are of the normale retribuzione too: a caller who states one as an individual element has it in the hour and not in the premium.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-30T14:00:00+01:00",
+            "effective_from": "2023-06-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-30T14:00:00+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-30-assiv-second-reading-fixes"
+          }
+        }
       }
     },
     "absence_rules": {
@@ -6435,17 +6994,17 @@
         "location": {
           "source_document": {
             "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-            "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+            "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
             "kind": "altro",
             "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
             "published_on": "2013-04-08",
             "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
           },
           "page": "79",
-          "section": "Art. 115 - Paga giornaliera e oraria",
+          "section": "Art. 115 - Paga giornaliera e oraria; Art. 113 c. 3",
           "quote": "La quota giornaliera della retribuzione mensile normale e di quella di fatto, agli effetti contrattualmente previsti, si ottiene dividendo convenzionalmente la retribuzione stessa per 26."
         },
-        "transformation": "The daily quota is the monthly pay over 26.",
+        "transformation": "The daily quota is the monthly pay over 26. A month worked in part loses one quota for each day not worked (art. 113, PDF p. 79: 'verranno detratte le quote di retribuzione giornaliera od oraria relative rispettivamente alle giornate od ore non lavorate'). DECLARED READING: with less than half of the month worked the quotas of the days worked are paid, since in a month of 27 payable days the deduction would leave less than those.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -6466,7 +7025,7 @@
             "location": {
               "source_document": {
                 "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
                 "kind": "altro",
                 "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
                 "published_on": "2013-04-08",
@@ -6519,6 +7078,12 @@
             }
           }
         }
+      ],
+      "quota_per_absent_day": true,
+      "half_month_categories": [
+        "operaio",
+        "impiegato",
+        "quadro"
       ]
     },
     "leave_rules": {
@@ -6532,7 +7097,7 @@
             "location": {
               "source_document": {
                 "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
                 "kind": "altro",
                 "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
                 "published_on": "2013-04-08",
@@ -6563,7 +7128,7 @@
             "location": {
               "source_document": {
                 "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
                 "kind": "altro",
                 "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
                 "published_on": "2013-04-08",
@@ -6594,7 +7159,7 @@
             "location": {
               "source_document": {
                 "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
                 "kind": "altro",
                 "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
                 "published_on": "2013-04-08",
@@ -6625,7 +7190,7 @@
           "location": {
             "source_document": {
               "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
               "kind": "altro",
               "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
               "published_on": "2013-04-08",
@@ -6657,7 +7222,7 @@
           "location": {
             "source_document": {
               "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
               "kind": "altro",
               "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
               "published_on": "2013-04-08",
@@ -6667,7 +7232,7 @@
             "section": "Art. 87 - Risoluzione del rapporto di lavoro; Art. 115 - Paga giornaliera e oraria",
             "quote": "In caso di risoluzione del rapporto di lavoro, spetteranno al lavoratore tanti dodicesimi del periodo di ferie quanti sono i mesi di effettivo servizio prestato per l’anno di competenza. Le frazioni di mese superiori a 15 giorni verranno considerate mese intero. [Art. 115] La quota giornaliera della retribuzione mensile normale e di quella di fatto, agli effetti contrattualmente previsti, si ottiene dividendo convenzionalmente la retribuzione stessa per 26."
           },
-          "transformation": "The twelfths of ferie left at the end of the employment are paid at the daily quota of art. 115, the monthly pay over 26: art. 87 owes them without naming their quota. The file has no permit buckets (the permits of art. 84 not taken are paid in January, a deadline, not a termination basis).",
+          "transformation": "The twelfths of ferie left at the end of the employment are paid at the daily quota of art. 115, the monthly pay over 26: art. 87 owes them without naming their quota. The permits of art. 84 not taken are paid in January, a deadline, not a termination basis.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -6686,7 +7251,7 @@
         "location": {
           "source_document": {
             "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-            "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+            "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
             "kind": "altro",
             "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
             "published_on": "2013-04-08",
@@ -6728,7 +7293,7 @@
                 "location": {
                   "source_document": {
                     "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-                    "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+                    "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
                     "kind": "altro",
                     "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
                     "published_on": "2013-04-08",
@@ -6757,7 +7322,7 @@
             "location": {
               "source_document": {
                 "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
                 "kind": "altro",
                 "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
                 "published_on": "2013-04-08",
@@ -6767,7 +7332,7 @@
               "section": "Art. 84 - Permessi Annuali",
               "quote": "-   le cinque ex festività religiose e nazionali di cui alla Legge 5 marzo 1977, n. 54 e successive\n        modificazioni e la festa del Santo Patrono sono trasformate in permessi annuali.\nIn caso di prestazione lavorativa ridotta nel corso dell’anno di calendario per assunzione,\ncessazione o assenza senza diritto alla retribuzione, al lavoratore verrà corrisposto un dodicesimo\ndei permessi di cui al presente articolo per ogni mese intero di servizio prestato (le frazioni\nsuperiori a 15 giorni sono considerate mese intero), non computandosi, a tal fine, i periodi in cui\nnon è dovuta - a carico del datore di lavoro - retribuzione secondo norme di legge o di Contratto."
             },
-            "transformation": "Six replaced holidays at eight hours each, accrued by twelfths of fully paid months or fractions over 15 days.",
+            "transformation": "Six replaced holidays at eight hours each, accrued by twelfths of fully paid months or fractions over 15 days. None on the 6+1+1 rota, whose art. 77 (PDF p. 58) says 'restano assorbiti tutti i permessi previsti dal presente Contratto'; the ministerial cost table of 2013 has none there either, while an unsigned summary of the same years leaves six days (EUR 339 a year at level 4 in April 2026).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -6778,7 +7343,10 @@
               "verification_status": "verified",
               "review_id": "2026-12-28-130821-assiv-permits"
             }
-          }
+          },
+          "excluded_roles": [
+            "rota_6_1_1"
+          ]
         },
         {
           "bucket": "rol",
@@ -6791,37 +7359,38 @@
           "day_hours": "8",
           "unpaid_days_unserved": true,
           "excluded_roles": [
-            "amministrativo"
+            "amministrativo",
+            "rota_6_1_1"
           ],
           "extra_hours": [
             {
-              "hours": "8",
-              "role": "gpg_5_1",
+              "hours": "64",
+              "role": "rota_5_1",
               "provenance": {
                 "status": "verified",
                 "location": {
                   "source_document": {
                     "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-                    "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+                    "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
                     "kind": "altro",
                     "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
                     "published_on": "2013-04-08",
                     "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
                   },
-                  "page": "60",
-                  "section": "Art. 84 - Permessi Annuali",
-                  "quote": "-   restano confermate sei giornate di permessi annuali retribuiti;\n\n    -   resta confermata una ulteriore giornata di permesso annuale unicamente al personale cui\n        si applica il sistema 5 + 1."
+                  "page": "56-57, 60",
+                  "section": "Art. 76 - Sistema 5+1; Art. 84",
+                  "quote": "verranno concessi sette giorni di permesso di conguaglio per ogni anno di\nservizio prestato sistema 5+1. [...] resta confermata una ulteriore giornata di permesso annuale unicamente al personale cui\n        si applica il sistema 5 + 1."
                 },
-                "transformation": "The seventh GPG day is conditional on the 5+1 rota, supplied in Employment.roles as gpg_5_1; other GPGs receive six days.",
+                "transformation": "On the 5+1 rota eight days more: the seven of art. 76 and the one of art. 84, twenty in all with the six former holidays and the six of art. 84 (the ministerial cost table of 2013: '20 gg - ex artt. 76 e 84', 140 hours of seven). Those of art. 76 not taken are paid by January like the others (art. 84, last paragraph). A day is eight hours of the bucket and pays one twenty-sixth, whatever the length of the shift. The rota is Employment.rota.",
                 "extraction": {
                   "method": "ai",
-                  "model": "gpt-6-sol",
-                  "extraction_timestamp": "2026-12-28T13:08:21.753814+01:00",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-30T14:00:00+01:00",
                   "effective_from": "2023-06-01",
-                  "verified_by": "gpt-6-sol",
-                  "verified_at": "2026-12-28T13:08:21.753814+01:00",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-30T14:00:00+01:00",
                   "verification_status": "verified",
-                  "review_id": "2026-12-28-130821-assiv-permits"
+                  "review_id": "2026-12-30-assiv-second-reading-fixes"
                 }
               }
             }
@@ -6831,7 +7400,7 @@
             "location": {
               "source_document": {
                 "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
                 "kind": "altro",
                 "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
                 "published_on": "2013-04-08",
@@ -6841,7 +7410,7 @@
               "section": "Art. 84 - Permessi Annuali",
               "quote": "-   restano confermate sei giornate di permessi annuali retribuiti;\n\n    -   resta confermata una ulteriore giornata di permesso annuale unicamente al personale cui\n        si applica il sistema 5 + 1.\nIn caso di prestazione lavorativa ridotta nel corso dell’anno di calendario per assunzione,\ncessazione o assenza senza diritto alla retribuzione, al lavoratore verrà corrisposto un dodicesimo\ndei permessi di cui al presente articolo per ogni mese intero di servizio prestato (le frazioni\nsuperiori a 15 giorni sono considerate mese intero), non computandosi, a tal fine, i periodi in cui\nnon è dovuta - a carico del datore di lavoro - retribuzione secondo norme di legge o di Contratto."
             },
-            "transformation": "Six paid GPG days at eight hours each; exclude administrative staff, who receive their own three days in the ex-holiday bucket.",
+            "transformation": "Six paid GPG days at eight hours each; exclude administrative staff, who receive their own three days in the ex-holiday bucket. None on the 6+1+1 rota, whose art. 77 (PDF p. 58) says 'restano assorbiti tutti i permessi previsti dal presente Contratto'; the ministerial cost table of 2013 has none there either, while an unsigned summary of the same years leaves six days (EUR 339 a year at level 4 in April 2026).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -6869,7 +7438,7 @@
           "location": {
             "source_document": {
               "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
               "kind": "altro",
               "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
               "published_on": "2013-04-08",
@@ -6899,7 +7468,7 @@
           "location": {
             "source_document": {
               "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
               "kind": "altro",
               "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
               "published_on": "2013-04-08",
@@ -6942,7 +7511,7 @@
           "location": {
             "source_document": {
               "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
               "kind": "altro",
               "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
               "published_on": "2013-04-08",
@@ -6976,7 +7545,7 @@
         "location": {
           "source_document": {
             "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-            "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+            "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
             "kind": "altro",
             "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
             "published_on": "2013-04-08",
@@ -7013,7 +7582,7 @@
         "location": {
           "source_document": {
             "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-            "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+            "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
             "kind": "altro",
             "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
             "published_on": "2013-04-08",
@@ -7103,9 +7672,6 @@
         },
         "holiday": {
           "rate": "1",
-          "excluded_days": [
-            "10-04"
-          ],
           "provenance": {
             "status": "verified",
             "location": {
@@ -7120,7 +7686,7 @@
               "section": "Art. ... - Festività (replacement shared text)",
               "quote": "per le festività cadenti nel periodo di congedo di maternità e congedo parentale, il genitore ha diritto a un'indennità integrativa di quella a carico dell’INPS, da corrispondersi a carico del datore di lavoro in modo da raggiungere complessivamente il cento per cento della quota giornaliera della retribuzione di fatto"
             },
-            "transformation": "Top up a listed weekday holiday within compulsory maternity to the full daily actual wage, net of INPS and ordinary employer integration. Exclude 4 October, absent from the closed list of art. 88; employer states local patron day separately.",
+            "transformation": "Top up a listed weekday holiday within compulsory maternity to the full daily actual wage, net of INPS and ordinary employer integration. The 4 October is one of them from 2026 (art. 88 applies L. 260/1949 as amended); employer states local patron day separately.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -7135,9 +7701,6 @@
         },
         "parental_holiday": {
           "rate": "1",
-          "excluded_days": [
-            "10-04"
-          ],
           "provenance": {
             "status": "verified",
             "location": {
@@ -7152,7 +7715,7 @@
               "section": "Art. ... - Festività (replacement shared text)",
               "quote": "per le festività cadenti nel periodo di congedo di maternità e congedo parentale, il genitore ha diritto a un'indennità integrativa di quella a carico dell’INPS, da corrispondersi a carico del datore di lavoro in modo da raggiungere complessivamente il cento per cento della quota giornaliera della retribuzione di fatto"
             },
-            "transformation": "Apply the same full daily-pay holiday target during parental leave, net of INPS. Exclude 4 October, absent from the contract's closed list of holidays.",
+            "transformation": "Apply the same full daily-pay holiday target during parental leave, net of INPS. The 4 October is one of them from 2026 (art. 88 applies L. 260/1949 as amended).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -7183,7 +7746,7 @@
             "section": "CONGEDI PER VITTIME DI VIOLENZA DI GENERE",
             "quote": "Sussistendo le condizioni di cui alcomma 1 dell’art. 24 del d.lgs. citato e a richiesta del dipendente, il congedo di cui alcomma 1 sarà prorogato per ulteriori 90 giorni con diritto al pagamento di un'indennità pari al 70% della retribuzione corrente."
           },
-          "transformation": "The first 90 working days are paid by INPS at full pay, as the same article states; the following 90 working days are employer paid at 70% of current pay. At level 4 March 2026 five added days yield EUR 197.74 instead of EUR 282.48 at full pay.",
+          "transformation": "The first 90 working days are paid by INPS at full pay, as the same article states; the following 90 working days are employer paid at 70% of current pay. At level 4 March 2026 five added days yield EUR 191.00 instead of EUR 272.86 at full pay. The article does not say who pays the second ninety days: read as the employer, since INPS pays ninety by law.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -7193,6 +7756,35 @@
             "verified_at": "2026-12-27T17:36:58.733229+01:00",
             "verification_status": "verified",
             "review_id": "2026-12-27-173658-gpt-assiv-violence"
+          }
+        }
+      },
+      "military_recall": {
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
+              "kind": "altro",
+              "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+              "published_on": "2013-04-08",
+              "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+            },
+            "page": "96",
+            "section": "Art. 137 - Richiamo alle armi - Servizio civile",
+            "quote": "In caso di richiamo alle armi o di istituzione di un servizio civile obbligatorio tornano in essere le\nnormative già previste nei precedenti CCNL per il servizio militare obbligatorio."
+          },
+          "transformation": "DECLARED READING: the agreement of 2004-2008 (art. 137) refers in turn to the rules before it, which were not found; the law gives the indemnity of L. 653/1940 whatever the agreement says for the days of the recall, advanced by the employer to every category and offset against the contributions.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-30T14:00:00+01:00",
+            "effective_from": "2023-06-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-30T14:00:00+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-30-assiv-second-reading-fixes"
           }
         }
       }
@@ -7209,7 +7801,8 @@
         "11-01",
         "12-08",
         "12-25",
-        "12-26"
+        "12-26",
+        "10-04"
       ],
       "divisor": 26,
       "on_rest_day": true,
@@ -7231,7 +7824,7 @@
           "section": "Art. 89",
           "quote": "In caso di coincidenza di una festività nazionale ed infrasettimanale di cui al precedente articolo con il giorno di riposo settimanale di cui alla Legge n. 370/1934 e qualora non si proceda a sostituire la festività con il godimento di un’altra giornata di riposo, spetterà al lavoratore, in aggiunta alla normale retribuzione mensile, un ulteriore importo pari alla quota giornaliera di tale retribuzione"
         },
-        "transformation": "L'art. 89 riconosce la quota aggiuntiva per le festività dell'art. 88 coincidenti con il riposo settimanale, purché non sostituite con un'altra giornata di riposo: on_rest_day=true. L'elenco dell'art. 88, trascritto nel report dal PDF ADAPT p. 62 (sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79), dà gli undici codici in holidays, inclusi 25 aprile, 1 maggio e 2 giugno; non include il patrono né il 4 novembre. L'art. 115 del medesimo CCNL (PDF p. 77) definisce la quota giornaliera come retribuzione mensile divisa per 26: divisor=26. Nessun altro flag è affermato dalla clausola. Per la ex festività del 4 novembre, dichiarazione a verbale dell'art. 88, PDF p. 62 (stampata p. 61), sha256 del PDF c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79, citazione verbatim: «Le ex festività religiose e nazionali agli effetti civili di cui alla Legge 5 marzo 1977, n. 54 e\nsuccessive modificazioni sono sostituite dai permessi annuali come previsto dall’art. 84 del\npresente Contratto.» Pertanto il 4 novembre non dà una quota giornaliera aggiuntiva se cade di domenica né una quota separata in altro mese: holidays invariato, ex_november_fourth=null. Art. 85 dichiarazione a verbale, signed PDF p. 61: \"Qualora nel corso delle ferie venga a cadere una festività nazionale e infrasettimanale di cui al successivo art. 88, spetterà al lavoratore in aggiunta alla normale retribuzione una quota giornaliera di tale retribuzione.\" A listed weekday holiday crossed while consuming ferie days adds 1/26 normal pay; a holiday on a rest day is paid only once.",
+        "transformation": "L'art. 89 riconosce la quota aggiuntiva per le festività dell'art. 88 coincidenti con il riposo settimanale, purché non sostituite con un'altra giornata di riposo: on_rest_day=true. L'elenco dell'art. 88, trascritto nel report dal PDF ADAPT p. 62 (sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79), dà gli undici codici in holidays, inclusi 25 aprile, 1 maggio e 2 giugno; non include il patrono né il 4 novembre. L'art. 115 del medesimo CCNL (PDF p. 77) definisce la quota giornaliera come retribuzione mensile divisa per 26: divisor=26. Nessun altro flag è affermato dalla clausola. Per la ex festività del 4 novembre, dichiarazione a verbale dell'art. 88, PDF p. 62 (stampata p. 61), sha256 del PDF c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79, citazione verbatim: «Le ex festività religiose e nazionali agli effetti civili di cui alla Legge 5 marzo 1977, n. 54 e\nsuccessive modificazioni sono sostituite dai permessi annuali come previsto dall’art. 84 del\npresente Contratto.» Pertanto il 4 novembre non dà una quota giornaliera aggiuntiva se cade di domenica né una quota separata in altro mese: holidays invariato, ex_november_fourth=null. Art. 85 dichiarazione a verbale, signed PDF p. 61: \"Qualora nel corso delle ferie venga a cadere una festività nazionale e infrasettimanale di cui al successivo art. 88, spetterà al lavoratore in aggiunta alla normale retribuzione una quota giornaliera di tale retribuzione.\" A listed weekday holiday crossed while consuming ferie days adds 1/26 normal pay; a holiday on a rest day is paid only once. From 2026 the 4 October too: art. 88 applies L. 260/1949 'e successive modificazioni', and L. 151/2025 added that day to it.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -7293,7 +7886,7 @@
           "section": "Art. 100 Rimborso spese, commi 4-5",
           "quote": "indennità di trasferta pari al 30% della quota giornaliera della normale retribuzione mensile di cui all'art. 105 se la missione dura oltre l'orario contrattuale giornaliero di lavoro e sino alle 24 ore."
         },
-        "transformation": "30% of the daily normale retribuzione (paga conglobata and scatti, art. 105) over 26 (art. 115, p. 77) for each day of a mission beyond the jurisdiction of the Istituto, without return within three hours and not wholly paid as work; over 24 hours 'moltiplicando il trenta per cento della quota giornaliera della normale retribuzione mensile di cui all'art. 105 per il numero dei giorni di missione'. The documented expenses are reimbursed apart. It states no TFR rule: the event states it. The renewal of 30 May 2023 (sha256 44f75506...) and the agreement of 16 February 2024 (sha256 fd68b159...) amend the minima, the una tantum and the servizi fiduciari section, not this article.",
+        "transformation": "30% of the daily normale retribuzione (paga conglobata and scatti, art. 105) over 26 (art. 115, p. 77) for each day of a mission beyond the jurisdiction of the Istituto, without return within three hours and not wholly paid as work; over 24 hours 'moltiplicando il trenta per cento della quota giornaliera della normale retribuzione mensile di cui all'art. 105 per il numero dei giorni di missione'. The documented expenses are reimbursed apart. It is out of the TFR: art. 141 (p. 99) lists 'esclusivamente' other elements, and art. 112 calls these amounts refunds. The renewal of 30 May 2023 (sha256 44f75506...) and the agreement of 16 February 2024 (sha256 fd68b159...) do not amend this article. Up to twenty-four hours it is due only when the mission lasts longer than the daily hours of the contract: the caller states no day for a shorter one.",
         "note": "Scanned PDF: the quote is read from the OCR of the page.",
         "extraction": {
           "method": "ai",
@@ -7305,7 +7898,8 @@
           "verification_status": "verified",
           "review_id": "2026-11-28-ai-vigilanza-privata-assiv-night-travel-parental"
         }
-      }
+      },
+      "tfr_base": "none"
     },
     "parental_hourly": {
       "regulated": true,
@@ -7442,7 +8036,7 @@
           "location": {
             "source_document": {
               "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
               "kind": "altro",
               "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
               "published_on": "2013-04-08",
@@ -7475,7 +8069,7 @@
           "location": {
             "source_document": {
               "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
               "kind": "altro",
               "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
               "published_on": "2013-04-08",
@@ -7485,7 +8079,7 @@
             "section": "Art. 93 - Permessi retribuiti a lavoratori studenti per esami",
             "quote": "Ai lavoratori studenti, compresi quelli universitari, che devono sostenere prove d’esame e che, in base alla Legge 20 maggio 1970, n. 300, hanno diritto di usufruire dei permessi giornalieri retribuiti, le aziende concederanno altri sei giorni retribuiti all’anno, per la relativa preparazione."
           },
-          "transformation": "Six paid days of exam preparation, converted using the GPG eight-hour working day to 48 hours annually; no proportion of the entitlement for part time is stated.",
+          "transformation": "Six paid days of exam preparation, as 48 hours a year, six days of the eight hours of the administrative staff (art. 83); no proportion of the entitlement for part time is stated. It is a yearly limit, no amount: six days of a guard on seven hours are 42 and the caller keeps to six days.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -7507,7 +8101,7 @@
           "location": {
             "source_document": {
               "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
               "kind": "altro",
               "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
               "published_on": "2013-04-08",

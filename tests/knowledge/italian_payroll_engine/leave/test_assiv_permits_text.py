@@ -1,7 +1,8 @@
-"""2013 art. 84, signed PDF p. 60, annual permits and January settlement.
+"""2013 arts. 76, 77 and 84, signed PDF pp. 56-60: permits and January settlement.
 
 Five abolished holidays and the patron saint become six days. Guards receive
-six further days, or seven on 5+1, administrative staff three instead.
+six further days, fourteen on 5+1 (seven of art. 76 and one more of art. 84);
+on 6+1+1 art. 77 absorbs them all; administrative staff three instead.
 A day at level 4 in April 2026 is 1,468.88 / 26 = EUR 56.50.
 """
 
@@ -30,18 +31,22 @@ pytestmark = pytest.mark.census("vigilanza-privata-assiv")
 
 
 @pytest.mark.parametrize(
-    ("roles", "ex_holiday", "rol"),
+    ("roles", "rota", "ex_holiday", "rol"),
     [
-        (frozenset({"gpg_5_1"}), "28.25", "32.96"),
-        (frozenset(), "28.25", "28.25"),
-        (frozenset({"amministrativo"}), "42.37", None),
+        (None, "5+1", "28.25", "65.91"),
+        (None, "6+1+1", None, None),
+        (frozenset(), None, "28.25", "28.25"),
+        (frozenset({"amministrativo"}), None, "42.37", None),
     ],
-    ids=["guard-5-plus-1", "guard-other", "administrative"],
+    ids=["guard-5-plus-1", "guard-6-plus-1-plus-1", "guard-other", "administrative"],
 )
 def test_one_month_of_permits_on_exit(
-    roles: frozenset[str], ex_holiday: str, rol: str | None
+    roles: frozenset[str] | None,
+    rota: str | None,
+    ex_holiday: str | None,
+    rol: str | None,
 ) -> None:
-    """One twelfth of 6+7, 6+6, or 6+3 days at the daily quota."""
+    """One twelfth of 6+14, none, 6+6 or 6+3 days at the daily quota."""
     result = commercio_run(
         ccnl_id="vigilanza-privata-assiv",
         level_code="4",
@@ -51,9 +56,11 @@ def test_one_month_of_permits_on_exit(
         ),
         month=4,
         roles=roles,
+        rota=rota,
     )
-    assert amounts(result, "leave_ex_festivita") == [Decimal(ex_holiday)]
-    assert amounts(result, "leave_rol") == ([] if rol is None else [Decimal(rol)])
+    for bucket, due in (("ex_festivita", ex_holiday), ("rol", rol)):
+        expected = [] if due is None else [Decimal(due)]
+        assert amounts(result, f"leave_{bucket}") == expected
 
 
 def test_last_years_days_are_paid_with_january() -> None:
