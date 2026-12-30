@@ -455,6 +455,20 @@
     "legal_basis": "CCNL Chimica affini PMI 17 December 2009 art. 49 (a third of the notice indemnity to the quadri who leave without notice within 90 days of a change of ownership, 'aggiuntivo al T.F.R.'); art. 17 c. 1 lett. a) TUIR ('altre indennità e somme percepite una volta tanto in dipendenza della cessazione dei predetti rapporti') and art. 19 c. 2 TUIR (the TFR rate); out of the INPS base, a reading: art. 12 c. 4 lett. b) L. 153/1969 as replaced by art. 6 D.Lgs. 314/1997 leaves out the sums 'la cui erogazione trae origine dalla predetta cessazione', 'fatta salva l'imponibilità dell'indennità sostitutiva del preavviso', which is owed for a notice not given to the worker and this one to who gives none; out of the TFR base, paid once on the end"
   },
   {
+    "policy_id": "it/earning/resignation_indemnity",
+    "policy_version": "2026.1",
+    "kinds": [
+      "resignation_indemnity_item"
+    ],
+    "effective_from": "2000-01-01",
+    "effective_until": null,
+    "tax": "separate",
+    "contribution": "excluded",
+    "tfr": "excluded",
+    "cost": "employee_cash",
+    "legal_basis": "CCNL ABI arts. 88(4) and 90(1-4), pp. 217 and 219: exceptional sum due only on termination, separate from the notice and outside TFR. Separately taxed at the TFR rate under DPR 917/1986 (TUIR) arts. 17(1)(a) and 19(2). Excluded from INPS under Law 153/1969 art. 12(4)(b), as replaced by D.Lgs. 314/1997 art. 6; the exception for substitute notice does not apply to the additional sum."
+  },
+  {
     "policy_id": "it/leave/settlement",
     "policy_version": "2026.1",
     "kinds": [

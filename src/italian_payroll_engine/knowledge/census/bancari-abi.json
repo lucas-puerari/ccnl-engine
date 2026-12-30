@@ -3378,7 +3378,7 @@
         "tests/knowledge/italian_payroll_engine/termination/test_abi_justified_resignation_text.py::test_justified_worker_resignation_adds_the_signed_months[up-to-ten-years]",
         "tests/knowledge/italian_payroll_engine/termination/test_abi_justified_resignation_text.py::test_justified_worker_resignation_adds_the_signed_months[over-ten-years]"
       ],
-      "remediation": "Employer states BonusEvent amount; notice indemnity in addition, eligibility and ten-year service boundary are not checked by this test."
+      "remediation": "Art. 88(4-5), p. 217: a notice event on EmploymentPeriod.just_cause resignation requires certification of the pension conditions. Pay four months through ten actual years, six after, plus justified dismissal notice, or retirement notice alone. The extra award is separate-taxed at the TFR rate, out of TFR and INPS."
     },
     {
       "id": "termination_notice_acri_1994_three_months",

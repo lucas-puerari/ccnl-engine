@@ -19465,7 +19465,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "b5d9c1eb33f9b7c78915b093d2a70009dab86cd94661802e574750958f9f5a70",
+    "source_hash": "24350766b5462b0b28f1cf1cc704db990ce1d2d2d1761d97b479aa54ac8f424c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -24754,7 +24754,29 @@
       },
       "early_end_indemnity": true,
       "protected_resignation_month_end": true,
-      "apprentice_end_months": 1
+      "apprentice_end_months": 1,
+      "just_cause_resignation": {
+        "service_boundary_months": 120,
+        "months_through_boundary": 4,
+        "months_after_boundary": 6,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "217",
+            "section": "Art. 88 cc. 4-5",
+            "quote": "con anzianità fino a 10 anni di effettivo servizio 4\nmensilità;\n\n- con anzianità superiore a 10 anni di effettivo servizio\n6 mensilità."
+          },
+          "transformation": "On a just-cause resignation, select the retirement treatment when its conditions are certified; otherwise pay justified dismissal notice plus four monthly pays through the exact tenth anniversary or six beyond it. Use ordinary gross monthly remuneration, without annualising. The exceptional termination amount is outside TFR and INPS and taxed separately at the TFR rate."
+        }
+      }
     },
     "insured_absence": {
       "injury": {

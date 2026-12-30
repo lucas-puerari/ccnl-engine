@@ -47,6 +47,7 @@ _KINDS = frozenset({
     _KIND,
     "fixed_term_indemnity_item",
     "ownership_change_indemnity_item",
+    "resignation_indemnity_item",
 })
 _CAPABILITY = "termination_notice"
 #: Issue of an indemnity the run cannot tax: no TFR rate in the run.

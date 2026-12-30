@@ -43,6 +43,9 @@ from italian_payroll_engine.termination.notice.ownership.models import (
     OwnershipDoubling,
 )
 from italian_payroll_engine.termination.notice.protection.models import ProbationNotice
+from italian_payroll_engine.termination.notice.resignation.models import (
+    JustCauseResignation,
+)
 from italian_payroll_engine.termination.notice.training.models import TrainingExtension
 from italian_payroll_engine.termination.notice.types import NoticeAbsence, NoticeStart
 from italian_payroll_engine.termination.notice.validators import grows, ladders
@@ -200,6 +203,7 @@ class NoticeRules(BaseModel):
     prior_operaio_share: Decimal | None = Field(default=None, gt=0, le=1)
     hourly_elements: bool = False
     ownership_change: OwnershipChange | None = None
+    just_cause_resignation: JustCauseResignation | None = None
     ownership_doubling: OwnershipDoubling | None = None
     provenance: RuleProvenance
 

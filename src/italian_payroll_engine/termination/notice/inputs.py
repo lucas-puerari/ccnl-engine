@@ -72,6 +72,9 @@ class NoticeIndemnityEvent:
         hours_worked_last_year: Hours an intermittent worker worked in the
             year up to the dismissal, for a CCNL that measures his notice on
             them (FISM, Allegato 4 art. 13); ``None`` when not stated.
+        retirement_conditions_met: Whether the worker resigning for just cause
+            meets the contractual conditions for the retirement treatment;
+            ``None`` when not certified.
         ownership_changed_on: Legal day the firm changed owner, for a CCNL
             that pays who resigns without notice soon after it (Unionchimica
             art. 49: the quadri, within 90 days) or doubles the notice of the
@@ -94,6 +97,7 @@ class NoticeIndemnityEvent:
     ended_by_employer: bool | None = None
     hours_worked_last_year: Decimal | None = None
     ownership_changed_on: date | None = None
+    retirement_conditions_met: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         require_date(
@@ -145,6 +149,12 @@ class NoticeIndemnityEvent:
             minimum=Decimal(0),
             optional=True,
         )
+        if self.retirement_conditions_met is not None:
+            require_bool(
+                self.retirement_conditions_met,
+                "NoticeIndemnityEvent.retirement_conditions_met",
+                feature=_NOTICE,
+            )
         changed = self.ownership_changed_on
         if changed is not None:
             field = "NoticeIndemnityEvent.ownership_changed_on"
