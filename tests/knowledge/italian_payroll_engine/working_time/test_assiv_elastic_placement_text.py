@@ -1,4 +1,4 @@
-"""2013 Art. 59, signed PDF p. 49: 20% on all hours moved.
+"""2013 Art. 59, signed PDF p. 49: 20% on all the hours of the shift moved.
 
 Level 4 in April 2026: normal pay EUR 1,468.88, hourly divisor 173.
 Four hours of an agreed part-time schedule moved with ten days notice cost

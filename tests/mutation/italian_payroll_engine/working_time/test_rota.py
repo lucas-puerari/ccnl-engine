@@ -16,7 +16,7 @@ from pydantic import ValidationError
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
-from italian_payroll_engine.employment.rota.inputs import Rota
+from italian_payroll_engine.employment.rota.inputs import Rota, roles_with_rota
 from italian_payroll_engine.inputs import EmploymentPeriod
 from italian_payroll_engine.leave.models import LeaveEntitlementTier
 from italian_payroll_engine.leave.types import LeaveBucket
@@ -100,3 +100,25 @@ def test_a_month_accrues_a_twelfth_of_the_rota(
     ]
 
     assert ferie.accrued_twelfths == Decimal(twelfths)
+
+
+@pytest.mark.parametrize(
+    ("roles", "rota", "held"),
+    [
+        (None, None, None),
+        (None, Rota.FIVE_TWO, None),
+        (frozenset({"centrale_bc"}), None, frozenset({"centrale_bc"})),
+        (None, Rota.FIVE_ONE, frozenset({"rota_5_1"})),
+        (None, Rota.SIX_ONE_ONE, frozenset({"rota_6_1_1"})),
+        (
+            frozenset({"centrale_bc"}),
+            Rota.FIVE_ONE,
+            frozenset({"centrale_bc", "rota_5_1"}),
+        ),
+    ],
+)
+def test_the_rota_of_a_guard_is_one_of_its_roles(
+    roles: frozenset[str] | None, rota: Rota | None, held: frozenset[str] | None
+) -> None:
+    """5+1 and 6+1+1 say who the worker is; 5+2 is of the offices too."""
+    assert roles_with_rota(roles, rota) == held

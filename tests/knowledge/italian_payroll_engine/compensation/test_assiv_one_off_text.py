@@ -68,7 +68,10 @@ def test_eligible_worker_receives_the_third_tranche(level: str, expected: str) -
 
 
 def test_part_timer_and_later_hire() -> None:
-    """Half of EUR 130 is EUR 65; a later hire cannot take the tranche."""
+    """Half of EUR 130 is EUR 65; a later hire is not paid by the rule.
+
+    One who came from another firm of the sector is due it: the caller states it.
+    """
     assert _paid(date(2023, 5, 1), weekly=20) == Decimal(65)
     assert _paid(date(2023, 5, 31)) == Decimal(0)
     assert _paid(date(2023, 5, 1), month=8) == Decimal(0)

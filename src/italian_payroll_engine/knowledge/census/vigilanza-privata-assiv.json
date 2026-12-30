@@ -644,12 +644,12 @@
       },
       "discriminant": "family_unpaid_three_months",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.32",
-      "calculation": "unpaid absence with worker-favourable deferred accrual",
+      "calculation": "unpaid absence, without the twelfths of the 13th and 14th (art. 117)",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_assiv_rehabilitation_text.py::test_family_rehabilitation_month_is_unpaid_but_keeps_deferred_accrual"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_rehabilitation_text.py::test_family_rehabilitation_month_loses_the_pay_and_the_twelfths"
       ],
-      "remediation": "Caller verifies certification and the non-repeatable three-month limit; revisit deferred accrual if an authoritative text resolves the silence.",
+      "remediation": "Caller verifies certification and the non-repeatable three-month limit.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -666,10 +666,10 @@
       },
       "discriminant": "unpaid",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.36",
-      "calculation": "unpaid elected office day with continued deferred accrual",
+      "calculation": "unpaid elected office day, without the twelfths of the 13th and 14th",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_assiv_elected_office_text.py::test_elected_office_leave_deducts_pay_but_preserves_extra_months"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_elected_office_text.py::test_elected_office_leave_deducts_pay_and_the_extra_months"
       ],
       "remediation": "Caller must verify election, duration and entitlement before stating the named absence.",
       "origin": "text",
@@ -1037,11 +1037,13 @@
         "section": "Art. 137 - Richiamo alle armi - Servizio civile, PDF p. 96"
       },
       "discriminant": "previous_agreement",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.29",
-      "calculation": "No historical compulsory military service event in 2026",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "2013 art. 137, PDF p. 96: \"In caso di richiamo alle armi o di istituzione di un servizio civile obbligatorio tornano in essere le normative già previste nei precedenti CCNL per il servizio militare obbligatorio.\" Not applicable to 2026 runs: the referenced historical compulsory service and prior CCNL are outside the supplied period and texts; no 2026 pay rate can be inferred.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.insured_absence.military_recall",
+      "calculation": "Statutory indemnity of the recall, the pay with its twelfth over 26 days",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_recall_text.py::test_a_month_of_recall_to_arms"
+      ],
+      "remediation": "Art. 137, PDF p. 96, refers to earlier agreements; that of 2004-2008 refers further back, to rules not found. The indemnity is that of L. 653/1940 (declared reading): find the older text to see whether it gave more.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1145,14 +1147,14 @@
       },
       "discriminant": "GPG employed 30 May 2023; instalments September 2023, 2024 and 2025",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.una_tantum",
-      "calculation": "September 2025 full signed tranche when employed on 30 May 2023 and in payment month; weekly hours prorate part time.",
+      "calculation": "September 2025 full signed tranche when employed by the firm on 30 May 2023 and in the payment month; weekly hours prorate part time. Who was in the sector with another firm is due it too: the caller states it.",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_assiv_one_off_text.py::test_eligible_worker_receives_the_third_tranche[4-130]",
         "tests/knowledge/italian_payroll_engine/compensation/test_assiv_one_off_text.py::test_eligible_worker_receives_the_third_tranche[Q-250.71]",
         "tests/knowledge/italian_payroll_engine/compensation/test_assiv_one_off_text.py::test_part_timer_and_later_hire"
       ],
-      "remediation": "Contractor-transfer exits from October 2024 to September 2025 need the outgoing firm to pay its pro-rata EUR 130 share at exit; not tested.",
+      "remediation": "All the tranches fall before the years a run computes. Point 5 splits the tranche of a change of contractor between October 2024 and September 2025; not computed.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1303,14 +1305,15 @@
       },
       "discriminant": "gpg_five_plus_one",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.leave_rules.permits",
-      "calculation": "Employment.roles selects gpg_5_1: six ex-holiday and seven GPG days, otherwise six plus six; January pays unused days.",
+      "calculation": "Employment.rota 5+1: six former holidays, seven days of art. 84 and seven of art. 76; 6+1+1: none; January pays unused days.",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_assiv_permits_text.py::test_one_month_of_permits_on_exit[guard-5-plus-1]",
+        "tests/knowledge/italian_payroll_engine/leave/test_assiv_permits_text.py::test_one_month_of_permits_on_exit[guard-6-plus-1-plus-1]",
         "tests/knowledge/italian_payroll_engine/leave/test_assiv_permits_text.py::test_one_month_of_permits_on_exit[guard-other]",
         "tests/knowledge/italian_payroll_engine/leave/test_assiv_permits_text.py::test_last_years_days_are_paid_with_january"
       ],
-      "remediation": "Employment.roles must state gpg_5_1 for the seventh day; 39-hour local rota adjustment of art. 84 C is not tested.",
+      "remediation": "Employment.rota must state 5+1 or 6+1+1; 39-hour local rota adjustment of art. 84 C is not tested.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1371,7 +1374,7 @@
       },
       "discriminant": "changed_schedule",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "20% of normal hourly wage for all hours moved under a signed elastic placement agreement",
+      "calculation": "20% of normal hourly wage for every hour of the shift whose placement changed under a signed agreement",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/working_time/test_assiv_elastic_placement_text.py::test_four_shifted_hours_receive_twenty_percent_of_normal_hour"
@@ -1415,7 +1418,7 @@
       },
       "discriminant": "AbsenceEvent.no_pay_due and AbsenceEvent.suspends_accrual; caller states event and eligibility",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules",
-      "calculation": "Deduct the month of wages; suspend additional-month and leave accrual only when the text excludes seniority.",
+      "calculation": "Deduct the month of wages and the twelfths of the 13th and 14th; the ferie too when the text excludes seniority.",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_assiv_unpaid_extensions_text.py::test_an_unpaid_month_and_its_accrual[post-comporto]"
@@ -1573,7 +1576,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_assiv_risk_text.py::test_ten_days_of_risk[rischio_fisso-RISCHIO_FISSO-0.65-6.50]"
       ],
-      "remediation": "Verify the actual risk assignment and noncumulation; the caller states the role.",
+      "remediation": "The caller states the role and counts only the days without a night allowance: art. 108 does not cumulate the two.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1595,7 +1598,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_assiv_risk_text.py::test_ten_days_of_risk[rischio_strada-RISCHIO_STRADA-3.12-31.20]"
       ],
-      "remediation": "Verify the actual risk assignment and noncumulation; the caller states the role.",
+      "remediation": "The caller states the role and counts only the days without a night allowance: art. 108 does not cumulate the two.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1612,7 +1615,7 @@
       },
       "discriminant": "actual_first_service",
       "rule": "src/italian_payroll_engine/employment/period/inputs.py#EmploymentPeriod.started_on",
-      "calculation": "The caller states the first actual day of service in employment_period.started_on, not the formal hire date; 15/30 April days pay EUR 734.44 at level 4.",
+      "calculation": "The caller states the first actual day of service in employment_period.started_on, not the formal hire date; 13 of the 26 payable days of April pay EUR 734.44 at level 4.",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_assiv_first_service_text.py::test_a_guard_waiting_for_a_licence_starts_pay_on_first_service"
@@ -1833,10 +1836,10 @@
       },
       "discriminant": "holiday_ordinary_work",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_2]",
-      "calculation": "holiday ordinary work",
+      "calculation": "Hours at the monthly pay over 173 on top of it, plus 35%",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_gpg_pay_text.py::test_ordinary_holiday_hours_pay_the_thirty_five_percent_premium"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assiv_gpg_pay_text.py::test_ordinary_holiday_hours_are_paid_on_top_with_the_premium"
       ],
       "remediation": "Recheck the signed clause and its payroll test after amendments",
       "origin": "text",
@@ -1990,7 +1993,8 @@
       "calculation": "Immediate 38% settlement of supplementary-hour accruals, through annual hour 120",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_supplementary_text.py::test_two_supplementary_hours_with_immediate_settlement"
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_supplementary_text.py::test_two_supplementary_hours_with_immediate_settlement",
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_supplementary_text.py::test_the_superminimo_counts_in_the_premium"
       ],
       "remediation": "Immediate settlement only; see supplemental_work_deferred_accruals for the other option.",
       "origin": "text",
@@ -2367,7 +2371,7 @@
       },
       "discriminant": "beyond_jurisdiction",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.travel_allowance.daily_share",
-      "calculation": "travel daily share",
+      "calculation": "30% of the daily normal pay for each day of the mission, outside the TFR",
       "state": "implemented",
       "scenarios": [
         "tests/mutation/italian_payroll_engine/variable_pay/travel/test_assiv.py::test_a_day_of_trasferta_pays_thirty_percent_of_the_daily_pay"
@@ -2588,12 +2592,12 @@
       },
       "discriminant": "AbsenceEvent.no_pay_due and AbsenceEvent.suspends_accrual; caller states event and eligibility",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules",
-      "calculation": "Deduct the month of wages; suspend additional-month and leave accrual only when the text excludes seniority.",
+      "calculation": "Deduct the month of wages and the twelfths of the 13th and 14th; the ferie too when the text excludes seniority.",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_assiv_unpaid_extensions_text.py::test_an_unpaid_month_and_its_accrual[special]"
       ],
-      "remediation": "The caller verifies the special reason; the signed text does not suspend accrual; declared worker-favourable EUR 244.81 per month.",
+      "remediation": "The caller verifies the special reason; art. 117 takes the unpaid months off the 13th and 14th.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -2610,7 +2614,7 @@
       },
       "discriminant": "AbsenceEvent.no_pay_due and AbsenceEvent.suspends_accrual; caller states event and eligibility",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules",
-      "calculation": "Deduct the month of wages; suspend additional-month and leave accrual only when the text excludes seniority.",
+      "calculation": "Deduct the month of wages and the twelfths of the 13th and 14th; the ferie too when the text excludes seniority.",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_assiv_unpaid_extensions_text.py::test_an_unpaid_month_and_its_accrual[training]"

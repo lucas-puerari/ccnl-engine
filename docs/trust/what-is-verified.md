@@ -154,7 +154,7 @@ La [matrice di validazione](validation-matrix.md) registra risultati indipendent
 
 ## Cosa non viene verificato { #what-is-not-verified }
 
-Il bundle contiene <!-- trust:reference-cases -->78<!-- /trust:reference-cases --> casi tabellari: <!-- trust:reference-cases-verified -->17<!-- /trust:reference-cases-verified --> confrontati con cedolino o esempio ufficiale, <!-- trust:reference-cases-generated -->29<!-- /trust:reference-cases-generated --> con cedolino di un altro programma su dati fittizi e <!-- trust:reference-cases-source-linked -->32<!-- /trust:reference-cases-source-linked --> collegati solo alle tabelle modellate. Non verificano un cedolino completo. Vedi i [criteri delle prove](../contributing/quality-and-review.md#reference-case-verification-status).
+Il bundle contiene <!-- trust:reference-cases -->79<!-- /trust:reference-cases --> casi tabellari: <!-- trust:reference-cases-verified -->17<!-- /trust:reference-cases-verified --> confrontati con cedolino o esempio ufficiale, <!-- trust:reference-cases-generated -->30<!-- /trust:reference-cases-generated --> con cedolino di un altro programma su dati fittizi e <!-- trust:reference-cases-source-linked -->32<!-- /trust:reference-cases-source-linked --> collegati solo alle tabelle modellate. Non verificano un cedolino completo. Vedi i [criteri delle prove](../contributing/quality-and-review.md#reference-case-verification-status).
 
 Stato di verifica e risultato pagabile non certificano ogni caso o totale rispetto a un cedolino indipendente. Il confronto copre soltanto le [varianti](#comparison-scope-by-variant) e gli importi con prove nella [matrice](validation-matrix.md). Fatti non modellati e limiti aperti restano a tuo carico.
 

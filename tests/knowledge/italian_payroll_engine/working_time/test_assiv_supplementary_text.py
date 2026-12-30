@@ -15,7 +15,7 @@ import pytest
 
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
-from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.inputs import EmploymentPeriod, IndividualElement
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.results import PeriodResult
 from italian_payroll_engine.period.services import (
@@ -25,6 +25,10 @@ from italian_payroll_engine.period.services import (
 )
 from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.working_time.inputs import OvertimeEvent, OvertimeKind
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 pytestmark = pytest.mark.census("vigilanza-privata-assiv")
 
@@ -120,3 +124,20 @@ def test_deferred_option_pays_only_the_hours_now() -> None:
     assert sum(
         (i.amount for i in result.pay_items if "_evt0" in i.item_id), Decimal(0)
     ) == Decimal("16.98")
+
+
+def test_the_superminimo_counts_in_the_premium() -> None:
+    """Art. 61 p. 50: the 38% is on the pay of the supplementary hour.
+
+    With EUR 100 of superminimo: 1,568.88 / 173 x 2 x 1.38 = EUR 25.03.
+    """
+    event = OvertimeEvent(date(2026, 4, 8), Decimal(2), kind=OvertimeKind.SUPPLEMENTARY)
+    result = commercio_run(
+        event,
+        month=4,
+        ccnl_id="vigilanza-privata-assiv",
+        level_code="4",
+        employment_period=EmploymentPeriod(date(2025, 1, 1)),
+        individual_elements=(IndividualElement("superminimo", Decimal(100)),),
+    )
+    assert sum(amounts(result, "2026-04-regular_evt0"), Decimal(0)) == Decimal("25.03")

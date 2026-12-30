@@ -1,0 +1,185 @@
+{
+  "_description": "vigilanza-privata-assiv level 4, 2026: ordinary month, full time, a guard, synthetic worker; pay of 2026 typed, compared with an independent payroll program.",
+  "artifact": {
+    "id": "pagheopen-02.80.34/vigilanza-privata-assiv/4-2026-03",
+    "kind": "provider_output",
+    "sha256": "7ac3f9f5bda1bc8319b056f9689465f8f6dc25795d20178053dd61a696cab5ec"
+  },
+  "provenance": {
+    "source": "March 2026 payslip from PagheOpen 02.80.34 computed locally without outbound access, after January and February on the same fictitious worker; JSON export of CEDOLINO and CEDOLINO_ELEMENTO. Contract detail 87, 'Vigilanza privata', level 4, own table dated February 2015.",
+    "obtained_on": "2026-12-30",
+    "independence": "Independent software for INPS, tax and TFR, not derived from italian-payroll-engine. Its table stops at February 2015 (1258.88): we entered 160.00 to reach the 1418.88 of the signed table of March 2026, so base salary, gross and employer cost are pending, not independent. INPS on the program's row 1072, services firm with more than 15 workers (worker 9.41%, employer 29.41%, dated 2019), chosen by content and not changed. The program has no EBN, COASCO or FASIV and does not know that part of the pay is a contract renewal.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "vigilanza-privata-assiv",
+    "level_code": "4",
+    "year": 2026,
+    "month": 3,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "operaio",
+    "hired_on": "2025-01-01",
+    "weekly_hours": 40,
+    "full_time_weekly_hours": 40,
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "prior_year_employment_income": "30000.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 14,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [
+      "ebn",
+      "fasiv"
+    ],
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "2000.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january"
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "1418.88",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "1418.88 = 1258.88 of the program's table of 2015 + 160.00 entered by us: not independent. The own-table packet follows the steps on the signed tables."
+    },
+    {
+      "output": "gross",
+      "value": "1418.88",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "1418.88 on both sides, 160.00 of it entered by us: not independent."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "147.42",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 142.19 = 1511 x 9.41% on its own row of 2019, engine 147.42 = 1511 x 9.75667%; both on the minimum base of INPS for the month, above the pay. The 5.23 is in rates later than that row, from 1 January 2022 (D.Lgs. 148/2015): 4.53 of CIGS above fifteen employees (art. 23 c. 1-bis, 0.30% to the worker) and 0.70 of FIS (art. 29 c. 8, 0.80%, a third to the worker)."
+    },
+    {
+      "output": "employer_contributions",
+      "value": "456.02",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 444.39 = 1511 x 29.41% on its own row of 2019, engine 456.02. Of the 11.63, 10.63 is 0.70333% of the same later rates of CIGS and FIS, and 1.00 the 10% INPS solidarity contribution (art. 9-bis D.L. 103/1991, converted by L. 166/1991) on the 10.00 of FASIV, which the program does not know. Neither side has INAIL."
+    },
+    {
+      "output": "tax",
+      "value": "25.70",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 53.64 (293.64 of gross tax on 1276.69 less 240.00 of deduction) against 25.70 (271.74 on 1181.46 less 250.54, and 4.50 of substitute tax). The program takes the income of the year as 14 x 1418.88 x (1 - 9.41%) = 17995.09, which gives its 240.00 (31 days of 2825.83 a year) and its 71.98 of somma esente; the engine 16639.27. The -27.94 has four causes. (1) -26.00, the 90.00 of the renewal signed on 16 February 2024 (1418.88 less the 1328.88 before it): out of the IRPEF base, -20.70, and of the income of the year, -9.80, and taxed at 5%, +4.50 (L. 199/2025 art. 1 c. 7), due with 30,000 of employment income in 2025. (2) -1.50, the 4.53 of CIGS. (3) -0.23, the 0.70 of FIS. (4) -0.21, in the income of the year: the engine takes off the contributions really withheld in the three months, on the minimum base of INPS, the program 9.41% of the pay. No trattamento integrativo on either side."
+    },
+    {
+      "output": "net",
+      "value": "1299.63",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 1295.03 = 1418.88 - 142.19 - 53.64 + 71.98, engine 1299.63 = 1418.88 - 147.42 - 25.70 - 1.42 of EBN - 1.42 of COASCO + 56.71. The +4.60 is 27.94 less of tax, 5.23 more of INPS, 2.84 to the two funds and 15.27 less in the last term, the somma esente of art. 1 c. 4 L. 207/2024, 4.8% on both sides. Its 15.27: 10.70 because the program pays a twelfth of the year on 14 payments and the engine the month, as AdE circ. 4/E of 16 May 2025, pp. 14-15; 4.32 for the 90.00 taxed at 5%, out of the income of the month; 0.25 for the INPS."
+    },
+    {
+      "output": "tfr",
+      "value": "97.54",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "Provider 97.55, within tolerance: 1418.88 / 13.5 - 0.5% x 1511 = 97.547, rounded once. Engine 97.54 = 105.10 - 7.56, each part rounded (art. 2120 c.c., art. 3 L. 297/1982)."
+    },
+    {
+      "output": "employer_cost",
+      "value": "1985.99",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "The provider stores no employer cost, and part of its gross was entered by us: not independent. By components it is 1960.82 = 1418.88 + 444.39 + 97.55. Engine 1985.99. The 25.17 is 11.63 of INPS, 13.55 of EBN, COASCO and FASIV and -0.01 of TFR."
+    }
+  ],
+  "review": {
+    "reviewer": "automated-validation",
+    "date": "2026-12-30",
+    "owner": "maintainer",
+    "review_by": "2027-06-30"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "gross": "1418.88",
+      "employee_contributions": "142.19",
+      "employer_contributions": "444.39",
+      "tax": "53.64",
+      "net": "1295.03",
+      "tfr": "97.55"
+    },
+    "pending": [
+      "base_salary",
+      "gross",
+      "employer_cost"
+    ],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "January and February computed in PagheOpen with the same inputs",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "160.00 of the pay was entered by us: no evidence for the base salary, the gross and the employer cost that holds it",
+      "no employer cost total and no EBN, COASCO or FASIV in the provider",
+      "no INAIL on either side"
+    ],
+    "perimeter": {
+      "base_salary": "Paga base (minimo tabellare) of the month, before any other element",
+      "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "employee_contributions": "INPS contributions withheld from the worker in the run",
+      "employer_contributions": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tax": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "net": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "employer_cost": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run"
+    },
+    "tolerances": {
+      "base_salary": "0.01",
+      "gross": "0.01",
+      "employee_contributions": "0.01",
+      "employer_contributions": "0.01",
+      "tax": "0.01",
+      "net": "0.01",
+      "tfr": "0.01",
+      "employer_cost": "0.01"
+    },
+    "date": "2026-12-30",
+    "reason": "Same synthetic inputs computed by an independent payroll program",
+    "closure_evidence": "TFR equal within the cent; the contributions differ by the rates of CIGS and FIS in force from 2022 and by the solidarity contribution on FASIV; tax and net by those rates, by the 5% on the increase of the renewal, by the way the somma esente is paid during the year and by the two funds. Every difference is closed to the cent.",
+    "artifact_sha256": "7ac3f9f5bda1bc8319b056f9689465f8f6dc25795d20178053dd61a696cab5ec",
+    "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
+  }
+}

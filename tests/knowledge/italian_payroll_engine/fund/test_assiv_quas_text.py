@@ -46,7 +46,12 @@ def test_quadri_quas_is_not_fasiv() -> None:
         for item in quadro.ledger_entries
         if item.entry_id.startswith("quas_2026-04-regular_")
     }
-    assert amounts == {"er": Decimal("29.17"), "emp": Decimal("4.67")}
+    # The solidarity contribution to INPS: 10% of 29.17.
+    assert amounts == {
+        "er": Decimal("29.17"),
+        "solidarity": Decimal("2.92"),
+        "emp": Decimal("4.67"),
+    }
     assert not any("fasiv_" in e.entry_id for e in quadro.ledger_entries)
     assert not any("quas_" in e.entry_id for e in guard.ledger_entries)
     assert any(
