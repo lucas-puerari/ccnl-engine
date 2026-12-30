@@ -67,7 +67,7 @@ from italian_payroll_engine.pay_item.models import (
 )
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.pay_item.services import _make_entry
-from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.run.models import PayrollRunId, RunKind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.fund.health.models import ContractualFund, FundAmount
@@ -187,6 +187,15 @@ def _covers(ctx: RunContext, fund: ContractualFund) -> bool:
     return not extra or fund.extra_months or fund.alternative_extra_months
 
 
+def _monthly_share_posted(ctx: RunContext) -> bool:
+    """Whether an adjustment follows the closed regular run of its month."""
+    return (
+        ctx.run_kind is RunKind.ADJUSTMENT
+        and PayrollRunId(year=ctx.cp.year, month=ctx.cp.month, kind=RunKind.REGULAR)
+        in ctx.opening.accrual.competence_runs
+    )
+
+
 def _monthly(
     ctx: RunContext,
     fund: ContractualFund,
@@ -207,7 +216,11 @@ def _monthly(
     day, paid = ctx.contract.tctx.competence, ctx.chain.base
     rate_base = fund_rate_base(ctx, fund, ratei=amount is not fund.alternative)
     full = ctx.contract.level.base_salary.value_at(day)
-    fixed = _ZERO if amount.monthly is None else amount.monthly.value_at(day)
+    fixed = _ZERO
+    if amount.monthly is not None and (
+        amount is fund.alternative or not _monthly_share_posted(ctx)
+    ):
+        fixed = amount.monthly.value_at(day)
     if amount.annual is not None:
         part = _ONE_TWELFTH if share is None else share
         fixed += amount.annual.value_at(day) * part

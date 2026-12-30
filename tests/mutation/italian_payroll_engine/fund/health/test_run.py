@@ -7,9 +7,18 @@ of each, with the same amounts as before.
 
 from __future__ import annotations
 
+from dataclasses import replace
+from datetime import date
+from decimal import Decimal
+
 import pytest
 
-from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine import (
+    InvalidInputError,
+    PayrollEngine,
+    PayrollRun,
+    PeriodResult,
+)
 from italian_payroll_engine.compensation.renewal_minimum.services import assess_run
 from italian_payroll_engine.fund.health.services import contractual_funds
 from italian_payroll_engine.period.context.outcome import services as outcome
@@ -44,3 +53,43 @@ def test_one_calculation_feeds_every_step(monkeypatch: pytest.MonkeyPatch) -> No
     assert after.decisions == before.decisions
     assert after.issues == before.issues
     assert after.period_net == before.period_net
+
+
+def _est(result: PeriodResult) -> dict[str, Decimal]:
+    return {
+        item.item_id.rsplit("_", 1)[-1]: item.amount
+        for item in result.pay_items
+        if item.item_id.startswith("fondo_est_")
+    }
+
+
+def test_fondo_est_shares_are_not_repeated_in_an_adjustment() -> None:
+    """Regular: €13 employer, 10% × €13 = €1.30 solidarity, €2 worker.
+
+    All three fixed amounts used to repeat on the empty adjustment. The next
+    regular month still owes them; a thirteenth owes none.
+    """
+    engine = PayrollEngine.bundled()
+    january = period(commercio_l4(), 1)
+    regular = engine.calculate_period(january)
+    shares = {"er": Decimal(13), "solidarity": Decimal("1.30"), "emp": Decimal(2)}
+    assert _est(regular) == shares
+    opened = replace(january, opening_state=regular.closing_state)
+    adjustment = replace(opened, run=PayrollRun.adjustment(2026, 1))
+    adjusted = engine.calculate_period(adjustment)
+    assert _est(adjusted) == {}
+    with pytest.raises(InvalidInputError, match="already closed"):
+        engine.calculate_period(opened)
+    february = period(january.employment, 2)
+    assert (
+        _est(
+            engine.calculate_period(
+                replace(february, opening_state=adjusted.closing_state)
+            )
+        )
+        == shares
+    )
+    extra = replace(
+        opened, run=PayrollRun.thirteenth(2026, 1), payment_date=date(2026, 1, 29)
+    )
+    assert _est(engine.calculate_period(extra)) == {}
