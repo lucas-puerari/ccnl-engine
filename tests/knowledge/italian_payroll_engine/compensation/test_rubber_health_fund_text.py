@@ -9,15 +9,20 @@ aderente; € 8,00 mensili a carico dell'azienda». The 2023 renewal p. 7
 explicitly keeps that rule for 2023.
 """
 
+from __future__ import annotations
+
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.fund.health.models import ContractualFund
 from tests.knowledge.italian_payroll_engine.support import EMPLOYER, regular_period
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.fund.health.models import ContractualFund
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 
@@ -32,10 +37,15 @@ def _funds() -> dict[str, ContractualFund]:
 
 
 def test_2023_opted_in_worker_and_employer_each_pay_eight_euro() -> None:
-    """The former 8+8 scheme applies only to a member in 2023."""
+    """In 2023 the employer owes 8.00 x 10% = 0.80, for a cost of 8.80.
+
+    The worker share stays 8.00. The bundle has no 2023 industry tax rules,
+    so check the historical contribution data rather than a full payslip.
+    """
     fund = _funds()["fasg_p_2023"]
     assert fund.on_statement
     assert not fund.default_paid
+    assert fund.solidarity_rate == Decimal("0.10")
     assert fund.employer is not None
     assert fund.employee is not None
     assert fund.employer.monthly is not None
@@ -67,6 +77,7 @@ def test_company_scheme_and_optional_upgraded_plan() -> None:
     assert scheme.employer.monthly is not None
     assert scheme.employer.monthly.value_at(date(2026, 1, 1)) == Decimal(14)
     upgrade = _funds()["fasg_p_plus"]
+    assert upgrade.solidarity_rate == Decimal(0)
     assert upgrade.opt_in_from == date(2024, 1, 1)
     assert upgrade.employee is not None
     assert upgrade.employee.monthly is not None
@@ -77,7 +88,10 @@ def test_company_scheme_and_optional_upgraded_plan() -> None:
 
 
 def test_unnamed_industry_fund_and_named_company_scheme_pay_once() -> None:
-    """The worker gets one EUR 14 health contribution, not two."""
+    """Either route costs 2286.89 + 14.00 x 10% = 2288.29.
+
+    There is one contribution, not two. Worker net stays 1447.14.
+    """
     ccnl = "gomma-plastica-federazione-gomma-plastica"
     for employer, fund in (
         (EMPLOYER, "fasg_p"),
@@ -92,4 +106,9 @@ def test_unnamed_industry_fund_and_named_company_scheme_pay_once() -> None:
             for item in result.pay_items
             if "fasg_p" in item.item_id
         }
-        assert contributions == {f"{fund}_2026-01-regular_er": Decimal(14)}
+        assert contributions == {
+            f"{fund}_2026-01-regular_er": Decimal("14.00"),
+            f"{fund}_2026-01-regular_solidarity": Decimal("1.40"),
+        }
+        assert result.period_employer_cost == Decimal("2288.29")
+        assert result.period_net == Decimal("1447.14")

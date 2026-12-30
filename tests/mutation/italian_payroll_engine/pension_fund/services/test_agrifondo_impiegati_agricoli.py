@@ -18,7 +18,8 @@ Level 6, January 2026, new hire: TFR base 1217.23.
 Art. 42, FIA: every quadro and impiegato is enrolled unless waiving in
 writing; 520 a year from the employer and 100 from the worker, paid in two
 equal instalments by 10 January and 30 June: 260 and 50 in January and
-June, nothing in the other months.
+June, nothing in the other months. The employer owes 260.00 x 10% = 26.00
+in INPS solidarity on each FIA instalment, not on the C.A.C.
 """
 
 from __future__ import annotations
@@ -137,10 +138,20 @@ def test_the_assistance_contribution_is_split_in_half() -> None:
     """The C.A.C. 0.86 each side, with the January FIA instalment.
 
     Employer 0.86 + 520 / 2 = 260.86; worker 0.86 + 100 / 2 = 50.86.
+    The FIA instalment adds 260.00 x 10% = 26.00, so the employer cost
+    is 1913.76 + 26.00 = 1939.76. Worker net stays 1086.53.
     """
     result = _january(NoPensionFund())
     assert _entry(result, AccountKind.BILATERAL_FUND_EMPLOYER) == Decimal("260.86")
     assert _entry(result, AccountKind.BILATERAL_FUND_EMPLOYEE) == Decimal("50.86")
+    assert {
+        item.item_id: item.amount
+        for item in result.pay_items
+        if item.item_id.startswith(("fia_sanitario", "cac"))
+        and item.item_id.endswith("_solidarity")
+    } == {"fia_sanitario_2026-01-regular_solidarity": Decimal("26.00")}
+    assert result.period_employer_cost == Decimal("1939.76")
+    assert result.period_net == Decimal("1086.53")
 
 
 @pytest.mark.census("impiegati-tecnici-agricoli")
