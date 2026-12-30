@@ -149,14 +149,16 @@ def first_day(starts: NoticeStart, received_on: date) -> date:
 
     Returns:
         The day itself for :attr:`NoticeStart.SAME_DAY`; the next Monday,
-        or the next 1st, 15th or 16th of a month the start names; the day
-        after otherwise.
+        or the next 1st, 15th, 16th or last day of a month the start names;
+        the day after otherwise.
     """
     if starts is NoticeStart.SAME_DAY:
         return received_on
     if starts is NoticeStart.MONDAY:
         return next_monday(received_on)
     day = received_on + _DAY
+    if starts is NoticeStart.FIFTEENTH_OR_MONTH_END:
+        return half_or_end(day)
     days = _MONTH_STARTS.get(starts)
     while days is not None and day.day not in days:
         day += _DAY
