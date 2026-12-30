@@ -56,7 +56,10 @@ from italian_payroll_engine.events import (
 )
 from italian_payroll_engine.inputs import IndividualElement, WeeklyHours, WorkerCategory
 from italian_payroll_engine.leave.types import LeaveBucket
-from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    commercio_run,
+    gross_before_public_tfr,
+)
 from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid
 from tests.knowledge.italian_payroll_engine.sanita_cases import run
 
@@ -265,10 +268,10 @@ def test_the_differenziale_in_the_pay_and_in_its_hour() -> None:
     )
     december = PayrollRun.thirteenth(2026, 12)
 
-    assert _with_a_differenziale().period_gross == Decimal("2390.52")
-    assert _with_a_differenziale(month=12, run=december).period_gross == Decimal(
-        "2266.58"
-    )
+    assert gross_before_public_tfr(_with_a_differenziale()) == Decimal("2390.52")
+    assert gross_before_public_tfr(
+        _with_a_differenziale(month=12, run=december)
+    ) == Decimal("2266.58")
     overtime = _with_a_differenziale(OvertimeEvent(_DAY, Decimal(1)))
     assert paid(overtime, "_evt0") == Decimal("17.32")
     assert paid(_with_a_differenziale(strike), "_evt0") == Decimal("83.42")
