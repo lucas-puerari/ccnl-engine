@@ -44,7 +44,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [edilizia-ance](../contracts/register/edilizia-ance.md#prove) | ai_verified | 302/302 | 0 | 0 | 4 |
 | [edilizia-ance-impiegati](../contracts/register/edilizia-ance-impiegati.md#prove) | ai_verified | 89/89 | 0 | 0 | 3 |
 | [studi-professionali-confprofessioni](../contracts/register/studi-professionali-confprofessioni.md#prove) | ai_verified | 151/151 | 0 | 0 | 3 |
-| [bancari-abi](../contracts/register/bancari-abi.md#prove) | draft | 270/271 | 1 requisiti, 2 esame, 1 funzioni | 0 | 4 |
+| [bancari-abi](../contracts/register/bancari-abi.md#prove) | draft | 270/271 | 1 requisiti, 1 esame | 0 | 4 |
 | [chimica-farmaceutica-federchimica](../contracts/register/chimica-farmaceutica-federchimica.md#prove) | ai_verified | 157/157 | 0 | 0 | 4 |
 | [alimentari-federalimentare](../contracts/register/alimentari-federalimentare.md#prove) | draft | 40/331 | 291 requisiti, 294 esame | 0 | 3 |
 | [dmo-federdistribuzione](../contracts/register/dmo-federdistribuzione.md#prove) | ai_verified | 153/153 | 0 | 0 | 4 |

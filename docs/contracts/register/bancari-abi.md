@@ -34,10 +34,10 @@ Dal registro delle capacità del motore. Le funzioni che dipendono da un evento 
 
 | | |
 |---|---|
-| **Calcolo di base** | ⚠️ |
-| **Limiti di questo contratto** | base_salary (dal 01/01/2027), sunday_holiday |
+| **Calcolo di base** | ⏳ |
+| **Limiti di questo contratto** | base_salary (dal 01/01/2027) |
 
-Semplificazioni documentate: 2. Funzioni mancanti: 1. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
+Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
 
 ## Affidabilità
 
@@ -1455,6 +1455,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     APPRENTICESHIP (art. 36 c. 1, testo coordinato of the CCNL of 23 November 2023, https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf, sha256 4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933, PDF pp. 53-54): the apprentice of a 3a area profile is placed one level below the destination for the first 18 months; then 'viene attribuito il trattamento economico tabellare, da riconoscere con assegno temporaneo, corrispondente, al netto, a quello del livello retributivo al cui conseguimento è finalizzato il contratto stesso'; at most 3 years. Every 3a area level is a destination: an apprentice to 3A1 starts at the Area unificata (1e2A). Maintainer decision of 2026-12-06 ('al netto' is explicit): from the 19th month the apprentice is paid the gross whose net equals the net of a qualified worker of the destination level. With the same taxable pay the IRPEF is the same, so the gross is the destination tabellare times (1 - 9.19% - 0.067%) / (1 - 5.84% - 0.067%) = 0.964397: the worker IVS rate of the credito (contribution/2026/credito.json) and of the apprentice (INPS circ. 108/2018 par. 3.3, https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20108%20del%2014-11-2018.pdf, sha256 093ea76917b2898c8d464384db0521fec5f927009c38ad1ffc75676008372711: 'pari al 5,84%'), both with the 0.067% of the solidarity fund, which the apprentices owe as permanent workers (apprenticeship period percentage). Example, 3A1 from 1 March 2026: 2,742.34 x 0.964397 = 2,644.70, the Area unificata 2,479.45 plus an assegno of 165.25; taxable pay 2,488.48 for both. The share rests on the 2026 rates and must follow them.
     
+    Signed art. 59 c. 4, PDF p. 152: "l'impresa ha facoltà di riconoscere, d'intesa con la lavo-
+    ratrice/lavoratore, in alternativa al compenso aggiun-
+    tivo, altrettante giornate di permesso, da fruire compa-
+    tibilmente con le esigenze di servizio." The three holidays are 25 April, 1 May and 2 June when coincident with Sunday. The installed Sunday-holiday rule computes the additional daily wage when banking is not agreed. DECLARED READING: absent worker consent, pay the additional day; at 3A1 the common 1/360 annual day is EUR 99.03, rather than zero. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76).
+    
     Art. 69(7-8), signed PDF p. 182: "un premio di € 133,51" "€ 136,35 al conseguimento della laurea;" "€ 85,22 al conseguimento della laurea magistrale." Transformation: the employer checks the documented entitlement and submits the contract amount as BonusEvent. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76). The degree award applies only to employees not already holding a degree; no first-year advance applies.
     
     Art. 70(1-2), signed PDF p. 183: "€ 74,89 agli studenti" "€ 105,87 agli studenti" "€ 216,91 agli studenti universitari." Transformation: the employer checks the documented entitlement and submits the contract amount as BonusEvent. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76). Where the chosen school or university is unavailable in the family town, add EUR 51.65 to upper secondary (EUR 157.52) or EUR 77.47 to university (EUR 294.38). Only first-year university students receive the EUR 116.20 advance under art. 70(6-7), p. 184, to deduct from the ensuing award.
@@ -1484,7 +1489,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 
 ### Confronti { #confronti }
 
-- Pacchetti (scenari, importi, esiti e limiti): nessuno.
+- Pacchetti (scenari, importi, esiti e limiti): [annual_conguaglio](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/bancari-abi_annual_conguaglio.json), [employer_cost](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/bancari-abi_employer_cost.json), [extra_month](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/bancari-abi_extra_month.json), [ordinary_month](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/bancari-abi_ordinary_month.json), [ordinary_month_own_table](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/bancari-abi_ordinary_month_own_table.json), [partial_month](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/bancari-abi_partial_month.json), [termination](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/bancari-abi_termination.json), [variable](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/bancari-abi_variable.json).
 - Casi di riferimento: nessuno.
 - Altre prove: [buste paga osservate](https://github.com/lucas-puerari/italian-payroll-engine/tree/main/tests/knowledge/italian_payroll_engine/period/observed_payslip), [calcoli manuali](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/sector/scenarios.json).
 
