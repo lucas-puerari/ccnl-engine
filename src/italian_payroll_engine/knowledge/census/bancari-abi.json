@@ -3433,7 +3433,10 @@
       "rule": "ccnl/bancari-abi:time_bank",
       "calculation": "time_bank",
       "state": "implemented",
-      "scenarios": [],
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_bank_cashout_text.py::test_exit_or_elected_long_absence_settles_unspent_overtime[True-False]",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_bank_cashout_text.py::test_exit_or_elected_long_absence_settles_unspent_overtime[False-True]"
+      ],
       "remediation": "Art. 114(10), p. 270: unspent hours pay at the overtime rate on exit or certified elective prolonged absence."
     },
     {
