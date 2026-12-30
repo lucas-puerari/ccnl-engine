@@ -120,6 +120,7 @@ nav = [
     { "Concetti" = [
       { "Cos'è un CCNL" = "domain/index.md" },
       { "Componenti della paga" = "domain/components.md" },
+      { "Contributi del pubblico impiego" = "domain/public-contributions.md" },
       { "Tipi di rapporto" = "domain/employment-types.md" },
       { "Glossario tecnico" = "domain/glossary.md" },
       { "Base delle regole" = "rules/index.md" },
