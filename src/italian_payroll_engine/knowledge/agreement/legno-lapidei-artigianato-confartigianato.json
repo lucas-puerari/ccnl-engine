@@ -301,6 +301,7 @@
         "date": "2026-10-18",
         "reviewer": "claude-opus-5-5",
         "reviewer_kind": "ai",
+        "independence": "same_process",
         "scope": "The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.",
         "outcome": "confirmed",
         "sources": [
@@ -318,6 +319,7 @@
         "date": "2026-10-18",
         "reviewer": "claude-opus-5-5",
         "reviewer_kind": "ai",
+        "independence": "same_process",
         "scope": "The conglobated retribuzione tabellare of the eight levels of the Imprese Artigiane, Settore Legno, Arredamento, Mobili table against the signed verbale integrativo of 15 March 2024, which prints the table after each of the four tranches (01/03/2024, 01/01/2025, 01/01/2026, 01/10/2026) of the renewal of 5 March 2024.",
         "outcome": "confirmed",
         "sources": [
@@ -2029,6 +2031,7 @@
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
+        "independence": "same_process",
         "scope": "2014 art. 49, complete wood and stone clauses pp. 47–49, especially Nota 2 of each: insurer-paid Christmas quota and whole thirteenth; checked 2026-12-27T17:15:28+01:00.",
         "checked": [
           "work_rules.sickness_rules_by_category",
@@ -2051,6 +2054,7 @@
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
+        "independence": "same_process",
         "scope": "FSBA regulation arts. 1–3 pp. 1–2 and INPS circular 76/2022 section 3 p. 7; checked 2026-12-27T17:15:28+01:00, employer scope separate from the CCNL and CIGO stone classification.",
         "checked": [
           "parameters.solidarity_fund",
@@ -2078,6 +2082,7 @@
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
+        "independence": "same_process",
         "scope": "2014 signed pp. 30-35, arts. 27, 29, 29 bis, 33, 34 and 34 bis: overtime premiums converted to rest for wood and stone; checked 2026-12-27T17:15:28+01:00.",
         "outcome": "corrected",
         "checked": [
@@ -2100,6 +2105,7 @@
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
+        "independence": "same_process",
         "scope": "Signed 2014 arts. 27 and 27 bis, pp. 30-31: ordinary Saturday in a six-day week; art. 29 bis p. 32 distinguishes sixth-day overtime.",
         "outcome": "corrected",
         "checked": [
@@ -2121,6 +2127,7 @@
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
+        "independence": "same_process",
         "scope": "Signed 2014 art. 29 p. 32, wood festive night overtime, compared with art. 29 bis stone.",
         "outcome": "corrected",
         "checked": [
@@ -2142,6 +2149,7 @@
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
+        "independence": "same_process",
         "scope": "2014 arts. 45 and 45 bis pp. 42–45 and signed 2024 renewal pp. 4–5; eligibility after age eighteen, different promotion repricing, and five-step cutoff cohort. Stone promotion is priced on the new level by the lapidei override.",
         "outcome": "confirmed",
         "sources": [
@@ -2169,6 +2177,7 @@
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
+        "independence": "same_process",
         "scope": "2014 arts. 47 and 47 bis, PDF p. 45, read in full; probation exit versus confirmed probation and pro-rata Christmas pay.",
         "outcome": "confirmed",
         "sources": [
@@ -2190,6 +2199,7 @@
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
+        "independence": "same_process",
         "scope": "2014 art. 38 pp. 36–37, including the clarification about loss of discontinuous character and the unprinted 60-hour conversion.",
         "outcome": "confirmed",
         "sources": [
@@ -2211,6 +2221,7 @@
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
+        "independence": "same_process",
         "scope": "Complete 2018 art. 56(5)-(8), pp. 5-7: credited service, reduced completion dates and net-pay cap.",
         "outcome": "corrected",
         "sources": [
@@ -2233,6 +2244,7 @@
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
+        "independence": "same_process",
         "scope": "Complete 2018 art. 44 p. 26, 2022 art. 44 pp. 7-8 and 2024 art. 44 p. 7: monthly fractions and exit payment.",
         "outcome": "corrected",
         "sources": [
@@ -2261,6 +2273,7 @@
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
+        "independence": "same_process",
         "scope": "Complete arts. 53(c) p. 51 and wood 29 p. 32: 25% of annual ordinary hours and separate overtime limit.",
         "outcome": "confirmed",
         "sources": [
@@ -2281,6 +2294,7 @@
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
+        "independence": "same_process",
         "scope": "2014 art. 48(B)(d) p. 46 and art. 48 bis pp. 46-47, entire travel clauses: daily allowance divisor choice.",
         "outcome": "confirmed",
         "sources": [
@@ -2303,6 +2317,7 @@
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
+        "independence": "same_process",
         "scope": "2014 art. 55 pp. 55-56 and complete 2018 art. 56 pp. 4-9; notes-and-rows 11-12 and values 1, checked 2026-12-27 17:41 CET. Reduced terms, prior service, extension and termination are distinct facts.",
         "outcome": "corrected",
         "sources": [
@@ -2330,6 +2345,7 @@
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
+        "independence": "same_process",
         "scope": "Notes-and-rows 13: read complete 2018 art. 24 pp. 14–19 and 2014 stone art. 24 bis pp. 26–29; six single-category levels versus the nine mixed levels.",
         "outcome": "corrected",
         "sources": [
@@ -2354,6 +2370,7 @@
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
+        "independence": "same_process",
         "scope": "Groups 4: read INPS circular 76/2022 full CIGO section 3 p. 7 and apprentice paragraph 11.2 p. 23; checked existing activity-dependent rates without changing the engine.",
         "outcome": "confirmed",
         "sources": [
@@ -2374,6 +2391,7 @@
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
+        "independence": "same_process",
         "scope": "Groups 1: cross-checked signed 2014 arts. 26, 38, 48, 55, 65–66, 76 and the entire 2018 classification/apprenticeship clauses against the rewritten notes and prior knowledge tests; all other cited premiums were settled in earlier commits.",
         "outcome": "corrected",
         "sources": [
