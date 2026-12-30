@@ -737,8 +737,7 @@
           "verification_status": "verified",
           "review_id": "2026-12-26-ai-edilizia-artigianato-cna-impiegati-allowances"
         }
-      },
-      "fourteenth_after_probation": true
+      }
     },
     "solidarity_fund": {
       "code": "FSBA",
@@ -2190,6 +2189,43 @@
           "verified_at": "2026-12-26T14:25:57Z",
           "verification_status": "verified",
           "review_id": "2026-12-26-ai-edilizia-artigianato-cna-impiegati-allowances"
+        }
+      }
+    },
+    "probation_exit_exclusion": {
+      "kinds": [
+        "fourteenth"
+      ],
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "applies_to_unknown_category": true,
+      "valid_from": "2025-05-01",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          "page": "92",
+          "section": "Art. 64 Premio annuo",
+          "quote": "Per l’anzianità di servizio maturata dal 1° luglio al 30 giugno dell’anno successivo è dovuto all’impiegato non in prova un premio annuo nella misura di una mensilità da computarsi sugli elementi di cui ai numeri dall’1 al 12 dell’Art. 48. Il premio annuo è erogato il 30 giugno di ogni anno."
+        },
+        "transformation": "Exclude unpaid fourteenth-month installments from settlement on probation exit.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T12:00:00Z",
+          "effective_from": "2025-05-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-artigianato-cna-operai-impiegati"
         }
       }
     }
@@ -6630,7 +6666,7 @@
     "effective_from": "2025-05-01",
     "effective_until": "2028-09-30",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
-    "source_hash": "a2966c6c0084c2c30b87e1746c5637a84791780656ff7bc8bdc6ebbce34d6ecd",
+    "source_hash": "98dcaffc3bccf198dc7cc02c4123bed0db321fc888b14b85fd86770e7f0239b8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -202,7 +202,7 @@ def termination_settlements(
         )
 
     accruals: list[ExtraMonthAccrual] = []
-    for extra in due_at_the_end(calendar, employment_period, ended_on, rule):
+    for extra in due_at_the_end(calendar, employment_period, rule):
         paid_after = dates.get(extra.kind.value, ended_on) > ended_on
         if extra.payment_month < ended_on.month:
             if paid_after:
@@ -310,5 +310,4 @@ def _month_rule(
         valid_from=stored.valid_from,
         previous=None if previous is None else _month_rule(ccnl, previous, rule),
         fourteenth=None if fourteenth is None else _month_rule(ccnl, fourteenth, rule),
-        fourteenth_after_probation=stored.fourteenth_after_probation,
     )

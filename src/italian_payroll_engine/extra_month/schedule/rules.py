@@ -98,17 +98,13 @@ def check_accrual_month(
 def due_at_the_end(
     calendar: WorkCalendar,
     period: EmploymentPeriod,
-    ended_on: date,
     rule: MonthAccrualRule,
 ) -> tuple[ExtraMonthSchedule, ...]:
-    """Return the extra months an end on ``ended_on`` pays the ratei of.
+    """Return the extra months eligible for settlement at the end.
 
     Returns:
         Those of the calendar, less any installments excluded on probation exit.
     """
     clause = probation_exit_exclusion(rule.probation_exit, period)
     excluded = frozenset() if clause is None else clause.kinds
-    until = period.probation_until
-    if rule.fourteenth_after_probation and until is not None and ended_on <= until:
-        excluded |= {ExtraMonthKind.FOURTEENTH}
     return tuple(extra for extra in calendar.extra_months if extra.kind not in excluded)

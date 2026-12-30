@@ -47,7 +47,12 @@ from italian_payroll_engine.extra_month.qualification.services import (
     worker_accrual_rule,
 )
 from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
-from italian_payroll_engine.run.models import PayrollRun, run_identifier
+from italian_payroll_engine.run.models import (
+    PayrollRun,
+    PayrollRunId,
+    RunKind,
+    run_identifier,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
@@ -156,7 +161,8 @@ def probation_exit_decisions(
     """Explain the excluded ratei on the run paying the termination month.
 
     Returns:
-        A sourced zero for each installment the agreement excludes.
+        A sourced zero for each excluded settlement, not for an ordinary
+        extra-month run already closed in the exit month.
     """
     period = request.employment_period
     if period is None or period.ended_on is None:
@@ -179,6 +185,7 @@ def probation_exit_decisions(
     if clause is None:
         return ()
     name, version = _ccnl_rule(ccnl, end.year)
+    closed = request.opening_state.accrual.competence_runs
     return tuple(
         CalculationDecision(
             capability="base_salary",
@@ -187,10 +194,15 @@ def probation_exit_decisions(
             rule=f"{name}:parameters.probation_exit_exclusion",
             rule_version=version,
             amount=Decimal(0),
-            inputs={"kind": kind, "ended_on": end.isoformat()},
+            inputs={
+                "kind": kind,
+                "ended_on": end.isoformat(),
+                "scope": "termination_settlement",
+            },
             source=clause.provenance.location,
         )
         for kind in sorted(extra.value for extra in clause.kinds)
+        if PayrollRunId(end.year, end.month, RunKind(kind)) not in closed
     )
 
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 from datetime import date
+from decimal import Decimal
 
 import pytest
 
@@ -23,6 +24,11 @@ from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 from italian_payroll_engine.extra_month.schedule.rules import due_at_the_end
 from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
+    bundled_policies,
+    bundled_repository,
+    calculate_period,
+)
 from italian_payroll_engine.run.models import PayrollRun
 from italian_payroll_engine.run.types import PeriodId
 
@@ -42,9 +48,19 @@ _INSIDE = EmploymentPeriod(_HIRE, _END, probation_until=_END)
         (EmploymentPeriod(_HIRE, _END, probation_until=date(2026, 3, 30)), False),
         (
             EmploymentPeriod(
-                date(2024, 10, 1), date(2024, 10, 31), probation_until=date(2024, 11, 1)
+                date(2024, 11, 1),
+                date(2024, 11, 18),
+                probation_until=date(2024, 11, 20),
             ),
             False,
+        ),
+        (
+            EmploymentPeriod(
+                date(2024, 11, 1),
+                date(2024, 11, 19),
+                probation_until=date(2024, 11, 20),
+            ),
+            True,
         ),
         (_INSIDE, True),
     ],
@@ -65,6 +81,9 @@ def test_scope_of_exclusion() -> None:
     assert clause.covers(_OFFICE, apprentice=False)
     assert not clause.covers(_OFFICE, apprentice=True)
     assert not clause.covers(None, apprentice=False)
+    assert clause.model_copy(update={"applies_to_unknown_category": True}).covers(
+        None, apprentice=False
+    )
     assert not clause.covers(WorkerCategory.OPERAIO, apprentice=False)
     assert clause.model_copy(update={"categories": frozenset()}).covers(
         None, apprentice=False
@@ -83,7 +102,7 @@ def test_only_named_installment_removed() -> None:
     """The removal of the thirteenth does not remove a fourteenth."""
     calendar = effective_calendar(load_ccnl("commercio-confcommercio"), 2026, None)
     rule = worker_accrual_rule(load_ccnl(_ID), "4", _OFFICE)
-    remaining = due_at_the_end(calendar, _INSIDE, _END, rule)
+    remaining = due_at_the_end(calendar, _INSIDE, rule)
     assert [extra.kind for extra in remaining] == [ExtraMonthKind.FOURTEENTH]
 
 
@@ -111,6 +130,7 @@ def test_exclusion_decision_only_on_the_final_salary_run() -> None:
     request = _request()
     (denial,) = probation_exit_decisions(request, ccnl)
     assert denial.inputs["kind"] == "thirteenth"
+    assert denial.inputs["scope"] == "termination_settlement"
     assert denial.amount == 0
     assert denial.source is not None
     for other in (
@@ -122,6 +142,33 @@ def test_exclusion_decision_only_on_the_final_salary_run() -> None:
         replace(request, run=PayrollRun.thirteenth(2026, 3)),
     ):
         assert probation_exit_decisions(other, ccnl) == ()
+
+
+def test_ordinary_fourteenth_paid_before_exit_is_not_denied() -> None:
+    """An ordinary payment before exit is neither reversed nor paid twice."""
+    end = date(2026, 6, 30)
+    request = replace(
+        _request(),
+        ccnl_id="edilizia-artigianato-cna",
+        level_code="5",
+        period_id=PeriodId(year=2026, month=6),
+        run=PayrollRun.fourteenth(2026, 6),
+        payment_date=date(2026, 6, 28),
+        employment_period=EmploymentPeriod(date(2026, 4, 1), end, probation_until=end),
+    )
+    paid = calculate_period(
+        request, repo=bundled_repository(), resolver=bundled_policies()
+    )
+    assert paid.period_gross == Decimal("544.82")
+    final = replace(
+        request,
+        run=PayrollRun.regular(2026, 6),
+        payment_date=end,
+        opening_state=paid.closing_state,
+    )
+    ccnl = load_ccnl(request.ccnl_id)
+    assert [a.kind for a in run_settlements(final, ccnl)] == [ExtraMonthKind.THIRTEENTH]
+    assert probation_exit_decisions(final, ccnl) == ()
 
 
 def test_late_standalone_run_cannot_pay_the_excluded_installment() -> None:

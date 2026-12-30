@@ -1818,8 +1818,7 @@
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
         }
-      },
-      "fourteenth_after_probation": true
+      }
     },
     "additional_months_by_category": {
       "operaio": {
@@ -3377,6 +3376,44 @@
           "verified_at": "2026-12-27T04:31:06Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-pay"
+        }
+      }
+    },
+    "probation_exit_exclusion": {
+      "kinds": [
+        "fourteenth"
+      ],
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "applies_to_unknown_category": true,
+      "valid_from": "2025-02-01",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+            "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+            "kind": "associazione",
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+            "published_on": "2000-02-09",
+            "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+          },
+          "page": "96",
+          "section": "Art. 97 Premio annuo",
+          "quote": "Per l'anzianità di servizio maturata dal 1° luglio al 30 giugno dell'anno successivo è dovuta all'impiegato, non in prova, un premio annuo nella misura di 1 mensilità da computarsi sugli elementi di cui ai numeri da 1 a 14, art. 80. Il premio è erogato il 30 giugno d'ogni anno."
+        },
+        "transformation": "Exclude unpaid fourteenth-month installments from settlement on probation exit.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T09:00:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T09:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
         }
       }
     }
@@ -6855,7 +6892,7 @@
     "effective_from": "2025-02-01",
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/212523",
-    "source_hash": "4153e1c53acb55b69a41980ac43119003a672aa9fa1997695852200876200122",
+    "source_hash": "4441d0b465df64e2965ee9a023863936caad663368fbc754bb3f8381c150c35a",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },

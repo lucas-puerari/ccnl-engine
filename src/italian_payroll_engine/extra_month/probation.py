@@ -15,11 +15,14 @@ if TYPE_CHECKING:
     from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 
 
+__all__ = ["ProbationExitExclusion", "probation_exit_exclusion"]
+
+
 class ProbationExitExclusion(BaseModel):
     """The signed exclusion, limited to its installments and workers.
 
-    An empty category set covers all categories. A restricted clause never
-    excludes a worker whose category is unknown.
+    An empty category set covers all categories. A restricted clause covers
+    an unstated category only when the agreement defaults to the covered pay.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -27,6 +30,7 @@ class ProbationExitExclusion(BaseModel):
     kinds: frozenset[ExtraMonthKind] = Field(min_length=1)
     categories: frozenset[WorkerCategory] = frozenset()
     applies_to_apprentices: bool = True
+    applies_to_unknown_category: bool = False
     valid_from: date
     provenance: RuleProvenance
 
@@ -36,9 +40,11 @@ class ProbationExitExclusion(BaseModel):
         Returns:
             Whether the clause covers the identified worker.
         """
-        return (not self.categories or category in self.categories) and (
-            self.applies_to_apprentices or not apprentice
-        )
+        if apprentice and not self.applies_to_apprentices:
+            return False
+        if category is None and self.applies_to_unknown_category:
+            return True
+        return not self.categories or category in self.categories
 
 
 def probation_exit_exclusion(

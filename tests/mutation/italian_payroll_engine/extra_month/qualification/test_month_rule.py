@@ -109,7 +109,6 @@ def test_category_clause_keeps_earlier_and_fourteenth_rule_identity() -> None:
             "valid_from": date(2026, 7, 1),
             "previous": past,
             "fourteenth": fourteenth,
-            "fourteenth_after_probation": True,
         }
     )
     params = _RECAPITO.parameters.model_copy(
@@ -138,7 +137,6 @@ def test_category_clause_keeps_earlier_and_fourteenth_rule_identity() -> None:
         valid_from=date(2026, 7, 1),
         previous=earlier,
         fourteenth=separate,
-        fourteenth_after_probation=True,
     )
 
 

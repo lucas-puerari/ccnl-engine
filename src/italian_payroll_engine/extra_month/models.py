@@ -105,7 +105,6 @@ class MonthAccrualRule:
             is counted with :attr:`previous`.  ``None`` for every month.
         previous: Rule of the months before :attr:`valid_from`.
         fourteenth: Rule of the 14th, when apart (Recapito FISE artt. 40-41).
-        fourteenth_after_probation: An end in the probation pays none of it.
         probation_exit: Sourced exclusion that applies to this worker.
 
     Raises:
@@ -123,7 +122,6 @@ class MonthAccrualRule:
     valid_from: date | None = None
     previous: MonthAccrualRule | None = None
     fourteenth: MonthAccrualRule | None = None
-    fourteenth_after_probation: bool = False
     probation_exit: ProbationExitExclusion | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
