@@ -69,7 +69,7 @@ def month_bound(rule: MinimumBaseRule, position: MonthPosition) -> Decimal:
     Full time: the daily minimum times the most days of the month.  Part
     time: the hourly minimum (as published, or the daily minimum over the
     full-time hours times the days of the normal week when none is) times
-    the contracted hours of those days.
+    the contracted hours of those days plus the paid supplementary hours.
 
     Returns:
         The bound, rounded to the cent.
@@ -83,4 +83,4 @@ def month_bound(rule: MinimumBaseRule, position: MonthPosition) -> Decimal:
         rule.hourly_for(full) if rule.publishes_hourly_for(position.category) else None
     )
     hourly = published or daily * rule.week_days / full
-    return money(hourly * month_hours(rule, position))
+    return money(hourly * (month_hours(rule, position) + position.supplementary_hours))

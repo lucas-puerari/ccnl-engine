@@ -11,7 +11,14 @@ circ. 6/2026 par. 1):
   holds;
 - the minimum daily pay of D.L. 463/1983 art. 7 c. 1 on the 26 days of a
   fully paid month, or for part time the hourly minimum of D.Lgs. 81/2015
-  art. 11 c. 1 on its hours (the weekly ones over those 26 days).
+  art. 11 c. 1 on the hours paid (INPS circ. 68/1989 par. 2), including
+  paid supplementary hours but not hours banked without ordinary pay. As
+  a declared reading, true overtime pay counts in the comparison, but its
+  hours are not in the multiplier.
+
+For example, 104 ordinary plus 10 paid supplementary hours at EUR 8.72
+raise EUR 950 of actual pay to a floor of 114 x 8.72 = 994.08 (EUR 994 on
+whole-euro sectors); 104 x 8.72 = 906.88 would leave the base at EUR 950.
 
 Art. 7 c. 5 excludes apprentices; it keeps the operai agricoli from the
 adjustment to 9.50%, so their minimum is the 51.70 of Tabella A (INPS circ.
@@ -120,7 +127,8 @@ def _counted(
     Returns:
         ``result`` with the daily minimum times the days paid for full time,
         the hourly minimum times the hours paid for part time (the weekly
-        hours over the days of a month of normal weeks, less those absent);
+        hours over the days of a month of normal weeks, less those absent,
+        plus paid supplementary hours);
         with the reason the minimum cannot be fixed, and the base of each
         count when the possible counts of the days give two.
     """
@@ -147,6 +155,7 @@ def _counted(
         left = month_hours(rule, position)
         if position.counted_hours is None:
             left = position.absent.hours_paid(left)
+        left += position.supplementary_hours
         minimum, hours = money(hourly * left), money(left)
     if month >= minimum:
         return replace(result, minimum=minimum)
@@ -247,9 +256,10 @@ def resolve_minimum_base(
     The highest minimum the month can have is the daily minimum times the
     days of a fully paid month (27, the most days of a six-day week a month
     holds, when the count is not sourced; the days of a six-day week in the
-    employed span when fewer), scaled to the part-time ratio: fewer paid days only
-    lower it.  A base at or above it needs no day count.  A run that adds
-    pay to a month is compared on the monthly pay of the worker instead.
+    employed span when fewer), scaled to the part-time ratio with paid
+    supplementary hours added: fewer paid days only lower it. A base at or
+    above it needs no day count. A run that adds pay to a month is compared
+    on the monthly pay of the worker instead.
 
     Args:
         rule: Minimum base rule of the year and sector.

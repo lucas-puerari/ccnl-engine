@@ -327,14 +327,14 @@ def test_calendar_inps_counts_the_weekend_with_zero_ccnl_units(
 @pytest.mark.parametrize(
     ("month", "pay", "deduction", "inps"),
     [
-        (2, "1781.68", "1644.63", "833.70"),
-        (11, "1816.68", "1746.81", "896.67"),
+        (2, "1781.68", "1781.68", "833.70"),
+        (11, "1816.68", "1816.68", "896.67"),
     ],
 )
-def test_one_unchanged_sickness_keeps_its_historical_quotas(
+def test_one_sickness_of_the_whole_month_takes_all_its_pay(
     month: int, pay: str, deduction: str, inps: str
 ) -> None:
-    """February leaves 2/26 (137.05); November leaves 1/26 (69.87)."""
+    """24 days of February and 25 of November by 26 leave no pay of the month."""
     episode = SicknessEpisode(
         "s", date(2026, month, 1), date(2026, month, monthrange(2026, month)[1])
     )

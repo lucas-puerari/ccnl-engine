@@ -82,11 +82,11 @@ def _paid(
 
 @pytest.mark.census("edilizia-ance-impiegati")
 def test_a_month_of_sickness_leaves_out_the_provincial_mensa_and_trasporto() -> None:
-    """Milano, level 5: 168 hours of 173 of 160.78 + 90.56 are 244.07 less."""
+    """Milano, level 5: the whole 160.78 + 90.56 = 251.34 less."""
     whole = SicknessEpisode("may", date(2026, 5, 1), date(2026, 5, 31))
 
     assert _paid(level="5", province="IT-MI") == Decimal("2813.82")
-    assert _paid(whole, level="5", province="IT-MI") == Decimal("2569.75")
+    assert _paid(whole, level="5", province="IT-MI") == Decimal("2562.48")
 
 
 @pytest.mark.census("edilizia-ance-impiegati")

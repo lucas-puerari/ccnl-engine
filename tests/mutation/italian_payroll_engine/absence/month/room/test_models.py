@@ -41,7 +41,9 @@ def test_the_closing_suspension_follows_deduction_order() -> None:
     early, late = frozenset({first}), frozenset({change})
     changed = (StretchQuota(first, Decimal(50)),)
     assert last_suspension((), (), ()) is None
-    assert last_suspension((sick,), (late,), ()) is None
+    assert last_suspension((sick,), (late,), ()) == 0
+    alone = MaternityLeaveEvent(first, middle)
+    assert last_suspension((alone,), (early,), ()) is None
     assert last_suspension((sick,), (late,), changed) == 0
     assert (
         last_suspension((MaternityLeaveEvent(first, middle), sick), (early, late), ())
