@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 27 ottobre 2025 |
 | **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 115 su 132 |
+| **Clausole con risposta** | 116 su 132 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -120,12 +120,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 51 c. 1 lett. e-f | non cambia la busta paga |
     | Riposo biologico | Art. 110 c. 1 | non cambia la busta paga |
 
-??? note "Malattia e infortunio: 9 clausole, 5 calcolate"
+??? note "Malattia e infortunio: 9 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 42 c. 1 | calcolata |
     | Malattia | Art. 25 c. 3 | calcolata |
-    | Malattia | Art. 40 c. 11 | non ancora calcolata |
+    | Malattia | Art. 40 c. 11 | calcolata |
     | Malattia | Art. 40 cc. 1-2 | calcolata |
     | Malattia | Art. 41 c. 1 | calcolata |
     | Malattia | Art. 51 c. 1 lett. b-c | non ancora calcolata |

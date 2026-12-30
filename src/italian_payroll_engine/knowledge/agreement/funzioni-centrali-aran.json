@@ -1834,7 +1834,7 @@
     "effective_from": "2022-05-09",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
-    "source_hash": "7b3eee9b5b7318f8b694d8f89aa1fde8d8ce61efc32672aca8c886faab2e24cd",
+    "source_hash": "d47d49a09be3585fdfa0768b6bdf86b025d4bfb014aab9a20bc1d206daa2028f",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2583,8 +2583,10 @@
           "verification_status": "unverified",
           "effective_from": "2025-01-27"
         },
-        "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. The cut of the accessory pay of the first 10 days (D.L. 112/2008 art. 71 c. 1) is not modelled."
-      }
+        "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. D.L. 112/2008 art. 71(1) removes classified accessory pay on ordinary days 1 to 10 of each illness, including linked certificates. CCNL 2019-2021 arts. 44-46 and CCNL 27 January 2025 art. 24(10): the bundle supplies tabular pay, including built-in differentials, but no separate fixed allowance to classify or cut. CCNL 27 January 2025 art. 24(10)-(11) treats certified post-hospital convalescence as protected for pay."
+      },
+      "first_days_without_accessory_pay": 10,
+      "hospital_convalescence_preserves_accessory": true
     },
     "notice": {
       "bands": [
@@ -2681,25 +2683,21 @@
       }
     },
     "sunday_holidays": {
-      "holidays": [
-        "04-25",
-        "05-01",
-        "06-02"
-      ],
+      "holidays": [],
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "l-260-1949-art5",
-            "title": "L. 27 maggio 1949 n. 260, art. 5 (testo vigente)",
+            "document_id": "l-266-2005-art1-c224",
+            "title": "L. 23 dicembre 2005 n. 266, art. 1 c. 224",
             "kind": "legge",
-            "url": "https://www.normattiva.it/atto/caricaArticolo?art.versione=2&art.idGruppo=0&art.flagTipoArticolo=0&art.codiceRedazionale=049U0260&art.idArticolo=5&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1949-05-31&art.progressivo=0",
-            "sha256": "ed0f71cdb9682a60e84f95ac8229ce1f608faf5a9e2ecd2fb261dc047a457426"
+            "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.versione=1&art.idGruppo=0&art.flagTipoArticolo=0&art.codiceRedazionale=005G0293&art.idArticolo=1&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=2005-12-29&art.progressivo=3",
+            "sha256": "f8dedc9457bb1dd52703044e6be45bd2de332ae0dc56542c95f9837dc1d455ee"
           },
-          "quote": "Qualora la festivita' ricorra nel giorno di domenica, spettera' ai lavoratori stessi, oltre la normale retribuzione globale di fatto giornaliera, compreso ogni elemento accessorio, anche una ulteriore retribuzione corrispondente all'aliquota giornaliera",
-          "section": "Art. 5"
+          "quote": "in materia di retribuzione nelle festivita' civili nazionali ricadenti di domenica.",
+          "section": "Art. 1 c. 224"
         },
-        "transformation": "The CCNL text read is silent on the holidays falling on a Sunday: the law pays the civil holidays only; art. 5 names the 'Stato, enti pubblici e datori privati', and the maintainer decided on 2026-11-15 that it applies to public employment (documents read: https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf, sha256 1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e; https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf, sha256 459fb979cbfc9cc64ea251fdae5fb868533ebe9ecd7c17980c4c99ff0f79285f; https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf, sha256 7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924; https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf, sha256 d374410b7e202197f2cfd5828994bb56572533daf3dc39c4e775e888c915762e)"
+        "transformation": "No statutory extra daily quota under L. 260/1949 art. 5 c. 3. This does not change contractual holidays, pay for work performed, or compensatory rest. Final judgments already formed when L. 266/2005 took effect are saved and are outside the bundled calculation."
       }
     },
     "capability_basis": {

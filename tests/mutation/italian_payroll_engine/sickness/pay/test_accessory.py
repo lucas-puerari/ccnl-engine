@@ -14,12 +14,14 @@ from italian_payroll_engine.sickness.day.rules import (
     _accessory_exempt,
     _same_accessory_window,
 )
+from italian_payroll_engine.sickness.owed.rules import is_accessory
 from italian_payroll_engine.sickness.pay import handlers
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.models import Allowance
     from italian_payroll_engine.sickness.day.models import SickPayRules
     from italian_payroll_engine.sickness.day.rules import SickDaySegment
     from italian_payroll_engine.sickness.models import SicknessEpisode
@@ -44,6 +46,7 @@ def _episode(**facts: object) -> SicknessEpisode:
         "serious_illness": None,
         "excluded_comporto_days": None,
         "hospital_stays": None,
+        "convalescence": None,
     }
     return cast("SicknessEpisode", SimpleNamespace(**{**base, **facts}))
 
@@ -77,6 +80,7 @@ def _rules(**facts: object) -> SickPayRules:
         "workdays": None,
         "share": "1",
         "service": False,
+        "convalescence": False,
         "owed": True,
     }
     asked = {**base, **facts}
@@ -88,14 +92,41 @@ def _rules(**facts: object) -> SickPayRules:
     ccnl = SimpleNamespace(
         first_days_without_accessory_pay=asked["limit"],
         service_cause_full_pay=asked["service"],
+        hospital_convalescence_preserves_accessory=asked["convalescence"],
+        individual_accessory_pay_codes=asked.get("individual_codes", ()),
         owed=owed if asked["owed"] else None,
     )
     rules = SimpleNamespace(pay_share=Decimal(str(asked["share"])), ccnl=ccnl)
     return cast("SickPayRules", rules)
 
 
-def _allowance(code: str, *, accessory: bool) -> SimpleNamespace:
-    return SimpleNamespace(code=code, accessory_pay=accessory)
+def _allowance(code: str, *, accessory: bool, individual: bool = False) -> Allowance:
+    """Stub the allowance properties read by the accessory check.
+
+    Returns:
+        The allowance with its code and classification flags.
+    """
+    return cast(
+        "Allowance",
+        SimpleNamespace(code=code, accessory_pay=accessory, individual=individual),
+    )
+
+
+@pytest.mark.parametrize(
+    ("flag", "individual", "codes", "expected"),
+    [
+        (True, False, (), True),
+        (False, False, ("pay",), False),
+        (False, True, (), False),
+        (False, True, ("pay",), True),
+    ],
+)
+def test_only_identified_items_are_accessory(
+    flag: bool, individual: bool, codes: tuple[str, ...], expected: bool
+) -> None:
+    """Identify a documented monthly element; an unknown one stays paid."""
+    allowance = _allowance("pay", accessory=flag, individual=individual)
+    assert is_accessory(allowance, _rules(individual_codes=codes).ccnl) is expected
 
 
 #: FIX and EXTRA are accessory pay, BASE is not: 60, 90 and 300 a month.
@@ -260,7 +291,32 @@ def test_tenth_day_is_still_cut_in_a_short_illness() -> None:
 )
 def test_exempt_day(facts: Mapping[str, object], exempt: bool) -> None:
     """Service cause, serious illness, therapy and hospital keep the pay."""
-    assert _accessory_exempt(_episode(**facts), date(2026, 3, 4)) is exempt
+    assert (
+        _accessory_exempt(
+            _episode(**facts), date(2026, 3, 4), _rules(service=True).ccnl
+        )
+        is exempt
+    )
+
+
+@pytest.mark.parametrize(
+    ("day", "enabled", "exempt"),
+    [
+        (2, True, False),
+        (3, True, True),
+        (4, True, True),
+        (5, True, False),
+        (3, False, False),
+    ],
+)
+def test_convalescence_exemption(day: int, enabled: bool, exempt: bool) -> None:
+    """Only a covered and certified date preserves the accessory share (EUR 5/day)."""
+    episode = _episode(convalescence=((date(2026, 3, 3), date(2026, 3, 4)),))
+    ccnl = _rules(convalescence=enabled).ccnl
+    assert _accessory_exempt(episode, date(2026, 3, day), ccnl) is exempt
+    segment = _segment(first=date(2026, 3, day))
+    expected = _PAID if exempt else (100, 45, 0)
+    assert _cut(segment, episode, _rules(convalescence=enabled)) == expected
 
 
 @pytest.mark.parametrize(
@@ -279,13 +335,19 @@ def test_days_split_after_the_limit(
     """The tenth and the eleventh day are never paid together."""
     segment = _segment(first_index=first_index)
     day = date(2026, 3, 9)
-    assert _same_accessory_window(_episode(), segment, day, index, limit) is same
+    assert (
+        _same_accessory_window(
+            _episode(), segment, day, index, _rules(limit=limit).ccnl
+        )
+        is same
+    )
 
 
 def test_days_split_at_the_hospital() -> None:
     """The first day in hospital starts a new group of days."""
     stay = _episode(hospital_stays=((date(2026, 3, 7), date(2026, 3, 8)),))
     day = date(2026, 3, 7)
-    assert _same_accessory_window(stay, _segment(), day, 6, 10) is False
+    ccnl = _rules().ccnl
+    assert _same_accessory_window(stay, _segment(), day, 6, ccnl) is False
     inside = _segment(last=day)
-    assert _same_accessory_window(stay, inside, date(2026, 3, 8), 7, 10) is True
+    assert _same_accessory_window(stay, inside, date(2026, 3, 8), 7, ccnl) is True
