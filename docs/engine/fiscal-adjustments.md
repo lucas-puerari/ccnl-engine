@@ -212,7 +212,7 @@ Il massimo minimo usa 26 giorni, oppure 27 se non esiste una fonte per il conteg
 
 ### Part-time: ore supplementari { #minimum-of-part-timers }
 
-Il minimo orario si moltiplica per le ore retribuite nel periodo (circolare INPS 68/1989, par. 2). Si contano le ore supplementari pagate, non quelle accantonate e non pagate nel mese. Per lettura dichiarata, la paga dello straordinario concorre all'imponibile da confrontare con il minimo, ma le ore di straordinario non si sommano al moltiplicatore.
+Il minimo orario si moltiplica per le ore retribuite nel periodo (circolare INPS 68/1989, par. 2). Si contano le ore supplementari pagate e quelle aggiunte da una clausola elastica, non quelle accantonate e non pagate nel mese. Per lettura dichiarata, la paga dello straordinario concorre all'imponibile da confrontare con il minimo, ma le ore di straordinario non si sommano al moltiplicatore.
 
 ### Mensilità aggiuntive e fine rapporto { #the-extra-months-and-the-end-of-the-employment }
 

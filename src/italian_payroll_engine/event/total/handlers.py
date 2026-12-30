@@ -34,9 +34,13 @@ if TYPE_CHECKING:
     from italian_payroll_engine.variable_pay.arrears.models import ApartArrears
 
 
+# Hours of a part-timer beyond the contracted ones, paid whole; those an
+# elastic clause only moves are already in the monthly pay.
 _SUPPLEMENTARY = frozenset({
     OvertimeKind.SUPPLEMENTARY,
     OvertimeKind.SUPPLEMENTARY_NIGHT,
+    OvertimeKind.ELASTIC_INCREASE,
+    OvertimeKind.ELASTIC_INCREASE_SHORT_NOTICE,
 })
 
 

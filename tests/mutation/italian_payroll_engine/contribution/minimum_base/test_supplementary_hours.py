@@ -32,6 +32,8 @@ from italian_payroll_engine.event.total.handlers import (
     _paid_supplementary_hours,
 )
 from italian_payroll_engine.events import BonusEvent, OvertimeEvent, OvertimeKind
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
+from italian_payroll_engine.pay_item.models import OvertimeEarning
 from italian_payroll_engine.pay_item.rounding.policies import contribution_base
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
@@ -70,6 +72,35 @@ def test_bound_and_floor_include_the_supplementary_hours(
         resolve_minimum_base(_RULE, actual, position).base, whole_euro=True
     ) == _D(994)
     assert resolve_minimum_base(_RULE, _D(1000), position).base == _D(1000)
+
+
+@pytest.mark.parametrize(
+    ("kind", "hours"),
+    [
+        (OvertimeKind.ELASTIC_INCREASE, "6"),
+        (OvertimeKind.ELASTIC_INCREASE_SHORT_NOTICE, "6"),
+        (OvertimeKind.ELASTIC_PLACEMENT, "0"),
+        (OvertimeKind.ELASTIC_PLACEMENT_SHORT_NOTICE, "0"),
+    ],
+)
+def test_hours_added_by_an_elastic_clause_count_and_moved_ones_do_not(
+    kind: OvertimeKind, hours: str
+) -> None:
+    """Added hours are paid beyond the contract; moved ones are in the pay."""
+    paid = EventEffect(
+        items=[
+            OvertimeEarning(
+                item_id="evt0",
+                competence_period=CompetencePeriod(year=2026, month=3),
+                payment_date=_DAY,
+                quantity=_D(6),
+                amount=_D(60),
+            )
+        ]
+    )
+    assert _paid_supplementary_hours(OvertimeEvent(_DAY, _D(6), kind=kind), paid) == (
+        _D(hours)
+    )
 
 
 def test_only_paid_supplementary_events_enter_the_month_position() -> None:
