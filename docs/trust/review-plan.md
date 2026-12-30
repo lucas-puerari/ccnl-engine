@@ -41,7 +41,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | [`distribuzione-cooperativa-ancc`](../contracts/distribuzione-cooperativa-ancc.md) | 72 740 | draft | 0 | 48 | 27 | aggregatore | nessuno | nessuno |
 | [`terziario-confesercenti`](../contracts/terziario-confesercenti.md) | 65 227 | ai_verified | 0 | 7 | 129 | parte firmataria o fonte ufficiale | maintainer | 2027-03-31 |
 | [`scuole-private-laiche-aninsei`](../contracts/scuole-private-laiche-aninsei.md) | 63 999 | draft | 0 | 67 | 45 | parte firmataria o fonte ufficiale | nessuno | nessuno |
-| [`vigilanza-privata-assiv`](../contracts/vigilanza-privata-assiv.md) | 55 327 | draft | 0 | 2 | 67 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`vigilanza-privata-assiv`](../contracts/vigilanza-privata-assiv.md) | 55 327 | ai_verified | 0 | 2 | 67 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`vigilanza-privata-assiv-sf`](../contracts/vigilanza-privata-assiv-sf.md) | 55 327 | draft | 0 | 0 | 66 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`turismo-confesercenti`](../contracts/turismo-confesercenti.md) | 52 092 | draft | 0 | 7 | 63 | aggregatore | nessuno | nessuno |
 | [`scuole-materne-fism`](../contracts/scuole-materne-fism.md) | 39 233 | ai_verified | 0 | 1 | 106 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |

@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 2023-05-30 |
 | **Lavoratori** | 55.327 |
 | **Versione delle regole** | `2026.2` |
-| **Verifica** | 📝 Bozza |
+| **Verifica** | 🤖 AI |
 | **Clausole con risposta** | 119 su 119 |
 
 [← Scheda del contratto](../vigilanza-privata-assiv.md)
@@ -48,7 +48,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
 | **Provenienza delle regole** | 67 verified / 2 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
-| **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
+| **Verifica** | 🤖 AI | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
 
@@ -752,6 +752,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
     - CONTRADICTED and kept, declared: a second level apprentice reaches level II after 17 months; the old text puts first a level III super, which has no pay in the tables in force.
     - CHOICE: the anno solare of the comporto counted as the calendar year; the accrual of the ferie in the special and elected office leaves; the eight-hour day of the permits.
     - NOT_CHECKABLE: the 10% INPS contribution on the health funds, the 5% tax on the increases, the indemnity of L. 653/1940, 4 October.
+    - The reading of 24 December of the quattordicesima listed the recheck of two rules and had read one: its link is gone, and both were read here.
 
 ## Minimi con descrizione
 

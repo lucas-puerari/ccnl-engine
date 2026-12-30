@@ -1,13 +1,10 @@
 # CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari — ASSIV/ANIVP/UNIV (GPG)
 
-!!! warning "Bozza"
-    Gli importi non hanno ancora superato un secondo controllo.
-
 | Lavoratori | 55.327 |
 |---|---|
 | **Codice CNEL** | HV17 |
 | **Ultimo rinnovo** | 30 maggio 2023 |
-| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 119 su 119 |
 | **Ultimo controllo** | 30 dicembre 2026 |
 

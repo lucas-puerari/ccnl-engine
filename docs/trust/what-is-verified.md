@@ -10,7 +10,7 @@ I test e i controlli di rilascio verificano che il motore applichi le regole mod
 
 ## Correttezza delle fonti { #layer-2-source-correctness }
 
-Le regole modellate corrispondono alle fonti autorevoli correnti: anche una tabella vecchia applicata senza errori resta scorretta rispetto alle fonti. Solo gli insiemi di regole CCNL hanno uno [stato di verifica](#the-three-levels). Fisco, INPS e addizionali dichiarano la [provenienza](provenance.md) per singola regola. Il bundle contiene <!-- trust:readiness-ai -->41<!-- /trust:readiness-ai --> CCNL verificati dall'AI, <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> da una persona e <!-- trust:rules-verified -->11217<!-- /trust:rules-verified --> regole pagabili verificate. In `simulation` il livello è visibile ma non vincolante; in `operational` una bozza impedisce la pagabilità.
+Le regole modellate corrispondono alle fonti autorevoli correnti: anche una tabella vecchia applicata senza errori resta scorretta rispetto alle fonti. Solo gli insiemi di regole CCNL hanno uno [stato di verifica](#the-three-levels). Fisco, INPS e addizionali dichiarano la [provenienza](provenance.md) per singola regola. Il bundle contiene <!-- trust:readiness-ai -->42<!-- /trust:readiness-ai --> CCNL verificati dall'AI, <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> da una persona e <!-- trust:rules-verified -->11217<!-- /trust:rules-verified --> regole pagabili verificate. In `simulation` il livello è visibile ma non vincolante; in `operational` una bozza impedisce la pagabilità.
 
 ---
 
@@ -49,8 +49,8 @@ Prima si completa il contratto. Anche un contratto completo resta una bozza finc
 
 | Livello | `readiness` | Requisiti | CCNL |
 |---|---|---|---:|
-| 📝 Bozza | `draft` | Valori letti dal testo, ognuno con la propria fonte | <!-- trust:readiness-draft -->96<!-- /trust:readiness-draft --> |
-| 🤖 Verificato dall'AI | `ai_verified` | Modello completo, revisione AI separata dall'estrazione sul testo firmato, almeno un cedolino confrontato con un risultato non prodotto dal motore | <!-- trust:readiness-ai -->41<!-- /trust:readiness-ai --> |
+| 📝 Bozza | `draft` | Valori letti dal testo, ognuno con la propria fonte | <!-- trust:readiness-draft -->95<!-- /trust:readiness-draft --> |
+| 🤖 Verificato dall'AI | `ai_verified` | Modello completo, revisione AI separata dall'estrazione sul testo firmato, almeno un cedolino confrontato con un risultato non prodotto dal motore | <!-- trust:readiness-ai -->42<!-- /trust:readiness-ai --> |
 | 🧑 Verificato da una persona | `human_verified` | Gli stessi controlli e un nuovo controllo degli stessi valori da parte di una persona | <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> |
 
 Il bundle comprende <!-- trust:ccnl-total -->137<!-- /trust:ccnl-total --> CCNL. Ogni [pagina del contratto](../contracts/index.md) mostra livello e clausole. I [criteri di promozione](../contributing/quality-and-review.md#promotion-criteria) elencano tutti i requisiti; la CI rifiuta i file che dichiarano un livello non raggiunto.
