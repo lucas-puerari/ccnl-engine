@@ -90,7 +90,9 @@ _SHORT_SPAN = (date(2026, 3, 30), date(2026, 3, 31))
         ),
         (
             MonthPosition(
-                _D(50), span=_SHORT_SPAN, weekly_hours=_D(18),
+                _D(50),
+                span=_SHORT_SPAN,
+                weekly_hours=_D(18),
                 full_time_weekly_hours=_D(36),
             ),
             True,
@@ -99,7 +101,9 @@ _SHORT_SPAN = (date(2026, 3, 30), date(2026, 3, 31))
         (MonthPosition(_D(50), span=_SHORT_SPAN), False),
         (
             MonthPosition(
-                _D(50), span=_SHORT_SPAN, weekly_hours=_D(36),
+                _D(50),
+                span=_SHORT_SPAN,
+                weekly_hours=_D(36),
                 full_time_weekly_hours=_D(36),
             ),
             False,

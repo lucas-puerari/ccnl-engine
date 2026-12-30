@@ -29,9 +29,6 @@ pytestmark = pytest.mark.census("universita-tecnologi-aran")
 @pytest.mark.parametrize(
     ("start", "adjustment", "year", "month", "expected"),
     [
-        (date(2020, 3, 1), None, 2026, 12, "0"),
-        (date(2020, 3, 1), None, 2027, 1, "367.35"),
-        (date(2020, 3, 1), -12, 2027, 1, "0"),
         (date(2020, 3, 1), 0, 2026, 12, "0"),
         (date(2020, 3, 1), 0, 2027, 1, "367.35"),
         (date(2020, 12, 31), 0, 2026, 12, "0"),
@@ -44,6 +41,9 @@ pytestmark = pytest.mark.census("universita-tecnologi-aran")
         (date(2018, 3, 1), -24, 2027, 1, "367.35"),
         (date(1995, 1, 1), 0, 2026, 12, "1374.53"),
         (date(1995, 1, 1), 0, 2027, 1, "1836.80"),
+        (date(2020, 3, 1), None, 2026, 12, "0"),
+        (date(2020, 3, 1), None, 2027, 1, "367.35"),
+        (date(2020, 3, 1), -12, 2027, 1, "0"),
     ],
 )
 def test_steps_after_december_evaluation(

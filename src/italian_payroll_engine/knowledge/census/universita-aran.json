@@ -1397,6 +1397,21 @@
       "remediation": "2024 art. 117(1), p. 139: \"non superiore a € 3.000 annui lordi\"; the locally assigned amount is paid as an individual element."
     },
     {
+      "id": "rule_accrual_rule",
+      "institute": "base_salary",
+      "variant": "all",
+      "rule": "agreement/universita-aran.json#accrual_rule",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
+      "origin": "seeded",
+      "links": {
+        "rules": [
+          "agreement/universita-aran.json#accrual_rule"
+        ]
+      }
+    },
+    {
       "id": "salary_differential_selected",
       "institute": "salary_differential",
       "variant": "selected",

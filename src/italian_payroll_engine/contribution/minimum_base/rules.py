@@ -104,7 +104,10 @@ def _needs_monthly_count(rule: MinimumBaseRule, position: MonthPosition) -> bool
         span is None
         or position.counted_hours is not None
         or position.part_time is not None
-        or (position.weekly_hours is not None and position.full_time_weekly_hours is None)
+        or (
+            position.weekly_hours is not None
+            and position.full_time_weekly_hours is None
+        )
         or any(day.weekday() >= 5 for day in span_dates(span))
     )
 
@@ -131,7 +134,10 @@ def _undetermined_reason(
         (position.unread is not None, position.unread),
         (part_time and position.part_unknown, MinimumBaseReason.PARTIAL_MONTH),
         (part_time and absent.hours is None, absent.reason),
-        (_needs_monthly_count(rule, position), MinimumBaseReason.MONTHLY_DAYS_UNSOURCED),
+        (
+            _needs_monthly_count(rule, position),
+            MinimumBaseReason.MONTHLY_DAYS_UNSOURCED,
+        ),
     )
     return next((reason for applies, reason in reasons if applies), None)
 

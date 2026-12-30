@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 140 su 140 |
+| **Clausole con risposta** | 140 su 141 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -31,7 +31,7 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 22 clausole, 13 calcolate"
+??? note "Paga base: 23 clausole, 14 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assegno di perequazione AOU | Art. 64 cc. 1-3 | calcolata |
@@ -40,6 +40,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Compenso per formazione (2 clausole) | Art. 54 c. 9 | calcolata |
     | Differenziale stipendiale | Art. 86 cc. 1-3 | calcolata |
     | Indennità di vacanza contrattuale | Art. 2 c. 6 | non cambia la busta paga |
+    | Minimo tabellare | - | lettura da completare |
     | Minimo tabellare | Art. 11 c. 4 | calcolata |
     | Minimo tabellare | Art. 113 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Minimo tabellare | Art. 16 c. 3 | calcolata |
