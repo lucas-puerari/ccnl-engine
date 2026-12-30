@@ -32,12 +32,12 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [agenzie-viaggio-fiavet](../contracts/register/agenzie-viaggio-fiavet.md#prove) | draft | 11/125 | 114 requisiti, 114 esame | 0 | 3 |
 | [turismo-federalberghi](../contracts/register/turismo-federalberghi.md#prove) | ai_verified | 169/169 | 0 | 0 | 3 |
 | [turismo-federalberghi-alberghi-minori](../contracts/register/turismo-federalberghi-alberghi-minori.md#prove) | ai_verified | 167/167 | 0 | 0 | 3 |
-| [sanita-aran](../contracts/register/sanita-aran.md#prove) | draft | 115/132 | 17 requisiti, 19 esame | 0 | 4 |
+| [sanita-aran](../contracts/register/sanita-aran.md#prove) | draft | 116/132 | 16 requisiti, 18 esame | 0 | 4 |
 | [logistica-trasporto-confetra](../contracts/register/logistica-trasporto-confetra.md#prove) | ai_verified | 119/119 | 0 | 0 | 3 |
 | [logistica-trasporto-confetra-viaggiante](../contracts/register/logistica-trasporto-confetra-viaggiante.md#prove) | ai_verified | 151/151 | 0 | 0 | 3 |
 | [metalmeccanico-artigianato](../contracts/register/metalmeccanico-artigianato.md#prove) | ai_verified | 203/203 | 0 | 0 | 3 |
 | [metalmeccanico-confapi](../contracts/register/metalmeccanico-confapi.md#prove) | ai_verified | 185/185 | 0 | 0 | 4 |
-| [funzioni-locali-aran](../contracts/register/funzioni-locali-aran.md#prove) | draft | 12/169 | 157 requisiti, 158 esame | 0 | 3 |
+| [funzioni-locali-aran](../contracts/register/funzioni-locali-aran.md#prove) | draft | 12/169 | 157 requisiti, 157 esame | 0 | 3 |
 | [cooperative-sociali](../contracts/register/cooperative-sociali.md#prove) | ai_verified | 117/117 | 0 | 0 | 3 |
 | [multiservizi-anip](../contracts/register/multiservizi-anip.md#prove) | draft | 78/81 | 3 requisiti, 3 esame | 2 | 3 |
 | [multiservizi-cooperative-confapi](../contracts/register/multiservizi-cooperative-confapi.md#prove) | ai_verified | 78/78 | 0 | 0 | 4 |

@@ -601,8 +601,9 @@
               "verified_at": "2026-12-24T18:53:24Z",
               "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
             },
-            "transformation": "For the role rischio_radiologico, while the exposure lasts. The radiology technicians have the same amount as indennità professionale specifica instead (Tabella J). Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count."
-          }
+            "transformation": "For the role rischio_radiologico, while the exposure lasts. The radiology technicians have the same amount as indennità professionale specifica instead (Tabella J). Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count. Accessory for D.L. 112/2008 art. 71(1): CCNL 2 November 2022 arts. 92(1)(b) and 93(1)(b), printed pp. 135-136."
+          },
+          "accessory_pay": true
         },
         {
           "code": "IND_POLIZIA_GIUDIZIARIA",
@@ -645,8 +646,9 @@
               "verified_at": "2026-12-24T18:53:24Z",
               "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
             },
-            "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count."
-          }
+            "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count. Accessory for D.L. 112/2008 art. 71(1): CCNL 2 November 2022 arts. 92(1)(b) and 93(1)(b), printed pp. 135-136."
+          },
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -1491,8 +1493,9 @@
               "verified_at": "2026-12-24T18:53:24Z",
               "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
             },
-            "transformation": "For the role rischio_radiologico, while the exposure lasts. The radiology technicians have the same amount as indennità professionale specifica instead (Tabella J). Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count."
-          }
+            "transformation": "For the role rischio_radiologico, while the exposure lasts. The radiology technicians have the same amount as indennità professionale specifica instead (Tabella J). Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count. Accessory for D.L. 112/2008 art. 71(1): CCNL 2 November 2022 arts. 92(1)(b) and 93(1)(b), printed pp. 135-136."
+          },
+          "accessory_pay": true
         },
         {
           "code": "IND_POLIZIA_GIUDIZIARIA",
@@ -1535,8 +1538,9 @@
               "verified_at": "2026-12-24T18:53:24Z",
               "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
             },
-            "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count."
-          }
+            "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count. Accessory for D.L. 112/2008 art. 71(1): CCNL 2 November 2022 arts. 92(1)(b) and 93(1)(b), printed pp. 135-136."
+          },
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -2556,8 +2560,9 @@
               "verified_at": "2026-12-24T18:53:24Z",
               "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
             },
-            "transformation": "For the role rischio_radiologico, while the exposure lasts. The radiology technicians have the same amount as indennità professionale specifica instead (Tabella J). Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count."
-          }
+            "transformation": "For the role rischio_radiologico, while the exposure lasts. The radiology technicians have the same amount as indennità professionale specifica instead (Tabella J). Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count. Accessory for D.L. 112/2008 art. 71(1): CCNL 2 November 2022 arts. 92(1)(b) and 93(1)(b), printed pp. 135-136."
+          },
+          "accessory_pay": true
         },
         {
           "code": "IND_POLIZIA_GIUDIZIARIA",
@@ -2600,8 +2605,9 @@
               "verified_at": "2026-12-24T18:53:24Z",
               "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
             },
-            "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count."
-          }
+            "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count. Accessory for D.L. 112/2008 art. 71(1): CCNL 2 November 2022 arts. 92(1)(b) and 93(1)(b), printed pp. 135-136."
+          },
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -3803,8 +3809,9 @@
               "verified_at": "2026-12-24T18:53:24Z",
               "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
             },
-            "transformation": "For the role rischio_radiologico, while the exposure lasts. The radiology technicians have the same amount as indennità professionale specifica instead (Tabella J). Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count."
-          }
+            "transformation": "For the role rischio_radiologico, while the exposure lasts. The radiology technicians have the same amount as indennità professionale specifica instead (Tabella J). Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count. Accessory for D.L. 112/2008 art. 71(1): CCNL 2 November 2022 arts. 92(1)(b) and 93(1)(b), printed pp. 135-136."
+          },
+          "accessory_pay": true
         },
         {
           "code": "IND_POLIZIA_GIUDIZIARIA",
@@ -3847,8 +3854,9 @@
               "verified_at": "2026-12-24T18:53:24Z",
               "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
             },
-            "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count."
-          }
+            "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count. Accessory for D.L. 112/2008 art. 71(1): CCNL 2 November 2022 arts. 92(1)(b) and 93(1)(b), printed pp. 135-136."
+          },
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -4965,8 +4973,9 @@
               "verified_at": "2026-12-24T18:53:24Z",
               "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
             },
-            "transformation": "For the role rischio_radiologico, while the exposure lasts. The radiology technicians have the same amount as indennità professionale specifica instead (Tabella J). Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count."
-          }
+            "transformation": "For the role rischio_radiologico, while the exposure lasts. The radiology technicians have the same amount as indennità professionale specifica instead (Tabella J). Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count. Accessory for D.L. 112/2008 art. 71(1): CCNL 2 November 2022 arts. 92(1)(b) and 93(1)(b), printed pp. 135-136."
+          },
+          "accessory_pay": true
         },
         {
           "code": "IND_POLIZIA_GIUDIZIARIA",
@@ -5009,8 +5018,9 @@
               "verified_at": "2026-12-24T18:53:24Z",
               "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
             },
-            "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count."
-          }
+            "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count. Accessory for D.L. 112/2008 art. 71(1): CCNL 2 November 2022 arts. 92(1)(b) and 93(1)(b), printed pp. 135-136."
+          },
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -5086,7 +5096,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "dea3c1a4d8ad75c0dbdf303f5b7d4d54faff64c4b50adcffff24888280f74b1e",
+    "source_hash": "56f79c8e3f6eaa959a53feb3f24cfd9876f53d8e743f0d774080a8aaea816cfe",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -6280,8 +6290,11 @@
           "verification_status": "unverified",
           "effective_from": "2025-10-27"
         },
-        "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. The cut of the accessory pay of the first 10 days (D.L. 112/2008 art. 71 c. 1) is not modelled."
-      }
+        "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. D.L. 112/2008 art. 71(1) removes classified accessory pay on ordinary days 1 to 10 of each illness, including linked certificates. CCNL 27 October 2025 art. 40(11)-(12) and CCNL 2 November 2022 arts. 92(1) and 93(1): tabular pay, professional qualification and specific professional allowances, nursing and patient protection allowances, and fixed function and position pay are basic. Radiological risk and judicial police allowances are accessory. Contract renewal advances stay paid. Art. 40(11)-(12) preserves accessory pay for certified post-hospital convalescence; art. 42(1)-(2) preserves individual pay for a recognised, still eligible service cause."
+      },
+      "first_days_without_accessory_pay": 10,
+      "hospital_convalescence_preserves_accessory": true,
+      "service_cause_full_pay": true
     },
     "notice": {
       "bands": [
@@ -6403,25 +6416,21 @@
       }
     },
     "sunday_holidays": {
-      "holidays": [
-        "04-25",
-        "05-01",
-        "06-02"
-      ],
+      "holidays": [],
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "l-260-1949-art5",
-            "title": "L. 27 maggio 1949 n. 260, art. 5 (testo vigente)",
+            "document_id": "l-266-2005-art1-c224",
+            "title": "L. 23 dicembre 2005 n. 266, art. 1 c. 224",
             "kind": "legge",
-            "url": "https://www.normattiva.it/atto/caricaArticolo?art.versione=2&art.idGruppo=0&art.flagTipoArticolo=0&art.codiceRedazionale=049U0260&art.idArticolo=5&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1949-05-31&art.progressivo=0",
-            "sha256": "ed0f71cdb9682a60e84f95ac8229ce1f608faf5a9e2ecd2fb261dc047a457426"
+            "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.versione=1&art.idGruppo=0&art.flagTipoArticolo=0&art.codiceRedazionale=005G0293&art.idArticolo=1&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=2005-12-29&art.progressivo=3",
+            "sha256": "f8dedc9457bb1dd52703044e6be45bd2de332ae0dc56542c95f9837dc1d455ee"
           },
-          "quote": "Qualora la festivita' ricorra nel giorno di domenica, spettera' ai lavoratori stessi, oltre la normale retribuzione globale di fatto giornaliera, compreso ogni elemento accessorio, anche una ulteriore retribuzione corrispondente all'aliquota giornaliera",
-          "section": "Art. 5"
+          "quote": "in materia di retribuzione nelle festivita' civili nazionali ricadenti di domenica.",
+          "section": "Art. 1 c. 224"
         },
-        "transformation": "The CCNL text read is silent on the holidays falling on a Sunday: the law pays the civil holidays only; art. 5 names the 'Stato, enti pubblici e datori privati', and the maintainer decided on 2026-11-15 that it applies to public employment (documents read: https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf, sha256 44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d; https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf, sha256 c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722; https://www.aranagenzia.it/wp-content/uploads/2025/10/2025.10.27-CCNL-comparto-definitivo-3.pdf, sha256 2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47)"
+        "transformation": "No statutory extra daily quota under L. 260/1949 art. 5 c. 3. This does not change contractual holidays, pay for work performed, or compensatory rest. Final judgments already formed when L. 266/2005 took effect are saved and are outside the bundled calculation."
       }
     },
     "parental_hourly": {
