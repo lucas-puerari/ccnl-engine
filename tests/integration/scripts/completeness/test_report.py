@@ -394,7 +394,7 @@ def _check_ccnls(built: report.Report) -> None:
         "uneba-uneba",
         "vigilanza-privata-assiv",
     ]
-    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 8
+    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 6
     assert sorted(
         row.ccnl_id for row in built.rows if "survey missing" not in row.gaps
     ) == [
