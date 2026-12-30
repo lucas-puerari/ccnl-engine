@@ -178,7 +178,7 @@
       },
       {
         "kind": "source",
-        "text": "Art. 78(8), signed coordinated PDF p. 197, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: \"AI personale inviato in missione all’estero, spetta, nel caso di superamento dei 5 giorni di missione nel mese [...] una diaria non inferiore alla metà di quella prevista dal presente contratto.\" Annex 7 signed PDF p. 306: \"200.000 133,665 79,40 62,75\". Transformation: after five foreign mission days in a calendar month, caller submits only eligible days in TravelAllowanceEvent.days, sets abroad=True and daily_amount no lower than half the eligible domestic rate. At 3A1 in a small city, EUR 79.40 / 2 = EUR 39.70 on the sixth day. The employer determines eligible day count, reimbursed costs and any higher contractual rate. No allowance is automatically due for the first five days."
+        "text": "Art. 78(8), signed coordinated PDF p. 197, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: \"AI personale inviato in missione all’estero, spetta, nel caso di superamento dei 5 giorni di missione nel mese [...] una diaria non inferiore alla metà di quella prevista dal presente contratto.\" Annex 7 signed PDF p. 306: \"200.000 133,665 79,40 62,75\". Transformation: the allowance requires more than five foreign mission days in the month. Quote: \"Nei confronti dei quadri direttivi tale trattamento di diaria resta co-\nmunque escluso peri primi 5 giorni di missione nel mese.\" Worker-favourable reading: once the threshold is met, pay the areas from day one and quadri only from day six. The caller certifies eligible days and supplies abroad=True and a daily_amount of at least half the eligible domestic rate."
       },
       {
         "kind": "source",
@@ -18877,7 +18877,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "9a89616926a0b9fa5b7f7430e4a090d0d8bcf9503e62d8a53b76f54b5837f18d",
+    "source_hash": "c98af97fe95ad65b2afdba82b7e44b6a609f2d3f108553b529285f9a6df0b1c6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -21301,7 +21301,24 @@
               "review_id": "2026-12-28-gpt-6-sol-quadro-move"
             }
           },
-          "long_mission_discount": "0.15"
+          "long_mission_discount": "0.15",
+          "mission_diaria": {
+            "larger_town_rates": [
+              {
+                "population_from": 200001,
+                "amount": "147.03"
+              },
+              {
+                "population_from": 500001,
+                "amount": "160.40"
+              },
+              {
+                "population_from": 1000001,
+                "amount": "173.76"
+              }
+            ],
+            "two_thirds_after_hours": "10"
+          }
         }
       },
       "outside_municipality_only": false,
@@ -21320,7 +21337,7 @@
           "section": "Art. 78 cc. 6-7; annex 7",
           "quote": "il trattamento di diaria è ridotto del\n15% a partire dal 31° giorno"
         },
-        "transformation": "Annex 7 p. 306: in towns up to 200,000 inhabitants the daily third-area allowance is EUR 79.40, unified-area EUR 62.75 and quadro EUR 133.665 (DECLARED READING: the table uses three decimal places, not a stated cents rounding mode; round the half-cent up to EUR 133.67 per day, EUR 0.01 more than half-even EUR 133.66, in the worker's favour). The caller must state the agreed daily amount for larger towns and conditions in art. 78; no unconditional payment is owed without a mission event. For a relocation, the employer states actual days (minimum three if alone, minimum fifteen and normally maximum thirty with family), the moving dependants and eligible residence change; each family member adds 60% of the daily annex 7 allowance. The caller must enforce the min/max since this daily rule cannot infer duration. For small-town 3A1, three days pay EUR 238.20, fifteen with one dependant pay EUR 1905.60. Certified extended assignments pay 85% of the daily rate after the written notice: day 31 for areas, no earlier than day 46 and day 15 after notice for quadri. TravelAllowanceEvent.mission_over_month is the caller-certified eligibility flag; the engine computes the 15% discount but does not check the day or notice. At 3A1 EUR 79.40 becomes EUR 67.49, EUR 11.91 less; at QD1 EUR 133.67 becomes EUR 113.62, EUR 20.05 less.",
+        "transformation": "Annex 7 p. 306: select the full rate by area and destination population, defaulting to the standard small-town band when population is omitted. Art. 78(4) pays one third per principal meal and per night, with at least two thirds for a mission exceeding ten hours. An event with both details omitted retains the full rate. Art. 78(6) reduces the qualifying extended mission rate by 15% after 30 days with prior written notice; the caller certifies those conditions.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -21353,11 +21370,45 @@
           "categories": [
             "impiegato"
           ],
-          "long_mission_discount": "0.15"
+          "long_mission_discount": "0.15",
+          "mission_diaria": {
+            "larger_town_rates": [
+              {
+                "population_from": 200001,
+                "amount": "69.02"
+              },
+              {
+                "population_from": 500001,
+                "amount": "75.30"
+              },
+              {
+                "population_from": 1000001,
+                "amount": "81.57"
+              }
+            ],
+            "two_thirds_after_hours": "10"
+          }
         }
       },
       "relocation_child_share": "0.6",
-      "long_mission_discount": "0.15"
+      "long_mission_discount": "0.15",
+      "mission_diaria": {
+        "larger_town_rates": [
+          {
+            "population_from": 200001,
+            "amount": "87.34"
+          },
+          {
+            "population_from": 500001,
+            "amount": "95.29"
+          },
+          {
+            "population_from": 1000001,
+            "amount": "103.22"
+          }
+        ],
+        "two_thirds_after_hours": "10"
+      }
     },
     "notice": {
       "bands": [

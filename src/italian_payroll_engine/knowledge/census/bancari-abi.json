@@ -4024,13 +4024,13 @@
         "section": "Art. 78(8), signed PDF p. 197; annex 7 p. 306"
       },
       "discriminant": "foreign",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#coverage.notes.20; caller TravelAllowanceEvent.daily_amount",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#coverage.notes.21; caller TravelAllowanceEvent.daily_amount",
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_foreign_travel_text.py::test_first_foreign_day_after_five_in_the_month"
       ],
-      "remediation": "Employer certifies days past five in month and states abroad and daily_amount; at 3A1 small-city floor is EUR 39.70/day; other rates untested."
+      "remediation": "Once foreign missions exceed five days in the month, the caller certifies payable days and states abroad and daily_amount (at least half the domestic rate). Only for quadri omit the first five days."
     },
     {
       "id": "travel_allowance_italy",
@@ -4048,7 +4048,7 @@
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_travel_text.py::test_small_city_travel_by_area[3A1-79.40]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_travel_text.py::test_small_city_travel_by_area[QD1-133.67]"
       ],
-      "remediation": "Annex 7 p. 306: QD EUR 133.665 rounds half-up to EUR 133.67 (EUR 0.01/day over half-even); employer states larger-town rate."
+      "remediation": "Annex 7 p. 306: select the rate by area and destination_population. Art. 78(4) uses one third for each stated meal and overnight stay and at least two thirds above ten hours. The printed small-town QD rate 133.665 rounds half-up to EUR 133.67."
     },
     {
       "id": "travel_allowance_italy_city_level",
@@ -4064,9 +4064,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_travel_text.py::test_small_city_travel_by_area[1e2A-62.75]",
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_travel_text.py::test_larger_city_amount_stated_by_caller[3A1-200001-500000-87.34]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_travel_text.py::test_larger_city_amount_selected_from_population[3A1-200001-87.34]"
       ],
-      "remediation": "Annex 7 p. 306: small-city unified EUR 62.75; larger city bands paid via TravelAllowanceEvent.daily_amount, which the caller must select."
+      "remediation": "Annex 7 p. 306: select the rate by area and destination_population. Art. 78(4) uses one third for each stated meal and overnight stay and at least two thirds above ten hours. The printed small-town QD rate 133.665 rounds half-up to EUR 133.67."
     },
     {
       "id": "travel_allowance_legacy_first_area",
