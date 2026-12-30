@@ -24,9 +24,25 @@ Cerca per nome o slug prima di scegliere il livello. Il catalogo mostra livelli 
 
 Dalla radice del repository esegui `python docs/examples/period/example.py`. I file [request.json](examples/compare-case/request.json) e [provider.json](examples/compare-case/provider.json) contengono il caso illustrativo. Gli importi derivano dall'output del motore con differenze etichettate: non sono una prova indipendente. L'aliquota INAIL di 12 per mille è illustrativa, non quella di un datore di lavoro reale. L'esempio mostra differenze, tolleranza, decisioni e totali esclusi dal confronto. Se mancano dati, controlla i blocchi prima di fidarti del confronto.
 
-### Avvio rapido { #quickstart }
+### Controlla una busta paga { #check-a-payslip }
 
-Crea un `PeriodInput` e passalo a `PayrollEngine.calculate_period()`.
+Prendi mese, CCNL, livello e totali dal cedolino. Il motore calcola i propri totali e li confronta con quelli che inserisci. Una differenza non dimostra un errore. Leggi i blocchi, aggiungi i dati mancanti (per esempio il comune o i [saldi dei mesi precedenti](engine/opening-state.md)) e ripeti il confronto.
+
+```python
+--8<-- "docs/examples/check_payslip/example.py"
+```
+
+### Simula un anno { #simulate-a-year-of-pay }
+
+Indica contratto, livello e tipo di rapporto. La simulazione mostra lordo, netto e costo del datore per ogni cedolino. Non usare il risultato per pagare finché resta un blocco. Vedi [come calcolare l'anno intero](engine/index.md#full-year-calculate_competence_year).
+
+```python
+--8<-- "docs/examples/simulate_year/example.py"
+```
+
+### Calcola un periodo { #quickstart }
+
+Per installare il pacchetto e fare il primo calcolo, segui la [guida iniziale](getting-started/index.md). Qui trovi un esempio con più dati.
 
 ```python
 --8<-- "docs/examples/period/example.py"

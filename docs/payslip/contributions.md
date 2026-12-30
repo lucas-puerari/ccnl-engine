@@ -1,12 +1,12 @@
 # Contributi
 
-I contributi a tuo carico riducono il netto; quelli del datore sono una spesa separata e non vanno sottratti un'altra volta.
+Nel [mese di esempio](index.md), il lavoratore versa 173,86 euro e il datore 536,62 euro. Solo la prima cifra riduce il netto, cioè quanto ricevi.
 
 ## Due quote diverse
 
-Trovi la tua quota INPS tra le trattenute. Nel [mese di esempio](index.md) è di 173,86 euro; il datore paga 536,62 euro. I contributi finanziano pensioni e altre tutele, tra cui alcune prestazioni per malattia, maternità e disoccupazione. Non sono un risparmio che puoi prelevare ogni mese.
+I **contributi** finanziano pensioni e tutele per eventi come malattia, maternità e disoccupazione. Non sono un risparmio che puoi prelevare. Cerca la tua quota INPS (ente di previdenza) tra le trattenute.
 
-La quota può dipendere dal tipo di rapporto, dal settore e dalle dimensioni dell'azienda. In alcuni casi un **massimale contributivo** limita i contributi pensionistici sopra una certa paga annua; non è un limite allo stipendio lordo. Anche la paga ricevuta da un altro datore nello stesso anno può contare. Se la trattenuta cambia, chiedi all'ufficio paghe quale importo e quale categoria ha usato.
+Le quote possono cambiare con tipo di rapporto, settore e dimensioni dell'azienda. In alcuni casi il **massimale contributivo** fissa la paga annua oltre la quale non versi altri contributi per la pensione. Non è un tetto allo stipendio. Può contare anche la paga di un altro datore nello stesso anno. Se la trattenuta cambia, chiedi quale importo e categoria ha usato l'ufficio paghe.
 
 ## Apprendistato
 
@@ -20,8 +20,8 @@ Il minimo orario si moltiplica per le ore retribuite nel periodo (circolare INPS
 
 ## Altre voci da distinguere
 
-Alcuni CCNL prevedono fondi contrattuali o sanitari, pagati da te, dal datore o da entrambi. Se hai scelto un fondo pensione, anche il TFR può esservi destinato. Controlla se sei iscritto: l'assenza di una voce nella stima non prova che il fondo non sia dovuto.
+Il contratto può prevedere fondi comuni, per esempio per la salute. Li paghi tu, il datore o entrambi. Se hai scelto un fondo pensione, puoi destinarvi anche il TFR (somma che matura durante il rapporto). Se la stima non mostra un fondo, verifica l'iscrizione: la quota può essere dovuta lo stesso.
 
-Il premio INAIL per gli infortuni è invece a carico del datore. Per stimarlo serve la tariffa dell'azienda, salvo quando è disponibile una tariffa di settore. Se manca, il costo del datore può essere incompleto anche quando il tuo netto è disponibile.
+Il datore paga anche il premio INAIL (assicurazione contro gli infortuni). Per stimarlo serve la tariffa aziendale, salvo una tariffa di settore. Se manca, il costo del datore può essere incompleto anche quando vedi il netto.
 
 Prosegui con [le imposte](taxes.md).

@@ -1,28 +1,24 @@
 # Quanto fidarti del risultato
 
-Anche con un contratto controllato, il risultato resta una stima: dipende dai dati che inserisci.
+La stima coincide con la tua busta paga? Non basta: il calcolo usa solo i dati che conosce. Una busta paga da sola non mostra tutti i lavori precedenti, le imposte già trattenute o le detrazioni (sconti sulle imposte).
 
 ## Chi ha controllato il contratto?
 
-Trova il CCNL nell'[elenco dei contratti](../contracts/index.md) e leggi lo stato indicato accanto al nome.
+Cerca il CCNL (contratto collettivo nazionale di lavoro) nell'[elenco dei contratti](../contracts/index.md). Se sulla busta paga trovi solo una sigla, chiedi il nome esatto all'ufficio paghe. Leggi lo stato e le note del contratto.
 
-| Stato | Cosa significa | Cosa non significa |
-| --- | --- | --- |
-| Bozza | Gli importi sono stati inseriti, ma non hanno ancora superato un secondo controllo. | Che siano pronti per decidere una paga. |
-| Verificato da AI | Un'altra AI ha confrontato gli importi con il contratto firmato; almeno un risultato è stato confrontato con una busta paga, un esempio pubblicato o un altro software paghe. | Che una persona abbia controllato la tua busta paga o che siano stati provati tutti i casi. |
-| Verificato da una persona | Una persona ha ricontrollato gli stessi importi. | Che i dati del tuo lavoro siano stati inseriti correttamente. |
+| Stato | Che cosa è stato controllato |
+| --- | --- |
+| Bozza | Gli importi non hanno ancora superato un secondo controllo. Non usarli per decidere una paga. |
+| Verificato da AI | Un'altra AI ha confrontato gli importi con il contratto firmato. Almeno un risultato è stato confrontato con una busta paga, un esempio pubblicato o un altro software paghe. Non tutti i casi sono stati provati. |
+| Verificato da una persona | Una persona ha ricontrollato gli stessi importi, non i dati del tuo lavoro. |
 
-Se il nome del CCNL è abbreviato sulla busta paga, chiedi all'ufficio paghe quello esatto. Controlla anche le note nella pagina del contratto.
-
-Se una frase di questo sito e la fonte non coincidono, vale la fonte.
+Se il sito e la fonte non coincidono, vale la fonte.
 
 ## Cosa non viene calcolato da solo
 
-- La tariffa INAIL dell'azienda, se non ne è prevista una per il settore, e il saldo annuale del premio.
-- Gli importi della dichiarazione dei redditi: devi fornirli tu.
-- L'arrotondamento del netto all'euro intero.
-- Alcuni incentivi, fondi e pagamenti contrattuali che possono riguardare il tuo caso.
+- La tariffa INAIL (assicurazione contro gli infortuni) dell'azienda, salvo una tariffa di settore, e il saldo annuale del premio assicurativo.
+- Gli importi della dichiarazione dei redditi: inseriscili tu.
+- L'arrotondamento del netto (quanto ricevi) all'euro intero.
+- Alcune agevolazioni, quote per fondi e pagamenti previsti dal contratto.
 
-Un solo cedolino non racconta le tue detrazioni personali, i lavori precedenti e le imposte già trattenute. Anche se gli importi coincidono, non hai una verifica completa. Prima di decidere sulla paga, chiedi a un consulente di controllare il caso concreto.
-
-Prosegui con [il percorso dal lordo al netto](../payslip/index.md).
+Prima di decidere sulla paga, chiedi a un consulente di verificare il caso concreto. Per capire le voci, parti dal [lordo, la paga prima delle trattenute](../payslip/index.md).
