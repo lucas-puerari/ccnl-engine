@@ -63,18 +63,20 @@ def test_july_conversion_and_cashout_in_a_year_plan() -> None:
     assert sum(_amount(r, "leave_ferie") for r in results) == _D("280.14")
 
 
-@pytest.mark.parametrize("vertical", [False, True])
+@pytest.mark.parametrize(
+    ("week", "supplement"),
+    [((4, 4, 4, 4, 4, 0, 0), "343.03"), ((8, 8, 8, 0, 0, 0, 0), "274.42")],
+    ids=["horizontal", "vertical"],
+)
 @pytest.mark.parametrize("changed", [False, True])
-def test_imported_ten_days_when_the_schedule_is_half_time(
-    *, vertical: bool, changed: bool
+def test_imported_ten_days_at_part_time(
+    week: tuple[int, ...], supplement: str, *, changed: bool
 ) -> None:
-    """The schedule changes no day counts; a declared full-time lot adds pay."""
-    pattern = WorkPattern(
-        weekday_hours=tuple(
-            map(_D, (8, 8, 4, 0, 0, 0, 0) if vertical else (4, 4, 4, 4, 4, 0, 0))
-        )
+    """Value ten days without recounting them; add five or four full-time days."""
+    pattern = WorkPattern(weekday_hours=tuple(map(_D, week)))
+    employee = replace(
+        commercio_l4(), weekly_hours=WeeklyHours(_D(sum(week))), work_pattern=pattern
     )
-    employee = replace(commercio_l4(), weekly_hours=_HALF, work_pattern=pattern)
     state = fresh_tax_year(2026)
     balance = LeaveBalance(
         _FERIE, 2026, _D(120), _D(0), hours_lots=((_D(120), _D(1)),) if changed else ()
@@ -86,7 +88,7 @@ def test_imported_ten_days_when_the_schedule_is_half_time(
         ),
     )
     result = ENGINE.calculate_period(request)
-    assert _amount(result, "leave_hours") == (_D("343.03") if changed else 0)
+    assert _amount(result, "leave_hours") == (_D(supplement) if changed else 0)
     assert result.closing_state.accrual.leave.balance(_FERIE, 2026).taken == 10
     assert not any(i.code == "leave_hours_unstated" for i in result.issues)
 
