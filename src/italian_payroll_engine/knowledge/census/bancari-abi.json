@@ -1543,7 +1543,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[quadro-short]",
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[quadro-full]"
       ],
-      "remediation": "Employer must set NightShiftEvent.service to abi_night_short for <=2 hours or abi_night_full for >2; tests do not reject a misclassified event."
+      "remediation": "Employer must set NightShiftEvent.service to abi_night_short for <=2 hours or abi_night_full for >2; tests do not reject a misclassified event. Annex 3 p. 298 covers both professional areas and quadri."
     },
     {
       "id": "night_work_auxiliary_overnight",
@@ -1635,7 +1635,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[quadro-short]",
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[quadro-full]"
       ],
-      "remediation": "Employer must set NightShiftEvent.service to abi_night_short for <=2 hours or abi_night_full for >2; tests do not reject a misclassified event."
+      "remediation": "Employer must set NightShiftEvent.service to abi_night_short for <=2 hours or abi_night_full for >2; tests do not reject a misclassified event. Annex 3 p. 298 covers both professional areas and quadri."
     },
     {
       "id": "night_work_quadri_shift",
@@ -1655,7 +1655,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[quadro-short]",
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[quadro-full]"
       ],
-      "remediation": "Employer must set NightShiftEvent.service to abi_night_short for <=2 hours or abi_night_full for >2; tests do not reject a misclassified event."
+      "remediation": "Employer must set NightShiftEvent.service to abi_night_short for <=2 hours or abi_night_full for >2; tests do not reject a misclassified event. Annex 3 p. 298 covers both professional areas and quadri."
     },
     {
       "id": "on_call_standby",
@@ -2839,7 +2839,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_annex_three_duties_text.py::test_the_daytime_duty_allowances[late-exit]"
       ],
-      "remediation": "Employer states qualifying duty through event.service and one actual turn via shifts=1; the test does not check the schedule or companion time-bank credit."
+      "remediation": "Employer states qualifying duty through event.service and one actual turn via shifts=1; the test does not check the schedule or companion time-bank credit. Annex 3 p. 298 restricts this allowance to the professional areas."
     },
     {
       "id": "shift_work_locally_negotiated_flexibility",
@@ -2873,7 +2873,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_annex_three_duties_text.py::test_mall_branch_after_1915_uses_the_late_exit_band"
       ],
-      "remediation": "Art. 111 c. 9, signed PDF p. 263: \"termini oltre le ore 18.15, compete l'indennità di cui\". Certify an eligible shopping-centre branch finish after 18:15 with ShiftWorkEvent.service=abi_late_exit, even after 19:15. Do not select abi_day_shift merely because of the finish time."
+      "remediation": "Art. 111 c. 9, signed PDF p. 263: \"termini oltre le ore 18.15, compete l'indennità di cui\". Certify an eligible shopping-centre branch finish after 18:15 with ShiftWorkEvent.service=abi_late_exit, even after 19:15. Do not select abi_day_shift merely because of the finish time. Annex 3 p. 298 restricts this allowance to the professional areas."
     },
     {
       "id": "sickness_apprentice",

@@ -17587,7 +17587,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "5e001fc756d7c7cf8b83a83b206106bd0d383e3123fdbb5694746cac78ff7ab3",
+    "source_hash": "841a4a10ace8dadfd3eb4d94296887f2ea0c462d8c9567b5f94b13ecac2ff8ad",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -19049,11 +19049,7 @@
             "3A1",
             "3A2",
             "3A3",
-            "3A4",
-            "QD1",
-            "QD2",
-            "QD3",
-            "QD4"
+            "3A4"
           ],
           "provenance": {
             "status": "verified",
@@ -19070,7 +19066,7 @@
               "section": "Allegato n. 3, Aree professionali",
               "quote": "- indennità per orari giornalieri che terminano 3,68\ndopo le 18,15 e fino alle 19,15"
             },
-            "transformation": "The employer states qualifying duty in ShiftWorkEvent.service or NightShiftEvent.service; pay EUR 3.68 per actual turn (shifts=1). The event does not infer duty eligibility from the clock. Art. 109 c. 3 p. 257 sets the eligible hours.",
+            "transformation": "The employer states qualifying duty in ShiftWorkEvent.service or NightShiftEvent.service; pay EUR 3.68 per actual turn (shifts=1). The event does not infer duty eligibility from the clock. Art. 109 c. 3 p. 257 sets the eligible hours. Annex 3 restricts this allowance to the professional areas.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-28T14:15:50.228485+01:00",
@@ -19945,37 +19941,6 @@
           "verified_by": "gpt-6-sol",
           "verified_at": "2026-12-28T14:40:41+01:00",
           "review_id": "2026-12-28-gpt-6-sol-parental-hours"
-        }
-      }
-    },
-    "capability_basis": {
-      "night_work": {
-        "kind": "none_in_ccnl",
-        "provenance": {
-          "status": "verified",
-          "location": {
-            "source_document": {
-              "document_id": "https-www-ccnlbancari-it-wp-content-uploads-2024-12-ccnl-bancari-2019-pdf",
-              "title": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
-              "kind": "associazione",
-              "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
-              "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
-            },
-            "page": "221",
-            "section": "Art. 106 c. 6",
-            "quote": "presi fra le ore 22 e le ore 6 spetta, inoltre, l'indennità di\nturno notturno indicato in allegato (all. n. 3) per ciascuna\nnotte in cui li compia."
-          },
-          "transformation": "night_work: none in ccnl.",
-          "extraction": {
-            "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-12-04T00:00:00Z",
-            "effective_from": "2026-01-01",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-04T00:00:00Z",
-            "verification_status": "verified",
-            "review_id": "2026-12-04-ai-bancari-abi-time-supplements"
-          }
         }
       }
     },
