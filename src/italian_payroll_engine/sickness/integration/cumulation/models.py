@@ -1,5 +1,7 @@
 """Sick pay and comporto counted over the sickness of several episodes."""
 
+from __future__ import annotations
+
 import itertools
 from datetime import date
 from decimal import Decimal

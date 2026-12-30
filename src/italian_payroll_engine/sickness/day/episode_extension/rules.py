@@ -1,5 +1,7 @@
 """Episode-length retroactive pay and certified-disability comporto."""
 
+from __future__ import annotations
+
 from dataclasses import replace
 from decimal import Decimal
 
