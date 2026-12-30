@@ -19,6 +19,7 @@ from italian_payroll_engine.limitation.models import (
 )
 from italian_payroll_engine.limitation.search.models import SearchedDocument
 from scripts.completeness import report
+from scripts.completeness.page import render
 from scripts.provenance.evidence.check import snapshot
 from scripts.provenance.rules import PayableRule
 
@@ -532,7 +533,7 @@ def _check_ccnls(built: report.Report) -> None:
 
 def _check_page(built: report.Report) -> None:
     """One short row per CCNL in report order, with stable anchors."""
-    page = report.render(built)
+    page = render(built)
     rows = [line for line in page.splitlines() if line.startswith("| [")]
 
     assert f"**Completi: 41/{len(built.rows)} CCNL**" in page
@@ -568,7 +569,7 @@ def test_the_page_distinguishes_a_missing_and_empty_census() -> None:
     missing = replace(_COMPLETE, ccnl_id="missing", census_rows=None)
     empty = replace(_COMPLETE, ccnl_id="empty", census_rows=0)
 
-    page = report.render(_small(missing, empty))
+    page = render(_small(missing, empty))
 
     assert "register/missing.md#prove) | draft | manca | 0 | 0 | 0 |" in page
     assert "register/empty.md#prove) | draft | 0/0 | 0 | 0 | 0 |" in page

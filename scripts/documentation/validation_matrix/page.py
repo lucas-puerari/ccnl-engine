@@ -58,9 +58,8 @@ def render_page(rows: dict[str, Row], packets: Iterable[str]) -> str:
         "",
         (
             "Quali totali hanno un confronto esterno? La riga mostra lo stato "
-            "del CCNL, il numero di pacchetti confrontati con un risultato esterno "
-            "e quanti totali distinti sono stati confrontati, anche su buste paga "
-            "reali o esempi ufficiali. Ogni totale conta una sola volta. Le ultime "
+            "del CCNL, i pacchetti con un risultato esterno e i totali distinti "
+            "confrontati, anche su buste paga reali o esempi ufficiali. Le ultime "
             "colonne separano le corrispondenze dalle differenze spiegate. "
             "Una singola voce, un'aliquota o un calcolo manuale non bastano."
         ),

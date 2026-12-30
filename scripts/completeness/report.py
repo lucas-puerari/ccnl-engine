@@ -63,7 +63,7 @@ from italian_payroll_engine.limitation.scope.models import LimitationTrigger
 from italian_payroll_engine.sector.raw.loaders import supported_tax_years
 from scripts.completeness import scenarios
 from scripts.completeness.accepted import accepted
-from scripts.completeness.page import render as render
+from scripts.completeness.page import render
 from scripts.completeness.survey import load_survey, survey_gaps
 from scripts.documentation.workers.rules import by_workers
 from scripts.provenance.rules import CLEARED, PayableRule, inventory
