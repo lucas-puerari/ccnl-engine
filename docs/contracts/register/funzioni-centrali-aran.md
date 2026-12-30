@@ -10,7 +10,7 @@
 | **Lavoratori** | 192.966 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 15 su 167 |
+| **Clausole con risposta** | 16 su 168 |
 
 [← Scheda del contratto](../funzioni-centrali-aran.md)
 

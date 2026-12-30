@@ -1498,9 +1498,10 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_accessory_hospital_text.py::test_first_day_loses_only_accessory_and_hospital_keeps_it"
+        "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_accessory_hospital_text.py::test_first_day_loses_only_accessory_and_hospital_keeps_it",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_accessory_hospital_text.py::test_qualifying_recovery_after_hospital_keeps_accessory"
       ],
-      "remediation": "Art. 131 p. 156: certified day hospital and hospital-equivalent dates retain EUR 4.14/day of professional allowance at level III (EUR 124.26/30); ordinary illness loses it for the first ten days. The caller supplies the certified protected dates."
+      "remediation": "Art. 131 p. 156: certified day hospital and hospital-equivalent dates retain EUR 4.14/day of professional allowance at level III (EUR 124.26/30); ordinary illness loses it for the first ten days. The caller supplies the certified protected dates. Certified post-hospital convalescence is also protected under CCNL 21 February 2002 art. 17(9)(a)."
     },
     {
       "id": "sickness_eighteen_month_comporto",
@@ -1518,6 +1519,24 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_suspension_sickness_text.py::test_eighteen_month_comporto_in_previous_three_years"
       ],
       "remediation": "Art. 17 cc. 1, 9, pp. 66-67: \"diciotto mesi\" in the prior three years, paid 270 days full, 90 at 90%, 180 at 50%."
+    },
+    {
+      "id": "sickness_first_ten_days_accessory_pay",
+      "institute": "sickness",
+      "variant": "first_ten_days_accessory_pay",
+      "source": {
+        "document_id": "dl-112-2008-art71",
+        "section": "Art. 71(1)"
+      },
+      "discriminant": "first_ten_days_accessory_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.sickness_rules.first_days_without_accessory_pay",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_accessory_hospital_text.py::test_first_day_loses_only_accessory_and_hospital_keeps_it",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_accessory_hospital_text.py::test_qualifying_recovery_after_hospital_keeps_accessory"
+      ],
+      "remediation": "The first ten calendar days of each ordinary illness remove only documented accessory pay from the payable units, with the index continued across linked certificates."
     },
     {
       "id": "sickness_fixed_term_proportional",

@@ -542,7 +542,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.truenumbers.it/ccnl-dirigenti-enti-locali-aumenti-arretrati/",
-    "source_hash": "5318f5577c07de80709d8c3e83ed12bfee9366c32d36615828063c3b5344f9d6",
+    "source_hash": "e65fd7d29988a6be65f934f57f312fd4b4ad656c35b491b78d91f1a5fc50ae46",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -624,7 +624,7 @@
           "verification_status": "unverified",
           "effective_from": "2022-01-01"
         },
-        "transformation": "Comporto of several illnesses (2026-11-01): the comporto sums the sick days of the 36 months before the day, up to 540, on top of the 540 days of one illness. Source: https://www.aranagenzia.it/wp-content/uploads/2024/10/CCNL-Area-Funzioni-Locali.pdf, p. 28 (sha256 b8ea493408be4c5d850c960a7c58a6d04a83f01c9aa4524a4b46a9b0f1a7dc76): 'Ai fini della maturazione del predetto periodo, si sommano tutte le assenze per malattia intervenute nei tre anni precedenti l’ultimo episodio morboso in corso.'"
+        "transformation": "Comporto of several illnesses (2026-11-01): the comporto sums the sick days of the 36 months before the day, up to 540, on top of the 540 days of one illness. Source: https://www.aranagenzia.it/wp-content/uploads/2024/10/CCNL-Area-Funzioni-Locali.pdf, p. 28 (sha256 b8ea493408be4c5d850c960a7c58a6d04a83f01c9aa4524a4b46a9b0f1a7dc76): 'Ai fini della maturazione del predetto periodo, si sommano tutte le assenze per malattia intervenute nei tre anni precedenti l’ultimo episodio morboso in corso.' D.L. 112/2008 art. 71(1) removes classified accessory pay on ordinary days 1 to 10 of each illness, including linked certificates. CCNL 17 December 2020 art. 20(10) and CCNL 2019-2021 art. 56(1): the bundle supplies tabular pay and a renewal advance, which stays paid. No separate position or result allowance is supplied by the bundle. CCNL 17 December 2020 art. 20(11) treats certified post-hospital convalescence as protected for pay."
       },
       "tiers": [
         {
@@ -649,7 +649,9 @@
           "window_months": 36,
           "comporto_days": 540
         }
-      ]
+      ],
+      "first_days_without_accessory_pay": 10,
+      "hospital_convalescence_preserves_accessory": true
     },
     "parental_hourly": {
       "provenance": {

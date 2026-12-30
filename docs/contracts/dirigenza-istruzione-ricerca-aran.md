@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 6 agosto 2026 |
 | **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 7 su 41 |
+| **Clausole con risposta** | 8 su 42 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -72,7 +72,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 4 c. 1 lett. c | non ancora calcolata |
     | Permessi retribuiti | Art. 4 c. 2 | calcolata |
 
-??? note "Malattia e infortunio: 6 clausole, 5 calcolate"
+??? note "Malattia e infortunio: 7 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 23 cc. 1-2 CCNL 8/7/2019 | calcolata, lettura da confermare |
@@ -81,6 +81,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Malattia | Art. 21 c. 10 lett. a CCNL 8/7/2019 | calcolata, lettura da confermare |
     | Malattia | Art. 21 c. 10 lett. b CCNL 8/7/2019 | calcolata, lettura da confermare |
     | Malattia | Art. 21 c. 10 lett. c CCNL 8/7/2019 | calcolata, lettura da confermare |
+    | Malattia | Art. 71(1) | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |

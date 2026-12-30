@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 27 febbraio 2026 |
 | **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 14 su 102 |
+| **Clausole con risposta** | 15 su 103 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -86,7 +86,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 35(1) | calcolata |
     | Riposo biologico | Art. 78(5) | non ancora calcolata |
 
-??? note "Malattia e infortunio: 7 clausole, 4 calcolate"
+??? note "Malattia e infortunio: 8 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 40(1) | non ancora calcolata |
@@ -95,6 +95,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Malattia | Art. 38(10)(c) | calcolata, lettura da confermare |
     | Malattia | Art. 38(10)(d) | calcolata, lettura da confermare |
     | Malattia | Art. 39(1) | non ancora calcolata |
+    | Malattia | Art. 71(1) | calcolata |
     | Malattia | Art. 85(1)(b) | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 2 clausole, 2 calcolate"

@@ -4477,7 +4477,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "496b8dbe0fc89949aae8e49bd10278aa25001ed77af7621d38dc921f98627274",
+    "source_hash": "e5a530327c870d4fbde61fd47acc0acdb55b8cefe6e85e81c0a56b953ae0ec61",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -4771,7 +4771,7 @@
           "quote": "Il dipendente non in prova, assente per malattia, ha diritto alla conservazione del posto per un periodo di diciotto mesi. Ai fini della maturazione del predetto periodo, si sommano alle assenze dovute all’ultimo episodio morboso le assenze per malattia verificatesi nel triennio precedente."
         },
         "transformation": "Nine months of full pay (270 days), three at 90% (90 days), six at 50% (180 days); 540 days of comporto in a rolling three-year window. Research art. 17 cc. 1 and 9, not the school agreement. The wording is also reproduced in the 2017 systematic collection at pp. 66-67.",
-        "note": "The accessory-pay deduction for the first ten ordinary sickness days under art. 71 D.L. 112/2008, and its hospital and hourly-visit exceptions, are not modelled by the cumulation bands."
+        "note": "The accessory-pay deduction for the first ten ordinary sickness days under art. 71 D.L. 112/2008, and its hospital and hourly-visit exceptions, are not modelled by the cumulation bands. CCNL 21 February 2002 art. 17(9)(a) protects post-hospital convalescence and art. 18(2) keeps pay for a recognised service cause. Existing first-ten-day allowance classifications are unchanged."
       },
       "first_days_without_accessory_pay": 10,
       "medical_visit_hours_limit": "18",
@@ -4790,7 +4790,9 @@
           "quote": "Ai dipendenti sono riconosciuti specifici permessi per l’espletamento di visite, terapie, prestazioni specialistiche od esami diagnostici, fruibili su base sia giornaliera che oraria, nella misura massima di 18 ore annuali"
         },
         "transformation": "The leave bank is 18 hours per applicable leave year. Hourly visits retain accessory pay; a whole-day visit loses the first-ten-day accessory share. Previous hours and the scheduled hours of a full day are employer facts. The year boundary is administered by the employer, not assumed by the payroll run."
-      }
+      },
+      "hospital_convalescence_preserves_accessory": true,
+      "service_cause_full_pay": true
     },
     "notice": {
       "bands": [

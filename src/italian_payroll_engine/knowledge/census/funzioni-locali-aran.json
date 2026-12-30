@@ -1762,8 +1762,27 @@
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/sickness_rules/cumulation/bands/0/full_pay_days — 270 days at full pay; test the first nine months including accessory-pay exclusion",
       "calculation": "",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect an exact funzioni-locali-aran pytest node for sickness/first_nine_months; 270 days at full pay; test the first nine months including accessory-pay exclusion. Verify the complete text conditions, not just the stored rate."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[funzioni-locali-aran]"
+      ],
+      "remediation": "The first-ten-day compartment allowance cut has an exact test. Still verify the full 270-day boundary separately."
+    },
+    {
+      "id": "sickness_first_ten_days_accessory_pay",
+      "institute": "sickness",
+      "variant": "first_ten_days_accessory_pay",
+      "source": {
+        "document_id": "dl-112-2008-art71",
+        "section": "Art. 71(1)"
+      },
+      "discriminant": "first_ten_days_accessory_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#work_rules.sickness_rules.first_days_without_accessory_pay",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[funzioni-locali-aran]"
+      ],
+      "remediation": "The first ten calendar days of each ordinary illness remove only documented accessory pay from the payable units, with the index continued across linked certificates."
     },
     {
       "id": "sickness_fixed_term",

@@ -1649,6 +1649,23 @@
       "remediation": "36-month/540-day bundle window is asserted by the collected CCNL-specific node; add payroll episode tests for rolling-window boundaries."
     },
     {
+      "id": "sickness_first_ten_days_accessory_pay",
+      "institute": "sickness",
+      "variant": "first_ten_days_accessory_pay",
+      "source": {
+        "document_id": "dl-112-2008-art71",
+        "section": "Art. 71(1)"
+      },
+      "discriminant": "first_ten_days_accessory_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.sickness_rules.first_days_without_accessory_pay",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[dirigenza-funzioni-locali-aran]"
+      ],
+      "remediation": "The first ten calendar days of each ordinary illness remove only documented accessory pay from the payable units, with the index continued across linked certificates."
+    },
+    {
       "id": "sickness_lifesaving",
       "institute": "sickness",
       "variant": "lifesaving",

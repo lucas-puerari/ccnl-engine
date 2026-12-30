@@ -469,9 +469,10 @@
               "verification_status": "unverified",
               "effective_from": "2023-04-01"
             },
-            "transformation": "Column 1 (32.40) until the conglobamento, column 4 (22.68) from 1 January 2026 (art. 60 c. 1: from the first January after the ipotesi of 3 November 2025, columns 2 and 3 enter the tabellare and the indennità is redetermined as column 4); paid for 12 months, not in the tredicesima.",
+            "transformation": "Column 1 (32.40) until the conglobamento, column 4 (22.68) from 1 January 2026 (art. 60 c. 1: from the first January after the ipotesi of 3 November 2025, columns 2 and 3 enter the tabellare and the indennità is redetermined as column 4); paid for 12 months, not in the tredicesima. Accessory for D.L. 112/2008 art. 71(1): CCNL 16 November 2022 art. 74(2)(d), printed p. 94; CCNL 23 February 2026 art. 60(1), printed p. 82.",
             "note": "Column 1 is the amount in force before the conglobamento; the file starts on 1 April 2023, when the areas of Tabella C took effect. Art. 60 c. 1 charges column 4 to the Fondo risorse decentrate: it is still paid to every worker of the area, the fund being only its budget source."
-          }
+          },
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -734,9 +735,10 @@
               "verification_status": "unverified",
               "effective_from": "2023-04-01"
             },
-            "transformation": "Column 1 (39.31) until the conglobamento, column 4 (27.52) from 1 January 2026 (art. 60 c. 1: from the first January after the ipotesi of 3 November 2025, columns 2 and 3 enter the tabellare and the indennità is redetermined as column 4); paid for 12 months, not in the tredicesima.",
+            "transformation": "Column 1 (39.31) until the conglobamento, column 4 (27.52) from 1 January 2026 (art. 60 c. 1: from the first January after the ipotesi of 3 November 2025, columns 2 and 3 enter the tabellare and the indennità is redetermined as column 4); paid for 12 months, not in the tredicesima. Accessory for D.L. 112/2008 art. 71(1): CCNL 16 November 2022 art. 74(2)(d), printed p. 94; CCNL 23 February 2026 art. 60(1), printed p. 82.",
             "note": "Column 1 is the amount in force before the conglobamento; the file starts on 1 April 2023, when the areas of Tabella C took effect. Art. 60 c. 1 charges column 4 to the Fondo risorse decentrate: it is still paid to every worker of the area, the fund being only its budget source."
-          }
+          },
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -999,9 +1001,10 @@
               "verification_status": "unverified",
               "effective_from": "2023-04-01"
             },
-            "transformation": "Column 1 (45.80) until the conglobamento, column 4 (32.06) from 1 January 2026 (art. 60 c. 1: from the first January after the ipotesi of 3 November 2025, columns 2 and 3 enter the tabellare and the indennità is redetermined as column 4); paid for 12 months, not in the tredicesima.",
+            "transformation": "Column 1 (45.80) until the conglobamento, column 4 (32.06) from 1 January 2026 (art. 60 c. 1: from the first January after the ipotesi of 3 November 2025, columns 2 and 3 enter the tabellare and the indennità is redetermined as column 4); paid for 12 months, not in the tredicesima. Accessory for D.L. 112/2008 art. 71(1): CCNL 16 November 2022 art. 74(2)(d), printed p. 94; CCNL 23 February 2026 art. 60(1), printed p. 82.",
             "note": "Column 1 is the amount in force before the conglobamento; the file starts on 1 April 2023, when the areas of Tabella C took effect. Art. 60 c. 1 charges column 4 to the Fondo risorse decentrate: it is still paid to every worker of the area, the fund being only its budget source."
-          }
+          },
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -1264,9 +1267,10 @@
               "verification_status": "unverified",
               "effective_from": "2023-04-01"
             },
-            "transformation": "Column 1 (51.90) until the conglobamento, column 4 (36.33) from 1 January 2026 (art. 60 c. 1: from the first January after the ipotesi of 3 November 2025, columns 2 and 3 enter the tabellare and the indennità is redetermined as column 4); paid for 12 months, not in the tredicesima.",
+            "transformation": "Column 1 (51.90) until the conglobamento, column 4 (36.33) from 1 January 2026 (art. 60 c. 1: from the first January after the ipotesi of 3 November 2025, columns 2 and 3 enter the tabellare and the indennità is redetermined as column 4); paid for 12 months, not in the tredicesima. Accessory for D.L. 112/2008 art. 71(1): CCNL 16 November 2022 art. 74(2)(d), printed p. 94; CCNL 23 February 2026 art. 60(1), printed p. 82.",
             "note": "Column 1 is the amount in force before the conglobamento; the file starts on 1 April 2023, when the areas of Tabella C took effect. Art. 60 c. 1 charges column 4 to the Fondo risorse decentrate: it is still paid to every worker of the area, the fund being only its budget source."
-          }
+          },
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -1358,7 +1362,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "fed7cc8f6c29ad5332d44f6889f94aad8f9cea472649224e8be769441e1cfdbc",
+    "source_hash": "533f5bdb7a995f25fc4900daf5802556dbb75f7fda73beaa63be3c7ded24e498",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2050,8 +2054,11 @@
           "verification_status": "unverified",
           "effective_from": "2026-02-23"
         },
-        "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. The cut of the accessory pay of the first 10 days (D.L. 112/2008 art. 71 c. 1) is not modelled."
-      }
+        "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. D.L. 112/2008 art. 71(1) removes classified accessory pay on ordinary days 1 to 10 of each illness, including linked certificates. CCNL 16 November 2022 arts. 73 and 74(2): tabular pay, salary differentials and seniority are basic; the compartment allowance is outside individual monthly pay under art. 74(2)(d). Only the remaining separate allowance is accessory after the partial incorporation into basic pay under CCNL 23 February 2026 art. 60. CCNL 23 February 2026 art. 36(11)-(12) preserves eligible fixed allowances during post-hospital convalescence; CCNL 16 November 2022 art. 49 preserves pay for a recognised, still eligible service cause."
+      },
+      "first_days_without_accessory_pay": 10,
+      "hospital_convalescence_preserves_accessory": true,
+      "service_cause_full_pay": true
     },
     "notice": {
       "bands": [

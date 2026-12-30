@@ -73,7 +73,8 @@ class SicknessEpisode:
         convalescence: Certified continuous convalescences after a hospital
             stay of the episode, each its first and last day, the first the
             day after a stay ends; ``()`` for none, ``None`` when not stated.
-            Read only by a CCNL that leaves them out of the counts.
+            Read by a CCNL that leaves them out of the counts or protects
+            accessory pay during convalescence.
         serious_illness: Whether the illness is one the CCNL treats as
             particularly serious (Logistica: INPS circ. 95/2016); ``None``
             when not stated.  Read only by a CCNL with such a treatment.

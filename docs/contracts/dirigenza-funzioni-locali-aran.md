@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 23 febbraio 2026 |
 | **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 10 su 143 |
+| **Clausole con risposta** | 11 su 144 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -112,7 +112,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Ferie | Art. 10 cc. 5-6 | non ancora calcolata |
     | Ferie | Dichiarazione congiunta n. 2 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 6 clausole, 2 calcolate"
+??? note "Malattia e infortunio: 7 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 22 c. 5 | non ancora calcolata |
@@ -121,6 +121,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Malattia | Art. 20 c. 10 | calcolata, lettura da confermare |
     | Malattia | Art. 20 c. 16 | non ancora calcolata |
     | Malattia | Art. 20 cc. 1-2 | calcolata |
+    | Malattia | Art. 71(1) | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |

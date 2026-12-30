@@ -1834,7 +1834,7 @@
     "effective_from": "2022-05-09",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
-    "source_hash": "921b47cd38e63afb7774e3349ea9e0fc2c1f109280c31ef7ded8da6eae4c7e58",
+    "source_hash": "d47d49a09be3585fdfa0768b6bdf86b025d4bfb014aab9a20bc1d206daa2028f",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2583,8 +2583,10 @@
           "verification_status": "unverified",
           "effective_from": "2025-01-27"
         },
-        "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. The cut of the accessory pay of the first 10 days (D.L. 112/2008 art. 71 c. 1) is not modelled."
-      }
+        "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. D.L. 112/2008 art. 71(1) removes classified accessory pay on ordinary days 1 to 10 of each illness, including linked certificates. CCNL 2019-2021 arts. 44-46 and CCNL 27 January 2025 art. 24(10): the bundle supplies tabular pay, including built-in differentials, but no separate fixed allowance to classify or cut. CCNL 27 January 2025 art. 24(10)-(11) treats certified post-hospital convalescence as protected for pay."
+      },
+      "first_days_without_accessory_pay": 10,
+      "hospital_convalescence_preserves_accessory": true
     },
     "notice": {
       "bands": [

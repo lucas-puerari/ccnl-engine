@@ -10,7 +10,7 @@
 | **Lavoratori** | 133.021 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 14 su 102 |
+| **Clausole con risposta** | 15 su 103 |
 
 [← Scheda del contratto](../dirigenza-sanitaria-area-sanita-aran.md)
 

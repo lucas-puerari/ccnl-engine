@@ -651,7 +651,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://quifinanza.it/lavoro/ccnl-istruzione-ricerca-2022-2024-tabelle-retributive/1011686/",
-    "source_hash": "2c095a9c66b276b573a168e2fe0a2e34639835ffd148db7db37be906d822283a",
+    "source_hash": "558bb6aeeb9b7011a09876f9a084f034e515206b09dfccefdeb6bd3bf07ff627",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -733,7 +733,7 @@
           "verification_status": "unverified",
           "effective_from": "2022-01-01"
         },
-        "transformation": "Comporto of several illnesses (2026-11-01): the comporto sums the sick days of the 36 months before the day, up to 540, on top of the 540 days of one illness. Source: https://www.aranagenzia.it/wp-content/uploads/2024/10/CCNL-area-istruzione-e-ricerca-2016_2018-testo-firma-definitiva.pdf, p. 24 (sha256 5d9a09340c79873bbfe8117ec337188f8fa452b0a073b5fbf3e00ae1e60062a5): 'Ai fini della maturazione del predetto periodo, si sommano tutte le assenze per malattia intervenute nei tre anni precedenti l'ultimo episodio morboso in corso.'"
+        "transformation": "Comporto of several illnesses (2026-11-01): the comporto sums the sick days of the 36 months before the day, up to 540, on top of the 540 days of one illness. Source: https://www.aranagenzia.it/wp-content/uploads/2024/10/CCNL-area-istruzione-e-ricerca-2016_2018-testo-firma-definitiva.pdf, p. 24 (sha256 5d9a09340c79873bbfe8117ec337188f8fa452b0a073b5fbf3e00ae1e60062a5): 'Ai fini della maturazione del predetto periodo, si sommano tutte le assenze per malattia intervenute nei tre anni precedenti l'ultimo episodio morboso in corso.' D.L. 112/2008 art. 71(1) removes classified accessory pay on ordinary days 1 to 10 of each illness, including linked certificates. CCNL Area Istruzione e Ricerca 2022-2024 arts. 7, 11 and 15 set fixed economic treatment, including tabular and fixed position pay. Fixed position pay and the renewal advance stay paid. CCNL 8 July 2019 art. 21(11) treats certified post-hospital convalescence as protected for pay."
       },
       "tiers": [
         {
@@ -758,7 +758,9 @@
           "window_months": 36,
           "comporto_days": 540
         }
-      ]
+      ],
+      "first_days_without_accessory_pay": 10,
+      "hospital_convalescence_preserves_accessory": true
     },
     "sunday_holidays": {
       "holidays": [],

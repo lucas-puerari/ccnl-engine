@@ -731,7 +731,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://trasparenza.lavoro.gov.it/archiviofile/minlavoro/2025_10_28_CCNL_A_FC_2022-2024_Pubblicazione-1%20vigente.pdf",
-    "source_hash": "31841d6cccf26ea7bbe29008dc3184181a4c610c60e24ae48c5ad5cb6db59ebd",
+    "source_hash": "878562f8eac4ecab60b79b6e10a3ecfe3edbbec3d84b65c40ddf5712921b3980",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -958,7 +958,7 @@
           "verification_status": "unverified",
           "effective_from": "2022-01-01"
         },
-        "transformation": "Comporto of several illnesses (2026-11-01): the comporto sums the sick days of the 36 months before the day, up to 540, on top of the 540 days of one illness. Source: https://www.aranagenzia.it/wp-content/uploads/2023/11/2023_11_16_AREA-FC_2019-2021.pdf, p. 21 (sha256 d54282a02985eb805ba24ea566ae2d49815aedfd0c5b35baf096221cbf366a57): 'Ai fini della maturazione del predetto periodo, si sommano tutte le assenze per malattia intervenute nei tre anni precedenti l’ultimo episodio morboso in corso.'"
+        "transformation": "Comporto of several illnesses (2026-11-01): the comporto sums the sick days of the 36 months before the day, up to 540, on top of the 540 days of one illness. Source: https://www.aranagenzia.it/wp-content/uploads/2023/11/2023_11_16_AREA-FC_2019-2021.pdf, p. 21 (sha256 d54282a02985eb805ba24ea566ae2d49815aedfd0c5b35baf096221cbf366a57): 'Ai fini della maturazione del predetto periodo, si sommano tutte le assenze per malattia intervenute nei tre anni precedenti l’ultimo episodio morboso in corso.' D.L. 112/2008 art. 71(1) removes classified accessory pay on ordinary days 1 to 10 of each illness, including linked certificates. CCNL 28 October 2025 art. 33(1) lists tabular pay and fixed and variable position pay separately but does not classify the fixed part as accessory. The fixed position amount and renewal advance stay paid; no separate variable position allowance is supplied by the bundle. CCNL 9 March 2020 art. 19(11) treats certified post-hospital convalescence as protected for pay."
       },
       "tiers": [
         {
@@ -983,7 +983,9 @@
           "window_months": 36,
           "comporto_days": 540
         }
-      ]
+      ],
+      "first_days_without_accessory_pay": 10,
+      "hospital_convalescence_preserves_accessory": true
     },
     "parental_hourly": {
       "provenance": {

@@ -10,7 +10,7 @@
 | **Lavoratori** | 382.820 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 13 su 170 |
+| **Clausole con risposta** | 14 su 171 |
 
 [← Scheda del contratto](../funzioni-locali-aran.md)
 
