@@ -456,7 +456,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/chimica-farmaceutica-federchimica",
       "ruleset_version": "2026.2",
-      "source_hash": "82d31cbdbfc22f92a23ed57627179ea36bea427389009c2cfeda7dc771b543be",
+      "source_hash": "d7a9a9b39eca9d98287e6793e0d0c9b36d8206e298f626813c1a565449fc46c8",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/chimica-farmaceutica-federchimica.json.gz"
@@ -1105,7 +1105,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/gomma-plastica-federazione-gomma-plastica",
       "ruleset_version": "2026.2",
-      "source_hash": "87eabfe7dfc7d31746e094531f7c32bad6bc3dbf00ca6f1cdc4b18fe95f0a90c",
+      "source_hash": "2e1fcb43bb44c2a04a128b6d1364c327ed99793a7ef865aa7dc9c6061175bfc7",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/gomma-plastica-federazione-gomma-plastica.json.gz"

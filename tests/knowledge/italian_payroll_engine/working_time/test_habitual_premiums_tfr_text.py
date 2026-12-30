@@ -122,7 +122,10 @@ def test_rubber_rota_percentage_is_separate_from_flat_night_pay(
     *,
     regular: bool,
 ) -> None:
-    """Art. 57 includes 1614.73 / 173 * 8 * 4%, 28% or 40%, not the flat pay."""
+    """Art. 57 includes 1614.73 / 173 * 8 * 4%, 28% or 40%, not the flat pay.
+
+    The clause names the rota premium, so an occasional shift counts too.
+    """
     inputs = _input(_RUBBER, "I")
     event = ShiftWorkEvent(_DAY, hours=Decimal(8), kind=kind, shifts=1, regular=regular)
     result = _ENGINE.calculate_period(
@@ -134,12 +137,15 @@ def test_rubber_rota_percentage_is_separate_from_flat_night_pay(
     )
     base = Decimal("1644.73")
     assert result.period_gross == base + Decimal(percentage_pay) + Decimal(flat_pay)
-    _assert_tfr(result, base + Decimal(percentage_pay if regular else 0))
+    _assert_tfr(result, base + Decimal(percentage_pay))
 
 
 @pytest.mark.parametrize("regular", [True, False])
 def test_chemical_flat_elements_are_not_rota_percentages(*, regular: bool) -> None:
-    """F: EUR 21 equalization and EUR 13.50 flat night pay stay out of Art. 42."""
+    """F: EUR 21 equalization and EUR 13.50 flat night pay stay out of Art. 42.
+
+    The clause names the "indennità di turno": its EUR 28.31 always counts.
+    """
     inputs = _input(_CHEMICAL, "F", "chimica")
     control = _ENGINE.calculate_period(inputs)
     base = Decimal("1821.46")
@@ -152,4 +158,4 @@ def test_chemical_flat_elements_are_not_rota_percentages(*, regular: bool) -> No
         replace(inputs, facts=replace(inputs.facts, events=(event,)))
     )
     assert result.period_gross - control.period_gross == Decimal("41.81")
-    _assert_tfr(result, base + Decimal("28.31" if regular else 0))
+    _assert_tfr(result, base + Decimal("28.31"))

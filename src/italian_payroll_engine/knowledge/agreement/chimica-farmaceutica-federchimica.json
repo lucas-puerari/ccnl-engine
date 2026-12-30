@@ -15994,7 +15994,7 @@
     "effective_from": "2022-06-13",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
-    "source_hash": "82d31cbdbfc22f92a23ed57627179ea36bea427389009c2cfeda7dc771b543be",
+    "source_hash": "d7a9a9b39eca9d98287e6793e0d0c9b36d8206e298f626813c1a565449fc46c8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17383,7 +17383,7 @@
             ]
           },
           "hours_paid_apart": false,
-          "tfr": "if_regular",
+          "tfr": "included",
           "provenance": {
             "status": "verified",
             "location": {
@@ -17648,7 +17648,7 @@
             ]
           },
           "hours_paid_apart": false,
-          "tfr": "if_regular",
+          "tfr": "included",
           "provenance": {
             "status": "verified",
             "location": {
@@ -17692,7 +17692,7 @@
           },
           "hours_paid_apart": false,
           "role": "turno_3x7",
-          "tfr": "if_regular",
+          "tfr": "included",
           "provenance": {
             "status": "verified",
             "location": {
@@ -17736,7 +17736,7 @@
           },
           "hours_paid_apart": false,
           "role": "turno_2x7",
-          "tfr": "if_regular",
+          "tfr": "included",
           "provenance": {
             "status": "verified",
             "location": {
@@ -17981,7 +17981,7 @@
               "section": "Trattamento economico - Indennità in cifra per effettive prestazioni in turno notturno ex art. 9 ccnl",
               "quote": "in attuazione di quanto previsto al secondo comma dell'articolo 2120 c.c., le Parti convengono che tale importo è escluso dalla base di calcolo del trattamento di fine rapporto."
             },
-            "transformation": "Paid 'in aggiunta alle maggiorazioni previste al punto 5)', 'per le prestazioni effettivamente svolte', as 'un importo in cifra, rapportato ad 8 ore': an amount per hour of night shift worked (the 8-hour amount over 8), on top of the 34% or 46% band, outside the TFR base (unlike the habitual rota percentages admitted by Art. 42 p. 98). The renewals of 2018 (p. 16) and 2025 (p. 47) set the amount; the Fibre have amounts of their own (subsector_rules.fibre).",
+            "transformation": "Paid 'in aggiunta alle maggiorazioni previste al punto 5)', 'per le prestazioni effettivamente svolte', as 'un importo in cifra, rapportato ad 8 ore': an amount per hour of night shift worked (the 8-hour amount over 8), on top of the 34% or 46% band, outside the TFR base (unlike the rota percentages, the 'indennità di turno' of Art. 42 p. 98). The renewals of 2018 (p. 16) and 2025 (p. 47) set the amount; the Fibre have amounts of their own (subsector_rules.fibre).",
             "note": "A shift across 1 July 2027 takes the rate of each hour's day (the event date); the amounts before 1 April 2019 (6.50 from 2007, 7.50 from 2010 in the 2009 text) predate the modelled tranches.",
             "extraction": {
               "method": "ai",
@@ -23547,7 +23547,7 @@
               },
               "hours_paid_apart": false,
               "role": "turno_3x7",
-              "tfr": "if_regular",
+              "tfr": "included",
               "provenance": {
                 "status": "verified",
                 "location": {
@@ -23591,7 +23591,7 @@
               },
               "hours_paid_apart": false,
               "base": "minimo_tabellare",
-              "tfr": "if_regular",
+              "tfr": "included",
               "provenance": {
                 "status": "verified",
                 "location": {
@@ -32973,7 +32973,7 @@
                 ]
               },
               "hours_paid_apart": false,
-              "tfr": "if_regular",
+              "tfr": "included",
               "provenance": {
                 "status": "verified",
                 "location": {
@@ -33238,7 +33238,7 @@
                 ]
               },
               "hours_paid_apart": false,
-              "tfr": "if_regular",
+              "tfr": "included",
               "provenance": {
                 "status": "verified",
                 "location": {
@@ -33282,7 +33282,7 @@
               },
               "hours_paid_apart": false,
               "role": "turno_3x7",
-              "tfr": "if_regular",
+              "tfr": "included",
               "provenance": {
                 "status": "verified",
                 "location": {
@@ -33326,7 +33326,7 @@
               },
               "hours_paid_apart": false,
               "role": "turno_2x7",
-              "tfr": "if_regular",
+              "tfr": "included",
               "provenance": {
                 "status": "verified",
                 "location": {
