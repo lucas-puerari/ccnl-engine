@@ -105,7 +105,7 @@ A year is not payable until the facts it lists in `blockers` are stated:
 
 CI runs both examples against the built wheel.
 
-Contributions: [quality and review](https://lucas-puerari.github.io/italian-payroll-engine/docs/contributing/quality-and-review/). Version history and breaking changes: [GitHub releases](https://github.com/lucas-puerari/italian-payroll-engine/releases).
+Contributions: [how to contribute](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/CONTRIBUTING.md) and [quality and review](https://lucas-puerari.github.io/italian-payroll-engine/docs/contributing/quality-and-review/) (in Italian). Version history and breaking changes: [GitHub releases](https://github.com/lucas-puerari/italian-payroll-engine/releases).
 
 ## Limits
 
