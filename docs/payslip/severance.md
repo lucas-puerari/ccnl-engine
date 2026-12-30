@@ -10,7 +10,7 @@ La **paga utile** comprende le voci che contano per il TFR. Nell'esempio è 1.78
 
 Il TFR può restare presso il datore, andare al Fondo di Tesoreria INPS nei casi previsti o andare al fondo pensione che hai scelto. Chiedi all'ufficio paghe dove va la tua quota.
 
-La **rivalutazione** aggiorna le somme degli anni precedenti. Ogni anno somma l'1,5% al 75% dell'aumento dell'indice dei prezzi previsto. Sull'aumento si applica un'imposta del 17%. Per trovare il totale servono la somma precedente e l'indice pubblicato, non basta moltiplicare la quota di un mese.
+La **rivalutazione** aggiorna le somme degli anni precedenti. Ogni anno somma l'1,5% al 75% dell'aumento dell'indice dei prezzi previsto. Su questa somma in più si applica un'imposta del 17%. Per trovare il totale servono la somma precedente e l'indice pubblicato, non basta moltiplicare la quota di un mese.
 
 Nei casi previsti puoi chiedere un'**anticipazione**, cioè ricevere una parte prima. Alla fine del rapporto il TFR pagato ha un'imposta separata dalla paga. Controlla quanto resta e gli anticipi nel prospetto del datore.
 
