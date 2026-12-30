@@ -40,6 +40,7 @@ and nothing from the 9th.  For a year of contract the whole June is owed:
 1509.81 - 1006.44 / 0.905433 = 398.25.
 """
 
+from calendar import monthrange
 from datetime import date, timedelta
 from decimal import Decimal
 
@@ -111,18 +112,23 @@ def test_level_one_first_episode_and_earlier_illness_in_window() -> None:
     assert longer.day(1, first.started_on).rate * base == Decimal(100)
 
 
-def _june_sickness(paid_in_may: str) -> dict[str, Decimal]:
+def _month_sickness(paid_in_previous: str, month: int = 6) -> dict[str, Decimal]:
+    """Run a sickness covering the entire month.
+
+    Returns:
+        The amounts by item suffix.
+    """
     hired = date(2024, 11, 4)
     sickness = SicknessEpisode(
         "S1",
-        date(2026, 6, 1),
-        date(2026, 6, 30),
-        inps_base=InpsSicknessBase(Decimal(paid_in_may), Decimal(0)),
+        date(2026, month, 1),
+        date(2026, month, monthrange(2026, month)[1]),
+        inps_base=InpsSicknessBase(Decimal(paid_in_previous), Decimal(0)),
     )
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
-            run=PayrollRun.regular(2026, 6),
-            payment_date=date(2026, 6, 27),
+            run=PayrollRun.regular(2026, month),
+            payment_date=date(2026, month, 27),
             employment=Employment(
                 ccnl_id="autoscuole-unasca",
                 level_code="4",
@@ -140,10 +146,15 @@ def _june_sickness(paid_in_may: str) -> dict[str, Decimal]:
     return {item.item_id.split("_")[-1]: item.amount for item in result.pay_items}
 
 
+def test_a_short_month_of_sickness_by_22() -> None:
+    """February has 20 weekdays: €1,509.81 x 20/22 is €1,372.55, now €1,509.81."""
+    assert _month_sickness("1509.81", month=2)["abs"] == Decimal("1509.81")
+
+
 @pytest.mark.census("autoscuole-unasca")
 def test_a_month_of_sickness() -> None:
     """The INPS part of the month, grossed up, is set against the pay."""
-    items = _june_sickness("1509.81")
+    items = _month_sickness("1509.81")
     assert items["abs"] == Decimal("1509.81")
     assert items["crnz"] == Decimal("205.89")
     assert items["inps"] == Decimal("890.47")
@@ -153,7 +164,7 @@ def test_a_month_of_sickness() -> None:
 @pytest.mark.census("autoscuole-unasca")
 def test_the_overtime_of_the_month_before_stays_with_the_worker() -> None:
     """INPS pays 176.93 more and the top-up is the same."""
-    items = _june_sickness("1809.81")
+    items = _month_sickness("1809.81")
     assert items["inps"] == Decimal("1067.40")
     assert items["intg"] == Decimal("460.94")
 

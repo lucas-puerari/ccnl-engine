@@ -1,15 +1,10 @@
 """A month of sick days against a fixed monthly pay: never a silent amount.
 
-Sick days are deducted at the CCNL daily quota, the monthly pay is fixed.
-Where the payable days of the month differ from the divisor no CCNL text in
-the bundle says how the month is deducted, so the run raises an issue that
-blocks payment:
-
-- February 2026 holds 24 Mondays to Saturdays: sick all month, by 26 the
-  run deducts 24/26 of the pay and leaves 2/26 for days nobody worked;
-- by 30 day 31 counts as day 30: sick 1 to 30 March, or hired 16 March and
-  sick 16 to 30 March, the run deducts the whole pay posted and pays
-  nothing for 31 March, a day worked.
+Sick days are deducted at the CCNL daily quota unless they cover the month.
+February 2026 has only 24 Mondays to Saturdays but a whole February of sickness
+by 26 deducts the entire monthly pay. A mismatch still blocks payment when the
+quota takes the whole month despite a day worked: by 30 day 31 counts as day
+30, so sickness through 30 March leaves 31 March worked and unpaid.
 
 An unpaid absence is deducted at the caller's hourly rate: beside sick days
 it is an issue, on a sick day it is rejected, and when the two exceed the
@@ -89,16 +84,16 @@ def _codes(result: PeriodResult) -> set[str]:
     return {issue.code for issue in result.issues}
 
 
-def test_a_whole_february_by_26_leaves_pay_and_blocks() -> None:
-    """Sick 1 to 28 February: 24/26 of the pay deducted, an issue raised."""
+def test_a_whole_february_by_26_deducts_the_pay_without_issue() -> None:
+    """Sick all February: €2,158.26 x 24/26 = €1,992.24 before, €2,158.26 now."""
     episode = SicknessEpisode("F", date(2026, 2, 1), date(2026, 2, 28))
     february = _run(2, _METALMECCANICO, episode)
-    base = _base_salary(february)
-    assert february.unpaid_absence_deduction == (base * 24 / 26).quantize(
-        Decimal("0.01")
+    assert (
+        february.unpaid_absence_deduction
+        == _base_salary(february)
+        == Decimal("2158.26")
     )
-    assert _MISMATCH in _codes(february)
-    assert not february.is_payable
+    assert _MISMATCH not in _codes(february)
 
 
 def test_day_31_worked_by_30_is_left_unpaid_and_blocks() -> None:
