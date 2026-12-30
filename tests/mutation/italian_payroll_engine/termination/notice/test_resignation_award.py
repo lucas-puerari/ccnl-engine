@@ -16,6 +16,7 @@ from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEven
 from italian_payroll_engine.termination.notice.resignation.handlers import (
     add_resignation_award,
     resignation_terms,
+    retirement_issues,
 )
 from italian_payroll_engine.termination.notice.services import NoticeTerms
 
@@ -47,7 +48,6 @@ def test_just_cause_service_and_retirement_routing() -> None:
     )
     voluntary = NoticeIndemnityEvent(ended, retirement_conditions_met=False)
     routed = resignation_terms(voluntary, terms, cause)
-    assert not isinstance(routed, EventEffect)
     assert routed[0].ground is DismissalGround.JUSTIFIED_REASON
     assert routed[1] is award
     assert resignation_terms(voluntary, terms, TerminationCause.DISMISSAL) == (
@@ -56,12 +56,15 @@ def test_just_cause_service_and_retirement_routing() -> None:
     )
     retirement = NoticeIndemnityEvent(ended, retirement_conditions_met=True)
     routed = resignation_terms(retirement, terms, cause)
-    assert not isinstance(routed, EventEffect)
     assert routed[0].ground is DismissalGround.RETIREMENT
     assert routed[1] is None
-    missing = resignation_terms(NoticeIndemnityEvent(ended), terms, cause)
-    assert isinstance(missing, EventEffect)
-    assert missing.issues[0].fact == "retirement_conditions_met"
+    unstated = NoticeIndemnityEvent(ended)
+    assert resignation_terms(unstated, terms, cause)[1] is award
+    (notice,) = retirement_issues(unstated)
+    assert (notice.fact, notice.blocks) == ("retirement_conditions_met", False)
+    assert notice.code == "resignation_retirement_conditions_unknown"
+    assert notice.capability == "termination_notice"
+    assert retirement_issues(voluntary) == retirement_issues(retirement) == ()
     effect = EventEffect()
     add_resignation_award(effect, award, terms, ended, cast("_EventHandlerCtx", None))
     assert effect.issues[0].code == "resignation_actual_service_unknown"

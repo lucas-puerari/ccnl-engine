@@ -46,6 +46,7 @@ from italian_payroll_engine.termination.notice.protection.rules import (
 from italian_payroll_engine.termination.notice.resignation.handlers import (
     add_resignation_award,
     resignation_terms,
+    retirement_issues,
 )
 from italian_payroll_engine.termination.notice.selection import (
     NOTICE,
@@ -285,13 +286,11 @@ def _handle_notice_indemnity(
     nil = nil_reason(event, terms, cause)
     if nil is not None:
         return EventEffect(decisions=[decided(terms, nil, _ZERO, inputs)])
-    routed = resignation_terms(event, terms, cause)
-    if isinstance(routed, EventEffect):
-        return routed
-    terms, award = routed
+    terms, award = resignation_terms(event, terms, cause)
     effect = _owed_notice(event, ctx, terms, stated, ended, inputs)
     if award is not None:
         add_resignation_award(effect, award, terms, ended, ctx)
+        effect.issues.extend(retirement_issues(event))
     minimum = None if terms.rules is None else terms.rules.death_minimum_service_years
     if (
         cause is TerminationCause.DEATH

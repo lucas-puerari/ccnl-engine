@@ -30,7 +30,7 @@ from italian_payroll_engine.employment.apprentice.inputs import ApprenticeshipPr
 from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm, Permanent
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.seniority.cadence.rules import months_before_change
-from italian_payroll_engine.seniority.promotion.cadence import promotion_months
+from italian_payroll_engine.seniority.promotion.policies import promotion_months
 from italian_payroll_engine.seniority.repricing.rules import (
     earned_seniority,
     maxed_bonus,

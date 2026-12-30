@@ -10,7 +10,7 @@ import pytest
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.inputs import SeniorityPromotion
-from italian_payroll_engine.seniority.promotion.cadence import promotion_months
+from italian_payroll_engine.seniority.promotion.policies import promotion_months
 from italian_payroll_engine.seniority.promotion.rules import (
     before_promotion,
     moved,

@@ -6,7 +6,9 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.apprenticeship.dual.settlement import ratei_apprentice
-from italian_payroll_engine.compensation.allowance.duration import increase_monthly_duty
+from italian_payroll_engine.compensation.allowance.duration.rules import (
+    increase_monthly_duty,
+)
 from italian_payroll_engine.compensation.change.rules import MonthSegment, blended
 from italian_payroll_engine.compensation.change.stretch.models import MonthChains
 from italian_payroll_engine.compensation.duties.rules import terms_day, with_duties

@@ -8,13 +8,13 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.decision.models import (
     CalculationDecision,
+    CalculationIssue,
     CalculationStatus,
 )
 from italian_payroll_engine.employment.period.inputs import (
     DismissalGround,
     TerminationCause,
 )
-from italian_payroll_engine.event.handlers import EventEffect
 from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.pay_item.services import _require_resolution
@@ -24,7 +24,7 @@ from italian_payroll_engine.termination.notice.selection import NOTICE, _issue
 if TYPE_CHECKING:
     from datetime import date
 
-    from italian_payroll_engine.event.handlers import _EventHandlerCtx
+    from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
     from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
     from italian_payroll_engine.termination.notice.resignation.models import (
         JustCauseResignation,
@@ -36,11 +36,14 @@ KIND = "resignation_indemnity_item"
 
 def resignation_terms(
     event: NoticeIndemnityEvent, terms: NoticeTerms, cause: TerminationCause
-) -> tuple[NoticeTerms, JustCauseResignation | None] | EventEffect:
+) -> tuple[NoticeTerms, JustCauseResignation | None]:
     """Route the notice to the certified retirement or justified dismissal band.
 
+    Conditions not stated are read as not met, the ordinary case of a worker
+    who resigns for just cause (:func:`retirement_issues` says so).
+
     Returns:
-        The terms and any additional award, or the issue of an unknown branch.
+        The terms, and the additional award of a worker who does not retire.
     """
     rule = None if terms.rules is None else terms.rules.just_cause_resignation
     if (
@@ -49,17 +52,32 @@ def resignation_terms(
         or not terms.just_cause
     ):
         return terms, None
-    retirement = event.retirement_conditions_met
-    if retirement is None:
-        return _issue(
-            "resignation_retirement_conditions_unknown",
-            "State NoticeIndemnityEvent.retirement_conditions_met to choose the "
-            "contractual retirement or just-cause resignation treatment.",
-            fact="retirement_conditions_met",
-        )
-    if retirement:
+    if event.retirement_conditions_met:
         return replace(terms, ground=DismissalGround.RETIREMENT), None
     return replace(terms, ground=DismissalGround.JUSTIFIED_REASON), rule
+
+
+def retirement_issues(event: NoticeIndemnityEvent) -> tuple[CalculationIssue, ...]:
+    """Say that the award supposes a worker without the retirement conditions.
+
+    Returns:
+        A notice that blocks nothing, or none when the conditions are stated.
+    """
+    if event.retirement_conditions_met is not None:
+        return ()
+    return (
+        CalculationIssue(
+            code="resignation_retirement_conditions_unknown",
+            message="the award of a resignation for just cause supposes a worker who "
+            "does not meet the conditions for a pension; if they are met, state "
+            "NoticeIndemnityEvent.retirement_conditions_met: the notice of the "
+            "retirement is due in its place",
+            status=CalculationStatus.PROVISIONAL,
+            capability=NOTICE,
+            fact="retirement_conditions_met",
+            blocks=False,
+        ),
+    )
 
 
 def add_resignation_award(

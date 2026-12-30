@@ -8,7 +8,7 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.absence.insured.injury.comporto import injury_comporto
+from italian_payroll_engine.absence.insured.injury.comporto.rules import injury_comporto
 from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.sickness.counting.rules import with_window_counting

@@ -41,7 +41,9 @@ PERIOD_DEFAULTS: Mapping[str, FieldDefault] = {
         "termination_notice",
         "event.retirement_conditions_met",
         _REPORTED,
-        "state whether the retirement conditions are met where this changes the award",
+        "a resignation for just cause under a CCNL that pays months in addition "
+        "to the notice: they are paid as to a worker who does not retire, with a "
+        "provisional notice naming the fact",
     ),
     "NoticeIndemnityEvent.ownership_changed_on": absence_is_fact(
         "no change of ownership of the firm before the end of the employment"

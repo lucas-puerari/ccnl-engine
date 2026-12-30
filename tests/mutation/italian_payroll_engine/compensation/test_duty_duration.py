@@ -8,7 +8,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries
-from italian_payroll_engine.compensation.allowance.duration import (
+from italian_payroll_engine.compensation.allowance.duration.rules import (
     DutyIncrease,
     increase_monthly_duty,
 )

@@ -9,7 +9,7 @@ from typing import Annotated, Literal, Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries
-from italian_payroll_engine.compensation.allowance.duration import DutyIncrease
+from italian_payroll_engine.compensation.allowance.duration.rules import DutyIncrease
 from italian_payroll_engine.compensation.allowance.term.models import AppointmentLimit
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance

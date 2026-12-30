@@ -70,5 +70,7 @@ def test_retirement_conditions_take_priority() -> None:
     assert not _amounts(result, "resignation_indemnity_item")
     assert _amounts(result, "notice_indemnity_item") == [Decimal("9234.62")]
     missing = _resign(15, None)
-    assert not _amounts(missing, "resignation_indemnity_item")
+    stated = _resign(15, False)
+    for kind in ("resignation_indemnity_item", "notice_indemnity_item"):
+        assert _amounts(missing, kind) == _amounts(stated, kind) != []
     assert any(i.fact == "retirement_conditions_met" for i in missing.issues)
