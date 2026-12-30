@@ -217,6 +217,17 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     LOYALTY AWARD (art. 102, testo coordinato of 19 December 2024, PDF p. 116, https://www.firstcisl.it/creditocooperativo/wp-content/uploads/sites/18/2025/10/20241219-CCNL-Federcasse-Testo-coordinato-AP-QD.pdf, sha256 3246e5ed065ca4a53d6369ff751e0b0314c86a8f7cdc685d588e8782dd01a429): 'Al compimento dei 25 anni di anzianità di servizio complessivamente maturati nel movimento, ai quadri direttivi di 3° e 4° livello' 90.66% of one month of the enumerated items, paid 'nel mese di maturazione' (parameters.loyalty_premium). The base is the stipendio and the scatti of the chain (the importo ex ristrutturazione included) and only the allowances the caller states under the codes of base_allowances: 'assegno_ex_differenza_valore_scatto' and 'assegno_ex_differenza_tabelle' (art. 45, ad personam for the staff in service on 31 December 2000), 'speciale_indennita_vice_direttore' and 'indennita_preposto_succursale' (Allegato A punti 7 and 8), 'ulteriore_aumento_periodico' (a scatto); any other element, a superminimo included, stays out. The service in the movement is SeniorityFact.career_months when stated (service_basis 'career'), else the recognised service of Employment.seniority. Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): 'complessivamente' sums the service at every BCC and Cassa Rurale, breaks included, which the caller states in the career months. Explicit text: the award is owed only to a quadro of the 3rd or 4th level in the month of the 25th year; a later promotion does not pay it.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/bcc-credito-cooperativo.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/bcc-credito-cooperativo.json): testo esaminato, clausole ed esclusioni.
+
+### Confronti { #confronti }
+
+- Pacchetti (scenari, importi, esiti e limiti): nessuno.
+- Casi di riferimento: nessuno.
+- Altre prove: [buste paga osservate](https://github.com/lucas-puerari/italian-payroll-engine/tree/main/tests/knowledge/italian_payroll_engine/period/observed_payslip), [calcoli manuali](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/sector/scenarios.json).
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/bcc-credito-cooperativo.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/bcc-credito-cooperativo.json).

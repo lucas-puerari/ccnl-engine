@@ -299,6 +299,17 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     AGENZIE STAFF OF 1990: art. 408 c. 2 (CNEL 246905, p. 264) re-proportions the increments of the agenzie staff in service on 30 April 1990 matured before 1 July 1993 by art. 317 of the CCNL of 22 July 2003 (CNEL H058, agreement 715, plain text, sha256 18cd59a16ab6d5d5b5a152b0502cda95218d83faf50c5adb05032f314e856171). Art. 317 c. 3: at each new increment 'il numero degli scatti maturati così ragguagliato, compresa l'eventuale frazione, sommato al nuovo scatto maturato, moltiplicato per il valore fisso dello scatto' of art. 78 of the CCNL of 16 February 1987 or of art. 151 of 2003 'darà l'importo complessivo degli scatti spettante'. The caller states the matured amount of such a worker in SeniorityFact.earned and the engine pays it instead of the art. 407 amounts; art. 317 is not applied, because art. 78 of 1987 is available only as an untranscribed scan (CNEL 92818); every member of the cohort had matured all eight increments by about 2015 (288 months from 30 April 1990 at the latest, or from the eighteenth or twenty-first birthday of art. 151 c. 2), so no re-proportioning event falls in a run on the current tables; later increments, if any, add at the amounts of art. 407 up to the eight of art. 408 (maintainer decision of 2026-12-06).
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/turismo-confesercenti.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/turismo-confesercenti.json): testo esaminato, clausole ed esclusioni.
+
+### Confronti { #confronti }
+
+- Pacchetti (scenari, importi, esiti e limiti): nessuno.
+- Casi di riferimento: nessuno.
+- Altre prove: [buste paga osservate](https://github.com/lucas-puerari/italian-payroll-engine/tree/main/tests/knowledge/italian_payroll_engine/period/observed_payslip), [calcoli manuali](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/sector/scenarios.json).
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/turismo-confesercenti.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/turismo-confesercenti.json).

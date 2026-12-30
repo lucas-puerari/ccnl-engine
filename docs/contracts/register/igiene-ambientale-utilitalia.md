@@ -307,6 +307,17 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     OVERTIME (art. 19 c. 3, testo consolidato, PDF pp. 80-81, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): daytime weekday 13% on the first 75 hours of the year, 20% on the next 75, 33% beyond (yearly tiers placed by OvertimeEvent.yearly_overtime_hours_before); daytime festivo 65%, night weekday 50%, night festivo 75%; on the retribuzione individuale oraria (art. 27 c. 3 over 169), individual elements included.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/igiene-ambientale-utilitalia.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/igiene-ambientale-utilitalia.json): testo esaminato, clausole ed esclusioni.
+
+### Confronti { #confronti }
+
+- Pacchetti (scenari, importi, esiti e limiti): nessuno.
+- Casi di riferimento: nessuno.
+- Altre prove: [buste paga osservate](https://github.com/lucas-puerari/italian-payroll-engine/tree/main/tests/knowledge/italian_payroll_engine/period/observed_payslip), [calcoli manuali](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/sector/scenarios.json).
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/igiene-ambientale-utilitalia.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json).

@@ -224,6 +224,17 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     FUNCTION ALLOWANCE ON THE QUATTORDICESIMA: art. 5 (PDF p. 12) pays the quadri an indennità di funzione of 51,65 a month and names no number of payments; art. 25 pays the quattordicesima on the retribuzione globale of art. 20, whose list (paga conglobata, scatti, 'eventuali altri aumenti comunque denominati', mensa, integrative allowances) neither names nor excludes it. Modelled as a fixed allowance paid in the quattordicesima too; if it is out, the year is overstated by 51,65. The indennità di funzione enters the quattordicesima as one of the 'eventuali altri aumenti comunque denominati' of the retribuzione globale of art. 20 (maintainer decision of 2026-12-05).
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/agenzie-marittime-i481.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/agenzie-marittime-i481.json): testo esaminato, clausole ed esclusioni.
+
+### Confronti { #confronti }
+
+- Pacchetti (scenari, importi, esiti e limiti): nessuno.
+- Casi di riferimento: nessuno.
+- Altre prove: [buste paga osservate](https://github.com/lucas-puerari/italian-payroll-engine/tree/main/tests/knowledge/italian_payroll_engine/period/observed_payslip), [calcoli manuali](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/sector/scenarios.json).
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/agenzie-marittime-i481.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json).

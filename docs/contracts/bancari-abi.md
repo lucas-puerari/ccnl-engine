@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 23 novembre 2023 |
 | **Scadenza** | 31 marzo 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 269 su 271 |
+| **Clausole con risposta** | 270 su 271 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -69,7 +69,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Compenso per formazione | Art. 80 c. 3, PDF p. 201 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Elemento perequativo | Art. 31 declaration, PDF p. 65 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Elemento perequativo | Art. 8 c. 1, PDF p. 20 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
-    | Elemento ponte retributivo | Appendix 11 art. 2, PDF p. 399 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non ancora calcolata |
+    | Elemento ponte retributivo | Appendix 11 art. 2, PDF p. 399 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
     | Elemento ponte retributivo | Art. 35 c. 28, PDF p. 77 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Elemento ponte retributivo | Arts. 7 c. 5 e 8 c. 1, PDF pp. 18, 20 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
     | Indennità di vacanza contrattuale | Arts. 7(5), 8(1), PDF pp. 18, 20 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
