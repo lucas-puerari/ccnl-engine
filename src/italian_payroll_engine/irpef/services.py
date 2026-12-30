@@ -12,6 +12,11 @@ from italian_payroll_engine.decision.models import (
     IssueCause,
 )
 from italian_payroll_engine.family.services import resolve_family
+from italian_payroll_engine.irpef.computation.models import (
+    AnnualTaxFacts,
+    TaxCreditPosition,
+    WithholdingPosition,
+)
 from italian_payroll_engine.irpef.computation.services import (
     TaxResolution,
     compute_tax,
@@ -219,25 +224,31 @@ def withhold_irpef(inp: _AmountsInput, taxable: _Taxable, pdr: Decimal) -> _Irpe
     tax = compute_tax(
         projected,
         inp.rules,
-        opening_irpef_withheld=opening.tax.irpef
-        + inp.deferred_irpef
-        + prior.irpef_withheld,
-        opening_tratt_ytd=net_credit_ytd,
-        remaining_slots=inp.withholding.remaining,
-        family_deductions=_ZERO if family is None else family.deductions.total,
-        recovery_plan=inp.recovery_plan,
-        eligible_work_days=inp.eligible_work_days,
-        period=_pay_period(inp, taxable, family),
-        carried_shortfall=opening.shortfall.irpef,
-        ulteriore_account=opening.ulteriore_detrazione,
+        facts=AnnualTaxFacts(
+            family_deductions=_ZERO if family is None else family.deductions.total,
+            eligible_work_days=inp.eligible_work_days,
+            foreign_taxes=inp.foreign_taxes if inp.conguaglio else (),
+            fixed_term=inp.fixed_term_in_year,
+            external_income=_external_income(inp),
+            art15=_art15(inp, projected),
+            substitute_income=_substitute_income(inp, pdr),
+        ),
+        withholding=WithholdingPosition(
+            opening_irpef_withheld=opening.tax.irpef
+            + inp.deferred_irpef
+            + prior.irpef_withheld,
+            remaining_slots=inp.withholding.remaining,
+            period=_pay_period(inp, taxable, family),
+            carried_shortfall=opening.shortfall.irpef,
+            postponed_irpef=inp.deferred_irpef,
+        ),
+        credit_state=TaxCreditPosition(
+            opening_tratt_ytd=net_credit_ytd,
+            recovery_plan=inp.recovery_plan,
+            ulteriore_account=opening.ulteriore_detrazione,
+            ulteriore_plan=inp.ulteriore_plan,
+            somma_paid=opening.somma_esente.net + inp.prior.somma_esente,
+        ),
         run=inp.installment_run,
-        ulteriore_plan=inp.ulteriore_plan,
-        somma_paid=opening.somma_esente.net + inp.prior.somma_esente,
-        postponed_irpef=inp.deferred_irpef,
-        foreign_taxes=inp.foreign_taxes if inp.conguaglio else (),
-        fixed_term=inp.fixed_term_in_year,
-        external_income=_external_income(inp),
-        art15=_art15(inp, projected),
-        substitute_income=_substitute_income(inp, pdr),
     )
     return _Irpef(tax=tax, family=family)

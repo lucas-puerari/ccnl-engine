@@ -42,6 +42,12 @@ from italian_payroll_engine.tax_credit.recovery.models import (
 from italian_payroll_engine.withholding.rules import PayPeriod
 from tests.integration.italian_payroll_engine.family.builders import declared_dependent
 from tests.unit.italian_payroll_engine.builders import make_year_rules
+from tests.unit.italian_payroll_engine.irpef.builders import (
+    ANNUAL_TAX_FACTS,
+    OPENING_TAX_CREDITS,
+    ORDINARY_TAX_RUN,
+    tax_withholding,
+)
 
 _D = Decimal
 _RULES = make_year_rules().model_copy(
@@ -147,16 +153,22 @@ def test_period_day_share_and_full_tax_resolution() -> None:
     assert result.tax == compute_tax(
         _D(12000),
         _RULES,
-        remaining_slots=12,
-        eligible_work_days=1,
-        ulteriore_account=inp.opening.ulteriore_detrazione,
-        somma_paid=_D(0),
-        period=PayPeriod(
-            regular_taxable=_D(800),
-            separate_taxable=_D(200),
-            day_share=_D(1),
-            family=_D(0),
+        facts=replace(ANNUAL_TAX_FACTS, eligible_work_days=1),
+        withholding=tax_withholding(
+            12,
+            period=PayPeriod(
+                regular_taxable=_D(800),
+                separate_taxable=_D(200),
+                day_share=_D(1),
+                family=_D(0),
+            ),
         ),
+        credit_state=replace(
+            OPENING_TAX_CREDITS,
+            ulteriore_account=inp.opening.ulteriore_detrazione,
+            somma_paid=_D(0),
+        ),
+        run=ORDINARY_TAX_RUN,
     )
 
 
@@ -170,10 +182,14 @@ def test_nonclosing_period_does_not_credit_foreign_tax() -> None:
         assert result.tax == compute_tax(
             _D(30000),
             _RULES,
-            remaining_slots=1,
-            ulteriore_account=inp.opening.ulteriore_detrazione,
-            somma_paid=_D(0),
-            foreign_taxes=foreign if closing else (),
+            facts=replace(ANNUAL_TAX_FACTS, foreign_taxes=foreign if closing else ()),
+            withholding=tax_withholding(1),
+            credit_state=replace(
+                OPENING_TAX_CREDITS,
+                ulteriore_account=inp.opening.ulteriore_detrazione,
+                somma_paid=_D(0),
+            ),
+            run=ORDINARY_TAX_RUN,
         )
         names = {c.name for c in result.tax.computation.components}
         assert ("foreign_tax_credit" in names) == closing
@@ -194,9 +210,14 @@ def test_somma_paid_includes_prior_employment() -> None:
     assert result.tax == compute_tax(
         _D(18000),
         _RULES,
-        remaining_slots=1,
-        ulteriore_account=opening.ulteriore_detrazione,
-        somma_paid=_D(700),
+        facts=ANNUAL_TAX_FACTS,
+        withholding=tax_withholding(1),
+        credit_state=replace(
+            OPENING_TAX_CREDITS,
+            ulteriore_account=opening.ulteriore_detrazione,
+            somma_paid=_D(700),
+        ),
+        run=ORDINARY_TAX_RUN,
     )
     assert result.tax.ulteriore is not None
     assert result.tax.ulteriore.compensated == _D(560)
@@ -226,11 +247,16 @@ def test_family_uses_stated_income_and_marks_estimates_at_closing() -> None:
     assert result.tax == compute_tax(
         _D(25000),
         _RULES,
-        remaining_slots=1,
-        family_deductions=_D(710),
-        ulteriore_account=inp.opening.ulteriore_detrazione,
-        somma_paid=_D(0),
-        external_income=_D(5000),
+        facts=replace(
+            ANNUAL_TAX_FACTS, family_deductions=_D(710), external_income=_D(5000)
+        ),
+        withholding=tax_withholding(1),
+        credit_state=replace(
+            OPENING_TAX_CREDITS,
+            ulteriore_account=inp.opening.ulteriore_detrazione,
+            somma_paid=_D(0),
+        ),
+        run=ORDINARY_TAX_RUN,
     )
 
 
@@ -248,11 +274,14 @@ def test_art15_uses_the_total_income_at_conguaglio() -> None:
     assert result.tax == compute_tax(
         _D(130000),
         _RULES,
-        remaining_slots=1,
-        ulteriore_account=inp.opening.ulteriore_detrazione,
-        somma_paid=_D(0),
-        external_income=_D(10000),
-        art15=_D("79.17"),
+        facts=replace(ANNUAL_TAX_FACTS, external_income=_D(10000), art15=_D("79.17")),
+        withholding=tax_withholding(1),
+        credit_state=replace(
+            OPENING_TAX_CREDITS,
+            ulteriore_account=inp.opening.ulteriore_detrazione,
+            somma_paid=_D(0),
+        ),
+        run=ORDINARY_TAX_RUN,
     )
 
 
@@ -284,12 +313,16 @@ def test_running_credit_plans_post_their_installments() -> None:
         assert result.tax == compute_tax(
             _D(50000),
             rules,
-            remaining_slots=1,
-            recovery_plan=recovery,
-            ulteriore_account=inp.opening.ulteriore_detrazione,
-            ulteriore_plan=ulteriore,
+            facts=ANNUAL_TAX_FACTS,
+            withholding=tax_withholding(1),
+            credit_state=replace(
+                OPENING_TAX_CREDITS,
+                recovery_plan=recovery,
+                ulteriore_account=inp.opening.ulteriore_detrazione,
+                ulteriore_plan=ulteriore,
+                somma_paid=_D(0),
+            ),
             run=run,
-            somma_paid=_D(0),
         )
 
 
@@ -313,11 +346,16 @@ def test_deferred_tax_limits_ulteriore_recovery() -> None:
     assert result.tax == compute_tax(
         _D(15000),
         _RULES,
-        remaining_slots=1,
-        opening_irpef_withheld=_D(1000),
-        postponed_irpef=_D(1000),
-        ulteriore_account=opening.ulteriore_detrazione,
-        somma_paid=_D(1050),
+        facts=ANNUAL_TAX_FACTS,
+        withholding=tax_withholding(
+            1, opening_irpef_withheld=_D(1000), postponed_irpef=_D(1000)
+        ),
+        credit_state=replace(
+            OPENING_TAX_CREDITS,
+            ulteriore_account=opening.ulteriore_detrazione,
+            somma_paid=_D(1050),
+        ),
+        run=ORDINARY_TAX_RUN,
     )
     assert result.tax.ulteriore is not None
     assert result.tax.ulteriore.deferred == _D(495)
@@ -331,9 +369,12 @@ def test_no_employment_days_does_not_divide_by_zero() -> None:
     assert result.tax == compute_tax(
         _D(30000),
         _RULES,
-        remaining_slots=1,
-        eligible_work_days=0,
-        ulteriore_account=inp.opening.ulteriore_detrazione,
-        somma_paid=_D(0),
-        period=PayPeriod(regular_taxable=_D(1000)),
+        facts=replace(ANNUAL_TAX_FACTS, eligible_work_days=0),
+        withholding=tax_withholding(1, period=PayPeriod(regular_taxable=_D(1000))),
+        credit_state=replace(
+            OPENING_TAX_CREDITS,
+            ulteriore_account=inp.opening.ulteriore_detrazione,
+            somma_paid=_D(0),
+        ),
+        run=ORDINARY_TAX_RUN,
     )

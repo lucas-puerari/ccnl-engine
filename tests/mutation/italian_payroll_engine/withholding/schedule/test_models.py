@@ -27,6 +27,12 @@ from tests.integration.italian_payroll_engine.withholding.builders import (
     paid_on_day,
 )
 from tests.unit.italian_payroll_engine.builders import make_year_rules
+from tests.unit.italian_payroll_engine.irpef.builders import (
+    ANNUAL_TAX_FACTS,
+    OPENING_TAX_CREDITS,
+    ORDINARY_TAX_RUN,
+    tax_withholding,
+)
 
 _YEAR = 2026
 _FRACTIONAL = st.decimals(
@@ -190,9 +196,21 @@ def test_fractional_entitlement_does_not_truncate_withholding_slots(
     paid = frozenset(s.payment.run_id for s in schedule.slots[:13])
     last = schedule.position(schedule.slots[13].payment, paid)
     before = schedule.position(schedule.slots[12].payment, paid - {runs[12].identifier})
-    on_last = compute_tax(taxable, rules, remaining_slots=last.remaining).computation
+    on_last = compute_tax(
+        taxable,
+        rules,
+        facts=ANNUAL_TAX_FACTS,
+        withholding=tax_withholding(last.remaining),
+        credit_state=OPENING_TAX_CREDITS,
+        run=ORDINARY_TAX_RUN,
+    ).computation
     on_before = compute_tax(
-        taxable, rules, remaining_slots=before.remaining
+        taxable,
+        rules,
+        facts=ANNUAL_TAX_FACTS,
+        withholding=tax_withholding(before.remaining),
+        credit_state=OPENING_TAX_CREDITS,
+        run=ORDINARY_TAX_RUN,
     ).computation
     assert on_last.ordinary_tax == on_last.withholding_due
     assert on_before.ordinary_tax < on_before.withholding_due
