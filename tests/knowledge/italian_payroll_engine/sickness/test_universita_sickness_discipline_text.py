@@ -59,7 +59,8 @@ def test_fine_and_disciplinary_suspension_are_caller_imposed() -> None:
     """
     fine = _run(DisciplinaryFineEvent(date(2026, 3, 10), Decimal(50)))
     assert _item(fine, "disciplinary_fine_2026-03-regular") == Decimal(50)
-    assert fine.period_gross == Decimal("2132.25")
+    # The fine is separate from wages: 2,132.25 * 80% * 2.5% rounds to 42.65.
+    assert fine.period_gross == Decimal("2132.25") - Decimal("42.65")
 
     suspension = _run(
         AbsenceEvent(
@@ -124,7 +125,9 @@ def test_grave_extended_absence_is_unpaid() -> None:
     )
     result = _run(unpaid)
     assert result.unpaid_absence_deduction == Decimal("71.08")
-    assert result.period_gross == Decimal("2132.25")
+    # The common pay due is 2,132.25 - 71.08 = 2,061.17 in this month.
+    # 2,061.17 * 80% * 2.5% rounds to 41.22 off the period gross.
+    assert result.period_gross == Decimal("2132.25") - Decimal("41.22")
 
 
 def test_incapacity_termination_pays_notice() -> None:
