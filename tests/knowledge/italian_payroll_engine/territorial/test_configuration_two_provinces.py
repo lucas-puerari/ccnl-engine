@@ -75,7 +75,7 @@ def _cent(amount: Decimal) -> Decimal:
     return amount.quantize(_D("0.01"), rounding=ROUND_HALF_UP)
 
 
-def _march(province: str | None) -> PeriodResult:
+def _march(province: str | None, *, railway: bool = False) -> PeriodResult:
     facts = replace(
         RESIDENT_ALGHERO,
         ordinary_hours_worked=ContributableHours(_HOURS),
@@ -83,7 +83,12 @@ def _march(province: str | None) -> PeriodResult:
         paid_holiday_days=PaidHolidayDays(0),
         work_province=province,
     )
-    return _ENGINE.calculate_period(period(_OPERAIO, 3, facts=facts))
+    worker = (
+        replace(_OPERAIO, roles=frozenset({"armamento_ferroviario"}))
+        if railway
+        else _OPERAIO
+    )
+    return _ENGINE.calculate_period(period(worker, 3, facts=facts))
 
 
 def _provincial(province: str) -> dict[str, Decimal]:
@@ -157,6 +162,19 @@ def test_the_gross_is_the_national_part_the_province_and_its_percentages(
     assert expected + riposi + cassa == gross
     assert result.period_gross == gross
     assert result.blockers == ()
+
+
+def test_alessandria_meals_enter_local_bases_but_not_railway_pay() -> None:
+    """Railway: 168 x ((1,307.31 + 516.43)/173 + 1.35) x 15% = 299.67."""
+    result = _march("IT-AL", railway=True)
+    items = {i.item_id.removesuffix(f"_{_RUN}"): i.amount for i in result.pay_items}
+
+    assert items["cantiere_ferroviario"] == _D("299.67")
+    assert items["riposi_annui"] == _D("103.20")
+    assert items["cassa_edile"] == _D("385.70")
+    assert items[f"cassa_edile_contributi_{_RUN}_emp"] == _cent(
+        _D("12.41") * _HOURS * _D("0.0038")
+    )
 
 
 def test_the_two_provinces_differ_only_by_their_tables() -> None:

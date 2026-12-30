@@ -81,6 +81,8 @@ class Allowance(BaseModel):
     ``territorial=True`` marks an element of a territorial agreement
     (``EmployerProfile.second_level_elements``): an hourly percentage on the
     provincial wage counts it (``HourlyPercentage.include_territorial``).
+    ``hourly_percentage_bases`` names specific hourly percentages that count
+    this allowance even when it is not part of the general territorial base.
     ``company=True`` marks an element of a company agreement there: an
     hourly percentage on the salario integrativo counts it
     (``HourlyPercentage.include_company``).
@@ -218,6 +220,7 @@ class Allowance(BaseModel):
     below_weekly_hours: Decimal | None = Field(default=None, gt=0)
     individual: bool = False
     territorial: bool = False
+    hourly_percentage_bases: tuple[str, ...] = ()
     company: bool = False
     absorbed_by_individual_excess: bool = False
     absorbed_by_absorbable_only: bool = False
