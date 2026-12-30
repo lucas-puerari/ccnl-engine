@@ -127,6 +127,8 @@ class TravelAllowanceEvent:
         mission_over_month: Whether the mission exceeds one calendar month;
             determined by the caller from the actual start and end dates.
         mission_over_two_months: Whether it exceeds two calendar months.
+        destination_population: Inhabitants of the mission destination, if
+            stated for an allowance table that distinguishes town sizes.
         meals: Meals of each day the CCNL quota is due for (0 to 2), for a
             CCNL that pays by meals and lodging; ``None`` otherwise.
         overnight: Whether the day, or the mission, has an overnight stay
@@ -235,6 +237,7 @@ class TravelAllowanceEvent:
     sick_days_before: int = 0
     trip_pay: Decimal | None = None
     host_province: str | None = None
+    destination_population: int | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "travel_allowance"
@@ -284,6 +287,7 @@ class TravelAllowanceEvent:
             ("meals", 0, 2),
             ("mission_days", 1, None),
             ("mission_day", 1, None),
+            ("destination_population", 0, None),
         ):
             require_int(
                 getattr(self, count),

@@ -13,6 +13,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.regime.models import EmploymentSector
+
 from .test_services import _decisions, _limited, _quota, _run
 
 

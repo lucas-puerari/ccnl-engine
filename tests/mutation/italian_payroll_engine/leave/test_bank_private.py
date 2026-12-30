@@ -13,10 +13,10 @@ from italian_payroll_engine.employment.period.causes import TerminationCause
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.fund.health.yearly.rules import _enrolment_share
+from italian_payroll_engine.leave.accrual.ferie.hire.rules import hire_year_credit
 from italian_payroll_engine.leave.accrual.models import AccrualFacts, MonthService
 from italian_payroll_engine.leave.accrual.rules import (
     _abolished_credit,
-    _disabled_first_year,
     _unknown_extra_hours,
 )
 from italian_payroll_engine.leave.handlers import (
@@ -79,7 +79,7 @@ def test_disabled_first_year_credit() -> None:
         hired_on=date(2026, 6, 30),
         roles=frozenset({"disabled_law_68"}),
     )
-    assert _disabled_first_year(rules, facts, Decimal(20), Decimal(0), False) == (
+    assert hire_year_credit(rules, facts, Decimal(20), Decimal(0), False) == (
         Decimal(144) / 7,
         Decimal(1),
         True,
@@ -92,7 +92,7 @@ def test_disabled_first_year_credit() -> None:
         hired_on=date(2026, 6, 30),
         roles=frozenset(),
     )
-    assert _disabled_first_year(rules, other, Decimal(20), Decimal(0), False) == (
+    assert hire_year_credit(rules, other, Decimal(20), Decimal(0), False) == (
         Decimal(20),
         Decimal(0),
         False,
