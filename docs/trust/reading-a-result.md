@@ -1,17 +1,20 @@
 # Leggere un risultato { #reading-a-result }
 
-Usa questa pagina prima di pagare o riportare un totale. Parti dalla [panoramica](index.md), poi controlla `result.is_payable` e `result.blockers`: il motore li ricava da `result.assurance` (`ResultAssurance`), non li decide chi chiama.
+Calcoli la paga di gennaio, ma non indichi il comune di residenza. Il motore mostra comunque degli importi. Non usarli per pagare: senza il comune il motore non può valutare l'imposta comunale. Vedi [l'esempio in Python](#reading-the-assurance).
 
-Il controllo è prudente: ogni capacità necessaria deve usare fatti dichiarati o essere esclusa da una decisione dell'esecuzione. Un default non equivale al fatto che rappresenta.
+Leggi i motivi del blocco. Inserisci i dati mancanti e ripeti il calcolo. Se manca una regola o il motore non copre il caso, non basta aggiungere dati: fai verificare gli importi fuori dal motore prima di pagare. Se devi riportare un totale bloccato, indicalo come stima, non come importo da pagare.
 
-| Campo | Cosa indica | Quando serve |
-|---|---|---|
-| `result.is_payable` | Se puoi pagare gli importi calcolati | Prima del pagamento |
-| `result.blockers` | Un `ResultBlocker` per causa | Per correggere gli impedimenti |
-| `result.assurance` | Calcolo, copertura, prove, ruleset, modalità, limiti | Per valutare il risultato |
-| `result.rulesets` | `RulesetAssurance` per CCNL, imposte, INPS, retribuzione variabile e addizionali, con identità, hash, tipo e stato di verifica | Per verificare le regole lette |
+## Che cosa controllare
 
-`CompetenceYearResult` espone gli stessi quattro campi per l'anno: ogni asse prende lo stato peggiore delle esecuzioni; ruleset, blocchi e limiti compaiono una volta sola. L'anno è pagabile solo se lo sono tutte le esecuzioni.
+- **Puoi usare gli importi per pagare?** Il motore risponde sì o no con `result.is_payable`.
+- **Che cosa impedisce il pagamento?** L'elenco `result.blockers` contiene un blocco (`ResultBlocker`) per ogni causa. Leggi `remediation` per sapere cosa fare. Un importo mostrato non è per forza pronto da pagare.
+- **Su che cosa si basa il risultato?** Il riepilogo `result.assurance` (`ResultAssurance`) dice se il calcolo è definitivo, che cosa copre, quali prove sostengono le regole, quali insiemi di regole ha letto, in quale modalità gira e quali limiti restano.
+
+Il motore ricava i primi due campi dal riepilogo. Chi lo chiama non li imposta. Il motore deve avere dati dichiarati per ogni funzione necessaria, oppure registrare perché non la applica. Un valore preimpostato non sostituisce un dato richiesto.
+
+Per risalire alle regole usate, leggi anche `result.rulesets`. Ogni `RulesetAssurance` indica identità, impronta del contenuto (hash), tipo e stato di verifica. Gli insiemi possono riguardare contratto collettivo (CCNL), imposte, contributi INPS, retribuzione variabile e imposte locali.
+
+`CompetenceYearResult` espone gli stessi quattro campi per l'anno. Ogni aspetto prende lo stato peggiore dei singoli calcoli. Insiemi di regole, blocchi e limiti compaiono una volta sola. L'anno è pagabile solo se lo sono tutti i calcoli.
 
 ## Segnali del risultato { #result-signals }
 
@@ -35,7 +38,7 @@ PeriodResult
 
 `result.is_payable` è vero solo senza blocchi. Ogni blocco ha `code`, `feature`, `detail`, `remediation` e i `totals` inattendibili. Controlla separatamente `result.is_net_pay_payable` per il netto e `result.is_employer_cost_complete` per `period_employer_cost`. Per esempio, il fondo sanitario mètaSalute del CCNL Metalmeccanico è dovuto a ogni lavoratore ma non calcolato: il netto può essere pagabile, il costo del datore di lavoro è incompleto. Lo stesso vale se manca `EmployerProfile.inail_rate`, salvo `InailCoverage.NOT_APPLICABLE` o aliquota fissata dal settore.
 
-Controlla anche `result.assurance.limitations`: un limite aperto che può cambiare un importo produce `open_limitation` (vedi [Limiti del modello](reading-a-result.md#model-limitations)). Un fatto normativo ignoto impedisce il pagamento: la regola non si applica e un problema ne indica il motivo. Per il codice vedi [l'esempio](#reading-the-assurance) e le [regole di garanzia](reading-a-result.md).
+Controlla anche `result.assurance.limitations`: un limite aperto che può cambiare un importo produce `open_limitation` (vedi [Limiti del modello](reading-a-result.md#model-limitations)). Un fatto normativo ignoto impedisce il pagamento: la regola non si applica e un problema ne indica il motivo. Vedi [l'esempio in Python](#reading-the-assurance) e le [regole di pagabilità](#payability-rules).
 
 ### 2. Decisioni { #2-decisions }
 
@@ -43,7 +46,7 @@ Controlla anche `result.assurance.limitations`: un limite aperto che può cambia
 
 ### 3. Rapporto sulle capacità { #3-capability-report }
 
-`result.capability_report` confronta l'esecuzione con il registro dell'anno fiscale, fonte unica della copertura ([matrice delle capacità](../contracts/capability-matrix.md)). `scope` distingue `applicable`, `not_applicable` e `outside_input`, quando la richiesta non ha un campo per il fatto. Solo `applicable` può lasciare una lacuna `unsupported`, `unresolved`, `partial_result` o `partial_implementation`. Ogni lacuna blocca. `status` determina la copertura; `rule_sources` indica la provenienza più debole delle regole lette. Vedi [Assi di garanzia](reading-a-result.md).
+`result.capability_report` confronta l'esecuzione con il registro dell'anno fiscale, fonte unica della copertura ([matrice delle capacità](../contracts/capability-matrix.md)). `scope` distingue `applicable`, `not_applicable` e `outside_input`, quando la richiesta non ha un campo per il fatto. Solo `applicable` può lasciare una lacuna `unsupported`, `unresolved`, `partial_result` o `partial_implementation`. Ogni lacuna blocca. `status` determina la copertura; `rule_sources` indica la provenienza più debole delle regole lette. Vedi [Assi di garanzia](#assurance-axes).
 
 ## Pagamento prudente { #fail-closed-payability }
 
@@ -164,6 +167,8 @@ Il registro dell'anno fiscale guida sia `result.capability_report` sia l'indice 
 
 ## Leggere la garanzia { #reading-the-assurance }
 
+Qui la regione è nota, ma mancano il comune e i dati sui familiari a carico. Il codice stampa i blocchi e i dati che mancano. Per esempio, `facts.comune_belfiore` chiede il codice del comune.
+
 ```python
 from datetime import date
 
@@ -189,16 +194,16 @@ result = engine.calculate_period(
             contract_type=Permanent(),
         ),
         employer=EmployerProfile(headcount=Headcount(50)),
-        facts=PeriodFacts(regione="IT-25"),  # municipality and family unknown
+        facts=PeriodFacts(regione="IT-25"),  # Comune e famiglia non dichiarati.
     )
 )
 
 if not result.is_payable:
     for blocker in result.blockers:
         print(blocker.code.value, blocker.feature, blocker.detail)
-# among others (the seniority is unknown too):
-# → requirement_unresolved addizionale_comunale facts.comune_belfiore
-# → requirement_unresolved family_deductions facts.family_composition
+# Tra i blocchi (manca anche l'anzianità):
+# requirement_unresolved addizionale_comunale facts.comune_belfiore
+# requirement_unresolved family_deductions facts.family_composition
 
 for requirement in result.capability_report.unresolved:
     print(requirement.feature, requirement.fact)
