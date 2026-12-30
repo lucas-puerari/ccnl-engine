@@ -33,6 +33,7 @@ def test_the_riposi_of_the_building_crafts(code: str, kind: str, joins: bool) ->
     assert spec is not None
     element = SimpleNamespace(
         code=code,
+        hourly_percentage_bases=(),
         individual=kind == "individual",
         territorial=kind == "territorial",
         company=kind == "company",

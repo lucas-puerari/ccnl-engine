@@ -121,6 +121,7 @@ def allowance_of(
         months_per_year=None if element.extra_months else _MONTHS,
         tfr_relevant=element.tfr_relevant,
         territorial=element.percentage_base,
+        hourly_percentage_bases=element.hourly_percentage_bases,
         # Its days of absence are taken off already: no daily quota of an
         # absence deducts it again.
         absence_relevant=element.absence_day_divisor is None,
