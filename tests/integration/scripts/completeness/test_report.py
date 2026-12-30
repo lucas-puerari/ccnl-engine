@@ -372,6 +372,7 @@ def _check_ccnls(built: report.Report) -> None:
         "lavoro-domestico-convivente",
         "lavoro-domestico-convivente-orario-ridotto",
         "lavoro-domestico-non-convivente",
+        "legno-lapidei-artigianato-confartigianato",
         "logistica-trasporto-confetra",
         "logistica-trasporto-confetra-viaggiante",
         "metalmeccanico-artigianato",
@@ -531,7 +532,7 @@ def _check_page(built: report.Report) -> None:
     """One table row per CCNL, the totals above it, and what is due by when."""
     page = report.render(built)
 
-    assert f"**Completi: 38/{len(built.rows)} CCNL**" in page
+    assert f"**Completi: 39/{len(built.rows)} CCNL**" in page
     assert "completi salvo residui dichiarati: 2." in page
     assert "| [anas](../contracts/anas.md) | `trasporti-logistica` |" in page
     assert "in attesa di pubblicazione" in page
