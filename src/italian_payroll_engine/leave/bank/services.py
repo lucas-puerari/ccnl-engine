@@ -16,7 +16,6 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.decision.models import (
-    CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
@@ -25,10 +24,7 @@ from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.leave.accrual.ferie.rules import leave_year
 from italian_payroll_engine.leave.balance.models import LeaveAccount
 from italian_payroll_engine.leave.bank.rules import conditional_payout
-from italian_payroll_engine.leave.settlement.models import (
-    PERMIT_DEADLINE,
-    LeaveSettlement,
-)
+from italian_payroll_engine.leave.settlement.models import PERMIT_DEADLINE
 from italian_payroll_engine.leave.settlement.services import settle_leave
 from italian_payroll_engine.working_time.inputs import OvertimeEvent
 from italian_payroll_engine.working_time.overtime.policies import resolve_overtime_rate
@@ -40,7 +36,10 @@ if TYPE_CHECKING:
     from italian_payroll_engine.leave.bank.models import OvertimeBank
     from italian_payroll_engine.leave.deadline.models import PermitDeadline
     from italian_payroll_engine.leave.models import LeaveRules
-    from italian_payroll_engine.leave.settlement.models import SettlementTerms
+    from italian_payroll_engine.leave.settlement.models import (
+        LeaveSettlement,
+        SettlementTerms,
+    )
     from italian_payroll_engine.leave.types import LeaveBucket
     from italian_payroll_engine.run.types import PeriodId
     from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
@@ -224,10 +223,10 @@ def _rolling_payout(
     deadline: PermitDeadline,
     months: int,
 ) -> LeaveSettlement | None:
-    """Settle the residual cohorts whose monthly anniversaries have arrived.
+    """Settle dated lots at their anniversary and undated lots in December.
 
     Returns:
-        The payout or missing-vintage decision, or ``None`` if nothing is due.
+        The payout, or ``None`` if nothing is due.
     """
     due: list[LeaveBalance] = []
     late = False
@@ -235,50 +234,12 @@ def _rolling_payout(
         if balance.bucket is not bank.bucket or balance.residual_twelfths <= _ZERO:
             continue
         month = balance.accrual_month
-        if month is None:
-            return _missing_vintage(account, terms, deadline)
-        age = (period.year - balance.year) * 12 + period.month - month
-        if age >= months:
+        due_month = 12 if month is None else month + months
+        overdue = (period.year - balance.year) * 12 + period.month - due_month
+        if overdue >= 0:
             due.append(balance)
-            late |= age > months
+            late |= overdue > 0
     return _pay_due(account, terms, bank, deadline, tuple(due), late)
-
-
-def _missing_vintage(
-    account: LeaveAccount, terms: SettlementTerms, deadline: PermitDeadline
-) -> LeaveSettlement:
-    """Keep the rolling bank open when imported hours have no accrual month.
-
-    Returns:
-        A provisional settlement identifying the missing opening fact.
-    """
-    source = None if deadline.provenance is None else deadline.provenance.location
-    code = "banked_overtime_accrual_month_missing"
-    return LeaveSettlement(
-        account=account,
-        decision=CalculationDecision(
-            capability=PERMIT_DEADLINE,
-            status=CalculationStatus.PROVISIONAL,
-            reason_code=code,
-            rule=f"{terms.leave.ruleset}:work_rules.leave_rules.banked_overtime",
-            rule_version=terms.leave.version,
-            source=source,
-        ),
-        issues=(
-            CalculationIssue(
-                code=code,
-                message=(
-                    "Split the opening overtime bank by accrual month and state "
-                    "LeaveBalance.accrual_month"
-                ),
-                status=CalculationStatus.PROVISIONAL,
-                capability=PERMIT_DEADLINE,
-                source=source,
-                fact="leave_balances",
-                blocks=False,
-            ),
-        ),
-    )
 
 
 def _pay_due(

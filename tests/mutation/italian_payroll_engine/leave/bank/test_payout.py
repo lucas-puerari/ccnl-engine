@@ -25,13 +25,11 @@ from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalan
 from italian_payroll_engine.leave.bank.models import OvertimeBank
 from italian_payroll_engine.leave.bank.services import (
     BANKED_OVERTIME_LATE,
-    _missing_vintage,
     _pay_due,
     _rolling_payout,
     accrue_banked,
     bank_payout,
 )
-from italian_payroll_engine.leave.deadline.models import PermitDeadline
 from italian_payroll_engine.leave.handlers import LeaveTerms
 from italian_payroll_engine.leave.models import LeaveRules
 from italian_payroll_engine.leave.permit.models import PermitHours, PermitRules
@@ -257,19 +255,27 @@ def test_rolling_payout_at_or_after_anniversary(
         assert [b.settled for b in result.account.balances] == [False, False, True]
 
 
-def test_undated_opening_bank_needs_a_fact() -> None:
-    """No assumed month, even in December; retain the imported two hours."""
-    opening = _account(LeaveBalance(_BANK, 2025, _TWO_HOURS, _NONE))
-    terms = _terms(_rules(_ROLLING))
-    result = bank_payout(opening, terms, PeriodId(2026, 12))
+@pytest.mark.parametrize(
+    ("year", "month", "settled", "late"),
+    [
+        (2025, 11, (False, True), False),
+        (2025, 12, (True, True), True),
+        (2026, 1, (True, True), True),
+    ],
+)
+def test_undated_opening_bank_keeps_its_calendar_deadline(
+    year: int, month: int, settled: tuple[bool, bool], late: bool
+) -> None:
+    """The undated lot never withholds a due dated lot, and pays in December."""
+    opening = _account(
+        LeaveBalance(_BANK, 2024, _TWO_HOURS, _NONE, accrual_month=11),
+        LeaveBalance(_BANK, 2025, _TWO_HOURS, _NONE),
+    )
+    result = bank_payout(opening, _terms(_rules(_ROLLING)), PeriodId(year, month))
     assert result is not None
-    assert result.items == ()
-    assert result.account == opening
-    assert result.decision.status is CalculationStatus.PROVISIONAL
-    assert result.issues[0].fact == "leave_balances"
-    assert "LeaveBalance.accrual_month" in result.issues[0].message
-    deadline = PermitDeadline(carry_until_month=12, buckets=(_BANK,))
-    assert _missing_vintage(opening, terms, deadline).issues[0].source is None
+    assert tuple(b.settled for b in reversed(result.account.balances)) == settled
+    assert sum(i.amount for i in result.items) == Decimal("19.80") * sum(settled)
+    assert (BANKED_OVERTIME_LATE in result.issues) is late
 
 
 def test_due_selection_leaves_the_other_month_open() -> None:

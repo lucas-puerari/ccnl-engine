@@ -7,12 +7,17 @@ The worker elects the bank by a signed agreement (banked=True).
 
 from __future__ import annotations
 
+import json
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.balance.serializers import (
+    period_state_from_json,
+    period_state_to_json,
+)
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.events import LeaveTakenEvent, OvertimeEvent
 from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
@@ -249,3 +254,39 @@ def test_termination_before_the_anniversary() -> None:
     assert amounts(result, "leave_banca_ore_") == [Decimal("100.36")]
     (bank,) = (b for b in result.leave_balances if b.bucket is LeaveBucket.BANCA_ORE)
     assert bank.settled
+
+
+def test_legacy_schema_30_bank_pays_in_december() -> None:
+    """At (1674.71 + 14.296)/174, 13.312 h used to pay EUR 129.22.
+
+    Now only the legacy 8 x 1.28 x 1.04 h pay EUR 103.38 in December.
+    The new 2 x 1.28 x 1.04 h stay open until their anniversary.
+    """
+    worker = {
+        "ccnl_id": "legno-lapidei-artigianato-confartigianato",
+        "level_code": "D",
+        "category": WorkerCategory.OPERAIO,
+        "employer": EmployerProfile(headcount=Headcount(20), subsector="legno"),
+        "employment_period": EmploymentPeriod(date(2024, 1, 1)),
+    }
+    january = commercio_run(
+        OvertimeEvent(date(2026, 1, 15), Decimal(8), banked=True), month=1, **worker
+    )
+    payload = json.loads(period_state_to_json(january.closing_state, envelope={}))
+    assert payload["schema_version"] == 30
+    accrual = payload["state"]["fields"]["accrual"]["fields"]
+    for balance in accrual["leave"]["fields"]["balances"]["$tuple"]:
+        del balance["fields"]["accrual_month"]
+    saved = period_state_from_json(json.dumps(payload)).state
+    december = commercio_run(
+        OvertimeEvent(date(2026, 12, 15), Decimal(2), banked=True),
+        month=12,
+        opening=saved,
+        **worker,
+    )
+    assert amounts(december, "leave_banca_ore_") == [Decimal("103.38")]
+    assert [
+        (b.accrual_month, b.residual)
+        for b in december.leave_balances
+        if b.bucket is LeaveBucket.BANCA_ORE and not b.settled
+    ] == [(12, Decimal("2.6624"))]
