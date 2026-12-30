@@ -82,6 +82,9 @@ nav = [
     { "Da un mese all'altro" = [
       { "Saldi di partenza" = "engine/opening-state.md" },
       { "Stato della paga" = "engine/payroll-state.md" },
+      { "Pagamenti e calendario fiscale" = "engine/payroll-calendar.md" },
+      { "Imponibile INPS per competenza" = "engine/contribution-by-competence.md" },
+      { "Saldi e recuperi dei crediti fiscali" = "engine/payroll-credit-recovery.md" },
       { "Anno successivo e registro" = "engine/payroll-state-next-year.md" },
     ]},
     { "Risultati e verifiche" = [
