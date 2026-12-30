@@ -345,7 +345,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[art. 4 insourced protected pay-insourced_excess-90-False]"
       ],
-      "remediation": "Art. 4(1), p. 13: preserve the employer-stated protected excess as IndividualElement. The insourcing week is 40 hours, then 39.5 from 1 July 2024; state the applicable full-time schedule for hourly pay and time off."
+      "remediation": "Art. 4(1), p. 13: “39 ore e 30 minuti a far tempo dal 1° luglio 2024”. No existing worker fact certifies Appendix 1 insourcing or excludes staff already on this CCNL. Preserve the employer-stated protected excess as IndividualElement and state Employment.full_time_weekly_hours: 40 before 1 July 2024, 39.5 from that date, where the clause applies."
     },
     {
       "id": "base_salary_legacy_2a3",
@@ -2926,7 +2926,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_abi_last_illness_text.py::test_the_sick_pay_ends_six_months_after_the_pension_age"
       ],
-      "remediation": "Art. 66 c. 8, signed PDF p. 173: \"non può comunque scadere oltre il sesto\". The engine does not know the pension date: the firm declares the days after the sixth month as leave without pay."
+      "remediation": "Art. 66(8), p. 173: “non può comunque scadere oltre il sesto”. No existing caller fact certifies the date of entitlement to statutory old-age pension; age or supplementary fund status does not establish it. Employer caps an illness begun before eligibility at six months after the eligibility date; for illness begun after eligibility, use six months from onset. Caller classifies post-cutoff days, including authorised unpaid leave if applicable."
     },
     {
       "id": "sickness_old_age_pension_unpaid_leave",
@@ -2941,7 +2941,7 @@
       "calculation": "",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 66 c. 13, signed PDF p. 174: \"periodo di aspettativa non può durare oltre la data\". The leave is already without pay (art. 66(12)); this term ends the protection of the job, which the firm records as the end of the leave."
+      "remediation": "Art. 66(13), p. 174: “periodo di aspettativa non può durare oltre la data”. The caller records the end of the leave. The engine cannot infer when statutory old-age pension eligibility begins."
     },
     {
       "id": "sickness_oncology",
