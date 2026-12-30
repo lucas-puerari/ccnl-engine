@@ -72,6 +72,9 @@ PARENTAL_DEFAULTS: Mapping[str, FieldDefault] = {
         "top-up is of that wage (florovivaisti art. 62); with none in force on that "
         "day a missing_fact contractual_wage_by_year blocker",
     ),
+    "WorkInjuryEvent.serious_illness_kind": absence_is_fact(
+        "No certified diagnosis extending the injury comporto was stated."
+    ),
     "WorkInjuryEvent.top_up_days_in_year": requires_fact(
         "workplace_injury",
         "event.top_up_days_in_year",

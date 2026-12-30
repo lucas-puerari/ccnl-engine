@@ -274,7 +274,7 @@ def test_abi() -> None:
     paid = _injury(_ABI, "3A2", _IMPIEGATO)
     assert paid == ("208.75", "366.73", "155.16", "no", ())
     six = _injury(_ABI, "3A2", _IMPIEGATO, date(2026, 7, 28))
-    assert (six.top_up, six.issues) == ("43.02", (_OPEN,))
+    assert (six.top_up, six.issues) == ("43.02", ())
     eight = _injury(_ABI, "3A2", _IMPIEGATO, date(2026, 7, 28), hired=date(2020, 1, 1))
     assert (eight.top_up, eight.issues) == ("0.00", ())
     probation = _injury(_ABI, "3A2", _IMPIEGATO, hired=_IN_PROBATION)

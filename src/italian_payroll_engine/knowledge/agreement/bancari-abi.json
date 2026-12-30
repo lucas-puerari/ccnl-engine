@@ -19465,7 +19465,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "3812f1ed8c0868b5e8ee44fca14da72b4e2bcbd49ec7a7996d1833e2f3035aca",
+    "source_hash": "b5d9c1eb33f9b7c78915b093d2a70009dab86cd94661802e574750958f9f5a70",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -24770,8 +24770,7 @@
               },
               {
                 "month_from": 6,
-                "rate": "0",
-                "open_point": "The top-up ends with the first table of art. 62 c. 1, the period of one continuous absence. On the table of c. 2, which the firm may count over 48 months, it is two months longer in every band but two (18 instead of 15, 22 instead of 18); cc. 4 and 5 lengthen it for a disability of art. 3 c. 3 L. 104/1992, tuberculosis, AIDS and cancer."
+                "rate": "0"
               }
             ]
           },
@@ -24784,8 +24783,7 @@
               },
               {
                 "month_from": 8,
-                "rate": "0",
-                "open_point": "The top-up ends with the first table of art. 62 c. 1, the period of one continuous absence. On the table of c. 2, which the firm may count over 48 months, it is two months longer in every band but two (18 instead of 15, 22 instead of 18); cc. 4 and 5 lengthen it for a disability of art. 3 c. 3 L. 104/1992, tuberculosis, AIDS and cancer."
+                "rate": "0"
               }
             ]
           },
@@ -24798,8 +24796,7 @@
               },
               {
                 "month_from": 12,
-                "rate": "0",
-                "open_point": "The top-up ends with the first table of art. 62 c. 1, the period of one continuous absence. On the table of c. 2, which the firm may count over 48 months, it is two months longer in every band but two (18 instead of 15, 22 instead of 18); cc. 4 and 5 lengthen it for a disability of art. 3 c. 3 L. 104/1992, tuberculosis, AIDS and cancer."
+                "rate": "0"
               }
             ]
           },
@@ -24812,8 +24809,7 @@
               },
               {
                 "month_from": 15,
-                "rate": "0",
-                "open_point": "The top-up ends with the first table of art. 62 c. 1, the period of one continuous absence. On the table of c. 2, which the firm may count over 48 months, it is two months longer in every band but two (18 instead of 15, 22 instead of 18); cc. 4 and 5 lengthen it for a disability of art. 3 c. 3 L. 104/1992, tuberculosis, AIDS and cancer."
+                "rate": "0"
               }
             ]
           },
@@ -24826,8 +24822,7 @@
               },
               {
                 "month_from": 18,
-                "rate": "0",
-                "open_point": "The top-up ends with the first table of art. 62 c. 1, the period of one continuous absence. On the table of c. 2, which the firm may count over 48 months, it is two months longer in every band but two (18 instead of 15, 22 instead of 18); cc. 4 and 5 lengthen it for a disability of art. 3 c. 3 L. 104/1992, tuberculosis, AIDS and cancer."
+                "rate": "0"
               }
             ]
           },
@@ -24840,8 +24835,7 @@
               },
               {
                 "month_from": 22,
-                "rate": "0",
-                "open_point": "The top-up ends with the first table of art. 62 c. 1, the period of one continuous absence. On the table of c. 2, which the firm may count over 48 months, it is two months longer in every band but two (18 instead of 15, 22 instead of 18); cc. 4 and 5 lengthen it for a disability of art. 3 c. 3 L. 104/1992, tuberculosis, AIDS and cancer."
+                "rate": "0"
               }
             ]
           }
@@ -24860,7 +24854,7 @@
             "section": "Art. 62 cc. 1, 2 and 10, Malattie e infortuni (art. 66 of the coordinated text of the CCNL of 23 November 2023)",
             "quote": "In caso di assenza per malattia o infortunio accertati, l'impresa conserva il posto e l'intero trattamento economico alla lavoratrice/lavoratore che abbia superato il periodo di prova per: a) fino a 5 anni 6 [mesi] b) da oltre 5 anni e fino a 10 anni 8 c) da oltre 10 anni e fino a 15 anni 12 d) da oltre 15 anni e fino a 20 anni 15 e) da oltre 20 anni e fino a 25 anni 18 f) oltre i 25 anni 22 [...] In caso di assenza conseguente ad infortunio sul lavoro, il trattamento economico di cui al presente articolo è corrisposto dall'impresa con deduzione di tutte le somme che la lavoratrice/lavoratore ha diritto di riscuotere da parte dell'Istituto assicuratore."
           },
-          "transformation": "The whole pay less what the worker \"ha diritto di riscuotere\" from INAIL, so INAIL pays the worker and the firm the difference, waiting days in full. For 6, 8, 12, 15, 18 or 22 months by seniority, the table of c. 1, then INAIL alone; the longer table of c. 2 needs the absences of 48 months and is not applied. After the probation only. The renewal of 23 November 2023 changes c. 4 alone. The absences are counted by injury: an earlier sickness that used part of the period is not known to the run.",
+          "transformation": "Art. 66(2), PDF p. 172: “I periodi di assenza per malattia e infortunio”. Keep the continuous calendar-month table for ordinary injury. On the 48-month election, count sickness and injuries in a common history using the sickness table and extensions. An injury can also use the diagnosis or certified disability extensions without the election. Keep INAIL separate and offset it against the employer top-up.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -24871,7 +24865,14 @@
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-bancari-abi-work-injury-pay"
           }
-        }
+        },
+        "shared_comporto": true,
+        "comporto_extensions": [
+          "tuberculosis_care",
+          "aids",
+          "severe_disability",
+          "oncological"
+        ]
       },
       "maternity": {
         "integration_rate": "1",

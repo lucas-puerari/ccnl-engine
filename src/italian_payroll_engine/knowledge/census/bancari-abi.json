@@ -4614,7 +4614,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_injury_full_pay_text.py::test_abi"
       ],
-      "remediation": "Art. 66 cc. 1-2, 4-5 and 10, pp. 172-173: pay net of the INAIL indemnity after probation. The injury path still uses the continuous-absence table without the aggregate election or extensions."
+      "remediation": "Art. 66 cc. 1-2, 4-5 and 10, pp. 172-173: pay net of the INAIL indemnity after probation. The 48-month election shares the sickness table and episode history with injury. State serious_illness_kind for certified TBC care, AIDS, severe disability or oncology and import combined history when opening after earlier absences."
     }
   ]
 }
