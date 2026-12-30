@@ -618,6 +618,23 @@
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle `src/italian_payroll_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#work_rules.insured_absence.injury`: Bundle injury rates are 1 for waiting and integration days; add a collected CCNL-specific injury-event test checking full contractual pay for the quoted period."
+    },
+    {
+      "id": "termination_notice_legacy_areas",
+      "institute": "termination_notice",
+      "variant": "legacy_areas",
+      "source": {
+        "document_id": "ccnl-dirigenza-area-v",
+        "section": "Art. 32(1)-(4)"
+      },
+      "discriminant": "Permanent managers of a stated former Area V or VII employer",
+      "rule": "Eight calendar months plus 15 calendar days per additional year above two, rounded at the inclusive half year and capped at four additional months. One quarter on ordinary resignation, dropping fractional days. From the first 1st or 16th after receipt; pay only the missing term.",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_education_managers_notice_text.py::test_dismissal_indemnity"
+      ],
+      "remediation": "Former Area V (PDF p. 27) and VII (PDF p. 40) are evidenced by their signed agreements. ASI remains outside this rule; its source was not found."
     }
   ]
 }
