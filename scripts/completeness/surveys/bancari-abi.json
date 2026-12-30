@@ -2615,7 +2615,7 @@
       ]
     },
     {
-      "id": "agreement_scope",
+      "id": "worker_category",
       "variant": "employer_selection",
       "clause": "Art. 1 c. 7",
       "text": 5,
@@ -2626,7 +2626,7 @@
       ]
     },
     {
-      "id": "agreement_scope",
+      "id": "worker_category",
       "variant": "controlled_entities",
       "clause": "Art. 5 cc. 1-2",
       "text": 5,
@@ -2637,7 +2637,7 @@
       ]
     },
     {
-      "id": "collective_bargaining",
+      "id": "transfer",
       "variant": "restructuring_transfer",
       "clause": "Art. 20 c. 3",
       "text": 5,
@@ -2648,7 +2648,7 @@
       ]
     },
     {
-      "id": "collective_bargaining",
+      "id": "guaranteed_employment",
       "variant": "employment_tensions",
       "clause": "Art. 23 c. 2",
       "text": 5,
@@ -2659,7 +2659,7 @@
       ]
     },
     {
-      "id": "collective_bargaining",
+      "id": "working_conditions",
       "variant": "group_restructuring",
       "clause": "Art. 24 c. 4",
       "text": 5,
@@ -2670,7 +2670,7 @@
       ]
     },
     {
-      "id": "collective_bargaining",
+      "id": "working_time",
       "variant": "working_time_consultation",
       "clause": "Art. 26 cc. 1-2",
       "text": 5,
@@ -2692,7 +2692,7 @@
       ]
     },
     {
-      "id": "collective_bargaining",
+      "id": "second_level_pay",
       "variant": "second_level_effectiveness",
       "clause": "Art. 32 c. 1",
       "text": 5,
@@ -2703,7 +2703,7 @@
       ]
     },
     {
-      "id": "collective_bargaining",
+      "id": "protected_pay",
       "variant": "prior_terms_precedence",
       "clause": "Art. 33 cc. 1-3",
       "text": 5,
@@ -2890,7 +2890,7 @@
       ]
     },
     {
-      "id": "career",
+      "id": "seniority_progression",
       "variant": "parental_leave_experience_credit",
       "clause": "Art. 82, declaration",
       "text": 5,
@@ -2912,7 +2912,7 @@
       ]
     },
     {
-      "id": "collective_bargaining",
+      "id": "termination",
       "variant": "collective_dismissal_scope",
       "clause": "Art. 98",
       "text": 5,
@@ -2923,7 +2923,7 @@
       ]
     },
     {
-      "id": "career",
+      "id": "training",
       "variant": "professional_development",
       "clause": "Art. 104 c. 3",
       "text": 5,
@@ -2934,7 +2934,7 @@
       ]
     },
     {
-      "id": "career",
+      "id": "working_conditions",
       "variant": "duty_rotation",
       "clause": "Art. 105 c. 4",
       "text": 5,

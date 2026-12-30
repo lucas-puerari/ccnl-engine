@@ -37,7 +37,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Edilizia — Industria (ANCE), operai](edilizia-ance.md) | 366.342 | febbraio&nbsp;2025 | 302 su 302 | 🤖&nbsp;AI |
 | [CCNL Edilizia — Industria (ANCE), impiegati e quadri](edilizia-ance-impiegati.md) | 366.342 | febbraio&nbsp;2025 | 89 su 89 | 🤖&nbsp;AI |
 | [CCNL per i dipendenti degli studi e delle attività professionali (Confprofessioni)](studi-professionali-confprofessioni.md) | 317.554 | dicembre&nbsp;2026 | 151 su 151 | 🤖&nbsp;AI |
-| [CCNL per i lavoratori dipendenti dalle aziende di credito (ABI)](bancari-abi.md) | 291.295 | novembre&nbsp;2023 | 233 su 233 | 📝&nbsp;Bozza |
+| [CCNL per i lavoratori dipendenti dalle aziende di credito (ABI)](bancari-abi.md) | 291.295 | novembre&nbsp;2023 | 250 su 271 | 📝&nbsp;Bozza |
 | [CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)](chimica-farmaceutica-federchimica.md) | 215.950 | aprile&nbsp;2025 | 157 su 157 | 🤖&nbsp;AI |
 | [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | 210.296 | marzo&nbsp;2024 | 40 su 331 | 📝&nbsp;Bozza |
 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | 195.873 | aprile&nbsp;2024 | 153 su 153 | 🤖&nbsp;AI |
