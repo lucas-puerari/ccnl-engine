@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 2024-03-05 |
 | **Lavoratori** | 75.633 |
 | **Versione delle regole** | `2026.2` |
-| **Verifica** | 📝 Bozza |
+| **Verifica** | 🤖 AI |
 | **Clausole con risposta** | 203 su 203 |
 
 [← Scheda del contratto](../legno-lapidei-artigianato-confartigianato.md)
@@ -48,7 +48,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
 | **Provenienza delle regole** | 167 verified / 1 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
-| **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
+| **Verifica** | 🤖 AI | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
 
@@ -192,6 +192,10 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-30 | deepseek-v4.1-flash (ai) | corrected |
 | 2026-12-30 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-30 | gpt-6-sol (ai) | confirmed |
+| 2026-12-30 | claude-sonnet-5-6 (ai) | corrected |
+| 2026-12-30 | claude-opus-5-6 (ai) | confirmed |
+| 2026-12-30 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-30 | gpt-6-sol (ai) | corrected |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
@@ -962,6 +966,38 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
     - Full credit of a worked fraction of a month and the early payment on exit in the one-off payments are choices, declared as such.
     - It did not find the EUR 14.296 step of wood D in the 2014 pages: the amount is on p. 4 of the 2024 renewal, which it was not given.
     - INPS circulars were not among the pages.
+
+??? note "Controllo 2026-12-30: claude-sonnet-5-6"
+    **Ambito:** The 81 statements and 17 files not read in the first reading, read on 30 December 2026 against the 2014 text and the renewals of 2018, 2022 and 2024. The list also holds the names of the first reading of 27-29 December: the two together cover every statement with a source in the agreement file and every row of the census, which is why the two files are named. The review entries themselves were not read.
+
+    - Contradicted: the stone office staff had the wood waiver of the notice; art. 99 of 2024 no longer has it.
+    - Contradicted in the wording: the use of stone ROL in January, the 4.50 metre limit of the hazardous work, the second-day travel hours, the advance on the one-off, the first pay of the apprentice step, one hour of the stone bank, the 70 days of the reinsertion contract, lines of the coverage page and one test docstring.
+    - Incomplete: the three-year maximum of small firms was left to the caller; the engine now ends the reduced pay at month 36.
+    - Incomplete and kept: the home visit is only for missions over three months, stated by the employer; the stone overtime bands start in 2022 in the file and in 2014 in the text, with no effect on the periods computed.
+    - Not read, their sources were not among the texts: the EUR 30 of census.bilateral_alternative_apprentice and census.bilateral_alternative_part_time, and the INPS sources of work_rules.parental_hourly, coverage.notes.13 and coverage.notes.15. The names of these five that appear in the list come from the first reading or from the reading of the contract part alone.
+    - meta.notes, a name of the entry of 9 November 2026, is not a field: the text of that commit is the note on the wood office apprentices, now coverage.notes.12, and that note was read. The sections F, G and H of the coverage page no longer exist: the whole page was read.
+    - parameters.seniority_increments.pay_after_completion_month, a name of the entry of 28 December 2026, was a rule since removed and has no value to compare: the clause it stood for, the step paid from the first month after the two years, was read on pp. 42 and 44 and confirmed as census.seniority_wood_next_month.
+    - The statements were corrected after the reading; the corrections are read in 2026-12-30-gpt-6-sol-wood-stone-corrections-reading.
+
+??? note "Controllo 2026-12-30: claude-opus-5-6"
+    **Ambito:** The two bilateral rows whose EUR 30 the other reader could not see, against EBNA art. 11 (PDF p. 31), the 2014 art. 17 (p. 17) and the 2022 renewal (p. 2).
+
+    - From 1 January 2022 a firm outside the bilateral body pays EUR 30.00 gross a month for 13 months; pro rata for part time and by the apprentice percentage (2014 art. 17). The EUR 30 is read in the metalworking craft contract, not in a wood document: the 2022 wood renewal takes in the interconfederal accord of 17 December 2021 from 1 May 2022.
+
+??? note "Controllo 2026-12-30: claude-opus-5-6"
+    **Ambito:** The corrections that follow the last reading, checked on the same pages.
+
+    - A notice of its own for the stone sub-sectors, without the waiver of the wood office staff.
+    - Tracks of 36 months for the apprentices of small firms.
+    - The wording of the other statements the reader contradicted.
+
+??? note "Controllo 2026-12-30: gpt-6-sol"
+    **Ambito:** The corrected statements, read against the 2014 text and the renewals of 2018, 2022 and 2024. Of the apprenticeship only the twelve tracks of small firms, of the fixed allowances only level D.
+
+    - No statement is contradicted; 26 of 28 carry a reading beyond the printed words.
+    - Art. 99 of 2024 does not decide what is owed when the employer ends the notice of a resignation early.
+    - The rate after the last printed band, while the training is extended, is not printed; the three years of the office apprentices are printed for administrative staff.
+    - The EUR 153.80 of the January ROL needed the age of the three steps: stated after the reading.
 
 ## Minimi con descrizione
 
