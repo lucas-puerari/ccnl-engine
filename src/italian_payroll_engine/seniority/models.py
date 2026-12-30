@@ -1,5 +1,7 @@
 """Seniority increment models for CCNL contracts."""
 
+from __future__ import annotations
+
 from collections.abc import Mapping
 from datetime import date
 from decimal import Decimal
@@ -133,6 +135,8 @@ class SeniorityIncrements(BaseModel):
         default_factory=dict
     )
     tiers: tuple[SeniorityTier, ...] = Field(default=())
+    restart_on_promotion: frozenset[str] = frozenset()
+    promotion_restart_hired_after: date | None = None
     first_cadence_months: int | None = Field(default=None, gt=0)
     first_cadence_months_by_level: Mapping[str, int] = Field(default_factory=dict)
     maximum_count_by_level: Mapping[str, int] = Field(default_factory=dict)

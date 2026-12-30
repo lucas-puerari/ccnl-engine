@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 
 import pytest
 
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.inputs import SeniorityPromotion
+from italian_payroll_engine.seniority.promotion.cadence import promotion_months
 from italian_payroll_engine.seniority.promotion.rules import (
     before_promotion,
     moved,
@@ -90,3 +93,30 @@ def test_the_seniority_takes_the_last_promotion() -> None:
     assert (promoted.months, promoted.promotion) == (seniority.months, _FROM_4)
     assert with_promotion(promoted, trail_of("4", None)) == seniority
     assert with_promotion(None, trail_of("4", None)) is None
+
+
+def test_restart_clock_only_on_a_qualifying_nomination() -> None:
+    """The new clock ages in calendar months, without applying it to legacy hires."""
+    rules = load_ccnl("bancari-abi").parameters.seniority_increments
+    hire = date(2000, 1, 1)
+    fact = new_hire(2000)
+    promoted = replace(fact, promotion=SeniorityPromotion(date(2022, 3, 15), "QD3"))
+    day = date(2026, 3, 1)
+    assert promotion_months(rules, "QD4", promoted, hire, day) == 48
+    assert promotion_months(rules, "QD2", promoted, hire, day) is None
+    assert promotion_months(rules, "QD3", promoted, hire, day) is None
+    assert promotion_months(rules, "QD4", None, hire, day) is None
+    assert promotion_months(rules, "QD4", fact, hire, day) is None
+    assert promotion_months(rules, "QD4", promoted, None, day) is None
+    assert promotion_months(rules, "QD4", promoted, date(1995, 7, 1), day) is None
+    assert promotion_months(rules, "QD4", promoted, hire, date(2022, 2, 1)) is None
+    assert (
+        promotion_months(
+            rules.model_copy(update={"promotion_restart_hired_after": None}),
+            "QD4",
+            promoted,
+            hire,
+            day,
+        )
+        == 48
+    )

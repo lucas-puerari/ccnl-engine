@@ -440,7 +440,7 @@
           "verified_at": "2026-10-15T10:58:37Z",
           "review_id": "2026-10-15-ai-texts"
         },
-        "transformation": "Every 36 months, the first after 48; at most 8 for the 1st and 2nd level of the quadri and for the aree, 7 for the 3rd and 4th level of the quadri; the amounts are those of the tables of the renewal (Allegato 2). Count half the employer-stated preceding apprenticeship_months towards steps, but the full service period towards other institutes."
+        "transformation": "Every 36 months, the first after 48; at most 8 for the 1st and 2nd level of the quadri and for the aree, 7 for the 3rd and 4th level of the quadri; the amounts are those of the tables of the renewal (Allegato 2). Count half the employer-stated preceding apprenticeship_months towards steps, but the full service period towards other institutes. Art. 94(1-2), p. 227: “nonché in caso di passaggio al 3° o 4° livello retributivo dei” quadri direttivi. A stated promotion starts a new 48-month interval, then 36 months, up to 7, for hires after 1 July 1995. No automatic restart for earlier or unknown hires: their preserved maxima are not quantified in the signed text. A recorded earned award is authoritative."
       },
       "apprentice_amount": {
         "periods": [
@@ -491,7 +491,12 @@
           "QD4": 7
         }
       },
-      "apprenticeship_credit_share": "0.5"
+      "apprenticeship_credit_share": "0.5",
+      "restart_on_promotion": [
+        "QD3",
+        "QD4"
+      ],
+      "promotion_restart_hired_after": "1995-07-01"
     },
     "solidarity_fund": {
       "code": "FONDO_SOLIDARIETA_CREDITO",
@@ -19460,7 +19465,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "7a8c10010656d2f2c3a72618218ee7ff41a5052a4aa3efb52b6a0e8cd8ccc552",
+    "source_hash": "3812f1ed8c0868b5e8ee44fca14da72b4e2bcbd49ec7a7996d1833e2f3035aca",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
