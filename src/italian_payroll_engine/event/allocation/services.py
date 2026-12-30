@@ -48,6 +48,7 @@ from italian_payroll_engine.ledger.posting.services import post as _post
 from italian_payroll_engine.pay_item.facade import CompetencePeriod, PayItem
 from italian_payroll_engine.pay_item.services import _ZERO
 from italian_payroll_engine.regime.eligibility.rules import RegimeFacts
+from italian_payroll_engine.regime.nurse.rules import NurseOvertimeBasis
 from italian_payroll_engine.sickness.medical.validators import (
     check_medical_visit_overlap,
 )
@@ -188,6 +189,9 @@ def _run_handlers(
             cumulative_taxed=acc.cumulative_taxed,
             work_time_cap=acc.work_time_cap,
             substitute_room=acc.room_left(base_ctx.substitute_room),
+            nurse_overtime_basis=replace(
+                base_ctx.nurse_overtime_basis, before=acc.nurse_overtime_gross
+            ),
             sickness=replace(terms, history=acc.sickness, counted=acc.counted_units),
         )
         ctx = on_its_days(ctx, event, part, room=room, index=i)
@@ -243,6 +247,8 @@ def _process_events(
     substitute_room: SubstituteRoom | None = None,
     stretched: StretchTerms | None = None,
     backpay: ReinstatementTerms | None = None,
+    nurse_overtime_regime: PreferentialTaxRegime | None = None,
+    nurse_overtime_rate: Decimal | None = None,
 ) -> tuple[_EventTotals, tuple[PayItem, ...], tuple[LedgerEntry, ...]]:
     """Translate variable work events into accounting entries and aggregated totals.
 
@@ -299,6 +305,8 @@ def _process_events(
         stretched=stretched,
         calendar_advance=None if stretched is None else CalendarAdvance(),
         backpay=backpay,
+        nurse_overtime_regime=nurse_overtime_regime,
+        nurse_overtime_basis=NurseOvertimeBasis(nurse_overtime_rate),
     )
     _run_handlers(events, base_ctx, (tag, date_ctx), acc)
     return (

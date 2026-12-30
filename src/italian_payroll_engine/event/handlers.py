@@ -11,6 +11,7 @@ from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
 from italian_payroll_engine.pay_item.facade import CompetencePeriod, PayItem
 from italian_payroll_engine.pay_item.services import _ZERO
 from italian_payroll_engine.regime.eligibility.rules import RegimeFacts
+from italian_payroll_engine.regime.nurse.rules import NurseOvertimeBasis
 from italian_payroll_engine.sickness.term.rules import SicknessTerms
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from italian_payroll_engine.working_time.overtime.policies import CCNLOvertimeBands
@@ -138,6 +139,8 @@ class _EventHandlerCtx:
     polling_duty: PollingDutyTerms | None = None
     cassa_edile_share: Decimal = _ZERO
     substitute_room: SubstituteRoom | None = None
+    nurse_overtime_regime: PreferentialTaxRegime | None = None
+    nurse_overtime_basis: NurseOvertimeBasis = field(default_factory=NurseOvertimeBasis)
     stretched: StretchTerms | None = None
     calendar_advance: CalendarAdvance | None = None
     backpay: ReinstatementTerms | None = None
@@ -217,6 +220,8 @@ class EventEffect:
     new_cumulative_taxed: Decimal | None = None
     regime_cap_used: Decimal = _ZERO
     renewal_taxed: Decimal = _ZERO
+    nurse_overtime_gross: Decimal = _ZERO
+    nurse_overtime_taxed: Decimal = _ZERO
     decisions: list[CalculationDecision] = field(default_factory=list)
     issues: list[CalculationIssue] = field(default_factory=list)
     sickness_episode: SicknessEpisode | None = None

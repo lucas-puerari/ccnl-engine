@@ -126,6 +126,8 @@ class _EventTotals:
     insurer_ratei: Decimal = _ZERO
     insurer_ferie: Decimal = _ZERO
     renewal_taxed: Decimal = _ZERO
+    nurse_overtime_gross: Decimal = _ZERO
+    nurse_overtime_taxed: Decimal = _ZERO
     renewal: CalculationDecision | None = None
     covers: tuple[DayCover, ...] = ()
     tfr_advances: tuple[TfrAdvancePaid, ...] = ()
@@ -172,6 +174,8 @@ class _EventAccumulator:
     insurer_ratei: Decimal = _ZERO
     insurer_ferie: Decimal = _ZERO
     renewal_taxed: Decimal = _ZERO
+    nurse_overtime_gross: Decimal = _ZERO
+    nurse_overtime_taxed: Decimal = _ZERO
     sick_days: set[date] = field(default_factory=set)
     limitations: set[str] = field(default_factory=set)
     covers: list[DayCover] = field(default_factory=list)
@@ -223,9 +227,15 @@ class _EventAccumulator:
         self.paid_sick_gap += result.paid_sick_gap
         self.insurer_ratei += result.insurer_ratei
         self.insurer_ferie += result.insurer_ferie
-        self.renewal_taxed += result.renewal_taxed
+        self._add_substitute_pay(result)
         self.sick_days.update(result.sick_days)
         self.covers.extend(_known_cover(result))
+
+    def _add_substitute_pay(self, result: EventEffect) -> None:
+        """Accumulate the amounts assessed by uncapped substitute regimes."""
+        self.renewal_taxed += result.renewal_taxed
+        self.nurse_overtime_gross += result.nurse_overtime_gross
+        self.nurse_overtime_taxed += result.nurse_overtime_taxed
 
     def room_left(self, room: SubstituteRoom | None) -> SubstituteRoom | None:
         """Return what the events so far leave of ``room`` to the next one.
@@ -273,6 +283,8 @@ class _EventAccumulator:
             insurer_ratei=self.insurer_ratei,
             insurer_ferie=self.insurer_ferie,
             renewal_taxed=self.renewal_taxed,
+            nurse_overtime_gross=self.nurse_overtime_gross,
+            nurse_overtime_taxed=self.nurse_overtime_taxed,
             covers=tuple(self.covers),
             paid_supplementary_hours=self.paid_supplementary_hours,
         )

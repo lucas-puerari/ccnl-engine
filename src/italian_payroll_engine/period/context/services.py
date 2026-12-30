@@ -117,6 +117,7 @@ class RunContext:
     funds: FundOutcome | None = None
     renewal: RenewalMinimumAssessment | None = None
     substitute_room: SubstituteRoom | None = None
+    nurse_overtime_rate: Decimal | None = None
     inps_pay: Decimal = Decimal(0)
     defaulted_subsector: bool = False
     public_regime_notice: CalculationIssue | None = None

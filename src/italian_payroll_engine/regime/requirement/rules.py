@@ -1,8 +1,8 @@
 """Requirements of a preferential tax regime and the facts they read.
 
-:func:`ineligibility` names the known fact that excludes the worker from a
-regime; :func:`missing_fact` names the required fact that is not known,
-with the public input field that supplies it, so that
+:func:`ineligibility` names why the ordinary regime applies by default;
+:func:`missing_fact` names the required fact that is not known, with the
+public input field that supplies it, so that
 :attr:`~italian_payroll_engine.decision.models.CalculationIssue.fact` is
 always a field the caller can set.
 """
@@ -15,6 +15,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.irpef.separate.rules import separate_rate
+from italian_payroll_engine.regime.nurse.rules import NURSE_OVERTIME
 from italian_payroll_engine.withholding.agent.rules import NOT_WITHHOLDING_AGENT
 
 if TYPE_CHECKING:
@@ -35,6 +36,9 @@ __all__ = [
     "missing_facts",
     "worker_facts_of",
 ]
+
+
+PRIVATE_NURSE_OVERTIME_UNKNOWN = "private_nurse_overtime_unknown"
 
 
 @dataclass(frozen=True, slots=True)
@@ -59,6 +63,8 @@ class RegimeFacts:
             that income is not known.
         special_supplement: Whether the worker asked for the trattamento
             integrativo speciale (L. 199/2025 art. 1 c. 20).
+        nurse_overtime: Whether nursing overtime qualifies; ``None`` for an
+            unstated private declaration where a notice can apply.
     """
 
     prior_income: Decimal | None = None
@@ -69,6 +75,7 @@ class RegimeFacts:
     withholding_agent: bool = True
     arrears_rate: Decimal | None = None
     special_supplement: bool = False
+    nurse_overtime: bool | None = None
 
     def waived(self, regime: PreferentialTaxRegime) -> bool:
         """Return whether the worker renounced ``regime`` in writing.
@@ -82,10 +89,10 @@ class RegimeFacts:
 def ineligibility(
     regime: PreferentialTaxRegime, facts: RegimeFacts, tax_year: int
 ) -> str | None:
-    """Return the reason a known fact excludes the worker.
+    """Return why the ordinary regime applies without a blocking fact.
 
     Returns:
-        The reason code, or ``None`` when no known fact excludes the worker.
+        The reason code, or ``None`` when there is no such reason.
     """
     signed = facts.agreement_signed_on
     income = facts.prior_income
@@ -100,6 +107,14 @@ def ineligibility(
             "sector_not_eligible",
         ),
         (facts.activity in regime.excluded_activities, "employer_activity_excluded"),
+        (
+            regime.regime_id == NURSE_OVERTIME and facts.nurse_overtime is False,
+            "nurse_overtime_not_eligible",
+        ),
+        (
+            regime.regime_id == NURSE_OVERTIME and facts.nurse_overtime is None,
+            PRIVATE_NURSE_OVERTIME_UNKNOWN,
+        ),
         (
             signed is not None and not regime.signed_within_window(signed),
             "agreement_signed_outside_window",

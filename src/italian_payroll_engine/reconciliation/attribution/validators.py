@@ -158,6 +158,7 @@ ACCOUNT_CAPABILITIES: dict[AccountKind, frozenset[str]] = {
         "bonus_pdr",
         "rinnovo_substitute_tax",
         "notte_festivi_turni_substitute_tax",
+        "nurse_overtime_substitute_tax",
     }),
     AccountKind.SEPARATE_TAX: frozenset({
         "contract_renewal_arrears",
