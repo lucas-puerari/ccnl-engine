@@ -10,7 +10,7 @@ from typing import Any, cast
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.compensation.equalisation.share import served
+from italian_payroll_engine.compensation.equalisation.share.rules import served
 from italian_payroll_engine.employment.period.inputs import (
     EmploymentPeriod,
     TerminationCause,

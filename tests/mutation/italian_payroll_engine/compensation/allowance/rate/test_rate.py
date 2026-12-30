@@ -20,7 +20,7 @@ from italian_payroll_engine.agreement.validity.rules import (
     TimeSeries,
     ValidityPeriod,
 )
-from italian_payroll_engine.compensation.allowance.rate import (
+from italian_payroll_engine.compensation.allowance.rate.rules import (
     apprentice_share,
     scaled_rate,
 )

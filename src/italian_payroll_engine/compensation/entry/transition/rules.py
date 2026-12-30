@@ -1,10 +1,15 @@
 """Resolve a time-limited entry classification to its target level."""
 
+from __future__ import annotations
+
 from datetime import date
 
 from italian_payroll_engine.agreement.facade import CCNL
 from italian_payroll_engine.agreement.validity.rules import rule_scope
-from italian_payroll_engine.compensation.entry.service import Absences, past_service
+from italian_payroll_engine.compensation.entry.service.rules import (
+    Absences,
+    past_service,
+)
 from italian_payroll_engine.compensation.entry.step.rules import (
     chain_entry,
     months_later,

@@ -23,7 +23,10 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.compensation.element.indemnity import in_tfr, outside_tfr
+from italian_payroll_engine.compensation.element.indemnity.rules import (
+    in_tfr,
+    outside_tfr,
+)
 from italian_payroll_engine.compensation.hourly.base import holidays_by_the_hour
 from italian_payroll_engine.compensation.sunday_holiday.ccnl_days import clause_days
 from italian_payroll_engine.compensation.sunday_holiday.former.services import (

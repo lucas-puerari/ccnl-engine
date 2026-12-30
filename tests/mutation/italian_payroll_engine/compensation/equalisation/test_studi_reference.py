@@ -17,7 +17,7 @@ from italian_payroll_engine.compensation.equalisation.rules import (
     _second_level,
     equalisation_outcome,
 )
-from italian_payroll_engine.compensation.equalisation.share import served
+from italian_payroll_engine.compensation.equalisation.share.rules import served
 from italian_payroll_engine.inputs import EmploymentPeriod, WeeklyHours
 from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
 from italian_payroll_engine.run.models import RunKind

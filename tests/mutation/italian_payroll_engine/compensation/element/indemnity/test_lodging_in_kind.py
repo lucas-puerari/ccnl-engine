@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from italian_payroll_engine.compensation.element.indemnity import lodging_in_kind
+from italian_payroll_engine.compensation.element.indemnity.rules import lodging_in_kind
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.models import Allowance
 

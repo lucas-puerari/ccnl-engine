@@ -13,7 +13,9 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from italian_payroll_engine.compensation.allowance.hourly import pay_hourly_allowances
+from italian_payroll_engine.compensation.allowance.hourly.rules import (
+    pay_hourly_allowances,
+)
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.models import Allowance
 

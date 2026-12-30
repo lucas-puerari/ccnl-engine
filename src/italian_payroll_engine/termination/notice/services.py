@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.apprenticeship.completion import training_end
 from italian_payroll_engine.compensation.board.live_in.rules import free_board_value
-from italian_payroll_engine.compensation.element.indemnity import (
+from italian_payroll_engine.compensation.element.indemnity.rules import (
     extra_months_unpaid,
     hourly_month,
     in_tfr,

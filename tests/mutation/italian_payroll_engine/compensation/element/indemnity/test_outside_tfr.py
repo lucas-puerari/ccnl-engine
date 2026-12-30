@@ -6,7 +6,10 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.compensation.element.indemnity import in_tfr, outside_tfr
+from italian_payroll_engine.compensation.element.indemnity.rules import (
+    in_tfr,
+    outside_tfr,
+)
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.models import Allowance
 

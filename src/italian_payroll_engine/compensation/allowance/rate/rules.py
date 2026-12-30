@@ -3,7 +3,7 @@
 An allowance quoted per hour (the indennità territoriale di settore and the
 EVR of the edilizia provincial tables) carries a zero monthly placeholder
 that the run replaces with the rate times the paid hours
-(:func:`~italian_payroll_engine.compensation.allowance.hourly.pay_hourly_allowances`):
+(:func:`~italian_payroll_engine.compensation.allowance.hourly.rules.pay_hourly_allowances`):
 a share of its pay is a share of its rate.
 """
 

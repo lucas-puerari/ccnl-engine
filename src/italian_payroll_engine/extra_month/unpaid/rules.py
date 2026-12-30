@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.inputs import AbsenceEvent
 from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
-from italian_payroll_engine.compensation.entry.absences import daily_hours
+from italian_payroll_engine.compensation.entry.absences.rules import daily_hours
 from italian_payroll_engine.leave.accrual.absence.rules import (
     unpaid_absences,
     working_days,

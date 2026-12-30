@@ -21,7 +21,9 @@ from italian_payroll_engine import (
     PeriodInput,
 )
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.compensation.allowance.hourly import pay_hourly_allowances
+from italian_payroll_engine.compensation.allowance.hourly.rules import (
+    pay_hourly_allowances,
+)
 from italian_payroll_engine.compensation.allowance.models import Allowance
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.errors import MissingRequiredFactError

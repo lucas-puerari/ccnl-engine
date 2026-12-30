@@ -17,7 +17,7 @@ from italian_payroll_engine.capability.registry.services import (
     capability_report,
     case_facts,
 )
-from italian_payroll_engine.compensation.entry.absences import entry_absences
+from italian_payroll_engine.compensation.entry.absences.rules import entry_absences
 from italian_payroll_engine.compensation.home_work.validators import home_work_issues
 from italian_payroll_engine.compensation.meal.contribution.services import (
     contribution_issue,

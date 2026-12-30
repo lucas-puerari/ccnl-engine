@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.compensation.equalisation.ratei import (
+from italian_payroll_engine.compensation.equalisation.ratei.rules import (
     bargained_in,
     ratei_elements,
     ratei_share,

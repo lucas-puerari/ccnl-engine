@@ -34,7 +34,7 @@ from datetime import date, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.compensation.entry.service import Absences
+from italian_payroll_engine.compensation.entry.service.rules import Absences
 from italian_payroll_engine.event.facade import (
     AbsenceEvent,
     ExtraordinaryLeaveEvent,

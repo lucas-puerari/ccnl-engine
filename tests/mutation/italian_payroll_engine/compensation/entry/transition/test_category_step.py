@@ -14,7 +14,9 @@ from italian_payroll_engine.compensation.entry.step.rules import (
     hired_within_wait,
     months_on_level,
 )
-from italian_payroll_engine.compensation.entry.transition import transitioned_level
+from italian_payroll_engine.compensation.entry.transition.rules import (
+    transitioned_level,
+)
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.inputs import Apprentice, Permanent
 

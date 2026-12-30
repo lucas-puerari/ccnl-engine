@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.inputs import AbsenceEvent
-from italian_payroll_engine.compensation.entry.absences import daily_hours
+from italian_payroll_engine.compensation.entry.absences.rules import daily_hours
 from italian_payroll_engine.contribution.minimum_base.day.models import NO_ABSENCE
 from italian_payroll_engine.contribution.minimum_base.day.rules import (
     WorkedWeek,

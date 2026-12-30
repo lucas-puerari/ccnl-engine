@@ -26,14 +26,19 @@ from italian_payroll_engine import (
     PeriodInput,
 )
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.compensation.entry.absences import daily_hours, run_absences
-from italian_payroll_engine.compensation.entry.service import (
+from italian_payroll_engine.compensation.entry.absences.rules import (
+    daily_hours,
+    run_absences,
+)
+from italian_payroll_engine.compensation.entry.service.rules import (
     Absences,
     months_later,
     past_service,
     service_end,
 )
-from italian_payroll_engine.compensation.entry.transition import transitioned_level
+from italian_payroll_engine.compensation.entry.transition.rules import (
+    transitioned_level,
+)
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import (
     AbsenceEvent,

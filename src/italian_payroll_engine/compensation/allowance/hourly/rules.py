@@ -1,5 +1,7 @@
 """Pay role allowances quoted per hour on hours paid in a run."""
 
+from __future__ import annotations
+
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal

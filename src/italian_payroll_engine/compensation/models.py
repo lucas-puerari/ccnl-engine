@@ -275,7 +275,7 @@ class Level(BaseModel):
         transition_service_months: Entry promotion after these months of
             effective service from the hire date, pushed later by the days
             not of effective service
-            (:mod:`~italian_payroll_engine.compensation.entry.service`).
+            (:mod:`~italian_payroll_engine.compensation.entry.service.rules`).
         passages: Passages to a higher level the run notices and does not apply.
         role_transitions: Mandatory promotions of explicitly stated jobs.
         fixed_allowances, category, category_open_in: Fixed allowances and optional

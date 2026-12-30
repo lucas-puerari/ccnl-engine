@@ -8,7 +8,7 @@ the final settlement ("all'atto della liquidazione delle competenze"), so a
 worker who leaves before June is paid it once.  An element with
 ``termination_ratei`` also pays a termination run the months of its own
 year up to the last day
-(:mod:`~italian_payroll_engine.compensation.equalisation.ratei`).
+(:mod:`~italian_payroll_engine.compensation.equalisation.ratei.rules`).
 
 The firm must have no second-level bargaining with economic content:
 ``EmployerProfile.second_level_premium`` false and no
@@ -33,7 +33,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.compensation.equalisation.ratei import (
+from italian_payroll_engine.compensation.equalisation.ratei.rules import (
     bargained_in,
     ratei_elements,
     ratei_share,
@@ -41,7 +41,7 @@ from italian_payroll_engine.compensation.equalisation.ratei import (
 from italian_payroll_engine.compensation.equalisation.reference.rules import (
     reference_window,
 )
-from italian_payroll_engine.compensation.equalisation.share import served
+from italian_payroll_engine.compensation.equalisation.share.rules import served
 from italian_payroll_engine.compensation.individual.rules import monthly_on
 from italian_payroll_engine.compensation.seasonal.rules import seasonal_business
 from italian_payroll_engine.compensation.una_tantum.rules import _months

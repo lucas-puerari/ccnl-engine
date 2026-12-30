@@ -16,7 +16,7 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.compensation.element.indemnity import (
+from italian_payroll_engine.compensation.element.indemnity.rules import (
     indemnity_allowances,
     outside_tfr,
 )

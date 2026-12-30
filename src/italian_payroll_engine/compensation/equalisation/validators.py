@@ -18,7 +18,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.compensation.equalisation.rules import owed_elements
-from italian_payroll_engine.compensation.equalisation.share import served
+from italian_payroll_engine.compensation.equalisation.share.rules import served
 from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,

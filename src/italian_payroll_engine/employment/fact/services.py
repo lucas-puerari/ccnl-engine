@@ -32,7 +32,9 @@ from italian_payroll_engine.compensation.entry.step.rules import (
     chain_entry,
     hired_within_wait,
 )
-from italian_payroll_engine.compensation.equalisation.issues import equalisation_issues
+from italian_payroll_engine.compensation.equalisation.validators import (
+    equalisation_issues,
+)
 from italian_payroll_engine.compensation.legacy_section.services import section_issues
 from italian_payroll_engine.compensation.option_element.issues import (
     option_element_issues,
