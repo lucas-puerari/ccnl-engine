@@ -101,7 +101,7 @@ class TestAccountKindShape:
     """AccountKind is a closed string enumeration."""
 
     def test_twenty_five_members(self) -> None:
-        """AccountKind has exactly twenty-three members."""
+        """AccountKind has exactly twenty-five members."""
         assert len(AccountKind) == 25
 
     @pytest.mark.parametrize(
