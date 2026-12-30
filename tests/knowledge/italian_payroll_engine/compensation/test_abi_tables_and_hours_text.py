@@ -68,6 +68,7 @@ def _run(
     ended: date | None = None,
     probation_until: date | None = None,
     weekly_hours: WeeklyHours | None = None,
+    roles: frozenset[str] = frozenset(),
 ) -> PeriodResult:
     """Calculate an ABI period without other wage elements.
 
@@ -91,7 +92,7 @@ def _run(
                     hired, ended, probation_until=probation_until
                 ),
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
-                roles=frozenset(),
+                roles=roles,
                 weekly_hours=weekly_hours,
                 full_time_weekly_hours=(
                     WeeklyHours(Decimal(37)) if weekly_hours else None
@@ -115,11 +116,29 @@ def test_the_nine_signed_minima(level: str) -> None:
     )
 
 
-def test_the_signed_renewal_also_identifies_the_earlier_table() -> None:
-    """Renewal p. 42: 3A1 is EUR 2,599.29 in July 2023, 2,676.62 in September 2024."""
-    salary = load_ccnl("bancari-abi").level_by_code("3A1").base_salary
-    assert salary.value_at(date(2023, 7, 1)) == Decimal("2599.29")
-    assert salary.value_at(date(2024, 9, 1)) == Decimal("2676.62")
+@pytest.mark.parametrize(
+    ("level", "ordinary", "renewed", "arrears"),
+    [
+        ("QD4", "4575.56", "4911.48", "1679.60"),
+        ("QD3", "3889.01", "4180.89", "1459.40"),
+        ("QD2", "3483.38", "3760.45", "1385.35"),
+        ("QD1", "3283.73", "3547.80", "1320.35"),
+        ("3A4", "2906.90", "3156.90", "1250.00"),
+        ("3A3", "2684.20", "2899.88", "1078.40"),
+        ("3A2", "2535.88", "2739.63", "1018.75"),
+        ("3A1", "2405.97", "2599.29", "966.60"),
+        ("1e2A", "2175.31", "2350.10", "873.95"),
+    ],
+)
+def test_the_signed_renewal_also_identifies_the_earlier_table(
+    level: str, ordinary: str, renewed: str, arrears: str
+) -> None:
+    """July through November pays the old table plus separate arrears."""
+    salary = load_ccnl("bancari-abi").level_by_code(level).base_salary
+    assert salary.value_at(date(2023, 7, 1)) == Decimal(ordinary)
+    assert salary.value_at(date(2023, 11, 30)) == Decimal(ordinary)
+    assert salary.value_at(date(2023, 12, 1)) == Decimal(renewed)
+    assert (Decimal(renewed) - Decimal(ordinary)) * 5 == Decimal(arrears)
 
 
 def test_the_new_table_starts_in_march_not_february() -> None:

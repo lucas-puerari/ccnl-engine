@@ -47,7 +47,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_abi_ferie_text.py::test_area_3a4_earns_two_more_days_after_the_hire_year"
       ],
-      "remediation": "First-year 3A4 and the calendar-year transition remain untested; after ten years the 3A4 rate is 25 days, not 22."
+      "remediation": "Art. 60 c. 2: 20 days prorated in the hire year, then 22 for 3A4 even before the first anniversary. The level override retains ROL and the overtime bank."
     },
     {
       "id": "annual_leave_employer_recall_expenses",
@@ -79,7 +79,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_abi_rows_text.py::test_disabled_first_year_minimum_by_hire_semester[3A1-hired0-months0-minimum0]"
       ],
-      "remediation": "Art. 60(2-3), pp. 153-154: first-year disabled role ensures area 12/6 or quadro 20/12 days by hire semester."
+      "remediation": "Art. 60 cc. 2-3, pp. 153-154: first-year disabled role ensures at least 12/6 days for the areas or exactly 20/12 days for direct quadro hires, by hire semester."
     },
     {
       "id": "annual_leave_part_time_current_rate",
@@ -130,7 +130,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_abi_ferie_text.py::test_established_quadri_have_twenty_six_leave_days"
       ],
-      "remediation": "Art. 60 c. 3 p. 153: 26 days at 24 months; first year 2 days/month capped at 20 and calendar-year boundary untested."
+      "remediation": "Art. 60 c. 3: 26 days without waiting. In the calendar year of hire only, certify direct entry as quadro using Employment.roles=direct_quadro_hire; accrue two days per month, capped at 20."
     },
     {
       "id": "annual_leave_sickness_absence",
@@ -198,7 +198,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_2023_arrears_text.py::test_2023_full_service_arrears_on_the_employers_settlement_date"
       ],
-      "remediation": "Employer supplies settlement date and paid-service share via ArrearsEvent; art. 20 p. 41 gives EUR 966.60 for full-service 3A1, no payment month."
+      "remediation": "Employer supplies settlement date and paid-service share via ArrearsEvent; art. 20 p. 41 gives EUR 966.60 for full-service 3A1, no payment month. The ordinary salary uses the December 2022 table for July through November 2023; do not add the rise to the monthly pay of those months."
     },
     {
       "id": "base_salary_all_levels",
@@ -345,7 +345,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[art. 4 insourced protected pay-insourced_excess-90-False]"
       ],
-      "remediation": "Art. 4 c. 1: IndividualElement monthly=90 preserves the employer-stated protected excess above the national table."
+      "remediation": "Art. 4(1), p. 13: preserve the employer-stated protected excess as IndividualElement. The insourcing week is 40 hours, then 39.5 from 1 July 2024; state the applicable full-time schedule for hourly pay and time off."
     },
     {
       "id": "base_salary_legacy_2a3",
@@ -569,9 +569,10 @@
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplies_the_award_after_absence_proration[five paid months: first three protected-1000]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplies_the_award_after_absence_proration[five months maternity: entirely protected-1200]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplies_the_award_after_absence_proration[five months of ferie: entirely protected-1200]",
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplies_the_award_after_absence_proration[entire year absent-0]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplies_the_award_after_absence_proration[entire year absent-0]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplies_the_award_after_absence_proration[two whole paid months-1200]"
       ],
-      "remediation": "Art. 52(9), p. 132: EUR 1,200 award loses EUR 200 for 2 absent months; employer determines payable award; 12-month rolling validation is not automated."
+      "remediation": "Art. 52(9-10), p. 132: two paid absent months keep EUR 1,200; two full unpaid months reduce it to EUR 1,000. Protect the first three paid months except in a full-year absence; protect holiday and maternity; negative professional rating excludes the award. Employer supplies the payable BonusEvent."
     },
     {
       "id": "bonus_pdr_absence_last_rating",
@@ -1269,7 +1270,7 @@
       "calculation": "leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 35(5), p. 70: “fino al 31 marzo 2026, salvo proroga concordata dalle Parti”; last contribution 31 March 2026; no signed extension."
+      "remediation": "Art. 35(5-6), p. 70: through 31 March 2026 waive 7 hours 30 minutes from area annual time reduction or one ex-festivity day for quadri. No signed extension located."
     },
     {
       "id": "leave_gender_violence_four_months",
@@ -1543,7 +1544,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[quadro-short]",
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[quadro-full]"
       ],
-      "remediation": "Employer must set NightShiftEvent.service to abi_night_short for <=2 hours or abi_night_full for >2; tests do not reject a misclassified event."
+      "remediation": "Employer must set NightShiftEvent.service to abi_night_short for <=2 hours or abi_night_full for >2; tests do not reject a misclassified event. Annex 3 p. 298 covers both professional areas and quadri."
     },
     {
       "id": "night_work_auxiliary_overnight",
@@ -1635,7 +1636,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[quadro-short]",
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[quadro-full]"
       ],
-      "remediation": "Employer must set NightShiftEvent.service to abi_night_short for <=2 hours or abi_night_full for >2; tests do not reject a misclassified event."
+      "remediation": "Employer must set NightShiftEvent.service to abi_night_short for <=2 hours or abi_night_full for >2; tests do not reject a misclassified event. Annex 3 p. 298 covers both professional areas and quadri."
     },
     {
       "id": "night_work_quadri_shift",
@@ -1655,7 +1656,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[quadro-short]",
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[quadro-full]"
       ],
-      "remediation": "Employer must set NightShiftEvent.service to abi_night_short for <=2 hours or abi_night_full for >2; tests do not reject a misclassified event."
+      "remediation": "Employer must set NightShiftEvent.service to abi_night_short for <=2 hours or abi_night_full for >2; tests do not reject a misclassified event. Annex 3 p. 298 covers both professional areas and quadri."
     },
     {
       "id": "on_call_standby",
@@ -1866,7 +1867,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_abi_parental_hour_text.py::test_five_parental_afternoons_make_one_whole_day"
       ],
-      "remediation": "Ordinary 7.5h/day: five 1.5h afternoons withhold EUR 100.37 at 3A1. Complementary 8h/day is not encoded; caller must state the local agreement."
+      "remediation": "National day equivalent: 7.5 hours ordinarily or 8 with complementary_activity; one hour minimum a day, accumulated to whole days each month. No local agreement is needed."
     },
     {
       "id": "parental_leave_hourly_equivalence",
@@ -1883,7 +1884,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_abi_parental_hour_text.py::test_five_parental_afternoons_make_one_whole_day"
       ],
-      "remediation": "Ordinary 7.5h/day: five 1.5h afternoons withhold EUR 100.37 at 3A1. Complementary 8h/day is not encoded; caller must state the local agreement."
+      "remediation": "National day equivalent: 7.5 hours ordinarily or 8 with complementary_activity; one hour minimum a day, accumulated to whole days each month. No local agreement is needed."
     },
     {
       "id": "part_time_apprentice_min_25h",
@@ -2244,7 +2245,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[3A1-a-busy-126.62]"
       ],
-      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; part-time floor remains open."
+      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; part-time floor remains open. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties."
     },
     {
       "id": "risk_allowance_cash_handling_long_shift",
@@ -2261,7 +2262,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_long_teller_shift_raises_monthly_cash_risk[over5-151.94]"
       ],
-      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; part-time floor remains open."
+      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; part-time floor remains open. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties. Annex 5 p. 301 sets a proportional increase capped at 20%; the fixed over5 role is only for a certified ceiling, not an intermediate rate."
     },
     {
       "id": "risk_allowance_cash_profiles",
@@ -2281,7 +2282,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[QD2-g-other-36.38]",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[1e2A-h-other-27.23]"
       ],
-      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; part-time floor remains open."
+      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; part-time floor remains open. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties."
     },
     {
       "id": "risk_allowance_long_teller_shift",
@@ -2296,9 +2297,9 @@
       "calculation": "risk_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_long_teller_shift_raises_monthly_cash_risk[over6-169.67]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_long_teller_shift_raises_monthly_cash_risk[over6-173.22]"
       ],
-      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; part-time floor remains open."
+      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; part-time floor remains open. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties. Above six hours apply 1.20 x 1.14 under the worker-favourable reading."
     },
     {
       "id": "risk_allowance_part_time",
@@ -2321,7 +2322,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_each_desk_day_has_its_own_floor",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_no_desk_duty_pays_nothing"
       ],
-      "remediation": "Signed Art. 38 c. 13, p. 97: daily floor 2/5; Art. 60 c. 12, p. 155: 1/360 annual gives 1/30 monthly. Employer supplies daily desk hours and scheduled hours; a separate duty role prevents monthly double pay."
+      "remediation": "Signed Art. 38 c. 13, p. 97: daily floor 2/5; Art. 60 c. 12, p. 155: 1/360 annual gives 1/30 monthly. Employer supplies daily desk hours and scheduled hours; a separate duty role prevents monthly double pay. A unified-area cash duty role must certify qualifying non-manual duties under annex 5."
     },
     {
       "id": "role_allowance_company_key_role",
@@ -2718,7 +2719,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_nearest_total_on_both_sides_of_midpoint[3-1-4714.10-4714.10-207.61]",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_nearest_total_on_both_sides_of_midpoint[4-2-4763.64-4763.64-147.54]"
       ],
-      "remediation": "Art. 107 c. 1: employer states the same number of scatti after promotion, priced at the new level. C. 2: employer states the number whose new-level total is nearest the old total, checking both sides and the cap of c. 4. C. 5: employer states any excess previous pay as an absorbable IndividualElement; the engine cannot know old pay. On QD2 to QD3 the ex intesa balance absorbs only the difference between their scatti, EUR 109.61 - EUR 49.54 = EUR 60.07, not the whole QD3 scatto."
+      "remediation": "Art. 107 c. 1: employer states the same number of scatti after promotion, priced at the new level. C. 2: employer states the number whose new-level total is nearest the old total, checking both sides and the cap of c. 4. C. 5: employer states any excess previous pay as an absorbable IndividualElement; the engine cannot know old pay. On QD2 to QD3 the ex intesa balance absorbs only the difference between their scatti, EUR 109.61 - EUR 49.54 = EUR 60.07, not the whole QD3 scatto. Art. 94(1), p. 227, gives a new 48-month first interval on passage to QD3 or QD4; the clock is not yet applied."
     },
     {
       "id": "seniority_increments_quadri",
@@ -2735,7 +2736,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/seniority/test_abi_increments_text.py::test_the_third_quadro_has_seven_increments_at_most"
       ],
-      "remediation": "Art. 94 p. 227: QD3 ceiling 7 x EUR 109.61, tested at 26 years; QD1/2 and promotions not tested."
+      "remediation": "Art. 94 p. 227: QD3 ceiling 7 x EUR 109.61, tested at 26 years; QD1/2 and promotions not tested. The 8/7 maxima are stated for later hires. The 1994/1995 cohort keeps the cap from its own prior agreement; the current text does not quantify that cap."
     },
     {
       "id": "seniority_part_time_full_service",
@@ -2839,7 +2840,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_annex_three_duties_text.py::test_the_daytime_duty_allowances[late-exit]"
       ],
-      "remediation": "Employer states qualifying duty through event.service and one actual turn via shifts=1; the test does not check the schedule or companion time-bank credit."
+      "remediation": "Employer states qualifying duty through event.service and one actual turn via shifts=1; the test does not check the schedule or companion time-bank credit. Annex 3 p. 298 restricts this allowance to the professional areas."
     },
     {
       "id": "shift_work_locally_negotiated_flexibility",
@@ -2873,7 +2874,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_annex_three_duties_text.py::test_mall_branch_after_1915_uses_the_late_exit_band"
       ],
-      "remediation": "Art. 111 c. 9, signed PDF p. 263: \"termini oltre le ore 18.15, compete l'indennità di cui\". Certify an eligible shopping-centre branch finish after 18:15 with ShiftWorkEvent.service=abi_late_exit, even after 19:15. Do not select abi_day_shift merely because of the finish time."
+      "remediation": "Art. 111 c. 9, signed PDF p. 263: \"termini oltre le ore 18.15, compete l'indennità di cui\". Certify an eligible shopping-centre branch finish after 18:15 with ShiftWorkEvent.service=abi_late_exit, even after 19:15. Do not select abi_day_shift merely because of the finish time. Annex 3 p. 298 restricts this allowance to the professional areas."
     },
     {
       "id": "sickness_apprentice",
@@ -2888,9 +2889,10 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_abi_apprentice_sickness_text.py::test_an_apprentice_keeps_full_pay_for_six_months"
+        "tests/knowledge/italian_payroll_engine/sickness/test_abi_apprentice_sickness_text.py::test_an_apprentice_keeps_full_pay_for_six_months",
+        "tests/mutation/italian_payroll_engine/sickness/counting/test_rules.py::test_apprentice_keeps_their_own_eight_month_alternative"
       ],
-      "remediation": "Art. 36(6), p. 86: eight-month aggregate sickness option and pay on injury remain untested; six-month single illness is paid."
+      "remediation": "Art. 36(6), p. 86: six convention months per illness, or eight by sum under the 48-month election; treatment begins after probation. Injury aggregation is not computed."
     },
     {
       "id": "sickness_dialysis_days_excluded",
@@ -2990,7 +2992,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_abi_comporto_text.py::test_ordinary_six_months_of_full_pay"
       ],
-      "remediation": "Art. 66 c. 1: the first seniority band is tested; the bands above five years have to be read again."
+      "remediation": "Art. 66 c. 1: the first seniority band is tested; the bands above five years have to be read again. The top-up applies only once probation has been passed."
     },
     {
       "id": "sickness_serious_illness_recovery_time",
@@ -3505,7 +3507,7 @@
         "tests/knowledge/italian_payroll_engine/termination/test_abi_disability_notice_text.py::test_incapacity_notice_by_area_service_and_company_pension[3A1-8-partial-3]",
         "tests/knowledge/italian_payroll_engine/termination/test_abi_disability_notice_text.py::test_incapacity_without_company_pension_owes_two_months"
       ],
-      "remediation": "Annex 6(1): service years count completed years; company pension maximum/partial status must be certified; revisit fractional years."
+      "remediation": "Annex 6(1): service years count completed years; company pension maximum/partial status must be certified; revisit fractional years. Art. 86(1)(a) also covers expiry of job protection and any applicable leave. For the unified area with maximum improved pension, retain 45 calendar days of notice and 1.5 monthly pays in lieu."
     },
     {
       "id": "termination_notice_employer_pension",
@@ -3523,7 +3525,7 @@
         "tests/knowledge/italian_payroll_engine/termination/test_abi_pension_notice_text.py::test_retirement_notice_depends_on_area_tenure_and_improved_pension[QD3-12-False-6]",
         "tests/knowledge/italian_payroll_engine/termination/test_abi_pension_notice_text.py::test_retirement_without_improved_pension_pays_four_months"
       ],
-      "remediation": "Annex 6(2): retirement eligibility and improved company pension are certified by employer; revisit the 5/10-year boundaries on renewal."
+      "remediation": "Annex 6(2): retirement eligibility and improved company pension are certified by employer; revisit the 5/10-year boundaries on renewal. With improved company pension the unified-area band gives 45 calendar days of notice and 1.5 monthly pays in lieu."
     },
     {
       "id": "termination_notice_esodo_difference",
@@ -4024,13 +4026,13 @@
         "section": "Art. 78(8), signed PDF p. 197; annex 7 p. 306"
       },
       "discriminant": "foreign",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#coverage.notes.20; caller TravelAllowanceEvent.daily_amount",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#coverage.notes.21; caller TravelAllowanceEvent.daily_amount",
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_foreign_travel_text.py::test_first_foreign_day_after_five_in_the_month"
       ],
-      "remediation": "Employer certifies days past five in month and states abroad and daily_amount; at 3A1 small-city floor is EUR 39.70/day; other rates untested."
+      "remediation": "Once foreign missions exceed five days in the month, the caller certifies payable days and states abroad and daily_amount (at least half the domestic rate). Only for quadri omit the first five days."
     },
     {
       "id": "travel_allowance_italy",
@@ -4048,7 +4050,7 @@
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_travel_text.py::test_small_city_travel_by_area[3A1-79.40]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_travel_text.py::test_small_city_travel_by_area[QD1-133.67]"
       ],
-      "remediation": "Annex 7 p. 306: QD EUR 133.665 rounds half-up to EUR 133.67 (EUR 0.01/day over half-even); employer states larger-town rate."
+      "remediation": "Annex 7 p. 306: select the rate by area and destination_population. Art. 78(4) uses one third for each stated meal and overnight stay and at least two thirds above ten hours. The printed small-town QD rate 133.665 rounds half-up to EUR 133.67."
     },
     {
       "id": "travel_allowance_italy_city_level",
@@ -4064,9 +4066,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_travel_text.py::test_small_city_travel_by_area[1e2A-62.75]",
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_travel_text.py::test_larger_city_amount_stated_by_caller[3A1-200001-500000-87.34]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_travel_text.py::test_larger_city_amount_selected_from_population[3A1-200001-87.34]"
       ],
-      "remediation": "Annex 7 p. 306: small-city unified EUR 62.75; larger city bands paid via TravelAllowanceEvent.daily_amount, which the caller must select."
+      "remediation": "Annex 7 p. 306: select the rate by area and destination_population. Art. 78(4) uses one third for each stated meal and overnight stay and at least two thirds above ten hours. The printed small-town QD rate 133.665 rounds half-up to EUR 133.67."
     },
     {
       "id": "travel_allowance_legacy_first_area",
@@ -4612,7 +4614,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_injury_full_pay_text.py::test_abi"
       ],
-      "remediation": "Recheck art. 62 at the next renewal"
+      "remediation": "Art. 66 cc. 1-2, 4-5 and 10, pp. 172-173: pay net of the INAIL indemnity after probation. The injury path still uses the continuous-absence table without the aggregate election or extensions."
     }
   ]
 }

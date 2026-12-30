@@ -12,7 +12,7 @@ from tests.knowledge.italian_payroll_engine.employment.builders import commercio
 pytestmark = pytest.mark.census("bancari-abi")
 
 
-def _duty(*days: tuple[str, str] | None) -> Decimal:
+def _duty(*days: tuple[str, str] | None, level: str = "3A1") -> Decimal:
     """Return cash risk above the identical noncash payroll run.
 
     Returns:
@@ -26,10 +26,10 @@ def _duty(*days: tuple[str, str] | None) -> Decimal:
             for hours, day in (item,)
         )
     )
-    plain = commercio_run(ccnl_id="bancari-abi", level_code="3A1", facts=facts)
+    plain = commercio_run(ccnl_id="bancari-abi", level_code=level, facts=facts)
     assigned = commercio_run(
         ccnl_id="bancari-abi",
-        level_code="3A1",
+        level_code=level,
         facts=facts,
         roles=frozenset({"cash_duty_a_busy"}),
     )
@@ -49,6 +49,11 @@ def test_part_time_cash_duty_day(hours: str, expected: str) -> None:
     No desk work: EUR 0, not the minimum.
     """
     assert _duty((hours, "7.5")) == Decimal(expected)
+
+
+def test_unified_area_qualifying_duty_uses_the_same_floor() -> None:
+    """One eligible desk hour: EUR 126.62 / 30 x 2/5 = EUR 1.69."""
+    assert _duty(("1", "7.5"), level="1e2A") == Decimal("1.69")
 
 
 def test_no_desk_duty_pays_nothing() -> None:

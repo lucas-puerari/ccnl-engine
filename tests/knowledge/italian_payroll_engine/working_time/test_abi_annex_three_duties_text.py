@@ -7,7 +7,7 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
 from italian_payroll_engine.events import NightShiftEvent, OvertimeEvent, ShiftWorkEvent
 from italian_payroll_engine.working_time.inputs import ShiftKind
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
@@ -88,6 +88,20 @@ def test_the_daytime_duty_allowances(level: str, service: str, amount: str) -> N
     assert [
         item.amount for item in result.pay_items if item.item_id.endswith("_evt0")
     ] == [Decimal(amount)]
+
+
+@pytest.mark.parametrize("level", ["QD1", "QD2", "QD3", "QD4"])
+@pytest.mark.parametrize("service", ["abi_day_shift", "abi_late_exit"])
+def test_annex_three_day_allowances_exclude_quadri(level: str, service: str) -> None:
+    """One claimed turn earns neither EUR 4.30 nor EUR 3.68 for a quadro."""
+    with pytest.raises(MissingRuleError, match="no day_shift supplement band"):
+        commercio_run(
+            ShiftWorkEvent(
+                date(2026, 3, 10), shifts=1, kind=ShiftKind.DAY, service=service
+            ),
+            ccnl_id="bancari-abi",
+            level_code=level,
+        )
 
 
 def test_mall_branch_after_1915_uses_the_late_exit_band() -> None:
