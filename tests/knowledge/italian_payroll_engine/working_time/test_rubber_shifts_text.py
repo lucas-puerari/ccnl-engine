@@ -2,21 +2,27 @@
 
 At level I (EUR 1,614.73 in January 2026), a continuous-cycle night
 of eight hours earns 1,614.73 / 173 * 8 * 40% plus EUR 10.38 for the
-night shift. The shift amounts do not enter deferred salary (Art. 12 c. 6).
+night shift. The flat amount is excluded (Art. 12 c. 6), but Art. 57
+admits the habitual rota percentage into TFR.
 A non-habitual trip of more than 12 hours earns 30% of the daily quota:
 1,614.73 / 25 * 30% = EUR 19.37676 before rounding (Art. 30).
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
-from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.category.models import WorkerCategory
-from italian_payroll_engine.working_time.supplement.models import SupplementBand
 from italian_payroll_engine.working_time.tfr.models import SupplementTfr
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
+    from italian_payroll_engine.working_time.supplement.models import SupplementBand
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 
@@ -75,7 +81,7 @@ def test_all_fixed_night_shifts_are_out_of_tfr() -> None:
     assert (Decimal("12.95") / Decimal("13.5")).quantize(Decimal("0.01")) == Decimal(
         "0.96"
     )
-    assert _band("GP_TURNO_NOTTURNO").tfr is None
+    assert _band("GP_TURNO_NOTTURNO").tfr is SupplementTfr.IF_REGULAR
 
 
 def test_rolling_sickness_window() -> None:
