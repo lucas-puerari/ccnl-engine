@@ -125,7 +125,7 @@
       },
       {
         "kind": "info",
-        "text": "DISCONTINUOUS WOOD WORK (2014 art. 38, PDF pp. 36–37): normal maximum 10 hours/day, 50/week; only a resident guard housed in or immediately near the plant in employer-provided accommodation may work 12/day, 60/week. Hours above the applicable 50 or 60 weekly limit are overtime with 28% on actual global hourly pay. The caller must attest both the discontinuous nature of the work and, for the 60-hour limit, qualifying accommodation; supply hours beyond that limit as overtime at 28%, not as normal hours. If the combined duties in fact remove the discontinuity, classify as an ordinary operaio. The signed conversion prints only 50 hours: wood D January 2026 EUR 1,639.71 x 217.5/174 = EUR 2,049.64 monthly; one excess hour at EUR 1,639.71/174 x 1.28 = EUR 12.06. Scaling a 60-hour month by 60/40 is a declared, unprinted reading: EUR 2,459.57 rather than EUR 2,049.64 (+EUR 409.93), not an automatic award to a nonresident worker."
+        "text": "DISCONTINUOUS WOOD WORK (2014 art. 38, PDF pp. 36–37): normal maximum 10 hours/day, 50/week; a discontinuous worker housed in or immediately near the plant, in accommodation that belongs to the employer, may work 12/day, 60/week. Hours above the applicable 50 or 60 weekly limit are overtime with 28% on actual global hourly pay. The caller must attest both the discontinuous nature of the work and, for the 60-hour limit, qualifying accommodation; supply hours beyond that limit as overtime at 28%, not as normal hours. If the combined duties in fact remove the discontinuity, classify as an ordinary operaio. The signed conversion prints only 50 hours: wood D January 2026 EUR 1,639.71 x 217.5/174 = EUR 2,049.64 monthly; one excess hour at EUR 1,639.71/174 x 1.28 = EUR 12.06. Scaling a 60-hour month by 60/40 is a declared, unprinted reading: EUR 2,459.57 rather than EUR 2,049.64 (+EUR 409.93), not an automatic award to a nonresident worker."
       },
       {
         "kind": "info",
@@ -162,7 +162,7 @@
       },
       {
         "kind": "info",
-        "text": "CATEGORY (2018 art. 24 pp. 14–19; 2014 stone art. 24 bis pp. 26–29): wood AS and stone 1 are only quadri, wood A and stone 2 only impiegati, wood F and stone 7 only operai. Those six levels supply their own category, including when the caller omits it; an incompatible declared category is invalid. Wood B, CS, C, D, E and stone 3–6 may hold both categories; for these the caller must state operaio or impiegato for the right category-specific INPS and sickness treatment. Before this correction an omitted category on A/2 was provisionally treated as operaio: on EUR 1,718.71 at stone 5 the two artisan employer rates 26.93% vs 24.71% differ by EUR 38.16 (illustration only; stone 5 itself still needs an explicit category).",
+        "text": "CATEGORY (2018 art. 24 pp. 14–19; 2014 stone art. 24 bis pp. 26–29): wood AS and stone 1 are only quadri, wood A and stone 2 only impiegati, wood F and stone 7 only operai. Those six levels supply their own category, including when the caller omits it; an incompatible declared category is invalid. Wood B, CS, C, D, E and stone 3–6 may hold both categories; for these the caller must state operaio or impiegato for the right category-specific INPS and sickness treatment. Before this correction an omitted category on A/2 was provisionally treated as operaio: on EUR 1,718.71 at stone 5, the pay before October 2026, the two artisan employer rates 26.93% vs 24.71% differ by EUR 38.16 (illustration only; stone 5 itself still needs an explicit category).",
         "provenance": {
           "status": "verified",
           "location": {
@@ -195,7 +195,7 @@
       },
       {
         "kind": "source",
-        "text": "INPS RATES: the employer and worker rates of the artigianato come from the INPS tables of 2007 (circ. 136/2007, allegato 2) and 2014 (circ. 194/2014, allegato 1, Tabella 4.1), with the Fondo di garanzia TFR at the 0.20% of circ. 70/2023. No INPS table of the sector later than 2014 was found: that the same rates hold in 2026 is a maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). The base contributions of every run rest on them. INPS circ. 76/2022 p. 7 charges CIGO at 3.30% for stone operai (1.70%/2.00% for stone impiegati/quadri at up to/over 50 workers) when the employer attests covered CIGO activity; FSBA is then excluded. Its p. 23 expressly directs apprentices of ANY type in lapidei to art. 13(1)(d), the 3.30% operaio rate, even where an apprentice's duties are clerical: on EUR 1,203.10 stone 5 first-semester pay that adds EUR 39.70 to employer contributions compared with no CIGO, against EUR 20.45 at 1.70% (+EUR 19.25). The circular alone does not establish whether an individual firm satisfies art. 10(o): caller attests actual CIGO eligibility and headcount separately."
+        "text": "INPS RATES: the employer and worker rates of the artigianato come from the INPS tables of 2007 (circ. 136/2007, allegato 2) and 2014 (circ. 194/2014, allegato 1, Tabella 4.1), with the Fondo di garanzia TFR at the 0.20% of circ. 70/2023. No INPS table of the sector later than 2014 was found: that the same rates hold in 2026 is a maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). The base contributions of every run rest on them. INPS circ. 76/2022 p. 7 charges CIGO at 3.30% for stone operai (1.70%/2.00% for stone impiegati/quadri at up to/over 50 workers) when the employer attests covered CIGO activity; FSBA is then excluded. Its p. 23 expressly directs apprentices of ANY type in lapidei to art. 13(1)(d), the 3.30% operaio rate, even where an apprentice's duties are clerical: on EUR 1,203.10 stone 5 first-semester pay (70% of EUR 1,718.71, before October 2026) that adds EUR 39.70 to employer contributions compared with no CIGO, against EUR 20.45 at 1.70% (+EUR 19.25). The circular alone does not establish whether an individual firm satisfies art. 10(o): caller attests actual CIGO eligibility and headcount separately."
       },
       {
         "kind": "info",
@@ -3785,6 +3785,39 @@
         "findings": [
           "The start of the increments is confirmed for wood and stone; EUR 14.30 is the rounding of 14.296 and is due for service after the eighteenth birthday."
         ]
+      },
+      {
+        "id": "2026-12-30-claude-opus-5-6-wood-stone-texts",
+        "date": "2026-12-30",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "parameters.una_tantum",
+          "coverage.notes.4",
+          "coverage.notes.13",
+          "coverage.notes.15",
+          "work_rules.subsector_rules.legno.fine_caps",
+          "work_rules.subsector_rules.legno_pmi.fine_caps"
+        ],
+        "scope": "Texts disputed by a second model: 2022 renewal pp. 7-8, 2014 agreement pp. 36, 68 and 70",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
+            "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "The readings of the 2022 one-off payment quoted the 2024 clause; they now quote the 2022 one. The amounts paid were already right.",
+          "The 60-hour limit was described for a guard alone: it is of every discontinuous worker with housing of the employer.",
+          "Two examples at stone 5 did not say that they use the pay before October 2026.",
+          "The operai fine cap still described an office rule replaced by a separate entry."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -4811,75 +4844,75 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "legno-lapidei-artigiani-rinnovo-2024",
-                "title": "Rinnovo Area Legno Lapidei 5 marzo 2024",
+                "document_id": "cnel-151126-legno-lapidei-2022",
+                "title": "Rinnovo CCNL Area Legno Lapidei, 3 maggio 2022 (CNEL 151126)",
                 "kind": "cnel",
-                "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
-                "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
+                "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88"
               },
               "page": "7",
-              "section": "Nuovo art. 44 Salario Minimo Contrattuale Nazionale",
-              "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 130 euro. L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024."
+              "section": "Art. 44, una tantum",
+              "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150 euro."
             },
-            "transformation": "DECLARED READING: the vacancy begins January 2023 and ends February 2024; any worked fraction counts as a month. One month earns EUR 4.64 of an installment.",
+            "transformation": "DECLARED READING: the vacancy begins January 2019 and ends April 2022, the month before the first tranche; any worked fraction counts as a month. One month of 40 earns EUR 1.88 of an installment of EUR 75.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-27T15:07:03+01:00",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-27T15:07:03+01:00",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-30T03:54:00+01:00",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-30T03:54:00+01:00",
               "verification_status": "verified",
-              "review_id": "2026-12-27-ai-wood-stone-one-off-2024"
+              "review_id": "2026-12-30-claude-opus-5-6-wood-stone-texts"
             }
           },
           "part_time": {
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "legno-lapidei-artigiani-rinnovo-2024",
-                "title": "Rinnovo Area Legno Lapidei 5 marzo 2024",
+                "document_id": "cnel-151126-legno-lapidei-2022",
+                "title": "Rinnovo CCNL Area Legno Lapidei, 3 maggio 2022 (CNEL 151126)",
                 "kind": "cnel",
-                "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
-                "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
+                "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88"
               },
               "page": "7",
-              "section": "Nuovo art. 44 Salario Minimo Contrattuale Nazionale",
-              "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 130 euro. L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024."
+              "section": "Art. 44, una tantum",
+              "quote": "L'importo di \"una tantum\" sarà inoltre ridotto proporzionalmente per i casi di servizio militare, assenza facoltativa \"post-partum\", part-time, sospensioni per mancanza di lavoro concordate."
             },
-            "transformation": "The clause explicitly reduces the payment proportionally for part-time and agreed suspension; the caller states reduced months.",
+            "transformation": "Part time reduces the full-time installment by contractual hours / 40. Reduced covered months are stated by the caller.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-27T15:07:03+01:00",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-27T15:07:03+01:00",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-30T03:54:00+01:00",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-30T03:54:00+01:00",
               "verification_status": "verified",
-              "review_id": "2026-12-27-ai-wood-stone-one-off-2024"
+              "review_id": "2026-12-30-claude-opus-5-6-wood-stone-texts"
             }
           },
           "taxation": {
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "legno-lapidei-artigiani-rinnovo-2024",
-                "title": "Rinnovo Area Legno Lapidei 5 marzo 2024",
+                "document_id": "cnel-151126-legno-lapidei-2022",
+                "title": "Rinnovo CCNL Area Legno Lapidei, 3 maggio 2022 (CNEL 151126)",
                 "kind": "cnel",
-                "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
-                "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
+                "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88"
               },
-              "page": "7",
-              "section": "Nuovo art. 44 Salario Minimo Contrattuale Nazionale",
-              "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 130 euro. L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024."
+              "page": "8",
+              "section": "Art. 44, una tantum",
+              "quote": "L'una tantum è esclusa dalla base di calcolo del t.f.r."
             },
-            "transformation": "The 2024 renewal does not prescribe a tax mechanism; use the existing one-off taxation handling.",
+            "transformation": "The wage refers to earlier covered months and is excluded from TFR; the 2022 renewal prescribes no tax mechanism, so the existing one-off taxation handling applies.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-27T15:07:03+01:00",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-27T15:07:03+01:00",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-30T03:54:00+01:00",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-30T03:54:00+01:00",
               "verification_status": "verified",
-              "review_id": "2026-12-27-ai-wood-stone-one-off-2024"
+              "review_id": "2026-12-30-claude-opus-5-6-wood-stone-texts"
             }
           }
         }
@@ -11093,7 +11126,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "b8041661180c8003c833eefcae95d3bc32f75d3dd83a7cb65db95db140a29639",
+    "source_hash": "c9d273aeec2f1521f1b407cb34749c37f4a4735c3affe7fc6084d22275dd9548",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -15497,7 +15530,7 @@
                 "section": "Art. 89 - Provvedimenti disciplinari (legno)",
                 "quote": "c) con la multa fino all'importo di tre quote orarie della retribuzione base;"
               },
-              "transformation": "Wood operai art. 89 limits the fine to three hours of base salary /174. Wood impiegati art. 85 p. 68 instead says 'tre ore di retribuzione' without 'base': DECLARED worker-favourable choice keeps the lower base cap, rather than a full-pay cap. D with EUR 46.48 seniority: EUR 28.27 retained versus EUR 29.07 including seniority. Fines withhold net pay; the suspension limit is distinct (five days for impiegati in art. 85, three for operai in art. 89).",
+              "transformation": "Wood operai art. 89 limits the fine to three hours of base salary /174. Wood impiegati art. 85 p. 68 instead says 'tre ore di retribuzione' without 'base': they have their own entry, on full hourly pay. For the operai the base cap is lower. D with EUR 46.48 seniority: EUR 28.27 retained versus EUR 29.07 including seniority. Fines withhold net pay; the suspension limit is distinct (five days for impiegati in art. 85, three for operai in art. 89).",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
@@ -15783,7 +15816,7 @@
                 "section": "Art. 89 - Provvedimenti disciplinari (legno)",
                 "quote": "c) con la multa fino all'importo di tre quote orarie della retribuzione base;"
               },
-              "transformation": "Wood operai art. 89 limits the fine to three hours of base salary /174. Wood impiegati art. 85 p. 68 instead says 'tre ore di retribuzione' without 'base': DECLARED worker-favourable choice keeps the lower base cap, rather than a full-pay cap. D with EUR 46.48 seniority: EUR 28.27 retained versus EUR 29.07 including seniority. Fines withhold net pay; the suspension limit is distinct (five days for impiegati in art. 85, three for operai in art. 89).",
+              "transformation": "Wood operai art. 89 limits the fine to three hours of base salary /174. Wood impiegati art. 85 p. 68 instead says 'tre ore di retribuzione' without 'base': they have their own entry, on full hourly pay. For the operai the base cap is lower. D with EUR 46.48 seniority: EUR 28.27 retained versus EUR 29.07 including seniority. Fines withhold net pay; the suspension limit is distinct (five days for impiegati in art. 85, three for operai in art. 89).",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
