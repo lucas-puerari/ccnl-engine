@@ -54,7 +54,7 @@
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "Provider 1575.31 from its own D014 detail 6, level 3 table; engine 1853.17, difference +277.86. Signed level-3 tables: renewal of 21 February 2017, E.R.N. table: ERN until 31 March 2017 1575.31, from 1 April 2017 1599.31 (+24.00). The 2017 text forecasts later increases at level 4, but does not give the intervening actual level-3 steps from 1599.31 to 1638.13 (+38.82); those steps are not in the texts we hold. CCNL 31 January 2022, PDF p. 113: 1638.13 until March 2022, 1657.33 from April 2022 (+19.20), 1681.33 from January 2023 (+24.00), 1707.25 from April 2023 (+25.92). Renewal of 11 November 2024, PDF p. 37: 1798.45 from December 2024 (+91.20 from 1707.25), 1853.17 from January 2026 (+54.72). Total 24.00 + 38.82 + 19.20 + 24.00 + 25.92 + 91.20 + 54.72 = 277.86. The program table is obsolete, not an independent test of the 2026 ERN."
+      "explanation": "Provider 1575.31 from its own D014 detail 6, level 3 table; engine 1853.17, difference +277.86. Signed level-3 tables: renewal of 21 February 2017, E.R.N. table: ERN until 31 March 2017 1575.31, from 1 April 2017 1599.31 (+24.00). The same renewal sets further increases from 1 July 2018 and 1 July 2019. Agreement of 2 August 2019 (CNEL 121960, PDF pp. 1-2, SHA-256 0f8fd7f7767119c1701368f279d5c37cc909ce8d5e5bc7266857149880c4bdf0): 1621.81 until 30 June 2019 (+22.50), 1630.18 from 1 July 2019 (+8.37) and, from 1 March 2020, 8.28 more at level 4 with the other levels on its scale, 8.28 x 96 / 100 = 7.95 at level 3, 1638.13. CCNL 31 January 2022, PDF p. 113: 1638.13 until March 2022, 1657.33 from April 2022 (+19.20), 1681.33 from January 2023 (+24.00), 1707.25 from April 2023 (+25.92). Renewal of 11 November 2024, PDF p. 37: 1798.45 from December 2024 (+91.20 from 1707.25), 1853.17 from January 2026 (+54.72). Total 24.00 + 22.50 + 8.37 + 7.95 + 19.20 + 24.00 + 25.92 + 91.20 + 54.72 = 277.86. The program table is obsolete, not an independent test of the 2026 ERN."
     },
     {
       "output": "gross",
@@ -177,7 +177,7 @@
     },
     "date": "2026-12-30",
     "reason": "Same synthetic inputs calculated by independent payroll software on its own obsolete signed-table pay",
-    "closure_evidence": "Provider's own table has 1575.31, the signed level-3 ERN until March 2017. Current 1853.17 is from the signed 2024 renewal; 277.86 is traced through the available signed level-3 tables with the 2017-2022 gap explicitly identified. INPS and TFR differences follow from pay and rounding; employer cost also includes the engine's 20.00 Sanimoda and LTC shares.",
+    "closure_evidence": "Provider's own table has 1575.31, the signed level-3 ERN until March 2017. Current 1853.17 is from the signed 2024 renewal; 277.86 is traced step by step through the signed level-3 tables. INPS and TFR differences follow from pay and rounding; employer cost also includes the engine's 20.00 Sanimoda and LTC shares.",
     "artifact_sha256": "e957e3ce2b4df29f7e172d1ec8723b1f6e31c6af893f228a5f42b68d833c1b58",
     "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
   }
