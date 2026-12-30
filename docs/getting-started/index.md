@@ -1,45 +1,66 @@
 # Per iniziare { #get-started }
 
-Usa italian-payroll-engine per controllare una busta paga o simulare un anno. Puoi provare entrambe le operazioni nella [demo](../../demo/) senza scrivere codice, oppure usare il pacchetto Python. Scegli il controllo se hai già un cedolino con i suoi totali. Scegli la simulazione se vuoi conoscere gli importi dei cedolini di un intero anno.
-
-| Operazione | Cosa ti serve | Cosa ottieni |
-|---|---|---|
-| [Controlla una busta paga](#check-a-payslip) | Mese, CCNL, livello e totali stampati | Differenze rispetto ai totali calcolati dal motore |
-| [Simula un anno](#simulate-a-year-of-pay) | CCNL, livello e tipo di contratto | Lordo, netto e costo del datore di lavoro per ogni cedolino dell'anno |
+Calcola la paga di gennaio 2026 per un dipendente a tempo indeterminato nel commercio. Vedrai il lordo (prima delle trattenute), il netto (dopo le trattenute) e se il risultato è utilizzabile per pagare.
 
 ## Installa { #install }
 
-Serve Python 3.12 o successivo:
+Con Python 3.12 o successivo, installa il pacchetto in un ambiente virtuale attivo:
 
 ```bash
-pip install italian-payroll-engine
+python -m pip install italian-payroll-engine
 ```
 
-Fissa la versione per ottenere risultati riproducibili: un aggiornamento delle regole cambia gli importi.
+Per ripetere il calcolo con le stesse regole, fissa la versione del pacchetto. Gli aggiornamenti possono cambiare gli importi.
 
-## Controlla una busta paga { #check-a-payslip }
+## Calcola un mese { #calculate-a-month }
+
+Salva il codice in `primo_calcolo.py` ed esegui `python primo_calcolo.py`. La richiesta indica il mese, il giorno di paga, il contratto collettivo (CCNL), il livello nella tabella delle paghe e il numero di dipendenti dell'azienda.
 
 ```python
---8<-- "docs/examples/check_payslip/example.py"
+from datetime import date
+
+from italian_payroll_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodInput,
+)
+from italian_payroll_engine.inputs import Permanent
+
+result = PayrollEngine.bundled().calculate_period(
+    PeriodInput(
+        run=PayrollRun.regular(year=2026, month=1),
+        payment_date=date(2026, 1, 28),
+        employment=Employment(
+            ccnl_id="commercio-confcommercio",
+            level_code="4",
+            contract_type=Permanent(),
+        ),
+        employer=EmployerProfile(headcount=Headcount(50)),
+    )
+)
+
+print(f"Lordo: {result.period_gross:.2f} euro")
+print(f"Netto: {result.period_net:.2f} euro")
+print("Si può pagare:", "sì" if result.is_payable else "no")
 ```
-
-Una differenza non indica ancora un errore nel cedolino. `result.blockers` elenca i dati che mancano al motore, per esempio il comune e i mesi precedenti. Forniscili, poi confronta di nuovo. Parti dai dati stampati sul cedolino: il motore usa il mese, il CCNL e il livello per calcolare i propri totali, che confronta con quelli indicati.
-
-Leggi anche [come confrontare un caso](../examples.md#compare-an-example-payslip) e [i saldi dei mesi precedenti](../engine/opening-state.md).
-
-## Simula un anno { #simulate-a-year-of-pay }
-
-```python
---8<-- "docs/examples/simulate_year/example.py"
-```
-
-L'anno non è liquidabile finché non fornisci i dati elencati in `blockers`.
-
-Leggi anche [come trovare un CCNL e i livelli](../examples.md#find-a-ccnl-and-its-levels) e [il calcolo dell'anno intero](../engine/index.md#full-year-calculate_competence_year).
 
 ## Leggi il risultato { #read-the-result }
 
-- [Leggi un risultato](../trust/reading-a-result.md): quando un dato mancante blocca il pagamento e come distinguere un importo calcolato da uno liquidabile.
-- [Verifica delle regole](../trust/what-is-verified.md): quali prove sostengono le regole.
-- [Copertura dei contratti](../contracts/index.md) e [matrice delle funzionalità](../contracts/capability-matrix.md).
-- [Integra il motore](../engine/integration.md) nel tuo sistema paghe.
+Otterrai:
+
+```text
+Lordo: 1781.68 euro
+Netto: 1527.85 euro
+Si può pagare: no
+```
+
+Il netto è una stima. Mancano dati, tra cui il comune di residenza. Non pagare in base a questi importi. Leggi i motivi in `result.blockers`, fornisci i dati mancanti e ripeti il calcolo. Vedi [come leggere i blocchi](../trust/reading-a-result.md).
+
+## Riferimenti
+
+- [Confronta una busta paga](../examples.md#check-a-payslip) o [simula un anno](../examples.md#simulate-a-year-of-pay). Per provare senza Python, usa la [demo](../../demo/).
+- [Trova contratto e livello](../examples.md#find-a-ccnl-and-its-levels) e controlla la [copertura delle funzioni](../contracts/capability-matrix.md).
+- [Integra il motore](../engine/integration.md), consulta il [riferimento API](../api/index.md) e scopri [quali regole sono verificate](../trust/what-is-verified.md).

@@ -1,6 +1,6 @@
 # Riferimento API { #api-reference }
 
-Usa queste pagine per trovare costruttori, campi e tipi restituiti dell'API pubblica. Parti dalle [due modalità d'uso](../getting-started/index.md); per i flussi completi leggi le guide.
+Usa queste pagine per trovare costruttori, campi e tipi restituiti dell'API pubblica. Parti dal [primo calcolo](../getting-started/index.md). Per casi più completi, leggi gli [esempi](../examples.md).
 
 ## Namespace pubblici { #public-namespaces }
 
