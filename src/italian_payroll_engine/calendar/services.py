@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import calendar
+from dataclasses import replace
 from datetime import date
 from typing import TYPE_CHECKING
 
@@ -10,22 +12,28 @@ from italian_payroll_engine.calendar.models import WorkCalendar
 from italian_payroll_engine.extra_month.entitlement.models import (
     ExtraMonthEntitlement,
 )
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 from italian_payroll_engine.extra_month.schedule.rules import check_accrual_month
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.calendar.inputs import CalendarOverride
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.extra_month.schedule.models import ExtraMonthSchedule
 
 __all__ = ["effective_calendar", "standard_calendar"]
 
 
-def standard_calendar(ccnl: CCNL, year: int, as_of: date) -> WorkCalendar:
+def standard_calendar(
+    ccnl: CCNL, year: int, as_of: date, employment: EmploymentPeriod | None = None
+) -> WorkCalendar:
     """Return the calendar the CCNL grants for ``year``.
 
     Args:
         ccnl: The contract, whose ``additional_months`` sets the extra months.
         year: Tax year of the calendar.
         as_of: Date at which ``additional_months`` is read.
+        employment: Hire date used to defer an advance for late hires.
 
     Returns:
         :meth:`WorkCalendar.from_additional_months` of the CCNL entitlement,
@@ -39,13 +47,52 @@ def standard_calendar(ccnl: CCNL, year: int, as_of: date) -> WorkCalendar:
     clause = ccnl.parameters.fourteenth_accrual
     if clause is None:
         return WorkCalendar.from_additional_months(year, entitlement)
-    return WorkCalendar.from_additional_months(
-        year, entitlement, fourteenth_payment_month=clause.last_month
+    advance = clause.advance_payment_month
+    month = clause.last_month
+    if advance is not None:
+        cutoff = clause.late_hire_cutoff or (
+            advance,
+            calendar.monthrange(year, advance)[1],
+        )
+        if employment is None or employment.started_on <= date(year, *cutoff):
+            month = advance
+    standard = WorkCalendar.from_additional_months(
+        year, entitlement, fourteenth_payment_month=month
+    )
+    return replace(
+        standard,
+        extra_months=tuple(
+            replace(extra, accrual_window_start_month=clause.first_month)
+            if extra.kind is ExtraMonthKind.FOURTEENTH
+            else extra
+            for extra in standard.extra_months
+        ),
+    )
+
+
+def advance_schedules(
+    ccnl: CCNL, year: int, as_of: date, employment: EmploymentPeriod | None
+) -> tuple[ExtraMonthSchedule, ...]:
+    """Find advances whose window differs from the withholding projection default.
+
+    Returns:
+        Only the schedules of extra months actually payable in advance.
+    """
+    clause = ccnl.parameters.fourteenth_accrual
+    if clause is None or clause.advance_payment_month is None:
+        return ()
+    return tuple(
+        s
+        for s in standard_calendar(ccnl, year, as_of, employment).extra_months
+        if s.advances
     )
 
 
 def effective_calendar(
-    ccnl: CCNL, year: int, override: CalendarOverride | None
+    ccnl: CCNL,
+    year: int,
+    override: CalendarOverride | None,
+    employment: EmploymentPeriod | None = None,
 ) -> WorkCalendar:
     """Return the calendar a payroll year runs on.
 
@@ -53,6 +100,7 @@ def effective_calendar(
         ccnl: The contract of the year.
         year: Tax year.
         override: Validated replacement of the standard calendar, or ``None``.
+        employment: Hire date used to defer an advance for late hires.
 
     Returns:
         The standard calendar read on 1 January, or on the first day of
@@ -68,7 +116,7 @@ def effective_calendar(
     """
     first = ccnl.parameters.additional_months.periods[0].valid_from
     as_of = first if first.year == year else date(year, 1, 1)
-    standard = standard_calendar(ccnl, year, as_of)
+    standard = standard_calendar(ccnl, year, as_of, employment)
     if override is None:
         return standard
     resolved = override.resolve(standard)

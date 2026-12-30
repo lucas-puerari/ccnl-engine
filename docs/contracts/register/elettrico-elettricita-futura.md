@@ -10,7 +10,7 @@
 | **Lavoratori** | 60.735 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 11 su 246 |
+| **Clausole con risposta** | 12 su 246 |
 
 [← Scheda del contratto](../elettrico-elettricita-futura.md)
 

@@ -1076,6 +1076,47 @@
           }
         }
       }
+    },
+    "fourteenth_accrual": {
+      "first_month": 1,
+      "pay_month": 6,
+      "advance_payment_month": 6,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-tpl-integrato.pdf",
+            "title": "Art. 19",
+            "kind": "associazione",
+            "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+            "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+          },
+          "page": "10",
+          "section": "Art. 19",
+          "quote": "tra la data di assunzione ed il 31 dicembre dell’anno di competenza"
+        },
+        "transformation": "June normal pay measures the calendar-year instalments, paid in July. The 30 June boundary is included; later hires are paid at year end. Unearned instalments are recovered at termination."
+      }
+    },
+    "fourteenth_payment_day": {
+      "month": 7,
+      "day": 1,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-tpl-integrato.pdf",
+            "title": "Art. 19",
+            "kind": "associazione",
+            "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+            "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+          },
+          "page": "10",
+          "section": "Art. 19",
+          "quote": "tra il 1° e il 20 luglio di ciascun anno"
+        },
+        "transformation": "Use 1 July, the first day in the contractual payment interval."
+      }
     }
   },
   "levels": [
@@ -11597,7 +11638,7 @@
     "effective_from": "2024-12-11",
     "effective_until": null,
     "source": "https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf",
-    "source_hash": "31b38be8cf66d14c9c645de7edf6e35a9a03f2a0571636c461e2a551ced78e00",
+    "source_hash": "e73251065266ddf5757176790c36382e5814d101bee359a84c78a6f6979c7102",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

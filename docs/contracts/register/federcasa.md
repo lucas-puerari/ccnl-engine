@@ -10,7 +10,7 @@
 | **Lavoratori** | 661 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 2 su 63 |
+| **Clausole con risposta** | 3 su 63 |
 
 [← Scheda del contratto](../federcasa.md)
 

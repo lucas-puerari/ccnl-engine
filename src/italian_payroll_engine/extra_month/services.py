@@ -107,11 +107,9 @@ def _standalone_accrual(
             recorded.
     """
     _reject_folded(request, ccnl, kind)
-    standard = standard_calendar(ccnl, run.year, competence)
-    max_fraction = next(
-        (s.max_fraction for s in standard.extra_months if s.kind is kind), None
-    )
-    if max_fraction is None:
+    standard = standard_calendar(ccnl, run.year, competence, request.employment_period)
+    extra = next((s for s in standard.extra_months if s.kind is kind), None)
+    if extra is None:
         msg = (
             f"the CCNL {ccnl.meta.ccnl_id} grants no {kind.value} in {run.year}: "
             "an extra month of an individual or company agreement is paid by a "
@@ -120,7 +118,20 @@ def _standalone_accrual(
         )
         raise InvalidInputError(msg, field="run", feature="extra_month")
     check_accrual_month(ccnl, kind, run.year, run.month, field="run")
-    schedule = run_schedule(kind, run.month, max_fraction)
+    clause = ccnl.parameters.fourteenth_accrual
+    if (
+        kind is ExtraMonthKind.FOURTEENTH
+        and clause is not None
+        and clause.advance_payment_month is not None
+    ):
+        if run.month != extra.payment_month:
+            msg = (
+                f"the employment's fourteenth is payable in month {extra.payment_month}"
+            )
+            raise InvalidInputError(msg, field="run", feature="extra_month")
+        schedule = extra
+    else:
+        schedule = run_schedule(kind, run.month, extra.max_fraction)
     windows = request.opening_state.accrual.extra_month_windows
     stated, unstated = window_days(windows)
     own = frozenset(
@@ -140,8 +151,8 @@ def _standalone_accrual(
     matured = window_matured(counted, windows)
     scale = window_scale(windows, kind, run.year, ratio, matured)
     balanced = replace(with_window_balance(counted, windows), scale=scale)
-    clause = ccnl.parameters.thirteenth_reduced_pay
-    if kind is not ExtraMonthKind.THIRTEENTH or clause is None or not clause.enabled:
+    reduced = ccnl.parameters.thirteenth_reduced_pay
+    if kind is not ExtraMonthKind.THIRTEENTH or reduced is None or not reduced.enabled:
         return balanced
     return with_reduced_pay(
         balanced,

@@ -57,6 +57,7 @@ from italian_payroll_engine.absence.insured.qualified.rules import injury_month
 from italian_payroll_engine.absence.insured.ratei.handlers import with_injury_ratei
 from italian_payroll_engine.absence.insured.reference.rules import on_february_wage
 from italian_payroll_engine.absence.insured.rules import InsuredPay, maternity_pay
+from italian_payroll_engine.absence.insured.shared.rules import shared_injury_rules
 from italian_payroll_engine.absence.insured.term.policies import term_issues
 from italian_payroll_engine.absence.insured.term.rules import with_percentages
 from italian_payroll_engine.absence.part_time.week.rules import READING
@@ -263,6 +264,9 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
     rules = None if clause is None else worker_rules(clause, terms, on, used)
     asked_days = term_issues(rules, terms, event, span[1])
     rules, asked_wage = on_february_wage(rules, terms, event, span[1].year)
+    rules = shared_injury_rules(
+        rules, ctx.sickness, on, span, terms.injury_rates.carenza_days
+    )
     holidays, asked = injury_holidays(
         rules,
         span,

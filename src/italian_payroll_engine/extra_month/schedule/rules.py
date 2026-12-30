@@ -52,11 +52,37 @@ def extra_payment_date(
         "thirteenth": ccnl.parameters.thirteenth_payment_day,
         "fourteenth": ccnl.parameters.fourteenth_payment_day,
     }.get(kind)
+    accrual = ccnl.parameters.fourteenth_accrual
+    if (
+        kind == "fourteenth"
+        and accrual is not None
+        and (
+            accrual.advance_payment_month is not None
+            and payment_month != accrual.advance_payment_month
+        )
+    ):
+        clause = None
     if clause is None or clause.day is None:
         month = payment_month if clause is None else clause.month
         last = calendar.monthrange(year, month)[1]
         return date(year, month, min(day, last))
     return date(year, clause.month, clause.day)
+
+
+def settlement_payment_date(ccnl: CCNL, kind: str, month: int, paid_on: date) -> date:
+    """Use a contractual service cutoff when deciding whether final pay settles.
+
+    Returns:
+        The payment date, or the end of the advance month when service until
+        then is required and the ordinary pay was scheduled earlier.
+    """
+    clause = ccnl.parameters.fourteenth_accrual
+    if kind != "fourteenth" or clause is None or not clause.advance_requires_month_end:
+        return paid_on
+    if month != clause.advance_payment_month:
+        return paid_on
+    year = paid_on.year
+    return max(paid_on, date(year, month, calendar.monthrange(year, month)[1]))
 
 
 def check_accrual_month(
@@ -82,7 +108,7 @@ def check_accrual_month(
     if (
         clause is None
         or kind is not ExtraMonthKind.FOURTEENTH
-        or month == clause.last_month
+        or month in {clause.last_month, clause.advance_payment_month}
     ):
         return
     msg = (

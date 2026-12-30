@@ -262,6 +262,31 @@
           "review_id": "2026-11-28-ai-funivie"
         }
       }
+    },
+    "fourteenth_accrual": {
+      "first_month": 1,
+      "advance_payment_month": 6,
+      "advance_requires_month_end": true,
+      "late_hire_cutoff": [
+        5,
+        31
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "funivie-anef-testo-unico-coordinato",
+            "title": "CCNL Impianti a fune, testo unico coordinato (Fit-Cisl, 2025)",
+            "kind": "associazione",
+            "url": "https://www.fitcisl.org/wp-content/uploads/2025/10/CCNL-Impianti-a-Fune-testo-unico-coordinato.pdf",
+            "sha256": "24f5d87b3468ae8a25bb494f42cf3431764d1740e4cf4b5b3525c573cee62482"
+          },
+          "page": "28",
+          "section": "Art. 21",
+          "quote": "Detta erogazione è riferita ad anno solare"
+        },
+        "transformation": "June advances January to December. The 31 May boundary is included in the June treatment; later hires are paid at year end. Unearned instalments are recovered at termination."
+      }
     }
   },
   "apprenticeship": [
@@ -2070,7 +2095,7 @@
     "effective_from": "2025-05-01",
     "effective_until": null,
     "source": "https://www.funiviearabba.it/wp-content/uploads/2025/12/Sintesi-CCNL-ANEF.pdf",
-    "source_hash": "02ffaee83aae325b25fd11fe8af143c973a756c8e57ad654c938c4028994562d",
+    "source_hash": "53f6833e279946900f95483cdaf84c26223fd5389e859e1c6c71a2f1432721d9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -9,6 +9,7 @@ leaves the state when an extra-month run or a termination pays it.
 from __future__ import annotations
 
 import calendar
+from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -22,6 +23,7 @@ from italian_payroll_engine.extra_month.leave_share import (
     maternity_share,
     with_leave_share,
 )
+from italian_payroll_engine.extra_month.liquidation.weight.rules import run_ratio
 from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.parental.services import own_days as _own
 from italian_payroll_engine.extra_month.qualification.services import (
@@ -30,7 +32,6 @@ from italian_payroll_engine.extra_month.qualification.services import (
     unknown_accrual_days,
 )
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
-from italian_payroll_engine.extra_month.services import run_schedule
 from italian_payroll_engine.extra_month.weight.rules import window_weight
 from italian_payroll_engine.run.models import RunKind
 
@@ -62,11 +63,7 @@ def run_windows(ctx: RunContext) -> tuple[ExtraMonthWindow, ...] | None:
     if run is None:
         return None
     if run.run_kind in _EXTRA:
-        return tuple(
-            w
-            for w in windows
-            if (w.kind.value, w.payment_year) != (run.run_kind.value, run.year)
-        )
+        return _after_payment(ctx, windows)
     if run.run_kind not in _PAYING:
         return None
     month_end = date(run.year, run.month, calendar.monthrange(run.year, run.month)[1])
@@ -78,14 +75,70 @@ def run_windows(ctx: RunContext) -> tuple[ExtraMonthWindow, ...] | None:
     previous = {(w.kind, w.payment_year): w for w in windows}
     extras = calendar_extras(ctx, run.year)
     current = (month_window(ctx, extra, month_end, previous) for extra in extras)
-    updated = {
-        (w.kind, w.payment_year): w
-        for w in current
-        if (w.kind.value, w.payment_year) not in paid
-    }
-    kept = {k: w for k, w in previous.items() if (k[0].value, k[1]) not in paid}
-    merged = {**kept, **updated}
-    return tuple(merged[k] for k in sorted(merged, key=lambda k: (k[1], k[0].value)))
+    for window in current:
+        previous[window.kind, window.payment_year] = window
+    return tuple(
+        w
+        for w in sorted(previous.values(), key=lambda w: (w.payment_year, w.kind.value))
+        if _keep_window(w, month_end, paid)
+    )
+
+
+def _keep_window(
+    window: ExtraMonthWindow, month_end: date, paid: set[tuple[str, int]]
+) -> bool:
+    """Check whether an accrual window still needs to be carried forward.
+
+    Returns:
+        Whether payment and any later reconciliation are still pending.
+    """
+    if window.advance is not None:
+        return month_end < date(window.payment_year, 12, 31)
+    return (window.kind.value, window.payment_year) not in paid
+
+
+def _after_payment(
+    ctx: RunContext, windows: tuple[ExtraMonthWindow, ...]
+) -> tuple[ExtraMonthWindow, ...]:
+    """Close a paid window or record its advance without maturing future ratei.
+
+    Returns:
+        The surviving windows, with the amount paid against an advance window.
+    """
+    year, kind = ctx.payment.run_id.year, ctx.payment.run_id.kind.value
+    remaining = tuple(
+        w for w in windows if (w.kind.value, w.payment_year) != (kind, year)
+    )
+    clause = ctx.contract.ccnl.parameters.fourteenth_accrual
+    if (
+        kind != ExtraMonthKind.FOURTEENTH.value
+        or clause is None
+        or clause.advance_payment_month is None
+    ):
+        return remaining
+    extra = next((s for s in calendar_extras(ctx, year) if s.kind.value == kind), None)
+    accrual = ctx.accrual
+    if extra is None or not extra.advances or accrual is None:
+        return remaining
+    before = next((w for w in windows if w not in remaining), None)
+    if before is None:
+        before = ExtraMonthWindow(
+            extra.kind,
+            year,
+            accrual.window.nominal_start,
+            Decimal(0),
+            weighted=Decimal(0),
+        )
+    weighted = accrual.accrued * accrual.scale * run_ratio(ctx.request)
+    return tuple(
+        sorted(
+            (
+                *remaining,
+                replace(before, advance=(weighted, ctx.monthly_gross, ctx.tfr_pay)),
+            ),
+            key=lambda w: (w.payment_year, w.kind.value),
+        )
+    )
 
 
 def calendar_extras(ctx: RunContext, year: int) -> tuple[ExtraMonthSchedule, ...]:
@@ -99,7 +152,10 @@ def calendar_extras(ctx: RunContext, year: int) -> tuple[ExtraMonthSchedule, ...
     if plan is not None and plan.extra_months:
         return plan.extra_months
     return standard_calendar(
-        ctx.contract.ccnl, year, ctx.contract.tctx.competence
+        ctx.contract.ccnl,
+        year,
+        ctx.contract.tctx.competence,
+        ctx.request.employment_period,
     ).extra_months
 
 
@@ -120,12 +176,9 @@ def month_window(
         the plan states on its other runs.
     """
     request, ccnl, events = ctx.request, ctx.contract.ccnl, ctx.request.events
-    payment_year = (
-        month_end.year if month_end.month <= extra.payment_month else month_end.year + 1
-    )
-    schedule = run_schedule(extra.kind, extra.payment_month, extra.max_fraction)
+    payment_year = extra.payment_year_for(month_end)
     period = request.employment_period
-    window = schedule.accrual_window(
+    window = extra.accrual_window(
         payment_year, None if period is None else period.started_on
     )
     before = previous.get((extra.kind, payment_year))
@@ -151,7 +204,7 @@ def month_window(
     matured = Decimal(0)
     if first <= month_end:
         matured = ExtraMonthAccrual.of(
-            schedule,
+            extra,
             payment_year,
             EmploymentPeriod(first, month_end),
             non_accruing_days=non_accruing | own,
@@ -161,8 +214,8 @@ def month_window(
         ).accrued
     if imported is not None:
         matured += imported.matured
-    leave = _leave_factor(ctx, (schedule, payment_year), month_end, non_accruing)
-    opening = _first_ratio(ctx, (schedule, payment_year), month_end)
+    leave = _leave_factor(ctx, (extra, payment_year), month_end, non_accruing)
+    opening = _first_ratio(ctx, (extra, payment_year), month_end)
     return ExtraMonthWindow(
         kind=extra.kind,
         payment_year=payment_year,
@@ -176,6 +229,7 @@ def month_window(
         weighted=_weighted(before, matured, ctx, (leave, opening)),
         unweighted=Decimal(0) if before is None else before.unweighted,
         days_known=imported is None,
+        advance=None if before is None else before.advance,
     )
 
 

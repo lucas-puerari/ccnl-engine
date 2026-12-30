@@ -21,6 +21,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.capability.rule.services import contract_rules
 from italian_payroll_engine.compensation.element.rules import service_gated_allowances
+from italian_payroll_engine.compensation.payment_day.rules import service_pay_date
 from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
@@ -209,9 +210,8 @@ def run_seniority(ctx: RunContext) -> RunSeniority:
     ccnl, level = ctx.contract.ccnl, ctx.contract.level
     rules = ccnl.parameters.seniority_increments
     request = ctx.request
-    months = seniority_months_at(
-        request.seniority, ctx.contract.tctx.pay, rules.mid_month_days
-    )
+    day = service_pay_date(ctx.contract.tctx.pay, ccnl, request.employment_period)
+    months = seniority_months_at(request.seniority, day, rules.mid_month_days)
     credited = credited_increment_months(months, rules, request)
     increments = not term_excluded(rules, request.contract_type) and increments_apply(
         rules,

@@ -28,7 +28,10 @@ from italian_payroll_engine.extra_month.leave_share import maternity_share
 from italian_payroll_engine.extra_month.qualification.services import (
     worker_accrual_rule,
 )
-from italian_payroll_engine.extra_month.schedule.rules import extra_payment_date
+from italian_payroll_engine.extra_month.schedule.rules import (
+    extra_payment_date,
+    settlement_payment_date,
+)
 from italian_payroll_engine.run.models import PayrollRun, RunKind
 from italian_payroll_engine.withholding.schedule.models import (
     WithholdingSchedule,
@@ -125,7 +128,9 @@ def prepare_year(plan: CompetenceYearPlan, repo: KnowledgeRepository) -> Prepare
         The prepared year.
     """
     ccnl = year_ccnl(resolve_ccnl(repo, plan.employment.ccnl_id), plan)
-    calendar = effective_calendar(ccnl, plan.year, plan.calendar_override)
+    calendar = effective_calendar(
+        ccnl, plan.year, plan.calendar_override, plan.employment.employment_period
+    )
     year_plan = plan_year(
         plan,
         calendar,
@@ -138,13 +143,18 @@ def prepare_year(plan: CompetenceYearPlan, repo: KnowledgeRepository) -> Prepare
         maternity_share(ccnl),
         ccnl.parameters.parental_leave_accrual,
         extra_payment_dates={
-            extra.kind.value: _payment_of(
-                plan,
-                PayrollRun.fourteenth(plan.year, extra.payment_month)
-                if extra.kind.value == RunKind.FOURTEENTH.value
-                else PayrollRun.thirteenth(plan.year, extra.payment_month),
+            extra.kind.value: settlement_payment_date(
                 ccnl,
-            ).payment_date
+                extra.kind.value,
+                extra.payment_month,
+                _payment_of(
+                    plan,
+                    PayrollRun.fourteenth(plan.year, extra.payment_month)
+                    if extra.kind.value == RunKind.FOURTEENTH.value
+                    else PayrollRun.thirteenth(plan.year, extra.payment_month),
+                    ccnl,
+                ).payment_date,
+            )
             for extra in calendar.extra_months
         },
         ccnl=ccnl,
