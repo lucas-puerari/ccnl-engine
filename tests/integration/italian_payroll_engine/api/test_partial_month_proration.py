@@ -1,11 +1,11 @@
-"""A partly employed month pays the CCNL daily quotas of its employed days.
+"""A covered work schedule earns the full monthly pay.
 
 Metalmeccanico Federmeccanica C3 earns 2,158.26 a month until May 2026 and
 2,211.43 from June; its daily quota is one twenty-sixth of the monthly pay
 (``work_rules.absence_rules``: ``by_26``), counted on the Mondays to
-Saturdays the employment covers.  Every expected amount is the monthly pay
-times the payable days counted by hand on the 2026 calendar, divided by
-26 and rounded to the cent: never the engine output.
+Saturdays the employment covers. When proration applies, compute the
+monthly pay times those days, divide by 26 and round to the cent. Otherwise
+use the monthly amount, not the daily quotas.
 
 Calendar: 1 January 2026 is a Thursday, 1 February and 1 March Sundays,
 1 April a Wednesday.
@@ -32,7 +32,13 @@ from italian_payroll_engine import (
     PeriodResult,
 )
 from italian_payroll_engine.events import AbsenceEvent, HolidayWorkEvent, SickLeaveEvent
-from italian_payroll_engine.inputs import EmploymentPeriod, Permanent, WeeklyHours
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    Permanent,
+    Weekday,
+    WeeklyHours,
+    WorkPattern,
+)
 from tests.integration.italian_payroll_engine.period.degraded import (
     DEGRADED,
     DegradedRepository,
@@ -101,7 +107,8 @@ def _base_salary(result: PeriodResult) -> tuple[str, Decimal | None]:
         d
         for d in result.decisions
         if d.capability == "base_salary"
-        and d.reason_code != "extra_month_ratei_counted"
+        and d.reason_code
+        not in {"extra_month_ratei_counted", "individual_element_paid"}
     ]
     return decision.reason_code, decision.amount
 
@@ -151,23 +158,49 @@ def _base_salary(result: PeriodResult) -> tuple[str, Decimal | None]:
             Decimal("996.12"),
             id="february-termination",
         ),
-        # Monday 2 February to 28 February: 24 payable days, not 26.
+        # Sunday 1 February is not scheduled: the fixed monthly pay is due.
         pytest.param(
-            2,
-            EmploymentPeriod(date(2026, 2, 2)),
-            Decimal("1992.24"),
-            id="february-hire",
+            2, EmploymentPeriod(date(2026, 2, 2)), _MONTHLY, id="february-hire"
         ),
     ],
 )
 def test_hire_and_termination_months_pay_daily_quotas(
     month: int, period: EmploymentPeriod, expected: Decimal
 ) -> None:
-    """The month pays ``2,158.26 x payable days / 26``, at most the month."""
+    """Pay 2,158.26 if no workday is missed, else payable days over 26."""
     result = _run(month, _employment(period))
 
     assert _month_pay(result) == expected
     assert _base_salary(result)[1] == expected
+
+
+@pytest.mark.parametrize("week_days", [5, 6])
+def test_february_end_depends_on_the_worker_saturday(week_days: int) -> None:
+    """Through Fri 27 Feb: 2,158.26 in five days; 23/26 = 1,909.23 in six."""
+    period = EmploymentPeriod(date(2025, 1, 1), date(2026, 2, 27))
+    result = _run(2, replace(_employment(period), full_time_week_days=week_days))
+    assert _base_salary(result) == (
+        ("pay_chain_applied", _MONTHLY)
+        if week_days == 5
+        else ("pay_chain_prorated", Decimal("1909.23"))
+    )
+
+
+def test_vertical_part_time_covers_all_its_days() -> None:
+    """First Wed 4 Feb, working Wed and Thu only: 16/40 of 2,158.26 = 863.30."""
+    pattern = WorkPattern(weekday_hours=tuple(map(Decimal, (0, 0, 8, 8, 0, 0, 0))))
+    worker = _employment(EmploymentPeriod(date(2026, 2, 4)), weekly_hours=16)
+    result = _run(2, replace(worker, work_pattern=pattern))
+    assert _base_salary(result) == ("pay_chain_applied", Decimal("863.30"))
+    (decision,) = [d for d in result.decisions if d.capability == "base_salary"]
+    assert decision.inputs["scheduled_working_days_covered"] == "true"
+
+
+def test_tuesday_hire_after_monday_rest_pays_the_month() -> None:
+    """Sun and Mon are free with Monday rest in five days: pay 2,158.26."""
+    worker = _employment(EmploymentPeriod(date(2026, 2, 3)))
+    result = _run(2, replace(worker, weekly_rest_day=Weekday.MONDAY))
+    assert _base_salary(result) == ("pay_chain_applied", _MONTHLY)
 
 
 def test_prorated_month_names_its_rule() -> None:

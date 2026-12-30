@@ -155,6 +155,13 @@ def test_a_month_in_part_asks_the_section() -> None:
     assert len(_asked(_run(promoted=True))) == 1
 
 
+def test_a_covered_month_asks_the_section_only_for_an_event_by_the_day() -> None:
+    """The hire misses only a Saturday and Sunday; a daily absence still divides."""
+    hire = EmploymentPeriod(date(2026, 8, 3))
+    assert not _asked(_run(employment_period=hire, seniority=None))
+    assert len(_asked(_run(_off(5, 5, 1), employment_period=hire, seniority=None))) == 1
+
+
 def test_a_month_without_pay_beside_a_day_paid_asks() -> None:
     """The polling day of a month without work is still paid by the day."""
     result = _run(_off(1, 31, 26), PollingDutyEvent((date(2026, 8, 9),), False))
