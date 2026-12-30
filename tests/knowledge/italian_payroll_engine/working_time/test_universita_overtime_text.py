@@ -1,5 +1,7 @@
 """University overtime and locally awarded position pay, signed CCNL pages."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -7,7 +9,10 @@ import pytest
 
 from italian_payroll_engine.events import BonusEvent, OvertimeEvent, OvertimeKind
 from italian_payroll_engine.inputs import IndividualElement, WorkerCategory
-from tests.knowledge.italian_payroll_engine.employment.builders import march_run
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    gross_before_public_tfr,
+    march_run,
+)
 
 pytestmark = pytest.mark.census("universita-aran")
 _ID = "universita-aran"
@@ -57,7 +62,10 @@ def test_position_award_paid_on_thirteen_monthly_instalments() -> None:
         BonusEvent(date(2026, 3, 10), Decimal("1300.00")),
         elements=(IndividualElement("position_assignment", Decimal("200.00")),),
     )
-    assert assigned.period_gross - plain.period_gross == Decimal("1500.00")
+    # Compare the 200 + 1,300 award before the statutory gross reduction.
+    assert gross_before_public_tfr(assigned) - gross_before_public_tfr(
+        plain
+    ) == Decimal("1500.00")
 
 
 @pytest.mark.parametrize(
