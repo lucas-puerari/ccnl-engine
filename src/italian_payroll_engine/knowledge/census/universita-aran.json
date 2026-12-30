@@ -256,6 +256,21 @@
       "remediation": "2008 art. 68, p. 50 is superseded; 2026 table B2, p. 22 pays the current CEL base of EUR 1,582.13 monthly."
     },
     {
+      "id": "base_salary_cel_sequence_2022",
+      "institute": "base_salary",
+      "variant": "cel_sequence_2022",
+      "source": {
+        "document_id": "sequenza-cel-2025-03-18",
+        "section": "Art. 2 cc. 1, 3"
+      },
+      "discriminant": "cel_sequence_2022",
+      "rule": "è pari ad euro 17.000,00 annui lordi per dodici mensilità per 500 ore effettive annue, cui si aggiunge la tredicesima mensilità;",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "CEL sequence PDF p. 4: the salary data start in 2024 and do not price the historical 2022 rate or arrears. For a 500-hour contract the sequence adds EUR 87.71 gross per instalment for 13 instalments, EUR 1,140.23 per full year before supplement absorption. Apply only until the rate is superseded; do not add it to current tabellare."
+    },
+    {
       "id": "base_salary_foreign_iis_withholding",
       "institute": "base_salary",
       "variant": "foreign_iis_withholding",
@@ -464,6 +479,21 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_university_project_cap_text.py::test_unknown_year_to_date_does_not_pay_an_unchecked_project"
       ],
       "remediation": "2024 art. 81(3)(t), p. 97: designated project bonus capped at 15% of caller-stated exact annual tabular, less caller-stated already paid; excess not paid and noticed; absent facts leave project bonus unpaid with notice."
+    },
+    {
+      "id": "cel_university_supplement_absorption_by_2022_increase",
+      "institute": "fixed_allowance",
+      "variant": "cel_university_supplement_absorption_by_2022_increase",
+      "source": {
+        "document_id": "sequenza-cel-2025-03-18",
+        "section": "Art. 2 cc. 2, 3"
+      },
+      "discriminant": "cel_university_supplement_absorption_by_2022_increase",
+      "rule": "L’incremento di cui al comma 1 assorbe, fino a concorrenza del suo intero ammontare, il trattamento integrativo di Ateneo",
+      "calculation": "cel_university_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "CEL sequence PDF pp. 4-5: no automatic offset against the old Ateneo supplement and no calculation of its retained balance. For EUR 100 of pre-increase supplement in a comparable full-hours instalment, retain EUR 12.29 after EUR 87.71 absorption; for EUR 60, retain zero. Supply the actual retained supplement, not the pre-absorption amount."
     },
     {
       "id": "cel_work_hours_range",
@@ -1916,6 +1946,21 @@
         "tests/knowledge/italian_payroll_engine/termination/test_universita_exit_text.py::test_the_2026_tabular_increase_enters_university_notice"
       ],
       "remediation": "2026 art. 8 p. 7 raises tabular pay; three months of university notice use the current 2026 pay."
+    },
+    {
+      "id": "termination_retiree_pension_increases",
+      "institute": "termination",
+      "variant": "retiree_pension_increases",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Art. 9 c. 2, first sentence"
+      },
+      "discriminant": "retiree_pension_increases",
+      "rule": "nei confronti del personale comunque cessato dal servizio, con diritto a pensione, nel periodo di vigenza del presente contratto.",
+      "calculation": "termination",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "July 2026 renewal PDF pp. 10 and 21: the payroll run does not calculate pension revaluation for a qualifying former employee. For an Operatore the B1 increment rises from EUR 82.74 to EUR 117.34 per instalment in 2027, a EUR 34.60 pensionable pay difference at that rung, not a pension or cash amount owed by payroll. Determine actual pension effects from the individual's pension record and applicable scheme; do not carry the later increment into TFR or notice."
     },
     {
       "id": "termination_tfr_salary_increases",
