@@ -6,6 +6,7 @@ not from the national table. The caller supplies the monthly individual amount.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -18,16 +19,17 @@ from italian_payroll_engine.inputs import (
     Permanent,
     SeniorityFact,
     SenioritySource,
+    WeeklyHours,
 )
 from tests.knowledge.italian_payroll_engine.support import regular_period
 
 pytestmark = pytest.mark.census("bancari-abi")
 
 
-def _pay(*elements: IndividualElement) -> Decimal:
+def _pay(*elements: IndividualElement, level: str = "3A1") -> Decimal:
     employment = Employment(
         ccnl_id="bancari-abi",
-        level_code="3A1",
+        level_code=level,
         contract_type=Permanent(),
         roles=frozenset(),
         seniority=SeniorityFact.since(
@@ -89,3 +91,51 @@ def test_a_company_precrisis_reduction_uses_the_agreed_smaller_share() -> None:
     before = IndividualElement("precrisis_company_share", Decimal(75))
     after = IndividualElement("precrisis_company_share", Decimal(40))
     assert _pay(before) - _pay(after) == Decimal(35)
+
+
+def test_a_quadro_receives_the_agreed_key_role_pay() -> None:
+    """Art. 95(2), PDF p. 229: a company role can raise pay above the table."""
+    element = IndividualElement(code="company_key_role", monthly=Decimal(120))
+    assert _pay(element, level="QD3") - _pay(level="QD3") == Decimal(120)
+
+
+def test_telework_does_not_change_pay_for_the_same_grade_and_hours() -> None:
+    """Art. 39(12), PDF p. 104: half-time 3A1 pay is EUR 1,371.17 at either site."""
+    office = Employment(
+        ccnl_id="bancari-abi",
+        level_code="3A1",
+        contract_type=Permanent(),
+        weekly_hours=WeeklyHours(Decimal("18.5")),
+        full_time_weekly_hours=WeeklyHours(Decimal(37)),
+        seniority=SeniorityFact.since(
+            date(2026, 1, 1), SenioritySource.EMPLOYER_RECORDS
+        ),
+        pension_fund=NoPensionFund(),
+    )
+    remote = replace(office, roles=frozenset({"teleworker"}))
+    assert regular_period(employment=office, month=3).period_gross == Decimal("1371.17")
+    assert regular_period(employment=remote, month=3).period_gross == Decimal("1371.17")
+
+
+@pytest.mark.parametrize(
+    ("level", "monthly"), [("1e2A", "1239.73"), ("3A1", "1371.17")]
+)
+def test_a_part_timer_is_paid_at_the_prevailing_level(level: str, monthly: str) -> None:
+    """Art. 38(11), PDF p. 97: more than half of the monthly hours decides.
+
+    With 41 of 80 hours in 3A1 duties the firm assigns 3A1, with 40 it does not:
+    half of 2,742.34 is 1,371.17, half of 2,479.45 is 1,239.73.
+    """
+    employment = Employment(
+        ccnl_id="bancari-abi",
+        level_code=level,
+        contract_type=Permanent(),
+        weekly_hours=WeeklyHours(Decimal("18.5")),
+        full_time_weekly_hours=WeeklyHours(Decimal(37)),
+        seniority=SeniorityFact.since(
+            date(2026, 1, 1), SenioritySource.EMPLOYER_RECORDS
+        ),
+        pension_fund=NoPensionFund(),
+    )
+    paid = regular_period(employment=employment, month=3).period_gross
+    assert paid == Decimal(monthly)

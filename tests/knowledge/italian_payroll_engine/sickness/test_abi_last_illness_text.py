@@ -54,3 +54,24 @@ def test_a_month_of_requested_post_comporto_leave_has_no_wages() -> None:
     )
     result = _run("3A1", PayrollRun.regular(2026, 3), leave)
     assert result.unpaid_absence_deduction == Decimal("2742.34")
+
+
+def test_the_sick_pay_ends_six_months_after_the_pension_age() -> None:
+    """Art. 66(8), p. 173: no treatment past the sixth month from the pension date.
+
+    The requirements for the old-age pension are met on 15 September 2025 during
+    an illness: the treatment ends on 15 March 2026. The firm declares the days
+    after it as leave without pay: 12 working days of 7.4 hours are 88.8 hours,
+    and 2,742.34 / 204.92 x 88.8 = 1,188.37.
+    """
+    after = AbsenceEvent(
+        date(2026, 3, 16),
+        Decimal("88.8"),
+        end_date=date(2026, 3, 31),
+        working_days=12,
+        no_pay_due=True,
+        suspends_accrual=True,
+        reason="leave_after_comporto",
+    )
+    result = _run("3A1", PayrollRun.regular(2026, 3), after)
+    assert result.unpaid_absence_deduction == Decimal("1188.37")
