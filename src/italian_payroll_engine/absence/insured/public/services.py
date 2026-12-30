@@ -15,7 +15,7 @@ from italian_payroll_engine.decision.models import (
 )
 from italian_payroll_engine.event.handlers import EventEffect
 from italian_payroll_engine.pay_item.rounding.policies import money
-from italian_payroll_engine.severance.public.base import tfr_only_pay
+from italian_payroll_engine.severance.public.base.rules import tfr_only_pay
 
 if TYPE_CHECKING:
     from datetime import date

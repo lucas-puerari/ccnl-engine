@@ -15,7 +15,10 @@ from italian_payroll_engine.absence.named.rules import tfr_goes_on
 from italian_payroll_engine.absence.policies import resolve_absence
 from italian_payroll_engine.absence.unit.rules import DAILY_DIVISORS
 from italian_payroll_engine.pay_item.rounding.policies import money
-from italian_payroll_engine.severance.public.base import tfr_only_codes, tfr_only_pay
+from italian_payroll_engine.severance.public.base.rules import (
+    tfr_only_codes,
+    tfr_only_pay,
+)
 from italian_payroll_engine.working_time.hourly.components import in_kind
 
 if TYPE_CHECKING:

@@ -31,8 +31,8 @@ from italian_payroll_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from italian_payroll_engine.severance.public.base import tfr_only_pay
-from italian_payroll_engine.severance.public.regime import (
+from italian_payroll_engine.severance.public.base.rules import tfr_only_pay
+from italian_payroll_engine.severance.public.regime.rules import (
     _check_tfs,
     with_public_regime,
 )

@@ -60,8 +60,8 @@ from italian_payroll_engine.period.context.request.qualified.services import (
 from italian_payroll_engine.period.context.services import RunContext
 from italian_payroll_engine.period.payslip.services import resolve_payment
 from italian_payroll_engine.seniority.freeze.rules import frozen_training
-from italian_payroll_engine.severance.public.base import tfr_only_pay
-from italian_payroll_engine.severance.public.regime import with_public_regime
+from italian_payroll_engine.severance.public.base.rules import tfr_only_pay
+from italian_payroll_engine.severance.public.regime.rules import with_public_regime
 from italian_payroll_engine.variable_pay.reflection.services import (
     absence_pay,
     run_month_pay,
