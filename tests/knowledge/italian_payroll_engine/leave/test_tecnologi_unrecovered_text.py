@@ -6,6 +6,8 @@ EUR 2,878.15 per month (2025-2027 Table B2, PDF p. 22). Two unrecovered
 hours at 2,878.15 / 156 cost EUR 36.90, not a university-area rate.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -24,7 +26,10 @@ pytestmark = pytest.mark.census("universita-tecnologi-aran")
 
 
 def test_two_unrecovered_hours_reduce_tabellare() -> None:
-    """The caller reports two hours that were not recovered by next month."""
+    """Two hours deduct 36.90; (2,878.15 - 36.90) x .80 x .025 is 56.83.
+
+    Period gross before posting the absence deduction is 2,821.32.
+    """
     hired = date(2026, 2, 25)
     result = commercio_run(
         AbsenceEvent(
@@ -40,5 +45,5 @@ def test_two_unrecovered_hours_reduce_tabellare() -> None:
         employment_period=EmploymentPeriod(hired),
         seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
     )
-    assert result.period_gross == Decimal("2878.15")
+    assert result.period_gross == Decimal("2821.32")
     assert result.unpaid_absence_deduction == Decimal("36.90")
