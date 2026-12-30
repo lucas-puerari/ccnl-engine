@@ -1268,7 +1268,7 @@
         "tests/knowledge/italian_payroll_engine/leave/test_multiservizi_bank_text.py::test_the_hours_of_the_year_stay_in_the_bank[anip]",
         "tests/knowledge/italian_payroll_engine/absence/test_multiservizi_leaves_text.py::test_the_overtime_of_the_bank_is_paid_its_premium[anip]"
       ],
-      "remediation": "Recheck art. 31 at the next renewal. June of the next year is a reading: the clause counts its terms from each hour."
+      "remediation": "Recheck art. 31 at the next renewal. June of the next year is a reading: the clause counts its terms from each hour. PDF p. 48 dates bank premiums to the following month's payroll, not ordinary overtime generally. The tests verify the bank and premium amounts, not their payment date."
     },
     {
       "id": "transfer_allowance_family_status",

@@ -1720,10 +1720,10 @@
       },
       "discriminant": "next_month_payment",
       "rule": "",
-      "calculation": "",
+      "calculation": "PayrollRun.adjustment with work-month competence and next-month payment date; no mixed competence in one run",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 114 c. 16, signed PDF p. 271: \"nel mese successivo a quello di effettuazione della pre-\". Price payable overtime against work-month facts and carry only that payable amount to the next payroll. Preserve the earning date for contribution attribution and the actual payment date for withholding; test the year boundary and prevent duplicate accrual or payment."
+      "remediation": "Art. 114 c. 16, signed PDF p. 271: \"nel mese successivo a quello di effettuazione della prestazione\". A separate adjustment run can price payable overtime using the work month's terms and preserve the contribution year and cash tax year. The caller schedules payment, supplies the historical employment facts and submits the event once. Mixed competence in one regular run and UniEmens variable reporting are not implemented. See test_abi_next_month.py for the separate-run calculation and year boundary."
     },
     {
       "id": "overtime_night_55",
