@@ -50,7 +50,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2024-11-11 |
-| **Ultimo controllo** | 2026-12-29 |
+| **Ultimo controllo** | 2026-12-30 |
 | **Ultimo aumento noto** | 2027-01-01 |
 
 ## Storia dei controlli
@@ -278,6 +278,11 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
 | 2026-12-29 | claude-sonnet-5-6 (ai) | corrected |
+| 2026-12-30 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-30 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-30 | deepseek-v4.1-flash (ai) | corrected |
+| 2026-12-30 | gpt-6-sol (ai) | flagged |
+| 2026-12-30 | claude-opus-5-6 (ai) | corrected |
 
 ??? note "Controllo 2026-11-07: claude-opus-5-5"
     **Ambito:** The monthly values of the levels against the primary tables (text layer).
@@ -1422,6 +1427,51 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
     - The points of the first reading that changed the pay were corrected on the same day by gpt-6-sol: the entries that end in a1 to b10 and the ones on the photogravure award, the higher duties and the interruption name them. The other incomplete statements were not settled one by one.
     - Still a declared reading: the amount of the photogravure award in months 19 to 24, which the text leaves out.
 
+??? note "Controllo 2026-12-30: claude-opus-5-6"
+    **Ambito:** Art. 29 p. 43 with Protocollo 5 pp. 183-184 and the cotton rules p. 171: the sickness limit of fixed-term staff was missing in retail and for three cotton roles
+
+    - The limit of one third of the contract, at least 30 days, was applied to the general rules only. It now applies to retail and to the three cotton roles too.
+
+??? note "Controllo 2026-12-30: claude-opus-5-6"
+    **Ambito:** Field of application pp. 3-4 and art. 33 p. 50: the sectors whose 15 August is inside the reduction hours
+
+    - Only the sectors that keep the 15 August quota could be stated: a wool or cotton mill was paid EUR 71.28 more at level 3 in August 2026. The other sectors of the agreement can now be stated.
+
+??? note "Controllo 2026-12-30: deepseek-v4.1-flash"
+    **Ambito:** 32 names read on 29 December 2026 against the cleaned text of the cited pages, before the corrections of the same night
+
+    - 7 confirmed: census.annual_leave_fishing_net_2010_seniority, census.annual_leave_rol_5x8_50_nights, census.production_bonus_photogravure_new_hire, census.shift_work_planned_absence_premium, census.sickness_comporto_severe_15_month, census.sunday_holiday_in_ferie_1_26, census.sunday_holiday_operai_cig.
+    - 11 choice: census.annual_leave_impiegati_unused_extra, census.overtime_time_bank_settlement, census.parental_leave_tfr_only_accrual, census.sunday_holiday_holiday_transfer_15_aug, census.welfare_benefit_annual_2024, census.welfare_benefit_annual_2025, census.working_time_impiegati_interruption_full, levels.fixed_allowances.PHOTO_AWARD_30, levels.fixed_allowances.PHOTO_AWARD_6, parameters.equalisation_element, parameters.welfare_credit.
+    - 7 incomplete: census.maternity_impiegati_cohort_1995_27, census.overtime_time_bank, census.production_bonus_silk_finishing_new_hire, census.production_bonus_silk_new_hire, census.worker_category_higher_duties, census.worker_category_replacement_half_difference, levels.fixed_allowances.PHOTO_AWARD_24.
+    - 7 contradicted: census.sickness_cotton_finishing_printers, census.sickness_cotton_machine_printers, census.sickness_cotton_spinning_assistants, census.sickness_silk_finishing_superspecialists, levels.fixed_allowances.PHOTO_AWARD_PREVIOUS, levels[*].fixed_allowances[CASH], parameters.health_funds.
+    - The start dates of the care insurance and the cash allowance, the condition of the award of prior recipients and the missing conditions of the rows were then corrected. The cents of the cotton and silk sick pay come from rounding each day and are declared. The model did not read the corrections.
+
+??? note "Controllo 2026-12-30: gpt-6-sol"
+    **Ambito:** The values written by the Claude models, read against the cleaned text of the cited pages; the allowances from the full table of every level
+
+    - levels.base_salary: confirmed.
+    - levels.fixed_allowances: incomplete.
+    - work_rules.sickness_rules: contradicted.
+    - work_rules.sickness_rules.comporto_windows: confirmed.
+    - work_rules.sickness_rules.counted_indemnity: choice.
+    - work_rules.sickness_rules_by_category.impiegato: contradicted.
+    - work_rules.sickness_rules_by_category.quadro: contradicted.
+    - work_rules.absence_rules: choice.
+    - work_rules.absence_rules.daily_hours: incomplete.
+    - The amounts of the allowances match the printed ones; what is missing are the conditions of workers employed in 2000 and 2004, which are separate rows.
+    - Contradicted on the number of days: 122 and 181 days stand for the four and six months of the text and 1/26 for the day of sickness. These stay declared readings, as the text sets neither.
+    - Fixed-term limit in shops and for the cotton roles: no exception found in the pages; that the lower of two limits applies is not written and is now declared as a reading.
+    - 15 August in the other sectors: a choice, because a continuous-cycle firm may keep a company arrangement, which the employer states.
+
+??? note "Controllo 2026-12-30: claude-opus-5-6"
+    **Ambito:** The values written by gpt-6-sol, read against the 2022 text and the renewal of 11 November 2024, and the 232 census rows: 89 of them, changed after the second reading of 29 December, are listed one by one. work_rules.sickness_rules was written in part by a Claude model: gpt-6-sol read it the same day
+
+    - Contradicted and corrected: the fixed-term sick limit missing in shops and for three cotton roles, the sectors that could not be stated for 15 August, and the row on 15 August that said two opposite things.
+    - The 169 amounts of the silk, silk finishing and photogravure awards were recomputed from the printed annual amounts: no difference.
+    - The 66 phrases the census rows quote were searched by program in the cited pages: all found.
+    - The page image of the renewal, p. 27, shows the 80%, the warning and point 3 of the interruption struck out: 100% on the first day for everyone.
+    - Two notes said that the salespeople and two notice cases were not modelled: they are, and the notes now say so.
+
 ## Minimi con descrizione
 
 Ultimo minimo noto di ogni livello, lordo e mensile.
@@ -1468,7 +1518,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     Level 8 function allowance: the total ERN published on lexplain.it (2,316.33) includes the function allowance (EUR 51.65). base_salary = ERN - 51.65 = 2,264.68 (pre-Dec 2024) and 2,457.72 (Jan 2026). Source kitech.it reports minimum and total separately for Level 8. Verification: combined increase (Dec2024+Jan2026) at Level 8 = EUR 193.04, expected proportional = 126.74% × 152.24 = EUR 193.12 (delta < 0.1 EUR). Interpretation confirmed.
     
-    VV.PP. (Travelling and Area Salespeople): not modelled. Special category with their own rates (1st cat.: 1,932.91/1,932.91 pre-Dec 2024; 2nd cat.: 1,823.07); excluded due to complexity.
+    VV.PP. (travelling and area salespeople): levels VP1 and VP2, with the ERN of the renewal of 11 November 2024, PDF p. 37, their seniority increments (2022 text, PDF p. 204) and their notice (pp. 207-208). FISHING NETS: the 2022 text gave them an ERN table of their own until 31 March 2024 (PDF p. 177); the renewal prints one table for everyone, which is applied to them too (declared reading).
     
     Seniority increments (Art. 46 CCNL): amounts confirmed via ilccnl.it (updated 2024-11-12, day after renewal signing), which lists per-level hourly increment in the salary table: L1=6.71, L2=7.23, L2S=7.23, L3=7.75 EUR — matching lexplain.it values exactly. L4-L8 values (8.26, 9.81, 10.33, 11.88, 12.91 EUR) from lexplain.it Art. 46 table (published 2024-08-26), consistent with the confirmed lower-level pattern. November 2024 renewal announcements do not mention changes to scatti amounts; Art. 46 specifies a fixed amount "non rinnovato in aumento" per renewal. Verified 2026-09-09.
     
@@ -1482,7 +1532,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     COMPORTO OF SEVERAL ILLNESSES (Malattia - conservazione del posto, PDF p. 18, https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf, sha256 58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3): 'il periodo di conservazione del posto si considera nell'ambito di un periodo mobile da determinare con riferimento ai 909 giorni di calendario immediatamente precedenti. Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario.' Modelled as sickness_rules.comporto_windows: 394 days within 909 days before the day. The pay bands count by illness ('per i primi quattro mesi di ogni malattia'); those of the quadri are not stated.
     
-    TERMINATION NOTICE, special cases not read: the month of the assistants of cotton spinning (coadiutori di assistenti di filatura, Capitolo VIII, p. 171 of the text of 2022), the terms of the travelling salespeople (Allegato, art. 16, p. 207), and the ferie and the marriage leave a notice may not overlap (renewal of 2024, p. 35).
+    TERMINATION NOTICE: the month of the assistants of cotton spinning (2022 text, PDF p. 171) and the terms of the travelling salespeople (pp. 207-208) are priced by role and level. The ferie and the marriage leave a notice may not overlap (renewal of 2024, PDF p. 35) are dates the employer sets: the engine does not move them.
     
     Signed 2022 art. 73, PDF p. 85: "oppure, nei casi di maggiore gravità o di recidiva, la sospensione dal lavoro per un massimo di tre giorni." The existing absence deduction deducts a caller-stated three-day suspension, EUR 252.71 at level 3 in March 2026, using art. 45 monthly working hours. No engine cap rejects four or more caller-stated days; this remains OPEN. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1. Transformation: withhold 24 of the 176 working hours of March, only when the caller identifies the sanction.
     
@@ -1500,7 +1550,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     Renewal p. 38: the OCR entitlement snapshot reads only "in forza alla data di mes:". NOT READ: exact date. Reporting in December for workers then in service is an operational reading, not a transcription. The caller must attest absence of unpaid leave.
     
-    Art. 33 p. 50: if subsector is unstated, the August 15 quota is retained (EUR 71.28 at level 3 in August 2026); state the employer subsector to suppress it when the paid ROL hours absorb it. A continuous-cycle company arrangement or an employer-chosen substitute holiday requires an employer fact.
+    Art. 33 p. 50: if subsector is unstated, the August 15 quota is retained (EUR 71.28 at level 3 in August 2026); a firm of another sector of the agreement (cotone_e_lino, fotoincisione, lana, reti_da_pesca, seta, tessili_vari, tintoria_e_finitura) states it in EmployerProfile.subsector, and the quota is then inside the paid ROL hours. A continuous-cycle company arrangement or an employer-chosen substitute holiday requires an employer fact.
     
 
 ## Dati

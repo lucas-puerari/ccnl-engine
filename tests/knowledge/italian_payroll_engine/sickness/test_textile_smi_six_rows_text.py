@@ -135,6 +135,27 @@ def test_sickness_fixed_term_comporto() -> None:
     assert counted.day(21, start + timedelta(days=20)).beyond_comporto
 
 
+def test_the_fixed_term_limit_holds_in_retail_and_for_every_role() -> None:
+    """Art. 29 p. 43 has no exception: 6 months x 30 / 3 = 60 days everywhere.
+
+    Protocollo 5 p. 183 derogates from art. 62 B only, the cotton rules of
+    p. 171 change the first three days only.
+    """
+    assert _WORK is not None
+    retail = _WORK.subsector_rules["retail_distribution"]
+    assert retail.sickness_rules is not None
+    every = (
+        retail.sickness_rules,
+        *retail.sickness_rules_by_category.values(),
+        *_WORK.sickness_rules_by_category.values(),
+        *_WORK.sickness_rules_by_role.values(),
+    )
+    worker = SicknessWorker(fixed_term=True, contract_months=6)
+    for rules in every:
+        assert not _treatment(rules, worker, 60)
+        assert _treatment(rules, worker, 61)
+
+
 def test_sickness_retail_comporto_6_months() -> None:
     """Protocollo 5 p. 184: six months = 183 calendar days (365/12 x 6).
 
