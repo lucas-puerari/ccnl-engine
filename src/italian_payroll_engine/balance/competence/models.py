@@ -286,6 +286,20 @@ class EmploymentAccrualState:
         """
         return tuple(r for r in self.competence_runs if r.year == year)
 
+    def employment_closed(self, ended: date) -> bool:
+        """Whether a run already closed the employment that ended on ``ended``.
+
+        Returns:
+            Whether a termination run, or the regular run of the last month,
+            is among the runs closed.
+        """
+        month = (ended.year, ended.month)
+        return any(
+            run.kind is RunKind.TERMINATION
+            or (run.kind is RunKind.REGULAR and (run.year, run.month) == month)
+            for run in self.competence_runs
+        )
+
     def regular_months(self, year: int) -> int:
         """Return how many regular months of ``year`` are closed.
 

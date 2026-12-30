@@ -54,7 +54,7 @@ def settle_net_pay_debt(
     period = ctx.request.employment_period
     ended = None if period is None else period.ended_on
     final = ctx.installment_run.final or (
-        ended is not None and ended < ctx.request.payment_date
+        ended is not None and ctx.opening.accrual.employment_closed(ended)
     )
     posted: tuple[LedgerEntry, ...] = ()
     decisions: tuple[CalculationDecision, ...] = ()

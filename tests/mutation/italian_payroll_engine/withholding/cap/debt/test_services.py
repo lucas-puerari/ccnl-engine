@@ -10,12 +10,14 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.balance.obligation.models import EmploymentObligations
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.pay_item.facade import CompetencePeriod
 from italian_payroll_engine.pay_item.services import _make_entry
+from italian_payroll_engine.run.models import PayrollRunId, RunKind
 from italian_payroll_engine.withholding.cap.debt.services import settle_net_pay_debt
 from italian_payroll_engine.withholding.cap.services import run_net
 
@@ -26,13 +28,13 @@ _D = Decimal
 
 
 @pytest.mark.parametrize(
-    ("opening", "net", "final", "end_day", "residual", "adjustment", "code"),
+    ("opening", "net", "final", "closed_by", "residual", "adjustment", "code"),
     [
         ("0", "25", False, None, "0", "0", None),
         ("10", "0", False, None, "10", "0", None),
         ("10", "-5", False, None, "15", "5", "net_pay_debt_carried"),
-        ("10", "-5", False, 26, "15", "5", "net_pay_debt_residual"),
-        ("10", "-5", False, 27, "15", "5", "net_pay_debt_carried"),
+        ("10", "-5", False, RunKind.REGULAR, "15", "5", "net_pay_debt_residual"),
+        ("10", "-5", False, RunKind.THIRTEENTH, "15", "5", "net_pay_debt_carried"),
         ("10", "5", False, None, "5", "-5", None),
         ("10", "5.005", False, None, "4.995", "-5.005", None),
         ("10", "25", True, None, "0", "-10", None),
@@ -43,7 +45,7 @@ def test_settle_net_pay_debt(
     opening: str,
     net: str,
     final: bool,
-    end_day: int | None,
+    closed_by: RunKind | None,
     residual: str,
     adjustment: str,
     code: str | None,
@@ -55,9 +57,14 @@ def test_settle_net_pay_debt(
         "RunContext",
         SimpleNamespace(
             opening=PeriodState(
+                accrual=EmploymentAccrualState(
+                    competence_runs=(
+                        () if closed_by is None else (PayrollRunId(2026, 3, closed_by),)
+                    )
+                ),
                 cash=TaxCashState(
                     obligations=EmploymentObligations(net_pay_debt=_D(opening))
-                )
+                ),
             ),
             installment_run=SimpleNamespace(final=final),
             cp=cp,
@@ -66,8 +73,8 @@ def test_settle_net_pay_debt(
                 payment_date=paid,
                 employment_period=(
                     None
-                    if end_day is None
-                    else EmploymentPeriod(date(2026, 1, 1), paid.replace(day=end_day))
+                    if closed_by is None
+                    else EmploymentPeriod(date(2026, 1, 1), date(2026, 3, 5))
                 ),
             ),
         ),
