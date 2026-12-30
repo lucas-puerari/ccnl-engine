@@ -22,7 +22,7 @@ Gli errori sono esportati dalla radice e descritti in [Errori](errors.md). Il [b
 | Guida | API pertinente |
 |---|---|
 | [Tipi di rapporto](../domain/employment-types.md) | `Permanent`, `FixedTerm`, `NaspiExclusion`, `Apprentice` |
-| [Voci paga](../engine/pay-components.md) | `Employment.seniority`, `Employment.weekly_hours`, `WorkerCategory`, `BilateralFundEvent` |
+| [Voci fisse](../engine/pay-components.md), [scatti](../engine/pay-components-seniority.md), [part time](../engine/pay-components-part-time.md), [fondi](../engine/pay-components-funds.md) | `Employment.seniority`, `Employment.weekly_hours`, `WorkerCategory`, `BilateralFundEvent` |
 | [Secondo livello](../engine/second-level.md) | `CompetenceYearPlan`, `CalendarOverride` |
 | [Fisco](../engine/fiscal.md) | `CalculationDecision`, `CalculationIssue` |
 | [Lavoro domestico](../engine/domestic-work.md) | `Employment.weekly_hours`, `PeriodFacts.contributable_hours` |

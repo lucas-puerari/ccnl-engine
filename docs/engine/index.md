@@ -220,7 +220,7 @@ result.progressives         # progressivi: tax year, INPS base, TFR, ratei
 | Pagina | Contenuto |
 |---|---|
 | [Durata del rapporto](employment-period.md) | Cedolini dell'anno e mesi lavorati in parte |
-| [Componenti della paga](pay-components.md) | Part time, scatti e TFR |
+| [Voci fisse della paga](pay-components.md) | Elementi individuali e indennità di ruolo |
 | [Fondi del datore](pay-components-funds.md) | Esoneri contributivi e fondi contrattuali |
 | [Secondo livello](second-level.md) | Elementi degli accordi dichiarati da chi chiama |
 | [Lavoro a domicilio](home-work.md) | Retribuzione a cottimo e percentuali CCNL |
@@ -229,8 +229,8 @@ result.progressives         # progressivi: tax year, INPS base, TFR, ratei
 | [Addizionali](surtax.md) | Addizionali regionali e comunali, tabelle e decisioni |
 | [Crediti d'imposta](tax-credits.md) | Decisioni su ulteriore detrazione e trattamento integrativo |
 | [Lavoro domestico](domestic-work.md) | Contributi fissi orari, datore che non trattiene le imposte |
-| [Regole del lavoro](work-rules.md) | Straordinari, assenze, congedi, malattia |
-| [Altri eventi](work-rules-events.md) | Maternità, infortuni, cessazione, INAIL, assenze non retribuite |
+| [Straordinari](work-rules.md) | Ore oltre l’orario normale e collegamenti agli altri eventi |
+| [Maternità e paternità](work-rules-events.md) | Congedo obbligatorio e collegamenti alle altre assenze |
 | [Ore di assenza](work-rules-absence-hours.md) | Valore di un'ora, limite giornaliero e cambio di ore settimanali nel mese |
 | [Congedi dei dipendenti pubblici](work-rules-public-leaves.md) | Maternità, congedo parentale, matrimonio, permessi e congedo per violenza pagati dall'amministrazione |
 | [Eventi con imposta propria](work-rules-taxed-events.md) | Fringe benefit, imposte sostitutive e arretrati da rinnovo |

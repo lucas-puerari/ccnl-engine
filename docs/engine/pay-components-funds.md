@@ -23,7 +23,7 @@ Per l'esonero IVS della lavoratrice, indica in `Employment.mothers_exemption` al
 
 ## Ferie residue alla cessazione { #residual-leave-at-the-termination }
 
-Alla cessazione, il motore paga ferie e permessi residui nel cedolino finale. Registra una voce `leave_settlement_item` per ciascun saldo, arrotondata una volta, secondo `it/leave/settlement`: imponibile IRPEF e INPS ordinario e base TFR. Moltiplica i giorni residui per la paga mensile divisa per il divisore CCNL (Commercio: 26); per le ore usa la paga mensile a tempo pieno divisa per il divisore orario. La paga segue la catena retributiva del livello CCNL; il superminimo individuale non è un input. Paga solo nei CCNL con base documentata: vedi [regole del lavoro](work-rules.md#paid-leave-ferie-rol-and-ex-festivita).
+Alla cessazione, il motore paga ferie e permessi residui nel cedolino finale. Registra una voce `leave_settlement_item` per ciascun saldo, arrotondata una volta, secondo `it/leave/settlement`: imponibile IRPEF e INPS ordinario e base TFR. Moltiplica i giorni residui per la paga mensile divisa per il divisore CCNL (Commercio: 26); per le ore usa la paga mensile a tempo pieno divisa per il divisore orario. La paga segue la catena retributiva del livello CCNL; il superminimo individuale non è un input. Paga solo nei CCNL con base documentata: vedi [regole del lavoro](work-rules-leave.md#paid-leave-ferie-rol-and-ex-festivita).
 
 ## Scelte del datore di lavoro { #employer-options }
 
