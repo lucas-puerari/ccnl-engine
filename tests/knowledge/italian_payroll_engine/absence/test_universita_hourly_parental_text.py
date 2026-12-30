@@ -24,7 +24,11 @@ pytestmark = pytest.mark.census("universita-aran")
 
 
 def test_six_hours_use_daily_quota_for_full_and_partial_parental_leave() -> None:
-    """2024 art. 102(1-2) p. 120: six hours equal one day, paid whole at first."""
+    """2024 art. 102(1-2) p. 120: six hours equal one day, paid whole at first.
+
+    Paid gross: 2,132.25 - 71.08 + integration - 42.65. The reduction uses
+    2,132.25 x .80 x .025, not the cash after the paid share of the absence.
+    """
     ccnl = load_ccnl("universita-aran")
     assert ccnl.work_rules is not None
     assert ccnl.work_rules.parental_hourly is not None
@@ -50,5 +54,5 @@ def test_six_hours_use_daily_quota_for_full_and_partial_parental_leave() -> None
             i.amount for i in result.pay_items if i.kind == "absence_integration_item"
         ] == [integration]
         assert result.period_gross - result.unpaid_absence_deduction == (
-            Decimal("2132.25") - Decimal("71.08") + integration
+            Decimal("2132.25") - Decimal("71.08") + integration - Decimal("42.65")
         )

@@ -143,6 +143,7 @@ def _issues(inp: _AmountsInput, irpef: _Irpef) -> tuple[CalculationIssue, ...]:
         + pension
         + ((CONVENTIONAL_BASE_UNKNOWN,) if conventional else ())
         + (() if public is None else (public,))
+        + (() if inp.public.regime_notice is None else (inp.public.regime_notice,))
         + (() if life is None else (life,))
         + inps
         + ((IMPATRIATI_CHILD_UNKNOWN,) if child else ())

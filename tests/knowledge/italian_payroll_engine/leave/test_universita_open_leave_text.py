@@ -5,8 +5,11 @@ A two-hour unrecovered permit costs twice the stated hourly wage.
 The employer-selected voucher is stated at its local amount by the caller.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -17,7 +20,6 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from italian_payroll_engine.event.types import WorkEvent
 from italian_payroll_engine.events import (
     AbsenceEvent,
     LeaveTakenEvent,
@@ -33,8 +35,11 @@ from italian_payroll_engine.inputs import (
     WorkerCategory,
 )
 from italian_payroll_engine.leave.types import LeaveBucket
-from italian_payroll_engine.period.results import PeriodResult
 from tests.knowledge.italian_payroll_engine.support import EMPLOYER
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("universita-aran")
 
@@ -91,6 +96,7 @@ def test_unrecovered_two_hours_reduce_pay_by_the_hourly_wage() -> None:
 def test_daily_medical_visit_loses_accessory_pay() -> None:
     """2024 art. 101(6), p. 120: a daily visit loses accessory pay.
 
+    Full virtual pay of 2,132.25 x .80 x .025 gives 42.65 in both runs.
     Law 112/2008 art. 71: 182.26 / 30 = 6.08 EUR. The daily
     medical absence shares the sickness regime, unlike the hourly permit.
     """
@@ -98,9 +104,9 @@ def test_daily_medical_visit_loses_accessory_pay() -> None:
     medical_day = _run(
         SicknessEpisode("medical-visit", date(2026, 3, 10), date(2026, 3, 10))
     )
-    assert ordinary.period_gross == Decimal("2132.25")
+    assert ordinary.period_gross == Decimal("2089.60")
     assert medical_day.period_gross - medical_day.unpaid_absence_deduction == Decimal(
-        "2126.17"
+        "2083.52"
     )
 
 

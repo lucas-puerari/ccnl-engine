@@ -15,6 +15,7 @@ from italian_payroll_engine.decision.models import (
 )
 from italian_payroll_engine.event.handlers import EventEffect
 from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.severance.public.base.rules import tfr_only_pay
 
 if TYPE_CHECKING:
     from datetime import date
@@ -205,6 +206,11 @@ def post_public_leave(
     )
     never = Decimal(0) if terms.pay is None else terms.pay.outside_tfr
     effect.tfr_delta = -money(pay.outside_tfs * (1 - never))
+    if pay.outside_tfs and terms.pay is not None:
+        ccnl, month = ctx.hourly.ccnl, terms.pay
+        if ccnl is not None and month.monthly:
+            only = tfr_only_pay(month.chain, ccnl.meta, absence_only=True)
+            effect.tfr_only_lost = money(pay.outside_tfs * only / month.monthly)
     effect.figurative_pay = pay.figurative
     unpaid = pay.deduction and not pay.paid
     effect.cover = DayCover.NOBODY if unpaid else DayCover.EMPLOYER

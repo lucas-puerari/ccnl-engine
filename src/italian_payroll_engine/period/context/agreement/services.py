@@ -269,7 +269,10 @@ def load_contract(
     )
     if year_rules.inps is not None:
         inps = with_insured_group(
-            year_rules.inps.for_public_fund(ccnl.meta.public_pension_fund),
+            year_rules.inps.for_public_fund(
+                ccnl.meta.public_pension_fund,
+                public_law_employment=ccnl.meta.public_law_employment,
+            ),
             ccnl.meta.insured_group(level.code),
         )
         year_rules = with_employer_facts(

@@ -3,12 +3,14 @@
 Sequence tabular EUR 2,878.15 in March 2026; no area allowances apply.
 """
 
+from __future__ import annotations
+
 from datetime import date, timedelta
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
-from italian_payroll_engine.event.types import WorkEvent
 from italian_payroll_engine.events import (
     DisabilityPermitEvent,
     GenderViolenceLeaveEvent,
@@ -21,6 +23,12 @@ from italian_payroll_engine.events import (
 from tests.knowledge.italian_payroll_engine.absence import (
     test_tecnologi_paid_leaves_text as paid,
 )
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    gross_before_public_tfr,
+)
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.event.types import WorkEvent
 
 pytestmark = pytest.mark.census("universita-tecnologi-aran")
 _BORN = date(2025, 6, 1)
@@ -29,8 +37,10 @@ _WEEK = tuple(date(2026, 3, n) for n in range(2, 7))
 
 def _unchanged(event: WorkEvent) -> None:
     worked, leave = paid._run(), paid._run(event)
-    assert worked.period_gross == Decimal("2878.15")
-    assert leave.period_gross - leave.unpaid_absence_deduction == worked.period_gross
+    assert gross_before_public_tfr(worked) == Decimal("2878.15")
+    assert gross_before_public_tfr(
+        leave
+    ) - leave.unpaid_absence_deduction == gross_before_public_tfr(worked)
 
 
 def test_marriage() -> None:
@@ -61,7 +71,9 @@ def test_parental() -> None:
 
     _unchanged(leave(25))
     reduced = paid._run(leave(30))
-    assert reduced.period_gross - reduced.unpaid_absence_deduction == Decimal("2782.21")
+    assert gross_before_public_tfr(
+        reduced
+    ) - reduced.unpaid_absence_deduction == Decimal("2782.21")
 
 
 def test_hourly_parental() -> None:

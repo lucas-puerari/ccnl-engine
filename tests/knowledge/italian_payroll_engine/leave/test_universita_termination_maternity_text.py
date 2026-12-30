@@ -63,6 +63,7 @@ def test_vertical_part_time_maternity_includes_nonworking_days() -> None:
 
     A March-wide maternity leave includes Thursdays and Fridays outside
     the three-day working week, without losing the monthly fixed pay.
+    Both runs pay 1,421.50 - (1,421.50 * 80% * 2.5%) = 1,393.07.
     """
     hired = date(2020, 1, 1)
     pattern = WorkPattern(
@@ -78,6 +79,11 @@ def test_vertical_part_time_maternity_includes_nonworking_days() -> None:
     )
 
     def payroll(*events: MaternityLeaveEvent) -> Decimal:
+        """Calculate a regular run with or without maternity leave.
+
+        Returns:
+            Paid gross after the statutory reduction and any absence deduction.
+        """
         result = PayrollEngine.bundled().calculate_period(
             PeriodInput(
                 run=PayrollRun.regular(2026, 3),
@@ -103,7 +109,7 @@ def test_vertical_part_time_maternity_includes_nonworking_days() -> None:
         )
         return result.period_gross - result.unpaid_absence_deduction
 
-    assert payroll() == Decimal("1421.50")
+    assert payroll() == Decimal("1393.07")
     assert payroll(MaternityLeaveEvent(date(2026, 3, 1), date(2026, 3, 31))) == Decimal(
-        "1421.50"
+        "1393.07"
     )

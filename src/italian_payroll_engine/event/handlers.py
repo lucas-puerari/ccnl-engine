@@ -161,6 +161,7 @@ class EventEffect:
             :func:`~italian_payroll_engine.ledger.posting.services.post`).
         inps_delta: Increase in the INPS contribution base.
         tfr_delta: Increase in the TFR accrual base.
+        tfr_only_lost: TFR-only pay removed from that base by the absence.
         irpef_delta: Increase in the IRPEF taxable base.
         separate_irpef_delta: Part of ``irpef_delta`` withheld apart from
             the pay of the period, as a premium (art. 23 c. 2 lett. b) DPR
@@ -205,6 +206,7 @@ class EventEffect:
     intents: list[PostingIntent] = field(default_factory=list)
     inps_delta: Decimal = _ZERO
     tfr_delta: Decimal = _ZERO
+    tfr_only_lost: Decimal = _ZERO
     irpef_delta: Decimal = _ZERO
     figurative_pay: Decimal = _ZERO
     separate_irpef_delta: Decimal = _ZERO

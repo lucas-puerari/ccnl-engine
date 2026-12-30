@@ -61,6 +61,8 @@ from italian_payroll_engine.period.context.request.qualified.services import (
 from italian_payroll_engine.period.context.services import RunContext
 from italian_payroll_engine.period.payslip.services import resolve_payment
 from italian_payroll_engine.seniority.freeze.rules import frozen_training
+from italian_payroll_engine.severance.public.base.rules import tfr_only_pay
+from italian_payroll_engine.severance.public.regime.rules import with_public_regime
 from italian_payroll_engine.variable_pay.reflection.services import (
     absence_pay,
     run_month_pay,
@@ -177,6 +179,7 @@ def build_context(
     request = on_term_level(request, resolve_ccnl(repo, request.ccnl_id))
     request, defaulted_subsector = with_level_material(request, repo)
     contract = with_premiums(load_contract(request, repo), request, repo)
+    request, public_regime_notice = with_public_regime(request, contract.ccnl.meta)
     worker_category = resolve_worker_category(
         contract.ccnl, contract.level, request.category
     )
@@ -288,6 +291,8 @@ def build_context(
             RunContext(
                 request=request,
                 defaulted_subsector=defaulted_subsector,
+                public_regime_notice=public_regime_notice,
+                tfr_only_pay=tfr_only_pay(chain, contract.ccnl.meta),
                 repo=repo,
                 resolver=resolver,
                 contract=contract,

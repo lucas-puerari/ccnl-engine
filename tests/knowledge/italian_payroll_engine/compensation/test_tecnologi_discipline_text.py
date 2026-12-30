@@ -9,6 +9,8 @@ where the caller states the actual sanction and daily quota, costs
 2 x 2,878.15 / 30 = EUR 191.88 (rounding at the final cent).
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 from typing import Any
@@ -28,7 +30,10 @@ pytestmark = pytest.mark.census("universita-tecnologi-aran")
 
 
 def test_four_hour_fine_ceiling_and_caller_imposed_suspension() -> None:
-    """The authority imposes a fine at the cap; suspension reduces gross."""
+    """The capped fine is separate from wages.
+
+    Period gross is 2,878.15 - 57.56 (2,878.15 x .80 x .025) = 2,820.59.
+    """
     worker: dict[str, Any] = {
         "ccnl_id": "universita-tecnologi-aran",
         "level_code": "TECNOLOGO",
@@ -41,7 +46,7 @@ def test_four_hour_fine_ceiling_and_caller_imposed_suspension() -> None:
     fine = commercio_run(
         DisciplinaryFineEvent(date(2026, 3, 10), Decimal("73.80")), **worker
     )
-    assert fine.period_gross == Decimal("2878.15")
+    assert fine.period_gross == Decimal("2820.59")
     assert next(
         item.amount
         for item in fine.pay_items

@@ -19,7 +19,7 @@ c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722, "A") and CCNL
 - nursing or tutela del malato (B Tabelle 3 and 4, p. 108), 12 payments.
 
 A nurse in March 2026: 2,076.58 + 20.77 + 76.92 + 36.15 + 87.79 = 2,298.21, all of
-it in the TFR base (/ 13.5 = 170.24); the 13th 2,076.58 + 20.77 + 76.92.
+it in the common base; the 13th is 2,076.58 + 20.77 + 76.92.
 """
 
 from __future__ import annotations
@@ -29,6 +29,9 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    gross_before_public_tfr,
+)
 from tests.knowledge.italian_payroll_engine.sanita_cases import run
 
 if TYPE_CHECKING:
@@ -82,15 +85,21 @@ def test_the_advance_of_the_renewal(level: str) -> None:
 
 
 def test_a_nurse_item_by_item() -> None:
-    """March 2026 and the 13th of a nurse with the base assignment."""
+    """March 2026 and the 13th of a nurse with the base assignment.
+
+    2,298.21 x .80 x .061 = 112.15 to INPS, rather than a 170.24
+    employer-held accrual (2,298.21 / 13.5).
+    """
     month = run(3)
     extra = run(12, thirteenth=True)
     fixed = Decimal("2076.58") + Decimal("20.77") + Decimal("76.92")
 
-    assert month.period_gross == Decimal("2298.21")
-    assert month.period_gross == fixed + Decimal("36.15") + Decimal("87.79")
-    assert _item(month, "tfr_") == Decimal("170.24")
-    assert extra.period_gross == fixed
+    assert gross_before_public_tfr(month) == Decimal("2298.21")
+    assert gross_before_public_tfr(month) == fixed + Decimal("36.15") + Decimal("87.79")
+    assert _item(month, "tfr_") == 0
+    parts = {p.name: p.amount for p in month.contribution_breakdown.components}
+    assert parts["tfr_employer"] == Decimal("112.15")
+    assert gross_before_public_tfr(extra) == fixed
 
 
 @pytest.mark.parametrize(

@@ -18,7 +18,10 @@ from italian_payroll_engine.period.services import (
     calculate_period,
 )
 from italian_payroll_engine.run.types import PeriodId
-from tests.knowledge.italian_payroll_engine.employment.builders import march_run
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    gross_before_public_tfr,
+    march_run,
+)
 
 pytestmark = pytest.mark.census("universita-aran")
 _ID = "universita-aran"
@@ -44,7 +47,8 @@ def test_short_strike_only_deducts_hours_not_a_day() -> None:
             no_pay_due=False,
         ),
     )
-    assert plain.period_gross == strike.period_gross
+    # The 25.00 strike deduction also lowers the reduction by 25 * .80 * .025.
+    assert strike.period_gross - plain.period_gross == Decimal("0.50")
     assert [i.amount for i in strike.pay_items if i.kind == "absence_deduction"] == [
         Decimal("25.00")
     ]
@@ -88,7 +92,9 @@ def test_transfer_retains_reported_non_absorbable_difference(code: str) -> None:
         _CATEGORY,
         elements=(IndividualElement(code, Decimal("58.32"), absorbable=False),),
     )
-    assert kept.period_gross - plain.period_gross == Decimal("58.32")
+    assert gross_before_public_tfr(kept) - gross_before_public_tfr(plain) == Decimal(
+        "58.32"
+    )
     assert [i.amount for i in kept.pay_items if code in i.item_id] == [Decimal("58.32")]
 
 

@@ -2,6 +2,25 @@
   "year": 2027,
   "sector": "pubblica-amministrazione",
   "inps": {
+    "public_naspi": {
+      "employer_rate": "0.0161",
+      "provenance": {
+        "status": "assumed",
+        "location": {
+          "source_document": {
+            "document_id": "inps-circolare-140-2012",
+            "title": "INPS Circolare n. 140 del 14 dicembre 2012",
+            "kind": "inps_circolare",
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2012/12/Circolare_1695/Allegati/8065_Circolare-numero-140-del-14-12-2012.pdf",
+            "sha256": "511f9dd34de4e30aa814b0a992dedf6508926d36678662fb45637b8183397325"
+          },
+          "section": "Sections 1.1 and 3, pp. 2 and 4",
+          "quote": "complessivo pari all’1,61% (1,31% + 0,30%) della retribuzione imponibile"
+        },
+        "transformation": "The fixed-term employees of administrations under art. 1(2) D.Lgs. 165/2001 are included in section 1.1. The administration alone pays the ordinary rate under section 3.",
+        "note": "Carried forward from the 2026 rule in this provisional ruleset."
+      }
+    },
     "employee_tiers": [
       {
         "max_employees": null,
@@ -367,7 +386,7 @@
     "effective_until": "2027-12-31",
     "published_at": "2026-10-14",
     "source": "https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.49902.i-contributi-dei-dipendenti-pubblici.html",
-    "source_hash": "56c2be804a4c81a20abc5e6728deb0106aa9a9b8b7ea902f10eddef15a859c6c",
+    "source_hash": "fc14bcd02ce82be46b8a4c0af0e23799558b2fd7f6071bfed538bbfe86cf4c51",
     "source_type": "estimated",
     "provisional": true
   }

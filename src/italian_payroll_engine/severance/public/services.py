@@ -11,12 +11,6 @@ policy ``it/deduction/public_tfr_reduction``): it lowers the gross, the
 cost of the administration and the IRPEF taxable, and stays out of the
 INPS and TFR bases, which keep the unreduced pay.
 
-It also rejects the regimes a public employee cannot have: the TFS is the
-regime of a worker employed before 2001 who did not opt, so a fixed term
-or an enrolment in Perseo Sirio or Espero, which the option conditions, is
-on the TFR (Schede 'I destinatari e i contributi': "Assunti dopo il
-31-dic-2000 ovvero a tempo determinato" and "Assunti prima del 1-gen-2001
-(optanti)").
 """
 
 from __future__ import annotations
@@ -24,13 +18,10 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.agreement.facade import TaxSector
 from italian_payroll_engine.employment.fact.inputs import PublicEndOfService
-from italian_payroll_engine.employment.inputs import FixedTerm
 from italian_payroll_engine.end_of_service.services import (
     end_of_service_base,
 )
-from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.extra_month.settlement.services import (
     ExtraMonthSettlement,
 )
@@ -42,7 +33,6 @@ from italian_payroll_engine.pay_item.services import (
     _require_resolution,
     _treatment_from_resolution,
 )
-from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
 from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
@@ -54,51 +44,35 @@ __all__ = ["public_tfr_reduction"]
 _ZERO = Decimal(0)
 _KIND = "public_tfr_reduction"
 _EXTRA = frozenset({RunKind.THIRTEENTH, RunKind.FOURTEENTH})
-_FIELD = "Employment.public_end_of_service"
-
-
-def _check_regime(ctx: RunContext) -> None:
-    """Reject a regime the employment cannot have.
-
-    Raises:
-        InvalidInputError: When the regime is stated outside the public
-            administrations, or is the TFS of a fixed term or of a worker
-            enrolled in a pension fund.
-    """
-    request = ctx.request
-    regime = request.public_end_of_service
-    if regime is None:
-        return
-    if ctx.contract.ccnl.meta.tax_sector is not TaxSector.PUBBLICA_AMMINISTRAZIONE:
-        msg = f"{_FIELD} is for the employees of the public administrations"
-        raise InvalidInputError(msg, field=_FIELD, feature="inps_employee")
-    fixed = isinstance(request.contract_type, FixedTerm)
-    enrolled = isinstance(request.pension_fund, PensionFundEnrolment)
-    if regime is PublicEndOfService.TFS and (fixed or enrolled):
-        msg = (
-            f"{_FIELD} is tfs, but a fixed term or a worker enrolled in a "
-            "pension fund is on the TFR (DPCM 20 dicembre 1999)"
-        )
-        raise InvalidInputError(msg, field=_FIELD, feature="inps_employee")
 
 
 def public_tfr_reduction(ctx: RunContext, totals: _EventTotals) -> ExtraMonthSettlement:
     """Return the reduction of the gross the run posts, if any.
 
+    INPS message 2968 of 27 July 2020 uses full virtual pay for reduced
+    parental leave ("retribuzione “virtuale” intera"). Protected absences
+    retain this base for contributions
+    and the reduction, limited to available wages. A non-creditable absence
+    removes its own pay; only the remaining TFR-only pay is excluded.
+
     Returns:
         A negative earning of 2.50% of the end-of-service base under the TFR
         at INPS; nothing otherwise.
     """
-    _check_regime(ctx)
     regime = ctx.request.public_end_of_service
     inps = ctx.contract.year_rules.inps
     rates = None if inps is None else inps.end_of_service
-    pay = ctx.tfr_pay + totals.tfr_base
+    only = max(_ZERO, ctx.tfr_only_pay - totals.tfr_only_lost)
+    pay = ctx.tfr_pay + totals.tfr_base - only
     extra = ctx.run_kind in _EXTRA
     base = end_of_service_base(rates, regime, pay, extra=extra)
     if rates is None or base is None or regime is not PublicEndOfService.TFR_INPS:
         return ExtraMonthSettlement()
-    amount = -money(base * rates.tfs_employee_rate)
+    # Protected TFR pay may remain when the administration pays no wages.
+    available = max(_ZERO, ctx.monthly_gross + totals.irpef_base)
+    amount = -min(available, money(base * rates.tfs_employee_rate))
+    if not amount:
+        return ExtraMonthSettlement()
     resolution = _require_resolution(ctx.resolver, _KIND, ctx.policy_context)
     treatment = _treatment_from_resolution(resolution)
     payment = ctx.contract.tctx.payment

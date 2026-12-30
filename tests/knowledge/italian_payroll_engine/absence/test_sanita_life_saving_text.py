@@ -16,6 +16,9 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.events import SicknessEpisode
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    gross_before_public_tfr,
+)
 from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid
 from tests.knowledge.italian_payroll_engine.sanita_cases import run
 
@@ -37,7 +40,7 @@ def _gross(days_before: int, therapies: tuple[date, ...]) -> Decimal:
         "illness", first, _MARCH[-1], excluded_comporto_days=therapies
     )
     result = run(3, episode)
-    return result.period_gross - paid(result, "_abs")
+    return gross_before_public_tfr(result) - paid(result, "_abs")
 
 
 @pytest.mark.parametrize("days_before", [0, 270, 360, 540, 700])
