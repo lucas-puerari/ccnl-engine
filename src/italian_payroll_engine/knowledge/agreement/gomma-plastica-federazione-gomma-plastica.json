@@ -8463,7 +8463,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "f7016b9d00692cd2fd458db017555ec6b9ffc1e1bd4eed9205e418a265cee193",
+    "source_hash": "87eabfe7dfc7d31746e094531f7c32bad6bc3dbf00ca6f1cdc4b18fe95f0a90c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9518,7 +9518,7 @@
               "section": "Art. 12 c. 4 punti 1-7",
               "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
             },
-            "transformation": "Read on the page images of the signed scan. The weekly thresholds count the hours already worked in the week: the 49th hour starts after 48 (threshold 48), the following hours after 49 (threshold 49); the holiday second tier after 48. Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
+            "transformation": "Read on the page images of the signed scan. The weekly thresholds count the hours already worked in the week: the 49th hour starts after 48 (threshold 48), the following hours after 49 (threshold 49); the holiday second tier after 48. Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states. Art. 57 p. 87 lists “maggiorazioni per lavoro in turni avvicendati” under Art. 12 c. 4 point 7. Include this percentage only for habitual shifts; Art. 13 raises the same night percentage in continuous cycles.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -9529,7 +9529,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
             }
-          }
+          },
+          "tfr": "if_regular"
         },
         {
           "code": "GP_TURNO_DIURNO_MINORE",
@@ -9601,7 +9602,7 @@
               "section": "Art. 12 c. 4 punti 1-7",
               "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
             },
-            "transformation": "Read on the page images of the signed scan. The weekly thresholds count the hours already worked in the week: the 49th hour starts after 48 (threshold 48), the following hours after 49 (threshold 49); the holiday second tier after 48. Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
+            "transformation": "Read on the page images of the signed scan. The weekly thresholds count the hours already worked in the week: the 49th hour starts after 48 (threshold 48), the following hours after 49 (threshold 49); the holiday second tier after 48. Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states. Art. 57 p. 87 lists “maggiorazioni per lavoro in turni avvicendati” under Art. 12 c. 4 point 7. Include this percentage only for habitual shifts; Art. 13 raises the same night percentage in continuous cycles.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -9612,7 +9613,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
             }
-          }
+          },
+          "tfr": "if_regular"
         },
         {
           "code": "GP_TURNO_NOTTURNO_CICLO",
@@ -9643,7 +9645,7 @@
               "section": "Art. 13 c. 2",
               "quote": "La percentuale di maggiorazione per turno notturno, viene elevata, per i lavoratori di cui al presente articolo, al 40%; tale maggiorazione viene incrementata per ogni turno notturno dei valori di cui al 5° comma dell'articolo 12."
             },
-            "transformation": "Role ciclo_continuo: the turnista on three shifts over the whole 7-day week. The fixed amount per night shift of art. 12 c. 5 that adds to it is not modelled (open limitation).",
+            "transformation": "Role ciclo_continuo: the turnista on three shifts over the whole 7-day week. The separate fixed amount in Art. 12 c. 5 remains excluded by c. 6. Art. 57 p. 87 lists “maggiorazioni per lavoro in turni avvicendati” under Art. 12 c. 4 point 7. Include this percentage only for habitual shifts; Art. 13 raises the same night percentage in continuous cycles.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -9654,7 +9656,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
             }
-          }
+          },
+          "tfr": "if_regular"
         },
         {
           "code": "GP_TURNO_NOTTURNO_FISSO_Q",

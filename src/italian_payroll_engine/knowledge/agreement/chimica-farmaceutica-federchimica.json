@@ -1596,7 +1596,7 @@
               "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
-            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
             "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
@@ -2083,7 +2083,7 @@
               "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
-            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
             "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
@@ -2771,7 +2771,7 @@
               "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
-            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
             "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
@@ -3458,7 +3458,7 @@
               "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
-            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
             "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
@@ -4145,7 +4145,7 @@
               "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
-            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
             "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
@@ -4832,7 +4832,7 @@
               "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
-            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
             "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
@@ -5519,7 +5519,7 @@
               "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
-            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
             "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
@@ -6206,7 +6206,7 @@
               "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
-            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
             "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
@@ -6893,7 +6893,7 @@
               "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
-            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
             "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
@@ -7580,7 +7580,7 @@
               "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
-            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
             "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
@@ -8312,7 +8312,7 @@
               "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
-            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
             "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
@@ -9044,7 +9044,7 @@
               "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
-            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
             "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
@@ -9648,7 +9648,7 @@
               "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
-            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
             "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
@@ -10185,7 +10185,7 @@
               "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
-            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
             "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
@@ -10850,7 +10850,7 @@
               "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
-            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
             "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
@@ -15994,7 +15994,7 @@
     "effective_from": "2022-06-13",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
-    "source_hash": "cf63ba018ef1f42100a8d266aabc28ed2ef854ee4eeda9d870b1088953322dbe",
+    "source_hash": "82d31cbdbfc22f92a23ed57627179ea36bea427389009c2cfeda7dc771b543be",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17383,7 +17383,7 @@
             ]
           },
           "hours_paid_apart": false,
-          "tfr": "included",
+          "tfr": "if_regular",
           "provenance": {
             "status": "verified",
             "location": {
@@ -17648,7 +17648,7 @@
             ]
           },
           "hours_paid_apart": false,
-          "tfr": "included",
+          "tfr": "if_regular",
           "provenance": {
             "status": "verified",
             "location": {
@@ -17692,7 +17692,7 @@
           },
           "hours_paid_apart": false,
           "role": "turno_3x7",
-          "tfr": "included",
+          "tfr": "if_regular",
           "provenance": {
             "status": "verified",
             "location": {
@@ -17736,7 +17736,7 @@
           },
           "hours_paid_apart": false,
           "role": "turno_2x7",
-          "tfr": "included",
+          "tfr": "if_regular",
           "provenance": {
             "status": "verified",
             "location": {
@@ -17981,7 +17981,7 @@
               "section": "Trattamento economico - Indennità in cifra per effettive prestazioni in turno notturno ex art. 9 ccnl",
               "quote": "in attuazione di quanto previsto al secondo comma dell'articolo 2120 c.c., le Parti convengono che tale importo è escluso dalla base di calcolo del trattamento di fine rapporto."
             },
-            "transformation": "Paid 'in aggiunta alle maggiorazioni previste al punto 5)', 'per le prestazioni effettivamente svolte', as 'un importo in cifra, rapportato ad 8 ore': an amount per hour of night shift worked (the 8-hour amount over 8), on top of the 34% or 46% band, outside the TFR base (the engine keeps every time supplement out of it: pay item policy it/earning/supplement). The renewals of 2018 (p. 16) and 2025 (p. 47) set the amount; the Fibre have amounts of their own (subsector_rules.fibre).",
+            "transformation": "Paid 'in aggiunta alle maggiorazioni previste al punto 5)', 'per le prestazioni effettivamente svolte', as 'un importo in cifra, rapportato ad 8 ore': an amount per hour of night shift worked (the 8-hour amount over 8), on top of the 34% or 46% band, outside the TFR base (unlike the habitual rota percentages admitted by Art. 42 p. 98). The renewals of 2018 (p. 16) and 2025 (p. 47) set the amount; the Fibre have amounts of their own (subsector_rules.fibre).",
             "note": "A shift across 1 July 2027 takes the rate of each hour's day (the event date); the amounts before 1 April 2019 (6.50 from 2007, 7.50 from 2010 in the 2009 text) predate the modelled tranches.",
             "extraction": {
               "method": "ai",
@@ -23547,7 +23547,7 @@
               },
               "hours_paid_apart": false,
               "role": "turno_3x7",
-              "tfr": "included",
+              "tfr": "if_regular",
               "provenance": {
                 "status": "verified",
                 "location": {
@@ -23591,7 +23591,7 @@
               },
               "hours_paid_apart": false,
               "base": "minimo_tabellare",
-              "tfr": "included",
+              "tfr": "if_regular",
               "provenance": {
                 "status": "verified",
                 "location": {
@@ -32973,7 +32973,7 @@
                 ]
               },
               "hours_paid_apart": false,
-              "tfr": "included",
+              "tfr": "if_regular",
               "provenance": {
                 "status": "verified",
                 "location": {
@@ -33238,7 +33238,7 @@
                 ]
               },
               "hours_paid_apart": false,
-              "tfr": "included",
+              "tfr": "if_regular",
               "provenance": {
                 "status": "verified",
                 "location": {
@@ -33282,7 +33282,7 @@
               },
               "hours_paid_apart": false,
               "role": "turno_3x7",
-              "tfr": "included",
+              "tfr": "if_regular",
               "provenance": {
                 "status": "verified",
                 "location": {
@@ -33326,7 +33326,7 @@
               },
               "hours_paid_apart": false,
               "role": "turno_2x7",
-              "tfr": "included",
+              "tfr": "if_regular",
               "provenance": {
                 "status": "verified",
                 "location": {
@@ -36089,7 +36089,7 @@
                   "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
                   "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
                 },
-                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
                 "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
                 "extraction": {
                   "method": "ai",
@@ -36162,7 +36162,7 @@
                   "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
                   "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
                 },
-                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
                 "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
                 "extraction": {
                   "method": "ai",
@@ -36294,7 +36294,7 @@
                   "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
                   "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
                 },
-                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
                 "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
                 "extraction": {
                   "method": "ai",
@@ -36426,7 +36426,7 @@
                   "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
                   "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
                 },
-                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
                 "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
                 "extraction": {
                   "method": "ai",
@@ -36558,7 +36558,7 @@
                   "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
                   "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
                 },
-                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
                 "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
                 "extraction": {
                   "method": "ai",
@@ -36690,7 +36690,7 @@
                   "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
                   "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
                 },
-                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
                 "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
                 "extraction": {
                   "method": "ai",
@@ -36822,7 +36822,7 @@
                   "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
                   "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
                 },
-                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
                 "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
                 "extraction": {
                   "method": "ai",
@@ -36954,7 +36954,7 @@
                   "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
                   "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
                 },
-                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
                 "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
                 "extraction": {
                   "method": "ai",
@@ -37086,7 +37086,7 @@
                   "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
                   "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
                 },
-                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
                 "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
                 "extraction": {
                   "method": "ai",
@@ -37218,7 +37218,7 @@
                   "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
                   "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
                 },
-                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
                 "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
                 "extraction": {
                   "method": "ai",
@@ -37395,7 +37395,7 @@
                   "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
                   "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
                 },
-                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
                 "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
                 "extraction": {
                   "method": "ai",
@@ -37572,7 +37572,7 @@
                   "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
                   "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
                 },
-                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
                 "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
                 "extraction": {
                   "method": "ai",
@@ -37749,7 +37749,7 @@
                   "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
                   "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
                 },
-                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
                 "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
                 "extraction": {
                   "method": "ai",
@@ -37867,7 +37867,7 @@
                   "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
                   "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
                 },
-                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
                 "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
                 "extraction": {
                   "method": "ai",
@@ -37985,7 +37985,7 @@
                   "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
                   "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
                 },
-                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+                "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. Art. 50 p. 132 identifies this as the monthly equalization element, distinct from the production premium named in the closed TFR list of Art. 42 p. 98. Keep it out of TFR. It remains payable on the thirteenth salary.",
                 "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
                 "extraction": {
                   "method": "ai",

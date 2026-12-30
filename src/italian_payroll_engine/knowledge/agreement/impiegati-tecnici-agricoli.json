@@ -3158,7 +3158,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
-    "source_hash": "f83619b166752aaf35bf95eaa9bf18b96952f96393532977cd9f8e908c0f7006",
+    "source_hash": "6eb57b729548d737f12380981f12a1ec1c2785c0b9296727a7bd40792ff61834",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5022,7 +5022,36 @@
           }
         }
       }
-    ]
+    ],
+    "supplement_tfr": {
+      "overtime": "if_regular",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "50",
+          "section": "Art. 54 - Trattamento di fine rapporto",
+          "quote": "All'impiegato, in caso di risoluzione del rapporto di lavoro, spetta il trattamento di fine rapporto, previsto dalla legge 29 maggio 1982, n. 297."
+        },
+        "transformation": "Art. 54 incorporates the law without redefining the base. The ordinary night premium in Art. 20 and other time supplements enter only when not occasional. The ENPAIA contribution remains separate.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-30T15:17:06Z",
+          "verified_by": "gpt-6.2-sol",
+          "verified_at": "2026-12-30T15:17:06Z",
+          "verification_status": "verified"
+        }
+      }
+    }
   },
   "dual_apprenticeship": [
     {

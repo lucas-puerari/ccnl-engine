@@ -456,7 +456,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/chimica-farmaceutica-federchimica",
       "ruleset_version": "2026.2",
-      "source_hash": "cf63ba018ef1f42100a8d266aabc28ed2ef854ee4eeda9d870b1088953322dbe",
+      "source_hash": "82d31cbdbfc22f92a23ed57627179ea36bea427389009c2cfeda7dc771b543be",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/chimica-farmaceutica-federchimica.json.gz"
@@ -507,7 +507,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/comunicazione-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "95392540bbe952cb7277cd3714ad7a930c2bc6b136a4742f74c00a6acaa5ddfc",
+      "source_hash": "bbaadefd1259c4285c966494d4826e8486a445608618b68c10e121426de8e8f7",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/comunicazione-artigianato-confartigianato.json.gz"
@@ -745,7 +745,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance-impiegati",
       "ruleset_version": "2026.2",
-      "source_hash": "7228a3139c47ce901b4625a7167a044e37f51c7bf51fe314c6634d2e2edebb00",
+      "source_hash": "91ae06d88ef1111cc7545c6b2002e08622d036ea3c47438765f801dea9cda047",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance-impiegati.json.gz"
@@ -1105,7 +1105,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/gomma-plastica-federazione-gomma-plastica",
       "ruleset_version": "2026.2",
-      "source_hash": "f7016b9d00692cd2fd458db017555ec6b9ffc1e1bd4eed9205e418a265cee193",
+      "source_hash": "87eabfe7dfc7d31746e094531f7c32bad6bc3dbf00ca6f1cdc4b18fe95f0a90c",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/gomma-plastica-federazione-gomma-plastica.json.gz"
@@ -1173,7 +1173,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/impiegati-tecnici-agricoli",
       "ruleset_version": "2026.2",
-      "source_hash": "f83619b166752aaf35bf95eaa9bf18b96952f96393532977cd9f8e908c0f7006",
+      "source_hash": "6eb57b729548d737f12380981f12a1ec1c2785c0b9296727a7bd40792ff61834",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/impiegati-tecnici-agricoli.json.gz"
@@ -1377,7 +1377,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/legno-lapidei-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "0b82a0c42a93989138b2faff093176ba709e4dc6657f2ef5e10b119efa1c719f",
+      "source_hash": "a041d69d44fb6a78cc44fe29ed2c7c5d6d26d1033f91cfa807069f161571e820",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/legno-lapidei-artigianato-confartigianato.json.gz"
@@ -2142,7 +2142,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-smi",
       "ruleset_version": "2026.2",
-      "source_hash": "2e3f75841f6f3d95b8676ecd9710ad2cd3cad28a136311734b177731f403669e",
+      "source_hash": "37031f79272ed5a37fb6a6d651fcbab4862f8fdba638cae31402eb704d5395cc",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/tessile-smi.json.gz"
@@ -2329,7 +2329,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vigilanza-privata-assiv",
       "ruleset_version": "2026.2",
-      "source_hash": "02208d36756afcd77ffc8cece6ea9af87f2cc062b81ceafc6717d440db6f6d72",
+      "source_hash": "d9025afb105c62ea34c9487015fc1189723c01f9129d046a9bdd7146a41460e2",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/vigilanza-privata-assiv.json.gz"

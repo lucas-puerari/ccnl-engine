@@ -5648,7 +5648,7 @@
     "effective_from": "2025-02-01",
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
-    "source_hash": "7228a3139c47ce901b4625a7167a044e37f51c7bf51fe314c6634d2e2edebb00",
+    "source_hash": "91ae06d88ef1111cc7545c6b2002e08622d036ea3c47438765f801dea9cda047",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7305,6 +7305,35 @@
           "verified_at": "2026-12-24T07:11:44Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-edilizia-ance-impiegati-sick-pay-base"
+        }
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "excluded",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-edilizia-industria-2010-fillea",
+            "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "published_on": "2010-04-19",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          },
+          "page": "67-68",
+          "section": "Art. 72 A - Trattamento di fine rapporto",
+          "quote": "la retribuzione da prendere in considerazione agli effetti del trattamento di fine rapporto è costituita esclusivamente dai seguenti elementi:"
+        },
+        "transformation": "The closed list for seniority from July 1983 omits overtime, shift and night premiums.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-30T15:17:06Z",
+          "verified_by": "gpt-6.2-sol",
+          "verified_at": "2026-12-30T15:17:06Z",
+          "verification_status": "verified"
         }
       }
     }
