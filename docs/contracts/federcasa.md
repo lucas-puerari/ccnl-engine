@@ -8,7 +8,7 @@
 | **Codice CNEL** | T611 |
 | **Ultimo rinnovo** | 6 novembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 2 su 63 |
+| **Clausole con risposta** | 3 su 63 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -96,7 +96,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Incentivi per funzioni tecniche | Art. 74 ter [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
     | Premio di risultato | Art. 75 cc. 3-13 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
     | Premio di risultato | Art. 85 c. 1 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
-    | Quattordicesima | Art. 76 cc. 2, 4 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata, lettura da confermare |
+    | Quattordicesima | Art. 76 cc. 2, 4 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata |
     | Tredicesima | Art. 76 cc. 1, 4 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata, lettura da confermare |
 
 ??? note "Orario, straordinari e turni: 7 clausole, 2 calcolate"

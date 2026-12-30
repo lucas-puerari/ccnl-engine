@@ -2071,7 +2071,7 @@
     "effective_from": "2024-04-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf",
-    "source_hash": "d0a2fe23185eef428dfd7690ad1d6465401ac1e0fd3f7ac077fa0ea301cddc8b",
+    "source_hash": "b8884ff0b0f82db85d87b424d21e56b4f49391d3c6b6e8fb558fb7159f97479b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2667,7 +2667,7 @@
               "section": "Art. 46, comma 4, lettera c; art. 28",
               "quote": "c)   lavoro festivo                      50%"
             },
-            "transformation": "Festivo e domenicale per impiegati; festività lavorata retribuita ulteriormente.",
+            "transformation": "Pay the holiday hours and the premium on the three Article 48 pay elements, including seniority increments. Article 46 refers to paragraph 1, but the worker-favourable reading uses the pay elements in paragraph 3 as Article 48 directs (PDF p. 96).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2682,7 +2682,7 @@
           "categories": [
             "impiegato"
           ],
-          "base": "minimo_tabellare"
+          "base": "gross_incl_allowances"
         },
         {
           "code": "U_NIGHT_HOLIDAY_2",
@@ -2712,7 +2712,7 @@
               "section": "Art. 46, comma 4, lettera e",
               "quote": "e)   lavoro festivo notturno             65%"
             },
-            "transformation": "Lavoro festivo notturno impiegati.",
+            "transformation": "Pay the night holiday hours and the premium on the three Article 48 pay elements, including seniority increments. Article 46 refers to paragraph 1, but the worker-favourable reading uses the pay elements in paragraph 3 as Article 48 directs (PDF p. 96).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2727,7 +2727,7 @@
           "categories": [
             "impiegato"
           ],
-          "base": "minimo_tabellare"
+          "base": "gross_incl_allowances"
         },
         {
           "code": "U_NIGHT_3",

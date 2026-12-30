@@ -8,7 +8,7 @@
 | **Codice CNEL** | A221 |
 | **Ultimo rinnovo** | 12 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 12 su 79 |
+| **Clausole con risposta** | 14 su 79 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -119,10 +119,9 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Malattia e infortunio: 5 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Art. 26 | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | Art. 26 | calcolata |
     | Infortunio sul lavoro | Art. 9 | non ancora calcolata |
-    | Malattia | Art. 26 | calcolata |
-    | Malattia | Art. 26 | calcolata, lettura da confermare |
+    | Malattia (2 clausole) | Art. 26 | calcolata |
     | Malattia | Art. 9 | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 3 clausole, 0 calcolate"

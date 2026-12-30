@@ -28,7 +28,7 @@ class AccrualWindow:
         start: First day counted for this employment: ``nominal_start``,
             or the hire date when the worker was hired later.  Months
             before the hire date are never part of the window.
-        end: Last day of the payment month.
+        end: Last day of the accrual window.
 
     Raises:
         ValueError: When the dates are not ordered
@@ -107,6 +107,24 @@ class ExtraMonthSchedule:
             maximum=Decimal(1),
         )
 
+    @property
+    def advances(self) -> bool:
+        """Whether the fourteenth is paid before its calendar year closes."""
+        return (
+            self.kind is ExtraMonthKind.FOURTEENTH
+            and self.accrual_window_start_month == 1
+            and self.payment_month < 12
+        )
+
+    def payment_year_for(self, day: date) -> int:
+        """Return the payment year whose accrual window contains ``day``.
+
+        Returns:
+            The same calendar year for an advance, otherwise the year of
+            the window whose closing month is on or after ``day``.
+        """
+        return day.year + (not self.advances and day.month > self.payment_month)
+
     def accrual_window(
         self, year: int, started_on: date | None = None
     ) -> AccrualWindow:
@@ -120,15 +138,16 @@ class ExtraMonthSchedule:
         Returns:
             The window from ``accrual_window_start_month`` (of the previous
             year when it follows ``payment_month``) to the end of
-            ``payment_month``.
+            ``payment_month``, or December for a calendar-year advance.
         """
         crosses_year = self.accrual_window_start_month > self.payment_month
         start_year = year - 1 if crosses_year else year
         nominal_start = date(start_year, self.accrual_window_start_month, 1)
-        last_day = calendar.monthrange(year, self.payment_month)[1]
+        end_month = 12 if self.advances else self.payment_month
+        last_day = calendar.monthrange(year, end_month)[1]
         start = nominal_start if started_on is None else max(nominal_start, started_on)
         return AccrualWindow(
             nominal_start=nominal_start,
             start=start,
-            end=date(year, self.payment_month, last_day),
+            end=date(year, end_month, last_day),
         )

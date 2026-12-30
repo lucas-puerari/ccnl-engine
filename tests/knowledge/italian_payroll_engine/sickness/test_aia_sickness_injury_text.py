@@ -7,9 +7,7 @@ the oncological and chronic degenerative diseases "i primi sei mesi di
 conservazione del posto saranno retribuiti al cinquanta per cento", the
 comporto rising to eighteen months.
 
-The clause sums sickness and injury within twelve months; the engine counts
-each injury episode alone (the worker-favourable side), so the census rows
-stay unverified.
+Sickness and work injury share the same twelve-month economic window.
 """
 
 from __future__ import annotations
@@ -32,11 +30,14 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.events import SeriousIllnessKind, WorkInjuryEvent
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
+    InpsBaseYtd,
     NoPensionFund,
+    OpeningBalances,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
+from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
 from italian_payroll_engine.sickness.day.models import SickPayRules
 from italian_payroll_engine.sickness.history import SicknessHistory
 from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
@@ -83,7 +84,21 @@ def test_an_oncological_disease_keeps_half_pay_past_the_year() -> None:
     assert _day(400, SeriousIllnessKind.ONCOLOGICAL) == (False, Decimal("0.50"))
 
 
-def _top_up(month: int) -> Decimal:
+def _top_up(
+    month: int,
+    event: WorkInjuryEvent | None = None,
+    earlier: tuple[SicknessEpisode, ...] = (),
+) -> Decimal:
+    opening = PayrollEngine.import_opening_balances(
+        OpeningBalances(
+            tax_year=2026,
+            inps_bases=(InpsBaseYtd(2026, Decimal(0), Decimal(0)),),
+            recoveries=(),
+            surtax_obligations=(),
+            sickness_episodes=earlier,
+            sickness_known_from=_HIRED,
+        )
+    )
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, month),
@@ -98,7 +113,10 @@ def _top_up(month: int) -> Decimal:
                 tfr_treasury_fund=False,
             ),
             employer=EmployerProfile(headcount=Headcount(20)),
-            facts=PeriodFacts(events=(WorkInjuryEvent(_START, date(2026, 12, 31)),)),
+            opening_state=opening,
+            facts=PeriodFacts(
+                events=(event or WorkInjuryEvent(_START, date(2026, 12, 31)),)
+            ),
         )
     )
     return sum(
@@ -115,3 +133,29 @@ def test_an_injury_in_the_first_six_months_is_topped_up() -> None:
 def test_an_injury_past_six_months_is_inail_alone() -> None:
     """August, days 213-243: half the pay is below INAIL's 75%, no top-up."""
     assert _top_up(8) == 0
+
+
+@pytest.mark.parametrize(("year", "expected"), [(2025, "31.06"), (2026, "0.00")])
+def test_august_injury_shares_the_rolling_sickness_window(
+    year: int, expected: str
+) -> None:
+    """The 7 August quota is 77.65; INAIL pays 46.59, above the 50% target."""
+    earlier = SicknessEpisode("earlier", date(year, 1, 1), date(year, 7, 2))
+    injury = WorkInjuryEvent(
+        date(2026, 8, 3), date(2026, 8, 7), inail_extra_months_pay=Decimal(0)
+    )
+    assert _top_up(8, injury, (earlier,)) == Decimal(expected)
+
+
+def test_earlier_injury_halves_the_sickness_target() -> None:
+    """183 injury days following 1 January leave a sickness quota of 50%."""
+    work = load_ccnl(_AIA).work_rules
+    assert work is not None
+    assert work.sickness_rules is not None
+    worker = SicknessWorker(injury_spans=((_START, date(2026, 7, 3)),))
+    rules = SickPayRules(
+        load_sick_pay_rates(), True, work.sickness_rules, worker=worker
+    )
+    day = date(2026, 8, 7)
+    treatment = rules.treatment(SicknessEpisode("sick", day, day), SicknessHistory())
+    assert treatment(1, day).carenza_rate == Decimal("0.50")

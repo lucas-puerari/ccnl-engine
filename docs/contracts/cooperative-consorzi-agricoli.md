@@ -8,7 +8,7 @@
 | **Codice CNEL** | A016 |
 | **Ultimo rinnovo** | 19 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 17 su 141 |
+| **Clausole con risposta** | 19 su 141 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -131,7 +131,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Domeniche e festività (3 clausole) | Art. 28 | non ancora calcolata |
-    | Domeniche e festività (2 clausole) | Art. 46 | calcolata, lettura da confermare |
+    | Domeniche e festività (2 clausole) | Art. 46 | calcolata |
     | Domeniche e festività (2 clausole) | Art. 58 | calcolata, lettura da confermare |
 
 ??? note "Ferie, permessi e congedi: 25 clausole, 1 calcolata"

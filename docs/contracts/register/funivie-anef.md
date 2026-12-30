@@ -10,7 +10,7 @@
 | **Lavoratori** | 6.364 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 6 su 102 |
+| **Clausole con risposta** | 8 su 102 |
 
 [← Scheda del contratto](../funivie-anef.md)
 

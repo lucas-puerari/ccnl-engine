@@ -144,6 +144,33 @@ def test_the_overtime_of_a_sunday(
     assert paid == [Decimal(day), Decimal(night)]
 
 
+@pytest.mark.census("cooperative-consorzi-agricoli")
+@pytest.mark.parametrize(
+    ("kind", "premium"),
+    [(HolidayWorkKind.HOLIDAY, "21.54"), (HolidayWorkKind.NIGHT_HOLIDAY, "28.01")],
+)
+def test_cooperative_holiday_work_includes_seniority(
+    kind: HolidayWorkKind, premium: str
+) -> None:
+    """Four hours at (1746.02 + 3 x 24.79) / 169 give 43.09.
+
+    Art. 46 and 48: add 21.54 (50%) or 28.01 (65%), for 64.63 or 71.10.
+    Without seniority the totals were 41.33 + 20.66 or 41.33 + 26.86.
+    """
+    result = run(
+        "regular",
+        12,
+        ccnl=_COOP,
+        hired=date(2019, 1, 1),
+        events=(HolidayWorkEvent(date(2026, 12, 8), hours=Decimal(4), kind=kind),),
+        employment={"category": WorkerCategory.IMPIEGATO},
+    )
+    assert {i.item_id: i.amount for i in result.pay_items if "_evt0" in i.item_id} == {
+        "2026-12-regular_evt0": Decimal(premium),
+        "2026-12-regular_evt0_hours": Decimal("43.09"),
+    }
+
+
 @pytest.mark.census("chimica-farmaceutica-federchimica")
 def test_the_sunday_overtime_from_the_45th_hour_of_chimica() -> None:
     """44 hours worked before: 10 x 13.830057 x 1.70 = 235.11."""

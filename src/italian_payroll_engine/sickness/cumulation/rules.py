@@ -37,6 +37,7 @@ from italian_payroll_engine.sickness.cumulation.restart import (
     chain_after_restart,
     restart_day,
 )
+from italian_payroll_engine.sickness.cumulation.shared.rules import absence_days
 from italian_payroll_engine.sickness.cumulation.worker import (
     ShortAbsence,
     SicknessWorker,
@@ -146,12 +147,7 @@ class CumulativeTreatment:
             ``window_days``; a window's sick days without a chain.
         """
         if self.cumulation.reset_after_days is None:
-            if (month := self.band.pay_year_start_month) is not None:
-                year = day.year - (day.month < month)
-                window = self._sick_days_from(date(year, month, 1), day)
-            else:
-                window = self.window_days(day, self.band.pay_window_months)
-            return ext.pay_count(self, day, window)
+            return ext.pay_count(self, day, self._pay_window_days(day))
         if lim.pays_over_comporto(self.cumulation):
             return self.comporto_count(day)
         count = lim.counter(self.cumulation, self.worker)
@@ -160,6 +156,26 @@ class CumulativeTreatment:
             return count(restart, day)
         earlier = lim.paid_before(self.cumulation, self.chain[0])
         return self._within_window(earlier + count(self.episode.started_on, day), day)
+
+    def _pay_window_days(self, day: date) -> int:
+        """Count the sickness and any shared injury days for the pay band.
+
+        Returns:
+            The number of accrued absence days in the economic window.
+        """
+        if (month := self.band.pay_year_start_month) is not None:
+            first = date(day.year - (day.month < month), month, 1)
+        elif (months := self.band.pay_window_months) is not None:
+            first = window_start(day, 0, months)
+        else:
+            first = self.window_first(day)
+        sick = self._sick_days_from(first, day)
+        if not self.cumulation.share_with_injury:
+            return sick
+        injuries = tuple(
+            (start + timedelta(days=1), end) for start, end in self.worker.injury_spans
+        )
+        return sick + absence_days(injuries, first, day)
 
     def _within_window(self, chained: int, day: date) -> int:
         """Return the ``chained`` days, at most those of the pay window.

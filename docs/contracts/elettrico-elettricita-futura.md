@@ -8,7 +8,7 @@
 | **Codice CNEL** | K051 |
 | **Ultimo rinnovo** | 11 febbraio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 11 su 246 |
+| **Clausole con risposta** | 12 su 246 |
 | **Ultimo controllo** | 29 dicembre 2026 |
 
 ## Minimo per livello
@@ -140,7 +140,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Premio di risultato | Art. 7 | non ancora calcolata |
     | Quattordicesima | Art. 16 | non ancora calcolata |
     | Quattordicesima | Art. 29 | non ancora calcolata |
-    | Quattordicesima | Art. 40 | calcolata, lettura da confermare |
+    | Quattordicesima | Art. 40 | calcolata |
     | Tredicesima | Art. 16 | non ancora calcolata |
     | Tredicesima | Art. 29 | non ancora calcolata |
     | Tredicesima | Art. 40 | calcolata, lettura da confermare |
