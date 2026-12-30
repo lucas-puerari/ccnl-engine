@@ -64,6 +64,8 @@ a ogni livello sono elencati in
 | `edilizia-pmi-confapi-aniem` | 4 | ordinary month, 2026-03, dati fittizi | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, employee_contributions | employer_contributions, tax, net, tfr, employer_cost | nessuno |
 | `terziario-confesercenti` | IV | ordinary month, 2026-03, dati fittizi | PagheOpen 02.80.34, tables of 2026-10-15 | tfr | employee_contributions, employer_contributions, tax, net | base_salary, gross, employer_cost |
 | `terziario-confesercenti` | VI | ordinary month, 2026-03, dati fittizi | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | nessuno |
+| `vigilanza-privata-assiv` | 4 | ordinary month, 2026-03, dati fittizi | PagheOpen 02.80.34, tables of 2026-10-15 | tfr | employee_contributions, employer_contributions, tax, net | base_salary, gross, employer_cost |
+| `vigilanza-privata-assiv` | 4 | ordinary month, 2026-03, dati fittizi | PagheOpen 02.80.34, tables of 2026-10-15 | nessuno | base_salary, gross, employee_contributions, employer_contributions, tfr, employer_cost | tax, net |
 | `chimica-affini-pmi-unionchimica` | D | ordinary month, 2026-03, dati fittizi, `chimica` | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, employee_contributions, tfr | employer_contributions, tax, net, employer_cost | nessuno |
 | `scuole-materne-fism` | VI | ordinary month, 2026-03, dati fittizi | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | nessuno |
 | `scuole-materne-fism` | I | ordinary month, 2026-03, dati fittizi | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | nessuno |
@@ -115,6 +117,7 @@ Totali corrispondenti a un risultato indipendente per CCNL (pacchetti di verific
 - `legno-lapidei-artigianato-confartigianato`: tfr
 - `edilizia-pmi-confapi-aniem`: base_salary, gross, employee_contributions
 - `terziario-confesercenti`: base_salary, gross, tfr
+- `vigilanza-privata-assiv`: tfr
 - `chimica-affini-pmi-unionchimica`: base_salary, gross, employee_contributions, tfr
 - `scuole-materne-fism`: base_salary, gross, tfr
 - `portieri-fabbricati-confedilizia`: base_salary, gross, tfr
@@ -162,6 +165,7 @@ Prova di ogni totale dei CCNL verificati: `indipendente` indica un risultato est
 | `legno-lapidei-artigianato-confartigianato` | spiegato | spiegato | spiegato | spiegato | spiegato | spiegato | indipendente | spiegato |
 | `edilizia-pmi-confapi-aniem` | indipendente | indipendente | indipendente | spiegato | spiegato | spiegato | spiegato | spiegato |
 | `terziario-confesercenti` | indipendente | indipendente | spiegato | spiegato | spiegato | spiegato | indipendente | spiegato |
+| `vigilanza-privata-assiv` | spiegato | spiegato | spiegato | spiegato | spiegato | spiegato | indipendente | spiegato |
 | `chimica-affini-pmi-unionchimica` | indipendente | indipendente | indipendente | spiegato | spiegato | spiegato | indipendente | spiegato |
 | `scuole-materne-fism` | indipendente | indipendente | spiegato | spiegato | spiegato | spiegato | indipendente | spiegato |
 | `portieri-fabbricati-confedilizia` | indipendente | indipendente | spiegato | spiegato | spiegato | spiegato | indipendente | spiegato |
@@ -172,7 +176,7 @@ Prova di ogni totale dei CCNL verificati: `indipendente` indica un risultato est
 | `autoscuole-unasca` | spiegato | spiegato | spiegato | spiegato | indipendente | spiegato | indipendente | spiegato |
 | `aziende-termali-federterme` | spiegato | spiegato | spiegato | spiegato | spiegato | spiegato | spiegato | spiegato |
 
-Totali con un confronto indipendente: 121 su 328; netto 5 su 41; costo del datore 1 su 41.
+Totali con un confronto indipendente: 122 su 336; netto 5 su 42; costo del datore 1 su 42.
 
 Cosa il risultato esterno non prova e quale testo lo prova:
 
@@ -356,6 +360,7 @@ Cosa il risultato esterno non prova e quale testo lo prova:
 | `legno-lapidei-artigianato-confartigianato` | ai_verified | busta paga generata con dati fittizi, pacchetto di verifica | nessuno | nessuno | nessuno | nessuno | base_salary (risultato esterno), employee_contributions (risultato esterno), employer_contributions (risultato esterno), employer_cost (risultato esterno), gross (risultato esterno), net (risultato esterno), tax (risultato esterno), tfr (risultato esterno) | nessuno | nessuno | corrispondenza, differenza spiegata | 2026-12-30 | 2027-02-28 |
 | `edilizia-pmi-confapi-aniem` | ai_verified | busta paga generata con dati fittizi, fonte primaria, pacchetto di verifica | mese ordinario | tempo indeterminato, tempo pieno | nessuno | nessuno | base_salary (risultato esterno), employee_contributions (risultato esterno), employer_contributions (risultato esterno), employer_cost (risultato esterno), gross (risultato esterno), net (risultato esterno), tax (risultato esterno), tfr (risultato esterno) | fixed_allowances (legato alla fonte) | nessuno | corrispondenza, differenza spiegata | 2026-12-27 | 2027-02-28 |
 | `terziario-confesercenti` | ai_verified | busta paga generata con dati fittizi, fonte primaria, pacchetto di verifica | conguaglio, extra month, mese ordinario, termination | tempo indeterminato, tempo pieno | nessuno | headcount above 15, tranche of November, trattamento integrativo and somma esente bands | base_salary (risultato esterno), employee_contributions (risultato esterno), employer_contributions (risultato esterno), employer_cost (risultato esterno), gross (risultato esterno), net (risultato esterno), tax (risultato esterno), tfr (risultato esterno) | fixed_allowances (legato alla fonte) | nessuno | corrispondenza, differenza spiegata | 2026-12-26 | 2027-03-31 |
+| `vigilanza-privata-assiv` | ai_verified | busta paga generata con dati fittizi, pacchetto di verifica | nessuno | nessuno | nessuno | nessuno | base_salary (risultato esterno), employee_contributions (risultato esterno), employer_contributions (risultato esterno), employer_cost (risultato esterno), gross (risultato esterno), net (risultato esterno), tax (risultato esterno), tfr (risultato esterno) | nessuno | nessuno | corrispondenza, differenza spiegata | 2026-12-30 | 2027-02-28 |
 | `chimica-affini-pmi-unionchimica` | ai_verified | busta paga generata con dati fittizi, pacchetto di verifica | nessuno | nessuno | nessuno | nessuno | base_salary (risultato esterno), employee_contributions (risultato esterno), employer_contributions (risultato esterno), employer_cost (risultato esterno), gross (risultato esterno), net (risultato esterno), tax (risultato esterno), tfr (risultato esterno) | nessuno | nessuno | corrispondenza, differenza spiegata | 2026-12-26 | 2027-05-01 |
 | `scuole-materne-fism` | ai_verified | busta paga generata con dati fittizi, pacchetto di verifica | nessuno | nessuno | nessuno | nessuno | base_salary (risultato esterno), employee_contributions (risultato esterno), employer_contributions (risultato esterno), employer_cost (risultato esterno), gross (risultato esterno), net (risultato esterno), tax (risultato esterno), tfr (risultato esterno) | nessuno | nessuno | corrispondenza, differenza spiegata | 2026-12-26 | 2027-01-31 |
 | `portieri-fabbricati-confedilizia` | ai_verified | busta paga generata con dati fittizi, pacchetto di verifica | nessuno | nessuno | nessuno | nessuno | base_salary (risultato esterno), employee_contributions (risultato esterno), employer_contributions (risultato esterno), employer_cost (risultato esterno), gross (risultato esterno), net (risultato esterno), tax (risultato esterno), tfr (risultato esterno) | nessuno | nessuno | corrispondenza, differenza spiegata | 2026-12-27 | 2027-01-31 |
@@ -367,4 +372,4 @@ Cosa il risultato esterno non prova e quale testo lo prova:
 | `autoscuole-unasca` | ai_verified | busta paga generata con dati fittizi, fonte primaria, pacchetto di verifica | conguaglio, extra month, mese ordinario, termination | tempo indeterminato, tempo pieno | nessuno | headcount 50, holidays on a Saturday or a Sunday, tranche of November, trattamento integrativo and somma esente bands | base_salary (risultato esterno), employee_contributions (risultato esterno), employer_contributions (risultato esterno), employer_cost (risultato esterno), gross (risultato esterno), net (risultato esterno), tax (risultato esterno), tfr (risultato esterno) | fixed_allowances (legato alla fonte) | nessuno | corrispondenza, differenza spiegata | 2026-12-26 | 2027-01-31 |
 | `aziende-termali-federterme` | ai_verified | busta paga generata con dati fittizi, fonte primaria, pacchetto di verifica | mese ordinario | tempo indeterminato, tempo pieno | nessuno | nessuno | base_salary (risultato esterno), employee_contributions (risultato esterno), employer_contributions (risultato esterno), employer_cost (risultato esterno), gross (risultato esterno), net (risultato esterno), tax (risultato esterno), tfr (risultato esterno) | fixed_allowances (legato alla fonte) | nessuno | corrispondenza, differenza spiegata | 2026-12-26 | 2027-01-31 |
 
-47 CCNL elencati; 0 senza prove.
+48 CCNL elencati; 0 senza prove.

@@ -11,7 +11,7 @@ from enum import StrEnum
 
 from italian_payroll_engine.validators import parse_enum
 
-__all__ = ["Rota", "check_rota"]
+__all__ = ["Rota", "check_rota", "roles_with_rota"]
 
 _PATH = "Employment.rota"
 _FEATURE = "employment_facts"
@@ -34,3 +34,23 @@ def check_rota(value: object) -> Rota | None:
     if value is None:
         return None
     return parse_enum(value, Rota, _PATH, feature=_FEATURE)
+
+
+#: Roles the rotas of the guards stand for, read by the permits of a CCNL.
+_ROLES = {Rota.FIVE_ONE: "rota_5_1", Rota.SIX_ONE_ONE: "rota_6_1_1"}
+
+
+def roles_with_rota(
+    roles: frozenset[str] | None, rota: Rota | None
+) -> frozenset[str] | None:
+    """Return the roles a worker holds, with the one of a rota of guards.
+
+    Only guards work 5+1 and 6+1+1 (ASSIV arts. 76, 77 and 83), so that rota
+    alone says which permits are due; 5+2 is of the offices too.
+
+    Returns:
+        The roles stated and the code of the rota; ``None`` when neither
+        says who the worker is.
+    """
+    code = None if rota is None else _ROLES.get(rota)
+    return roles if code is None else (roles or frozenset()) | {code}

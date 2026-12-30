@@ -54,7 +54,6 @@ def test_a_day_of_trasferta_pays_thirty_percent_of_the_daily_pay() -> None:
         days=1,
         outside_municipality=True,
         meals_lodging="none",
-        tfr_base="none",
     )
     result = _run(event, ccnl=_LEVEL)
     (decision,) = (d for d in result.decisions if d.capability == "travel_allowance")
