@@ -17,11 +17,14 @@ from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalan
 from italian_payroll_engine.leave.handlers import LeaveTerms
 from italian_payroll_engine.leave.hours.models import PeriodHours
 from italian_payroll_engine.leave.hours.services import (
+    _cashout_gap,
     day_ratio,
     hours_shares,
     month_ratio,
     taken_difference,
+    taken_parts,
 )
+from italian_payroll_engine.leave.inputs import LeaveTakenEvent
 from italian_payroll_engine.leave.models import LeaveRules
 from italian_payroll_engine.leave.settlement.basis.models import LeaveTermination
 from italian_payroll_engine.leave.settlement.models import SettlementTerms
@@ -85,6 +88,45 @@ def test_the_ratio_of_a_month_whose_hours_change() -> None:
     assert month_ratio(request) == _D(23) / _D(31)
 
 
+@pytest.mark.parametrize(
+    ("day", "week", "vacation_holiday", "bucket", "parts"),
+    [
+        (10, 5, False, _FERIE, (("4", "1"), ("6", "0.5"))),
+        (10, 6, False, _FERIE, (("5", "1"), ("5", "0.5"))),
+        (10, 6, True, _FERIE, (("4", "1"), ("6", "0.5"))),
+        (1, 5, False, _FERIE, (("10", "1"),)),
+        (16, 5, False, _FERIE, (("10", "0.5"),)),
+        (10, 5, False, LeaveBucket.ROL, (("10", "1"),)),
+    ],
+)
+def test_taken_parts_respects_the_leave_week(
+    day: int,
+    week: int,
+    *,
+    vacation_holiday: bool,
+    bucket: LeaveBucket,
+    parts: tuple[tuple[str, str], ...],
+) -> None:
+    """Split the same ten units, with Saturday and holidays as configured."""
+    request = _request(20, 40, *_CHANGE)
+    event = LeaveTakenEvent(date(2026, 7, day), bucket, _D(10))
+    holidays = frozenset({date(2026, 7, 13)}) if vacation_holiday else frozenset()
+    assert taken_parts(request, event, week_days=week, holidays=holidays) == tuple(
+        (_D(size), _D(rate)) for size, rate in parts
+    )
+
+
+def test_taken_parts_does_not_add_empty_stretches() -> None:
+    """Starting on Sunday adds no days before the Monday hours change."""
+    request = _request(
+        20, 40, _CHANGE[0], replace(_CHANGE[1], starts_on=date(2026, 7, 13))
+    )
+    event = LeaveTakenEvent(date(2026, 7, 12), _FERIE, _D("1.5"))
+    assert taken_parts(request, event, week_days=6, holidays=frozenset()) == (
+        (_D("1.5"), _D("0.5")),
+    )
+
+
 def _balance(
     accrued: str, held: str | None, year: int = 2026, *, taken: str = "0"
 ) -> LeaveBalance:
@@ -126,6 +168,14 @@ def test_cashout_combines_known_and_unknown_portions() -> None:
     ) == {_FERIE: _D("1.52")}
 
 
+def test_cashout_multiplies_the_hours_and_pay_shares() -> None:
+    """Two full days double at 1.1 of closing pay; three unknown use 1.2."""
+    portions = ((_D(24), _D(1)), (_D(36), None))
+    assert _cashout_gap(
+        portions, _D("0.5"), floored=True, unknown=_D("1.2"), known=_D("1.1")
+    ) == _D(36)  # Eight instead of five closing-rate days.
+
+
 def test_default_floor_applies_to_each_lot() -> None:
     """Two quarter-time and two full-time days at half time gain one full day."""
     balance = replace(
@@ -151,8 +201,7 @@ def test_a_clause_on_the_part_time_workers(year: int) -> None:
     assert _shares(few, ratio="0.5", clause=_PART_TIMERS) == {_FERIE: _D("0.5")}
     permit = replace(few, bucket=LeaveBucket.GIORNATE_PERMESSO)
     assert _shares(few, permit, clause=_PART_TIMERS) == {
-        _FERIE: _D(1),
-        LeaveBucket.GIORNATE_PERMESSO: _D(1),
+        LeaveBucket.GIORNATE_PERMESSO: _D(1)
     }
     assert _shares(whole, ratio="0.5", clause=_PART_TIMERS) == {_FERIE: _D(2)}
 
@@ -203,6 +252,7 @@ def _terms(basis: LeaveTermination | None, ratio: str | None = None) -> Settleme
         competence_period=CompetencePeriod(year=2026, month=7),
         payment_date=date(2026, 7, 31),
         tag="run-x",
+        full_time_hours_pay=_D(2200),
         resolver=load_policy_resolver(),
         context=PolicyContext(year=2026, as_of=date(2026, 7, 31)),
     )
@@ -218,8 +268,7 @@ def test_ferie_uses_the_payment_year_for_calendar_year_clauses() -> None:
     account = LeaveAccount((ferie, replace(ferie, bucket=permit)))
     terms = replace(_terms(_BASIS), payment_date=date(2027, 1, 1))
     assert hours_shares(account, 2026, _D(1), _CLAUSE, payment_year=2027) == {
-        _FERIE: _D(1),
-        permit: _D("0.5"),
+        permit: _D("0.5")
     }
     after = account.taken(_FERIE, 2026, _D(4)).taken(permit, 2026, _D(4))
     paid = taken_difference(((account, _D(1)), (after, _D(1))), terms, _CLAUSE)
@@ -255,7 +304,7 @@ def test_the_item_of_the_days_taken() -> None:
 
 def test_the_day_on_an_element_out_of_the_tfr() -> None:
     """220.00 of the 2,200.00 are out of it: 10.00 of the 100.00 of the day."""
-    terms = replace(_terms(_BASIS), outside_tfr=_D(220))
+    terms = replace(_terms(_BASIS), full_time_hours_outside_tfr=_D(220))
     paid = taken_difference(_taken(_balance("10", "7.5")), terms, _CLAUSE)
 
     assert paid is not None

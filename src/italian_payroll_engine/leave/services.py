@@ -29,7 +29,10 @@ from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
 )
-from italian_payroll_engine.employment.full_time.rules import part_time_ratio
+from italian_payroll_engine.employment.full_time.rules import (
+    hours_changes,
+    part_time_ratio,
+)
 from italian_payroll_engine.leave.accrual.ferie.rules import leave_year
 from italian_payroll_engine.leave.accrual.rules import accrue_month
 from italian_payroll_engine.leave.accrual.services import accrual_facts
@@ -54,9 +57,9 @@ from italian_payroll_engine.leave.flexibility.services import (
 from italian_payroll_engine.leave.handlers import LeaveTerms
 from italian_payroll_engine.leave.hours.change.rules import ferie_share
 from italian_payroll_engine.leave.hours.services import (
-    day_ratio,
     hours_shares,
     taken_difference,
+    taken_parts,
 )
 from italian_payroll_engine.leave.hours.unstated.rules import hours_notice
 from italian_payroll_engine.leave.inputs import LeaveTakenEvent
@@ -127,6 +130,55 @@ def _monthly_pay(ctx: RunContext, chain: MonthlyPayChain) -> Decimal:
     return money(fixed + run_pay_share(ctx))
 
 
+def _exit_hours_shares(
+    ctx: RunContext, terms: LeaveTerms, account: LeaveAccount, monthly: Decimal
+) -> dict[LeaveBucket, Decimal]:
+    """Keep the pay floor separately from the hours valuation of known lots.
+
+    Returns:
+        The non-default pay shares of the leave buckets.
+    """
+    chains = ctx.month_chains
+    ratio = part_time_ratio(ctx.request) or Decimal(1)
+    pays = [_monthly_pay(ctx, chain) for _, chain in chains.stretches]
+    mean = _monthly_pay(ctx, chains.month)
+    fallback = ferie_share(account, monthly, mean, pays)
+    unknown = fallback.get(LeaveBucket.FERIE, Decimal(1))
+    # Known lots already account for the hours change. Compare rates at
+    # closing hours so the pay floor cannot count that change a second time.
+    known = unknown
+    if hours_changes(ctx.request):
+        mean = _monthly_pay(ctx, chains.full_time.scaled_for_part_time(ratio))
+        known = ferie_share(account, monthly, mean, pays).get(
+            LeaveBucket.FERIE, Decimal(1)
+        )
+    return fallback | hours_shares(
+        account,
+        ctx.cp.year,
+        ratio,
+        terms.period_hours,
+        unknown_ferie_share=unknown,
+        known_ferie_share=known,
+        payment_year=ctx.contract.tctx.payment.year,
+    )
+
+
+def _proportional_chain(ctx: RunContext) -> MonthlyPayChain:
+    """Select the pay elements that may be adjusted for accrual hours.
+
+    Returns:
+        The closing full-time chain stripped of non-proportional allowances.
+    """
+    chains = ctx.month_chains
+    full = chains.full_stretches[-1] if chains.full_stretches else chains.full_time
+    return replace(
+        full,
+        allowances=tuple(
+            (a, v) for a, v in full.allowances if a.part_time_proportionable
+        ),
+    )
+
+
 def _settlement_terms(
     ctx: RunContext, terms: LeaveTerms, account: LeaveAccount | None = None
 ) -> SettlementTerms:
@@ -142,26 +194,18 @@ def _settlement_terms(
     period = ctx.request.employment_period
     divisor = ccnl.parameters.hourly_divisor.period_at(competence)
     chains = ctx.month_chains
-    pays = [_monthly_pay(ctx, chain) for _, chain in chains.stretches]
-    monthly, mean = (_monthly_pay(ctx, c) for c in (chains.closing, chains.month))
-    ratio = part_time_ratio(ctx.request)
+    monthly = _monthly_pay(ctx, chains.closing)
     kept = LeaveAccount() if account is None else account
-    fallback = ferie_share(kept, monthly, mean, pays)
+    proportional = _proportional_chain(ctx)
     return SettlementTerms(
         leave=terms,
         monthly_pay=monthly,
         hourly_divisor=None if divisor is None else divisor.value,
         hourly_pay_elements=ctx.request.hourly_pay_elements,
-        part_time_ratio=ratio,
-        hours_shares=fallback
-        | hours_shares(
-            kept,
-            competence.year,
-            ratio or Decimal(1),
-            terms.period_hours,
-            unknown_ferie_share=fallback.get(LeaveBucket.FERIE, Decimal(1)),
-            payment_year=ctx.contract.tctx.payment.year,
-        ),
+        part_time_ratio=part_time_ratio(ctx.request),
+        hours_shares={}
+        if account is None
+        else _exit_hours_shares(ctx, terms, kept, monthly),
         competence_period=ctx.cp,
         payment_date=ctx.contract.tctx.payment,
         tag=ctx.run_id,
@@ -180,6 +224,10 @@ def _settlement_terms(
         else period.leave_cashout_eligible,
         outside_tfr=outside_tfr(chains.closing)
         + shift_average_outside_tfr(ccnl, ctx.request),
+        full_time_hours_pay=proportional.base
+        + proportional.seniority
+        + indemnity_allowances(proportional),
+        full_time_hours_outside_tfr=outside_tfr(proportional),
     )
 
 
@@ -192,11 +240,23 @@ def _taken(
         The account after it, and the difference of days matured at other hours.
     """
     after = [(account, Decimal(1))]
-    for event in ctx.request.events:
+    request = ctx.request
+    week = request.full_time_week_days or 5
+    ferie_week = None if terms.rules is None else terms.rules.ferie_week_days
+    holidays = (
+        ctx.repo.load_national_holidays().in_year(ctx.cp.year)
+        if hours_changes(request)
+        else frozenset()
+    )
+    for event in request.events:
         if isinstance(event, LeaveTakenEvent) and terms.counts(event.bucket):
             year = leave_year(terms.rules, event.event_date)
-            account = account.taken(event.bucket, year, event.quantity)
-            after.append((account, day_ratio(ctx.request, event.event_date)))
+            days = (ferie_week or week) if event.bucket is LeaveBucket.FERIE else week
+            for quantity, ratio in taken_parts(
+                request, event, week_days=days, holidays=holidays
+            ):
+                account = account.taken(event.bucket, year, quantity)
+                after.append((account, ratio))
     clause = terms.period_hours
     if len(after) == 1:
         return account, None
