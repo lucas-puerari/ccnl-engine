@@ -12,7 +12,7 @@ La quota può dipendere dal tipo di rapporto, dal settore e dalle dimensioni del
 
 Per i datori fino a nove dipendenti, l'aliquota IVS datoriale dell'apprendistato passa dall'1,5% al 3% e poi al 10%. Durante la formazione, se l'anniversario cade il primo del mese, la nuova aliquota vale da quel mese; se cade più avanti, vale dal mese successivo. È una lettura dichiarata: la circolare INPS 108/2018, par. 3.2, non indica come ripartire il mese dell'anniversario.
 
-Nei dodici mesi dopo la formazione si mantiene lo scaglione dell'ultimo mese di apprendistato, salvo le assunzioni escluse dall'art. 47, comma 4, del D.Lgs. 81/2015.
+Nei dodici mesi dopo la formazione si mantiene lo scaglione dell'ultimo mese di apprendistato, salvo le assunzioni escluse dall'art. 47, comma 4, del D.Lgs. 81/2015. Se al datore spetta la riduzione del FIS dallo 0,50% allo 0,30%, si riducono anche le quote FIS dell'apprendista e del suo datore (circolare INPS 5/2025, par. 2.1).
 
 ## Minimo contributivo del part-time
 
