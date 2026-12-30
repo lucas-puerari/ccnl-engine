@@ -2228,7 +2228,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_risk_stops_when_the_cash_assignment_stops"
       ],
-      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; part-time floor remains open."
+      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; the distinct short-duty role applies the part-time floor."
     },
     {
       "id": "risk_allowance_cash",
@@ -2245,7 +2245,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[3A1-a-busy-126.62]"
       ],
-      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; part-time floor remains open. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties."
+      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; the distinct short-duty role applies the part-time floor. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties."
     },
     {
       "id": "risk_allowance_cash_handling_long_shift",
@@ -2262,7 +2262,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_long_teller_shift_raises_monthly_cash_risk[over5-151.94]"
       ],
-      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; part-time floor remains open. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties. Annex 5 p. 301 sets a proportional increase capped at 20%; the fixed over5 role is only for a certified ceiling, not an intermediate rate."
+      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; the distinct short-duty role applies the part-time floor. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties. Annex 5 p. 301 sets a proportional increase capped at 20%; certify daily desk hours using cash_duty_days with the standard role to apply (hours above five) / five, capped at 20%; the fixed over5 role still certifies the full ceiling."
     },
     {
       "id": "risk_allowance_cash_profiles",
@@ -2282,7 +2282,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[QD2-g-other-36.38]",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[1e2A-h-other-27.23]"
       ],
-      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; part-time floor remains open. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties."
+      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; the distinct short-duty role applies the part-time floor. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties."
     },
     {
       "id": "risk_allowance_long_teller_shift",
@@ -2299,7 +2299,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_long_teller_shift_raises_monthly_cash_risk[over6-173.22]"
       ],
-      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; part-time floor remains open. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties. Above six hours apply 1.20 x 1.14 under the worker-favourable reading."
+      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; the distinct short-duty role applies the part-time floor. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties. Above six hours apply 1.20 x 1.14 under the worker-favourable reading."
     },
     {
       "id": "risk_allowance_part_time",

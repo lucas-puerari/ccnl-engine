@@ -6,6 +6,7 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.period.facts.inputs import PeriodFacts
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("bancari-abi")
@@ -101,3 +102,18 @@ def test_risk_stops_when_the_cash_assignment_stops() -> None:
     )
     unassigned = commercio_run(ccnl_id="bancari-abi", level_code="3A1")
     assert assigned.period_gross - unassigned.period_gross == Decimal("126.62")
+
+
+@pytest.mark.parametrize(
+    ("role", "expected"), [("cash_a_busy", "139.28"), ("cash_duty_a_busy", "3.40")]
+)
+def test_cash_role_uses_certified_desk_hours(role: str, expected: str) -> None:
+    """Five and a half hours raise EUR 126.62 by 10%; a daily role also prorates."""
+    ordinary = commercio_run(ccnl_id="bancari-abi", level_code="3A1")
+    desk = commercio_run(
+        ccnl_id="bancari-abi",
+        level_code="3A1",
+        roles=frozenset({role}),
+        facts=PeriodFacts(cash_duty_days=((Decimal("5.5"), Decimal("7.5")),)),
+    )
+    assert desk.period_gross - ordinary.period_gross == Decimal(expected)

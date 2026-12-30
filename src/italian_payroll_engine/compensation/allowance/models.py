@@ -1,5 +1,7 @@
 """Allowance models for contractual and individual remuneration."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 from typing import Annotated, Literal, Self
@@ -7,6 +9,7 @@ from typing import Annotated, Literal, Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.compensation.allowance.duration import DutyIncrease
 from italian_payroll_engine.compensation.allowance.term.models import AppointmentLimit
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
@@ -169,6 +172,7 @@ class Allowance(BaseModel):
 
     code: str
     description: str
+    duty_increase: DutyIncrease | None = None
     monthly: TimeSeries
     hourly: TimeSeries | None = None
     month_hours_cap: int | None = Field(None, ge=1)
