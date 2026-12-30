@@ -46,6 +46,14 @@ def test_a_month_of_recall(category: object) -> None:
     assert paid(result, tfr) >= paid(plain, tfr)
 
 
+def test_national_holiday_on_sunday_during_a_full_month_of_recall() -> None:
+    """October 4: 2,241.07 / 26 rounds to 86.20, separate from the indemnity."""
+    result = run(10, MilitaryRecallEvent(date(2026, 10, 1), _LAST))
+
+    assert paid(result, "sunday_holiday_2026-10-regular") == Decimal("86.20")
+    assert paid(result, "_inps") == Decimal("2427.83")
+
+
 def test_the_days_after_two_months() -> None:
     """The third month: 2,427.83 less 1,500 of military pay, 927.83."""
     start = date(2026, 8, 1)
