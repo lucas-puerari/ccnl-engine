@@ -230,7 +230,7 @@ def test_the_ferie_of_an_earlier_year() -> None:
 
 def test_a_balance_without_its_hours_takes_the_pay_in_force() -> None:
     """An import that does not say at which hours the days matured."""
-    balance = LeaveBalance(_FERIE, 2026, Decimal(264), Decimal(0), hours_changed=True)
+    balance = LeaveBalance(_FERIE, 2026, Decimal(264), Decimal(0))
     state = _state(_STAFF, 12, 40, 20)
     account = LeaveAccount((balance,))
     state = replace(state, accrual=replace(state.accrual, leave=account))
@@ -248,21 +248,27 @@ def test_a_balance_without_its_hours_takes_the_pay_in_force() -> None:
     assert notice.blocks is False
 
 
-def test_no_notice_without_a_stated_change() -> None:
-    """The import alone does not say that the worker changed hours."""
+def test_the_notice_keeps_the_main_conditions() -> None:
+    """Ten imported days at current hours, no hours supplement."""
     balance = LeaveBalance(_FERIE, 2025, Decimal(264), Decimal(0))
-    taken = LeaveTakenEvent(date(2026, 11, 10), _FERIE, Decimal(5))
+    taken = LeaveTakenEvent(date(2026, 7, 13), _FERIE, Decimal(10))
 
-    def codes(first: int, then: int) -> set[str]:
-        state = _state(_STAFF, 10, first, then)
+    def messages(first: int, then: int) -> list[str]:
+        state = _state(_STAFF, 6, first, then)
         account = state.accrual.leave.with_balances(balance)
         state = replace(state, accrual=replace(state.accrual, leave=account))
-        run = PayrollRun.regular(2026, 11)
-        return {i.code for i in _run(run, _worker(_STAFF, then), state, taken).issues}
+        result = _run(PayrollRun.regular(2026, 7), _worker(_STAFF, then), state, taken)
+        assert _paid(result, "leave_hours") == []
+        return [i.message for i in result.issues if i.code == "leave_hours_unstated"]
 
-    assert "leave_hours_unstated" not in codes(40, 40)
-    assert "leave_hours_unstated" not in codes(20, 40)
-    assert "leave_hours_unstated" not in codes(20, 20)
+    expected = (
+        "the balance of ferie 2025 does not say at which hours its days matured: "
+        "they are worth the pay in force; state LeaveBalance.hours_twelfths "
+        "if the hours were others"
+    )
+    assert messages(40, 40) == []
+    assert messages(20, 40) == [expected]
+    assert messages(20, 20) == [expected]
 
 
 def test_an_imported_year_beside_one_that_keeps_its_hours() -> None:

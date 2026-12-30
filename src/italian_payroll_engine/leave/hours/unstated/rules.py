@@ -1,4 +1,4 @@
-"""Notice of ferie paid without its accrual ratio after a stated change."""
+"""Notice of leave paid without its accrual working time."""
 
 from __future__ import annotations
 
@@ -9,8 +9,12 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
-from italian_payroll_engine.employment.full_time.rules import hours_changes
+from italian_payroll_engine.employment.full_time.rules import (
+    hours_changes,
+    part_time_ratio,
+)
 from italian_payroll_engine.leave.hours.rules import hours_lots, split_hours
+from italian_payroll_engine.leave.hours.services import day_ratio
 from italian_payroll_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
@@ -34,31 +38,62 @@ def _unknown_paid(before: LeaveBalance, after: LeaveBalance) -> bool:
     return any(ratio is None for _, ratio in lots)
 
 
+def _hours_matter(request: PeriodCalculationRequest) -> bool:
+    """Check current stretches and extra-month accrual for part-time work.
+
+    Returns:
+        Whether the current or historical hours can matter to the paid days.
+    """
+    windows = request.opening_state.accrual.extra_month_windows
+    return (
+        part_time_ratio(request) is not None
+        or any(day_ratio(request, s.starts_on) < 1 for s in request.month_segments)
+        or any(
+            w.weighted is not None and w.weighted < w.matured - w.unweighted
+            for w in windows
+        )
+    )
+
+
 def hours_notice(
-    request: PeriodCalculationRequest, before: LeaveAccount, after: LeaveAccount
+    request: PeriodCalculationRequest,
+    before: LeaveAccount,
+    after: LeaveAccount,
+    *,
+    period_hours: bool = False,
 ) -> tuple[CalculationIssue, ...]:
-    """Report unweighted ferie used after declared changes.
+    """Report unknown paid days under a clause or after declared changes.
 
     Returns:
         A non-blocking notice if any such days are paid; otherwise empty.
     """
-    changed = bool(hours_changes(request))
+    changed = _hours_matter(request) if period_hours else bool(hours_changes(request))
     paid = [
-        str(b.year)
+        b
         for b in before.unsettled()
-        if b.bucket is LeaveBucket.FERIE
-        and (changed or b.hours_changed)
+        if (b.bucket.unit == "days" if period_hours else b.bucket is LeaveBucket.FERIE)
+        and (changed or (not period_hours and b.hours_changed))
         and _unknown_paid(b, after.balance(b.bucket, b.year))
     ]
     if not paid:
         return ()
+    if period_hours:
+        named = ", ".join(f"{b.bucket} {b.year}" for b in paid)
+        message = (
+            f"the balance of {named} does not say at which hours its days "
+            "matured: they are worth the pay in force; state "
+            "LeaveBalance.hours_twelfths if the hours were others"
+        )
+    else:
+        years = ", ".join(str(b.year) for b in paid)
+        message = (
+            f"ferie {years} paid without its accrual working time; "
+            "state LeaveBalance.hours_lots for the days at other hours"
+        )
     return (
         CalculationIssue(
             code=LEAVE_HOURS_UNSTATED,
-            message=(
-                f"ferie {', '.join(paid)} paid without its accrual working time; "
-                "state LeaveBalance.hours_lots for the days at other hours"
-            ),
+            message=message,
             status=CalculationStatus.PROVISIONAL,
             cause=IssueCause.CONDITION,
             capability="leave",

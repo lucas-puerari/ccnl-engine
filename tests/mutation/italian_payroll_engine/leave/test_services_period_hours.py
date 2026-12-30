@@ -156,7 +156,7 @@ def test_the_days_of_the_year_matured_at_half_time(year: int, paid: str) -> None
 
 def test_the_notice_of_days_without_their_hours() -> None:
     """A balance that does not say its hours: named when paid, not when kept."""
-    account = LeaveAccount((replace(_days(2025, "10", None), hours_changed=True),))
+    account = LeaveAccount((_days(2025, "10", None),))
 
     assert "leave_hours_unstated" in _codes(_run(account, _HALF, _five(10)))
     assert "leave_hours_unstated" in _codes(_run(account, _HALF, ended_on=_ENDED))

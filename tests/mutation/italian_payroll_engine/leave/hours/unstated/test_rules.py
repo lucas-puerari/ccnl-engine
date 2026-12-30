@@ -13,7 +13,10 @@ from italian_payroll_engine.compensation.change.rules import MonthSegment
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.employment.fact.inputs import WeeklyHours
 from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
-from italian_payroll_engine.leave.hours.unstated.rules import hours_notice
+from italian_payroll_engine.leave.hours.unstated.rules import (
+    _hours_matter,
+    hours_notice,
+)
 from italian_payroll_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
@@ -34,6 +37,36 @@ def _request(first: int = 20, last: int = 20) -> PeriodCalculationRequest:
             ),
         ),
     )
+
+
+@pytest.mark.parametrize(
+    ("first", "last", "weight", "expected"),
+    [
+        (20, 20, None, True),
+        (20, 40, None, True),
+        (40, 40, 3, True),
+        (40, 40, 4, False),
+        (40, 40, None, False),
+    ],
+)
+def test_main_part_time_evidence(
+    first: int, last: int, weight: int | None, *, expected: bool
+) -> None:
+    """Use current hours, earlier stretches or the weighted extra-month accrual."""
+    request = cast("SimpleNamespace", _request(first, last))
+    request.weekly_hours = WeeklyHours(_D(last))
+    request.opening_state = SimpleNamespace(
+        accrual=SimpleNamespace(
+            extra_month_windows=(
+                SimpleNamespace(
+                    weighted=None if weight is None else _D(weight),
+                    matured=_D(5),
+                    unweighted=_D(1),
+                ),
+            )
+        )
+    )
+    assert _hours_matter(cast("PeriodCalculationRequest", request)) is expected
 
 
 def test_the_notice_names_the_affected_years() -> None:

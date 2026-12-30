@@ -89,7 +89,7 @@ def test_imported_ten_days_at_part_time(
     result = ENGINE.calculate_period(request)
     assert _amount(result, "leave_hours") == (_D(supplement) if changed else 0)
     assert result.closing_state.accrual.leave.balance(_FERIE, 2026).taken == 10
-    assert not any(i.code == "leave_hours_unstated" for i in result.issues)
+    assert any(i.code == "leave_hours_unstated" for i in result.issues) is not changed
 
 
 def test_reverse_change_at_exit_without_an_explicit_pay_clause() -> None:

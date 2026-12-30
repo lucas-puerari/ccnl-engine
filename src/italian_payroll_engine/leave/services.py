@@ -239,7 +239,9 @@ def run_leave(
     if rules is not None and rules.flexibility is not None:
         account = accrue_weeks(account, rules.flexibility, ctx.request.events, month)
     run = _paid(ctx, account, terms, bank_pay_change, year_end_change)
-    notices += hours_notice(ctx.request, account, run.account)
+    notices += hours_notice(
+        ctx.request, account, run.account, period_hours=terms.period_hours is not None
+    )
     return replace(run, issues=notices)
 
 
