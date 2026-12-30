@@ -113,6 +113,7 @@ nav = [
       { "Decisioni e versioni" = "trust/decisions.md" },
       { "Provenienza dei dati" = "trust/provenance.md" },
       { "Cosa è verificato" = "trust/what-is-verified.md" },
+      { "Confrontare due risultati" = "trust/comparing-payroll-results.md" },
       { "Verifiche per contratto" = "trust/validation-matrix.md" },
       { "Pacchetti di verifica" = "trust/validation-packet.md" },
     ]},
