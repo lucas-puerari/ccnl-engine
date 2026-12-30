@@ -4550,7 +4550,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 114 c. 16, signed PDF p. 271: \"nel mese successivo a quello di effettuazione della pre-\". Carry the computed payable overtime to the following payroll month without redating work. Preserve earning period and apply the correct tax and social-insurance posting rules separately."
+      "remediation": "Art. 114 c. 16, signed PDF p. 271: \"nel mese successivo a quello di effettuazione della pre-\". Price payable overtime against work-month facts and carry only that payable amount to the next payroll. Preserve the earning date for contribution attribution and the actual payment date for withholding; test the year boundary and prevent duplicate accrual or payment."
     },
     {
       "id": "shift_work_individual_flexibility_exclusion",
