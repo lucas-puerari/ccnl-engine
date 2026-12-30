@@ -30,6 +30,7 @@ from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.absence.month.room.models import StretchQuota
 from italian_payroll_engine.absence.month.room.services import (
     insured_in_room,
+    last_suspension,
     month_room,
 )
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
@@ -97,6 +98,17 @@ def _off(
 
 def _sick(first: int, last: int, month: int = 7) -> SicknessEpisode:
     return SicknessEpisode("s", _day(first, month), _day(last, month))
+
+
+def test_a_single_sickness_can_close_the_month() -> None:
+    """The last suspension can take all the pay, not just 24/26 in February."""
+    sickness = _sick(1, 28, month=2)
+    day = frozenset({_day(1, 2)})
+    assert last_suspension((), (), ()) is None
+    assert last_suspension((sickness,), (day,), ()) == 0
+    assert last_suspension((_parental(1, 28, month=2),), (day,), ()) == 0
+    injury = WorkInjuryEvent(_day(1, 2), _day(28, 2))
+    assert last_suspension((injury,), (day,), ()) is None
 
 
 def _run(

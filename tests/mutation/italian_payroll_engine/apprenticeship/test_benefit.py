@@ -13,12 +13,14 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine import PayrollEngine, PayrollRun, PeriodInput
 from italian_payroll_engine.apprenticeship.completion import (
     BENEFIT_HIRE_UNKNOWN,
     contribution_contract,
 )
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.apprentice.rules import on_month
 from italian_payroll_engine.employment.inputs import Apprentice, Permanent
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.errors import InvalidInputError
@@ -29,6 +31,7 @@ from italian_payroll_engine.period.services import (
     calculate_period,
 )
 from italian_payroll_engine.run.types import PeriodId
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 _END = date(2025, 12, 31)
 
@@ -109,7 +112,76 @@ def test_the_window_runs_from_the_end_for_twelve_months(
     """A month after the end, starting within twelve months of it."""
     apprentice = _apprentice()
     found = contribution_contract(apprentice, end, competence)
-    assert (found is apprentice) is kept
+    assert (found is not None) is kept
+
+
+@pytest.mark.parametrize(
+    ("months", "end", "competence", "last"),
+    [
+        (24, date(2026, 10, 31), date(2026, 11, 1), 23),
+        (30, date(2026, 10, 31), date(2027, 5, 1), 23),
+        (16, date(2026, 3, 15), date(2026, 9, 1), 10),
+        (3, date(2026, 3, 15), date(2026, 9, 1), 0),
+    ],
+)
+def test_retained_count_stops_in_the_last_training_month(
+    months: int, end: date, competence: date, last: int
+) -> None:
+    """On EUR 1,570, 3% is 47.10 and 1.5% is 23.55, not 10% or 157.00."""
+    apprentice = Apprentice(months, hired_on_unemployment_benefit=False)
+    assert contribution_contract(apprentice, end, competence) == replace(
+        apprentice, months_elapsed=last
+    )
+    excluded = replace(apprentice, hired_on_unemployment_benefit=True)
+    assert contribution_contract(excluded, end, competence) is None
+
+
+@pytest.mark.parametrize("dated", [False, True])
+@pytest.mark.parametrize(("months", "employer"), [(24, "83.50"), (12, "58.16")])
+def test_small_employer_retains_the_last_training_tier(
+    months: int, employer: str, *, dated: bool
+) -> None:
+    """EUR 1,570 x 4.94333% = 77.61, not 187.51 at 10% IVS.
+
+    This run adds November holiday pay: on EUR 1,689, 3% IVS (50.67) plus
+    1.94333% (32.83) gives 83.50 instead of 201.73. On early completion,
+    1.5% IVS plus 1.94333% gives 58.16 instead of 83.50. The worker pays 101.45.
+    """
+    hire = date(2026 - months // 12, 11, 1)
+    apprentice = Apprentice(
+        0 if dated else months,
+        months_as_of=hire if dated else None,
+        training_ends_on=date(2026, 10, 31),
+        hired_on_unemployment_benefit=False,
+    )
+    plan = year_plan(
+        2026,
+        "commercio-confcommercio",
+        "6",
+        contract_type=apprentice,
+        employment_period=EmploymentPeriod(hire) if dated else None,
+    )
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 11),
+            payment_date=date(2026, 11, 27),
+            employment=plan.employment,
+            employer=EmployerProfile(headcount=Headcount(5), fis_reduction=False),
+        )
+    )
+    assert result.contribution_breakdown.employer == Decimal(employer)
+    assert result.contribution_breakdown.employee == Decimal("101.45")
+
+
+@pytest.mark.parametrize(("day", "june"), [(1, 12), (16, 11)])
+def test_training_anniversaries_take_effect_at_the_start_of_competence(
+    day: int, june: int
+) -> None:
+    """A 1 June anniversary counts in June; a 16 June anniversary counts in July."""
+    hire = date(2025, 6, day)
+    apprentice = Apprentice(0, months_as_of=hire)
+    assert on_month(apprentice, 2026, 6, hire).months_elapsed == june
+    assert on_month(apprentice, 2026, 7, hire).months_elapsed == june + 1
 
 
 def test_the_hire_is_a_bool() -> None:

@@ -6,6 +6,7 @@ Portieri A3 in March 2026: 1,359.32 a month; an hour of overtime at 15%,
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -21,7 +22,7 @@ from italian_payroll_engine import (
     PeriodInput,
 )
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.events import BonusEvent, OvertimeEvent
 from italian_payroll_engine.fund.health.rules import fund_rate_base
 from italian_payroll_engine.fund.health.services import contractual_funds
 from italian_payroll_engine.inputs import NoPensionFund, Permanent
@@ -100,3 +101,40 @@ def test_the_rate_reads_the_base_of_the_run() -> None:
     assert fund.rate_base == "inps_pay"
     assert fund_rate_base(ctx, fund, ratei=True) == Decimal("1234.567")
     assert fund_rate_base(ctx, fund, ratei=False) == Decimal("1234.567")
+
+
+def test_fund_rate_only_charges_new_pay_in_adjustment() -> None:
+    """The 1.7% and 0.4% shares on €100 do not read €1,359.32 again."""
+    engine = PayrollEngine.bundled()
+    request = PeriodInput(
+        run=PayrollRun.regular(2026, 4),
+        payment_date=date(2026, 4, 27),
+        employment=Employment(
+            ccnl_id=_ID,
+            level_code="A3",
+            contract_type=Permanent(),
+            pension_fund=NoPensionFund(),
+            assigned_tasks={},
+        ),
+        employer=EmployerProfile(headcount=Headcount(1)),
+    )
+    regular = engine.calculate_period(request)
+    adjustment = engine.calculate_period(
+        replace(
+            request,
+            opening_state=regular.closing_state,
+            run=PayrollRun.adjustment(2026, 4),
+            facts=PeriodFacts(events=(BonusEvent(date(2026, 4, 10), Decimal(100)),)),
+        )
+    )
+    assert adjustment.period_gross == Decimal(100)
+    assert [
+        i.amount
+        for i in regular.pay_items
+        if i.item_id.startswith("assistenza_contrattuale_")
+    ] == [Decimal("23.11"), Decimal("5.44")]
+    assert [
+        i.amount
+        for i in adjustment.pay_items
+        if i.item_id.startswith("assistenza_contrattuale_")
+    ] == [Decimal("1.70"), Decimal("0.40")]

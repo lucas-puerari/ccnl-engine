@@ -205,7 +205,7 @@ def _run_handlers(
             frozenset(acc.sick_days),
             acc.sick_units,
             absent=absent_days(events, terms.employed),
-            pay_left=room is not None and room.pay - acc.absences > _CENTS,
+            pay_left=None if room is None else room.pay - acc.absences > _CENTS,
             one_quota=quota is absence_method(hourly),
         )
     )

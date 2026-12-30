@@ -67,7 +67,7 @@ from italian_payroll_engine.pay_item.models import (
 )
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.pay_item.services import _make_entry
-from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.run.models import PayrollRunId, RunKind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.fund.health.models import ContractualFund, FundAmount
@@ -142,10 +142,11 @@ def _post(
     Returns:
         The settlement and one decision per fund.
     """
+    fixed = not _regular_run_closed(ctx)
     parts = [
-        _paid(ctx, f)
+        _paid(ctx, f, fixed=fixed)
         if f.code in paid
-        else _element(ctx, element_holder(f, funds, paid))
+        else _element(ctx, element_holder(f, funds, paid) if fixed else None)
         for f in funds
     ]
     elements = (p for f, p in zip(funds, parts, strict=True) if f.code not in paid)
@@ -187,6 +188,19 @@ def _covers(ctx: RunContext, fund: ContractualFund) -> bool:
     return not extra or fund.extra_months or fund.alternative_extra_months
 
 
+def _regular_run_closed(ctx: RunContext) -> bool:
+    """Check whether an adjustment follows the regular run in its month.
+
+    Returns:
+        True only for an adjustment after the regular run of its month.
+    """
+    return (
+        ctx.run_kind is RunKind.ADJUSTMENT
+        and PayrollRunId(year=ctx.cp.year, month=ctx.cp.month, kind=RunKind.REGULAR)
+        in ctx.opening.accrual.competence_runs
+    )
+
+
 def _monthly(
     ctx: RunContext,
     fund: ContractualFund,
@@ -194,6 +208,7 @@ def _monthly(
     *,
     scaled: bool = False,
     share: Decimal | None = None,
+    include_fixed: bool = True,
 ) -> Decimal:
     """Return ``amount`` on the minimo of the run.
 
@@ -207,8 +222,10 @@ def _monthly(
     day, paid = ctx.contract.tctx.competence, ctx.chain.base
     rate_base = fund_rate_base(ctx, fund, ratei=amount is not fund.alternative)
     full = ctx.contract.level.base_salary.value_at(day)
-    fixed = _ZERO if amount.monthly is None else amount.monthly.value_at(day)
-    if amount.annual is not None:
+    fixed = _ZERO
+    if include_fixed and amount.monthly is not None:
+        fixed = amount.monthly.value_at(day)
+    if include_fixed and amount.annual is not None:
         part = _ONE_TWELFTH if share is None else share
         fixed += amount.annual.value_at(day) * part
     rate = _ZERO if amount.rate is None else amount.rate.value_at(day)
@@ -217,25 +234,50 @@ def _monthly(
     return money(fixed + rate * rate_base)
 
 
-def _paid(ctx: RunContext, fund: ContractualFund) -> ExtraMonthSettlement:
-    if ctx.run_kind in _EXTRA_KINDS and not fund.extra_months:
-        return ExtraMonthSettlement()
+def _paid_shares(
+    ctx: RunContext, fund: ContractualFund, *, fixed: bool
+) -> tuple[Decimal, Decimal]:
+    """Return employer and employee shares, excluding fixed dues if already posted.
+
+    Returns:
+        Employer and employee shares before solidarity.
+    """
     share = yearly_share(fund, ctx)
     of_firm, of_worker = first_year_shares(fund, ctx) or (share, share)
     reduced = owes_reduced_shares(fund, ctx.request)
     employer_share = fund.reduced_employer if reduced else None
     employee_share = fund.reduced_employee if reduced else None
-    employer = floored_share(
-        ctx, fund, _monthly(ctx, fund, employer_share or fund.employer, share=of_firm)
+    employer = _monthly(
+        ctx, fund, employer_share or fund.employer, share=of_firm, include_fixed=fixed
     )
-    employee = _monthly(ctx, fund, employee_share or fund.employee, share=of_worker)
+    employee = _monthly(
+        ctx, fund, employee_share or fund.employee, share=of_worker, include_fixed=fixed
+    )
     if ctx.proration.idle:  # owed for the month, no pay to withhold the share
         employee = _ZERO
+    if not fixed:
+        return employer, employee
+    employer = floored_share(ctx, fund, employer)
     if months := idle_months(fund, ctx):  # a fixed term bears the months left whole
         employee += months * (employer + _monthly(ctx, fund, fund.employee))
-    employer += enrolment_fee(fund, ctx)  # of the firm: no month left repeats it
+    return employer + enrolment_fee(fund, ctx), employee
+
+
+def _paid(
+    ctx: RunContext, fund: ContractualFund, *, fixed: bool
+) -> ExtraMonthSettlement:
+    """Post the regular shares or only the variable amounts of an adjustment.
+
+    Returns:
+        Items, entries and bases for the contributions due on the run.
+    """
+    if ctx.run_kind in _EXTRA_KINDS and not fund.extra_months:
+        return ExtraMonthSettlement()
+    employer, employee = _paid_shares(ctx, fund, fixed=fixed)
     solidarity = money(employer * fund.solidarity_rate)
     if fund.welfare:
+        if not fixed and not employer:
+            return ExtraMonthSettlement()
         return _welfare(ctx, fund, employer)
     cp, payment = ctx.cp, ctx.contract.tctx.payment
     base = f"{fund.code}_{ctx.run_id}"

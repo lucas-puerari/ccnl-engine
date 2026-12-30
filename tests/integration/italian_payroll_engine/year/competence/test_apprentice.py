@@ -224,6 +224,41 @@ def test_a_single_payslip_counts_from_the_dated_balance(hired: date | None) -> N
     assert gross(dated) == gross(Apprentice(9, track=track)) == Decimal("1431.95")
 
 
+def test_the_year_plan_keeps_the_last_training_tier() -> None:
+    """October to December use 3% IVS; November's EUR 1,689 x 3% is 50.67.
+
+    Without holiday pay, the worked base of EUR 1,570 gives 47.10, not 157.00.
+    """
+    plan = year_plan(
+        2026,
+        "commercio-confcommercio",
+        "6",
+        employment_period=EmploymentPeriod(date(2024, 11, 1)),
+        contract_type=Apprentice(
+            14, suspension_days=(), hired_on_unemployment_benefit=False
+        ),
+    )
+    plan = replace(
+        plan, employer=EmployerProfile(headcount=Headcount(5), fis_reduction=False)
+    )
+    results = _ENGINE.calculate_competence_year(plan).period_results
+    ivs = {
+        month: next(
+            c
+            for c in result.contribution_breakdown.components
+            if c.name == "ivs_employer"
+        )
+        for month in (10, 11, 12)
+        for result in results
+        if result.run is not None
+        and result.run.run_id == PayrollRun.regular(2026, month).run_id
+    }
+    assert {month: c.rate for month, c in ivs.items()} == dict.fromkeys(
+        (10, 11, 12), Decimal("0.03")
+    )
+    assert ivs[11].amount == Decimal("50.67")
+
+
 def test_last_training_month_survives_replace_and_json() -> None:
     """January pays EUR 732.90 (1,522.17 x 13/27) plus 856.91 (1,652.61 x 14/27)."""
     plan = year_plan(

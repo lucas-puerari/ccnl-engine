@@ -23,6 +23,11 @@ def on_month(
 ) -> Apprentice:
     """Return ``contract`` with the months elapsed in ``month`` of ``year``.
 
+    For employer INPS tiers, this is a declared reading: a mid-month
+    anniversary takes effect in the next competence month, one on the first
+    takes effect that month. INPS circ. 108/2018 par. 3.2 does not say how to
+    split a month at an anniversary.
+
     Returns:
         The stated count plus the hire anniversaries reached by the first
         of the competence month. If the hire is unknown, the anchor supplies
