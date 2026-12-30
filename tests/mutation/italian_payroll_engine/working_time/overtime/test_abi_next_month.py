@@ -80,9 +80,11 @@ def test_january_overtime_uses_january_pay_after_february_promotion() -> None:
         2026,
         1,
     )
+    item_id = earning.item_id
     (cash,) = (
-        e for e in due.ledger_entries
-        if e.account is AccountKind.CASH_EARNINGS and e.source_item_id == earning.item_id
+        e
+        for e in due.ledger_entries
+        if e.account is AccountKind.CASH_EARNINGS and e.source_item_id == item_id
     )
     assert cash.competence_period == earning.competence_period
     assert cash.payment_date == february.payment_date
