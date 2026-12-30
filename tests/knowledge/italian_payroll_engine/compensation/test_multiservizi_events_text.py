@@ -262,8 +262,8 @@ def test_the_pay_of_a_fixed_term_ends_with_a_third_of_it(ccnl: str) -> None:
     February has 20 working days of the 22 the month is divided by, six to the
     9th: 6/20 of the employer's share of the working days.  The two days the
     month lacks close it: the INPS pays nothing for them, so the employer owes
-    them whole, 2/22 of the pay, unless its share has ended.  It is whole for the contracts of six and 24 months and for
-    the unstated length.
+    them whole, 2/22 of the pay, unless its share has ended.  It is whole for
+    the contracts of six and 24 months and for the unstated length.
     """
     end = date(2026, 2, 28)
     short, whole = _ill(ccnl, 4, end), _ill(ccnl, 24, end)
