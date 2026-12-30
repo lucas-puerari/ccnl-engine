@@ -10,7 +10,7 @@
 | **Lavoratori** | circa 60.000 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 17 su 141 |
+| **Clausole con risposta** | 19 su 141 |
 
 [← Scheda del contratto](../cooperative-consorzi-agricoli.md)
 

@@ -206,16 +206,31 @@ def termination_settlements(
             pattern=pattern,
         )
 
-    accruals: list[ExtraMonthAccrual] = []
-    for extra in due_at_the_end(calendar, employment_period, rule):
-        paid_after = dates.get(extra.kind.value, ended_on) > ended_on
-        if extra.payment_month < ended_on.month:
-            if paid_after:
-                accruals.append(accrual(extra, calendar.year))
-            accruals.append(accrual(extra, calendar.year + 1))
-        elif extra.payment_month > ended_on.month or paid_after:
-            accruals.append(accrual(extra, calendar.year))
-    return {PayrollRun.regular(calendar.year, ended_on.month).run_id: tuple(accruals)}
+    accruals = tuple(
+        accrual(extra, year)
+        for extra in due_at_the_end(calendar, employment_period, rule)
+        for year in settlement_years(
+            extra, ended_on, dates.get(extra.kind.value, ended_on)
+        )
+    )
+    return {PayrollRun.regular(calendar.year, ended_on.month).run_id: accruals}
+
+
+def settlement_years(
+    extra: ExtraMonthSchedule, ended_on: date, payment_date: date
+) -> tuple[int, ...]:
+    """Return the payment years whose unpaid windows the termination settles.
+
+    Returns:
+        The current unpaid window and, for rolling accrual, the next window
+        if already started. An advance never accrues next year's twelfths.
+    """
+    month, year = ended_on.month, ended_on.year
+    unpaid = extra.payment_month > month or payment_date > ended_on
+    current = (year,) if unpaid else ()
+    if extra.advances or extra.payment_month >= month:
+        return current
+    return (*current, year + 1)
 
 
 #: Provenance of the engine default applied for a CCNL without the clause.

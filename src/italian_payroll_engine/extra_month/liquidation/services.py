@@ -54,7 +54,10 @@ from italian_payroll_engine.extra_month.qualification.services import (
 from italian_payroll_engine.extra_month.reduced_pay.rules import with_reduced_pay
 from italian_payroll_engine.extra_month.reduced_pay.services import reduced_shares
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
-from italian_payroll_engine.extra_month.schedule.rules import extra_payment_date
+from italian_payroll_engine.extra_month.schedule.rules import (
+    extra_payment_date,
+    settlement_payment_date,
+)
 from italian_payroll_engine.run.models import (
     PayrollRun,
     PayrollRunId,
@@ -104,7 +107,7 @@ def run_settlements(
     monthly = run_ratei(request, ccnl)
     if ended_on is None or ended_on.year != run_id.year:
         return monthly
-    calendar = effective_calendar(ccnl, run_id.year, None)
+    calendar = effective_calendar(ccnl, run_id.year, None, period)
     state = request.opening_state
     windows = state.accrual.extra_month_windows
     stated, unstated = window_days(windows)
@@ -188,7 +191,7 @@ def settlement_issues(
         return ()
     year = ended_on.year
     regular = PayrollRun.regular(year, ended_on.month).identifier
-    calendar = effective_calendar(ccnl, year, None)
+    calendar = effective_calendar(ccnl, year, None, period)
     settled = termination_settlements(
         calendar,
         period,
@@ -206,8 +209,14 @@ def settlement_issues(
     if not settled or not _pays_month(request, run_id, regular):
         return ()
     paid = _paid_early(request, ended_on.month, settled)
+    reconciled = {
+        w.kind
+        for w in request.opening_state.accrual.extra_month_windows
+        if w.payment_year == year and w.advance is not None
+    }
     issues = tuple(
-        _paid_issue(kind.value) for kind in sorted(paid, key=lambda k: k.value)
+        _paid_issue(kind.value)
+        for kind in sorted(paid - reconciled, key=lambda k: k.value)
     )
     if absences_unknown(request.opening_state.accrual, settlements, ended_on):
         issues += (_absences_issue(),)
@@ -224,8 +233,13 @@ def _extra_payment_dates(
         payment month (:func:`extra_payment_date`).
     """
     return {
-        extra.kind.value: extra_payment_date(
-            ccnl, extra.kind.value, calendar.year, extra.payment_month, day
+        extra.kind.value: settlement_payment_date(
+            ccnl,
+            extra.kind.value,
+            extra.payment_month,
+            extra_payment_date(
+                ccnl, extra.kind.value, calendar.year, extra.payment_month, day
+            ),
         )
         for extra in calendar.extra_months
     }

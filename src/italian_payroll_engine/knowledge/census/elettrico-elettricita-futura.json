@@ -855,11 +855,13 @@
         "section": "Art. 40"
       },
       "discriminant": "all",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters.fourteenth_accrual",
       "calculation": "src/italian_payroll_engine: fourteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_calendar_year_fourteenth_text.py::test_calendar_year_payment_and_settlement[elettrico-elettricita-futura]"
+      ],
+      "remediation": "Recheck the advance, the calendar-year instalments and their reconciliation if the signed clause changes."
     },
     {
       "id": "fourteenth_month_part_time",

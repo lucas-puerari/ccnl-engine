@@ -840,11 +840,13 @@
         "section": "Art. 19"
       },
       "discriminant": "june_reference",
-      "rule": "ccnl/autoferrotranvieri-internavigatori:fourteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#parameters.fourteenth_accrual",
       "calculation": "fourteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay June normal wage in July, with hiring/termination reconciliation. Verify against signed original and collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_calendar_year_fourteenth_text.py::test_calendar_year_payment_and_settlement[autoferrotranvieri-internavigatori]"
+      ],
+      "remediation": "Recheck the advance, the calendar-year instalments and their reconciliation if the signed clause changes."
     },
     {
       "id": "function_allowance_quadri_1989",

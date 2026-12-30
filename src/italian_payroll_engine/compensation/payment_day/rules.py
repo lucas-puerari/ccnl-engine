@@ -16,9 +16,22 @@ from italian_payroll_engine.run.types import RunKind
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.employment.context.models import TemporalContext
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
     from italian_payroll_engine.run.models import PayrollRun
 
-__all__ = ["with_pay_day"]
+__all__ = ["service_pay_date", "with_pay_day"]
+
+
+def service_pay_date(pay: date, ccnl: CCNL, period: EmploymentPeriod | None) -> date:
+    """Keep wage table dates separate from the late hire's personal service.
+
+    Returns:
+        The wage date, but not before the hire for a calendar-year advance.
+    """
+    clause = ccnl.parameters.fourteenth_accrual
+    if period is None or clause is None or clause.advance_payment_month is None:
+        return pay
+    return max(pay, period.started_on)
 
 
 def with_pay_day(

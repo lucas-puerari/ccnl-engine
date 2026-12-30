@@ -538,11 +538,13 @@
         "section": "Art. 11 c. 15"
       },
       "discriminant": "apprentice",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json#parameters.fourteenth_accrual",
       "calculation": "fourteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Art. 11 c. 15: parameters.additional_months=14 and calendar/services.py reads it for extra-month scheduling, without a separate apprentice rule. Missing a collected funivie-anef apprentice June accrual/payment test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_calendar_year_fourteenth_text.py::test_funivie_apprentice_uses_the_june_training_pay"
+      ],
+      "remediation": "Recheck the advance, the calendar-year instalments and their reconciliation if the signed clause changes."
     },
     {
       "id": "fourteenth_month_ordinary",
@@ -553,11 +555,13 @@
         "section": "Art. 21"
       },
       "discriminant": "ordinary",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json#parameters.fourteenth_accrual",
       "calculation": "fourteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle parameters.additional_months (14, no separate June calculation); exact accrual/timing not exercised in collected contract-specific test. Loader node tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_2_3.py::TestLoadFunivieAnef::test_funivie_anef_additional_months checks 14, not the month-specific payroll payment; collect a CCNL-specific payment test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_calendar_year_fourteenth_text.py::test_calendar_year_payment_and_settlement[funivie-anef]"
+      ],
+      "remediation": "Recheck the advance, the calendar-year instalments and their reconciliation if the signed clause changes."
     },
     {
       "id": "healthcare_contributions_fontur",

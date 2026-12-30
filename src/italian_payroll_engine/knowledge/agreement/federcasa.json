@@ -546,6 +546,48 @@
         },
         "note": "Quote read by OCR of a scanned PDF."
       }
+    },
+    "fourteenth_accrual": {
+      "first_month": 1,
+      "advance_payment_month": 6,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "CCNL-Federcasa-2022-2024.pdf",
+            "title": "Art. 76, comma 2",
+            "kind": "associazione",
+            "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+            "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+          },
+          "page": "68",
+          "section": "Art. 76",
+          "quote": "Il periodo di maturazione delle due mensilità aggiuntive di cui ai commi precedenti coincide con l’anno solare in cui devono essere erogate."
+        },
+        "transformation": "June advances the calendar year. Use the June close as the hire cut-off and settle later hires at year end. Limit entitlement to qualifying service, reconciling the advance at the window close or termination."
+      }
+    },
+    "probation_exit_exclusion": {
+      "kinds": [
+        "fourteenth"
+      ],
+      "valid_from": "2024-12-01",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "CCNL-Federcasa-2022-2024.pdf",
+            "title": "Art. 76, comma 2",
+            "kind": "associazione",
+            "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+            "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+          },
+          "page": "68",
+          "section": "Art. 76",
+          "quote": "In tali casi il lavoratore non in prova ha diritto a tanti dodicesimi"
+        },
+        "transformation": "On an exit during probation, do not pay partial fourteenth-month instalments."
+      }
     }
   },
   "apprenticeship": [],
@@ -2413,7 +2455,7 @@
     "effective_from": "2024-12-01",
     "effective_until": null,
     "source": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
-    "source_hash": "5bcd0e7eb0734c4b937fda2633cb6d994662ed8923fd213c193d1b77bca7d6c2",
+    "source_hash": "fd0e47fd1c2309498ac24541ef6f1aec0f60d01d56e8caad2a53cf289c1aff77",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

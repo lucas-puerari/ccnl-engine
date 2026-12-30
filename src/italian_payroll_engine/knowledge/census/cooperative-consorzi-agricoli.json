@@ -1497,9 +1497,11 @@
       "discriminant": "impiegati_holiday_50",
       "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact-CCNL Art. 46 impiegati_holiday_50 test asserting the bundle value and payroll applicability."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_festive_day_text.py::test_cooperative_holiday_work_includes_seniority[holiday-21.54]"
+      ],
+      "remediation": "Article 48 includes seniority in both the hours paid apart and the 50% premium."
     },
     {
       "id": "sunday_holiday_impiegati_night_holiday_65",
@@ -1512,9 +1514,11 @@
       "discriminant": "impiegati_night_holiday_65",
       "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact-CCNL Art. 46 impiegati_night_holiday_65 test asserting the bundle value and payroll applicability."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_festive_day_text.py::test_cooperative_holiday_work_includes_seniority[night_holiday-28.01]"
+      ],
+      "remediation": "Article 48 includes seniority in both the hours paid apart and the 65% premium."
     },
     {
       "id": "sunday_holiday_operai_holiday_40_from_august_2024",
