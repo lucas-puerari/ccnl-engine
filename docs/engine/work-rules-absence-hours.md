@@ -1,6 +1,6 @@
 # Ore di assenza e cambio di orario { #hours-of-absence-and-a-change-of-hours }
 
-Usa questa pagina per calcolare la trattenuta delle ore di assenza. Più assenze nello stesso giorno possono condividere il limite della quota giornaliera. Torna a [assenze non retribuite e paga del mese](work-rules-events.md#unpaid-absences-and-the-pay-of-the-month).
+Usa questa pagina per calcolare la trattenuta delle ore di assenza. Più assenze nello stesso giorno possono condividere il limite della quota giornaliera. Torna a [assenze non retribuite e paga del mese](work-rules-unpaid.md#unpaid-absences-and-the-pay-of-the-month).
 
 Per la sospensione cautelare penale usa `AbsenceEvent` con `reason="criminal_case_suspension"`, `event_date`, `end_date` e le ore del periodo: il CCNL paga metà tabellare e l'anzianità individuale intera.
 Indica l'importo mensile di RIA eventualmente dovuta in `ria_monthly`; se manca, il motore segnala la quota non conosciuta.

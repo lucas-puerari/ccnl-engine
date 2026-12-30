@@ -24,11 +24,12 @@ def eligible(percentage: HourlyPercentage, allowance: Allowance) -> bool:
     """Return whether ``allowance`` enters the base of ``percentage``.
 
     Returns:
-        ``True`` for a named allowance, or an individual, territorial or
-        company element the clause includes and does not name as excluded.
+        ``True`` for an allowance included by name or by classification,
+        unless the clause explicitly excludes it.
     """
     return allowance.code not in percentage.excluded and (
         allowance.code in percentage.base_allowances
+        or percentage.code in allowance.hourly_percentage_bases
         or (percentage.include_individual and allowance.individual)
         or (percentage.include_territorial and allowance.territorial)
         or (percentage.include_company and allowance.company)

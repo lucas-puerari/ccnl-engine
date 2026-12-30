@@ -1,6 +1,6 @@
 # `italian_payroll_engine.events`
 
-Passa gli eventi di lavoro in `PeriodFacts.events` quando calcoli una busta paga. Ogni evento modifica lordo, netto e costo del datore di lavoro secondo il proprio trattamento. Per le regole e le fasce CCNL, leggi [Regole di lavoro](../engine/work-rules.md).
+Passa gli eventi di lavoro in `PeriodFacts.events` quando calcoli una busta paga. Ogni evento modifica lordo, netto e costo del datore di lavoro secondo il proprio trattamento. Per le regole e le fasce CCNL, leggi [Straordinari e altri eventi](../engine/work-rules.md).
 
 ::: italian_payroll_engine.events.AbsenceEvent
 
