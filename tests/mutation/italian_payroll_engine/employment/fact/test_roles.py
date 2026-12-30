@@ -8,6 +8,7 @@ but for the worker of an uncommon role, who held the other group on that day.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -28,6 +29,10 @@ from italian_payroll_engine.employment.fact.roles import (
 from italian_payroll_engine.employment.inputs import FixedTerm, Permanent
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.pay_item.rounding.policies import money
+from tests.unit.italian_payroll_engine.compensation.element.builders import (
+    CHAIN_SENIORITY,
+    CHAIN_WORKER,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.models import CCNL
@@ -136,8 +141,12 @@ def test_the_amount_follows_the_group_held_not_the_level_of_the_run(
         _FISM.level_by_code(level),
         Permanent(),
         _AS_OF,
-        roles=frozenset() if role is None else frozenset({role}),
-        hired_on=date(2020, 1, 1),
+        worker=replace(
+            CHAIN_WORKER,
+            roles=frozenset() if role is None else frozenset({role}),
+            hired_on=date(2020, 1, 1),
+        ),
+        service=CHAIN_SENIORITY,
     )
     sums = [v for a, v in chain.allowances if "_2025" in a.code]
 

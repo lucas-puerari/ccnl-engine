@@ -1,5 +1,6 @@
 """The time-limited junior level and its mandatory promotion."""
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -34,6 +35,10 @@ from italian_payroll_engine.seniority.inputs import (
     SeniorityFact,
     SenioritySource,
 )
+from tests.unit.italian_payroll_engine.compensation.element.builders import (
+    CHAIN_SENIORITY,
+    CHAIN_WORKER,
+)
 
 
 def _chain(month: date, started_on: date | None) -> MonthlyPayChain:
@@ -44,11 +49,10 @@ def _chain(month: date, started_on: date | None) -> MonthlyPayChain:
         ccnl.level_by_code("6J"),
         Permanent(),
         month,
-        seniority_months=None,
-        roles=frozenset(),
-        worker_category=None,
-        hired_on=date(2025, 6, 1),
-        level_started_on=started_on,
+        worker=replace(
+            CHAIN_WORKER, roles=frozenset(), category=None, hired_on=date(2025, 6, 1)
+        ),
+        service=replace(CHAIN_SENIORITY, months=None, level_started_on=started_on),
     )
     return chain
 
@@ -198,9 +202,10 @@ def test_period_selects_hire_cohort_from_employment_period() -> None:
             ccnl.level_by_code(request.level_code),
             request.contract_type,
             date(2025, 7, 1),
-            seniority_months=None,
-            hired_on=request.employment_period.started_on,
-            level_started_on=request.level_started_on,
+            worker=replace(CHAIN_WORKER, hired_on=request.employment_period.started_on),
+            service=replace(
+                CHAIN_SENIORITY, months=None, level_started_on=request.level_started_on
+            ),
         )
         return chain.base + sum((amount for _, amount in chain.allowances), Decimal())
 
@@ -217,9 +222,10 @@ def test_matured_junior_steps_refused_on_promotion() -> None:
             ccnl.level_by_code("6J"),
             Permanent(),
             date(2025, 6, 1),
-            seniority_months=24,
-            hired_on=date(2020, 1, 1),
-            level_started_on=date(2024, 1, 1),
+            worker=replace(CHAIN_WORKER, hired_on=date(2020, 1, 1)),
+            service=replace(
+                CHAIN_SENIORITY, months=24, level_started_on=date(2024, 1, 1)
+            ),
         )
     with pytest.raises(InvalidInputError, match="prior-level increments"):
         _resolve_chain(
@@ -227,9 +233,10 @@ def test_matured_junior_steps_refused_on_promotion() -> None:
             ccnl.level_by_code("6J"),
             Permanent(),
             date(2026, 1, 1),
-            seniority_months=48,
-            hired_on=date(2020, 1, 1),
-            level_started_on=date(2025, 1, 1),
+            worker=replace(CHAIN_WORKER, hired_on=date(2020, 1, 1)),
+            service=replace(
+                CHAIN_SENIORITY, months=48, level_started_on=date(2025, 1, 1)
+            ),
         )
 
 
@@ -298,8 +305,8 @@ def test_earned_step_keeps_unfinished_biennium() -> None:
         ccnl.level_by_code("6J"),
         Permanent(),
         date(2026, 2, 1),
-        seniority_months=48,
-        seniority=seniority,
+        worker=CHAIN_WORKER,
+        service=replace(CHAIN_SENIORITY, months=48, fact=seniority),
     )
     assert chain.seniority == Decimal("39.44")
 

@@ -1,5 +1,6 @@
 """Stated earned steps cannot override contract eligibility or a level transition."""
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -13,6 +14,10 @@ from italian_payroll_engine.seniority.inputs import (
     EarnedIncrements,
     SeniorityFact,
     SenioritySource,
+)
+from tests.unit.italian_payroll_engine.compensation.element.builders import (
+    CHAIN_SENIORITY,
+    CHAIN_WORKER,
 )
 
 
@@ -33,9 +38,8 @@ def test_apprentice_does_not_receive_stated_earned_steps() -> None:
         ccnl.level_by_code("3S"),
         Apprentice(months_elapsed=5, track="standard"),
         date(2026, 1, 1),
-        seniority_months=24,
-        increment_months=0,
-        seniority=_stated(),
+        worker=CHAIN_WORKER,
+        service=replace(CHAIN_SENIORITY, months=24, increment_months=0, fact=_stated()),
     )
     assert (
         chain.base,
@@ -65,9 +69,8 @@ def test_fixed_term_exclusion_blocks_stated_earned_steps() -> None:
         ccnl.level_by_code("Area2"),
         FixedTerm(),
         date(2026, 1, 1),
-        seniority_months=24,
-        increment_months=0,
-        seniority=_stated(),
+        worker=CHAIN_WORKER,
+        service=replace(CHAIN_SENIORITY, months=24, increment_months=0, fact=_stated()),
     )
     assert scaling is None
     assert (chain.base, chain.seniority, chain.allowances, chain.limitations) == (
@@ -92,10 +95,10 @@ def test_transition_prices_new_step_at_promoted_level() -> None:
         ccnl.level_by_code("6J"),
         Permanent(),
         date(2026, 2, 1),
-        seniority_months=48,
-        seniority=fact,
-        hired_on=date(2020, 1, 1),
-        level_started_on=date(2025, 1, 1),
+        worker=replace(CHAIN_WORKER, hired_on=date(2020, 1, 1)),
+        service=replace(
+            CHAIN_SENIORITY, months=48, fact=fact, level_started_on=date(2025, 1, 1)
+        ),
     )
     assert scaling is None
     assert (
@@ -134,11 +137,14 @@ def test_transition_before_cutoff_uses_stated_level_start() -> None:
         ccnl.level_by_code("6J"),
         Permanent(),
         date(2025, 11, 1),
-        seniority_months=48,
-        increment_months=0,
-        seniority=fact,
-        hired_on=date(2020, 1, 1),
-        level_started_on=date(2024, 1, 1),
+        worker=replace(CHAIN_WORKER, hired_on=date(2020, 1, 1)),
+        service=replace(
+            CHAIN_SENIORITY,
+            months=48,
+            increment_months=0,
+            fact=fact,
+            level_started_on=date(2024, 1, 1),
+        ),
     )
     assert scaling is None
     assert (
@@ -168,7 +174,8 @@ def test_apprentice_promotion_requires_preserved_seniority() -> None:
             ccnl.level_by_code("6J"),
             Apprentice(25, track="standard"),
             date(2025, 11, 1),
-            seniority_months=24,
+            worker=CHAIN_WORKER,
+            service=replace(CHAIN_SENIORITY, months=24),
         )
     assert caught.value.field == "Employment.seniority"
     assert caught.value.feature == "seniority"
@@ -183,8 +190,9 @@ def test_transition_requires_preserved_seniority_before_chain() -> None:
             ccnl.level_by_code("6J"),
             Permanent(),
             date(2026, 1, 1),
-            seniority_months=48,
-            hired_on=date(2020, 1, 1),
-            level_started_on=date(2025, 1, 1),
+            worker=replace(CHAIN_WORKER, hired_on=date(2020, 1, 1)),
+            service=replace(
+                CHAIN_SENIORITY, months=48, level_started_on=date(2025, 1, 1)
+            ),
         )
     assert caught.value.feature == "seniority"

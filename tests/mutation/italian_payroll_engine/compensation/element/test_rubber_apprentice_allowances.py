@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -11,6 +12,10 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.services import _resolve_chain
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.inputs import Apprentice, Permanent
+from tests.unit.italian_payroll_engine.compensation.element.builders import (
+    CHAIN_SENIORITY,
+    CHAIN_WORKER,
+)
 
 _ID = "gomma-plastica-federazione-gomma-plastica"
 
@@ -31,7 +36,8 @@ def test_only_minimum_is_paid_to_rubber_apprentices(
         ccnl.level_by_code(destination),
         apprentice,
         date(2026, 1, 1),
-        worker_category=WorkerCategory.OPERAIO,
+        worker=replace(CHAIN_WORKER, category=WorkerCategory.OPERAIO),
+        service=CHAIN_SENIORITY,
     )
     assert not chain.allowances
     ordinary, _ = _resolve_chain(
@@ -39,7 +45,8 @@ def test_only_minimum_is_paid_to_rubber_apprentices(
         ccnl.level_by_code(pay_level),
         Permanent(),
         date(2026, 1, 1),
-        worker_category=WorkerCategory.OPERAIO,
+        worker=replace(CHAIN_WORKER, category=WorkerCategory.OPERAIO),
+        service=CHAIN_SENIORITY,
     )
     assert ("GP_PDR_SOSTITUTIVO", Decimal(substitute)) in [
         (a.code, value) for a, value in ordinary.allowances

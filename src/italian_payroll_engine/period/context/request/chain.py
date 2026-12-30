@@ -12,6 +12,10 @@ from italian_payroll_engine.compensation.allowance.duration.rules import (
 from italian_payroll_engine.compensation.change.rules import MonthSegment, blended
 from italian_payroll_engine.compensation.change.stretch.models import MonthChains
 from italian_payroll_engine.compensation.duties.rules import terms_day, with_duties
+from italian_payroll_engine.compensation.element.models import (
+    ChainSeniority,
+    ChainWorker,
+)
 from italian_payroll_engine.compensation.element.services import _resolve_chain
 from italian_payroll_engine.compensation.entry.step.rules import step_started_on
 from italian_payroll_engine.compensation.payment_day.rules import service_pay_date
@@ -163,26 +167,30 @@ def _category_chain(
         contract.level,
         request.contract_type,
         contract.tctx.pay,
-        seniority_months=months,
-        increment_months=increment_months,
-        roles=request.held_roles,
-        worker_category=worker_category,
-        weekly_hours=_hours_value(request.weekly_hours) if part_time else None,
-        full_time_weekly_hours=_hours_value(request.full_time_weekly_hours),
-        hired_on=hired_on,
-        seniority=request.seniority,
-        level_started_on=step_started_on(
-            contract.ccnl,
-            contract.ccnl.level_by_code(request.level_code),
-            contract.level,
-            request.level_started_on,
+        worker=ChainWorker(
+            roles=request.held_roles,
+            category=worker_category,
+            weekly_hours=_hours_value(request.weekly_hours) if part_time else None,
+            full_time_weekly_hours=_hours_value(request.full_time_weekly_hours),
+            hired_on=hired_on,
         ),
-        career_months=(
-            None
-            if request.seniority is None
-            else request.seniority.career_months_in_month(
-                contract.tctx.pay.year, contract.tctx.pay.month
-            )
+        service=ChainSeniority(
+            months=months,
+            increment_months=increment_months,
+            fact=request.seniority,
+            level_started_on=step_started_on(
+                contract.ccnl,
+                contract.ccnl.level_by_code(request.level_code),
+                contract.level,
+                request.level_started_on,
+            ),
+            career_months=(
+                None
+                if request.seniority is None
+                else request.seniority.career_months_in_month(
+                    contract.tctx.pay.year, contract.tctx.pay.month
+                )
+            ),
         ),
     )
     chain = increase_monthly_duty(chain, request.cash_duty_days)

@@ -56,6 +56,7 @@ from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
 )
 from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 from tests.unit.italian_payroll_engine.builders import year_plan
+from tests.unit.italian_payroll_engine.event.builders import event_context
 
 if TYPE_CHECKING:
     from italian_payroll_engine.decision.models import CalculationDecision
@@ -98,13 +99,15 @@ def _decisions(result: PeriodResult, capability: str) -> list[CalculationDecisio
 def _executed(*events: WorkEvent) -> frozenset[str]:
     totals, _, _ = _process_events(
         events,
-        CompetencePeriod(year=_YEAR, month=1),
-        _PAYMENT,
+        event_context(
+            CompetencePeriod(year=_YEAR, month=1),
+            _PAYMENT,
+            _RESOLVER,
+            PolicyContext(year=_YEAR, as_of=date(_YEAR, 1, 1)),
+            _FRINGE,
+        ),
         "t",
         EffectiveDateContext.from_period(_YEAR, 1, _PAYMENT),
-        _RESOLVER,
-        PolicyContext(year=_YEAR, as_of=date(_YEAR, 1, 1)),
-        _FRINGE,
     )
     return totals.executed_features
 

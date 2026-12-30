@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -33,6 +34,12 @@ from tests.unit.italian_payroll_engine.builders import (
     WORK_DEDUCTION_2026,
     make_year_rules,
     year_plan,
+)
+from tests.unit.italian_payroll_engine.irpef.builders import (
+    ANNUAL_TAX_FACTS,
+    OPENING_TAX_CREDITS,
+    ORDINARY_TAX_RUN,
+    tax_withholding,
 )
 
 if TYPE_CHECKING:
@@ -224,7 +231,19 @@ def test_employment_days_are_capped_at_365() -> None:
     """A leap year fully employed has 366 days; the deduction uses 365."""
     rules = make_year_rules()
     capped = compute_tax(
-        Decimal(20_000), rules, remaining_slots=12, eligible_work_days=366
+        Decimal(20_000),
+        rules,
+        facts=replace(ANNUAL_TAX_FACTS, eligible_work_days=366),
+        withholding=tax_withholding(12),
+        credit_state=OPENING_TAX_CREDITS,
+        run=ORDINARY_TAX_RUN,
     ).computation
-    full = compute_tax(Decimal(20_000), rules, remaining_slots=12).computation
+    full = compute_tax(
+        Decimal(20_000),
+        rules,
+        facts=ANNUAL_TAX_FACTS,
+        withholding=tax_withholding(12),
+        credit_state=OPENING_TAX_CREDITS,
+        run=ORDINARY_TAX_RUN,
+    ).computation
     assert capped == full

@@ -1,5 +1,6 @@
 """Pay-chain paths that require contextual rule selection."""
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -18,6 +19,10 @@ from italian_payroll_engine.seniority.inputs import (
     SenioritySource,
 )
 from italian_payroll_engine.working_time.subsector.rules import with_subsector
+from tests.unit.italian_payroll_engine.compensation.element.builders import (
+    CHAIN_SENIORITY,
+    CHAIN_WORKER,
+)
 
 
 def test_earned_increment_missing_price_has_seniority_context() -> None:
@@ -55,9 +60,8 @@ def test_earned_increment_missing_price_has_seniority_context() -> None:
             ccnl.level_by_code("4"),
             Permanent(),
             date(2026, 1, 1),
-            seniority_months=72,
-            increment_months=0,
-            seniority=fact,
+            worker=CHAIN_WORKER,
+            service=replace(CHAIN_SENIORITY, months=72, increment_months=0, fact=fact),
         )
     assert caught.value.feature == "seniority"
     assert caught.value.ruleset == ccnl.meta.ccnl_id
@@ -108,9 +112,8 @@ def test_promotion_missing_price_has_seniority_context() -> None:
             ccnl.level_by_code("4"),
             Permanent(),
             date(2026, 1, 1),
-            seniority_months=168,
-            increment_months=0,
-            seniority=fact,
+            worker=CHAIN_WORKER,
+            service=replace(CHAIN_SENIORITY, months=168, increment_months=0, fact=fact),
         )
     assert caught.value.feature == "seniority"
     assert caught.value.ruleset == ccnl.meta.ccnl_id
@@ -134,7 +137,14 @@ def test_level_chain_missing_base_has_agreement_context() -> None:
         }
     )
     with pytest.raises(MissingRuleError) as caught:
-        _resolve_chain(ccnl, level, Permanent(), date(2026, 1, 1))
+        _resolve_chain(
+            ccnl,
+            level,
+            Permanent(),
+            date(2026, 1, 1),
+            worker=CHAIN_WORKER,
+            service=CHAIN_SENIORITY,
+        )
     assert caught.value.ruleset == ccnl.meta.ccnl_id
     assert caught.value.feature == "base_salary"
     assert getattr(caught.value, "field", None) is None

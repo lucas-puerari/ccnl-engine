@@ -18,6 +18,7 @@ art. 57 c. 8 scales "il minimo contrattuale" alone (maintainer decision of
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -42,6 +43,10 @@ from italian_payroll_engine.compensation.option_element.rules import (
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.fact.services import level_start_issue
 from italian_payroll_engine.employment.inputs import Apprentice
+from tests.unit.italian_payroll_engine.compensation.element.builders import (
+    CHAIN_SENIORITY,
+    CHAIN_WORKER,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
@@ -69,9 +74,10 @@ def test_the_apprentice_moves_to_level_six_after_24_months(
         ccnl.level_by_code("6J"),
         Apprentice(months_elapsed=months, track="standard"),
         month,
-        seniority_months=None,
-        roles=frozenset(),
-        worker_category=WorkerCategory.OPERAIO,
+        worker=replace(
+            CHAIN_WORKER, roles=frozenset(), category=WorkerCategory.OPERAIO
+        ),
+        service=replace(CHAIN_SENIORITY, months=None),
     )
     assert chain.base == Decimal(base)
     assert scaling is not None

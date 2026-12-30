@@ -8,6 +8,7 @@ Turismo Confesercenti pubblici esercizi (renewal of 18 July 2018, CNEL
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -25,6 +26,10 @@ from italian_payroll_engine.seniority.inputs import (
     SenioritySource,
 )
 from italian_payroll_engine.working_time.subsector.rules import with_subsector
+from tests.unit.italian_payroll_engine.compensation.element.builders import (
+    CHAIN_SENIORITY,
+    CHAIN_WORKER,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.models import CCNL
@@ -59,8 +64,12 @@ def _seniority(fact: SeniorityFact, month: date, ccnl: CCNL = _PE) -> Decimal:
         ccnl.level_by_code("4"),
         Permanent(),
         month,
-        seniority_months=fact.months_in_month(month.year, month.month),
-        seniority=fact,
+        worker=CHAIN_WORKER,
+        service=replace(
+            CHAIN_SENIORITY,
+            months=fact.months_in_month(month.year, month.month),
+            fact=fact,
+        ),
     )
     return chain.seniority
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 
 from italian_payroll_engine.irpef.computation.services import compute_tax
@@ -14,6 +15,12 @@ from italian_payroll_engine.tax_credit.models import (
 )
 from italian_payroll_engine.withholding.rules import PayPeriod
 from tests.unit.italian_payroll_engine.builders import make_year_rules
+from tests.unit.italian_payroll_engine.irpef.builders import (
+    ANNUAL_TAX_FACTS,
+    OPENING_TAX_CREDITS,
+    ORDINARY_TAX_RUN,
+    tax_withholding,
+)
 
 _ZERO = Decimal(0)
 
@@ -27,11 +34,16 @@ class TestResolveTaxComputation:
         tc = compute_tax(
             Decimal(25000),
             rules,
-            opening_irpef_withheld=_ZERO,
-            remaining_slots=12,
-            period=PayPeriod(
-                regular_taxable=Decimal("2083.33"), day_share=Decimal(31) / 365
+            facts=ANNUAL_TAX_FACTS,
+            withholding=tax_withholding(
+                12,
+                opening_irpef_withheld=_ZERO,
+                period=PayPeriod(
+                    regular_taxable=Decimal("2083.33"), day_share=Decimal(31) / 365
+                ),
             ),
+            credit_state=OPENING_TAX_CREDITS,
+            run=ORDINARY_TAX_RUN,
         ).computation
         assert tc.ordinary_tax > _ZERO
         names = [c.name for c in tc.components]
@@ -40,7 +52,14 @@ class TestResolveTaxComputation:
 
     def test_a_run_without_pay_withholds_nothing_before_the_conguaglio(self) -> None:
         """Art. 23 c. 2 DPR 600/1973 withholds on the pay of the period."""
-        tc = compute_tax(Decimal(25000), make_year_rules(), remaining_slots=12)
+        tc = compute_tax(
+            Decimal(25000),
+            make_year_rules(),
+            facts=ANNUAL_TAX_FACTS,
+            withholding=tax_withholding(12),
+            credit_state=OPENING_TAX_CREDITS,
+            run=ORDINARY_TAX_RUN,
+        )
         assert tc.computation.ordinary_tax == _ZERO
 
     def test_trattamento_integrativo_emitted_when_eligible(self) -> None:
@@ -55,8 +74,10 @@ class TestResolveTaxComputation:
         tc = compute_tax(
             Decimal(10000),
             rules_with_ti,
-            opening_irpef_withheld=_ZERO,
-            remaining_slots=12,
+            facts=ANNUAL_TAX_FACTS,
+            withholding=tax_withholding(12, opening_irpef_withheld=_ZERO),
+            credit_state=OPENING_TAX_CREDITS,
+            run=ORDINARY_TAX_RUN,
         ).computation
         names = [c.name for c in tc.components]
         assert "trattamento_integrativo" in names
@@ -69,8 +90,10 @@ class TestResolveTaxComputation:
         tc = compute_tax(
             Decimal(10000),
             rules,
-            opening_irpef_withheld=_ZERO,
-            remaining_slots=12,
+            facts=ANNUAL_TAX_FACTS,
+            withholding=tax_withholding(12, opening_irpef_withheld=_ZERO),
+            credit_state=OPENING_TAX_CREDITS,
+            run=ORDINARY_TAX_RUN,
         ).computation
         names = [c.name for c in tc.components]
         assert "trattamento_integrativo" not in names
@@ -90,7 +113,10 @@ class TestResolveTaxComputation:
         tc = compute_tax(
             Decimal(10000),
             rules_with_ud,
-            remaining_slots=12,
+            facts=ANNUAL_TAX_FACTS,
+            withholding=tax_withholding(12),
+            credit_state=OPENING_TAX_CREDITS,
+            run=ORDINARY_TAX_RUN,
         ).computation
         names = [c.name for c in tc.components]
         assert "ulteriore_detrazione" not in names
@@ -110,8 +136,10 @@ class TestResolveTaxComputation:
         tc = compute_tax(
             Decimal(250000),
             rules_with_s,
-            family_deductions=Decimal(1000),
-            remaining_slots=12,
+            facts=replace(ANNUAL_TAX_FACTS, family_deductions=Decimal(1000)),
+            withholding=tax_withholding(12),
+            credit_state=OPENING_TAX_CREDITS,
+            run=ORDINARY_TAX_RUN,
         ).computation
         amounts = {c.name: c.amount for c in tc.components}
         assert "sterilizzazione_detrazioni" not in amounts
@@ -127,7 +155,10 @@ class TestResolveTaxComputation:
         tc = compute_tax(
             Decimal(10000),
             rules_with_se,
-            remaining_slots=12,
+            facts=ANNUAL_TAX_FACTS,
+            withholding=tax_withholding(12),
+            credit_state=OPENING_TAX_CREDITS,
+            run=ORDINARY_TAX_RUN,
         ).computation
         names = [c.name for c in tc.components]
         assert "somma_esente" in names
@@ -136,15 +167,23 @@ class TestResolveTaxComputation:
 def _minimum_reasons(*, days: int, fixed_term: bool | None = None) -> list[str]:
     if fixed_term is None:
         result = compute_tax(
-            Decimal(6000), make_year_rules(), remaining_slots=1, eligible_work_days=days
+            Decimal(6000),
+            make_year_rules(),
+            facts=replace(ANNUAL_TAX_FACTS, eligible_work_days=days),
+            withholding=tax_withholding(1),
+            credit_state=OPENING_TAX_CREDITS,
+            run=ORDINARY_TAX_RUN,
         )
     else:
         result = compute_tax(
             Decimal(6000),
             make_year_rules(),
-            remaining_slots=1,
-            eligible_work_days=days,
-            fixed_term=fixed_term,
+            facts=replace(
+                ANNUAL_TAX_FACTS, eligible_work_days=days, fixed_term=fixed_term
+            ),
+            withholding=tax_withholding(1),
+            credit_state=OPENING_TAX_CREDITS,
+            run=ORDINARY_TAX_RUN,
         )
     return [
         d.reason_code
@@ -175,8 +214,10 @@ def test_the_withholding_due_is_the_net_irpef_less_what_was_withheld() -> None:
     result = compute_tax(
         Decimal(25000),
         make_year_rules(),
-        opening_irpef_withheld=Decimal(500),
-        remaining_slots=1,
+        facts=ANNUAL_TAX_FACTS,
+        withholding=tax_withholding(1, opening_irpef_withheld=Decimal(500)),
+        credit_state=OPENING_TAX_CREDITS,
+        run=ORDINARY_TAX_RUN,
     )
 
     assert result.irpef_net > Decimal(500)
@@ -197,8 +238,10 @@ class TestStatedOtherIncome:
         components = compute_tax(
             Decimal(14000),
             rules,
-            remaining_slots=1,
-            external_income=external,
+            facts=replace(ANNUAL_TAX_FACTS, external_income=external),
+            withholding=tax_withholding(1),
+            credit_state=OPENING_TAX_CREDITS,
+            run=ORDINARY_TAX_RUN,
         ).computation.components
         return {c.name: c.amount for c in components}
 
