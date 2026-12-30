@@ -259,15 +259,19 @@ def _ill(ccnl: str, planned: int | None, last: date) -> dict[str, Decimal]:
 def test_the_pay_of_a_fixed_term_ends_with_a_third_of_it(ccnl: str) -> None:
     """Four months, 40 days, to 9 February; six months, 60, past February.
 
-    February has 20 working days, six to the 9th: 6/20 of the employer's share
-    of the month.  It is whole for the contracts of six and 24 months and for
+    February has 20 working days of the 22 the month is divided by, six to the
+    9th: 6/20 of the employer's share of the working days.  The two days the
+    month lacks close it: the INPS pays nothing for them, so the employer owes
+    them whole, 2/22 of the pay, unless its share has ended.  It is whole for the contracts of six and 24 months and for
     the unstated length.
     """
     end = date(2026, 2, 28)
     short, whole = _ill(ccnl, 4, end), _ill(ccnl, 24, end)
 
     assert whole["intg"] > 0
-    assert abs(short["intg"] - whole["intg"] * 6 / 20) <= Decimal("0.01")
+    of_days = whole["intg"] - whole["abs"] * 2 / 22
+    assert abs(short["intg"] - of_days * 6 / 20) <= Decimal("0.01")
+    assert short["abs"] == whole["abs"]
     assert short["inps"] == whole["inps"]
     assert _ill(ccnl, 6, end) == _ill(ccnl, None, end) == whole
 

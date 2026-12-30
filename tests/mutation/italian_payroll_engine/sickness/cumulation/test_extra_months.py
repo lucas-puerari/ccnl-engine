@@ -151,7 +151,7 @@ def test_extra_rate_of_a_band() -> None:
 
 @pytest.mark.parametrize(
     ("month", "absence", "integration"),
-    [(8, "2683.70", "1469.65"), (9, "2763.57", "1381.79")],
+    [(8, "2763.57", "1509.58"), (9, "2763.57", "1381.79")],
     ids=["august", "september"],
 )
 def test_cna_impiegato_second_illness(
@@ -162,7 +162,7 @@ def test_cna_impiegato_second_illness(
     September: days 92-121 of the second illness, 242-271 of the comporto,
     all at 50%: 2,763.57 / 2 = 1,381.79.  August: days 211-214 in full,
     Monday 3 and Tuesday 4 of them working days of 2,763.57 x 8 / 173 =
-    127.79 each; the rest at 50%: 2,683.70 / 2 + 127.79 / 2 x 2 = 1,469.65.
+    127.79 each; the rest at 50%: 2,763.57 / 2 + 127.79 / 2 x 2 = 1,509.58.
     """
     state = PeriodState.zero()
     state = replace(
