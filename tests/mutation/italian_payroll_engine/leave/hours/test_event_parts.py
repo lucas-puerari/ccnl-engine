@@ -11,8 +11,10 @@ import pytest
 
 from italian_payroll_engine.compensation.change.rules import MonthSegment
 from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
+from italian_payroll_engine.leave.handlers import LeaveTerms
 from italian_payroll_engine.leave.inputs import LeaveTakenEvent
-from italian_payroll_engine.leave.services import _event_parts
+from italian_payroll_engine.leave.services import _event_parts, _leave_period, _taken
 from italian_payroll_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
@@ -88,3 +90,65 @@ def test_a_month_of_one_working_time_is_not_split() -> None:
     event = LeaveTakenEvent(date(2026, 7, 10), _FERIE, Decimal(10))
     ctx = _context(changes=False, week=5, holiday=None)
     assert _event_parts(ctx, None, event) == ((Decimal(10), Decimal("0.5")),)
+
+
+@pytest.mark.parametrize(
+    ("months", "bank_bucket", "expected"),
+    [
+        (12, LeaveBucket.BANCA_ORE, (2026, 7)),
+        (None, LeaveBucket.BANCA_ORE, (2025, None)),
+        (12, _ROL, (2025, None)),
+    ],
+)
+def test_only_a_rolling_bank_is_taken_by_month(
+    months: int | None, bank_bucket: LeaveBucket, expected: tuple[int, int | None]
+) -> None:
+    """The rest of the leave is taken from the accrual year the CCNL names."""
+    rules = cast(
+        "LeaveRules",
+        SimpleNamespace(
+            ferie_accrual=SimpleNamespace(year_of=lambda day: day.year - 1),
+            banked_overtime=SimpleNamespace(
+                bucket=bank_bucket, payout_after_months=months
+            ),
+        ),
+    )
+    event = LeaveTakenEvent(date(2026, 7, 10), LeaveBucket.BANCA_ORE, Decimal(8))
+    assert _leave_period(rules, event) == expected
+    assert _leave_period(None, event) == (2026, None)
+
+
+def test_the_difference_is_measured_part_by_part(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Ten days of a six-day week: the clause sees five whole and five halves."""
+    seen: list[object] = []
+
+    def difference(
+        after: tuple[tuple[LeaveAccount, Decimal], ...], *rest: object
+    ) -> None:
+        ferie = [(a.balances[0].taken, ratio) for a, ratio in after]
+        seen.extend((ferie, *rest))
+
+    module = "italian_payroll_engine.leave.services."
+    monkeypatch.setattr(module + "_settlement_terms", lambda *_: "terms")
+    monkeypatch.setattr(module + "taken_difference", difference)
+    rules = cast(
+        "LeaveRules",
+        SimpleNamespace(
+            ferie_week_days=6,
+            ferie_accrual=None,
+            banked_overtime=None,
+            period_hours="clause",
+        ),
+    )
+    ctx = _context(changes=True, week=5, holiday=None)
+    event = LeaveTakenEvent(date(2026, 7, 10), _FERIE, Decimal(10))
+    cast("SimpleNamespace", ctx.request).events = (event,)
+    account = LeaveAccount((LeaveBalance(_FERIE, 2026, Decimal(240), Decimal(0)),))
+
+    after, settlement = _taken(ctx, account, LeaveTerms(rules, "test", "1"))
+
+    assert after.balances[0].taken == Decimal(10)
+    assert settlement is None
+    assert seen == [[(0, 1), (5, 1), (10, Decimal("0.5"))], "terms", "clause"]
