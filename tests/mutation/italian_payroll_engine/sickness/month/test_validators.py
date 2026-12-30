@@ -20,6 +20,7 @@ from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.sickness.month.validators import (
     QUOTA_MISMATCH,
     WITH_UNPAID_ABSENCE,
+    _quota_issue,
     check_absences_off_sick_days,
     month_issues,
 )
@@ -122,6 +123,19 @@ def test_quota_mismatch(
     16-30 March, though 31 March is worked.
     """
     assert _codes(employed, quota, sick, deducted) == codes
+
+
+@pytest.mark.parametrize("pay_left", [False, True])
+def test_cash_room_takes_precedence_over_the_units_of_a_covered_month(
+    pay_left: bool,
+) -> None:
+    """All 24 February units are sick; only an actual cash residue is an issue."""
+    sick = _days(*_FEBRUARY)
+    terms = _terms(_FEBRUARY, _BY_26)
+    issue = _quota_issue(_FEBRUARY, _BY_26, sick, Decimal(24), frozenset(), pay_left)
+    assert (issue is not None) is pay_left
+    issues = month_issues((_EPISODE,), terms, sick, Decimal(24), pay_left=pay_left)
+    assert [i.code for i in issues] == ([QUOTA_MISMATCH] if pay_left else [])
 
 
 def test_a_run_paid_by_the_hour_has_no_quota_mismatch() -> None:

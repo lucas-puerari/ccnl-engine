@@ -69,12 +69,16 @@ def test_ten_extra_hours(kind: OvertimeKind, paid: str) -> None:
 
 
 def test_the_supplementary_hours_count_for_the_tfr() -> None:
-    """102.34 / 13.5 = 7.58 more than the same hours as overtime."""
+    """102.34 / 13.5 = 7.58, less 0.50% of the 19 euros added to the INPS base.
+
+    With the ten hours paid as supplementary the INPS minimum is on 96.67
+    hours: 96.67 x 8.72 = 842.93, base 843 instead of 824.
+    """
     more = tfr_quota(_run(OvertimeKind.SUPPLEMENTARY)) - tfr_quota(
         _run(OvertimeKind.WEEKDAY)
     )
 
-    assert more == Decimal("7.58")
+    assert more == Decimal("7.48")
 
 
 @pytest.mark.parametrize(

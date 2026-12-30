@@ -191,6 +191,7 @@ class MonthPosition:
         counted_hours: Hours paid of the month, the holidays included, when the
             calendar gives those of a worker paid by the hour; ``span`` is then
             that of the days employed in every month.
+        supplementary_hours: Paid supplementary work beyond those ordinary hours.
         by_days: The minimum is on the days the run states, whatever the
             category (home workers: UniEmens <GiorniRetribuiti>).
         presence_days: Days the worker was present at work in the month,
@@ -225,6 +226,7 @@ class MonthPosition:
     full_time_weekly_hours: Decimal | None = None
     worked: bool = True
     indemnified: bool = False
+    supplementary_hours: Decimal = Decimal(0)
 
     @property
     def part_unknown(self) -> bool:

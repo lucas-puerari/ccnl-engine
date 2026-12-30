@@ -1,15 +1,11 @@
 """Checks of the sick days of a month against its pay and its other absences.
 
-The sick days are deducted with the CCNL daily quota of an unpaid absence
-(:mod:`._sickness_pay`); the monthly pay is a fixed amount whatever the
-days of the month.  The two agree only when the payable days of the month
-match the divisor.  No CCNL text the bundle holds says how a month of
-sickness is deducted when they do not, so the run raises a provisional
-issue instead of a silent amount:
+The sick days normally deduct the CCNL daily quota. A closing sickness
+in a covered month takes the remaining monthly pay even when the month
+has fewer payable days than the divisor. The run raises a provisional
+issue if a mismatch remains:
 
-- every payable day of the employed span is a sick day, yet the deduction
-  is less than the pay the run posts: the pay of days nobody worked is left
-  (24 Mondays to Saturdays of a February by 26);
+- no payable day is worked, yet part of the monthly pay remains;
 - a payable day is worked, yet the deduction reaches the pay the run
   posts: the worked days are left unpaid (sick 1 to 30 of a 31-day month by
   30, day 31 counting as day 30; 26 sick days of a 27-day month by 26).
@@ -115,7 +111,7 @@ def _quota_issue(
     sick: frozenset[date],
     deducted: Decimal,
     absent: frozenset[date],
-    pay_left: bool,
+    pay_left: bool | None,
 ) -> CalculationIssue | None:
     """Return the issue of a deduction that does not match the days worked.
 
@@ -128,7 +124,9 @@ def _quota_issue(
         for day in _days(*employed)
     )
     posted = _posted_units(employed, quota)
-    left = pay_left if absent and not worked else deducted < posted
+    left = deducted < posted
+    if not worked and (absent or pay_left is not None):
+        left = bool(pay_left)
     if worked == left:
         return None
     what = (
@@ -156,7 +154,7 @@ def month_issues(
     deducted: Decimal,
     *,
     absent: frozenset[date] = frozenset(),
-    pay_left: bool = False,
+    pay_left: bool | None = None,
     one_quota: bool = True,
 ) -> tuple[CalculationIssue, ...]:
     """Return the issues of the sick days of the run as a whole.
@@ -169,7 +167,7 @@ def month_issues(
         absent: Days of the other suspensions and of the unpaid absences
             deducted at the CCNL quota.
         pay_left: Whether the absences of the month together leave some of its
-            pay.
+            pay, or ``None`` if there is no monthly deduction room.
         one_quota: Whether the CCNL divides the month of a sickness and of an
             absence alike.
 

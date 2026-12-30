@@ -7,8 +7,7 @@
 - Cooperatives, art. 99: nn. 1 to 9 of art. 80; the other specific indemnities
   are n. 14.
 
-A month of sickness has 21 working days: 168 hours of 173 of 160.00 + 90.00 are
-242.77 less.
+A whole month of sickness leaves out all of them: 160.00 + 90.00 = 250.00 less.
 """
 
 from __future__ import annotations
@@ -66,9 +65,7 @@ def test_the_mensa_and_the_trasporto_are_out_of_it(worker: str, month: str) -> N
     ill = building_payslip(worker, 5, elements=elements, events=(_MAY,))
 
     assert well.period_gross == Decimal(month) + 250
-    assert ill.period_gross - ill.unpaid_absence_deduction == pytest.approx(
-        Decimal(month) + 250 - Decimal("242.77"), abs=Decimal("0.01")
-    )
+    assert ill.period_gross - ill.unpaid_absence_deduction == Decimal(month)
 
 
 def test_another_element_stays_in_it() -> None:

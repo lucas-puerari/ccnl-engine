@@ -1,19 +1,15 @@
 # Ore e assenze
 
-Ore in più e giorni non lavorati possono cambiare la paga del mese: conta il tuo CCNL e conta cosa è successo davvero.
+Hai lavorato due ore in più? Indica orario e data: la paga può cambiare se lavori di notte, di domenica o in un giorno festivo. Conta il tuo CCNL (contratto collettivo nazionale di lavoro).
 
 ## Se lavori più ore
 
-La **paga oraria** si ricava di solito dividendo le voci previste dal contratto per il suo divisore mensile. Non coincide per forza con il netto diviso per le ore lavorate. Se lavori a tempo parziale o hai turni variabili, verifica le ore considerate.
-
-Gli **straordinari** possono avere una maggiorazione. Lavoro notturno, domenicale e festivo possono essere pagati in modo diverso secondo giorno, orario e contratto. Per confrontare la voce, indica ore e date effettive: una stima senza ore extra non può mostrarle.
+Gli **straordinari** sono le ore oltre l'orario normale. Possono avere una **maggiorazione**, cioè un importo in più. Di solito trovi la paga oraria dividendo le voci previste dal contratto per il **divisore mensile**, il numero di riferimento del contratto. Non è per forza il netto diviso per le ore lavorate. Se hai un orario ridotto o turni variabili, verifica le ore usate.
 
 ## Se non lavori un giorno
 
-**Ferie** e **permessi retribuiti** hanno saldi e condizioni diversi. Guarda quanto hai maturato, usato e ancora disponibile. Un'assenza non pagata può ridurre lordo e contributi; non considerare automaticamente ogni giorno assente come ferie pagate.
+- **Ferie** (riposo pagato) e **permessi retribuiti** (assenze autorizzate e pagate) hanno regole diverse. Controlla quanto hai accumulato, usato e quanto resta. Un'assenza non pagata può ridurre lordo e contributi, cioè la paga prima delle trattenute e i versamenti per pensione e altre tutele.
+- **Malattia:** i primi tre giorni possono essere di **carenza**. Il contratto dice se li paga il datore. Dopo può pagare l'INPS (ente di previdenza), con un'aggiunta del datore. Contano date dell'intero episodio, paga precedente, altre malattie e categoria di lavoro.
+- **Maternità**, **congedo parentale** (assenza per accudire un figlio) e **infortunio sul lavoro** seguono altre regole. Per l'infortunio può intervenire l'INAIL (assicurazione contro gli infortuni).
 
-Nella **malattia**, i primi tre giorni possono essere di *carenza*: il contratto stabilisce se li paga il datore. Per i giorni seguenti può intervenire l'INPS, con un'integrazione del datore. Contano le date dell'intero episodio, la paga precedente, le malattie già avute e la tua categoria.
-
-**Maternità**, **congedo parentale** e **infortunio sul lavoro** hanno trattamenti diversi dalla malattia. Per l'infortunio può intervenire l'INAIL. Se la cifra non torna, verifica tipo di assenza, date e pagamenti già ricevuti con l'ufficio paghe.
-
-Prosegui con il [glossario](glossary.md).
+Se la cifra non torna, verifica tipo di assenza, date e pagamenti con l'ufficio paghe. Prosegui con il [glossario](glossary.md).
