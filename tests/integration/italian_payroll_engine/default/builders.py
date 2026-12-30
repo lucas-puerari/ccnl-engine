@@ -876,7 +876,7 @@ def _assessed_step(adjustment: int | None) -> PeriodInput:
     """Return a technologist with a step assessed or with a silent assessment.
 
     Returns:
-        The January run of a university technologist in service since 2015.
+        The April run of a university technologist in service since 2015.
     """
     start = date(2015, 1, 1)
     employment = replace(
@@ -892,7 +892,9 @@ def _assessed_step(adjustment: int | None) -> PeriodInput:
         ),
         employment_period=EmploymentPeriod(start),
     )
-    return _january(employment)
+    return regular_run(
+        4, employment=employment, facts=FACTS, opening_state=PeriodState.zero()
+    )
 
 
 def _staff_of_1979(earned: EarnedIncrements | None) -> PeriodInput:
