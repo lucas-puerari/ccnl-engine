@@ -47,7 +47,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_abi_ferie_text.py::test_area_3a4_earns_two_more_days_after_the_hire_year"
       ],
-      "remediation": "First-year 3A4 and the calendar-year transition remain untested; after ten years the 3A4 rate is 25 days, not 22."
+      "remediation": "Art. 60 c. 2: 20 days prorated in the hire year, then 22 for 3A4 even before the first anniversary. The level override retains ROL and the overtime bank."
     },
     {
       "id": "annual_leave_employer_recall_expenses",
@@ -79,7 +79,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_abi_rows_text.py::test_disabled_first_year_minimum_by_hire_semester[3A1-hired0-months0-minimum0]"
       ],
-      "remediation": "Art. 60(2-3), pp. 153-154: first-year disabled role ensures area 12/6 or quadro 20/12 days by hire semester."
+      "remediation": "Art. 60 cc. 2-3, pp. 153-154: first-year disabled role ensures at least 12/6 days for the areas or exactly 20/12 days for direct quadro hires, by hire semester."
     },
     {
       "id": "annual_leave_part_time_current_rate",
@@ -130,7 +130,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_abi_ferie_text.py::test_established_quadri_have_twenty_six_leave_days"
       ],
-      "remediation": "Art. 60 c. 3 p. 153: 26 days at 24 months; first year 2 days/month capped at 20 and calendar-year boundary untested."
+      "remediation": "Art. 60 c. 3: 26 days without waiting. In the calendar year of hire only, certify direct entry as quadro using Employment.roles=direct_quadro_hire; accrue two days per month, capped at 20."
     },
     {
       "id": "annual_leave_sickness_absence",

@@ -17587,7 +17587,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "841a4a10ace8dadfd3eb4d94296887f2ea0c462d8c9567b5f94b13ecac2ff8ad",
+    "source_hash": "24831f0fdc8b7cbe0ba97b4dbce0cde0c7aff20cd0421a0071e467284074893c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -19288,7 +19288,7 @@
           "verified_at": "2026-12-27T17:26:27+01:00",
           "review_id": "2026-12-27-gpt-6-sol-leave-categories"
         },
-        "transformation": "Apply a 26-day tier for quadri after twelve months of service, where the existing quadro role is stated. The rule cannot infer the 3A4 area from a role without asking for an unsourced role: no 3A4 tier is claimed. DECLARED READING: the text changes entitlement at the next calendar year rather than twelve completed months; for a December-hired quadro the unsupported January to November window costs six days (EUR 594.17 at the illustrative 3A1 daily rate). First-year quadro accrual (2 days a month, max 20) remains open."
+        "transformation": "The hire year uses 20 days prorated by service months, including the fraction at entry. Later years use 20 days through year five (22 for level 3A4), 22 through year ten, and 25 thereafter. Apply the 12/6 day disabled minimum by hire semester."
       },
       "ferie_accrual": {
         "month_credit": "whole_month",
@@ -19542,21 +19542,15 @@
         },
         "cashout_overtime": true,
         "cashout_role": "bank_cashout_long_absence"
+      },
+      "hire_year": {
+        "annual_days": "20"
       }
     },
     "leave_rules_by_category": {
       "quadro": {
-        "default_annual_days": "20",
-        "entitlement_tiers": [
-          {
-            "service_months_min": 0,
-            "annual_days": "20"
-          },
-          {
-            "service_months_min": 12,
-            "annual_days": "26"
-          }
-        ],
+        "default_annual_days": 26,
+        "entitlement_tiers": [],
         "provenance": {
           "status": "verified",
           "location": {
@@ -19580,7 +19574,7 @@
             "verified_at": "2026-12-27T17:26:27+01:00",
             "review_id": "2026-12-27-gpt-6-sol-leave-categories"
           },
-          "transformation": "Apply a 26-day tier for quadri after twelve months of service, where the existing quadro role is stated. The rule cannot infer the 3A4 area from a role without asking for an unsourced role: no 3A4 tier is claimed. DECLARED READING: the text changes entitlement at the next calendar year rather than twelve completed months; for a December-hired quadro the unsupported January to November window costs six days (EUR 594.17 at the illustrative 3A1 daily rate). First-year quadro accrual (2 days a month, max 20) remains open."
+          "transformation": "The annual entitlement is 26 days. State the direct_quadro_hire role for workers originally hired as quadri; in the hire year they accrue two days per month including the hiring fraction, capped at 20, or exactly 20/12 days by semester for disabled hires. Do not apply the direct-hire exception to promotions."
         },
         "ferie_accrual": {
           "month_credit": "whole_month",
@@ -19738,7 +19732,12 @@
         "first_year_disabled_minimum": [
           "20",
           "12"
-        ]
+        ],
+        "hire_year": {
+          "annual_days": "24",
+          "cap_days": "20",
+          "role": "direct_quadro_hire"
+        }
       }
     },
     "sickness_rules": {
@@ -23029,20 +23028,8 @@
     },
     "leave_rules_by_level": {
       "3A4": {
-        "default_annual_days": "20",
+        "default_annual_days": 22,
         "entitlement_tiers": [
-          {
-            "service_months_min": 0,
-            "annual_days": "20"
-          },
-          {
-            "service_months_min": 12,
-            "annual_days": "22"
-          },
-          {
-            "service_months_min": 61,
-            "annual_days": "22"
-          },
           {
             "service_months_min": 121,
             "annual_days": "25"
@@ -23071,7 +23058,7 @@
             "verified_at": "2026-12-27T17:26:27+01:00",
             "review_id": "2026-12-27-gpt-6-sol-leave-categories"
           },
-          "transformation": "Apply 22 days for level 3A4 from the year after hiring through five years; retain ordinary 22 days through ten years and 25 after ten years. First-year leave remains 20 days prorated by service months."
+          "transformation": "The hire year uses 20 days prorated by service months, including the fraction at entry. Later years use 20 days through year five (22 for level 3A4), 22 through year ten, and 25 thereafter. Apply the 12/6 day disabled minimum by hire semester."
         },
         "ferie_accrual": {
           "month_credit": "whole_month",
@@ -23158,6 +23145,69 @@
         "vertical_week_prorated": true,
         "permits": [
           {
+            "bucket": "rol",
+            "annual_hours": [
+              {
+                "hours": "7.4"
+              }
+            ],
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-221747",
+                  "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                  "published_on": "2025-07-14",
+                  "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+                },
+                "page": "256",
+                "section": "Art. 108 c. 7",
+                "quote": "A far tempo dal 1° gennaio 2001 viene riconosciuta annualmente una giornata di riduzione d’orario, da utilizzarsi inderogabilmente, da parte di ciascuna lavoratrice/lavoratore, previo preavviso alla competente Direzione, nell’arco dell’anno medesimo sotto forma di permesso retribuito anche frazionabile, nel limite minimo di un’ora."
+              },
+              "extraction": {
+                "method": "manual",
+                "extraction_timestamp": "2026-12-28T18:02:15+01:00",
+                "verification_status": "verified",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:02:15+01:00",
+                "review_id": "2026-12-28-gpt-6-sol-annual-reduction"
+              },
+              "transformation": "Credit a 7.4-hour paid workday each year in the ROL bucket, as an annual credit; art. 114 c. 15 defines the 7.4-hour common day. The worker must request time off and fractions cannot be below one hour."
+            },
+            "minimum_taken_hours": "1",
+            "worked_week_hours": {
+              "role": "complementary_reassigned",
+              "hours": "2.5",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-221747",
+                    "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                    "published_on": "2025-07-14",
+                    "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+                  },
+                  "page": "11-12",
+                  "section": "Art. 3 c. 2",
+                  "quote": "riduzione dell'orario di lavoro di 2 ore e 30 minuti per il numero delle settimane effettivamente lavorate nell'anno"
+                },
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-12-28T21:55:37+01:00",
+                  "verification_status": "verified",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-28T21:55:37+01:00",
+                  "review_id": "2026-12-28-gpt-6-sol-complementary-weekly-credit"
+                },
+                "transformation": "Credit 2.5 hours in the ROL balance for each actually worked week ending in the month to staff the employer identifies as complementary_reassigned. A week with one worked scheduled day counts; a wholly absent week does not. DECLARED READING: Sunday closes a week; prior-month absences unknown to the run cannot be inferred."
+              }
+            }
+          },
+          {
             "bucket": "ex_festivita",
             "annual_hours": [
               {
@@ -23230,7 +23280,41 @@
         "first_year_disabled_minimum": [
           "12",
           "6"
-        ]
+        ],
+        "hire_year": {
+          "annual_days": "20"
+        },
+        "banked_overtime": {
+          "bucket": "banca_ore",
+          "individual_deadline": true,
+          "individual_deadline_provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76",
+                "published_on": "2025-07-14"
+              },
+              "page": "269-270",
+              "section": "Art. 114 cc. 8-10",
+              "quote": "Resta fermo che il recupero dovrà comunque essere effettuato non oltre 24 mesi dal predetto espletamento. Trascorso tale termine l’impresa, nei successivi 6 mesi, fisserà - previo accordo con la lavoratrice/lavoratore - il recupero delle ore relative a prestazioni rese in aggiunta al normale orario di lavoro, confluite in banca ore e non fruite."
+            },
+            "transformation": "Track individual bank hours; cash out unspent hours at overtime rate on termination or when employer certifies an elective prolonged-absence cashout. The individual 24 plus 6 month rest deadline is not a payout.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T20:58:42+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T20:58:42+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-time-bank-choice"
+            }
+          },
+          "cashout_overtime": true,
+          "cashout_role": "bank_cashout_long_absence"
+        }
       }
     },
     "standby_rules": {

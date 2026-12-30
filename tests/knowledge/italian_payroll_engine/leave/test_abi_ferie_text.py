@@ -13,6 +13,7 @@ from italian_payroll_engine.inputs import (
     TerminationCause,
     WorkerCategory,
 )
+from italian_payroll_engine.leave.types import LeaveBucket
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     amounts,
     commercio_run,
@@ -38,6 +39,7 @@ def test_established_quadri_have_twenty_six_leave_days() -> None:
     assert work.leave_rules is not None
     leave = work.leave_rules
     quadri = work.leave_rules_by_category[WorkerCategory.QUADRO]
+    assert quadri.annual_days(0, date(2026, 3, 31)) == 26
     assert quadri.annual_days(24, date(2026, 3, 31)) == 26
     assert leave.annual_days(24, date(2026, 3, 31)) == 20
 
@@ -52,9 +54,27 @@ def test_area_3a4_earns_two_more_days_after_the_hire_year() -> None:
     assert work is not None
     assert work.leave_rules is not None
     area = work.leave_rules_by_level["3A4"]
+    assert area.annual_days(2, date(2026, 3, 31)) == Decimal(22)
     assert area.annual_days(24, date(2026, 3, 31)) == Decimal(22)
+    assert {LeaveBucket.ROL, LeaveBucket.BANCA_ORE} <= area.buckets
     assert work.leave_rules.annual_days(24, date(2026, 3, 31)) == Decimal(20)
     assert area.annual_days(121, date(2026, 3, 31)) == Decimal(25)
+
+
+@pytest.mark.parametrize(
+    ("hire", "twelfths"), [(date(2026, 3, 28), 20), (date(2025, 12, 31), 22)]
+)
+def test_3a4_annual_rate_changes_in_the_next_calendar_year(
+    hire: date, twelfths: int
+) -> None:
+    """A fraction earns 20/12 days in the hire year, then 22/12 per month."""
+    result = commercio_run(
+        ccnl_id="bancari-abi",
+        level_code="3A4",
+        employment_period=EmploymentPeriod(hire),
+    )
+    (ferie,) = (b for b in result.leave_balances if b.bucket is LeaveBucket.FERIE)
+    assert ferie.accrued_twelfths == twelfths
 
 
 def test_a_full_march_of_ferie_left_at_termination() -> None:

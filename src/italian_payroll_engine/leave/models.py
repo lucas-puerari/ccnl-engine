@@ -126,6 +126,21 @@ class RotaLeave(BaseModel):
     provenance: RuleProvenance
 
 
+class HireYearLeave(BaseModel):
+    """Calendar-year exception to the usual annual entitlement.
+
+    ``annual_days`` is the rate before prorating by served months. A cap
+    applies to the resulting hire-year days, and a role restricts the rate
+    and cap to hires in the specified classification.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    annual_days: Decimal = Field(gt=_ZERO)
+    cap_days: Decimal | None = Field(default=None, gt=_ZERO)
+    role: str | None = None
+
+
 class LeaveRules(BaseModel):
     """Layer 3 rules for paid leave (ferie and permessi).
 
@@ -146,7 +161,9 @@ class LeaveRules(BaseModel):
     ``ferie_week_days`` is the contractual week used to place the stated
     days of a leave event on either side of an hours change.
     ``first_year_disabled_minimum`` holds the first- and second-semester
-    minimum for a worker with the ``disabled_law_68`` role.
+    minimum for a worker with the ``disabled_law_68`` role. With a capped
+    ``hire_year``, the disabled entitlement replaces the ordinary hire-year
+    rate. An uncapped rule instead counts the first fraction as a full month.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -166,6 +183,7 @@ class LeaveRules(BaseModel):
     vertical_week_prorated: bool = False
     ferie_week_days: int | None = Field(default=None, ge=5, le=6)
     first_year_disabled_minimum: tuple[Decimal, Decimal] | None = None
+    hire_year: HireYearLeave | None = None
 
     @model_validator(mode="after")
     def _distinct_buckets(self) -> Self:
