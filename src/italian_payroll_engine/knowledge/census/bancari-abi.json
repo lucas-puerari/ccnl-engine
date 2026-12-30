@@ -2814,11 +2814,13 @@
         "section": "Art. 116 c. 2, signed PDF p. 275"
       },
       "discriminant": "individual_flexibility_exclusion",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 116 c. 2, signed PDF p. 275: \"le relative indennità\". Record an approved individual start and end shift and exclude the related scheduling allowances where the resulting late finish only reflects that flexibility. Do not waive actual overtime pay."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_annex_three_duties_text.py::test_approved_individual_flexibility_does_not_remove_overtime"
+      ],
+      "remediation": "Art. 116 c. 2, signed PDF p. 275: \"le relative indennità\". For a late finish solely due to approved individual flexibility, omit the corresponding scheduling allowance event. Report separately payable overtime with OvertimeEvent."
     },
     {
       "id": "shift_work_late_exit",
@@ -2846,11 +2848,13 @@
         "section": "Art. 28 c. 2, signed PDF p. 55"
       },
       "discriminant": "locally_negotiated_flexibility",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 28 c. 2, signed PDF p. 55: \"con indennità già stabilite a livello\". Require the operative local agreement and eligible hours or days; apply the referenced national allowance where specified or the certified negotiated amount. The national text does not select a rate by itself."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_annex_three_duties_text.py::test_local_flexibility_adopts_the_certified_national_amount"
+      ],
+      "remediation": "Art. 28 c. 2, signed PDF p. 55: \"con indennità già stabilite a livello\". The employer selects the national rate incorporated in the operative local agreement and certifies the eligible quantity and resulting ShiftWorkEvent.supplement_amount. No local entitlement or amount is inferred."
     },
     {
       "id": "shift_work_shopping_centre_late_close",
@@ -2861,11 +2865,13 @@
         "section": "Art. 111 c. 9, signed PDF p. 263"
       },
       "discriminant": "shopping_centre_late_close",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 111 c. 9, signed PDF p. 263: \"termini oltre le ore 18.15, compete l'indennità di cui\". The generic employee-certified late-exit band already prices the allowance. Add the shopping-centre branch discriminator so that closing after the ordinary upper threshold chooses Art. 109(3), not Art. 109(4)."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_annex_three_duties_text.py::test_mall_branch_after_1915_uses_the_late_exit_band"
+      ],
+      "remediation": "Art. 111 c. 9, signed PDF p. 263: \"termini oltre le ore 18.15, compete l'indennità di cui\". Certify an eligible shopping-centre branch finish after 18:15 with ShiftWorkEvent.service=abi_late_exit, even after 19:15. Do not select abi_day_shift merely because of the finish time."
     },
     {
       "id": "sickness_apprentice",
