@@ -242,6 +242,17 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     TERMINATION NOTICE, special cases not read: the ferie and the marriage leave a notice may not overlap (pp. 16, 17, 20); the dismissal for age limits during a sickness (p. 9), which the sickness does not suspend. Levels 4, 4s, 5 and 6 also hold intermedi: Employment.roles, with intermedio or empty, selects the table; level 6 holds them in calzature and penne only and the role is asked in every sector.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/tessile-pmi-uniontessile.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/tessile-pmi-uniontessile.json): testo esaminato, clausole ed esclusioni.
+
+### Confronti { #confronti }
+
+- Pacchetti (scenari, importi, esiti e limiti): nessuno.
+- Casi di riferimento: nessuno.
+- Altre prove: [buste paga osservate](https://github.com/lucas-puerari/italian-payroll-engine/tree/main/tests/knowledge/italian_payroll_engine/period/observed_payslip), [calcoli manuali](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/sector/scenarios.json).
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/tessile-pmi-uniontessile.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json).

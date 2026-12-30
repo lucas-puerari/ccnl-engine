@@ -276,6 +276,17 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     RETRIBUZIONE DI POSIZIONE (art. 14 CCNL 27.2.2026): the parte fissa of each incarico is modelled by role; the parte variabile is graded by the azienda (c. 6) and the caller states it as IndividualElement code posizione_variabile (not as any other code, or the guarantee would not see it). The guaranteed minimum of art. 17 (6.798, 7.600, 9.100 from 2024; art. 71 CCNL 23.1.2024 5.665, 6.600, 7.900 from 2022) is the GARANZIA_POSIZIONE_* allowances: the minimum less the parte fissa, by years of service as dirigente (SeniorityFact.career_months), absorbed by the parte variabile, not paid with the rapporto non esclusivo or when the caller states the role valutazione_non_positiva.
     
 
+## Prove { #prove }
+
+- [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/dirigenza-sanitaria-medico-veterinaria-aran.json): requisiti, regole, limiti e casi di prova.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/dirigenza-sanitaria-medico-veterinaria-aran.json): testo esaminato, clausole ed esclusioni.
+
+### Confronti { #confronti }
+
+- Pacchetti (scenari, importi, esiti e limiti): nessuno.
+- Casi di riferimento: nessuno.
+- Altre prove: [buste paga osservate](https://github.com/lucas-puerari/italian-payroll-engine/tree/main/tests/knowledge/italian_payroll_engine/period/observed_payslip), [calcoli manuali](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/sector/scenarios.json).
+
 ## Dati
 
 Il file da cui nasce questa pagina: [`agreement/dirigenza-sanitaria-medico-veterinaria-aran.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json).

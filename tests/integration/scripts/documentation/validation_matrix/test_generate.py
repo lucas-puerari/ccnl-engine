@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
@@ -16,17 +15,14 @@ from scripts.documentation.validation_matrix.generate import (
     build_page,
     main,
     matrix,
-    summary,
 )
+from scripts.documentation.validation_matrix.page import render_page
+from scripts.documentation.workers.rules import by_workers
 from scripts.provenance.reference_case.check import AXES, AXIS_OF, CaseEvidence
 from scripts.provenance.replay.check import credited_records
-from scripts.provenance.validation_packet.check import PACKETS_DIR
 
 if TYPE_CHECKING:
     from pathlib import Path
-
-
-_CRAFT = "pulizia-artigianato-confartigianato"
 
 
 def test_the_page_is_up_to_date() -> None:
@@ -68,17 +64,17 @@ def test_an_output_keeps_the_independence_of_its_own_evidence() -> None:
     assert not row.covered("employer_cost", "provider output")
 
 
-def test_the_page_shows_the_strongest_independence_of_each_output() -> None:
-    """A row with a provider base salary and a hand-oracle net says so."""
+def test_the_page_only_counts_external_totals() -> None:
+    """Separate matches from explained differences and exclude partial proofs."""
     row = _row()
     row.pin(["base_salary", "net"], "hand oracle")
-    row.pin(["base_salary"], "provider output")
-    row.sources.add("primary")
+    row.pin(["base_salary", "gross", "fixed_allowances"], "provider output")
+    row.explained.add("gross")
 
-    page = build_page({"x": row})
+    page = render_page({"x": row}, ["x", "x"])
 
-    assert "base_salary (risultato esterno), net (calcolo manuale)" in page
-    assert "net (risultato esterno)" not in page
+    assert "| ai_verified | 2 | 2 | minimo | lordo |" in page
+    assert "coincidono 1 totali su 8: netto 0/1, costo del datore 0/1." in page
 
 
 def _row() -> Row:
@@ -205,88 +201,19 @@ def test_a_stale_page_fails_the_check(
     assert PAGE.name == page.name
 
 
-def test_the_summary_lists_each_provider_comparison() -> None:
-    """Federmeccanica C3: six totals matched by the provider, two not compared."""
-    packet = PACKETS_DIR / "metalmeccanico-federmeccanica_ordinary_month.json"
-    provider = json.loads(packet.read_text(encoding="utf-8"))["versions"]["provider"]
-    block = summary(matrix())
+def test_the_index_lists_all_contracts_in_worker_order() -> None:
+    """Contracts without evidence still appear with zero external comparisons."""
+    page = PAGE.read_text(encoding="utf-8")
+    entries = [line for line in page.splitlines() if line.startswith("| [")]
+    ids = [line.split("]", 1)[0][3:] for line in entries]
 
-    start = "| `metalmeccanico-federmeccanica` | C3 | ordinary month"
-    row = next(line for line in block.splitlines() if line.startswith(start))
-    assert "ordinary month, 2026-03, dati fittizi" in row
-    assert provider in row
-    assert "base_salary, gross, employee_contributions, tax, net, tfr" in row
-    assert row.endswith("| nessuno | employer_contributions, employer_cost |")
-
-
-def test_the_summary_names_verified_ccnls_without_an_employer_cost() -> None:
-    """The care homes lack an independent employer cost comparison."""
-    rows = matrix()
-    every = "Il costo del datore ha un confronto indipendente per ogni CCNL verificato."
-    typed = "istituzioni-servizi-socio-assistenziali-anaste"
-    assert (
-        f"Il costo del datore non ha un confronto indipendente per `{typed}` "
-        "tra i CCNL verificati."
-    ) in summary(rows).splitlines()
-
-    rows[typed].readiness = "draft"
-    assert every in summary(rows).splitlines()
-
-    rows["multiservizi-anip"].readiness = "human_verified"
-
-    lines = summary(rows).splitlines()
-    assert every not in lines
-    assert (
-        "Il costo del datore non ha un confronto indipendente per "
-        "`multiservizi-anip` tra i CCNL verificati."
-    ) in lines
-
-
-def test_an_explained_difference_has_its_own_column() -> None:
-    """The termination: base salary matched, seven gaps explained."""
-    block = summary(matrix())
-
-    row = next(line for line in block.splitlines() if "termination, 2026-04" in line)
-    assert row.endswith(
-        "| base_salary | gross, employee_contributions, employer_contributions, "
-        "tax, net, tfr, employer_cost | nessuno |"
-    )
-
-
-def test_each_verified_total_shows_its_strongest_proof() -> None:
-    """A provider match and an explained difference outrank a hand oracle."""
-    row = generate.Row(readiness="ai_verified", last_review="", review_due="")
-    row.pin(["base_salary", "net"], "provider output")
-    row.pin(["gross"], "provider output")
-    row.explained.add("gross")
-    row.pin(["gross", "net", "tax"], "hand oracle")
-
-    lines = generate.verified_coverage({"x": row})
-    table = next(line for line in lines if line.startswith("| `x`"))
-
-    assert table.split(" | ")[1:4] == ["indipendente", "spiegato", "nessuno"]
-    assert table.rstrip(" |").split(" | ")[5] == "calcolo manuale"
-    assert lines[-1] == (
-        "Totali con un confronto indipendente: 2 su 8; netto 1 su 1; "
-        "costo del datore 0 su 1."
-    )
-
-
-def test_the_limits_of_a_provider_output_stand_beside_their_text(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    """Pulizia artigianato declares four; without any there is no table."""
-    head = "| CCNL | Non provato | Prova nel testo |"
-    lines = summary(matrix()).splitlines()
-
-    found = lines[lines.index(head) + 2 :]
-    listed = [x for x in found if x.startswith(f"| `{_CRAFT}` | seniority increments")]
-    assert len(listed) == 1
-    assert "one every 24 months" in listed[0]
-
-    rows = matrix()
-    monkeypatch.setattr(generate, "PACKETS_DIR", tmp_path)
-    assert head not in summary(rows)
+    assert len(set(ids)) == len(ids) == 137
+    assert ids == sorted(ids, key=by_workers)
+    assert any(line.endswith("| draft | 0 | 0 | 0 | 0 |") for line in entries)
+    assert "{ #independent-comparisons }" in page
+    assert "{ #evidence-per-ccnl }" in page
+    assert len(page.split("## Prove per CCNL", 1)[0].split()) <= 150
+    assert len(page.split()) <= 2500
 
 
 def test_an_explained_difference_is_no_independent_match() -> None:
@@ -302,7 +229,9 @@ def test_an_explained_difference_is_no_independent_match() -> None:
         "employer_cost",
     }
     assert row.covered("net", "provider output")
-    assert "- `turismo-federalberghi`: base_salary, tfr\n" in summary(matrix())
+    assert "| 8 | minimo, TFR | lordo," in render_page(
+        {"turismo-federalberghi": row}, []
+    )
 
 
 def test_a_match_in_another_scenario_beats_an_explained_difference() -> None:
@@ -321,5 +250,6 @@ def test_a_draft_ccnl_is_not_counted() -> None:
     row = generate.Row(readiness="draft", last_review="", review_due="")
     row.pin(["net"], "provider output")
 
-    lines = generate.verified_coverage({"x": row})
-    assert lines[-1].startswith("Totali con un confronto indipendente: 0 su 0")
+    page = render_page({"x": row}, [])
+    assert "coincidono 0 totali su 0" in page
+    assert "| draft | 0 | 1 | netto | 0 |" in page
