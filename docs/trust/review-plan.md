@@ -158,7 +158,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | [`acconciatura-estetica-confartigianato`](../contracts/acconciatura-estetica-confartigianato.md) | 129 883 | ai_verified | 0 | 2 | 50 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
 | [`panificazione-artigianato-confartigianato`](../contracts/panificazione-artigianato-confartigianato.md) | 116 360 | draft | 0 | 51 | 11 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
 | [`pulizia-artigianato-confartigianato`](../contracts/pulizia-artigianato-confartigianato.md) | 94 732 | ai_verified | 0 | 0 | 141 | parte firmataria o fonte ufficiale | maintainer | 2027-02-01 |
-| [`legno-lapidei-artigianato-confartigianato`](../contracts/legno-lapidei-artigianato-confartigianato.md) | 75 633 | draft | 0 | 1 | 167 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`legno-lapidei-artigianato-confartigianato`](../contracts/legno-lapidei-artigianato-confartigianato.md) | 75 633 | ai_verified | 0 | 1 | 167 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`comunicazione-artigianato-confartigianato`](../contracts/comunicazione-artigianato-confartigianato.md) | 28 659 | ai_verified | 0 | 6 | 70 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
 
 ## edilizia

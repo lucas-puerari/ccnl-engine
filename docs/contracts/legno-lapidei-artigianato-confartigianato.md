@@ -1,13 +1,10 @@
 # CCNL Area Legno-Lapidei — Artigianato
 
-!!! warning "Bozza"
-    Gli importi non hanno ancora superato un secondo controllo.
-
 | Lavoratori | 75.633 |
 |---|---|
 | **Codice CNEL** | F060 |
 | **Ultimo rinnovo** | 5 marzo 2024 |
-| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 203 su 203 |
 | **Ultimo controllo** | 30 dicembre 2026 |
 
