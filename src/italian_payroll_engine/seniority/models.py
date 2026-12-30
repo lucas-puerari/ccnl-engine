@@ -116,6 +116,8 @@ class SeniorityIncrements(BaseModel):
     (Noleggio autobus art. 47 c. 3: "superiori a 15").
     ``effective_from='next_january'`` pays steps earned through 31 December
     only from the following January, after any caller-stated step adjustment.
+    ``requires_step_assessment`` requires a declared assessment for paid
+    steps; silence keeps the eligible step with a non-blocking notice.
     ``priced_at_maturation`` prices each increment at the amount in force in
     the month it started to be paid, kept at later renewals (Multiservizi
     art. 22: "calcolata sulla retribuzione tabellare del livello di
@@ -169,6 +171,7 @@ class SeniorityIncrements(BaseModel):
     counted_after: Mapping[str, int] = Field(default_factory=dict)
     mid_month_days: int | None = Field(default=None, ge=1, le=27)
     effective_from: Literal["next_january"] | None = None
+    requires_step_assessment: bool = False
     priced_at_maturation: bool = False
     raised_maximum: RaisedMaximum | None = None
     maxed_bonus: MaxedBonus | None = None

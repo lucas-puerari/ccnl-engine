@@ -576,7 +576,8 @@
           }
         }
       ],
-      "effective_from": "next_january"
+      "effective_from": "next_january",
+      "requires_step_assessment": true
     },
     "employer_funds": [
       {
@@ -862,7 +863,7 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "6489eefc47f968987cb53d43677706dbdcfda7f2db86c55789cf1309e6f96723",
+    "source_hash": "75c2164f05b71400429cf9402221db9a4884134d84c5ab54b6f4a4ba77dec5e5",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
