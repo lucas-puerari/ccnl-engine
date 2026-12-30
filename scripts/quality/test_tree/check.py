@@ -49,6 +49,7 @@ EXCEPTIONS: Final = {
     "integration/seniority/earned": "seniority earned across runs",
     "integration/year/change": "employment changes inside a competence year",
     "mutation/compensation/afam": "the pay of one public CCNL, end to end",
+    "mutation/seniority/fasce": "seniority bands of the CCNL data",
     "mutation/seniority/promotion": "promotions across CCNL levels",
 }
 
