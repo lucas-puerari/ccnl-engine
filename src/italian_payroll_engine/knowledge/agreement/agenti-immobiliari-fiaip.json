@@ -2626,7 +2626,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.fiaip.it/wp-content/uploads/2025/06/250519-Ipotesi-di-accordo-Fiaip-OOSS-firmata-1.pdf",
     "source_type": "contracting_party",
-    "source_hash": "94a7ccd3d4fb5b777fc4fd6b5c921aed78a17a639c0a6f253906391f3d6c3c1b"
+    "source_hash": "25676f23e019cd549502cbec5034f015539f65a1697242c2a5f30dc386622169"
   },
   "work_rules": {
     "sickness_rules": {
@@ -3142,7 +3142,8 @@
             "review_id": "2026-12-24-ai-agenti-immobiliari-fiaip-leave-hours-of-accrual"
           }
         }
-      }
+      },
+      "ferie_week_days": 6
     },
     "sunday_holidays": {
       "holidays": [

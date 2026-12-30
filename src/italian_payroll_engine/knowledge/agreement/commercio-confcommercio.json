@@ -5147,7 +5147,7 @@
     "effective_from": "1993-11-01",
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
-    "source_hash": "e58d1b17892809cd1388262f728e51483ab969e7ac5f8cab3a7ded3ff22f723d",
+    "source_hash": "10af3484e52578e1dcff06de6ba8d6f01cad9e7b65147dd0c382f4535d16a877",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7190,7 +7190,8 @@
             "review_id": "2026-12-24-ai-commercio-confcommercio-leave-hours-of-accrual"
           }
         }
-      }
+      },
+      "ferie_week_days": 6
     },
     "leave_rules_by_level": {
       "OV1": {
@@ -7415,7 +7416,8 @@
               "review_id": "2026-12-24-ai-commercio-confcommercio-leave-hours-of-accrual"
             }
           }
-        }
+        },
+        "ferie_week_days": 6
       },
       "OV2": {
         "default_annual_days": "26",
@@ -7639,7 +7641,8 @@
               "review_id": "2026-12-24-ai-commercio-confcommercio-leave-hours-of-accrual"
             }
           }
-        }
+        },
+        "ferie_week_days": 6
       }
     },
     "sickness_rules": {

@@ -2850,7 +2850,7 @@
     "effective_from": "2025-09-01",
     "effective_until": null,
     "source": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
-    "source_hash": "86d27b3854c72229eb1ad70909659df2cf7c796d2643efea02f2c3d56d989413",
+    "source_hash": "2aa9cffd8d90e10bde70bd58c2decb44417ef1d63ffca648679864c02e5968f3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3681,7 +3681,8 @@
             "review_id": "2026-12-24-ai-ced-assoced-leave-hours-of-accrual"
           }
         }
-      }
+      },
+      "ferie_week_days": 6
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",

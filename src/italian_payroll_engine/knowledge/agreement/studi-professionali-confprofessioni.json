@@ -4214,7 +4214,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "f09288129e656ace1b23b51e1b342558b816f8b8831ca4370e77a8b79ab300f5",
+    "source_hash": "fcd73e9da5053fcf7110df71be22e8af7dbddc77a3f9ddb720419202bb52e559",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5468,7 +5468,8 @@
             "review_id": "2026-12-24-ai-studi-professionali-confprofessioni-leave-hours-of-accrual"
           }
         }
-      }
+      },
+      "ferie_week_days": 6
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",

@@ -5338,7 +5338,7 @@
     "effective_from": "2023-04-01",
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
-    "source_hash": "46b6d93802f027f9885d713aae6a0e2399f262495dab62bc7b4c45be26940ec4",
+    "source_hash": "a3f02bc076e4ebde88a6e60e5a07788829861783ade06a5a6fd14134b8c0c17c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7032,7 +7032,8 @@
             "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
           }
         }
-      }
+      },
+      "ferie_week_days": 6
     },
     "sickness_rules": {
       "provenance": {
@@ -8851,7 +8852,8 @@
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
           }
-        }
+        },
+        "ferie_week_days": 6
       },
       "OV2": {
         "default_annual_days": "26",
@@ -9089,7 +9091,8 @@
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
           }
-        }
+        },
+        "ferie_week_days": 6
       }
     },
     "fine_caps": [

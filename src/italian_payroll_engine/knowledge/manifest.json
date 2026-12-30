@@ -65,7 +65,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/agenti-immobiliari-fiaip",
       "ruleset_version": "2026.2",
-      "source_hash": "94a7ccd3d4fb5b777fc4fd6b5c921aed78a17a639c0a6f253906391f3d6c3c1b",
+      "source_hash": "25676f23e019cd549502cbec5034f015539f65a1697242c2a5f30dc386622169",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/agenti-immobiliari-fiaip.json.gz"
@@ -371,7 +371,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ced-assoced",
       "ruleset_version": "2026.2",
-      "source_hash": "86d27b3854c72229eb1ad70909659df2cf7c796d2643efea02f2c3d56d989413",
+      "source_hash": "2aa9cffd8d90e10bde70bd58c2decb44417ef1d63ffca648679864c02e5968f3",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/ced-assoced.json.gz"
@@ -490,7 +490,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/commercio-confcommercio",
       "ruleset_version": "2026.2",
-      "source_hash": "e58d1b17892809cd1388262f728e51483ab969e7ac5f8cab3a7ded3ff22f723d",
+      "source_hash": "10af3484e52578e1dcff06de6ba8d6f01cad9e7b65147dd0c382f4535d16a877",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/commercio-confcommercio.json.gz"
@@ -728,7 +728,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/dmo-federdistribuzione",
       "ruleset_version": "2026.2",
-      "source_hash": "46b6d93802f027f9885d713aae6a0e2399f262495dab62bc7b4c45be26940ec4",
+      "source_hash": "a3f02bc076e4ebde88a6e60e5a07788829861783ade06a5a6fd14134b8c0c17c",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/dmo-federdistribuzione.json.gz"
@@ -2040,7 +2040,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/studi-professionali-confprofessioni",
       "ruleset_version": "2026.2",
-      "source_hash": "f09288129e656ace1b23b51e1b342558b816f8b8831ca4370e77a8b79ab300f5",
+      "source_hash": "fcd73e9da5053fcf7110df71be22e8af7dbddc77a3f9ddb720419202bb52e559",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/studi-professionali-confprofessioni.json.gz"
@@ -2091,7 +2091,7 @@
       "valid_to": "2027-03-31",
       "ruleset_id": "ccnl/terziario-confesercenti",
       "ruleset_version": "2026.2",
-      "source_hash": "e10867e346d2a9cc660dce5058889458f6288a124bfe0e4769bd451d7436e579",
+      "source_hash": "e9cc4f47ba67c7ff6bd0d8a52f87c02277a083f4d288cfa1770b70c2b3f91e11",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/terziario-confesercenti.json.gz"

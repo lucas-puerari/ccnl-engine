@@ -5910,7 +5910,7 @@
     "effective_from": "2023-04-01",
     "effective_until": "2027-03-31",
     "source": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
-    "source_hash": "e10867e346d2a9cc660dce5058889458f6288a124bfe0e4769bd451d7436e579",
+    "source_hash": "e9cc4f47ba67c7ff6bd0d8a52f87c02277a083f4d288cfa1770b70c2b3f91e11",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8015,7 +8015,8 @@
             "review_id": "2026-12-24-ai-terziario-confesercenti-leave-hours-of-accrual"
           }
         }
-      }
+      },
+      "ferie_week_days": 6
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",
@@ -9790,7 +9791,8 @@
               "review_id": "2026-12-24-ai-terziario-confesercenti-leave-hours-of-accrual"
             }
           }
-        }
+        },
+        "ferie_week_days": 6
       },
       "OV2": {
         "default_annual_days": "26",
@@ -10029,7 +10031,8 @@
               "review_id": "2026-12-24-ai-terziario-confesercenti-leave-hours-of-accrual"
             }
           }
-        }
+        },
+        "ferie_week_days": 6
       }
     },
     "supplement_tfr": {
