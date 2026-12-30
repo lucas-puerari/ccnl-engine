@@ -5,31 +5,12 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from pydantic import BaseModel, ConfigDict, Field
-
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-
-
-class TownRate(BaseModel):
-    """Full daily allowance when the destination meets the population floor."""
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    population_from: int = Field(ge=1)
-    amount: Decimal = Field(gt=0)
-
-
-class MissionDiaria(BaseModel):
-    """Town-specific supplements to the standard full-day allowance table."""
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    larger_town_rates: tuple[TownRate, ...] = ()
-    two_thirds_after_hours: Decimal | None = Field(default=None, gt=0)
+    from italian_payroll_engine.working_time.travel.mission.models import MissionDiaria
 
 
 def mission_daily(

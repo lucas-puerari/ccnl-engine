@@ -44,6 +44,7 @@ _ACCOUNTS = (
     "inps_employee",
     "pension_deducted",
     "renewal_taxed",
+    "nurse_overtime_taxed",
     "irpef_withheld",
     "surtax_withheld",
     "municipal_advance_withheld",

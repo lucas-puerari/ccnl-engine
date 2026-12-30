@@ -13,7 +13,7 @@ from italian_payroll_engine.employment.period.causes import TerminationCause
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.fund.health.yearly.rules import _enrolment_share
-from italian_payroll_engine.leave.accrual.ferie.hire import hire_year_credit
+from italian_payroll_engine.leave.accrual.ferie.hire.rules import hire_year_credit
 from italian_payroll_engine.leave.accrual.models import AccrualFacts, MonthService
 from italian_payroll_engine.leave.accrual.rules import (
     _abolished_credit,

@@ -13,6 +13,7 @@ from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.regime.models import (
     PreferentialTaxRegime,
 )
+from italian_payroll_engine.regime.nurse.rules import NurseOvertimeCoverage
 
 
 class FringeBenefitRules(BaseModel):
@@ -170,6 +171,7 @@ class VariablePayRules(BaseModel):
             signing window.
         notte_festivi_turni: Substitute-tax regime for night, holiday and
             rest-day, and shift supplements (L. 199/2025 art. 1 cc. 10-11).
+        nurse_overtime: Nurses' overtime substitute tax by statutory coverage.
         travel_allowance: Exempt daily caps of the travel allowance (art.
             51 c. 5 TUIR).
         site_meal: Exempt daily cap of the indennità sostitutiva di mensa of
@@ -185,6 +187,9 @@ class VariablePayRules(BaseModel):
     pdr: PdRRules
     rinnovo: PreferentialTaxRegime
     notte_festivi_turni: PreferentialTaxRegime
+    nurse_overtime: dict[NurseOvertimeCoverage, PreferentialTaxRegime] = Field(
+        default_factory=dict
+    )
     travel_allowance: TravelAllowanceRules
     site_meal: SiteMealRules | None = None
     ruleset: RulesetIdentity | None = None

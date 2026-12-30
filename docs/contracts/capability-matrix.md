@@ -58,7 +58,7 @@ incluse: calcola con le formule del motore o gli importi dichiarati.
 
 | Ambito | native | caller_supplied | partial | unsupported |
 |---|---:|---:|---:|---:|
-| core | 33 | 0 | 0 | 0 |
+| core | 34 | 0 | 0 | 0 |
 | scenario | 28 | 11 | 0 | 0 |
 | outside_input | 0 | 0 | 0 | 0 |
 
@@ -132,6 +132,7 @@ incluse: calcola con le formule del motore o gli importi dichiarati.
 | `bonus_pdr` | Premio di risultato PDR (informativo) | core | net | native | decided | decision | nessuno | nessuna | semplificato | 0 / 1 / 1 / 0 |
 | `rinnovo_substitute_tax` | Imposta sostitutiva aumenti da rinnovo L. 199/2025 art. 1 c. 7 | core | net | native | decided | decision | `prior_year` | nessuna | semplificato | 0 / 1 / 1 / 0 |
 | `notte_festivi_turni_substitute_tax` | Imposta sostitutiva notturno, festivo e turni L. 199/2025 art. 1 cc. 10-11 | core | net | native | decided | decision | `prior_year` | nessuna | semplificato | 0 / 1 / 1 / 0 |
+| `nurse_overtime_substitute_tax` | Imposta sostitutiva straordinari infermieri L. 207/2024 art. 1 c. 354 e L. 199/2025 art. 1 cc. 944-945 | core | net | native | decided | decision | `employment.private_nurse_overtime` | nessuna | attuato | nessuna regola inclusa |
 | `bilateral_funds` | Fondi bilaterali (importi dal chiamante) | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | nessuna regola inclusa |
 | `contractual_funds` | Fondi sanitari e bilaterali del CCNL, o l'elemento distinto dovuto al lavoratore in loro vece | core | net | native | decided | decision | `employer.contractual_funds` | nessuna | verificato | 175 / 0 / 0 / 0 |
 | `pension_fund_contribution` | Previdenza complementare CCNL su adesione e contributo contrattuale | core | net | native | decided | decision | `employment.pension_fund` | ccnl_fund_on_enrolment, ccnl_contractual_contribution | semplificato | 293 / 120 / 10 / 0 |

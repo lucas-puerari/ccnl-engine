@@ -7,7 +7,7 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.leave.accrual.ferie.hire import hire_year_credit
+from italian_payroll_engine.leave.accrual.ferie.hire.rules import hire_year_credit
 from italian_payroll_engine.leave.accrual.models import AccrualFacts, MonthService
 from italian_payroll_engine.leave.models import HireYearLeave, LeaveRules
 

@@ -9,11 +9,11 @@ import pytest
 
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import TravelAllowanceEvent
-from italian_payroll_engine.working_time.travel.mission import (
+from italian_payroll_engine.working_time.travel.mission.models import (
     MissionDiaria,
     TownRate,
-    mission_daily,
 )
+from italian_payroll_engine.working_time.travel.mission.rules import mission_daily
 
 _BASE = Decimal("79.40")
 _RULE = MissionDiaria(

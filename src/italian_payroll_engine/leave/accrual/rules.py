@@ -30,7 +30,7 @@ from italian_payroll_engine.leave.accrual.credit.rules import (
     month_credit,
     paid_month_credit,
 )
-from italian_payroll_engine.leave.accrual.ferie.hire import hire_year_credit
+from italian_payroll_engine.leave.accrual.ferie.hire.rules import hire_year_credit
 from italian_payroll_engine.leave.accrual.ferie.rules import leave_year
 from italian_payroll_engine.leave.accrual.models import MonthService
 from italian_payroll_engine.leave.accrual.ramp import ramp_factor

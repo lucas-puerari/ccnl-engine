@@ -14,7 +14,7 @@ from italian_payroll_engine.working_time.supplement.models import HourlyBaseMeth
 from italian_payroll_engine.working_time.travel.agreed.models import AgreedDiaria
 from italian_payroll_engine.working_time.travel.band.models import TravelAllowanceBand
 from italian_payroll_engine.working_time.travel.hours.models import TravelHoursTiers
-from italian_payroll_engine.working_time.travel.mission import MissionDiaria
+from italian_payroll_engine.working_time.travel.mission.models import MissionDiaria
 from italian_payroll_engine.working_time.travel.quota.models import TravelQuotas
 from italian_payroll_engine.working_time.travel.relocation.models import (
     RelocationDays,

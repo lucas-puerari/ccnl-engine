@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import Self
+from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -93,6 +93,8 @@ class CCNLParameters(BaseModel):
     ``accrual_rule_by_category``: the clause on the fraction of a month of a
     category, ``accrual_rule`` holding that of the categories not listed;
     ``accrual_rule_fixed_term``: the clause of the fixed terms (Terme art. 37 III).
+    ``nurse_overtime``: statutory overtime coverage; ``nurse_overtime_levels``:
+    levels with nursing profiles in the classification, empty if not known;
     ``flat_pay_max_weekly_hours``: hours at the full minimum (domestic: 30);
     ``solidarity_fund``: D.Lgs. 148/2015 art. 26, ``solidarity_funds`` the
     funds by INPS sector and date the run selects it from; ``raccordo_element``: ERC;
@@ -182,6 +184,8 @@ class CCNLParameters(BaseModel):
     special_pension_fund: SpecialPensionFund | None = None
     occupational_fund: OccupationalFund | None = None
     renewals: tuple[RenewalAgreement, ...] = ()
+    nurse_overtime: Literal["ssn", "accredited_private"] | None = None
+    nurse_overtime_levels: tuple[str, ...] = ()
     health_funds: tuple[ContractualFund, ...] = ()
     una_tantum: tuple[UnaTantum, ...] = ()
     task_allowances: TaskAllowances | None = None
