@@ -6,6 +6,8 @@ p. 10 describes a November to October academic cycle. A sick day on
 November 1 after 30 sick days in October pays EUR 100, not EUR 50.
 """
 
+from __future__ import annotations
+
 from datetime import date, timedelta
 from decimal import Decimal
 
@@ -13,6 +15,7 @@ import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
 from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
 from italian_payroll_engine.sickness.day.models import SickPayRules
 from italian_payroll_engine.sickness.day.rules import classify_days
@@ -24,16 +27,23 @@ from italian_payroll_engine.sickness.indemnity.models import (
 )
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.sickness.variant.rules import with_sickness_variant
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("afam-aran")
 
 
-def _pay(day: date, prior: SicknessEpisode | None = None) -> Decimal:
+def _pay(
+    day: date,
+    prior: SicknessEpisode | None = None,
+    *,
+    role: str = "academic_year_or_didactic_appointment",
+) -> Decimal:
+    """Return the contractual pay on one EUR 100 sick day."""
     ccnl = with_sickness_variant(
         load_ccnl("afam-aran"),
         None,
         FixedTerm(),
-        roles=frozenset({"academic_year_or_didactic_appointment"}),
+        roles=frozenset({role}),
     )
     work = ccnl.work_rules
     assert work is not None
@@ -71,6 +81,37 @@ def test_paid_month_boundaries(days: int, expected: str) -> None:
         "earlier", day - timedelta(days=days), day - timedelta(days=1)
     )
     assert _pay(day, prior) == Decimal(expected)
+
+
+@pytest.mark.parametrize(("days", "expected"), [(0, 50), (29, 50), (30, 0)])
+def test_short_appointment_pays_half_through_day_thirty(
+    days: int, expected: int
+) -> None:
+    """2010 Art. 7 p. 6: EUR 100 x 50% = EUR 50 until the annual limit."""
+    day = date(2026, 10, 31)
+    prior = (
+        SicknessEpisode("earlier", day - timedelta(days=days + 1), date(2026, 10, 29))
+        if days
+        else None
+    )
+    assert _pay(day, prior, role="short_fixed_term_appointment") == expected
+
+
+def test_short_appointment_pays_only_through_contract_end() -> None:
+    """2010 Art. 7 p. 6: EUR 1,698.52 / 30 x 50%, rounded daily, x 5."""
+    started, ended = date(2026, 2, 1), date(2026, 3, 6)
+    result = commercio_run(
+        SicknessEpisode("sick", date(2026, 3, 2), date(2026, 3, 11)),
+        ccnl_id="afam-aran",
+        level_code="ASSISTENTE",
+        category=WorkerCategory.IMPIEGATO,
+        contract_type=FixedTerm(term_ends_on=ended),
+        employment_period=EmploymentPeriod(started, ended),
+        roles=frozenset({"short_fixed_term_appointment"}),
+    )
+    assert sum(
+        i.amount for i in result.pay_items if i.kind == "sickness_item"
+    ) == Decimal("141.55")
 
 
 def test_academic_year_restarts_paid_month() -> None:

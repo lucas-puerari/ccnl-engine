@@ -6243,7 +6243,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "59074010ded906aa3f08f7eb97221b26da0b58d4bde59c16b695a7c6405a255c",
+    "source_hash": "bd47df36cc278a5df3c37bdb9193d54867c59fac95f064e8d694c41a25da8caa",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -6534,6 +6534,39 @@
       ]
     },
     "sickness_rules_by_role": {
+      "short_fixed_term_appointment": {
+        "carenza_integration_rate": "0.5",
+        "full_pay_integration_rate": "0.5",
+        "first_days_without_accessory_pay": 10,
+        "cumulation": {
+          "window_years": 1,
+          "reduced_integration_rate": "0",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 30,
+              "comporto_days": 30
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-afam-2006-2009",
+              "title": "CCNL AFAM signed 4 August 2010",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/AFAM-quadriennio.pdf",
+              "published_on": "2010-08-04",
+              "sha256": "8ac434882c0ceae5887f558babad77cbaaf631dd88eb215adf413db6035bb0ff"
+            },
+            "page": "6",
+            "section": "Art. 7 c. 1 replacing Art. 13 c. 9 of the 2005 CCNL",
+            "quote": "conservazione del posto per un periodo non superiore a 30 giorni annuali, retribuiti al 50%."
+          },
+          "transformation": "The caller selects this role for the appointment under paragraph 9, not an academic-year or didactic appointment under paragraphs 3-4. Pay half for up to 30 days in a one-year lookback within employment; the clause does not name a fixed annual reset date. The ordinary first-ten-day statutory accessory deduction still applies."
+        }
+      },
       "academic_year_or_didactic_appointment": {
         "carenza_integration_rate": "1",
         "full_pay_integration_rate": "1",

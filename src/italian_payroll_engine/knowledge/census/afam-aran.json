@@ -984,11 +984,15 @@
         "section": "Art. 7 c. 1 replacing Art. 13 c. 9 of the 2005 CCNL"
       },
       "discriminant": "fixed_term_thirty_days_half_pay",
-      "rule": "conservazione del posto per un periodo non superiore a 30 giorni annuali, retribuiti al 50%.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules.sickness_rules_by_role.short_fixed_term_appointment",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "AFAM 2010 PDF p. 6: verify contract eligibility separately from the full academic or didactic appointment tiers. No direct scenario proves the 30-day half-pay route through the contract end. On a hypothetical EUR 1,500 eligible 30-day sickness base, half pay is EUR 750, EUR 750 below paying in full, before any statutory exclusions. Do not apply this example as a general daily divisor."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_short_appointment_pays_half_through_day_thirty[29-50]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_short_appointment_pays_half_through_day_thirty[30-0]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_short_appointment_pays_only_through_contract_end"
+      ],
+      "remediation": "AFAM 2010 PDF p. 6: caller identifies the short fixed-term appointment separately from the academic or didactic appointment tiers and supplies employment end. Thirty eligible days at half pay, measured in a one-year lookback; the text does not specify a fixed reset date."
     },
     {
       "id": "sickness_permanent_9_3_6_month_tiers",
