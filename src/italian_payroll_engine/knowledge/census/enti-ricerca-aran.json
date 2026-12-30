@@ -1778,6 +1778,21 @@
       "remediation": "Art. 25 cc. 1-3, 2017 collection p. 86: \"fino a 5 anni\" 2 months, over 5 to 10 3, over 10 4; resignation \"ridotti della metà\", start \"primo o sedicesimo\"."
     },
     {
+      "id": "termination_retiree_pension_increases",
+      "institute": "termination",
+      "variant": "retiree_pension_increases",
+      "source": {
+        "document_id": "ccnl-ir-2025-2027",
+        "section": "Art. 13 c. 2, first sentence"
+      },
+      "discriminant": "retiree_pension_increases",
+      "rule": "nei confronti del personale comunque cessato dal servizio, con diritto a pensione, nel periodo di vigenza del presente contratto.",
+      "calculation": "termination",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Not payroll of the employer: the pension fund recalculates the pension of a former employee with the later increases. The increases enter the pay, the notice and the TFR of the rows of this article."
+    },
+    {
       "id": "termination_tfr_accrued_increases",
       "institute": "termination_tfr",
       "variant": "accrued_increases",
