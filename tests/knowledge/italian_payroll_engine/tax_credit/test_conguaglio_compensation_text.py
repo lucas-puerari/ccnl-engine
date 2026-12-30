@@ -168,9 +168,9 @@ def test_both_are_not_due() -> None:
 
 
 def test_a_long_illness() -> None:
-    """Three months of tax, a year with none: the 293.77 withheld come back.
+    """Three months of tax, a year with none: the 286.40 withheld come back.
 
-    The somma is 7,057.86 x 7.1% = 501.11, 16.32 of it paid before: 484.79 now,
+    The somma is 6,950.81 x 7.1% = 493.51, 12.24 of it paid before: 481.27 now,
     above the 246.57 of deduction not due.
     """
     hired = date(2025, 1, 1)
@@ -189,10 +189,10 @@ def test_a_long_illness() -> None:
         seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
     ).period_results[-1]
 
-    assert _posted(last, "irpef_refund") == Decimal("293.77")
-    assert _posted(last, "somma_esente") == Decimal("484.79")
+    assert _posted(last, "irpef_refund") == Decimal("286.40")
+    assert _posted(last, "somma_esente") == Decimal("481.27")
     assert _left(last, ULTERIORE_RECOVERY) == _ZERO
-    assert _settled(last) == (_ZERO, Decimal("501.11"))
+    assert _settled(last) == (_ZERO, Decimal("493.51"))
 
 
 def test_the_end_of_the_employment() -> None:

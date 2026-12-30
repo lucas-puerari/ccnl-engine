@@ -98,7 +98,9 @@ def _period_amount(
     is what D.L. 3/2020 art. 1 c. 3 recovers, so a plan opened on a
     mid-year projection that no longer matches ends, and the run settles
     the balance.  Otherwise the balance still due is spread over the
-    remaining slots, or an excess already paid opens a recovery.
+    remaining slots, or an excess already paid opens a recovery.  An
+    adjustment run takes no slot, so while regular runs are left it pays no
+    share of the balance: the next one spreads it, new pay included.
 
     Returns:
         The amount, negative for a recovery, with the plan and reason.
@@ -110,6 +112,8 @@ def _period_amount(
         posted = existing_plan.post(run)
         return _Period(-posted.amount, posted.remaining, posted.reason)
     if tratt_due >= _ZERO:
+        if run.adjustment and remaining != 1:
+            return _Period(_ZERO)
         period = money(tratt_due) if remaining == 1 else money(tratt_due / remaining)
         return _Period(period)
     return _new_recovery(-tratt_due, run)

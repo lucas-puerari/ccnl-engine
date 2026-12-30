@@ -66,10 +66,5 @@ def test_empty_adjustment_of_closed_month(slug: str) -> None:
         )
     )
     amounts = {i.item_id: i.amount for i in adjustment.pay_items if i.amount}
-    # Only the known credit installment is deferred. Extra items or any
-    # other net movement must still fail while that defect is open.
-    if set(amounts) == {"tratt_integ_2026-09-adjustment"}:
-        assert adjustment.period_net == amounts["tratt_integ_2026-09-adjustment"]
-        pytest.xfail("Trattamento integrativo still advances an installment")
     assert not amounts
     assert adjustment.period_net == 0
