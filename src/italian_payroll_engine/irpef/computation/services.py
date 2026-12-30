@@ -52,7 +52,7 @@ _ZERO = Decimal(0)
 
 @dataclass(frozen=True, slots=True)
 class TaxResolution:
-    """IRPEF computation of a period with the decisions taken on its credit_state.
+    """IRPEF computation of a period with the decisions taken on its credits.
 
     Attributes:
         computation: The per-component IRPEF computation.
