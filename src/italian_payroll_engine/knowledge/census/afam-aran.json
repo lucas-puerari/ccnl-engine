@@ -87,6 +87,24 @@
       "remediation": "2005 Art. 9(5) p. 8, \"28 e 26\", as amended by 2010 Art. 6 p. 5: five-day staff receive 26/28 by service."
     },
     {
+      "id": "annual_leave_five_day_technical_admin_26_28",
+      "institute": "annual_leave",
+      "variant": "five_day_technical_admin_26_28",
+      "source": {
+        "document_id": "ccnl-afam-2006-2009",
+        "section": "Art. 6 (PDF p. 5)"
+      },
+      "discriminant": "five_day_technical_admin_26_28",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules.week_days_annual_days",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_afam_leave_and_pay_text.py::test_seniority_and_workweek_set_five_or_six_day_leave[started2-5-28]",
+        "tests/knowledge/italian_payroll_engine/leave/test_afam_leave_and_pay_text.py::test_seniority_and_workweek_set_five_or_six_day_leave[started3-5-26]"
+      ],
+      "remediation": "Apply the existing five-day workweek tiers: 26 days at entry and 28 after three years, including administrative and technical staff. No gross pay change."
+    },
+    {
       "id": "annual_leave_five_day_technical_admin_30_32",
       "institute": "annual_leave",
       "variant": "five_day_technical_admin_30_32",
@@ -154,6 +172,21 @@
       "remediation": "January 2024 PDF p. 193: retain the existing leave balance when an employee moves to a higher area. Paid days can be taken from the carried balance with no pay deduction."
     },
     {
+      "id": "annual_leave_teaching_probation_cashout",
+      "institute": "annual_leave",
+      "variant": "teaching_probation_cashout",
+      "source": {
+        "document_id": "ccnl-afam-2006-2009",
+        "section": "Art. 10(6) (PDF p. 7)"
+      },
+      "discriminant": "teaching_probation_cashout",
+      "rule": "la retribuzione corrispondente alle giornate di ferie maturate e non godute.",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Keep the teacher probation cash-out unpriced until there is an authoritative day value or divisor for this calculation. A confirmed EUR 100 eligible day yields EUR 100, without importing the CIA divisor."
+    },
+    {
       "id": "ata_allowance_afam",
       "institute": "ata_allowance",
       "variant": "afam",
@@ -169,6 +202,21 @@
         "tests/knowledge/italian_payroll_engine/leave/test_afam_leave_and_pay_text.py::test_assistant_cia_and_half_time_pay"
       ],
       "remediation": "2019-2021 Art. 173(1)(c) p. 202, \"compenso individuale accessorio\": monthly CIA follows the assistant amount and part-time share."
+    },
+    {
+      "id": "back_pay_reinstated_acquittal",
+      "institute": "back_pay",
+      "variant": "reinstated_acquittal",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 28(4) (PDF p. 43)"
+      },
+      "discriminant": "reinstated_acquittal",
+      "rule": "ha diritto a tutti gli assegni che sarebbero stati corrisposti nel periodo di licenziamento",
+      "calculation": "back_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accept a caller-priced arrears adjustment net of the eligible paid suspension sums, omitting overtime and presence pay. EUR 2,000 eligible less EUR 1,000 previously paid leaves EUR 1,000 gross."
     },
     {
       "id": "base_salary_administrative_2024",
@@ -359,6 +407,36 @@
       "remediation": "Tabella A4 pp. 234-235, \"Incrementi mensili della retribuzione tabellare\": replaced by 2025-2027 D2 effective 1 January 2025; no computed month uses the historical table."
     },
     {
+      "id": "base_salary_former_grade_restoration",
+      "institute": "base_salary",
+      "variant": "former_grade_restoration",
+      "source": {
+        "document_id": "ccnl-afam-2002-2005",
+        "section": "Art. 45 (PDF p. 32)"
+      },
+      "discriminant": "former_grade_restoration",
+      "rule": "il trattamento giuridico ed economico che gli sarebbe spettato in caso di permanenza nella qualifica stessa.",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Require confirmation of the current rule and the counterfactual grade and salary band; a confirmed EUR 1,900 band replaces EUR 2,100 rather than producing a separate allowance."
+    },
+    {
+      "id": "base_salary_overseas_iis_offset",
+      "institute": "base_salary",
+      "variant": "overseas_iis_offset",
+      "source": {
+        "document_id": "ccnl-afam-2002-2005",
+        "section": "Art. 65 minute (PDF p. 53)"
+      },
+      "discriminant": "overseas_iis_offset",
+      "rule": "una ritenuta sullo stipendio metropolitano",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Establish whether the legacy overseas population remains in scope and obtain the exact pre-consolidation IIS amount. Apply any surviving offset to gross salary, not as a net sanction."
+    },
+    {
       "id": "base_salary_researcher_2024",
       "institute": "base_salary",
       "variant": "researcher_2024",
@@ -459,6 +537,36 @@
         "tests/knowledge/italian_payroll_engine/personal_withholding/test_afam_teacher_fine_text.py::test_four_hours_of_teacher_pay_caps_the_fine"
       ],
       "remediation": "Art. 101(3) 2018 p. 128 and CCNL AFAM 4 August 2010 art. 12 p. 8: 324 annual teaching hours; EUR 2845.25 / 27 * 4 = 421.52 cap. No general hourly divisor is inferred."
+    },
+    {
+      "id": "disciplinary_fine_technical_administrative_four_hours",
+      "institute": "disciplinary_fine",
+      "variant": "technical_administrative_four_hours",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 25(3) (PDF p. 36)"
+      },
+      "discriminant": "technical_administrative_four_hours",
+      "rule": "multa di importo pari a quattro ore di retribuzione",
+      "calculation": "disciplinary_fine",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Source the hourly remuneration basis and budget destination before adding these levels to fine_caps. A hypothetical EUR 15 hour caps withholding at EUR 60; weekly hours alone do not establish that rate."
+    },
+    {
+      "id": "disciplinary_suspension_paid_hold_final_sanction",
+      "institute": "disciplinary_suspension",
+      "variant": "paid_hold_final_sanction",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 26(2) (PDF p. 40)"
+      },
+      "discriminant": "paid_hold_final_sanction",
+      "rule": "privazione della retribuzione relativa ai giorni complessivi di sospensione irrogati",
+      "calculation": "disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Correct previously paid hold days only to the extent they overlap the final sanction. Use a single caller-priced gross adjustment for past days and leave current unpaid days on the current period."
     },
     {
       "id": "fixed_allowance_afam_rpr_position_2025",
@@ -649,6 +757,55 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_afam_open_clauses_text.py::test_authorized_overtime_or_rest_is_a_caller_fact"
       ],
       "remediation": "Art. 37 2005 p. 28, \"in luogo della retribuzione, il recupero\": authorized local EUR 60 is a caller element; compensatory rest adds no pay."
+    },
+    {
+      "id": "overtime_remote_excluded",
+      "institute": "overtime",
+      "variant": "remote_excluded",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 14(3) (PDF p. 25)"
+      },
+      "discriminant": "remote_excluded",
+      "rule": "non è possibile effettuare lavoro straordinario, trasferte, lavoro disagiato, lavoro svolto in condizioni di rischio.",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reject otherwise payable overtime, travel and hardship or risk events dated on an approved agile-work day; a EUR 25 overtime claim pays zero, while ordinary salary is unchanged."
+    },
+    {
+      "id": "paid_leave_safety_delegate",
+      "institute": "paid_leave",
+      "variant": "safety_delegate",
+      "source": {
+        "document_id": "ccnl-afam-2002-2005",
+        "section": "Art. 47 (PDF p. 34)"
+      },
+      "discriminant": "safety_delegate",
+      "rule": "permessi retribuiti orari pari a 40 ore annue per ogni rappresentante",
+      "calculation": "paid_leave",
+      "state": "not_applicable",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_afam_reading_absences_text.py::test_approved_paid_hours_keep_ordinary_pay[safety-delegate]"
+      ],
+      "remediation": "Charge approved safety duties to the delegate’s external forty-hour annual bank; retain the monthly salary without a payroll absence event."
+    },
+    {
+      "id": "paid_leave_teacher_personal_family",
+      "institute": "paid_leave",
+      "variant": "teacher_personal_family",
+      "source": {
+        "document_id": "ccnl-afam-2006-2009",
+        "section": "Art. 4 (PDF p. 5)"
+      },
+      "discriminant": "teacher_personal_family",
+      "rule": "18 ore di permesso retribuito per motivi personali o familiari",
+      "calculation": "paid_leave",
+      "state": "not_applicable",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_afam_reading_absences_text.py::test_approved_paid_hours_keep_ordinary_pay[teacher]"
+      ],
+      "remediation": "Keep approved teacher hours on the timecard and do not submit an hourly deduction or a second wage line. The employer tracks the 18-hour academic-year bank."
     },
     {
       "id": "paid_personal_family_leave_admin_18_hours",
@@ -956,6 +1113,21 @@
       "remediation": "Art. 161(1-2), pp. 191-192: “il valore è definito in sede di contrattazione integrativa”; an assigned assistant receives the caller-supplied amount."
     },
     {
+      "id": "role_allowance_acting_admin_director",
+      "institute": "role_allowance",
+      "variant": "acting_admin_director",
+      "source": {
+        "document_id": "ccnl-afam-2002-2005",
+        "section": "Art. 40 (PDF p. 29)"
+      },
+      "discriminant": "acting_admin_director",
+      "rule": "percepirà la differenza tra la propria indennità di amministrazione e quella del direttore amministrativo.",
+      "calculation": "role_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Confirm that the successor appointment regime preserves this differential and price like-for-like monthly allowances; EUR 250 less EUR 200 would yield EUR 50."
+    },
+    {
       "id": "role_allowance_afam_admin",
       "institute": "role_allowance",
       "variant": "afam_admin",
@@ -969,6 +1141,21 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "Art. 173(1)(b), p. 202: “indennità di amministrazione”; 2022-2024 Tabella D5, p. 63: “previgente voce retributiva denominata indennità di amministrazione” last applies 30 April 2024."
+    },
+    {
+      "id": "role_allowance_teacher_director",
+      "institute": "role_allowance",
+      "variant": "teacher_director",
+      "source": {
+        "document_id": "ccnl-afam-2002-2005",
+        "section": "Art. 21 (PDF p. 20)"
+      },
+      "discriminant": "teacher_director",
+      "rule": "continua a percepire l’indennità di funzione",
+      "calculation": "role_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Obtain the surviving director rate from the referred instruments, NOT FOUND locally; use an approved individual monthly element, not the administrative EQ amount."
     },
     {
       "id": "salary_step_administrative_seniority_and_suspension",
@@ -1127,6 +1314,21 @@
       "remediation": "Art. 173(1)(a), p. 202: “retribuzione professionale docenti” is paid for twelve months at the updated national rate."
     },
     {
+      "id": "termination_notice_fixed_term_expiry",
+      "institute": "termination_notice",
+      "variant": "fixed_term_expiry",
+      "source": {
+        "document_id": "ccnl-afam-2002-2005",
+        "section": "Art. 44 (PDF p. 31)"
+      },
+      "discriminant": "fixed_term_expiry",
+      "rule": "senza diritto al preavviso, alla scadenza del termine indicato nel contratto individuale.",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "At natural expiry do not submit a notice indemnity. An automated guard would need to distinguish expiry from early termination before refusing the event."
+    },
+    {
       "id": "termination_retiree_pension_increases",
       "institute": "termination",
       "variant": "retiree_pension_increases",
@@ -1225,6 +1427,21 @@
       "remediation": "Art. 167(8), p. 196: “compresi i ratei della tredicesima mensilità ove maturati”; exit pays the earned twelfths."
     },
     {
+      "id": "thirteenth_month_disciplinary_exit",
+      "institute": "thirteenth_month",
+      "variant": "disciplinary_exit",
+      "source": {
+        "document_id": "ccnl-afam-2002-2005",
+        "section": "Art. 67(5) (PDF p. 54)"
+      },
+      "discriminant": "disciplinary_exit",
+      "rule": "non sono dovuti al personale cessato dal servizio per motivi disciplinari.",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "April 2018 Art. 1(10) p. 11 and January 2024 Art. 1(16) p. 13 preserve compatible, unreplaced clauses; neither text specifically replaces this exclusion. Confirm statutory compatibility before suppressing the exit accrual. If applicable: six months at EUR 2,400 annual thirteenth: EUR 1,200 to zero. No current dismissal-specific option was found."
+    },
+    {
       "id": "thirteenth_month_monthly_proration",
       "institute": "thirteenth_month",
       "variant": "monthly_proration",
@@ -1307,6 +1524,57 @@
       "remediation": "€20.65 domestic per diem was abolished by L. 266/2005 art. 1(213) effective 2006; bundle explicitly marks none_by_law, so not payable in 2026-2027 (documented expense reimbursement is separate)."
     },
     {
+      "id": "unpaid_leave_disciplinary_suspension",
+      "institute": "unpaid_leave",
+      "variant": "disciplinary_suspension",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 25(4) (PDF p. 37)"
+      },
+      "discriminant": "disciplinary_suspension",
+      "rule": "src/italian_payroll_engine/absence/inputs.py#AbsenceEvent",
+      "calculation": "unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_afam_reading_absences_text.py::test_approved_unpaid_time[disciplinary]"
+      ],
+      "remediation": "For an employer-approved disciplinary day post the settled unpaid time as disciplinary_suspension, using the confirmed hourly value; the employer controls sanction length."
+    },
+    {
+      "id": "unpaid_leave_fixed_term_exams",
+      "institute": "unpaid_leave",
+      "variant": "fixed_term_exams",
+      "source": {
+        "document_id": "ccnl-afam-2002-2005",
+        "section": "Art. 13(6)-(7) (PDF p. 13)"
+      },
+      "discriminant": "fixed_term_exams",
+      "rule": "src/italian_payroll_engine/absence/inputs.py#AbsenceEvent",
+      "calculation": "unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_afam_reading_absences_text.py::test_approved_unpaid_time[exam]"
+      ],
+      "remediation": "Send approved examination hours and the employer hourly value; set suspends_accrual for the unpaid absence. The employer keeps the eight-day academic-year count."
+    },
+    {
+      "id": "unpaid_leave_fixed_term_personal",
+      "institute": "unpaid_leave",
+      "variant": "fixed_term_personal",
+      "source": {
+        "document_id": "ccnl-afam-2002-2005",
+        "section": "Art. 13(6)-(7) (PDF p. 13)"
+      },
+      "discriminant": "fixed_term_personal",
+      "rule": "src/italian_payroll_engine/absence/inputs.py#AbsenceEvent",
+      "calculation": "unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_afam_reading_absences_text.py::test_approved_unpaid_time[personal]"
+      ],
+      "remediation": "For eligible personal leave pass the approved unpaid hours and stop accrual. Decide outside payroll whether later paid technical/admin permissions apply instead."
+    },
+    {
       "id": "unpaid_leave_other_public_employment_or_probation",
       "institute": "unpaid_leave",
       "variant": "other_public_employment_or_probation",
@@ -1325,6 +1593,23 @@
       "remediation": "AFAM 2010 PDF p. 5: the employer approves the one-year leave and reports the unpaid absence for the originating employment. The payroll engine prices those dates; it does not decide eligibility or pay from the other employment."
     },
     {
+      "id": "unpaid_leave_outside_appointment",
+      "institute": "unpaid_leave",
+      "variant": "outside_appointment",
+      "source": {
+        "document_id": "ccnl-afam-2002-2005",
+        "section": "Art. 26(3) (PDF p. 22)"
+      },
+      "discriminant": "outside_appointment",
+      "rule": "src/italian_payroll_engine/absence/inputs.py#AbsenceEvent",
+      "calculation": "unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_afam_reading_absences_text.py::test_approved_unpaid_time[outside-appointment]"
+      ],
+      "remediation": "On the home appointment enter the approved unpaid interval, with suspends_accrual true; also remove this interval from employer-credited career seniority."
+    },
+    {
       "id": "unpaid_leave_technical_staff_new_probation",
       "institute": "unpaid_leave",
       "variant": "technical_staff_new_probation",
@@ -1340,6 +1625,57 @@
         "tests/knowledge/italian_payroll_engine/absence/test_afam_public_employment_leave_text.py::test_approved_public_employment_leave_stops_ordinary_pay[technical_staff_new_probation]"
       ],
       "remediation": "January 2024 PDF pp. 198-199: permanent technical or administrative staff who passed the original probation keep their home post unpaid during the destination's formal probation after winning a new competition. The employer supplies the approved dates and retains the original employment; payroll prices those dates only."
+    },
+    {
+      "id": "unpaid_leave_technical_temporary_appointment",
+      "institute": "unpaid_leave",
+      "variant": "technical_temporary_appointment",
+      "source": {
+        "document_id": "ccnl-afam-2002-2005",
+        "section": "Art. 43 (PDF p. 31)"
+      },
+      "discriminant": "technical_temporary_appointment",
+      "rule": "src/italian_payroll_engine/absence/inputs.py#AbsenceEvent",
+      "calculation": "unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_afam_reading_absences_text.py::test_approved_unpaid_time[term]"
+      ],
+      "remediation": "Record the unpaid dates on the original contract only; the fixed-term destination is priced as a separate appointment."
+    },
+    {
+      "id": "unpaid_leave_unpaid_teacher_sabbatical",
+      "institute": "unpaid_leave",
+      "variant": "unpaid_teacher_sabbatical",
+      "source": {
+        "document_id": "ccnl-afam-2002-2005",
+        "section": "Art. 29(2) (PDF p. 23)"
+      },
+      "discriminant": "unpaid_teacher_sabbatical",
+      "rule": "src/italian_payroll_engine/absence/inputs.py#AbsenceEvent",
+      "calculation": "unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_afam_reading_absences_text.py::test_approved_unpaid_time[sabbatical]"
+      ],
+      "remediation": "Mark the elected unpaid study year as nonaccruing; do not treat it as the paid sabbatical earned from unused permits. Salary-band seniority remains an employer fact."
+    },
+    {
+      "id": "unpaid_leave_unrecovered_lateness",
+      "institute": "unpaid_leave",
+      "variant": "unrecovered_lateness",
+      "source": {
+        "document_id": "ccnl-afam-2002-2005",
+        "section": "Art. 37(2) (PDF p. 28)"
+      },
+      "discriminant": "unrecovered_lateness",
+      "rule": "src/italian_payroll_engine/absence/inputs.py#AbsenceEvent",
+      "calculation": "unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_afam_reading_absences_text.py::test_approved_unpaid_time[lateness]"
+      ],
+      "remediation": "Combine only eligible unrecovered minutes after the recovery deadline and pass the settled hours and rate. Twenty plus forty minutes at EUR 15 per hour deduct EUR 15."
     },
     {
       "id": "violence_leave_maternity_equivalent",

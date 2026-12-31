@@ -309,16 +309,16 @@
       "variant": "reinstated_acquittal",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 28"
+        "section": "Art. 28(4) (PDF p. 43)"
       },
       "discriminant": "reinstated_acquittal",
-      "rule": "ccnl/istruzione-ricerca-aran:back_pay",
+      "rule": "ha diritto a tutti gli assegni che sarebbero stati corrisposti nel periodo di licenziamento",
       "calculation": "back_pay",
-      "state": "implemented",
+      "state": "absent",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_ata_reinstatement_text.py::test_reinstatement_salary_arrears_from_court_and_past_period"
       ],
-      "remediation": "Art. 28 c. 4 p. 43: \"tutti gli assegni\" less presence items; unpaid month supplied by employer pays tabellare as arrears event."
+      "remediation": "Have the employer supply eligible missed salary net of prior covered suspension payments. Keep the existing arrears posting scenario, but do not infer presence-linked items or amounts from the reinstatement date."
     },
     {
       "id": "base_salary_ata_part_time",
@@ -370,6 +370,21 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_salary_text.py::test_resident_overseas_local_salary_above_metropolitan_minimum"
       ],
       "remediation": "Art. 106 c. 2 p. 95: \"a quella locale, qualora più favorevole\"; caller supplies the local difference above metropolitan pay as an individual element."
+    },
+    {
+      "id": "base_salary_overseas_iis_offset",
+      "institute": "base_salary",
+      "variant": "overseas_iis_offset",
+      "source": {
+        "document_id": "ccnl-scuola-2002-2005",
+        "section": "Art. 76 minute (PDF p. 69)"
+      },
+      "discriminant": "overseas_iis_offset",
+      "rule": "una ritenuta sullo stipendio metropolitano",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Require proof of the qualifying overseas assignment and its preserved IIS baseline. Recover the confirmed amount from the metropolitan salary line, separate from absence deductions."
     },
     {
       "id": "base_salary_precautionary_suspension",
@@ -818,6 +833,21 @@
       "remediation": "Art. 10 c. 10 p. 19: \"trattamento economico superiore\"; the assigned post level selects its table, and a partial assignment pays its stated hours share as an individual element."
     },
     {
+      "id": "base_salary_transferred_ata_protected_iis",
+      "institute": "base_salary",
+      "variant": "transferred_ata_protected_iis",
+      "source": {
+        "document_id": "ccnl-scuola-2002-2005",
+        "section": "Art. 76 (PDF p. 69)"
+      },
+      "discriminant": "transferred_ata_protected_iis",
+      "rule": "assegno ad personam non riassorbibile",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "If the legacy transferred worker still qualifies, carry the employer-certified fixed residual as an individual element. A EUR 550 prior amount less EUR 530 equivalent gives EUR 20 per month."
+    },
+    {
       "id": "bereavement_leave_fixed_term",
       "institute": "bereavement_leave",
       "variant": "fixed_term",
@@ -1063,6 +1093,21 @@
         "tests/knowledge/italian_payroll_engine/personal_withholding/test_public_derived_fine_text.py::test_derived_hour_caps_a_fine[istruzione-ricerca-aran-COLLABORATORE_SCOLASTICO-41.11]"
       ],
       "remediation": "2024 art. 24(1)(c) p. 32: fine-only cap uses monthly remuneration / (36 weekly hours x 52 / 12). Test verifies the four-hour ceiling and notice; no contractual overtime divisor is inferred."
+    },
+    {
+      "id": "disciplinary_suspension_paid_hold_final_sanction",
+      "institute": "disciplinary_suspension",
+      "variant": "paid_hold_final_sanction",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 26(2) (PDF p. 40)"
+      },
+      "discriminant": "paid_hold_final_sanction",
+      "rule": "privazione della retribuzione relativa ai giorni complessivi di sospensione irrogati",
+      "calculation": "disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add a caller-priced recovery for prior paid days included in the decision, without deducting those dates again. Two past days at EUR 90 plus one current day at EUR 90 total EUR 270."
     },
     {
       "id": "exam_leave_school",
@@ -1597,14 +1642,14 @@
       "variant": "remote_excluded",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 14"
+        "section": "Art. 14(3) (PDF p. 25)"
       },
       "discriminant": "remote_excluded",
-      "rule": "ccnl/istruzione-ricerca-aran:overtime",
+      "rule": "non è possibile effettuare lavoro straordinario, trasferte, lavoro disagiato, lavoro svolto in condizioni di rischio.",
       "calculation": "overtime",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 14 c. 3 PDF p. 25: \"Nelle giornate in cui la prestazione lavorativa viene svolta in modalità agile non è possibile effettuare lavoro straordinario\"; nothing is owed."
+      "remediation": "Pass the work-mode calendar to dated extra-pay validation and reject overtime, travel and hardship or risk on agile days. The present payroll input does not establish that day-level guard."
     },
     {
       "id": "overtime_school_ata_approved",
@@ -2007,6 +2052,113 @@
         "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[istruzione-ricerca-aran]"
       ],
       "remediation": "Recheck Art. 34 c. 3 (congedi dei genitori), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 55)."
+    },
+    {
+      "id": "pension_fund_espero_base_per_component",
+      "institute": "pension_fund",
+      "variant": "espero_base_per_component",
+      "source": {
+        "document_id": "ccnl-scuola-2002-2005",
+        "section": "March 2001 Espero agreement Art. 11(2) (PDF p. 481)"
+      },
+      "discriminant": "espero_base_per_component",
+      "rule": "Eventuali voci ulteriori, utili al fine del trattamento di fine rapporto, saranno definite tra le parti,",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reconcile all payroll components against later fund rules before treating tfr_base as a general proxy. The entry teacher example verifies tabellare and RPD only; statutory optant and other notional amounts are not cash deductions."
+    },
+    {
+      "id": "pension_fund_espero_cash_minimum",
+      "institute": "pension_fund",
+      "variant": "espero_cash_minimum",
+      "source": {
+        "document_id": "ccnl-scuola-2002-2005",
+        "section": "March 2001 Espero agreement Art. 11(2) (PDF p. 481)"
+      },
+      "discriminant": "espero_cash_minimum",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#parameters.employer_funds[ESPERO]",
+      "calculation": "pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/pension_fund/services/test_espero.py::test_one_percent_each_with_the_tfr_notional[istruzione-ricerca-aran-espero]"
+      ],
+      "remediation": "Pay one percent each on the covered ordinary pay for a contributing member; the later public fund schedule confirms both rates. Keep notional public TFR out of cash transfers. The rate match does not establish a match for every remuneration base."
+    },
+    {
+      "id": "pension_fund_espero_exit_transfer",
+      "institute": "pension_fund",
+      "variant": "espero_exit_transfer",
+      "source": {
+        "document_id": "ccnl-scuola-2002-2005",
+        "section": "March 2001 Espero agreement Art. 14(1)-(4) (PDF p. 482)"
+      },
+      "discriminant": "espero_exit_transfer",
+      "rule": "cessa a seguito della risoluzione del rapporto di lavoro.",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "End the employer obligation on confirmed termination; distinguish continued membership, lapse of eligibility and an approved transfer rather than automatically clearing the pension position."
+    },
+    {
+      "id": "pension_fund_espero_joining_fee",
+      "institute": "pension_fund",
+      "variant": "espero_joining_fee",
+      "source": {
+        "document_id": "ccnl-scuola-2002-2005",
+        "section": "March 2001 Espero agreement Art. 16 (PDF p. 484)"
+      },
+      "discriminant": "espero_joining_fee",
+      "rule": "una quota di iscrizione al fondo nella misura prevista dal Consiglio di Amministrazione.",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Source the applicable board tariff, NOT FOUND in the local fund rules read here, before populating enrolment_fee. Do not use the historical INPDAP startup payment as an employee fee."
+    },
+    {
+      "id": "pension_fund_espero_member_election",
+      "institute": "pension_fund",
+      "variant": "espero_member_election",
+      "source": {
+        "document_id": "ccnl-scuola-2002-2005",
+        "section": "March 2001 Espero agreement Art. 14(3) (PDF p. 482)"
+      },
+      "discriminant": "espero_member_election",
+      "rule": "si determina automaticamente la cessazione dell’obbligo contributivo a carico del datore di lavoro.",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Translate a confirmed in-force election to zero cash rates while retaining notional TFR (later Espero statute Art. 8(7), p. 6). Zero employee rate gives that payroll outcome but does not track the notice, effective date or reactivation."
+    },
+    {
+      "id": "pension_fund_espero_paid_absence_carry",
+      "institute": "pension_fund",
+      "variant": "espero_paid_absence_carry",
+      "source": {
+        "document_id": "ccnl-scuola-2002-2005",
+        "section": "March 2001 Espero agreement Art. 11(3) (PDF p. 481)"
+      },
+      "discriminant": "espero_paid_absence_carry",
+      "rule": "pari a quella versata al fondo nell’ultimo mese solare precedente",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Allow the employer to carry the last eligible cash contribution for qualifying paid sickness, injury and maternity; a lower current base must not cut either confirmed EUR 20 share."
+    },
+    {
+      "id": "pension_fund_espero_unpaid_suspension",
+      "institute": "pension_fund",
+      "variant": "espero_unpaid_suspension",
+      "source": {
+        "document_id": "ccnl-scuola-2002-2005",
+        "section": "March 2001 Espero agreement Art. 13(3) (PDF p. 482)"
+      },
+      "discriminant": "espero_unpaid_suspension",
+      "rule": "sono sospese le contribuzioni al Fondo.",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Keep membership while stopping both cash amounts during a qualifying unpaid suspension; check cases with residual current earnings before using a zero base as the only trigger."
     },
     {
       "id": "performance_bonus_top_rated",
@@ -2785,6 +2937,21 @@
       "remediation": "Art. 83 c. 2 p. 74: teacher RPD is included once in TFR, not TFS; Table A3 p. 17 (2027) dates its twelve monthly rates."
     },
     {
+      "id": "thirteenth_month_disciplinary_exit",
+      "institute": "thirteenth_month",
+      "variant": "disciplinary_exit",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-07-ccnl-scuola-2006-2009-pdf",
+        "section": "Art. 80(5) (PDF p. 74)"
+      },
+      "discriminant": "disciplinary_exit",
+      "rule": "non sono dovuti al personale cessato dal servizio per motivi disciplinari.",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "April 2018 Art. 1(10) p. 11 and January 2024 Art. 1(16) p. 13 preserve compatible, unreplaced clauses; neither text specifically replaces this exclusion. Confirm statutory compatibility before suppressing the exit accrual. If applicable: three months at EUR 1,500 annual thirteenth: EUR 375 to zero. No current dismissal-specific option was found."
+    },
+    {
       "id": "thirteenth_month_probation_exit",
       "institute": "thirteenth_month",
       "variant": "probation_exit",
@@ -2868,6 +3035,161 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "Art. 36 c. 7 p. 56 (2024): \"compensi, anche forfettari stabiliti in contrattazione integrativa\"; the amount is left to a company agreement."
+    },
+    {
+      "id": "unpaid_leave_ata_destination_probation",
+      "institute": "unpaid_leave",
+      "variant": "ata_destination_probation",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 62(10) (PDF p. 81)"
+      },
+      "discriminant": "ata_destination_probation",
+      "rule": "src/italian_payroll_engine/absence/inputs.py#AbsenceEvent",
+      "calculation": "unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_school_reading_absences_text.py::test_approved_unpaid_time[probation]"
+      ],
+      "remediation": "Preserve the originating position and remove its pay for the confirmed destination probation, with eligibility determined by the employer."
+    },
+    {
+      "id": "unpaid_leave_ata_temporary_appointment",
+      "institute": "unpaid_leave",
+      "variant": "ata_temporary_appointment",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 70(3) (PDF p. 89)"
+      },
+      "discriminant": "ata_temporary_appointment",
+      "rule": "src/italian_payroll_engine/absence/inputs.py#AbsenceEvent",
+      "calculation": "unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_school_reading_absences_text.py::test_approved_unpaid_time[ata-appointment]"
+      ],
+      "remediation": "Enter the ATA home leave dates for the full awarded appointment; do not use an employee termination on the home payroll."
+    },
+    {
+      "id": "unpaid_leave_fixed_term_exams",
+      "institute": "unpaid_leave",
+      "variant": "fixed_term_exams",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 35(14)-(15) (PDF p. 57)"
+      },
+      "discriminant": "fixed_term_exams",
+      "rule": "src/italian_payroll_engine/absence/inputs.py#AbsenceEvent",
+      "calculation": "unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_school_reading_absences_text.py::test_approved_unpaid_time[exam]",
+        "tests/knowledge/italian_payroll_engine/absence/test_school_reading_absences_text.py::test_short_leave_interrupts_payroll_accrual[exam]"
+      ],
+      "remediation": "Report the approved examination hours and suspends_accrual. School records count the eight days, including qualifying examination travel."
+    },
+    {
+      "id": "unpaid_leave_fixed_term_personal",
+      "institute": "unpaid_leave",
+      "variant": "fixed_term_personal",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 35(13)-(15) (PDF p. 57)"
+      },
+      "discriminant": "fixed_term_personal",
+      "rule": "src/italian_payroll_engine/absence/inputs.py#AbsenceEvent",
+      "calculation": "unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_school_reading_absences_text.py::test_approved_unpaid_time[personal]",
+        "tests/knowledge/italian_payroll_engine/absence/test_school_reading_absences_text.py::test_short_leave_interrupts_payroll_accrual[personal]"
+      ],
+      "remediation": "Use approved unpaid personal hours only for the applicable cohort. Supply nonaccrual and independently correct employer-credited service."
+    },
+    {
+      "id": "unpaid_leave_other_work_or_probation",
+      "institute": "unpaid_leave",
+      "variant": "other_work_or_probation",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-07-ccnl-scuola-2006-2009-pdf",
+        "section": "Art. 18(3) (PDF p. 30)"
+      },
+      "discriminant": "other_work_or_probation",
+      "rule": "src/italian_payroll_engine/absence/inputs.py#AbsenceEvent",
+      "calculation": "unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_school_reading_absences_text.py::test_approved_unpaid_time[other-work]"
+      ],
+      "remediation": "Post the approved home-work absence during the trial of another job, with the originating contract still in force."
+    },
+    {
+      "id": "unpaid_leave_teacher_temporary_appointment",
+      "institute": "unpaid_leave",
+      "variant": "teacher_temporary_appointment",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 47(3) (PDF p. 68)"
+      },
+      "discriminant": "teacher_temporary_appointment",
+      "rule": "src/italian_payroll_engine/absence/inputs.py#AbsenceEvent",
+      "calculation": "unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_school_reading_absences_text.py::test_approved_unpaid_time[teacher-appointment]"
+      ],
+      "remediation": "Keep the home teaching post and send an unpaid interval covering the appointment; do not combine home and destination gross."
+    },
+    {
+      "id": "unpaid_leave_university_secondment",
+      "institute": "unpaid_leave",
+      "variant": "university_secondment",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-07-ccnl-scuola-2006-2009-pdf",
+        "section": "Art. 42(4) (PDF p. 46)"
+      },
+      "discriminant": "university_secondment",
+      "rule": "src/italian_payroll_engine/absence/inputs.py#AbsenceEvent",
+      "calculation": "unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_school_reading_absences_text.py::test_approved_unpaid_time[secondment]"
+      ],
+      "remediation": "Use a full unpaid absence only when that option was elected; use the employment schedule for annual part-time and exclude university wages."
+    },
+    {
+      "id": "unpaid_leave_unrecovered_lateness",
+      "institute": "unpaid_leave",
+      "variant": "unrecovered_lateness",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-07-ccnl-scuola-2006-2009-pdf",
+        "section": "Art. 54(2) (PDF p. 56)"
+      },
+      "discriminant": "unrecovered_lateness",
+      "rule": "src/italian_payroll_engine/absence/inputs.py#AbsenceEvent",
+      "calculation": "unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_school_reading_absences_text.py::test_approved_unpaid_time[lateness]"
+      ],
+      "remediation": "Settle the eligible cumulative lateness after the recovery window; one confirmed hour at EUR 15 reduces school gross by EUR 15."
+    },
+    {
+      "id": "unpaid_leave_unrecovered_short_leave",
+      "institute": "unpaid_leave",
+      "variant": "unrecovered_short_leave",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-07-ccnl-scuola-2006-2009-pdf",
+        "section": "Art. 16(4) (PDF p. 27)"
+      },
+      "discriminant": "unrecovered_short_leave",
+      "rule": "src/italian_payroll_engine/absence/inputs.py#AbsenceEvent",
+      "calculation": "unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_school_reading_absences_text.py::test_approved_unpaid_time[unrecovered-hours]"
+      ],
+      "remediation": "After the employer establishes liability, deduct only the unrecovered balance, e.g. two hours at EUR 15, not the original hours requested."
     },
     {
       "id": "violence_leave_paid_maternity",
