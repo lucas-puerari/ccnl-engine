@@ -21,7 +21,7 @@ from tests.knowledge.italian_payroll_engine.employment.builders import commercio
 _AGREEMENT = "ceramica-sanitaria-stoviglieria-confindustria"
 _JULY = date(2026, 7, 6)
 _EMPLOYMENT = EmploymentPeriod(date(2026, 1, 1), None)
-pytestmark = pytest.mark.census(_AGREEMENT)
+pytestmark = pytest.mark.census("ceramica-sanitaria-stoviglieria-confindustria")
 
 
 def test_injury() -> None:
