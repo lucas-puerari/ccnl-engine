@@ -48,7 +48,7 @@ def test_local_agreement_pays_the_two_deferred_twelfths_in_march() -> None:
         "regular", 3, ccnl=_AGREEMENT, events=(MonthlyRateiEvent(date(2026, 3, 31)),)
     )
     assert monthly.period_gross - bare.period_gross == Decimal("273.44")
-    assert not any(i.kind == "termination_tfr" for i in monthly.pay_items)
+    assert not any(i.kind == "tfr_settlement_item" for i in monthly.pay_items)
 
 
 @pytest.mark.parametrize(("banked", "expected"), [(True, "0"), (False, "124.01")])

@@ -129,7 +129,12 @@ class BonusEvent:
             )
 
     def _check_support(self) -> None:
-        """Require the award's actual contribution treatment on fund payments."""
+        """Require the award's actual contribution treatment on fund payments.
+
+        Raises:
+            InvalidInputError: When the treatment is absent on a support award
+                or present on another kind of earning.
+        """
         path = "BonusEvent.support_contributions_due"
         if self.kind == "bilateral_income_support":
             require_bool(self.support_contributions_due, path, feature="bonus")

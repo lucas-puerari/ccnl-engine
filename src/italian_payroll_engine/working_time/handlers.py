@@ -149,8 +149,14 @@ def _tfr_delta(
 
 
 def _inps_delta(event: object, amount: Decimal) -> Decimal:
-    """Return the contribution delta, excluding non-contributory fund awards."""
-    return _ZERO if isinstance(event, BonusEvent) and not event.inps_relevant else amount
+    """Apply the stated contribution treatment of a fund award.
+
+    Returns:
+        The ordinary amount, or zero for a non-contributory fund award.
+    """
+    if isinstance(event, BonusEvent) and not event.inps_relevant:
+        return _ZERO
+    return amount
 
 
 def _handle_standard(

@@ -274,7 +274,11 @@ def _refund(
 
 
 def _mileage_refund(event: TravelAllowanceEvent, ctx: _EventHandlerCtx) -> EventEffect:
-    """Return the cash and decision for the approved exempt vehicle expense."""
+    """Post the approved exempt vehicle expense.
+
+    Returns:
+        The cash payment and its exemption decision.
+    """
     refund = cast("Decimal", event.mileage_reimbursement)
     rules, year = _tax(ctx)
     decision = replace(
@@ -292,7 +296,10 @@ def _mileage_refund(event: TravelAllowanceEvent, ctx: _EventHandlerCtx) -> Event
 def _documented_refund(
     event: TravelAllowanceEvent, ctx: _EventHandlerCtx, refund: DocumentedRefund
 ) -> EventEffect:
-    """Return the approved contractual expense, with the caller's tax split.
+    """Post the approved contractual expense with the caller's tax split.
+
+    Returns:
+        The cash payment, tax deltas and contractual decision.
 
     Raises:
         MissingRuleError: When the caller's code is not a documented clause.

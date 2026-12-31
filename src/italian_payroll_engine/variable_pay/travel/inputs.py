@@ -110,7 +110,12 @@ class DocumentedRefund:
 
 
 def _check_documented_refund(event: TravelAllowanceEvent) -> None:
-    """Reject non-refunds and a refund combined with another payment."""
+    """Validate the documented expense on an otherwise separate event.
+
+    Raises:
+        InvalidInputError: When the input is not a documented refund or when
+            the event combines it with another travel payment.
+    """
     refund = event.documented_refund
     if refund is None:
         return
