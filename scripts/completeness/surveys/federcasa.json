@@ -422,7 +422,7 @@
       "clause": "Art. 51 c. 4",
       "text": 0,
       "page": 47,
-      "quote": "l'Azienda corrisponde al lavoratore la retribuzione intera, sino ad un massimo di 12 mesi.",
+      "quote": "la retribuzione\nintera, sino ad un massimo di 12 mesi.",
       "requirement_ids": [
         "sickness_ordinary"
       ]
@@ -444,7 +444,7 @@
       "clause": "Art. 51 c. 5",
       "text": 0,
       "page": 47,
-      "quote": "la retribuzione è corrisposta per intero per 24 mesi e nella misura del 70% per un ulteriore periodo massimo di 6 mesi.",
+      "quote": "la retribuzione è corrisposta per intero per 24 mesi e nella\nmisura del 70% per un ulteriore periodo massimo di 6 mesi.",
       "requirement_ids": [
         "sickness_serious_illness"
       ]

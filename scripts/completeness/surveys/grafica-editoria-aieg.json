@@ -1840,6 +1840,17 @@
       "requirement_ids": [
         "termination_notice_operai_cessation_regular_scope"
       ]
+    },
+    {
+      "id": "sickness",
+      "variant": "hospital_exclusion",
+      "clause": "Part II Article 10 A; Part III Article 11",
+      "text": 1,
+      "page": 90,
+      "quote": "le assenze dovute a ricovero ospedaliero, compreso il day hospital;",
+      "requirement_ids": [
+        "sickness_hospital_exclusion"
+      ]
     }
   ],
   "exclusions": [

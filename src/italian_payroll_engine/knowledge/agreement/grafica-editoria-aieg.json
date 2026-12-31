@@ -6073,7 +6073,32 @@
             "full_pay_days": 180,
             "comporto_days": 365
           }
-        ]
+        ],
+        "hospital_excluded_from_counts": true,
+        "excluded_from_counts": {
+          "therapy_days": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-grafici-editoriali-2021",
+                "title": "CCNL Grafici Editoriali, signed 19 January 2021",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2023/03/Ccnl-grafici-editoriali.pdf",
+                "sha256": "7e88da7983914d7be1b07f7d8f8c43a104f32f787e745255f5e624f544f7788c"
+              },
+              "page": "90, 101",
+              "section": "Part II Article 10 A; Part III Article 11",
+              "quote": "le assenze dovute a ricovero ospedaliero, compreso il day hospital;"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "Exclude certified hospital and day-hospital dates and certified life-saving treatment days from both clocks. Pay the rate of the paused count; do not restart it. Long-absence allowance and doubled short events remain separate gaps."
+          }
+        }
       },
       "provenance": {
         "status": "verified",
@@ -6101,7 +6126,7 @@
           "verification_status": "verified",
           "review_id": "2026-10-31-ai-sickness-comporto"
         },
-        "note": "Not modelled: the hospital stays (day hospital included), the life-saving therapies and the continuous absences over a month (up to 90 days) left out of the counts; the absences of up to 3 days counted twice after the first 4 events of the comporto; the comporto of the apprentices on contracts under 36 months (a third of the contract)."
+        "note": "The original reading did not model the hospital or life-saving exclusions. See the separate extraction under cumulation.excluded_from_counts. The continuous absences over a month (up to 90 days), doubling of short events and apprentice charter remain open."
       }
     },
     "sunday_holidays": {

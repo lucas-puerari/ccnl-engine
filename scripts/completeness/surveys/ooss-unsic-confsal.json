@@ -406,7 +406,7 @@
       "clause": "Art. 51, I",
       "text": 0,
       "page": 31,
-      "quote": "fino a raggiungere il 75% della retribuzione",
+      "quote": "dal 4° al 20° giorno di assenza",
       "requirement_ids": [
         "sickness_day_4_20"
       ]
@@ -417,7 +417,7 @@
       "clause": "Art. 51, I",
       "text": 0,
       "page": 31,
-      "quote": "fino a raggiungere il 100% della retribuzione",
+      "quote": "dal 21° al 180° giorno di assenza.",
       "requirement_ids": [
         "sickness_day_21_180"
       ]

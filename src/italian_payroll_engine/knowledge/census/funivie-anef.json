@@ -957,14 +957,16 @@
       "variant": "apprentice",
       "source": {
         "document_id": "funivie-anef-2025",
-        "section": "Art. 11 c. 18"
+        "section": "Art. 11 c. 18 (PDF p. 20)"
       },
       "discriminant": "apprentice",
-      "rule": "ccnl/funivie-anef:sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json#work_rules.apprentice_sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness_apprentice using article Art. 11 c. 18 and collect a matching test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_signed_sickness_bands.py::test_funivie_apprentice_first_day"
+      ],
+      "remediation": "First-day full quota covered; verify annual conversion, multiple spells and training end."
     },
     {
       "id": "sickness_comporto_disability",
@@ -1017,14 +1019,18 @@
       "variant": "ordinary",
       "source": {
         "document_id": "funivie-anef-2025",
-        "section": "Art. 31 p. 5"
+        "section": "Art. 31 p. 5 (PDF p. 32)"
       },
       "discriminant": "ordinary",
-      "rule": "ccnl/funivie-anef:sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Correct work_rules.sickness_rules.carenza_integration_rate from 1.00 to signed Art. 31 first-three-day 0.50; fourth day onward 1.00; collect a specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_signed_sickness_bands.py::test_funivie_ordinary[3-1-39.85]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_signed_sickness_bands.py::test_funivie_ordinary[3-4-199.26]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_signed_sickness_bands.py::test_funivie_ordinary[7-181-0.00]"
+      ],
+      "remediation": "Ordinary payroll boundaries covered; independent signed-text review and probation protection variant remain open."
     },
     {
       "id": "sickness_severe_pathology",

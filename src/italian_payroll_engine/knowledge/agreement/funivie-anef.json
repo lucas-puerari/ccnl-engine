@@ -2096,7 +2096,7 @@
     "effective_from": "2025-05-01",
     "effective_until": null,
     "source": "https://www.funiviearabba.it/wp-content/uploads/2025/12/Sintesi-CCNL-ANEF.pdf",
-    "source_hash": "9ab29bcdc8a436e27c57a4b007db61ce09b75a760be64c9745da9f0974d0ab54",
+    "source_hash": "89936c584aaef8ff91b2c4241218d8b5b2bec27c543e074740beac8339b0e599",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2512,27 +2512,31 @@
       }
     },
     "sickness_rules": {
-      "carenza_integration_rate": "1",
+      "carenza_integration_rate": "0.50",
       "full_pay_integration_rate": "1",
       "max_duration_days": 180,
+      "integration_follows_indemnity": true,
+      "excluded_treatment_days": true,
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-trasporto-fune-anef-2022",
-            "title": "CCNL Trasporto a Fune (ANEF) 2022",
-            "kind": "tabella_retributiva",
-            "url": "https://www.funiviearabba.it/wp-content/uploads/2025/12/Sintesi-CCNL-ANEF.pdf"
+            "document_id": "funivie-anef-2025",
+            "title": "CCNL Impianti a Fune, coordinated text of 16 May 2025",
+            "kind": "associazione",
+            "url": "https://www.fitcisl.org/wp-content/uploads/2025/10/CCNL-Impianti-a-Fune-testo-unico-coordinato.pdf",
+            "sha256": "24f5d87b3468ae8a25bb494f42cf3431764d1740e4cf4b5b3525c573cee62482"
           },
-          "section": "Art. malattia — integrazione al 100% per 180 giorni"
+          "page": "32",
+          "section": "Article 31, paragraphs 4-5",
+          "quote": "nei primi 3 giorni di\nmalattia, è garantito dalle aziende sino al 50 per cento della retribuzione ordinaria"
         },
         "extraction": {
           "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verification_status": "unverified"
         },
-        "transformation": "Comporto of several illnesses (2026-11-01): the comporto sums the sick days of the months before the day: from 0 months of seniority, 180 days in 24 months, on top of the 180 days of one illness. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105982, p. 25, 26 (sha256 d20eb8268311fb67a0b63fc06e7a44c295ca21fc1c98d5af3ef0d5a1d2b49208): 'Nel caso di interruzione del servizio dovuta a malattia, il lavoratore non in prova ha diritto alla conservazione del posto per un periodo di 180 (centottanta) giorni. Nel caso di più malattie il suddetto periodo di conservazione del posto si intende riferito alle assenze complessivamente verificatesi nei ventiquattro mesi precedenti ogni nuovo ultimo episodio morboso.'"
+        "transformation": "Ordinary gross pay target: 50% for the first three waiting days, 100% from day four. Advance and offset INPS where applicable; do not make up a denied or reduced statutory amount. Statutory waiting alone is not a denial. One illness gets 180 days of protection; sum multiple spells over 24 months. Certified life-saving treatment days are excluded from protection. Fixed-term coverage ends at expiry. Probation restriction is explicit for protection, not pay. Special extensions and offsets from other organizations are not implemented. The 2022 text has the same ordinary percentages."
       },
       "comporto_windows": [
         {
@@ -2541,6 +2545,33 @@
           "comporto_days": 180
         }
       ]
+    },
+    "apprentice_sickness_rules": {
+      "carenza_integration_rate": "1",
+      "full_pay_integration_rate": "1",
+      "max_duration_days": 183,
+      "comporto_calendar_year": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "funivie-anef-2025",
+            "title": "CCNL Impianti a Fune, coordinated text of 16 May 2025",
+            "kind": "associazione",
+            "url": "https://www.fitcisl.org/wp-content/uploads/2025/10/CCNL-Impianti-a-Fune-testo-unico-coordinato.pdf",
+            "sha256": "24f5d87b3468ae8a25bb494f42cf3431764d1740e4cf4b5b3525c573cee62482"
+          },
+          "page": "20",
+          "section": "Article 11, paragraph 18",
+          "quote": "ragguagliato alla normale retribuzione loro spettante per un massimo di 6 mesi per ogni anno e nei limiti del\n    periodo di durata dell’apprendistato"
+        },
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verification_status": "unverified"
+        },
+        "transformation": "Apprentices keep normal gross pay, including waiting days, with any applicable statutory payment set off. Count six months as 183 days of each calendar year, rather than a rolling year where the text does not specify it. The special rule applies only during training."
+      }
     },
     "parental_hourly": {
       "effective_from": "2025-05-01",

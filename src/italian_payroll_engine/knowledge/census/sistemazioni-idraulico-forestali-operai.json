@@ -1,5 +1,24 @@
 {
   "schema_version": 1,
   "ccnl_id": "sistemazioni-idraulico-forestali-operai",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "sickness_permanent_retention",
+      "institute": "sickness",
+      "variant": "permanent_retention",
+      "source": {
+        "document_id": "ccnl-idraulico-forestale-2025",
+        "section": "Article 62, paragraph 1 (PDF p. 22)"
+      },
+      "discriminant": "permanent_retention",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sistemazioni-idraulico-forestali-operai.json#work_rules.sickness_rules.comporto_windows",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_sickness_sources.py::test_forestali_statutory_only_in_payroll[180-37.73]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_sickness_sources.py::test_forestali_statutory_only_in_payroll[181-0.00]"
+      ],
+      "remediation": "Continuous OTI cap tested. Independent review, separate spells and direct CIMIF settlement remain open."
+    }
+  ]
 }

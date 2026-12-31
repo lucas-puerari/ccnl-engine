@@ -1979,6 +1979,68 @@
           "comporto_days": 180,
           "hospital_excluded": true
         }
+      ],
+      "changes": [
+        {
+          "valid_from": "2026-01-01",
+          "rules": {
+            "carenza_integration_rate": "1",
+            "full_pay_integration_rate": "1",
+            "max_duration_days": 200,
+            "net_basis": true,
+            "integration_follows_indemnity": true,
+            "day_bands": [
+              {
+                "day_from": 4,
+                "day_until": 21,
+                "integration_rate": "0.75"
+              },
+              {
+                "day_from": 181,
+                "integration_rate": "0"
+              }
+            ],
+            "carenza_by_event": {
+              "from_event": 5,
+              "rates": [
+                "0"
+              ]
+            },
+            "excluded_treatment_days": true,
+            "comporto_chain_hospital_excluded": true,
+            "comporto_windows": [
+              {
+                "seniority_months_from": 0,
+                "window_months": 24,
+                "window_days": 730,
+                "comporto_days": 200,
+                "hospital_excluded": true
+              }
+            ],
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-v925-2026-03-26",
+                  "title": "CCNL OOSS 2026-2028",
+                  "kind": "associazione",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239762",
+                  "sha256": "1546200b784416c11ca28857e3205e38150c808eac9888203be72ff7064db5f3"
+                },
+                "section": "Articles 51-52; Appendix 1",
+                "page": "31-32, 49",
+                "quote": "dal 4° al 20° giorno di assenza"
+              },
+              "extraction": {
+                "method": "manual",
+                "extraction_timestamp": "2026-12-31T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verification_status": "unverified"
+              },
+              "transformation": "Ordinary gross waiting pay for the first four calendar-year events; net targets of 75% for days 4-20 and 100% for days 21-180, less INPS. Do not treat statutory waiting as a denial. No ordinary top-up from day 181; protect 200 days in 730. Apprentices take the same rule. Caller supplies certified protection exclusions not represented by the hospital dates. The full-pay override for certified events and the count of intervening non-work days between certificates remain open. Article 52 restricts protection during probation; it does not explicitly deny pay."
+            }
+          }
+        }
       ]
     },
     "notice": {

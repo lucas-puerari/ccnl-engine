@@ -2455,7 +2455,7 @@
     "effective_from": "2024-12-01",
     "effective_until": null,
     "source": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
-    "source_hash": "fd0e47fd1c2309498ac24541ef6f1aec0f60d01d56e8caad2a53cf289c1aff77",
+    "source_hash": "801b64b77927aad858e3840e576c86bf04c2af6f282983cd014b7dc2ff52defd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2751,16 +2751,26 @@
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
       "max_duration_days": 360,
+      "serious_comporto_days": 900,
+      "serious_day_bands": [
+        {
+          "day_from": 721,
+          "integration_rate": "0.70"
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
             "document_id": "ccnl-federcasa-2022-2024",
             "title": "CCNL Federcasa 2022-2024",
-            "kind": "tabella_retributiva",
-            "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf"
+            "kind": "associazione",
+            "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+            "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
           },
-          "section": "Art. malattia — integrazione piena per 180 giorni"
+          "page": "47",
+          "section": "Article 51, paragraphs 2-5 and 8",
+          "quote": "la retribuzione è corrisposta per intero per 24 mesi e nella\nmisura del 70% per un ulteriore periodo massimo di 6 mesi."
         },
         "extraction": {
           "method": "manual",
@@ -2768,7 +2778,7 @@
           "verification_status": "unverified",
           "effective_from": "2022-01-01"
         },
-        "transformation": "Comporto of several illnesses (2026-11-01): Art. 51 cc. 2-3 keep the job 12 months (360 days of 30-day months) over three years for a non-continuous absence, leaving out the hospital stays ('In caso di assenza non continuativa, i periodi di conservazione del posto suindicati si intendono riferiti ad un arco temporale pari a tre anni. Ai soli fini del presente comma vanno esclusi i periodi di degenza ospedaliera.'), read on the rendered p. 47 of https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf (sha256 4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c). The 30 months of the 'malattie gravissime' are not modelled. The comporto of one illness is the same 12 months (c. 2 'conserva il posto al lavoratore, non in prova, per un periodo di mesi 12'; c. 4 'la retribuzione intera, sino ad un massimo di 12 mesi'): 360 days, not the 180 read before."
+        "transformation": "Full gross pay from day one through 12 months; deduct statutory sickness benefit when applicable. Retain the existing 30-day month convention. For a certified very serious illness, protection is 30 months and a single illness is paid at 100% through day 720 then 70% through day 900. For separate absences apply the 36-month window, excluding hospital stays only from that window. Other insurance offsets, probation-specific protection and requested unpaid leave are not modeled."
       },
       "comporto_windows": [
         {

@@ -572,14 +572,18 @@
       "variant": "ordinary",
       "source": {
         "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
-        "section": "Art. 51 c. 4"
+        "section": "Art. 51 c. 4 (PDF p. 47)"
       },
       "discriminant": "ordinary",
       "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "The collected Federcasa sickness test checks only hospital exclusion in the 36-month window; missing a Federcasa 12-month full-pay run and 360-day comporto-window test."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_signed_sickness_bands.py::test_federcasa_pay_and_protection[3-1-81.68]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_signed_sickness_bands.py::test_federcasa_pay_and_protection[12-360-81.68]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_signed_sickness_bands.py::test_federcasa_pay_and_protection[12-361-0.00]"
+      ],
+      "remediation": "Ordinary payroll and 360/361 covered; independent text review remains."
     },
     {
       "id": "sickness_probation",
@@ -602,14 +606,19 @@
       "variant": "serious_illness",
       "source": {
         "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
-        "section": "Art. 51 c. 5"
+        "section": "Art. 51 c. 5 (PDF p. 47)"
       },
       "discriminant": "serious_illness",
-      "rule": "ccnl/federcasa:sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#work_rules.sickness_rules.serious_day_bands",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 24 months full pay then six months 70% for grave illness; test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_signed_sickness_bands.py::test_federcasa_pay_and_protection[6-720-81.68]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_signed_sickness_bands.py::test_federcasa_pay_and_protection[6-721-57.18]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_signed_sickness_bands.py::test_federcasa_pay_and_protection[12-900-57.18]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_signed_sickness_bands.py::test_federcasa_pay_and_protection[12-901-0.00]"
+      ],
+      "remediation": "Continuous serious illness pay and 900/901 covered; separate spells and other insurance offsets need dedicated cases."
     },
     {
       "id": "sunday_holiday_easter",
