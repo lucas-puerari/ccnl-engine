@@ -35,12 +35,14 @@ from tests.knowledge.italian_payroll_engine.termination.builders import (
 )
 
 _ID = "grafica-editoria-aieg"
+pytestmark = pytest.mark.census("grafica-editoria-aieg")
 _HIRED = date(2025, 9, 1)
 
 
 @pytest.mark.parametrize(
     ("ground", "missing", "amount"),
     [(None, 70, "782.37"), (DismissalGround.CLOSURE, 150, "1676.51")],
+    ids=["ordinary", "closure"],
 )
 def test_notice_starts_with_the_worker_week(
     ground: DismissalGround | None, missing: int, amount: str

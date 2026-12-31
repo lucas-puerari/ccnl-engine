@@ -22,6 +22,7 @@ _WORKER = Leaver(
     "recapito-corrispondenza-fise", "5", date(2025, 9, 1), WorkerCategory.OPERAIO
 )
 _ACT = date(2026, 3, 10)
+pytestmark = pytest.mark.census("recapito-corrispondenza-fise")
 
 
 @pytest.mark.parametrize(
@@ -30,6 +31,7 @@ _ACT = date(2026, 3, 10)
         (None, "2026-04-14", "1666.40"),
         (DismissalGround.CLOSURE, "2026-03-29", "833.20"),
     ],
+    ids=["ordinary", "closure"],
 )
 def test_dismissal_excludes_waiting_days(
     ground: DismissalGround | None, last: str, amount: str

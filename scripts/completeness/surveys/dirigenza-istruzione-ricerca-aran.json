@@ -22,12 +22,14 @@
     {
       "url": "https://www.flcgil.it/files/pdf/20060411/ccnl-area-v-11aprile-2006-1839225.pdf",
       "sha256": "92f6a40c6ef0e7cc51eba6ecb6ea6cebee6db4bbf44a8fe3a9578d126b524686",
-      "version": "Signed Area V agreement of 11 April 2006"
+      "version": "Signed Area V agreement of 11 April 2006",
+      "signed_on": "2006-04-11"
     },
     {
       "url": "https://www.flcgil.it/files/pdf/20080305/ccnl-area-vii-dirigenza-universita-e-ricerca-2002-2005-e-biennio-economico-2002-2003-5-marzo-2008-3659601.pdf",
       "sha256": "c6c33df581d6090f7c778169b3427b84ac26df4a61b02b767dd3d556d1ca88b8",
-      "version": "Signed Area VII agreement of 5 March 2008"
+      "version": "Signed Area VII agreement of 5 March 2008",
+      "signed_on": "2008-03-05"
     }
   ],
   "institutes": [
@@ -478,8 +480,9 @@
       "page": 27,
       "quote": "In caso di recesso del dirigente, i termini di cui al comma 1 sono ridotti ad un quarto.",
       "requirement_ids": [
-        "termination_notice_legacy_areas"
-      ]
+        "termination_notice_area_v"
+      ],
+      "text": 3
     },
     {
       "id": "termination_notice",
@@ -488,8 +491,9 @@
       "page": 40,
       "quote": "In caso di dimissioni del dirigente i termini di cui al comma 1 sono ridotti ad un quarto.",
       "requirement_ids": [
-        "termination_notice_legacy_areas"
-      ]
+        "termination_notice_area_vii"
+      ],
+      "text": 4
     }
   ],
   "exclusions": [

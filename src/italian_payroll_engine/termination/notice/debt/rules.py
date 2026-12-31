@@ -88,7 +88,7 @@ def _owed(
     alone = present(terms.rules).worker_debt_without_ratei  # a period has rules
     monthly = terms.monthly if alone else terms.monthly_with_ratei
     pays, unworked, total = pay_basis(period, terms, ended)
-    amount = money(monthly * pays * unworked / total) if unworked else Decimal(0)
+    amount = money(monthly * pays * unworked / total if unworked else Decimal(0))
     return amount, monthly, pays, unworked
 
 

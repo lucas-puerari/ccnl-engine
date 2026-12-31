@@ -10,7 +10,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.termination.notice.models import NoticeRules
     from italian_payroll_engine.termination.notice.services import NoticeTerms
 
-__all__ = ["former_share", "weighted_service"]
+__all__ = ["former_service_unknown", "former_share", "weighted_service"]
 
 
 def former_share(rules: NoticeRules, terms: NoticeTerms) -> Decimal | None:
@@ -24,6 +24,20 @@ def former_share(rules: NoticeRules, terms: NoticeTerms) -> Decimal | None:
     category = "" if terms.category is None else terms.category.value
     return next(
         (share for role, share in shares.items() if role in roles), shares.get(category)
+    )
+
+
+def former_service_unknown(rules: NoticeRules, terms: NoticeTerms) -> bool:
+    """Check the prior qualification fact without changing legacy agreements.
+
+    Returns:
+        Whether a stated total service lacks the former months the rule needs.
+    """
+    fact = terms.seniority
+    return (
+        fact is not None
+        and fact.operaio_months is None
+        and former_share(rules, terms) is not None
     )
 
 

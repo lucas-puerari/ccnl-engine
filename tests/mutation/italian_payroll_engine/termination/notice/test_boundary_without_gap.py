@@ -84,7 +84,8 @@ def test_working_week_start_requires_a_scheduled_band() -> None:
             starts=NoticeStart.NEXT_WORKING_WEEK,
         )
     work = load_ccnl("energia-petrolio-confindustria").work_rules
-    assert work is not None and work.notice is not None
+    assert work is not None
+    assert work.notice is not None
     with pytest.raises(ValidationError, match="on the scheduled-hour band"):
         type(work.notice).model_validate({
             **work.notice.model_dump(),

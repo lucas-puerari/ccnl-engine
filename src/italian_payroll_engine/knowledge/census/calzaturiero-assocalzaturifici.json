@@ -1532,7 +1532,7 @@
       "calculation": "No clause-specific engine calculation is backed by bundle data",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/termination/test_footwear_notice_text.py::test_weighted_service_dismissal"
+        "tests/knowledge/italian_payroll_engine/termination/test_footwear_notice_text.py::test_weighted_service_dismissal[clerk]"
       ],
       "remediation": "Art. 89: two calendar weeks from the day after receipt, pricing only the scheduled hours not worked. Art. 99: both ordinary causes for intermedi, selected by role. Art. 110: only the expressly quantified dismissal ladder, including level 8 under Art. 26. Midmonth or month-end start without a paid waiting gap. Share former manual service only when months are stated. The individual conciliation exception and Art. 21 fixed-term clause are not encoded."
     },
@@ -1549,7 +1549,7 @@
       "calculation": "No clause-specific engine calculation is backed by bundle data",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/termination/test_footwear_notice_text.py::test_weighted_service_dismissal"
+        "tests/knowledge/italian_payroll_engine/termination/test_footwear_notice_text.py::test_weighted_service_dismissal[intermediate]"
       ],
       "remediation": "Art. 89: two calendar weeks from the day after receipt, pricing only the scheduled hours not worked. Art. 99: both ordinary causes for intermedi, selected by role. Art. 110: only the expressly quantified dismissal ladder, including level 8 under Art. 26. Midmonth or month-end start without a paid waiting gap. Share former manual service only when months are stated. The individual conciliation exception and Art. 21 fixed-term clause are not encoded."
     },
@@ -1566,7 +1566,8 @@
       "calculation": "No clause-specific engine calculation is backed by bundle data",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/termination/test_footwear_notice_text.py::test_missing_contract_hours"
+        "tests/knowledge/italian_payroll_engine/termination/test_footwear_notice_text.py::test_missing_contract_hours[dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_footwear_notice_text.py::test_missing_contract_hours[resignation]"
       ],
       "remediation": "Art. 89: two calendar weeks from the day after receipt, pricing only the scheduled hours not worked. Art. 99: both ordinary causes for intermedi, selected by role. Art. 110: only the expressly quantified dismissal ladder, including level 8 under Art. 26. Midmonth or month-end start without a paid waiting gap. Share former manual service only when months are stated. The individual conciliation exception and Art. 21 fixed-term clause are not encoded."
     },

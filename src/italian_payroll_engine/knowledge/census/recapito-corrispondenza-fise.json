@@ -14,7 +14,8 @@
       "rule": "Ordinary dismissal and resignation of permanent staff. Clerical bands by level and service; level-1 quadri follow the clerical term under the level-1 classification in Art. 13. Manual staff have one calendar month on ordinary dismissal or 15 calendar days on resignation or stated business closure. Pay only the missing term from the first midmonth or month-end boundary after receipt. The employer as recipient may end a resignation notice without payment; unilateral release by the dismissed worker is not modeled as an event.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/termination/test_courier_notice_text.py::test_dismissal_excludes_waiting_days"
+        "tests/knowledge/italian_payroll_engine/termination/test_courier_notice_text.py::test_dismissal_excludes_waiting_days[ordinary]",
+        "tests/knowledge/italian_payroll_engine/termination/test_courier_notice_text.py::test_dismissal_excludes_waiting_days[closure]"
       ],
       "remediation": "Art. 58 survives the 2015 and 2023 renewals checked locally; the unworked period excludes days before the boundary."
     }

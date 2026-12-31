@@ -39,6 +39,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.period.results import PeriodResult
 
 _ID = "calzaturiero-assocalzaturifici"
+pytestmark = pytest.mark.census("calzaturiero-assocalzaturifici")
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
 _PATTERN = WorkPattern(weekday_hours=tuple(map(Decimal, (4, 10, 8, 10, 8, 0, 0))))
 
@@ -80,6 +81,7 @@ def _run(
 @pytest.mark.parametrize(
     ("cause", "reason"),
     [(_D, "notice_indemnity_due"), (_R, "notice_withheld_from_worker")],
+    ids=["dismissal", "resignation"],
 )
 def test_missing_contract_hours(cause: TerminationCause, reason: str) -> None:
     """After a four-hour Monday, 76 scheduled hours remain in the two weeks."""
@@ -102,7 +104,9 @@ def test_do_not_guess_hours(cause: TerminationCause, ended: int) -> None:
 
 
 @pytest.mark.parametrize(
-    ("intermediate", "months", "pays"), [(True, "60", "1"), (False, "57", "1.5")]
+    ("intermediate", "months", "pays"),
+    [(True, "60", "1"), (False, "57", "1.5")],
+    ids=["intermediate", "clerk"],
 )
 def test_weighted_service_dismissal(intermediate: bool, months: str, pays: str) -> None:
     """Of 72 months, 20 former manual months count at 40% or 25%."""

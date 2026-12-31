@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -17,9 +18,11 @@ from italian_payroll_engine.inputs import (
 )
 from italian_payroll_engine.inputs import WorkerCategory as Category
 from italian_payroll_engine.termination.notice.service.qualification import (
+    former_service_unknown,
     former_share,
     weighted_service,
 )
+from italian_payroll_engine.termination.notice.service.rules import service_band
 from italian_payroll_engine.termination.notice.services import NoticeTerms
 
 if TYPE_CHECKING:
@@ -28,9 +31,14 @@ if TYPE_CHECKING:
 
 @pytest.fixture
 def rules() -> NoticeRules:
-    """Use a real provenance and attach the qualification fractions under test."""
+    """Provide provenance for the qualification fractions under test.
+
+    Returns:
+        A validated rule with role and category fractions.
+    """
     work = load_ccnl("trasporto-aereo-assaeroporti").work_rules
-    assert work is not None and work.notice is not None
+    assert work is not None
+    assert work.notice is not None
     return type(work.notice).model_validate({
         **work.notice.model_dump(),
         "prior_operaio_shares": {
@@ -74,6 +82,13 @@ def test_role_overrides_category(
         category=category,
     )
     assert former_share(rules, terms) == (None if share is None else Decimal(share))
+    fact = SeniorityFact(36, date(2026, 3, 10), SenioritySource.EMPLOYER_RECORDS)
+    assert not former_service_unknown(rules, terms)
+    assert former_service_unknown(rules, replace(terms, seniority=fact)) is (
+        share is not None
+    )
+    stated = replace(fact, operaio_months=0)
+    assert not former_service_unknown(rules, replace(terms, seniority=stated))
 
 
 @pytest.mark.parametrize(
@@ -91,6 +106,34 @@ def test_weighted_service_preserves_the_day_boundary(
         )
         == expected
     )
+
+
+def test_legacy_share_retains_its_counting(rules: NoticeRules) -> None:
+    """The former legacy policy still drops a partial credited month."""
+    day = date(2026, 3, 10)
+    fact = SeniorityFact(40, day, SenioritySource.EMPLOYER_RECORDS, operaio_months=3)
+    legacy = rules.model_copy(
+        update={
+            "prior_operaio_shares": {},
+            "prior_operaio_share": Decimal("0.5"),
+        }
+    )
+    terms = NoticeTerms(
+        rules=legacy,
+        level="1",
+        seniority=fact,
+        ended_on=day,
+        ended_by=TerminationCause.DISMISSAL,
+        just_cause=False,
+        permanent=True,
+        monthly=Decimal(1000),
+        yearly_payments=Decimal(13),
+        rule="notice",
+        rule_version="1",
+        category=Category.IMPIEGATO,
+    )
+    _, months = service_band(terms, TerminationCause.DISMISSAL, day)
+    assert months == 38
 
 
 def test_fractional_month_is_not_a_completed_month() -> None:

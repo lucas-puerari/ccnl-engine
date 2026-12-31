@@ -90,7 +90,7 @@
       {
         "kind": "missing",
         "capability": "termination_notice",
-        "text": "Regular notice is encoded. Unilateral early release by the dismissed worker is not modeled."
+        "text": "Regular notice is encoded. Unilateral early release by the dismissed worker and the credit of notice time as severance seniority are not modeled."
       }
     ]
   },
@@ -1796,7 +1796,7 @@
     "effective_from": "2024-02-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2023/11/20/ccnl-recapito-corrispondenza-fise-nuove-tabelle-dal-rinnovo-di-novembre-2023/",
-    "source_hash": "98ea1b1fa32f6da702c1d058186bbc863db5838e29609de78d58edcfaf239374",
+    "source_hash": "3714248c13d173730ba4a25544e52c3e4bddb6afae9241c4bbdf79ca2964942e",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2661,7 +2661,6 @@
       ],
       "starts": "fifteenth_or_month_end",
       "early_end_indemnity": false,
-      "tfr_base": true,
       "provenance": {
         "status": "derived",
         "location": {
@@ -2676,7 +2675,7 @@
           "section": "Arts. 13, 58",
           "quote": "Per gli operai di qualsiasi livello, 1 mese di preavviso a prescindere dalla loro anzianità di servizio. […] Nei casi di dimissioni del lavoratore e di cessazione dell'azienda il periodo di preavviso è ridotto a 15 giorni. […] I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. […] un'indennità pari all'importo della retribuzione per il periodo di mancato preavviso."
         },
-        "transformation": "Ordinary dismissal and resignation of permanent staff. Clerical bands by level and service; level-1 quadri follow the clerical term under the level-1 classification in Art. 13. Manual staff have one calendar month on ordinary dismissal or 15 calendar days on resignation or stated business closure. Pay only the missing term from the first midmonth or month-end boundary after receipt. The employer as recipient may end a resignation notice without payment; unilateral release by the dismissed worker is not modeled as an event. Art. 58 was not replaced in the local 2015 and 2023 renewal texts."
+        "transformation": "Ordinary dismissal and resignation of permanent staff. Clerical bands by level and service; level-1 quadri follow the clerical term under the level-1 classification in Art. 13. Manual staff have one calendar month on ordinary dismissal or 15 calendar days on resignation or stated business closure. Pay only the missing term from the first midmonth or month-end boundary after receipt. The employer as recipient may end a resignation notice without payment; unilateral release by the dismissed worker is not modeled as an event. Art. 58 was not replaced in the local 2015 and 2023 renewal texts. Its TFR clause credits time as seniority; it does not expressly add the indemnity itself to the pay base."
       }
     }
   },

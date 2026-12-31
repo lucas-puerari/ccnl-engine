@@ -515,6 +515,40 @@
       "remediation": "Compute 50% tabellare plus retained individual seniority and family allowances, with acquittal reconciliation; add a collected test exercising exactly this CCNL and clause."
     },
     {
+      "id": "termination_notice_area_v",
+      "institute": "termination_notice",
+      "variant": "area_v",
+      "source": {
+        "document_id": "ccnl-dirigenza-area-v",
+        "section": "Art. 32(1)-(4)"
+      },
+      "discriminant": "Permanent managers of a stated former AREA V employer",
+      "rule": "Eight calendar months plus 15 calendar days per additional year above two, rounded at the inclusive half year and capped at four additional months. One quarter on ordinary resignation, dropping fractional days. From the first 1st or 16th after receipt; pay only the missing term.",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_education_managers_notice_text.py::test_dismissal_indemnity[area_v]"
+      ],
+      "remediation": "Former Area V (PDF p. 27) and VII (PDF p. 40) are evidenced by their signed agreements. ASI remains outside this rule; its source was not found."
+    },
+    {
+      "id": "termination_notice_area_vii",
+      "institute": "termination_notice",
+      "variant": "area_vii",
+      "source": {
+        "document_id": "ccnl-dirigenza-area-vii",
+        "section": "Art. 29(1)-(4)"
+      },
+      "discriminant": "Permanent managers of a stated former AREA VII employer",
+      "rule": "Eight calendar months plus 15 calendar days per additional year above two, rounded at the inclusive half year and capped at four additional months. One quarter on ordinary resignation, dropping fractional days. From the first 1st or 16th after receipt; pay only the missing term.",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_education_managers_notice_text.py::test_dismissal_indemnity[area_vii]"
+      ],
+      "remediation": "Former Area V (PDF p. 27) and VII (PDF p. 40) are evidenced by their signed agreements. ASI remains outside this rule; its source was not found."
+    },
+    {
       "id": "termination_notice_inability_indemnity",
       "institute": "termination_notice",
       "variant": "inability_indemnity",
@@ -618,23 +652,6 @@
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle `src/italian_payroll_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#work_rules.insured_absence.injury`: Bundle injury rates are 1 for waiting and integration days; add a collected CCNL-specific injury-event test checking full contractual pay for the quoted period."
-    },
-    {
-      "id": "termination_notice_legacy_areas",
-      "institute": "termination_notice",
-      "variant": "legacy_areas",
-      "source": {
-        "document_id": "ccnl-dirigenza-area-v",
-        "section": "Art. 32(1)-(4)"
-      },
-      "discriminant": "Permanent managers of a stated former Area V or VII employer",
-      "rule": "Eight calendar months plus 15 calendar days per additional year above two, rounded at the inclusive half year and capped at four additional months. One quarter on ordinary resignation, dropping fractional days. From the first 1st or 16th after receipt; pay only the missing term.",
-      "calculation": "termination_notice",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/termination/test_education_managers_notice_text.py::test_dismissal_indemnity"
-      ],
-      "remediation": "Former Area V (PDF p. 27) and VII (PDF p. 40) are evidenced by their signed agreements. ASI remains outside this rule; its source was not found."
     }
   ]
 }

@@ -14,6 +14,7 @@ from tests.knowledge.italian_payroll_engine.termination.builders import (
 )
 
 _ID = "dirigenza-istruzione-ricerca-aran"
+pytestmark = pytest.mark.census("dirigenza-istruzione-ricerca-aran")
 _ACT = date(2026, 9, 10)
 _HIRED = date(2024, 3, 10)
 
@@ -30,7 +31,8 @@ def test_dismissal_indemnity(subsector: str) -> None:
 
 
 @pytest.mark.parametrize(
-    ("subsector", "code"), [(None, "notice_regime_unknown"), ("asi", "notice_rule_missing")]
+    ("subsector", "code"),
+    [(None, "notice_regime_unknown"), ("asi", "notice_rule_missing")],
 )
 def test_no_inferred_area(subsector: str | None, code: str) -> None:
     """An unstated area or an unverified ASI clause yields no notice amount."""

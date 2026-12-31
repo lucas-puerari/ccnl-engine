@@ -22,12 +22,14 @@
     {
       "url": "https://www.aranagenzia.it/wp-content/uploads/2024/09/Area-I-_Raccolta-sistematica_Gennaio-2017.pdf",
       "sha256": "fef8a5549daeb9364f52d43d8bf296ce971b687d42a5f4aea9bf925668d67d81",
-      "version": "ARAN Area I systematic collection"
+      "version": "Area I 21 April 2006 agreement, reproduced in the ARAN systematic collection (not a signed original)",
+      "signed_on": "2006-04-21"
     },
     {
       "url": "https://www.aranagenzia.it/wp-content/uploads/2024/09/AreaVI_060700_Firma.CCNL-quadriennio_01_08_2006.pdf",
       "sha256": "95cb68aabf6e7d899dda42a447817fb0bd74281e54f89b3e25f8dd06c69661bc",
-      "version": "Signed Area VI agreement of 1 August 2006"
+      "version": "Signed Area VI agreement of 1 August 2006",
+      "signed_on": "2006-08-01"
     }
   ],
   "institutes": [
@@ -1204,8 +1206,9 @@
       "page": 62,
       "quote": "In caso di dimissioni del dirigente i termini di cui al comma 1 sono ridotti ad un quarto.",
       "requirement_ids": [
-        "termination_notice_legacy_areas"
-      ]
+        "termination_notice_area_i"
+      ],
+      "text": 3
     },
     {
       "id": "termination_notice",
@@ -1214,8 +1217,9 @@
       "page": 42,
       "quote": "In caso di dimissioni del dirigente i termini di cui al comma 1 sono ridotti ad un quarto.",
       "requirement_ids": [
-        "termination_notice_legacy_areas"
-      ]
+        "termination_notice_area_vi"
+      ],
+      "text": 4
     }
   ],
   "exclusions": [

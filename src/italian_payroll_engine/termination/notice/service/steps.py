@@ -33,7 +33,11 @@ class AnnualNoticeSteps(BaseModel):
     cap_months: int = Field(ge=1)
 
     def addition(self, service_months: int) -> tuple[int, int]:
-        """Return the additional months and days, in months only at the cap."""
+        """Calculate the annual increment for the completed service months.
+
+        Returns:
+            Additional months and days, in months only at the cap.
+        """
         excess = max(service_months - self.after_months, 0)
         years = (excess + 12 - self.rounding_months) // 12
         days = years * self.days_per_year
@@ -49,6 +53,9 @@ def stepped_notice(
 
     Keep whole calendar months. Round any remaining fractional day up for
     notice owed to the worker or down for notice owed by the worker.
+
+    Returns:
+        The band with its calendar term resolved, or the unchanged band.
     """
     steps, divisor = band.annual_steps, band.notice_divisor
     if steps is None and divisor == 1:

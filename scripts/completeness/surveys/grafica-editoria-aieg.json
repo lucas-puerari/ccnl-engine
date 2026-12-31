@@ -1288,8 +1288,7 @@
       "page": 104,
       "quote": "I termini di disdetta decorrono dal 1° o dal 15° di ciascun mese.",
       "requirement_ids": [
-        "termination_notice_impiegati_groups",
-        "termination_notice_impiegati_groups_regular_scope"
+        "termination_notice_impiegati_groups"
       ]
     },
     {
@@ -1298,7 +1297,7 @@
       "clause": "Parte seconda art. 11",
       "text": 1,
       "page": 92,
-      "quote": "un preavviso di due settimane per gli operai con anzianità fino a 10 anni e di tre settimane per gli operai con anzianità superiore ai 10 anni. Il preavviso di regola deve essere dato per iscritto l’ultimo giorno della settimana lavorativa ed avere decorrenza dal primo giorno della successiva. L’azienda può anche esonerare l’operaio dalla prestazione del lavoro corrispondendo la retribuzione delle ore lavorative mancanti al compimento del preavviso.",
+      "quote": "un preavviso di due settimane per gli operai con anzianità fino a 10 anni e di tre settimane per gli operai con anzianità superiore ai 10 anni. Il preavviso di regola deve essere dato per iscritto l’ultimo giorno della settimana lavorativa ed avere decorrenza dal primo giorno della successiva.",
       "requirement_ids": [
         "termination_notice_operai_2_3_weeks"
       ]
@@ -1311,8 +1310,7 @@
       "page": 13,
       "quote": "per gli operai il periodo di preavviso previsto dall'art. 11, Parte Seconda sarà elevato a 4 settimane",
       "requirement_ids": [
-        "termination_notice_operai_cessation",
-        "termination_notice_operai_cessation_regular_scope"
+        "termination_notice_operai_cessation"
       ]
     },
     {
@@ -1819,6 +1817,28 @@
       "quote": "fino a raggiungere il 100% della retribuzione giornaliera normale di fatto netta",
       "requirement_ids": [
         "workplace_injury_operai_full_net"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "impiegati_groups_regular_scope",
+      "clause": "Parte terza art. 13",
+      "text": 1,
+      "page": 104,
+      "quote": "I termini di disdetta decorrono dal 1° o dal 15° di ciascun mese.",
+      "requirement_ids": [
+        "termination_notice_impiegati_groups_regular_scope"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "operai_cessation_regular_scope",
+      "clause": "Trasferimento di azienda — Cessazione di attività",
+      "text": 0,
+      "page": 13,
+      "quote": "per gli operai il periodo di preavviso previsto dall'art. 11, Parte Seconda sarà elevato a 4 settimane",
+      "requirement_ids": [
+        "termination_notice_operai_cessation_regular_scope"
       ]
     }
   ],
