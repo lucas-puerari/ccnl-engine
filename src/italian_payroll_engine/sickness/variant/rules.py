@@ -250,7 +250,7 @@ def _apprentice_rules(
         track of ``qualified_sickness``, else ``apprentice_sickness_rules``.
     """
     qualified = any(
-        track.name == apprentice.track and track.qualified_sickness
+        track.name == apprentice.track and getattr(track, "qualified_sickness", False)
         for track in ccnl.apprenticeship
     )
     if qualified and work.sickness_rules is not None:

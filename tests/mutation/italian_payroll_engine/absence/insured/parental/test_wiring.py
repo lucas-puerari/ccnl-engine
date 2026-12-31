@@ -17,6 +17,9 @@ from italian_payroll_engine.absence.insured.maternity.holiday.rules import (
 )
 from italian_payroll_engine.absence.insured.maternity.models import MaternityRules
 from italian_payroll_engine.absence.insured.parental import handlers
+from italian_payroll_engine.absence.insured.parental.holiday.rules import (
+    parental_holiday_extra,
+)
 from italian_payroll_engine.absence.insured.services import insured_terms
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
@@ -115,7 +118,7 @@ def test_parental_leave_passes_the_sunday_clause_to_the_posting_quantity(
         ParentalLeaveTaken(0, 0, 0),
         protection_ended_on=date(2022, 9, 1),
     )
-    extra = Mock(wraps=handlers.parental_holiday_extra)
+    extra = Mock(wraps=parental_holiday_extra)
     post = Mock(return_value=EventEffect())
     monkeypatch.setattr(
         handlers, "leave_base", Mock(return_value=LeaveBase(Decimal(100)))

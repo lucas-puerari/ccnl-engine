@@ -115,6 +115,24 @@ def test_the_sickness_of_the_track_the_apprentice_names(
     assert rules.apprentices_excluded is excluded
 
 
+def test_percentage_track_without_qualified_sickness_uses_the_apprentice_rule() -> None:
+    """A matching percentage track does not imply the qualification flag."""
+    ccnl = load_ccnl("edilizia-ance")
+    work = ccnl.work_rules
+    assert work is not None
+    assert work.sickness_rules is not None
+    apprentice_rule = work.sickness_rules.model_copy(
+        update={
+            "carenza_integration_rate": Decimal("0.60"),
+        }
+    )
+    work = work.model_copy(update={"apprentice_sickness_rules": apprentice_rule})
+    assert (
+        _apprentice_rules(ccnl, work, Apprentice(3, track="standard"), None)
+        is apprentice_rule
+    )
+
+
 def test_a_track_of_qualified_sickness_without_general_rules() -> None:
     """With no general rule the apprentice keeps the one of the apprentices."""
     ccnl = _with(sickness_rules=None)

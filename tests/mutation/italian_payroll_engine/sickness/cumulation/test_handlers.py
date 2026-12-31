@@ -31,6 +31,7 @@ from italian_payroll_engine.sickness.cumulation.handlers import (
 from italian_payroll_engine.sickness.cumulation.hospital_issues.rules import (
     CONVALESCENCE_UNKNOWN,
 )
+from italian_payroll_engine.sickness.cumulation.past.rules import still_accrued
 from italian_payroll_engine.sickness.cumulation.results import CumulationReport
 from italian_payroll_engine.sickness.integration.band.models import (
     SicknessSeniorityBand,
@@ -168,7 +169,7 @@ def test_disability_notice_uses_the_cumulation_that_governs_accruals(
     """The unpaid disability condition sends its own contract to the formatter."""
     terms = _ccnl_terms(serious=False, hospital=False)
     assert terms.rules is not None
-    rendered = Mock(wraps=handlers.still_accrued)
+    rendered = Mock(wraps=still_accrued)
     monkeypatch.setattr(handlers, "still_accrued", rendered)
 
     found = _messages(_EPISODE, replace(_QUIET, disability_unpaid=True), terms)

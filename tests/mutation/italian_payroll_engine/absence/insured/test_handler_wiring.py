@@ -226,7 +226,7 @@ def test_nursing_rest_records_hours_and_only_its_in_month_days(
             "NursingRestEvent",
         )
         return
-    decision = Mock(wraps=rest_handlers._decision)
+    decision = Mock(wraps=handlers._decision)
     monkeypatch.setattr(rest_handlers, "_decision", decision)
     monkeypatch.setattr(rest_handlers, "hours_pay", Mock(return_value=Decimal(30)))
     monkeypatch.setattr(rest_handlers, "post_lines", Mock(return_value=EventEffect()))
@@ -256,7 +256,7 @@ def test_disability_permit_keeps_daily_units_separate_from_hourly_pay(
     event = DisabilityPermitEvent(
         (date(2026, 11, 2),), hours=(LeaveHours(date(2026, 11, 3), Decimal(2)),)
     )
-    decision = Mock(wraps=permit_handlers._decision)
+    decision = Mock(wraps=handlers._decision)
     monkeypatch.setattr(permit_handlers, "_decision", decision)
     monkeypatch.setattr(permit_handlers, "hours_pay", Mock(return_value=Decimal(20)))
     monkeypatch.setattr(permit_handlers, "post_lines", Mock(return_value=EventEffect()))

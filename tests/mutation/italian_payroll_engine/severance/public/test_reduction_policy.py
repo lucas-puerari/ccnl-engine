@@ -121,7 +121,9 @@ def test_reduction_uses_remaining_tfr_only_pay_and_available_taxable_wages(
 
     result = public_tfr_reduction(ctx, totals)
 
-    assert (result.inps_base, result.tfr_base, result.irpef_base) == expected
+    assert (result.inps_base, result.tfr_base, result.irpef_base) == tuple(
+        map(Decimal, expected)
+    )
     assert result.items[0].amount == (Decimal(-3) if withholding else Decimal(-46))
 
 

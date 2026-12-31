@@ -13,7 +13,7 @@ from italian_payroll_engine.sickness.comporto.prolonged.models import (
     ProlongedBand,
     ProlongedComporto,
 )
-from italian_payroll_engine.sickness.cumulation import rules
+from italian_payroll_engine.sickness.cumulation.extended import rules as extended_rules
 from italian_payroll_engine.sickness.cumulation.rules import (
     CcnlDay,
     CumulativeTreatment,
@@ -61,8 +61,8 @@ def test_day_extends_only_after_the_limit_and_zeros_an_ended_term(
         "_fixed_term_protection_end",
         PropertyMock(return_value=_START if ended else None),
     )
-    monkeypatch.setattr(rules.ext, "continuous_extension", extension)
-    monkeypatch.setattr(rules.ext, "pay_excluded", pay_excluded)
+    monkeypatch.setattr(extended_rules, "continuous_extension", extension)
+    monkeypatch.setattr(extended_rules, "pay_excluded", pay_excluded)
 
     assert treatment.day(3, _END) == expected
 

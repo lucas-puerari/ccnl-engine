@@ -14,6 +14,7 @@ from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWor
 from italian_payroll_engine.sickness.day import rules as day_rules
 from italian_payroll_engine.sickness.day.annual.rules import InpsDays, JobState
 from italian_payroll_engine.sickness.day.fixed_term.rules import FixedTermLimit
+from italian_payroll_engine.sickness.day.recognition.rules import denied_day
 from italian_payroll_engine.sickness.day.rules import (
     SickDayKind,
     _classify,
@@ -119,7 +120,7 @@ def test_year_restart_walk_keeps_the_dated_and_recognition_inputs(
     count = InpsDays()
     history = SicknessHistory()
     classify = Mock(wraps=_classify)
-    denied = Mock(wraps=day_rules.denied_day)
+    denied = Mock(wraps=denied_day)
     extra = Mock(return_value=Decimal("0.15"))
     monkeypatch.setattr(day_rules, "_classify", classify)
     monkeypatch.setattr(day_rules, "denied_day", denied)

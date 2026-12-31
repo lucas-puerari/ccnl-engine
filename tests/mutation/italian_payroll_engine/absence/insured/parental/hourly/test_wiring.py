@@ -12,10 +12,13 @@ from unittest.mock import Mock
 import pytest
 
 from italian_payroll_engine.absence.insured.base.rules import LeaveBase
+from italian_payroll_engine.absence.insured.handlers import _decision
 from italian_payroll_engine.absence.insured.parental.hourly import handlers
 from italian_payroll_engine.absence.insured.parental.hourly.models import (
     ParentalHourlyClause,
 )
+from italian_payroll_engine.absence.insured.parental.hourly.rules import hourly_top_up
+from italian_payroll_engine.absence.insured.parental.income.rules import income_check
 from italian_payroll_engine.absence.insured.rules import InsuredPay
 from italian_payroll_engine.absence.insured.services import insured_terms
 from italian_payroll_engine.absence.models import DailyDivisorMethod
@@ -89,9 +92,9 @@ def test_hourly_parental_passes_the_whole_dated_leave_to_pay(
         )
         return
     base = Mock(return_value=LeaveBase(Decimal(100)))
-    top_up = Mock(wraps=handlers.hourly_top_up)
-    decision = Mock(wraps=handlers._decision)
-    income = Mock(wraps=handlers.income_check)
+    top_up = Mock(wraps=hourly_top_up)
+    decision = Mock(wraps=_decision)
+    income = Mock(wraps=income_check)
     monkeypatch.setattr(handlers, "leave_base", base)
     monkeypatch.setattr(handlers, "hourly_top_up", top_up)
     monkeypatch.setattr(handlers, "_decision", decision)
