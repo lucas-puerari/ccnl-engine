@@ -1471,6 +1471,34 @@
           "review_id": "2026-10-18-ai-accrual-rule"
         }
       }
+    },
+    "home_work": {
+      "role": "lavorante_a_domicilio",
+      "minimum_gain": "0.07",
+      "indirect_share": "0.18",
+      "tfr_share": "0.06",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "grafici-ccnl-2021-01-19",
+            "title": "CCNL Grafici editoriali, 19 gennaio 2021",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2023/03/Ccnl-grafici-editoriali.pdf",
+            "sha256": "7e88da7983914d7be1b07f7d8f8c43a104f32f787e745255f5e624f544f7788c"
+          },
+          "page": "78",
+          "section": "Art. 47 c-e",
+          "quote": "misura del 18% della retribuzione;"
+        },
+        "transformation": "Pay on approved full-tariff earnings: 18% substitutes holidays, leave and Christmas pay. The 6% combined notice and TFR substitute goes into the home-work reserve; the text does not split it. Compare the measured hours with 107% of comparable inside workers’ pay; do not infer missing comparable supplements.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T07:47:41.294194+00:00",
+          "verification_status": "unverified"
+        }
+      }
     }
   },
   "levels": [

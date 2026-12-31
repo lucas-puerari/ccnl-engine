@@ -3043,7 +3043,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
-    "source_hash": "46fb3dbe530de8a351a99f17de41b1795fe36035f98121467448e3d60a2d3961",
+    "source_hash": "e1e5450de760754fa7a35f4236a2e9b83267455562faefde1fb65fc59e5eb42d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4605,62 +4605,6 @@
       }
     },
     "piecework": {
-      "minimum_by_level": {
-        "F": {
-          "periods": [
-            {
-              "valid_from": "2024-09-01",
-              "valid_until": null,
-              "value": "0.04"
-            }
-          ]
-        },
-        "E2": {
-          "periods": [
-            {
-              "valid_from": "2024-09-01",
-              "valid_until": null,
-              "value": "0.04"
-            }
-          ]
-        },
-        "D3": {
-          "periods": [
-            {
-              "valid_from": "2024-09-01",
-              "valid_until": null,
-              "value": "0.04"
-            }
-          ]
-        },
-        "C3": {
-          "periods": [
-            {
-              "valid_from": "2024-09-01",
-              "valid_until": null,
-              "value": "0.04"
-            }
-          ]
-        },
-        "B2": {
-          "periods": [
-            {
-              "valid_from": "2024-09-01",
-              "valid_until": null,
-              "value": "0.04"
-            }
-          ]
-        },
-        "A": {
-          "periods": [
-            {
-              "valid_from": "2024-09-01",
-              "valid_until": null,
-              "value": "0.04"
-            }
-          ]
-        }
-      },
       "provenance": {
         "status": "derived",
         "location": {
@@ -4675,14 +4619,25 @@
           "section": "Art. 26",
           "quote": "un utile di cottimo non inferiore al 4% del totale di minimo e IPO."
         },
-        "transformation": "Eligible shortage after a stated piecework event is paid to 4% of hourly table pay in levels without IPO. Levels with IPO need selection of that allowance in the floor base, not an understatement at 4% of the minimum alone.",
+        "transformation": "Eligible shortage after a stated piecework event is paid to 4% of hourly table pay in levels without IPO. Levels with IPO need selection of that allowance in the floor base, not an understatement at 4% of the minimum alone. The named basis is tabular minimum plus IPO. Caller determines eligible hours; age/service transfers and trainee scales are not applied by this rule.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T02:12:44.284969+00:00",
-          "effective_from": "2024-07-22",
+          "extraction_timestamp": "2026-12-31T07:54:13.230072+00:00",
           "verification_status": "unverified"
         }
+      },
+      "base_allowances": [
+        "IPO"
+      ],
+      "minimum": {
+        "periods": [
+          {
+            "valid_from": "2024-09-01",
+            "valid_until": null,
+            "value": "0.04"
+          }
+        ]
       }
     },
     "injury_rules_by_role": {

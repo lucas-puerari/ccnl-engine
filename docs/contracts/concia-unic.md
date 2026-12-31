@@ -114,13 +114,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Mansioni superiori | Art. 27 | non ancora calcolata |
     | Mansioni superiori | Art. 28-29 | non ancora calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 4 clausole, 1 calcolata"
+??? note "Tredicesima, quattordicesima e premi: 4 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio di risultato | Art. 12 | non ancora calcolata |
     | Tredicesima | Art. 44 | non ancora calcolata |
     | Tredicesima | Art. 51-52 | calcolata |
-    | Tredicesima | Art. 52-54 | non ancora calcolata |
+    | Tredicesima | Art. 52-54 | calcolata, lettura da confermare |
 
 ??? note "Orario, straordinari e turni: 17 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |

@@ -4414,7 +4414,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
-    "source_hash": "2e70524bd1319a684f32a4ac875afaa2eda58015373726f4520b663b28439f9e",
+    "source_hash": "5393edd93754eb5924e5db0c1fdf9c31fe9759a8827be3dd50d9e30132cf6c40",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -6105,17 +6105,6 @@
       }
     },
     "piecework": {
-      "minimum_by_level": {
-        "F": {
-          "periods": [
-            {
-              "valid_from": "2024-09-01",
-              "valid_until": null,
-              "value": "0.04"
-            }
-          ]
-        }
-      },
       "provenance": {
         "status": "derived",
         "location": {
@@ -6131,14 +6120,25 @@
           "section": "Art. 26",
           "quote": "un utile di cottimo non inferiore al 4%"
         },
-        "transformation": "For level F, without IPO, the eligible individual floor is 4% of the hourly minimum. Other levels require inclusion of IPO in the base and their minimum is not inferred. The three-month tariff settling does not itself specify another rate.",
+        "transformation": "For level F, without IPO, the eligible individual floor is 4% of the hourly minimum. Other levels require inclusion of IPO in the base and their minimum is not inferred. The three-month tariff settling does not itself specify another rate. The named basis is tabular minimum plus IPO. Caller determines eligible hours; age/service transfers and trainee scales are not applied by this rule.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T02:16:29.723422+00:00",
-          "effective_from": "2014-07-28",
+          "extraction_timestamp": "2026-12-31T07:54:13.232652+00:00",
           "verification_status": "unverified"
         }
+      },
+      "base_allowances": [
+        "IPO"
+      ],
+      "minimum": {
+        "periods": [
+          {
+            "valid_from": "2024-09-01",
+            "valid_until": null,
+            "value": "0.04"
+          }
+        ]
       }
     },
     "injury_rules_by_role": {

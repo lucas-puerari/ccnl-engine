@@ -3944,7 +3944,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
     "source_type": "contracting_party",
-    "source_hash": "8f3f21282195bd9274848a4e595eed594fd999f225390b09121977c00cecb8db"
+    "source_hash": "6c3b0cd9d85bdc1641a917b77f6198960deb3eaf392dee952719271635d1c507"
   },
   "work_rules": {
     "insured_absence": {
@@ -5204,6 +5204,37 @@
             "effective_from": "2026-01-01"
           },
           "transformation": "For recognized ordinary operaio injuries on the bundled Lapidei wage grid, reach the entire net wage through 12 calendar months. On the worker-favourable reading full-pay absence includes the three waiting days, not expressly omitted. Employer advance requires the conditions in Art. 50, including the firm reimbursement agreement; no unconditional advance. Clinical retention is separate. The October 2026 agreement changes wages and funds and reserves normative redrafting; it does not replace Art. 50. Its 18-month Laterizi and Cemento cohorts require their distinct wage grids, not the bundled Lapidei grid."
+        }
+      }
+    },
+    "piecework": {
+      "guarantees": {
+        "average": {
+          "share": "1",
+          "with_minimum": false
+        }
+      },
+      "apprentices": false,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "fenealuil-f020-ccnl-materiali-costruzione-2025",
+            "title": "CCNL Materiali da Costruzione PMI CONFAPI ANIEM testo definitivo 09/09/2025",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+            "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+          },
+          "page": "103-104",
+          "section": "Art. 28",
+          "quote": "Per i cottimisti si farà riferimento al guadagno medio delle due ultime"
+        },
+        "transformation": "Declare the hourly profit and eligible hours based on the last two fortnights or four weeks for Christmas pay. Separately allocate months worked at piece rate and time rate for mixed years. No national floor located.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T07:59:07.189578+00:00",
+          "verification_status": "unverified"
         }
       }
     }
