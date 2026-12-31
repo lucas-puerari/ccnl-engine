@@ -1868,11 +1868,13 @@
         "section": "Art. 51 c. 4"
       },
       "discriminant": "fixed_term",
-      "rule": "ccnl/sanita-aran:termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.notice.fixed_term_contract_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Needs a notice of one day for each 15 days of contract, 30 at most, halved and rounded up for a resignation: the engine refuses the indemnity of a fixed-term worker."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_fixed_term_resignation_notice"
+      ],
+      "remediation": "Use agreed contract days, not elapsed service. For a resignation count complete 15-day blocks, halve and round up."
     },
     {
       "id": "termination_notice_incapacity_indemnity",
@@ -2009,9 +2011,9 @@
       "discriminant": "five_year_service_unpaid",
       "rule": "ccnl/sanita-aran:training_leave",
       "calculation": "training_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Unpaid time the caller states as an absence. Needs the whole monthly pay in the deduction of a part of a month (row disciplinary_suspension_ten_days_unpaid)."
+      "remediation": "Art. 68 c. 2, PDF p. 98: «nella misura percentuale complessiva del 10%» limits leave approvals; c. 6 refers pay treatment to law, not a contractual deduction."
     },
     {
       "id": "training_pay_teaching",
@@ -2159,11 +2161,13 @@
         "section": "Art. 55 c. 3"
       },
       "discriminant": "unrecovered_hours",
-      "rule": "ccnl/sanita-aran:unpaid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.absence_rules",
       "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Needs the whole monthly pay in the deduction: a nurse loses 13.31 an hour in place of 14.73."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_unrecovered_permission_hours_reduce_monthly_pay"
+      ],
+      "remediation": "State only hours left unrecovered after the two-month window; the existing unpaid-hours rule deducts individual monthly pay over 156."
     },
     {
       "id": "violence_leave_ninety_days",

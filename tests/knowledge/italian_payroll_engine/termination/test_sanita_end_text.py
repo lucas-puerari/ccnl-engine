@@ -101,6 +101,26 @@ def test_the_indemnity_of_the_notice(
     assert Decimal(amount) in amounts_of_notice
 
 
+def test_fixed_term_resignation_notice() -> None:
+    """Art. 51 c. 4, PDF p. 76: 91 days give six blocks, halved to three.
+
+    Three calendar days of (2,298.21 + 2,174.27 / 12) / 30 are 247.94.
+    Counting the incomplete block would give four days and 330.59.
+    """
+    result = run(
+        3,
+        NoticeIndemnityEvent(_END, withheld_from_worker=True),
+        hired=date(2026, 2, 1),
+        ended=_END,
+        ended_by=TerminationCause.RESIGNATION,
+        fixed_term=FixedTerm(term_ends_on=date(2026, 5, 2)),
+    )
+
+    assert Decimal("247.94") in {
+        d.amount for d in result.decisions if d.capability == "termination_notice"
+    }
+
+
 @pytest.mark.parametrize(
     ("week_days", "hired", "days"),
     [(5, 2015, 28), (5, 2024, 26), (6, 2015, 32), (6, 2024, 30)],

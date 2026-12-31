@@ -5096,7 +5096,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "56f79c8e3f6eaa959a53feb3f24cfd9876f53d8e743f0d774080a8aaea816cfe",
+    "source_hash": "5ac9ec0d1d886da712c0b3fc3edb252294cb6b2f451b06f81a9acece5207d2e0",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -6412,6 +6412,35 @@
           "verified_at": "2026-11-01T18:19:31Z",
           "verification_status": "verified",
           "review_id": "2026-11-01-ai-notice-2"
+        }
+      },
+      "fixed_term_contract_notice": {
+        "contract_days": 15,
+        "maximum_days": 30,
+        "resignation_divisor": 2,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2022-2024-aran",
+              "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+              "published_on": "2025-10-27",
+              "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+            },
+            "page": "76",
+            "section": "Art. 51 c. 4",
+            "quote": "il termine di preavviso è fissato in un giorno per ogni periodo di lavoro di 15 giorni contrattualmente stabilito"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:43:46.235088+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-10-27"
+          },
+          "note": "Partial blocks count when the employer owes notice; only complete blocks count before halving for a resignation. For a 91-day contract this reduces the worker deduction from EUR 330.59 to EUR 247.94 in the text case. Natural expiry and withdrawal in probation are exceptions to the notice obligation."
         }
       }
     },

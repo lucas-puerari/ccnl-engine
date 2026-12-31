@@ -194,6 +194,22 @@ def test_an_unpaid_absence_takes_off_the_whole_pay(
     assert paid(run(3, absence), "_evt0") == Decimal(withheld)
 
 
+def test_unrecovered_permission_hours_reduce_monthly_pay() -> None:
+    """2019–2021 Art. 55 c. 3, PDF p. 81: two hours not recovered.
+
+    State the hours once the recovery window has expired: 2 x 2,298.21 / 156.
+    """
+    absence = AbsenceEvent(
+        _DAY,
+        Decimal(2),
+        reason="unrecovered_permission",
+        no_pay_due=False,
+        suspends_accrual=False,
+    )
+
+    assert paid(run(3, absence), "_evt0") == Decimal("29.46")
+
+
 @pytest.mark.parametrize(
     ("hours", "withheld"), [(2, "26.62"), (7, "93.18")], ids=["two", "seven"]
 )
