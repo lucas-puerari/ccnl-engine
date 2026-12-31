@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 
 import pytest
@@ -55,3 +56,26 @@ def test_the_serious_steps_follow_the_serious_full_pay(
     """The serious steps start after the serious full-pay days."""
     with pytest.raises(ValidationError, match="serious_steps"):
         _band(**extra)
+
+
+def test_calendar_conversion_moves_only_month_boundaries() -> None:
+    """Six months from February have 181 days, versus 180 conventionally."""
+    band = _band(
+        full_pay_months=6,
+        treatment_months=12,
+        window_months=24,
+        steps=(
+            SicknessDayBand(
+                day_from=181, day_until=220, integration_rate=Decimal(".5")
+            ),
+            SicknessDayBand(
+                day_from=220, day_until=361, integration_rate=Decimal(".4")
+            ),
+        ),
+    )
+    dated = band.by_calendar(date(2026, 2, 1))
+    assert (dated.full_pay_days, dated.comporto_days) == (181, 420)
+    assert [(step.day_from, step.day_until) for step in dated.steps] == [
+        (182, 220),
+        (220, 366),
+    ]
