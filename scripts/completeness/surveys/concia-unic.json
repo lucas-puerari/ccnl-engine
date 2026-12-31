@@ -846,7 +846,7 @@
       "clause": "Art. 49",
       "text": 0,
       "page": 68,
-      "quote": "Durante il periodo di asse- stamento sarà concessa all’operaio una integrazione del guadagno di cottimo",
+      "quote": "non sia inferiore all’85% di quello medio",
       "requirement_ids": [
         "piecework_guarantee"
       ]
@@ -857,7 +857,7 @@
       "clause": "Art. 48-49",
       "text": 0,
       "page": 67,
-      "quote": "un utile di cottimo non inferiore al 4% dei minimi di paga base della pro- pria categoria.",
+      "quote": "un utile di cottimo non inferiore al 4% dei minimi di paga base",
       "requirement_ids": [
         "piecework_minimum_four_percent"
       ]
@@ -1407,7 +1407,7 @@
       "clause": "Art. 19",
       "text": 0,
       "page": 31,
-      "quote": "Le trattenute ed i relativi versamenti dovranno essere effettuati mensilmente.",
+      "quote": "pari all’1%, sul minimo tabellare e sull’IPO in vigore al 31 di-\ncembre dell’anno precedente.",
       "requirement_ids": [
         "union_dues_delegated"
       ]
@@ -1627,7 +1627,7 @@
       "clause": "Art. 60",
       "text": 0,
       "page": 77,
-      "quote": "una integrazione al trattamento erogato dall’INPS(*) (INAIL per infortuni sul lavoro e malattie profes- sionali)",
+      "quote": "intera retribuzione netta per i primi tre mesi e metà di essa per i successivi cinque mesi",
       "requirement_ids": [
         "workplace_injury_operai"
       ]

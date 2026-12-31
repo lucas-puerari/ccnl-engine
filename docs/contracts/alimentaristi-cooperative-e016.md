@@ -188,13 +188,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Saccarifero 5 | non ancora calcolata |
     | Permessi retribuiti | V.P. artt. 18-21 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 16 clausole, 2 calcolate"
+??? note "Malattia e infortunio: 16 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 24 | non ancora calcolata |
-    | Infortunio sul lavoro | Art. 42 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 42 | calcolata, lettura da confermare |
     | Infortunio sul lavoro | Protocollo V.P. art. 11 | non ancora calcolata |
-    | Infortunio sul lavoro (2 clausole) | Saccarifero 15 | non ancora calcolata |
+    | Infortunio sul lavoro (2 clausole) | Saccarifero 15 | calcolata, lettura da confermare |
     | Infortunio sul lavoro | Saccarifero 29 | non ancora calcolata |
     | Malattia | Art. 24 | non ancora calcolata |
     | Malattia (2 clausole) | Art. 41 | non ancora calcolata |

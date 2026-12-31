@@ -4679,7 +4679,7 @@
     "effective_from": "2022-04-01",
     "effective_until": null,
     "source": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
-    "source_hash": "26f80623aef3ca07910757e5aaf3bd81d2e7389e5ee92d454197c40026dea8f3",
+    "source_hash": "19451ed19a29a74c7ff6623c9490c8a60c5d42bc7b18c3d680ed1af17af19673",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7335,6 +7335,49 @@
           },
           "note": "The event does not say why a leave is longer: days of early interdiction (D.Lgs. 151/2001 art. 17) that the event includes are topped up too, which is a reading and not in the words of the clause."
         }
+      },
+      "injury": {
+        "carenza_rate": "1",
+        "net_basis": true,
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          },
+          {
+            "month_from": 18,
+            "rate": "0"
+          }
+        ],
+        "apprentice_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-laterizi-manufatti-2020",
+              "title": "CCNL Laterizi e manufatti cementizi, industria, 12 febbraio 2020",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+              "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+            },
+            "page": "25, 49-50",
+            "section": "Artt. 9, 32",
+            "quote": "raggiungimento della normale retribuzione netta, per un periodo massimo di diciotto mesi"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:09:00+01:00",
+            "verification_status": "unverified",
+            "effective_from": "2022-04-01"
+          },
+          "transformation": "Ordinary recognized injury receives 100% net for 18 calendar months; worker-favourable full waiting pay, since the text does not exempt waiting days. For apprentices Art. 9 p. 25 extends the same net integration through the end of temporary incapacity within the apprenticeship. The 2025 renewal p. 9 leaves the pay paragraphs under OMISSIS and repeats grossing up the insurer indemnity. Employer advance only when tax and reimbursement conditions are met; exact agreement eligibility, repayment timing and the apprenticeship end if not represented by employment dates remain open. No automatic advance."
+        }
       }
     },
     "notice": {
@@ -7600,6 +7643,68 @@
           "verification_status": "verified",
           "review_id": "2026-12-22-ai-laterizi-notice"
         }
+      }
+    },
+    "absence_rules_by_category": {
+      "operaio": {
+        "daily_divisor_method": "by_26",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-laterizi-manufatti-2020",
+              "title": "CCNL Laterizi e manufatti cementizi, industria, 12 febbraio 2020",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+              "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+            },
+            "page": "74-75",
+            "section": "Parte seconda, Art. 78 b)",
+            "quote": "verrà detratta una quota di\nretribuzione proporzionale alle ore non lavorate."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:09:00+01:00",
+            "verification_status": "unverified",
+            "effective_from": "2022-04-01"
+          },
+          "transformation": "The ordinary hourly rate is monthly pay divided by 174. Multiply that rate by 174 over the full contractual hours of the month, then by the missed hours; one ordinary eight-hour day uses eight such quotas. This operaio clause counts hours that would be paid without absences, not calendar days. Neither renewal replaces this article. The general non-operaio day is not established by this clause. The proposed by_month_hours method is not activated: this field also changes insured maternity, and Art. 78 applies only to hours not entitled to pay. Retain the former operational divisor pending separate scopes."
+        }
+      }
+    },
+    "piecework": {
+      "minimum": {
+        "periods": [
+          {
+            "valid_from": "2022-04-01",
+            "valid_until": null,
+            "value": "0.15"
+          }
+        ]
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-laterizi-manufatti-2020",
+            "title": "CCNL Laterizi e manufatti cementizi, industria, 12 febbraio 2020",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+          },
+          "page": "71",
+          "section": "Art. 69",
+          "quote": "un utile di cottimo non inferiore al\n15% dei minimi tabellari vigenti."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T03:09:00+01:00",
+          "verification_status": "unverified",
+          "effective_from": "2022-04-01"
+        },
+        "transformation": "Supplement eligible hours to 15% of current base minimum divided by 174. The caller attests the missed tariff floor arose independently of worker ability and will; aggregate settled tariffs for the pay period. Neither renewal replaces Art. 69."
       }
     }
   }

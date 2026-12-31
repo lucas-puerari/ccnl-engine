@@ -120,7 +120,7 @@
       "clause": "Art. 45 A",
       "text": 0,
       "page": 49,
-      "quote": "per 26.",
+      "quote": "La retribuzione giornaliera si ottiene dividendo quella mensile per 26",
       "requirement_ids": [
         "base_salary_daily_divisor"
       ]
@@ -1759,7 +1759,7 @@
       "clause": "Art. 42",
       "text": 1,
       "page": 48,
-      "quote": "normale netta.",
+      "quote": "fino alla cessazione\ndella indennità di invalidità temporanea erogata dal predetto istituto assicuratore",
       "requirement_ids": [
         "workplace_injury_operai_100"
       ]
@@ -1781,7 +1781,7 @@
       "clause": "Saccarifero 15",
       "text": 1,
       "page": 82,
-      "quote": "Agli impiegati le Aziende",
+      "quote": "Agli impiegati le Aziende corrisponderanno o integreranno la normale retribuzione",
       "requirement_ids": [
         "workplace_injury_sugar_impiegati_100"
       ]
@@ -1803,7 +1803,7 @@
       "clause": "Saccarifero 15",
       "text": 1,
       "page": 82,
-      "quote": "100% della retribuzione normale",
+      "quote": "100% della retribuzione normale.",
       "requirement_ids": [
         "workplace_injury_sugar_operai_100"
       ]

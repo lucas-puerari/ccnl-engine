@@ -3780,7 +3780,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
     "source_type": "contracting_party",
-    "source_hash": "8f4179cbae420c8598e6eedbf25ea13184d51e564bccd234f4fa165dbac18432"
+    "source_hash": "50b087d2684f46b4cdf42874706bff2c1ff6196ac14b991d40a0ac62da59fc2f"
   },
   "work_rules": {
     "insured_absence": {
@@ -5000,6 +5000,45 @@
           "verified_at": "2026-12-16T23:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-materiali-confapi-notice"
+        }
+      }
+    },
+    "injury_rules_by_category": {
+      "operaio": {
+        "carenza_rate": "1",
+        "net_basis": true,
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          },
+          {
+            "month_from": 12,
+            "rate": "0"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aluil-it-wp-content-uploads-2026-02-ccnl-materialicostruzione-testo-completo-pdf",
+              "title": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+              "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+            },
+            "page": "143-144",
+            "section": "Art. 50",
+            "quote": "raggiungimento dell'intera retribuzione globale netta di fatto"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:09:00+01:00",
+            "verification_status": "unverified",
+            "effective_from": "2026-01-01"
+          },
+          "transformation": "For recognized ordinary operaio injuries on the bundled Lapidei wage grid, reach the entire net wage through 12 calendar months. On the worker-favourable reading full-pay absence includes the three waiting days, not expressly omitted. Employer advance requires the conditions in Art. 50, including the firm reimbursement agreement; no unconditional advance. Clinical retention is separate. The October 2026 agreement changes wages and funds and reserves normative redrafting; it does not replace Art. 50. Its 18-month Laterizi and Cemento cohorts require their distinct wage grids, not the bundled Lapidei grid."
         }
       }
     }

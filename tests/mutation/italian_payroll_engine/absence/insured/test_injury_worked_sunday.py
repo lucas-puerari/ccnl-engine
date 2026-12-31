@@ -42,9 +42,10 @@ _HIRED = date(2025, 1, 1)
     [
         ("turismo-federalberghi", "4", Weekday.SUNDAY, ["19.21"]),
         ("turismo-federalberghi", "4", Weekday.MONDAY, ["38.43"]),
-        ("laterizi-industria-f021", "C", Weekday.MONDAY, []),
+        ("laterizi-industria-f021", "C", Weekday.MONDAY, ["67.26"]),
+        ("attivita-minerarie-assorisorse", "4", Weekday.MONDAY, []),
     ],
-    ids=["rest-on-sunday", "rest-on-monday", "no-injury-clause"],
+    ids=["rest-on-sunday", "rest-on-monday", "laterizi-net", "no-injury-clause"],
 )
 def test_a_holiday_on_a_worked_sunday_is_paid_in_the_injury(
     ccnl_id: str, level: str, rest: Weekday, top_up: list[str]
