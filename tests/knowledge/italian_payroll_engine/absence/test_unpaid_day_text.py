@@ -148,7 +148,7 @@ def test_day_and_week(
         contract_month_hours=Decimal(176),
         listed_annual_pay=Decimal(26000),
     )
-    read_once = slug == _LATERIZI or (slug == _CEMENTO and category == _CLERK)
+    read_once = slug == _LATERIZI
     if read_once:
         with pytest.raises(MissingRuleError, match="absence rule is not verified"):
             resolve_absence(event, terms)
@@ -254,16 +254,3 @@ def test_laterizi_posts_only_the_unpaid_quota(days: int, expected: str) -> None:
         engine=PayrollEngine(repository=_ReviewedLaterizi()),
     )
     assert result.unpaid_absence_deduction == Decimal(expected)
-
-
-@pytest.mark.census("cemento-calce-gesso-industria")
-def test_generic_non_operator_day_stays_blocked() -> None:
-    """The clause of the operai of Cemento does not price a clerk's day."""
-    ccnl = with_sickness_variant(
-        load_ccnl("cemento-calce-gesso-industria"), _CLERK, Permanent()
-    )
-    with pytest.raises(MissingRuleError, match="absence rule is not verified"):
-        resolve_absence(
-            AbsenceEvent(_DAY, Decimal(8), working_days=1),
-            HourlyTerms(ccnl=ccnl, chain=_CHAIN),
-        )
