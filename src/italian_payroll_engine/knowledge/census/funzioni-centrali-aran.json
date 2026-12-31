@@ -1472,24 +1472,12 @@
       "discriminant": "hourly",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/parental_hourly/day_hours",
       "calculation": "parental_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Six-hour conversion is present; add exact CCNL-specific hourly/part-time test."
-    },
-    {
-      "id": "parental_leave_seniority_accrual",
-      "institute": "parental_leave",
-      "variant": "seniority_accrual",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
-        "section": "Dichiarazione congiunta n. 2"
-      },
-      "discriminant": "seniority_accrual",
-      "rule": "ccnl/funzioni-centrali-aran:parental_leave (no bundle value/reader)",
-      "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Keep leave and thirteenth accrual through parental leave."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_hourly_protected_leave_text.py::test_half_time_parental_hours_count_as_one_day[full-day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_hourly_protected_leave_text.py::test_half_time_parental_hours_count_as_one_day[half-top-up]"
+      ],
+      "remediation": "Convert six full-time hours into one day, halve that quota at 50% employment and verify both sides of the top-up boundary."
     },
     {
       "id": "park_guard_allowance",
@@ -2607,11 +2595,13 @@
         "section": "Art. 27(5)"
       },
       "discriminant": "hourly",
-      "rule": "ccnl/funzioni-centrali-aran:violence_leave (no bundle value/reader)",
+      "rule": "src/italian_payroll_engine/absence/insured/violence/inputs.py",
       "calculation": "violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Convert hourly violence leave at half preceding-month average hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_hourly_protected_leave_text.py::test_hourly_violence_leave_uses_half_of_prior_daily_hours"
+      ],
+      "remediation": "State half of the previous month’s daily average in hours; a 3.6-hour event consumes half a day and retains the hourly pay."
     },
     {
       "id": "welfare_employer_negotiated",
