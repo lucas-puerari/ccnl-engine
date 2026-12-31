@@ -42,7 +42,11 @@ def _march(
     pattern: tuple[Decimal, ...] | None = None,
     term: date | None = None,
 ) -> PeriodResult:
-    """Use an empty opening leave balance and state any recognised service."""
+    """Use an empty opening leave balance and state any recognised service.
+
+    Returns:
+        The result of that March payroll run.
+    """
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 3),
@@ -72,7 +76,11 @@ def _march(
 
 
 def _accrued(result: PeriodResult) -> Decimal:
-    """Read the accrued working days from the March closing balance."""
+    """Read the March closing balance.
+
+    Returns:
+        Accrued leave in working days.
+    """
     return result.closing_state.accrual.leave.balance(LeaveBucket.FERIE, 2026).accrued
 
 
@@ -122,7 +130,7 @@ def test_first_fixed_term_month(agreement: str, start: int, days: int) -> None:
 def test_only_vertical_part_time_reduces_days(
     agreement: str, pattern: tuple[str, ...], annual: str
 ) -> None:
-    """The same 22.8 weekly hours yield 28 × 3/5/12 vs. 28/12."""
+    """The same 22.8 weekly hours yield 28 x 3/5/12 vs. 28/12."""
     result = _march(
         agreement,
         EmploymentPeriod(date(2020, 1, 1), None),

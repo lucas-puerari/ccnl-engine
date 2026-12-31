@@ -921,11 +921,13 @@
         "section": "Art. 33 c. 2"
       },
       "discriminant": "wedding",
-      "rule": "No executable bundle field for Art. 33 c. 2 (paid_leave_wedding); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.insured_absence.employer_paid[6]",
       "calculation": "src/italian_payroll_engine: paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 33 c. 2 (paid_leave_wedding) with '15 giorni consecutivi in occasione di', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_permits_text.py::test_a_marriage_of_fifteen_days_is_paid_whole[dirigenza-sanitaria-medico-veterinaria-aran]"
+      ],
+      "remediation": "Keep the whole month’s remuneration for fifteen consecutive days of eligible marriage leave."
     },
     {
       "id": "parental_leave_first_thirty_days",
@@ -1002,11 +1004,13 @@
         "section": "Art. 59 c. 3"
       },
       "discriminant": "daily_26",
-      "rule": "No executable bundle field for Art. 59 c. 3 (pay_divisor_daily_26); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.absence_rules.daily_divisor_method",
       "calculation": "src/italian_payroll_engine: pay_divisor",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 59 c. 3 (pay_divisor_daily_26) with 'La retribuzione giornaliera si ottiene dividendo le corrispondenti retribuzioni', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_area_sanita_absence_text.py::test_an_absence_takes_off_the_whole_pay[dirigenza-sanitaria-medico-veterinaria-aran-a-day]"
+      ],
+      "remediation": "Use the twenty-sixth daily quota to deduct EUR 215.64 for the worked example of one unpaid day."
     },
     {
       "id": "pay_divisor_hourly_156",
@@ -1017,11 +1021,13 @@
         "section": "Art. 59 c. 4"
       },
       "discriminant": "hourly_156",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#parameters.hourly_divisor.periods[0]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#parameters.hourly_divisor",
       "calculation": "src/italian_payroll_engine: pay_divisor",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_area_sanita_absence_text.py::test_an_absence_takes_off_the_whole_pay[dirigenza-sanitaria-medico-veterinaria-aran-two-hours]"
+      ],
+      "remediation": "Divide EUR 5,606.55 by 156 and multiply by two, giving EUR 71.88 for two unpaid hours."
     },
     {
       "id": "performance_bonus_highest_rated",
@@ -1516,11 +1522,16 @@
         "section": "Art. 38 c. 10"
       },
       "discriminant": "ordinary_pay_bands",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.sickness_rules.tiers",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.sickness_rules",
       "calculation": "src/italian_payroll_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_health_manager_sickness_text.py::test_ordinary_sickness_band[full-dirigenza-sanitaria-medico-veterinaria-aran]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_health_manager_sickness_text.py::test_ordinary_sickness_band[ninety-dirigenza-sanitaria-medico-veterinaria-aran]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_health_manager_sickness_text.py::test_ordinary_sickness_band[half-dirigenza-sanitaria-medico-veterinaria-aran]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_health_manager_sickness_text.py::test_ordinary_sickness_band[unpaid-dirigenza-sanitaria-medico-veterinaria-aran]"
+      ],
+      "remediation": "Check the 100%, 90% and 50% replacement bands and zero cash after the first retention window."
     },
     {
       "id": "specificity_2019_former_ii",
@@ -1880,11 +1891,13 @@
         "section": "Art. 40 c. 1"
       },
       "discriminant": "full_pay",
-      "rule": "Art. 40 c. 1, PDF p. 69: work_rules.insured_absence.injury pays full fixed items in the waiting days and tops up ordinary INAIL after them, with a 36-month outside cap.",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The fixed-pay cases are covered by test_area_sanita_absence_text.py. Model the distinct injury protection clock and granted grave-case extension at month 18, Art. 59(2)(c) result pay and legacy service cause. A day without an extension after month 18 has up to EUR 215.65 at stake before the insurer offset on EUR 5,606.55 monthly pay, plus any eligible result pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_area_sanita_absence_text.py::test_health_manager_injury[dirigenza-sanitaria-medico-veterinaria-aran-6-862.54-646.92-67.70]"
+      ],
+      "remediation": "Replace the waiting-day deductions in full and pay the difference between the fourth day quota and the INAIL amount."
     }
   ]
 }

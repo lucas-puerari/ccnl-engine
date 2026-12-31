@@ -42,7 +42,11 @@ _HEALTH = "dirigenza-sanitaria-area-sanita-aran"
 def _march(
     agreement: str, *events: WorkEvent, roles: frozenset[str] = frozenset()
 ) -> PeriodResult:
-    """Use a complete March payroll for the authorised input facts."""
+    """Calculate a complete March payroll for the authorised input facts.
+
+    Returns:
+        The payroll result with postings for the supplied events.
+    """
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 3),
@@ -135,8 +139,8 @@ def test_price_of_an_authorised_event(
 ) -> None:
     """Three overtime hours at 30.72, 34.73 or 40.07 (Art. 8).
 
-    Four ordinary hours at 2.74 or 2.55 (Art. 77); standby 4 or 12 × 2 (Art.
-    30); one guard at 100, 120 or 640 (Arts. 29 and 21); 2.5 × 80 (Art. 21).
+    Four ordinary hours at 2.74 or 2.55 (Art. 77); standby 4 or 12 x 2 (Art.
+    30); one guard at 100, 120 or 640 (Arts. 29 and 21); 2.5 x 80 (Art. 21).
     """
     assert paid(_march(agreement, event), "_evt0") == Decimal(amount)
 
@@ -162,7 +166,7 @@ def test_earlier_night_and_holiday_pay(
 ) -> None:
     """Art. 98: on an eight-hour rota, six holiday hours pay 17.82.
 
-    Four holiday hours pay 8.91; four ordinary night hours pay 4 × 2.74.
+    Four holiday hours pay 8.91; four ordinary night hours pay 4 x 2.74.
     """
     terms = HourlyTerms(ccnl=load_ccnl(agreement), level_code="DIRIGENTE")
     holiday = date(2020, 12, 8)

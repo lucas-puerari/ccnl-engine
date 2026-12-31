@@ -260,11 +260,13 @@
         "section": "Art. 59(3)"
       },
       "discriminant": "all",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.absence_rules.daily_divisor_method; work_rules.absence_rules.daily_hours",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.absence_rules.daily_divisor_method",
       "calculation": "daily_divisor",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle uses 7.6 hours × hourly rate (156 divisor), not the quoted monthly remuneration / 26. Correct the daily divisor and collect a CCNL-specific /26 test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_area_sanita_absence_text.py::test_an_absence_takes_off_the_whole_pay[dirigenza-sanitaria-area-sanita-aran-a-day]"
+      ],
+      "remediation": "Use the twenty-sixth daily quota to deduct EUR 175.94 for the worked example of one unpaid day."
     },
     {
       "id": "disciplinary_deduction_suspension",
@@ -507,11 +509,13 @@
         "section": "Art. 37(1-3)"
       },
       "discriminant": "hourly",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:medical_visits",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.insured_absence.employer_paid[7]",
       "calculation": "medical_visits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_permits_text.py::test_ten_medical_hours_are_taken_off_and_paid_back[dirigenza-sanitaria-area-sanita-aran-293.23]"
+      ],
+      "remediation": "Replace the EUR 293.23 deduction for ten qualifying medical hours in full without deducting accessory pay."
     },
     {
       "id": "missing_hours_salary_deduction",
@@ -522,11 +526,13 @@
         "section": "Art. 27(15)"
       },
       "discriminant": "salary_deduction",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:missing_hours",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.absence_rules.hours",
       "calculation": "missing_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_area_sanita_absence_text.py::test_an_absence_takes_off_the_whole_pay[dirigenza-sanitaria-area-sanita-aran-two-hours]"
+      ],
+      "remediation": "Deduct EUR 58.65 for two unrecovered hours from the individual monthly pay under the 156 divisor."
     },
     {
       "id": "night_work_hourly",
@@ -704,11 +710,13 @@
         "section": "Art. 33(2)"
       },
       "discriminant": "wedding",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:paid_leave",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.insured_absence.employer_paid[6]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_permits_text.py::test_a_marriage_of_fifteen_days_is_paid_whole[dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Keep the whole month’s remuneration for fifteen consecutive days of eligible marriage leave."
     },
     {
       "id": "paid_union_assembly_all",
@@ -1156,11 +1164,13 @@
         "section": "Art. 38(10)(d)"
       },
       "discriminant": "extra_unpaid",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.sickness_rules.tiers[2]; work_rules.sickness_rules.max_duration_days",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.sickness_rules.max_duration_days",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The 50% final tier has no end date and max_duration_days=540 is a comporto limit, not a zero-pay rule for the extra period. Encode the unpaid period and collect a CCNL-specific post-comporto test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_health_manager_sickness_text.py::test_ordinary_sickness_band[unpaid-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Pay no sickness cash after exhausting the ordinary 18-month retention window; additional job retention is unpaid."
     },
     {
       "id": "sickness_first_nine_months",
@@ -1173,9 +1183,11 @@
       "discriminant": "first_nine_months",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.sickness_rules.tiers[0]",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the first-ten-day accessory-pay exception as well as the nine-month 100% tier in a collected CCNL-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_health_manager_sickness_text.py::test_ordinary_sickness_band[full-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Pay the full daily quota in the first nine months outside the statutory first-ten-day accessory cut."
     },
     {
       "id": "sickness_fixed_term",
@@ -1218,9 +1230,11 @@
       "discriminant": "next_six_months",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.sickness_rules.tiers[2]",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bound the 50% tier to months 13–18 and collect a CCNL-specific six-month test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_health_manager_sickness_text.py::test_ordinary_sickness_band[half-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Pay half of the 175.94 daily quota in the third band, or EUR 87.97 for the Monday tested."
     },
     {
       "id": "sickness_next_three_months",
@@ -1233,9 +1247,11 @@
       "discriminant": "next_three_months",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.sickness_rules.tiers[1]",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has the quoted value but no collected CCNL-specific test exercises this exact clause; add one covering its value and eligibility in 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_health_manager_sickness_text.py::test_ordinary_sickness_band[ninety-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Reduce the 175.94 daily quota by a rounded tenth, paying 158.35 in the second band."
     },
     {
       "id": "substitution_allowance_complex_structure",
@@ -1626,11 +1642,13 @@
         "section": "Art. 40(1)"
       },
       "discriminant": "full_pay",
-      "rule": "Art. 40(1), PDF p. 69: work_rules.insured_absence.injury pays full fixed items in the waiting days and tops up ordinary INAIL after them, with a 36-month outside cap.",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The fixed-pay cases are covered by test_area_sanita_absence_text.py. Model the distinct injury protection clock and granted grave-case extension at month 18, Art. 59(2)(c) result pay and legacy service cause. A day without an extension after month 18 has up to EUR 154.21 at stake before the insurer offset on EUR 4,009.26 monthly pay, plus any eligible result pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_area_sanita_absence_text.py::test_health_manager_injury[dirigenza-sanitaria-area-sanita-aran-6-703.75-527.81-55.23]"
+      ],
+      "remediation": "Replace the waiting-day deductions in full and pay the difference between the fourth day quota and the INAIL amount."
     }
   ]
 }

@@ -37,7 +37,11 @@ def _march(
     hours: int = 38,
     position_variable: int = 0,
 ) -> dict[str, Decimal]:
-    """Return the nonzero March 2026 payroll lines, keyed by their stem."""
+    """Calculate the March 2026 payroll.
+
+    Returns:
+        The nonzero payroll lines keyed by item stem.
+    """
     start = date(hired, 1, 1)
     individual = (
         (IndividualElement("posizione_variabile", Decimal(position_variable)),)
@@ -120,7 +124,7 @@ def test_fixed_position(
 
 @pytest.mark.parametrize("agreement", [_MEDICAL, _HEALTH])
 def test_nonexclusive_position_keeps_only_reduced_fixed_pay(agreement: str) -> None:
-    """Art. 14(9): 6,798 × 65% / 13 = 339.90; exclusivity is zero."""
+    """Art. 14(9): 6,798 x 65% / 13 = 339.90; exclusivity is zero."""
     pay = _march(agreement, {"incarico_professionale", "rapporto_non_esclusivo"}, 2012)
     assert pay["allowance_POSIZIONE_FISSA_PROFESSIONALE_NON_ESCLUSIVO"] == Decimal(
         "339.90"

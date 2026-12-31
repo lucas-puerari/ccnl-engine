@@ -40,12 +40,12 @@ _NOT_PRICED = {
     "dirigenza-istruzione-ricerca-aran": ("SECONDA_FASCIA", _DIRIGENTE),
     "forze-polizia-ordinamento-civile": ("AGENTE", _IMPIEGATO),
 }
-#: Two hours: 1,834.56, 2,051.69, 2,174.27, 4,009.26 and 5,606.55 / 156 x 2.
+#: Two hours: 1,834.56, 2,051.69, 2,174.27, 4,574.35 and 5,606.55 / 156 x 2.
 _PRICED = {
     "funzioni-centrali-aran": ("ASSISTENTI", _IMPIEGATO, "23.52"),
     "funzioni-locali-aran": ("ISTRUTTORI", _IMPIEGATO, "26.30"),
     "sanita-aran": ("PROFESSIONISTI", _IMPIEGATO, "27.88"),
-    "dirigenza-sanitaria-area-sanita-aran": ("DIRIGENTE", _DIRIGENTE, "51.40"),
+    "dirigenza-sanitaria-area-sanita-aran": ("DIRIGENTE", _DIRIGENTE, "58.65"),
     "dirigenza-sanitaria-medico-veterinaria-aran": (
         "DIRIGENTE",
         _DIRIGENTE,
