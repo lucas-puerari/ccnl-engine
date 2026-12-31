@@ -275,13 +275,14 @@ def test_the_share_of_the_sick_pay(
 )
 def test_a_ccnl_without_the_share_refuses_the_cassa(missing: str) -> None:
     """The share needs both its own clause and the quota inputs."""
-    terms = _terms(_SHARE)
-    if missing == "no-clause":
-        terms = _terms(None)
-    elif missing == "net-pay":
-        terms = _terms()
-    else:
-        terms = replace(terms, **{"rules" if missing == "no-rules" else missing: None})
+    full = _terms(_SHARE)
+    terms = {
+        "no-rules": replace(full, rules=None),
+        "no-clause": _terms(None),
+        "net-pay": _terms(),
+        "quota": replace(full, quota=None),
+        "chain": replace(full, chain=None),
+    }[missing]
     with pytest.raises(MissingRuleError) as raised:
         within_wage_guarantee(_pay(), _CIG, terms)
     assert (raised.value.as_of, raised.value.feature) == (date(2026, 9, 1), "sickness")

@@ -136,7 +136,13 @@ def test_without_the_terms_of_a_paid_run_nothing_is_adjusted(
     """Each of the four facts independently prevents adjustment when absent."""
     pay = Mock()
     monkeypatch.setattr(rules, "episode_pay", pay)
-    assert carenza_adjustment(_EXTENDED, replace(terms, **{missing: None})) is None
+    incomplete = {
+        "employed": replace(terms, employed=None),
+        "rules": replace(terms, rules=None),
+        "quota": replace(terms, quota=None),
+        "chain": replace(terms, chain=None),
+    }
+    assert carenza_adjustment(_EXTENDED, incomplete[missing]) is None
     pay.assert_not_called()
 
 

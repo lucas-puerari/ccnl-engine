@@ -6,7 +6,10 @@ from datetime import date
 from decimal import Decimal
 
 from italian_payroll_engine.absence.models import DailyDivisorMethod
-from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 from italian_payroll_engine.sickness.day.models import SickPayRules
 from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
 from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
@@ -32,7 +35,7 @@ def test_site_allowance_skips_days_off_and_the_day_after_the_segment() -> None:
         stay_day=1,
         ordinary_day=1,
         continuation_share=Decimal(".5"),
-        provenance=RuleProvenance(status="missing"),
+        provenance=RuleProvenance(status=ProvenanceStatus.MISSING),
     )
     ccnl = SicknessRules(
         carenza_integration_rate=Decimal(0),

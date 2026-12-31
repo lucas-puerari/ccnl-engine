@@ -12,6 +12,7 @@ import pytest
 
 from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.contribution.rate.rules import resolve_rates
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
@@ -20,6 +21,7 @@ from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.sickness import services
+from italian_payroll_engine.sickness.event.rules import on_event_base
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.sickness.services import _method
 from italian_payroll_engine.sickness.term.rules import DailyQuota
@@ -137,7 +139,7 @@ def test_employee_rate_includes_only_the_workers_fund_share(
     fund = object()
     covered = Mock(return_value=fund)
     owed = Mock(return_value=(Decimal(".0015"), Decimal(".0045")))
-    resolve = Mock(wraps=services.resolve_rates)
+    resolve = Mock(wraps=resolve_rates)
     monkeypatch.setattr(services, "covered_fund", covered)
     monkeypatch.setattr(services, "owed_rates", owed)
     monkeypatch.setattr(services, "resolve_rates", resolve)
@@ -243,7 +245,7 @@ def test_terms_preserve_inputs_and_assembled_pay_facts(
     owed = Mock(return_value=Decimal(0))
     wages = Mock(return_value={2025: Decimal(72)})
     category_cover = Mock(return_value=None)
-    event_base = Mock(wraps=services.on_event_base)
+    event_base = Mock(wraps=on_event_base)
     quota = Mock(wraps=services._quota)
     short = object()
     for name, spy in {
@@ -318,5 +320,5 @@ def test_terms_without_work_rules_have_no_sickness_rules(context: RunContext) ->
     result = services.sickness_terms(
         replace(context, contract=replace(context.contract, ccnl=ccnl))
     )
-    assert result.rules is result.quota is result.daily_base is None
+    assert (result.rules, result.quota, result.daily_base) == (None, None, None)
     assert result.rule == "ccnl/metalmeccanico-federmeccanica:work_rules.sickness_rules"

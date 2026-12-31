@@ -9,6 +9,7 @@ from unittest.mock import Mock
 
 from italian_payroll_engine.sickness.comporto.models import HospitalComportoRule
 from italian_payroll_engine.sickness.cumulation.events import rules
+from italian_payroll_engine.sickness.cumulation.limits import rules as limits
 from italian_payroll_engine.sickness.integration.band.models import (
     SicknessSeniorityBand,
 )
@@ -106,7 +107,7 @@ def test_non_event_hospital_rule_receives_the_stated_day_counter(
 ) -> None:
     """The fallback reads the same counter and serious-illness fact."""
     delegate = Mock(return_value=4)
-    monkeypatch.setattr(rules.lim, "hospital_excluded", delegate)
+    monkeypatch.setattr(limits, "hospital_excluded", delegate)
     cumulation = _cumulation(None)
     episode = SicknessEpisode("sample", _jan(1), _jan(10))
     assert (

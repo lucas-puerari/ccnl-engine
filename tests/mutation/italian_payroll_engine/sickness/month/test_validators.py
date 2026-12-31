@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 from decimal import Decimal
+from typing import TypedDict
 
 import pytest
 
@@ -30,6 +31,13 @@ from italian_payroll_engine.sickness.term.rules import (
     DailyQuota,
     SicknessTerms,
 )
+
+
+class _QuotaOptions(TypedDict, total=False):
+    """Optional relationship between absence and sickness quotas."""
+
+    one_quota: bool
+
 
 _BY_26 = DailyQuota(DailyDivisorMethod.BY_26, Decimal(26))
 _BY_30 = DailyQuota(DailyDivisorMethod.BY_30, Decimal(30))
@@ -266,12 +274,13 @@ def test_an_absence_at_the_ccnl_quota_counts_like_the_sickness(
 ) -> None:
     """No issue on the quota of the sickness; one when the CCNL has two."""
     absence = AbsenceEvent(date(2026, 3, 10), Decimal(8), working_days=1)
+    options: _QuotaOptions = {} if one_quota is None else {"one_quota": one_quota}
     issues = month_issues(
         (_EPISODE, absence),
         _terms(_MARCH, _BY_26),
         _days(date(2026, 3, 2), date(2026, 3, 6)),
         Decimal(5),
-        **({} if one_quota is None else {"one_quota": one_quota}),
+        **options,
     )
     assert [i.code for i in issues] == codes
 

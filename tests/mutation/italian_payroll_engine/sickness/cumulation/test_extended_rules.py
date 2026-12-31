@@ -9,7 +9,10 @@ from unittest.mock import Mock
 
 import pytest
 
-from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 from italian_payroll_engine.sickness.cumulation.doubling.models import (
     ShortAbsenceDoubling,
 )
@@ -30,7 +33,9 @@ _DAY = date(2026, 3, 5)
 def test_short_days_are_doubled_in_the_clipped_window_and_unit() -> None:
     """The first event counts once, the second twice and its Sunday not at all."""
     doubling = ShortAbsenceDoubling(
-        max_days=3, exempt_events=1, provenance=RuleProvenance(status="missing")
+        max_days=3,
+        exempt_events=1,
+        provenance=RuleProvenance(status=ProvenanceStatus.MISSING),
     )
     cumulation = cast("SicknessCumulation", SimpleNamespace(short_doubled=doubling))
     thu, fri = date(2026, 2, 26), date(2026, 2, 27)
