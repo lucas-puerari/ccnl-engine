@@ -3,6 +3,21 @@
   "ccnl_id": "recapito-corrispondenza-fise",
   "requirements": [
     {
+      "id": "apprentice_pay_levels_one_to_three",
+      "institute": "apprentice_pay",
+      "variant": "levels_one_to_three",
+      "source": {
+        "document_id": "recapito-fise-2011-signed",
+        "section": "Art. 10"
+      },
+      "discriminant": "levels_one_to_three",
+      "rule": "ccnl/recapito-corrispondenza-fise:apprentice_pay",
+      "calculation": "apprentice_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "NOT FOUND: the signed updated Art. 10 progression for destinations 1 to 3 reconciling the old 48, 60 and 72-month schedules with the current maximum. No inferred stages or duration."
+    },
+    {
       "id": "sickness_clerical_pay",
       "institute": "sickness",
       "variant": "clerical_pay",

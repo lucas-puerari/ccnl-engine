@@ -120,7 +120,7 @@
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Configure missing CCNL-specific values/rule and implement cited profile or rate and collect test."
+      "remediation": "NOT FOUND: the signed operative mapping of distinct Area A, B and C profiles to pay parameters for Art. 40 under-classification. Shared parameters are not separate profiles. The existing D116 track is unaffected."
     },
     {
       "id": "base_salary_d100_extra_15",
