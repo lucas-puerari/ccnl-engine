@@ -161,8 +161,9 @@ def resolve_supplement(event: SupplementEvent, terms: HourlyTerms) -> Supplement
     """Return the CCNL supplement of an event without ``supplement_amount``.
 
     The event is rejected (``reject_underived``) when the shift kind or the
-    roles a band needs are not stated, the CCNL has no band of the work for
-    the worker or the hourly base cannot be derived.
+    roles a band needs are not stated, only the turns of a band paid by the
+    hour are, the CCNL has no band of the work for the worker or the hourly
+    base cannot be derived.
 
     Returns:
         The supplement and what it is computed from.
@@ -188,14 +189,17 @@ def resolve_supplement(event: SupplementEvent, terms: HourlyTerms) -> Supplement
         amount, daily = day_pay(event, band, rate, terms, (field, feature))
         hours = event.hours or Decimal(0)
         return SupplementPay(amount, band, rate, hours, None, daily)
+    if event.hours is None:
+        name = f"{type(event).__name__}.hours"
+        reject_underived(
+            field, feature, day, Unstated(name, "the band pays the hour, not the turn")
+        )
     base = band_base(event, field, feature, band, terms)
-    # The event validation requires the hours when the amount is not stated.
-    hours = event.hours or Decimal(0)
     return SupplementPay(
-        money(hours * rate * (Decimal(1) if base is None else base.rate)),
+        money(event.hours * rate * (Decimal(1) if base is None else base.rate)),
         band,
         rate,
-        hours,
+        event.hours,
         base,
     )
 
