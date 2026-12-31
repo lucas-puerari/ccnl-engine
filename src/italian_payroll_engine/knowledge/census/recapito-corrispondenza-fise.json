@@ -11,11 +11,13 @@
         "section": "Art. 10"
       },
       "discriminant": "levels_one_to_three",
-      "rule": "ccnl/recapito-corrispondenza-fise:apprentice_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/recapito-corrispondenza-fise.json#apprenticeship",
       "calculation": "apprentice_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "NOT FOUND: the signed updated Art. 10 progression for destinations 1 to 3 reconciling the old 48, 60 and 72-month schedules with the current maximum. No inferred stages or duration."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_second_search_apprentices.py::test_recapito_halfway"
+      ],
+      "remediation": "Declared reading: use the general 36-month limit rather than the older 48, 60 and 72 months. Art. 10 steps occur at halfway, so 18 months at each of two and one grades below. The transitional Confindustria text is corroboration, not proof it binds FISE. State the actual shortened term or additional eligible service."
     },
     {
       "id": "sickness_clerical_pay",

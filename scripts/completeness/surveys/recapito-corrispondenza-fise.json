@@ -6,6 +6,12 @@
       "sha256": "273af4660875d90a4abad4caa12a713641154d4a4a924db9bbc515126a031f91",
       "version": "Recapito 2010-2012",
       "signed_on": "2011-02-08"
+    },
+    {
+      "url": "https://www.adlabor.it/normativa/accordi-sindacali-e-interconfederali/apprendistato-accordo-interconfederale-confindustria-18-aprile-2012/",
+      "sha256": "d4e3dd2ec31851827bc0e6789327f9f98944feef85847ad069ed2d5d274acde5",
+      "version": "Accordo interconfederale Confindustria 18 aprile 2012",
+      "signed_on": "2012-04-18"
     }
   ],
   "institutes": [
@@ -15,7 +21,9 @@
       "clause": "Art. 46, Malattia c. 1",
       "page": 45,
       "quote": "Agli impiegati compete l'intera retribuzione globale mensile per i primi 6 mesi e il 50% di essa",
-      "requirement_ids": ["sickness_clerical_pay"]
+      "requirement_ids": [
+        "sickness_clerical_pay"
+      ]
     },
     {
       "id": "sickness",
@@ -23,7 +31,9 @@
       "clause": "Art. 46, Malattia c. 2",
       "page": 45,
       "quote": "dal 181° giorno e fino alla conservazione del posto, compete agli stessi il 50% della retribuzione",
-      "requirement_ids": ["sickness_operative_pay"]
+      "requirement_ids": [
+        "sickness_operative_pay"
+      ]
     },
     {
       "id": "sickness",
@@ -31,7 +41,9 @@
       "clause": "Art. 46, Norme comuni c. 1",
       "page": 46,
       "quote": "12 mesi di assenza nell’arco di 36 mesi consecutivi",
-      "requirement_ids": ["sickness_ordinary_protection"]
+      "requirement_ids": [
+        "sickness_ordinary_protection"
+      ]
     },
     {
       "id": "sickness",
@@ -39,7 +51,9 @@
       "clause": "Art. 46, Norme comuni cc. 5-6",
       "page": 46,
       "quote": "conservazione del posto spettano loro fino al limite massimo di ventiquattro mesi.",
-      "requirement_ids": ["sickness_severe_on_request"]
+      "requirement_ids": [
+        "sickness_severe_on_request"
+      ]
     },
     {
       "id": "sickness",
@@ -47,7 +61,9 @@
       "clause": "Art. 46, Norme comuni cc. 4 and 7",
       "page": 46,
       "quote": "massimo di 4 mesi oltre i limiti di conservazione del posto di cui al presente articolo",
-      "requirement_ids": ["sickness_requested_unpaid_leave"]
+      "requirement_ids": [
+        "sickness_requested_unpaid_leave"
+      ]
     },
     {
       "id": "termination_notice",
@@ -57,6 +73,17 @@
       "quote": "I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese.",
       "requirement_ids": [
         "termination_notice_indefinite"
+      ]
+    },
+    {
+      "id": "apprentice_pay",
+      "variant": "levels_one_to_three",
+      "clause": "Point 2, transitory duration",
+      "text": 1,
+      "page": null,
+      "quote": "Laddove tali contratti prevedano un termine superiore ai tre anni",
+      "requirement_ids": [
+        "apprentice_pay_levels_one_to_three"
       ]
     }
   ],

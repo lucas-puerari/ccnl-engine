@@ -227,6 +227,8 @@ class ApprenticeshipUnderClassification(BaseModel):
     ``ladder`` lists the levels lowest first, when ``Level.order`` is not theirs
     (Chimica, Lubrificanti e GPL: the F above the G).
 
+    ``named_only`` keeps an explicitly stated schedule out of automatic selection.
+
     ``excluded_elements`` lists the codes of the allowances of the level an
     apprentice is not paid (Chimica art. 3 A 7: "per gli stessi non è
     previsto l'EDR"); the worker who completes the training is.
@@ -236,6 +238,7 @@ class ApprenticeshipUnderClassification(BaseModel):
 
     type: Literal["under_classification"] = "under_classification"
     name: str
+    named_only: bool = False
     destination_levels: tuple[str, ...]
     periods: tuple[UnderClassificationPeriod, ...]
     subsectors: tuple[str, ...] = ()

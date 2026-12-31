@@ -2029,6 +2029,40 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Record a separately funded death or total permanent disability award for eligible sales workers; do not pay these policy capitals as temporary-injury wages."
+    },
+    {
+      "id": "apprentice_pay_first_level",
+      "institute": "apprentice_pay",
+      "variant": "first_level",
+      "source": {
+        "document_id": "alimentari-pmi-unionalimentari-text-5",
+        "section": "Point 3, Art. 43"
+      },
+      "discriminant": "first_level",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json#dual_apprenticeship",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_second_search_apprentices.py::test_dual_rates[alimentari-pmi-unionalimentari-first_level]"
+      ],
+      "remediation": "Apply the four year-specific minima to work hours at the agreed reference level. Employer training is paid at 10% of the applicable rate; external training is unpaid."
+    },
+    {
+      "id": "apprentice_pay_third_level",
+      "institute": "apprentice_pay",
+      "variant": "third_level",
+      "source": {
+        "document_id": "alimentari-pmi-unionalimentari-text-5",
+        "section": "Point 4, Art. 45"
+      },
+      "discriminant": "third_level",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json#dual_apprenticeship",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_second_search_apprentices.py::test_dual_rates[alimentari-pmi-unionalimentari-third_level]"
+      ],
+      "remediation": "One lower level on programmes up to one year; otherwise two then one at halfway. Employer training is paid at 10% of the applicable rate; external training is unpaid. Do not invent missing grades at the bottom of a ladder. The separate industrial bakery ladder is not inferred."
     }
   ]
 }
