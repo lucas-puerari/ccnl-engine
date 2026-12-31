@@ -1834,7 +1834,7 @@
     "effective_from": "2022-05-09",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
-    "source_hash": "7430a9b9b620f79402df4002bad4b4d9af2dd521d0d0b20f94c8b83e4389af0d",
+    "source_hash": "dd9f9f2b8c00167039e3e9baf6c3cd3906c9308364a77dc5ed90938277ae0429",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2425,6 +2425,166 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-funzioni-centrali-aran-time-supplements"
             }
+          }
+        },
+        {
+          "code": "ROTATING_HOLIDAY",
+          "description": "Day shift on a holiday other than a midweek public holiday.",
+          "work": "day_shift",
+          "service": "rotating_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2026-08-06",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-c246097",
+                "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 August 2026",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246097",
+                "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                "published_on": "2026-08-06"
+              },
+              "page": "40",
+              "section": "Art. 28(5)(b)",
+              "quote": "b) turno notturno o festivo: maggiorazione oraria del 30% della retribuzione di cui\nall’art. 29 (Retribuzione e sue definizioni), comma 2, lett. a), del CCNL 27 gennaio\n2025;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:19.797785+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2026-08-06"
+            },
+            "transformation": "Day shift on a holiday other than a midweek public holiday."
+          }
+        },
+        {
+          "code": "MIDWEEK_HOLIDAY_DAY",
+          "description": "Day shift on a midweek public holiday.",
+          "work": "day_shift",
+          "service": "midweek_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2026-08-06",
+                "valid_until": null,
+                "value": "1.00"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-c246097",
+                "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 August 2026",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246097",
+                "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                "published_on": "2026-08-06"
+              },
+              "page": "40",
+              "section": "Art. 28(5)(d)",
+              "quote": "d) turno festivo infrasettimanale: maggiorazione oraria del 100% della retribuzione di\ncui all’art. 29 (Retribuzione e sue definizioni), comma 2, lett. a), del CCNL 27 gennaio\n2025."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:19.797911+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2026-08-06"
+            },
+            "transformation": "Day shift on a midweek public holiday."
+          }
+        },
+        {
+          "code": "MIDWEEK_HOLIDAY_NIGHT",
+          "description": "Night shift on a midweek public holiday; use 100% instead of 50%.",
+          "work": "night_shift",
+          "service": "midweek_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2026-08-06",
+                "valid_until": null,
+                "value": "1.00"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-c246097",
+                "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 August 2026",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246097",
+                "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                "published_on": "2026-08-06"
+              },
+              "page": "40",
+              "section": "Art. 28(5)(d)",
+              "quote": "d) turno festivo infrasettimanale: maggiorazione oraria del 100% della retribuzione di\ncui all’art. 29 (Retribuzione e sue definizioni), comma 2, lett. a), del CCNL 27 gennaio\n2025."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:19.797916+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2026-08-06"
+            },
+            "transformation": "Night shift on a midweek public holiday; use 100% instead of 50%."
+          }
+        },
+        {
+          "code": "MIDWEEK_HOLIDAY_NIGHT_SHIFT",
+          "description": "Night shift on a midweek public holiday stated as holiday work; use 100% instead of 50%.",
+          "work": "night_holiday_shift",
+          "service": "midweek_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2026-08-06",
+                "valid_until": null,
+                "value": "1.00"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-c246097",
+                "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 August 2026",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246097",
+                "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                "published_on": "2026-08-06"
+              },
+              "page": "40",
+              "section": "Art. 28(5)(d)",
+              "quote": "d) turno festivo infrasettimanale: maggiorazione oraria del 100% della retribuzione di\ncui all’art. 29 (Retribuzione e sue definizioni), comma 2, lett. a), del CCNL 27 gennaio\n2025."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:19.797919+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2026-08-06"
+            },
+            "transformation": "Night shift on a midweek public holiday stated as holiday work; use 100% instead of 50%."
           }
         }
       ],

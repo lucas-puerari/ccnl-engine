@@ -1054,7 +1054,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/funzioni-centrali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "7430a9b9b620f79402df4002bad4b4d9af2dd521d0d0b20f94c8b83e4389af0d",
+      "source_hash": "dd9f9f2b8c00167039e3e9baf6c3cd3906c9308364a77dc5ed90938277ae0429",
       "source_type": "institutional_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/funzioni-centrali-aran.json.gz"
@@ -3638,7 +3638,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "93ee0342c9b7d4b2c59c721a4f9a0229cbfd3750e5c3184c8ecc9915650c736a",
+      "source_hash": "4b7a6506f8de64824879ea4bf75806fafa4a4dadac116bc9acf9f36525e5e979",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/funzioni-centrali-aran.json.gz",

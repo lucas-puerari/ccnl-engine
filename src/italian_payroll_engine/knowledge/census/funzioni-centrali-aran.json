@@ -1134,9 +1134,11 @@
       "discriminant": "non_shift_holiday_30",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_NIGHT_HOLIDAY_2]/rate/periods",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "No exact non-shift night-holiday test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[ordinary-holiday-night]"
+      ],
+      "remediation": "Confirm the 30% supplement for ordinary holiday night hours outside rotating shifts, with no second base hour."
     },
     {
       "id": "on_call_shorter_shift",
@@ -1211,9 +1213,12 @@
       "discriminant": "night_holiday_30",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/overtime_bands[OT_NOTTURNO,OT_FESTIVO]/rate/periods",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Both 30% bands exist but the CCNL-specific test covers only weekday overtime; add night and holiday tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_overtime_uses_one_premium_and_thirteenth_share[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_overtime_uses_one_premium_and_thirteenth_share[holiday]"
+      ],
+      "remediation": "Pay each authorized night-only or holiday-only overtime hour at 130% of the hour including the thirteenth share."
     },
     {
       "id": "overtime_night_holiday_50",
@@ -1226,9 +1231,11 @@
       "discriminant": "night_holiday_50",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/overtime_bands[OT_NOTTURNO_FESTIVO]/rate/periods",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "No exact CCNL-specific night-holiday overtime test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_overtime_uses_one_premium_and_thirteenth_share[both]"
+      ],
+      "remediation": "Apply the single 50% overtime premium when both the night and holiday conditions are met."
     },
     {
       "id": "overtime_sunday_rest_on_another_day",
@@ -1674,9 +1681,11 @@
       "discriminant": "non_shift_50",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_REST_DAY_3]/rate/periods",
       "calculation": "rest_day",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "No exact rest-day CCNL-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[missed-rest-day]"
+      ],
+      "remediation": "Pay 50% for a non-rotating worker who misses weekly rest, in addition to the separately scheduled compensatory rest."
     },
     {
       "id": "salary_base_annual_global",
@@ -1899,11 +1908,15 @@
         "section": "Art. 28(5)(d)"
       },
       "discriminant": "midweek_holiday",
-      "rule": "ccnl/funzioni-centrali-aran:shift_work (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[MIDWEEK_HOLIDAY_DAY,MIDWEEK_HOLIDAY_NIGHT,MIDWEEK_HOLIDAY_NIGHT_SHIFT]/rate/periods",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate midweek holiday shift 100%. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[midweek-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[midweek-holiday-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[midweek-holiday-night-holiday-event]"
+      ],
+      "remediation": "Price actual midweek holiday rotation at 100%; use that rate for night hours instead of the narrower 50% band."
     },
     {
       "id": "shift_work_night_holiday",
@@ -1916,9 +1929,11 @@
       "discriminant": "night_holiday",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_NIGHT_HOLIDAY_SHIFT_6]/rate/periods",
       "calculation": "shift_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "No exact holiday-night shift test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[rotating-holiday-night]"
+      ],
+      "remediation": "Select the 50% rotating night holiday band rather than the 30% non-rotation band."
     },
     {
       "id": "shift_work_night_or_holiday",
@@ -1929,11 +1944,14 @@
         "section": "Art. 28(5)(b)"
       },
       "discriminant": "night_or_holiday",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_NIGHT_SHIFT_5]/rate/periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_NIGHT_SHIFT_5,ROTATING_HOLIDAY]/rate/periods",
       "calculation": "shift_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "No exact night/holiday shift test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[rotating-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[rotating-holiday]"
+      ],
+      "remediation": "Test both ordinary night rotation and the explicit rotating holiday service at the same 30% rate."
     },
     {
       "id": "sickness_additional_unpaid",
