@@ -23,6 +23,9 @@ def injury_payer(
     Leave agreements with a fixed insurer rule unchanged. A stated premium
     rate identifies ordinary insurance. No premium alone does not identify
     State management.
+
+    Returns:
+        The effective rule, and a nonblocking notice for an ambiguous position.
     """
     if rules is None or not rules.inail_by_employer:
         return rules, ()

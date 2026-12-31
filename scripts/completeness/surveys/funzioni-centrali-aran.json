@@ -1841,6 +1841,28 @@
       "requirement_ids": [
         "workplace_injury_full_pay"
       ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "distinct_comporto",
+      "clause": "Art. 39 c. 5",
+      "text": 3,
+      "page": 45,
+      "quote": "Le assenze di cui al comma 1 del presente articolo non sono cumulabili ai fini del\ncalcolo del periodo di comporto con le assenze per malattia di cui all’art. 37.",
+      "requirement_ids": [
+        "workplace_injury_distinct_comporto"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "eligible_accessories",
+      "clause": "Art. 39 c. 2",
+      "text": 3,
+      "page": 45,
+      "quote": "comprensiva del trattamento accessorio ivi previsto.",
+      "requirement_ids": [
+        "workplace_injury_eligible_accessories"
+      ]
     }
   ],
   "exclusions": [

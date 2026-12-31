@@ -731,7 +731,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://trasparenza.lavoro.gov.it/archiviofile/minlavoro/2025_10_28_CCNL_A_FC_2022-2024_Pubblicazione-1%20vigente.pdf",
-    "source_hash": "878562f8eac4ecab60b79b6e10a3ecfe3edbbec3d84b65c40ddf5712921b3980",
+    "source_hash": "fe28720d4d784497be1379d1e30995c9b859a975fa7c96c42e5e3ba055724ab6",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -1149,6 +1149,28 @@
       }
     },
     "insured_absence": {
+      "injury": {
+        "inail_by_employer": true,
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-fc-2016-2018",
+              "title": "CCNL 2016-2018",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/09/CCNL-Area-Funzioni-Centrali-triennio-2016-2018.pdf",
+              "sha256": "928617eae62d0ee94750de302940a6e7759c34401f5f6989cbe4ed1db52378ef",
+              "published_on": "2020-03-09"
+            },
+            "page": "28",
+            "section": "Art. 21 cc. 1-2, 5",
+            "quote": "In tale periodo spetta l’intera retribuzione di cui all’art. 19, comma 10, lett. a)"
+          },
+          "transformation": "Full monthly pay until certified clinical recovery, with separate sickness history. Evaluable result pay is outside this rule. Waiting days are paid in full. An ordinary INAIL indemnity offsets the contractual pay; State management has no daily indemnity under DM 10 October 1985 Art. 2."
+        }
+      },
       "employer_paid": [
         {
           "leave": "maternity_leave",

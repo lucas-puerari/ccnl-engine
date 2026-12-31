@@ -2148,9 +2148,27 @@
       "discriminant": "distinct_comporto",
       "rule": "ccnl/dirigenza-funzioni-locali-aran:workplace_injury",
       "calculation": "workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_injury_text.py::test_fixed_injury_pay_and_separate_history[ordinary-dirigenza-funzioni-locali-aran]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_injury_text.py::test_fixed_injury_pay_and_separate_history[state-dirigenza-funzioni-locali-aran]"
+      ],
+      "remediation": "Injury does not enter ordinary sickness history under either payer. See the extension row for remaining protection-history and approval work."
+    },
+    {
+      "id": "workplace_injury_evaluable_result_pay",
+      "institute": "workplace_injury",
+      "variant": "evaluable_result_pay",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 22 c. 2"
+      },
+      "discriminant": "evaluable_result_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 22(5)-(6), PDF p. 32, forbids merging injury with sickness. Implement a separate injury protection clock to certified recovery, capped under Art. 20(1)-(2) at 18 months plus up to 18 more on a granted grave-case extension. Apply the 60-day advance communication in the 2019-2021 CCNL Art. 15(2). After the applicable cap there is no employer pay, up to EUR 129.50 per day before insurer offset on EUR 3,885.07 monthly pay at the declared thirtieth."
+      "remediation": "Collect the assessed result amount and evaluability, including qualifying statutory incentive payments; keep them separate from fixed pay."
     },
     {
       "id": "workplace_injury_full_pay",
@@ -2161,11 +2179,89 @@
         "section": "Art. 22 cc. 1-2"
       },
       "discriminant": "full_pay",
-      "rule": "ccnl/dirigenza-funzioni-locali-aran:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_injury_text.py::test_fixed_injury_pay_and_separate_history[ordinary-dirigenza-funzioni-locali-aran]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_injury_text.py::test_fixed_injury_pay_and_separate_history[state-dirigenza-funzioni-locali-aran]"
+      ],
+      "remediation": "Fixed contractual pay only: full waiting days, followed by the ordinary INAIL offset or full employer pay in State management. See the separate open rows for excluded components and special cases."
+    },
+    {
+      "id": "workplace_injury_granted_extension",
+      "institute": "workplace_injury",
+      "variant": "granted_extension",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 20 c. 2"
+      },
+      "discriminant": "granted_extension",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 22(1)-(2), PDF p. 31, pays full Art. 20(10)(a) compensation, including waiting days and result pay only when evaluable. Select the payer by the actual insurance regime, including Ministry-used secretaries under c. 7 and local police under c. 8, not worker level. Model qualifying in-transit injuries and the PTA pay basis. At a EUR 100 target, employer pay is EUR 40 with EUR 60 ordinary INAIL versus EUR 100 if State management has no offset."
+      "remediation": "Withhold employer pay from month 19 and flag manual review. Capture the grant and prior injuries in the separate rolling protection period before automating payment within the 36-month outside cap. Keep the 60-day advance communication separate from pay."
+    },
+    {
+      "id": "workplace_injury_in_transit_secretaries",
+      "institute": "workplace_injury",
+      "variant": "in_transit_secretaries",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 22 c. 1"
+      },
+      "discriminant": "in_transit_secretaries",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Establish the qualifying secretary appointment and injury classification before applying the ordinary workplace injury calculation."
+    },
+    {
+      "id": "workplace_injury_local_police",
+      "institute": "workplace_injury",
+      "variant": "local_police",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 22 c. 8"
+      },
+      "discriminant": "local_police",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the local police statutory exception with its own eligibility and valuation. Do not infer this from either INAIL position."
+    },
+    {
+      "id": "workplace_injury_prior_service_cause",
+      "institute": "workplace_injury",
+      "variant": "prior_service_cause",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 22 cc. 3-4"
+      },
+      "discriminant": "prior_service_cause",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Capture the date and applicable predecessor treatment for recognised service causes; pay the eligible base through the applicable protection period."
+    },
+    {
+      "id": "workplace_injury_pta_base",
+      "institute": "workplace_injury",
+      "variant": "pta_base",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 20 c. 10 lett. a)"
+      },
+      "discriminant": "pta_base",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the specific referenced PTA pay base and verify it against the ordinary manager base."
     }
   ]
 }

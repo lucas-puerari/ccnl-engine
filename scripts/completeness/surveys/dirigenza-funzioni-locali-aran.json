@@ -1572,9 +1572,75 @@
       "clause": "Art. 22 cc. 1-2",
       "text": 1,
       "page": 31,
-      "quote": "In tale periodo spetta l’intera retribuzione di cui all’art. 20 comma 10 lett. a). La\nretribuzione di risultato, ivi compresi i compensi previsti da specifiche disposizioni di\nlegge per incentivare l’attività di dirigenti, di dirigenti amministrativi, tecnici e\nprofessionali o dei segretari, compete nella misura in cui l’attività svolta risulti\ncomunque valutabile a tale fine;",
+      "quote": "In tale periodo spetta l’intera retribuzione di cui all’art. 20 comma 10 lett. a).",
       "requirement_ids": [
         "workplace_injury_full_pay"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "granted_extension",
+      "clause": "Art. 20 c. 2",
+      "text": 1,
+      "page": 28,
+      "quote": "essere concesso di assentarsi per un ulteriore periodo di 18 mesi in casi\nparticolarmente gravi.",
+      "requirement_ids": [
+        "workplace_injury_granted_extension"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "evaluable_result_pay",
+      "clause": "Art. 22 c. 2",
+      "text": 1,
+      "page": 31,
+      "quote": "compete nella misura in cui l’attività svolta risulti\ncomunque valutabile a tale fine;",
+      "requirement_ids": [
+        "workplace_injury_evaluable_result_pay"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "prior_service_cause",
+      "clause": "Art. 22 cc. 3-4",
+      "text": 1,
+      "page": 31,
+      "quote": "solo al personale che ha avuto il riconoscimento della causa di servizio\nprima dell’entrata in vigore delle citate disposizioni.",
+      "requirement_ids": [
+        "workplace_injury_prior_service_cause"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "local_police",
+      "clause": "Art. 22 c. 8",
+      "text": 1,
+      "page": 32,
+      "quote": "Per il personale dirigente della polizia locale trova comunque applicazione la\nspeciale disciplina dell’art.7, comma 2-ter, della legge n.48/2017.",
+      "requirement_ids": [
+        "workplace_injury_local_police"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "in_transit_secretaries",
+      "clause": "Art. 22 c. 1",
+      "text": 1,
+      "page": 31,
+      "quote": "Tale disciplina si applica anche alle fattispecie di infortunio in itinere\nriferiti al segretario titolare di sedi convenzionate o incaricato di reggenza o\nsupplenza.",
+      "requirement_ids": [
+        "workplace_injury_in_transit_secretaries"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "pta_base",
+      "clause": "Art. 20 c. 10 lett. a)",
+      "text": 1,
+      "page": 29,
+      "quote": "per i dirigenti\namministrativi, tecnici e professionali, l’intera retribuzione di cui alla tabella allegata",
+      "requirement_ids": [
+        "workplace_injury_pta_base"
       ]
     }
   ],
