@@ -5,8 +5,8 @@ minimo and the IPO, in twelfths of the months of service of the year from
 1 July to 30 June when the employment starts or ends within it, "la
 frazione di mese superiore ai 15 giorni" counting whole.  The months are
 counted as those of the extra months are (``parameters.accrual_rule``,
-:class:`~italian_payroll_engine.extra_month.models.ExtraMonthAccrual`): the absences
-that suspend accrual count none, those stated on the run and those of the
+:class:`~italian_payroll_engine.extra_month.accrual.models.ExtraMonthAccrual`):
+the absences that suspend accrual count none, those stated on the run and those of the
 earlier months the extra-month windows of the state record, and art. 44
 c. 3 keeps the twelfths of sickness, maternity and injury whole.  The base is the minimo
 and the listed allowances of the regular chain, so a part-time worker is
@@ -37,8 +37,8 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
 )
 from italian_payroll_engine.decision.rules import _ccnl_rule
+from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.balance.models import window_days
-from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.qualification.services import (
     run_non_accruing_days,
     unknown_accrual_days,

@@ -59,8 +59,8 @@ if TYPE_CHECKING:
     )
     from italian_payroll_engine.employment.category.models import WorkerCategory
     from italian_payroll_engine.event.facade import WorkEvent
+    from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
     from italian_payroll_engine.extra_month.days.rules import PlanAccrualDays
-    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
     from italian_payroll_engine.family.inputs import FamilyComposition
     from italian_payroll_engine.pension_fund.inputs import (
         NoPensionFund,

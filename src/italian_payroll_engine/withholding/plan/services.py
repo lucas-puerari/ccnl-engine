@@ -21,9 +21,9 @@ from italian_payroll_engine.calendar.tax_year.rules import (
     monthly_payment_date,
 )
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.models import (
     DEFAULT_MONTH_ACCRUAL_RULE,
-    ExtraMonthAccrual,
     MonthAccrualRule,
 )
 from italian_payroll_engine.extra_month.offset.services import offset_fourteenth

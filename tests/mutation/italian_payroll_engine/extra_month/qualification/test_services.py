@@ -17,7 +17,7 @@ from italian_payroll_engine.events import (
     ParentalLeaveTaken,
     SicknessEpisode,
 )
-from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.qualification.services import (
     non_accruing_days,
     run_non_accruing_days,

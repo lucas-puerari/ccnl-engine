@@ -13,7 +13,7 @@ from datetime import date
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
-from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.qualification.services import month_accrual_rule
 from italian_payroll_engine.extra_month.schedule.models import (
     ExtraMonthKind,

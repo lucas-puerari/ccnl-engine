@@ -14,7 +14,7 @@ from italian_payroll_engine.reconciliation.types import RunFacts
 from italian_payroll_engine.run.models import run_identifier
 
 if TYPE_CHECKING:
-    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
     from italian_payroll_engine.ledger.models import LedgerEntry
     from italian_payroll_engine.pay_item.facade import PayItem
     from italian_payroll_engine.period.requests import PeriodCalculationRequest

@@ -19,6 +19,7 @@ from italian_payroll_engine.compensation.home_work.rules import home_work_clause
 from italian_payroll_engine.compensation.hourly.inclusive.rules import all_inclusive
 from italian_payroll_engine.compensation.intermittent.rules import intermittent_clause
 from italian_payroll_engine.errors import InvalidInputError, OutOfScopeError
+from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.balance.models import (
     window_days,
     window_scale,
@@ -27,7 +28,6 @@ from italian_payroll_engine.extra_month.balance.rules import (
     window_matured,
     with_window_balance,
 )
-from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.probation.rules import excludes_ordinary
 from italian_payroll_engine.extra_month.qualification.services import (
     worker_accrual_rule,

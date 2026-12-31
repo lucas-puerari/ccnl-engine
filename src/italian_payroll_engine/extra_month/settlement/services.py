@@ -35,7 +35,7 @@ if TYPE_CHECKING:
     )
     from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
     from italian_payroll_engine.event.total.handlers import _EventTotals
-    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
     from italian_payroll_engine.extra_month.offset.models import (
         FourteenthPriorExtraOffset,
     )

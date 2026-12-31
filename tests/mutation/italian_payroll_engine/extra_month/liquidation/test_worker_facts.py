@@ -25,7 +25,7 @@ from tests.mutation.italian_payroll_engine.extra_month.liquidation.test_services
 )
 
 if TYPE_CHECKING:
-    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _DOMESTIC = "lavoro-domestico-convivente"

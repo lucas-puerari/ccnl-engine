@@ -73,7 +73,7 @@ if TYPE_CHECKING:
 
     from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.calendar.models import WorkCalendar
-    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["ABSENCES_UNKNOWN", "run_settlements", "settlement_issues"]
