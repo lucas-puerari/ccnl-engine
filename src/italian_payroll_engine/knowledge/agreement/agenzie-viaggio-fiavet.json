@@ -2826,7 +2826,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "594c38769b1a6ae64a0f3ecd32b2295fd72896c41a6da29471bb0425342f4b34",
+    "source_hash": "cb9aed02333c9e9b91fb84516702fe5d55f9a758b8c25089ea622264325bb48d",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2994,31 +2994,31 @@
           },
           "hours_paid_apart": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "l-it-cne-cne-sa-0002-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-109727",
-                "title": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/109727",
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
                 "kind": "associazione",
-                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/109727",
-                "sha256": "1b62f2f580ad1224285f10d899341f6dcf89b51914dd0b7eac5572dd9b2cca2b"
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
               },
-              "page": "51",
-              "section": "Art. 122 c. 1",
-              "quote": "(1) Al personale che presta la propria opera nelle festività di cui all'articolo 121 è dovuta oltre alla normale retribuzione anche quella per le ore di servizio effettivamente prestate, con la maggiorazione del quaranta per cento per lavoro festivo."
+              "page": "50",
+              "section": "Art. 123 c. 2",
+              "quote": "la retribuzione per le ore di servizio effettivamente prestato senza alcuna maggiorazione ovvero, in alternativa, il godimento del corrispondente riposo compensativo"
             },
-            "transformation": "Lavoro ordinario nelle festività di cui all’art. 121",
+            "transformation": "Art. 122 (p. 50) pays worked holiday hours and a 40% premium. On November 4, Art. 123 c. 2 pays the hours without the premium; state only the hours to be paid, not compensatory rest.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-16T00:00:00Z",
-              "effective_from": "2019-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-16T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-16-ai-agenzie-viaggio-fiavet-time-supplements"
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T02:46:18Z",
+              "effective_from": "2019-07-24",
+              "verification_status": "unverified"
             }
-          }
+          },
+          "no_premium_days": [
+            "11-04"
+          ]
         },
         {
           "code": "U_SUNDAY_1",
@@ -3035,31 +3035,29 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "l-it-cne-cne-sa-0002-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-109727",
-                "title": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/109727",
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
                 "kind": "associazione",
-                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/109727",
-                "sha256": "1b62f2f580ad1224285f10d899341f6dcf89b51914dd0b7eac5572dd9b2cca2b"
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
               },
-              "page": "50",
-              "section": "Art. 120 c. 1",
-              "quote": "Ai lavoratori che godano del riposo settimanale in giornata diversa dalla domenica, verrà corrisposta un‘indennità in cifra fissa pari al dieci per cento della quota oraria della paga base e della contingenza per ciascuna ora di lavoro ordinario effettivamente prestato di domenica."
+              "page": "49",
+              "section": "Art. 120",
+              "quote": "pari al dieci per cento della quota oraria della paga base e della contingenza per ciascuna ora di lavoro ordinario effettivamente prestato di domenica."
             },
-            "transformation": "Domenica con riposo in altro giorno; indennità su paga base e contingenza",
+            "transformation": "Exclude other earnings from the Sunday premium base. The national minimum already bundles contingency (2024 renewal, Art. 147 cc. 1 and 5, PDF pp. 25-26).",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-16T00:00:00Z",
-              "effective_from": "2019-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-16T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-16-ai-agenzie-viaggio-fiavet-time-supplements"
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T02:46:18Z",
+              "effective_from": "2019-07-24",
+              "verification_status": "unverified"
             }
-          }
+          },
+          "base": "minimo_tabellare"
         }
       ],
       "week_divisors": [

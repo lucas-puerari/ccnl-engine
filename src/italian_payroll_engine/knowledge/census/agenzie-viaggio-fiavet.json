@@ -1335,9 +1335,13 @@
       "discriminant": "november_fourth",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.sunday_holidays",
       "calculation": "src/italian_payroll_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.sunday_holidays needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_holidays_text.py::test_fourth_of_november_on_its_own_date[fourth-on-rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_holidays_text.py::test_fourth_of_november_on_its_own_date[ordinary-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_holidays_text.py::test_fourth_of_november_worked_pays_hours_without_premium"
+      ],
+      "remediation": "Pay actual November 4 hours without a premium, or one daily quota on weekly rest; cash is not due when compensatory rest is granted."
     },
     {
       "id": "sunday_holiday_paid_holiday",
@@ -1350,9 +1354,12 @@
       "discriminant": "paid_holiday",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.sunday_holidays",
       "calculation": "src/italian_payroll_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.sunday_holidays needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_holidays_text.py::test_paid_holiday_keeps_salary_and_pays_extra_on_rest[easter-monday-on-rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_holidays_text.py::test_paid_holiday_keeps_salary_and_pays_extra_on_rest[easter-monday-off-rest]"
+      ],
+      "remediation": "Keep the full monthly minimum for an unworked listed holiday and add one contractual day if it falls on weekly rest."
     },
     {
       "id": "sunday_holiday_sunday_10",
@@ -1365,9 +1372,11 @@
       "discriminant": "sunday_10",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_1]",
       "calculation": "src/italian_payroll_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle U_SUNDAY_1 provides 10% on Sunday ordinary hours with alternative weekly rest, read by working_time/supplement; collect a FIAVET-specific test checking the base (paga base plus contingenza), hours and rest condition."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_holidays_text.py::test_ordinary_sunday_work_with_rest_elsewhere"
+      ],
+      "remediation": "Pay 10% of the hourly bundled minimum on ordinary Sunday hours with rest elsewhere; a personal supplement is outside that base."
     },
     {
       "id": "sunday_holiday_worked_holiday_40",
@@ -1380,9 +1389,11 @@
       "discriminant": "worked_holiday_40",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_0]",
       "calculation": "src/italian_payroll_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle U_HOLIDAY_0 computes ordinary festive hours at 40% extra with hours paid apart; collect a FIAVET-specific test checking normal holiday pay plus the worked hours at 140%, distinct from festive overtime."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_holidays_text.py::test_worked_holiday_pays_hours_at_one_hundred_forty_percent"
+      ],
+      "remediation": "Pay holiday hours separately from monthly wages and add the Fiavet 40% premium, posting each component to cents."
     },
     {
       "id": "telework_expenses_communication_costs",
