@@ -156,6 +156,8 @@ class AbsenceRules(BaseModel):
     ``daily_hours`` also gives ``by_month_hours`` the hours of a full day, to
     count the hours of the month an absence of hours is divided by;
     ``provenance`` links this rule to its source CCNL article;
+    ``declared_reading`` opts a derived ``by_30`` rule into pricing whole
+    unpaid days where the agreement does not state the daily quota;
     ``week_days_methods`` the methods of a stated full-time week;
     ``weekly_daily_quota`` measures a day as the hourly quota times the
     dated contractual weekly hours divided by the working days of the week;
@@ -200,6 +202,7 @@ class AbsenceRules(BaseModel):
     part_month_less_hours: bool = False
     base_excluded: tuple[str, ...] | None = None
     unpaid_day: tuple[UnpaidDay, ...] = ()
+    declared_reading: bool = False
 
     @model_validator(mode="after")
     def _less_hours_by_the_hour(self) -> Self:
