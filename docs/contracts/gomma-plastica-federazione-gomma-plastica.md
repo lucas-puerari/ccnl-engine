@@ -5,8 +5,8 @@
 | **Codice CNEL** | B371 |
 | **Ultimo rinnovo** | 10 dicembre 2025 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 154 su 155 |
-| **Ultimo controllo** | 29 dicembre 2026 |
+| **Clausole con risposta** | 155 su 155 |
+| **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
 
@@ -255,7 +255,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenuta disciplinare | Art. 52 c. 1 | calcolata |
     | Trattenute per beni aziendali | Art. 48 c. 2 | calcolata |
     | Trattenute per beni aziendali | Art. 48 c. 5; Art. 29 c. 2 | calcolata |
-    | Trattenute sindacali | Art. 65 | calcolata, lettura da confermare |
+    | Trattenute sindacali | Art. 65 | calcolata |
 
 ??? note "Fine del rapporto e TFR: 11 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |

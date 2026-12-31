@@ -10,7 +10,7 @@
 | **Lavoratori** | 161.320 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 🤖 AI |
-| **Clausole con risposta** | 154 su 155 |
+| **Clausole con risposta** | 155 su 155 |
 
 [← Scheda del contratto](../gomma-plastica-federazione-gomma-plastica.md)
 
@@ -50,7 +50,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2025-12-10 |
-| **Ultimo controllo** | 2026-12-29 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2028-12-01 |
 
 ## Storia dei controlli
@@ -190,6 +190,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-29 | gpt-6-sol (ai) | confirmed |
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
 | 2026-12-29 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The TEM minimi of the ten levels against the minimi tables of the renewals of 26 January 2023 (2023-2025) and 10 December 2025 (2026-2028), both published by FILCTEM-CGIL.
@@ -925,6 +926,12 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
     - CONFIRMED on the page image: 16% and 50% of base Art. 10 c. 11, p. 36. The EUR 6.08 of the example counts the result substitute too.
     - CORRECTED: the census quoted words of Art. 24 c. 6 that are not on p. 52; the signed words now stand there.
     - CHOICE, the readings stay declared: function allowance and merit element, substitute without bargaining facts, cash allowance out of the TFR, 3+2+3 months of protection leave, gross maternity target, no second TFR on the part-time premium, paid safety permit, 21.625 and 173 as divisors of the shift average, sick pay past the fixed-term retention, first day of the neutral leave.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** Art. 65 on union dues, read on the text of p. 62 of the consolidated print of 12 April 2021 beside the rule of the file. Nothing else.
+
+    - CONFIRMED: the employer withholds every month the percentage of the contractual minimum the worker writes in the delegation; the agreement prints no percentage.
+    - CHOICE: the caller states the amount, since only the delegation holds the percentage.
 
 ## Minimi con descrizione
 

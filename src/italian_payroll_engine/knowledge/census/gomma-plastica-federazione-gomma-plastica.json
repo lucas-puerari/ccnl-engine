@@ -2534,7 +2534,7 @@
       "discriminant": "voluntary_percent",
       "rule": "src/italian_payroll_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.union_dues",
       "calculation": "union_dues",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/personal_withholding/test_electric_union_dues_text.py::test_rubber_dues_paid_monthly"
       ],
