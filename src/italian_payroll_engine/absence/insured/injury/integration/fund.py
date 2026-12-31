@@ -55,12 +55,15 @@ def direct_fund_offset(
         else rule.annual_days
     )
     prior = event.direct_fund_days_by_year or {}
+    # The fund uses a contractual day even when INAIL pays on a rest day.
+    units = pay.quota.daily_hours or Decimal(1)
+    daily = (pay.monthly + pay.agreed_share) * units / pay.quota.divisor
     total = _ZERO
     for day, insurer in shares.items():
         start = max(indemnified_from, rule.effective_from, date(day.year, 1, 1))
         if day < start or (day - start).days + prior.get(day.year, 0) >= limit:
             continue
-        wage = pay.owed(day, day, equivalent=True)
+        wage = daily + pay.piecework.get(day, _ZERO)
         total += min(rule.daily_cap, max(_ZERO, rule.target_share * wage - insurer))
     return total
 

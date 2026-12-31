@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING, Literal
@@ -104,6 +105,18 @@ def test_fund_resets_at_new_year(fund: DirectFundOffset) -> None:
     shares = dict.fromkeys((before, last, new), Decimal(60))
     assert direct_fund_offset(fund, event, _PAY, before, shares) == 10
     assert direct_fund_offset(fund, None, _PAY, before, shares) == 0
+
+
+def test_fund_rate_on_an_insured_rest_day(fund: DirectFundOffset) -> None:
+    """The nominal contractual day is worth EUR 100 even on a rest day."""
+    sunday = date(2026, 3, 22)
+    wage = replace(
+        _PAY,
+        chain=replace(_PAY.chain, base=Decimal(2600)),
+        quota=DailyQuota(DailyDivisorMethod.BY_26, Decimal(26)),
+    )
+    event = WorkInjuryEvent(_ON, sunday, direct_fund_payment="ordinary")
+    assert direct_fund_offset(fund, event, wage, _DAY, {sunday: Decimal(75)}) == 5
 
 
 def test_only_confirmed_fund_payment_changes_top_up(injury: InjuryRules) -> None:
