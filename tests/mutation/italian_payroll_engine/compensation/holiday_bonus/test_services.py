@@ -6,22 +6,27 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
+from unittest.mock import Mock
 
 import pytest
 from pydantic import ValidationError
 
 from italian_payroll_engine.compensation.allowance.models import Allowance
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.holiday_bonus import services
 from italian_payroll_engine.compensation.holiday_bonus.models import HolidayBonus
 from italian_payroll_engine.compensation.holiday_bonus.rules import bonus_base, schedule
 from italian_payroll_engine.compensation.holiday_bonus.services import (
     HolidayBonusSettlement,
+    _accrual,
+    _yearly,
     bonus_needs_roles,
     holiday_bonus,
     pays_month,
 )
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fact.inputs import WorkPattern
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.event.total.handlers import _EventTotals
 from italian_payroll_engine.extra_month.days.rules import PlanAccrualDays
@@ -34,6 +39,7 @@ from italian_payroll_engine.provenance.source.rule.models import (
     RuleProvenance,
 )
 from italian_payroll_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 from tests.mutation.italian_payroll_engine.sickness.test_handlers import _req
 
 if TYPE_CHECKING:
@@ -333,6 +339,7 @@ def test_direct_bonus_posting(
     assert item.item_id == f"holiday_bonus_{ctx.run_id}"
     assert item.quantity == months
     assert item.amount == Decimal(amount)
+    assert entry.policy_decision_id is not None
     assert (entry.account, entry.pay_item_id, entry.amount) == (
         AccountKind.CASH_EARNINGS,
         item.item_id,
@@ -377,3 +384,60 @@ def test_bonus_is_added_only_to_covered_bases(
         map(Decimal, bases)
     )
     assert added.decisions == (*totals.decisions, *settlement.decisions)
+
+
+def test_seniority_supplies_the_cohort_when_roles_matter() -> None:
+    """The role can unlock the award for a clerk, not for an eligible operator."""
+    clause = _clause(in_service_on=_CUTOFF, categories=(_OPERAIO,), role="was_operaio")
+    ctx = _context(7, None, clause)
+    seniority = SeniorityFact.since(date(2008, 12, 1), SenioritySource.EMPLOYER_RECORDS)
+    ctx = replace(ctx, request=replace(ctx.request, seniority=seniority))
+    assert bonus_needs_roles(ctx, clause)
+    assert not bonus_needs_roles(replace(ctx, worker_category=_OPERAIO), clause)
+
+
+def test_window_can_accrue_for_a_hire_on_its_last_day() -> None:
+    """June 30 is in the old window, even though one day earns no twelfth."""
+    clause = _clause()
+    ctx = _context(7, EmploymentPeriod(date(2026, 6, 30)), clause)
+    (accrual,) = _yearly(ctx, clause)
+    assert accrual.accrued == 0
+
+
+def test_accrual_receives_days_from_the_run_opening_state_and_year_plan(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Three non-accruing days and three unresolved days are kept distinct."""
+    days = tuple(date(2026, 6, n) for n in range(1, 7))
+    clause = _clause()
+    period = EmploymentPeriod(date(2026, 6, 1))
+    plan = PlanAccrualDays(frozenset({days[2]}), frozenset({days[5]}))
+    ctx = _context(7, period, clause, plan=plan)
+    pattern = WorkPattern((Decimal(7),) * 5 + (Decimal(0),) * 2)
+    request = replace(ctx.request, work_pattern=pattern)
+    ctx = replace(ctx, request=request)
+    ccnl = ctx.contract.ccnl
+    closed = Mock(return_value=(frozenset({days[0]}), frozenset({days[3]})))
+    suspended = Mock(return_value=frozenset({days[1]}))
+    unknown = Mock(return_value=frozenset({days[4]}))
+    rule = Mock()
+    accrual = Mock()
+    monkeypatch.setattr(services, "window_days", closed)
+    monkeypatch.setattr(services, "run_non_accruing_days", suspended)
+    monkeypatch.setattr(services, "unknown_accrual_days", unknown)
+    monkeypatch.setattr(services, "worker_accrual_rule", rule)
+    monkeypatch.setattr(services.ExtraMonthAccrual, "of", accrual)
+    assert _accrual(ctx, clause, 2026) is accrual.return_value
+    closed.assert_called_once_with(request.opening_state.accrual.extra_month_windows)
+    suspended.assert_called_once_with(request, ccnl)
+    unknown.assert_called_once_with(request.events, ccnl, request)
+    rule.assert_called_once_with(ccnl, "C3", _IMPIEGATO)
+    accrual.assert_called_once_with(
+        schedule(clause),
+        2026,
+        period,
+        non_accruing_days=frozenset(days[:3]),
+        unknown_days=frozenset(days[3:]),
+        rule=rule.return_value,
+        pattern=pattern,
+    )

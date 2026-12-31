@@ -1,5 +1,7 @@
 """Daily contractual meal benefits on caller-verified eligible days."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -18,18 +20,19 @@ from italian_payroll_engine import (
 )
 from italian_payroll_engine.compensation.meal.services import (
     meal_benefit,
+    meal_benefit_decisions,
     meal_benefit_issue,
 )
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.inputs import EmploymentPeriod, Permanent, WorkerCategory
 from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
-from italian_payroll_engine.period.results import PeriodResult
 from italian_payroll_engine.run.types import RunKind
 from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.results import PeriodResult
 
 
 def _run(
@@ -132,8 +135,12 @@ def test_unknown_days_before_dated_rate_do_not_raise_issue() -> None:
 
 
 def test_direct_request_without_employment_span_can_post() -> None:
-    """Without a tracked span, 1 verified day * EUR 8 posts EUR 8."""
-    ccnl = BundledKnowledgeRepository().load_ccnl("ced-assoced")
+    """Without a tracked span, 1 verified day * EUR 8 posts EUR 8 on Oct 1."""
+    ccnl = (
+        BundledKnowledgeRepository()
+        .load_ccnl("ced-assoced")
+        .model_copy(update={"ruleset": None})
+    )
     ctx = cast(
         "RunContext",
         SimpleNamespace(
@@ -148,7 +155,21 @@ def test_direct_request_without_employment_span_can_post() -> None:
             ),
         ),
     )
-    assert meal_benefit(ctx)[0].amount == Decimal("8.00")
+    (benefit,) = meal_benefit(ctx)
+    assert (benefit.event_date, benefit.amount) == (date(2026, 10, 1), Decimal("8.00"))
+    (decision,) = meal_benefit_decisions(ctx)
+    assert (decision.rule, decision.rule_version, decision.amount) == (
+        "ccnl/ced-assoced:parameters.meal_benefit_daily",
+        "2026",
+        Decimal("8.00"),
+    )
+    assert decision.inputs == {"eligible_days": "1", "daily_rate": "8.00"}
+    rates = ccnl.parameters.meal_benefit_daily
+    assert rates is not None
+    period = rates.period_at(date(2026, 10, 1))
+    assert period is not None
+    assert period.provenance is not None
+    assert decision.source is period.provenance.location
 
 
 def test_declared_days_without_employed_span_are_rejected() -> None:
@@ -168,8 +189,12 @@ def test_declared_days_without_employed_span_are_rejected() -> None:
             ),
         ),
     )
-    with pytest.raises(InvalidInputError, match="exceeds employed days"):
+    with pytest.raises(InvalidInputError) as caught:
         meal_benefit(ctx)
+    assert (caught.value.code, caught.value.feature) == (
+        "invalid_input",
+        "meal_benefit",
+    )
 
 
 def test_meal_benefit_does_not_guess_eligible_days() -> None:
@@ -183,7 +208,10 @@ def test_meal_benefit_does_not_guess_eligible_days() -> None:
         issues = [i for i in result.issues if i.fact == "meal_benefit_days"]
         assert len(issues) == (1 if days is None else 0)
         if days is None:
-            assert issues[0].status == CalculationStatus.INCOMPLETE
+            assert (issues[0].status, issues[0].capability) == (
+                CalculationStatus.INCOMPLETE,
+                "welfare",
+            )
             assert any(
                 b.code == "missing_fact" and b.detail == "meal_benefit_days"
                 for b in result.blockers
@@ -270,25 +298,28 @@ def test_days_must_fit_competence_month() -> None:
 
 def test_extra_month_has_no_eligible_voucher_days() -> None:
     """An extra-month run cannot claim EUR 8 * 1 = EUR 8 of vouchers."""
-    with pytest.raises(InvalidInputError, match="regular or termination"):
+    with pytest.raises(InvalidInputError) as caught:
         _run(
             year=2026,
             month=12,
             days=1,
             run=PayrollRun.thirteenth(year=2026, payment_month=12),
         )
+    assert caught.value.feature == "meal_benefit"
 
 
 def test_no_contract_rate_does_not_guess_a_voucher_value() -> None:
     """A contract without a daily rate cannot guess EUR 8 for one day."""
-    with pytest.raises(InvalidInputError, match="no contractual daily"):
+    with pytest.raises(InvalidInputError) as caught:
         _run(year=2026, month=1, days=1, ccnl_id="commercio-confcommercio")
+    assert caught.value.feature == "meal_benefit"
 
 
 def test_headcount_is_a_strict_threshold() -> None:
     """Ten employees cannot qualify for EUR 8 * 1 = EUR 8 of meal benefits."""
-    with pytest.raises(InvalidInputError, match=r"at least 11 employees$"):
+    with pytest.raises(InvalidInputError) as caught:
         _run(year=2026, month=10, days=1, headcount=10)
+    assert caught.value.feature == "meal_benefit"
 
 
 @pytest.mark.census("autorimesse-ic35")

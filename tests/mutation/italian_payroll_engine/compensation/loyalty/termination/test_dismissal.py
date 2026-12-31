@@ -4,15 +4,26 @@ The 15 April anniversary through 14 October contains five completed months;
 the sixth month is incomplete. Before this change the termination award was zero.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING, cast
 from unittest.mock import patch
 
 import pytest
 
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.compensation.loyalty.models import LoyaltyPremium
+from italian_payroll_engine.compensation.loyalty.termination.services import (
+    _anniversary,
+    dismissal_award,
+    early_award,
+)
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.period.causes.types import NaspiCase
 from italian_payroll_engine.employment.period.inputs import (
     EmploymentPeriod,
@@ -20,7 +31,6 @@ from italian_payroll_engine.employment.period.inputs import (
 )
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
-from italian_payroll_engine.period.results import PeriodResult
 from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
@@ -28,6 +38,15 @@ from italian_payroll_engine.period.services import (
 )
 from italian_payroll_engine.run.models import PayrollRun, RunKind
 from italian_payroll_engine.run.types import PeriodId
+from tests.mutation.italian_payroll_engine.compensation.loyalty.test_rules import (
+    _context,
+)
+
+if TYPE_CHECKING:
+    from types import SimpleNamespace
+
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("edilizia-artigianato-cna")
 
@@ -81,6 +100,7 @@ def test_dismissal_pays_five_whole_twelfths_not_six() -> None:
     assert decision.inputs["whole_months"] == "5"
     assert decision.inputs["annual_award"] == Decimal("2763.57")
     assert decision.amount == Decimal("1151.49")
+    assert decision.capability == "base_salary"
     assert decision.source is not None
     assert decision.source.section is not None
     assert "Art. 65" in decision.source.section
@@ -149,6 +169,88 @@ def test_unknown_monthly_wage_does_not_invent_twelfths() -> None:
         return_value=None,
     ):
         assert _awards(_run()) == []
+
+
+def _dated_divisor(effective: date) -> TimeSeries:
+    return TimeSeries(
+        periods=(
+            ValidityPeriod(
+                valid_from=date(2025, 1, 1), valid_until=effective, value=Decimal(100)
+            ),
+            ValidityPeriod(valid_from=effective, valid_until=None, value=Decimal(200)),
+        )
+    )
+
+
+@pytest.mark.parametrize(
+    ("end", "expected"),
+    [
+        (date(2026, 1, 14), 0),
+        (date(2026, 1, 15), 10),
+        (date(2025, 12, 15), 0),
+    ],
+)
+def test_first_completed_twelfth_prices_the_hour_at_exit(
+    end: date, expected: int
+) -> None:
+    """Dec 15 through Jan 15 is one month; 12 h x (2000/200) / 12 = 10."""
+    hire = date(2004 if end.month == 12 else 2005, 12, 15)
+    ctx = cast("SimpleNamespace", _context(end.month, hire, year=end.year))
+    clause = ctx.contract.ccnl.parameters.loyalty_premium
+    clause.manual_hours = Decimal(12)
+    clause.dismissal_pro_rata = True
+    clause.hourly_divisor = None
+    ctx.worker_category = WorkerCategory.OPERAIO
+    ctx.contract.ccnl.parameters.hourly_divisor = _dated_divisor(date(2026, 1, 15))
+    period = EmploymentPeriod(
+        hire, end, ended_by=TerminationCause.DISMISSAL, disciplinary_dismissal=False
+    )
+    award = dismissal_award(cast("RunContext", ctx), clause, period)
+    assert award.amount == expected
+    if expected:
+        (item,) = award.items
+        (entry,) = award.entries
+        (decision,) = award.decisions
+        assert item.quantity == Decimal(1) / 12
+        assert entry.policy_decision_id is not None
+        assert award.taxed == (True, True, True)
+        assert (decision.rule_version, decision.capability) == ("2026", "base_salary")
+    else:
+        assert award.items == ()
+
+
+def test_leap_hire_anniversary_is_the_last_day_of_february() -> None:
+    """The last day of the short February stands for the 29th."""
+    assert _anniversary(date(2000, 2, 29), 2026) == date(2026, 2, 28)
+
+
+@pytest.mark.parametrize(("day", "expected"), [(30, 0), (31, 80)])
+def test_early_award_first_full_year_and_hourly_rate_day(
+    day: int, expected: int
+) -> None:
+    """One calendar year ending Dec 31 earns 8 h at EUR 2000/200 = EUR 80."""
+    hire = date(2025, 1, 1)
+    end = date(2025, 12, day)
+    ctx = cast("SimpleNamespace", _context(12, hire, year=2025))
+    ctx.worker_category = WorkerCategory.OPERAIO
+    ctx.contract.ccnl.parameters.hourly_divisor = _dated_divisor(date(2025, 12, 31))
+    clause = LoyaltyPremium.model_validate({
+        "service_years": 25,
+        "recurrence": "once",
+        "categories": ["operaio"],
+        "manual_hours": 200,
+        "early_hours": {"operaio": 8},
+        "provenance": {"status": "missing"},
+    })
+    period = EmploymentPeriod(hire, end, ended_by=TerminationCause.DEATH)
+    award = early_award(cast("RunContext", ctx), clause, period)
+    assert award.amount == expected
+    if expected:
+        (item,) = award.items
+        assert (item.quantity, item.kind) == (Decimal(1), "bonus_earning")
+        assert award.taxed == (True, False, True)
+    else:
+        assert award.items == ()
 
 
 def test_disciplinary_fact_is_only_valid_on_dismissal() -> None:
