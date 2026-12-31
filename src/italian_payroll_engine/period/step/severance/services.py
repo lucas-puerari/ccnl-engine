@@ -6,6 +6,7 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.period.step.arrears.services import run_arrears
 from italian_payroll_engine.period.step.services import RunEvents
 from italian_payroll_engine.severance.advance.services import pay_tfr
 from italian_payroll_engine.termination.services import termination_charges
@@ -21,24 +22,26 @@ _NO_QUOTA = Decimal(0)
 
 def run_tfr_settlement(
     ctx: RunContext, events: RunEvents, run: RunAmounts
-) -> RunEvents:
-    """Add the TFR settlements the engine computes to the events of the run.
+) -> tuple[RunEvents, RunAmounts]:
+    """Settle TFR and use its rate for related payments in the same run.
 
-    A settlement without a caller payout needs the TFR the run accrues, so
-    it follows the amounts; it changes none of them (it is taxed apart).
+    Price the TFR after accrual. Tax arrears and awards before notice so
+    their share of employee contributions is removed from the notice share.
 
     Returns:
-        ``events`` with the items, entries, decisions and issues of the
-        advances, the computed settlements and the termination charges.
+        ``events`` with the separate tax of arrears and the postings and
+        decisions for advances, settlements and termination charges, plus
+        ``run`` with the contribution share used for arrears removed.
     """
     tfr = run.amounts.tfr
     whole = tfr.to_pension_fund and not tfr.kept_amount
     quota = _NO_QUOTA if whole else tfr.kept_amount
     effect = pay_tfr(ctx, quota, run_to_pension_fund=whole)
+    events, run = run_arrears(ctx, events, run, effect.rate)
     items = events.items + effect.items
     end = termination_charges(ctx, items, run.amounts.apart_inps, effect.rate)
     if not effect.decisions and not end.decisions and not end.issues:
-        return events
+        return events, run
     totals = events.totals
     return RunEvents(
         replace(
@@ -49,4 +52,4 @@ def run_tfr_settlement(
         ),
         items + end.items,
         events.entries + effect.entries + end.entries,
-    )
+    ), run
