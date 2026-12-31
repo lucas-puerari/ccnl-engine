@@ -201,7 +201,7 @@ def test_flower_apprentice_injury_bands() -> None:
     assert first.inputs["carenza"] == Decimal("102.37")
     assert first.inputs["integration"] == Decimal("4.91")
     assert first.inputs["indemnity"] == Decimal("40.59")
-    assert str(first.inputs["indemnity_advanced"]) == "True"
+    assert first.inputs["indemnity_advanced"] == "yes"
     for first_date, expected in (
         (date(2026, 3, 13), "4.91"),
         (date(2026, 3, 12), "10.59"),
