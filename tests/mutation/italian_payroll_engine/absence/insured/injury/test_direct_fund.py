@@ -123,8 +123,11 @@ def test_only_confirmed_fund_payment_changes_top_up(injury: InjuryRules) -> None
         )
         return result.indemnity, result.integration
 
-    assert paid(WorkInjuryEvent(_ON, _DAY)) == (75, 25)
-    assert paid(WorkInjuryEvent(_ON, _DAY, direct_fund_payment="ordinary")) == (75, 20)
+    assert paid(WorkInjuryEvent(_ON, _DAY)) == (Decimal(75), Decimal(25))
+    assert paid(WorkInjuryEvent(_ON, _DAY, direct_fund_payment="ordinary")) == (
+        Decimal(75),
+        Decimal(20),
+    )
 
 
 def test_unknown_payment_is_a_notice(fund: DirectFundOffset) -> None:
@@ -132,7 +135,7 @@ def test_unknown_payment_is_a_notice(fund: DirectFundOffset) -> None:
     unstated = WorkInjuryEvent(_ON, _DAY)
     (issue,) = direct_fund_issues(fund, unstated, _DAY, 1)
     assert not issue.blocks
-    assert issue.fact == "direct_fund_payment"
+    assert "direct_fund_payment" in issue.message
     assert direct_fund_issues(None, unstated, _DAY, 1) == ()
     assert direct_fund_issues(fund, unstated, date(2023, 12, 31), 1) == ()
     assert direct_fund_issues(fund, unstated, _DAY, 0) == ()

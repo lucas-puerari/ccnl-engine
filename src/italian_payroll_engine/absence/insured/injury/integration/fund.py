@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
+    IssueCause,
 )
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
@@ -85,10 +86,10 @@ def direct_fund_issues(
     return (
         CalculationIssue(
             code="injury_direct_fund_unstated",
-            message="Direct fund payment is unstated; full employer top-up applies.",
+            message="State direct_fund_payment to offset the full employer top-up.",
             status=CalculationStatus.PROVISIONAL,
             capability="workplace_injury",
-            fact="direct_fund_payment",
+            cause=IssueCause.CONDITION,
             blocks=False,
         ),
     )

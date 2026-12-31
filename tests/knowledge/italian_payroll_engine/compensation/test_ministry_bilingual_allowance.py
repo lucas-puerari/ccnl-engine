@@ -27,7 +27,9 @@ def test_ministry_allowance(year: int, amounts: tuple[str, ...], band: str) -> N
     agreement = bundled_repository().load_ccnl("funzioni-centrali-aran")
     level = agreement.level_by_code("ASSISTENTI")
     allowance = next(
-        row for row in level.fixed_allowances if row.role == f"bilingual_ministry_{band}"
+        row
+        for row in level.fixed_allowances
+        if row.role == f"bilingual_ministry_{band}"
     )
     index = ("c1", "b2", "b1", "a2").index(band)
     assert allowance.monthly.value_at(date(year, 1, 1)) == Decimal(amounts[index])
