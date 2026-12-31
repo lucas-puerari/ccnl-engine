@@ -1362,7 +1362,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "238f69adf3aca7b0ce79664660eb1c8fa32f2256551b23f7ab273a544f7218cb",
+    "source_hash": "615ed26bd9ee8a32710e95281d3a459f3b93fa25bb032540e09a3c1c6df28c8f",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2012,6 +2012,34 @@
       "cumulation": {
         "window_years": 3,
         "reduced_integration_rate": "0",
+        "excluded_from_counts": {
+          "therapy_days": true,
+          "therapy_in_full": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-fl-2025-2027",
+                "title": "CCNL Comparto Funzioni Locali 2025-2027",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf",
+                "published_on": "2026-10-28",
+                "sha256": "145dca441a06b77763fa7fe5915113bd71c0105b296ccae22a87a502b0db189e"
+              },
+              "page": "36",
+              "section": "Art. 28 cc. 1, 3",
+              "quote": "In tali giornate il dipendente ha diritto all’intera retribuzione prevista dall' art. 36, comma 11 lettera a)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T02:51:21Z",
+              "verification_status": "unverified",
+              "effective_from": "2026-10-29"
+            },
+            "note": "The same core rule applied under 2019-2021 Art. 50 c. 1 (PDF p. 62) and 2022-2024 Art. 30 cc. 1, 3 (PDF p. 42). Declare the eligible and certified dates for the agreement in effect. The contract explicitly excludes them from job-protection counts; exclude them from pay-band counts as well, the worker-favourable reading. At the 50% band a later ordinary day kept at 90% is EUR 31.56 higher on the March 2026 Istruttore quota."
+          }
+        },
         "bands": [
           {
             "seniority_months_from": 0,
@@ -2058,7 +2086,32 @@
       },
       "first_days_without_accessory_pay": 10,
       "hospital_convalescence_preserves_accessory": true,
-      "service_cause_full_pay": true
+      "service_cause_full_pay": true,
+      "medical_visit_hours_limit": "18",
+      "medical_visit_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "aran-fl-2025-2027",
+            "title": "CCNL Comparto Funzioni Locali 2025-2027",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf",
+            "published_on": "2026-10-28",
+            "sha256": "145dca441a06b77763fa7fe5915113bd71c0105b296ccae22a87a502b0db189e"
+          },
+          "page": "42-43",
+          "section": "Art. 32 cc. 1, 3(b), 5-7",
+          "quote": "non sono assoggettati alla decurtazione del trattamento economico accessorio"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T02:51:21Z",
+          "verification_status": "unverified",
+          "effective_from": "2026-10-29"
+        },
+        "note": "2022-2024 Art. 33 (PDF pp. 44-45) had the same 18-hour limit and pay rules. An hourly visit preserves fixed accessory pay; a whole-day visit spends the actual rostered hours and takes the ordinary sickness deduction. The later Art. 32 adds GP visits and a fresh bank on qualifying appointment or promotion. State employer-certified eligibility and prior usage; the handler does not yet scale the part-time bank or convert six hourly hours to one day of comporto."
+      }
     },
     "notice": {
       "bands": [

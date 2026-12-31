@@ -1245,9 +1245,9 @@
     {
       "id": "sickness",
       "variant": "lifesaving",
-      "clause": "Art. 30(1)",
-      "text": 0,
-      "page": 42,
+      "clause": "Art. 28(1)",
+      "text": 2,
+      "page": 36,
       "quote": "il dipendente ha diritto all’intera retribuzione prevista dall' art. 36, comma 11 lettera a)",
       "requirement_ids": [
         "sickness_lifesaving"
@@ -1256,9 +1256,9 @@
     {
       "id": "sickness",
       "variant": "medical_visit_daily",
-      "clause": "Art. 33(6)",
-      "text": 0,
-      "page": 45,
+      "clause": "Art. 32(6)",
+      "text": 2,
+      "page": 43,
       "quote": "è sottoposto alla medesima decurtazione prevista dalla vigente\nlegislazione per i primi dieci giorni",
       "requirement_ids": [
         "sickness_medical_visit_daily"
@@ -1267,9 +1267,9 @@
     {
       "id": "sickness",
       "variant": "medical_visit_hourly",
-      "clause": "Art. 33(3)(b)",
-      "text": 0,
-      "page": 45,
+      "clause": "Art. 32(3)(b)",
+      "text": 2,
+      "page": 43,
       "quote": "non sono assoggettati alla decurtazione del trattamento economico accessorio\nprevista per le assenze per malattia nei primi 10 giorni;",
       "requirement_ids": [
         "sickness_medical_visit_hourly"

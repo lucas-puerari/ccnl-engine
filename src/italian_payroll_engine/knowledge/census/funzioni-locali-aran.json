@@ -1765,13 +1765,14 @@
         "section": "Art. 36(11)(a)"
       },
       "discriminant": "first_nine_months",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/sickness_rules/cumulation/bands/0/full_pay_days — 270 days at full pay; test the first nine months including accessory-pay exclusion",
-      "calculation": "",
-      "state": "unverified",
+      "rule": "2022-2024 Art. 36(11)(a), PDF p. 51: work_rules.sickness_rules.cumulation pays full fixed salary for the standard first 270 days, subject to the accessory exclusion.",
+      "calculation": "sickness",
+      "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[funzioni-locali-aran]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[funzioni-locali-aran]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_ordinary_sickness_boundaries[last-full-day]"
       ],
-      "remediation": "The first-ten-day compartment allowance cut has an exact test. Still verify the full 270-day boundary separately."
+      "remediation": "Verify both the initial accessory exclusion and full fixed pay at the last day of the first band."
     },
     {
       "id": "sickness_fixed_term",
@@ -1786,52 +1787,59 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model sickness/fixed_term from Art. 52(1)(b) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Scale paid bands to statutory eligible days but reserve the first two months at full pay even for a longer certificate; cap job retention at contract length."
     },
     {
       "id": "sickness_lifesaving",
       "institute": "sickness",
       "variant": "lifesaving",
       "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 30(1)"
+        "document_id": "aran-fl-2025-2027",
+        "section": "2025-2027 Art. 28(1), (3), PDF p. 36; previously 2022-2024 Art. 30(1), (3), PDF p. 42"
       },
       "discriminant": "lifesaving",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/lifesaving identified (checked Art. 30(1)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model sickness/lifesaving from Art. 30(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "work_rules.sickness_rules.cumulation.excluded_from_counts pays attested therapy dates whole and leaves them out of the treatment and job-protection clocks.",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_certified_therapy_pays_full_even_at_the_ordinary_cutoff[art-30]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_certified_therapy_pays_full_even_at_the_ordinary_cutoff[art-28]"
+      ],
+      "remediation": "Declare certified therapy and qualifying side-effect dates so that they neither exhaust ordinary sickness pay nor consume comporto."
     },
     {
       "id": "sickness_medical_visit_daily",
       "institute": "sickness",
       "variant": "medical_visit_daily",
       "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 33(6)"
+        "document_id": "aran-fl-2025-2027",
+        "section": "2025-2027 Art. 32(6), PDF p. 43; previously 2022-2024 Art. 33(6), PDF p. 45"
       },
       "discriminant": "medical_visit_daily",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/medical_visit_daily identified (checked Art. 33(6)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model sickness/medical_visit_daily from Art. 33(6) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "A whole-day MedicalVisitEvent is paid under ordinary day-one sickness and uses the stated rostered hours against the visit bank.",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_full_day_visit_loses_one_accessory_quota"
+      ],
+      "remediation": "Record the whole rostered day against the visit bank and remove one daily accessory quota."
     },
     {
       "id": "sickness_medical_visit_hourly",
       "institute": "sickness",
       "variant": "medical_visit_hourly",
       "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 33(3)(b)"
+        "document_id": "aran-fl-2025-2027",
+        "section": "2025-2027 Art. 32(3)(b), PDF p. 43; previously 2022-2024 Art. 33(3)(b), PDF p. 45"
       },
       "discriminant": "medical_visit_hourly",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/medical_visit_hourly identified (checked Art. 33(3)(b)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model sickness/medical_visit_hourly from Art. 33(3)(b) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "An hourly MedicalVisitEvent preserves accessory pay within the 18-hour full-time bank. Declare part-time entitlement and historical usage; the six-hour comporto conversion is not automatic.",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_hourly_visit_keeps_the_compartment_allowance"
+      ],
+      "remediation": "Preserve the monthly accessory amount for hours; track the six-hour comporto equivalent separately."
     },
     {
       "id": "sickness_next_three_months",
@@ -1859,11 +1867,14 @@
         "section": "Art. 36(1)"
       },
       "discriminant": "ordinary_comporto",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/sickness_rules/cumulation/bands/0/comporto_days — Bundle window_years=3 and comporto_days=540; no collected node for total 18-month window.",
-      "calculation": "Bundle window_years=3 and comporto_days=540; no collected node for total 18-month window.",
+      "rule": "2022-2024 Art. 36(1), PDF p. 50. The 540-day threshold is tested, but the configured lookback moves each sick day rather than ending at the start of the current episode.",
+      "calculation": "sickness",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm bundle computation of the whole cited variant and collect an exact variant-specific pytest node."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_ordinary_sickness_boundaries[last-half-pay-day]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_ordinary_sickness_boundaries[unpaid-extension]"
+      ],
+      "remediation": "Freeze the three-year history window at the start of the current episode so earlier certified days do not drop out during it."
     },
     {
       "id": "sickness_part_time_vertical",
@@ -1878,7 +1889,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model sickness/part_time_vertical from Art. 55(9-bis)(c) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Scale job protection by theoretical working days, not weekly hours; count only rostered days on certificates and preserve the three-year history."
     },
     {
       "id": "sickness_probation",
@@ -1893,7 +1904,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model sickness/probation from Art. 21(4-5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Keep ordinary sick-pay shares during probation, but cap the sickness protection clock at six months and return the time to the probation period."
     },
     {
       "id": "sickness_third_party_recovery",
@@ -1919,11 +1930,13 @@
         "section": "Art. 36(11)(d)"
       },
       "discriminant": "unpaid_extension",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/unpaid_extension identified (checked Art. 36(11)(d)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model sickness/unpaid_extension from Art. 36(11)(d) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "2022-2024 Art. 36(3), (11)(d), PDF pp. 50-51: a granted extension is unpaid, and the existing zero replacement beyond the ordinary pay limit prices it. The employer determines the protection dates.",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_ordinary_sickness_boundaries[unpaid-extension]"
+      ],
+      "remediation": "On an approved extension retain the absence deduction without employer replacement; do not infer continued job protection."
     },
     {
       "id": "strike_deduction_hourly",
